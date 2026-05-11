@@ -1,0 +1,1015 @@
+\documentclass[lineno]{biometrika}
+
+% \usepackage{xr}
+% \makeatletter
+
+% \newcommand*{\addFileDepeprespecifyingrgument=file name and extension
+% \typeout{(#1)}% latexmk will find this if $recorder=0
+% % however, in that case, it will ignore #1 if it is a .aux or 
+% % .pdf file etc and it exists! If it doesn't exist, it will appear 
+%context,he list of dependents regardless)
+% %
+% % Write the following if you want it to appear in \listfiles 
+% % --- although not really necessary and latexmk doesn't use this
+% %
+% \@addtofilelist{#1}
+% %
+% % latexmk will find this message if #1 doesn't exist (yet)
+% \IfFileExists{#1}{}{\typeout{No file #1.}}
+% }\makeatother
+
+% \newcommand*{\myexternaldocument}[1]{%
+% \externaldocument{#1}%
+% \addFileDependency{#1.tex}%
+% \addFileDependency{#1.aux}%
+% }
+% %------------End of helper code--------------
+
+% % put all the external documents here!
+% \myexternaldocument{supp}
+
+\usepackage{amsmath}
+\usepackage{graphicx,psfrag}
+\usepackage{epsf}
+\usepackage[shortlabels]{enumitem}
+\usepackage[plain,noend]{algorithm2e}
+\usepackage{newtxtext}
+\usepackage[subscriptcorrection]{newtxmath}
+\usepackage{pdflscape}
+\newcommand{\plain}{\color{black}}
+\usepackage{setspace}
+\usepackage{bbm,bm}
+\usepackage{soul,color}
+\usepackage{amsfonts}
+% \usepackage{amssymb}
+\usepackage{newfloat}
+\usepackage{multirow}
+\usepackage{arydshln}
+\usepackage{mathtools}
+% \usepackage{xcolor}
+
+
+%\usepackage{natbib}
+
+\graphicspath{{./art/}}
+
+
+\makeatletter
+\renewcommand{\algocf@captiontext}[2]{#1\algocf@typo. \AlCapFnt{}#2} % text of caption
+\renewcommand{\AlTitleFnt}[1]{#1\unskip}% default definition
+\def\@algocf@capt@plain{top}
+\renewcommand{\algocf@makecaption}[2]{%
+  \addtolength{\hsize}{\algomargin}%
+  \sbox\@tempboxa{\algocf@captiontext{#1}{#2}}%
+  \ifdim\wd\@tempboxa >\hsize%     % if caption is longer than a line
+    \hskip .5\algomargin%
+    \parbox[t]{\hsize}{\algocf@captiontext{#1}{#2}}% then caption is not centered
+  \else%
+    \global\@minipagefalse%
+    \hbox to\hsize{\box\@tempboxa}% else caption is centered
+  \fi%
+  \addtolength{\hsize}{-\algomargin}%
+}
+\makeatother
+
+\usepackage{xr}
+\makeatletter
+
+\newcommand*{\addFileDependency}[1]{% argument=file name and extension
+\typeout{(#1)}% latexmk will find this if $recorder=0
+% however, in that case, it will ignore #1 if it is a .aux or 
+% .pdf file etc and it exists! If it doesn't exist, it will appear 
+% in the list of dependents regardless)
+%
+% Write the following if you want it to appear in \listfiles 
+% --- although not really necessary and latexmk doesn't use this
+%
+\@addtofilelist{#1}
+%
+% latexmk will find this message if #1 doesn't exist (yet)
+\IfFileExists{#1}{}{\typeout{No file #1.}}
+}\makeatother
+
+\newcommand*{\myexternaldocument}[1]{%
+\externaldocument{#1}%
+\addFileDependency{#1.tex}%
+\addFileDependency{#1.aux}%
+}
+%------------End of helper code--------------
+
+% put all the external documents here!
+\myexternaldocument{supp}
+
+%%% User-defined macros should be placed here, but keep them to a minimum.
+\def\Bka{{\it Biometrika}}
+\def\AIC{\textsc{aic}}
+\def\T{{ \mathrm{\scriptscriptstyle T} }}
+\def\v{{\varepsilon}}
+
+%\addtolength\topmargin{35pt}
+\DeclareMathOperator{\Thetabb}{\mathcal{C}}
+
+
+\def\pr{\text{pr}}
+\def\E{\mathbb{E}}
+\def\V{\mathbb{V}}
+\def\P{\mathbb{P}}
+\def\given{\, | \,}
+\def\Ep{\E_{\bfp}}
+\def\Eeta{\E_{\eta}}
+\def\U{\mathcal{U}}
+\def\V{\mathcal{V}}
+\def\bfg{\mathbf{g}}
+\def\bfp{\mathbf{p}}
+\newcommand{\indep}{\perp \!\!\! \perp}
+
+
+
+\begin{document}
+
+\jname{Biometrika}
+%% The year, volume, and number are determined on publication
+\jyear{2024}
+\jvol{103}
+\jnum{1}
+\cyear{2024}
+%% The \doi{...} and \accessdate commands are used by the production team
+%\doi{10.1093/biomet/asm023}
+\accessdate{Advance Access publication on 31 July 2023}
+
+%% These dates are usually set by the production team
+\received{2 January 2017}
+\revised{1 August 2023}
+
+%% The left and right page headers are defined here:
+\markboth{J. Shi et~al.}{A Meta-Learning Method to Assess Time-Varying Moderation}
+
+%% Here are the title, author names and addresses
+\title{A Meta-Learning Method for Estimation of Causal Excursion Effects to Assess Time-Varying Moderation}
+
+\author{J. Shi \and W. Dempsey}
+\affil{Department of Biostatistics, University of Michigan,\\ Ann Arbor, U.S.A.
+\email{herashi@umich.edu}
+\email{wdem@umich.edu}
+}
+
+
+\maketitle
+
+\begin{abstract}
+Twin revolutions in wearable technologies and health interventions delivered by smartphones have greatly increased the accessibility of mobile health (mHealth) interventions. Micro-randomized trials (MRTs) are designed to assess the effectiveness of the mHealth intervention and introduce a novel class of causal estimands called ``causal excursion effects.'' These estimands enable the evaluation of how intervention effects change over time and are influenced by individual characteristics or context. However, existing analysis methods for causal excursion effects require prespecified features of the observed high-dimensional history to build a working model for a critical nuisance parameter. Machine learning appears ideal for automatic feature construction, but their naive application can lead to bias under model misspecification. To address this issue, this paper revisits the estimation of causal excursion effects from a meta-learner perspective, where the analyst remains agnostic to the supervised learning algorithms used to estimate nuisance parameters. We present the bidirectional asymptotic properties of the proposed estimators and compare them both theoretically and through extensive simulations. The results show relative efficiency gains and support the suggestion of a doubly robust alternative to existing methods. Finally, the practical utility of the proposed methods is demonstrated by analyzing data from a multiinstitution cohort of first-year medical residents in the United States \citep{necamp2020}.
+\end{abstract}
+
+\begin{keywords}
+Debiased/Orthogonal Estimation, Machine Learning, Double Robustness, Causal Excursion Effect, Mobile Health, Time-Varying Treatment.
+\end{keywords}
+
+\section{Introduction}
+\label{sec:intro}
+
+The use of smart devices (e.g., smartphones, smart watches) and other wearables to deliver digital interventions to improve health outcomes has grown significantly in the past few years. Low-cost, accessible digital interventions can be delivered anywhere, anytime, and in any amount, even to reticent or hard-to-reach populations.  Interventions of this type are hypothesized to result in meaningful short- and long-term behavior changes. The assessment of such time-varying effects prompted the development of micro-randomized trials (MRTs), in which individuals are randomized to receive notifications at hundreds or thousands of decision points. 
+% In MRTs, both treatment and measurement occur intensively over time. Measurements of individual characteristics, context, and response to treatments are collected passively through sensors or actively by self-report.
+
+
+% Data from MRTs can be used to examine the effect of moderation. Knowledge about moderators can be used to deliver treatments only in settings where they have proven most efficacious or to identify alternative treatment strategies when the treatment offers little to no benefit.
+
+The MRTs enable the estimation of proximal or lagged effects of push notifications on prespecified outcomes of interest, referred to as ``causal excursion effects'' \citep{boruvka2018, qian2020estimating, dempsey2020,shi2022assessing}. Semiparametric inference of causal excursion effects can be performed using a weighted centered least squares (WCLS) criterion \citep{boruvka2018}. A key feature of implementing the WCLS criterion is that health scientists must pre-specify features from the high-dimensional observed history to formulate a linear working model for a critical nuisance parameter, which is a challenging, non-trivial task. 
+
+
+Machine learning (ML) algorithms offer powerful tools to automatically construct features for nuisance components, but their naive application to semiparametric inference can lead to bias in estimation. \cite{chernozhukov2018} shows that Neyman-orthogonal moments and cross-fitting can remove the impact of regularization bias and overfitting caused by naive application of ML methods, and introduces the Double/Debiased Machine Learning (DML) framework. Subsequently, several flexible and well-performing meta-learner algorithms were developed for estimating conditional average treatment effects (CATE) in randomized controlled trials and observational studies, demonstrating how ML methods can be applied for semiparametric inference.
+% that can take advantage of supervised learning or regression methods in ML and statistics, such as random forests, Bayesian additive regression trees (BART) or neural networks, to estimate nuisance components~
+\citep{hill2011bayesian, semenova2021,kunzel2019metalearners,nie2021,kennedy2020optimal}. 
+
+
+
+
+% There is a vast literature on the related problem of semiparametric estimation of the conditional average treatment effect (CATE) in randomized controlled trials and observational studies. Early work employed semiparametric models such as the partial linear models \citep{robinson1988} with an assumed constant CATE, and structural nested models \citep{robins1994} with an assumed parametric form. In both approaches, the CATE is considered to be more structured and less complex than the remainder of the data-generation process. 
+ 
+% has revisited this semi‐parametric problem of inference on a low‐dimensional parameter in the presence of high‐dimensional nuisance parameters. \citep{} use it as a leading example of 
+% Modern machine learning methods can often be useful in tackling these challenges: R + DR Learner, 
+
+% While there have been several meta-learning approaches to CATE estimation, it is not clear how these approaches can be adapted to assess causal excursion effects using data from MRTs. thereby improving health scientists' toolkit for answering their critical scientific questions about time-varying effects using data arising in MRTs.
+
+While meta-learning approaches have been developed extensively for CATE estimation, their application to longitudinal studies has been somewhat limited. The key challenge lies in the temporal dependence between observations, which makes it difficult to effectively incorporate ML algorithms and sample splitting into causal effect estimation without introducing bias. 
+% In recent studies exploring DML methods for longitudinal analysis, one line of literature primarily focuses on estimating the average treatment effect (ATE) on a distal outcome. often within the context of predefined or dynamic nonrandom treatment sequences. 
+% For example, \cite{lewis2020double} proposed a DML approach to estimate causal effects under dynamic treatment regimes using g-estimation. 
+% % 
+% \cite{viviano2021dynamic} proposed a dynamic covariate balancing method when there are high-dimensional covariates. \cite{bodory2022evaluating} used this approach to examine the effects in dynamic treatment regimes using DML and semiparametrically efficient estimation. 
+% % In this setting, DML is used to control for observed and time-varying covariates in a data-driven way, across treatment sequences in different time periods.
+% Another line of literature focuses on stochastic treatment processes. For example, \cite{yu2023multiplicative} proposed a class of doubly robust multiplicative structural nested mean models for zero-inflated nonnegative outcomes. 
+% % 
+Recent studies on DML methods for longitudinal analysis have primarily focused on estimating the average treatment effect (ATE) on a distal outcome, often within the context of predefined or dynamic nonrandom treatment sequences. For instance, 
+\cite{lewis2020double} introduced a DML approach to estimate causal effects under dynamic treatment regimes using g-estimation, a sequential residualization approach that uses supervised learning of debiased outcomes on debiased treatments over a specific time period based on linear parameterization of blip functions. In addition, \cite{viviano2021dynamic} proposed a dynamic covariate balancing method for high-dimensional covariates, and \cite{bodory2022evaluating} applied this approach to examine effects in dynamic treatment regimes using DML and semiparametrically efficient estimation. 
+
+In the following discussion, we focus on longitudinal data from stochastic treatment processes, such as MRTs, where treatment, contextual information, and outcomes are all time-varying. Related work \citep{yu2023multiplicative} developed doubly robust multiplicative structural nested mean models for zero-inflated nonnegative outcomes, while here our focus is on doubly robust models for causal excursion effects. Moreover, the theoretical analysis relied on stronger assumptions about the outcome, and the estimation of nuisance parameters depended on standard assumptions, such as belonging to the Donsker class. In this paper, we propose a meta-learning framework to assess time-varying causal effect moderation, offering a comprehensive solution for estimating moderated treatment effects on both proximal and time-lagged outcomes using DML methods.
+
+% critical question about what works for whom and when in what context
+
+
+
+
+
+% The main challenges in achieving this are two-fold:
+% First, in MRTs where treatments, responses, and moderators all vary over time, there is a need to effectively incorporate supervised learning methods and sample splitting into the estimation of the causal excursion effect without introducing bias.
+% Second, it is increasingly common for Assumption~\ref{ass:p_correct} (known treatment randomization probabilities) to be violated due to implemented probabilities not matching the recorded probabilities or the data coming from observation studies.  In these settings, the current WCLS approach can only provide consistent estimates if the working \emph{linear} outcome regression model for $\E[Y_{t+1} | H_t, A_t]$ is correctly specified. It is therefore important to develop an inferential procedure that is robust to model misspecification.
+This paper makes three original contributions that advance our understanding of optimal approaches for estimating causal excursion effects.
+First, we introduce a doubly robust inferential procedure for estimating time-varying causal effects in longitudinal data that incorporate DML techniques, called ``DR-WCLS''.
+To mitigate overfitting bias in estimating the first-stage plug-ins, we introduce two cross-fitting procedures. One involves cross-fitting across $n$ independent samples, while the other, assuming local time dependence, involves splitting across the time horizon $T$.
+% cross fitting across \emph{either} sample size  \emph{or} the time horizon $T$ can be used to estimate .
+Second, we illustrate that the proposed estimator is consistent and asymptotically normal as the sample size $n$ or the time horizon $T$ approaches infinity. Notably, our conclusion remains agnostic to the particular supervised learning algorithms employed for training plug-in models.
+Third, we provide theoretical guarantees of double robustness and gains in estimation efficiency relative to the WCLS approach. The proposed method can help health scientists improve their ability to answer critical scientific questions regarding time-varying effect moderation, and find out when, in what context, and what intervention content to deliver to each person to make the intervention more effective \citep{qian2022microrandomized}.
+
+
+
+
+
+% \subsection{Outline} 
+
+
+% The rest of the paper proceeds as follows. Section \ref{sec:existmeth} reviews existing analytic techniques for MRTs and ML methods in causal inference.  We propose a new inferential method in Section \ref{sec:newmethods}, which takes advantage of supervised learning methods to improve the efficiency of time-varying treatment effect estimation. In Section \ref{sec:algorithms}, we outline the inferential algorithms. Section \ref{sec:theoretical} and \ref{sec:efficiency} present the asymptotic theory as well as discuss the relative efficiency gain of the proposed methods. Section \ref{sec:extension} discusses the extension of the proposed methods to settings such as missing data, lagged effects, and binary outcomes. Section \ref{sec:sim} uses simulation studies to compare various estimators and standard errors. Section \ref{sec:casestudy} illustrates the improvement in efficiency using our methods proposed with a recent MRT: the Intern Health Study \citep{necamp2020}. The paper concludes with a brief discussion in Section \ref{sec:discussion}. All technical proofs are collected in the Supplementary Materials.
+
+\section{Preliminaries}
+\label{sec:existmeth}
+
+\subsection{Micro-Randomized Trials (MRT)}
+
+An MRT consists of a sequence of within-subject decision times $t=1,\ldots, T$ at which treatment options are randomly assigned~\citep{Liaoetal2015}.  Individual-level data can be summarized as~$\{ O_1, A_1, O_2, A_2, \ldots, O_T, A_T, O_{T+1} \}$
+where $t$ indexes a sequence of decision points, $O_t$ is the information collected between time $t-1$ and $t$, and $A_t$ is the treatment option provided at time $t$; here we consider binary treatment options, i.e.,~$A_t \in \{ 0, 1\}$.  In an MRT, $A_t$ is randomized with randomization probabilities that may depend on the complete observed history $H_t := \{ O_1, A_1, \ldots, A_{t-1}, O_t \}$, denoted $\bfp = \{ p_t (A_t | H_t) \}_{t=1}^T$. Treatment options are designed to impact a proximal response, denoted by $Y_{t+1}$, which is a function of the observed history and the latest treatment, i.e., $Y_{t+1}=y(H_t, A_t)$~\citep{dempsey2020}.
+% ; when $\Delta=1$, we set $Y_{t,1}=y(O_t, A_t, O_{t+1})$. using known  
+
+
+
+\subsection{Estimands and Inferential Methods: A Review}
+
+The class of estimands, referred to as ``causal excursion effects'', was developed to assess whether mobile health interventions influence the proximal health outcomes they were designed to impact~\citep{heron2010}. These time-varying effects are a function of the decision point~$t$ and a set of moderators~$S_t$ and marginalize over all other observed and unobserved variables \citep{dempsey2020, qian2020estimating}. We provide formal definitions using potential outcomes~\citep{Rubin, Robins}.
+
+Let~$Y_{t+1} (\bar a_{t-1})$ denote the potential outcome of the proximal response under treatment sequence~$\bar a_{t-1}$. Let~$O_t (\bar a_{t-1})$ denote the potential information collected between time~$t-1$ and $t$. Let $S_t (\bar a_{t-1})$ denote the potential outcome for a moderator of time-varying effects that is a deterministic function of the potential history up to time $t$, $H_t (\bar a_{t-1})$. We consider the setting in which the potential outcomes are i.i.d. over users according to a distribution $\mathcal{P}$, that is,
+% \begin{equation}
+% \label{eq:independent_trajectory}
+    $\left\{ O_{t} (\bar a_{t-1}) ,Y_{t+1} (\bar a_{t-1})\right\}_{t=1}^T \overset{\text{i.i.d}}{\sim} \mathcal{P}$.
+    % ~~ \forall j \in \{1,2,\dots, n\}.
+% \end{equation}
+The causal excursion effect estimand is defined as:
+\begin{equation}
+\label{eq:causalexcursion_po} 
+\beta_{\bfp}(t;s) = \E_{{\bfp}} \left [ Y_{t+1} \left(\bar A_{t-1}, A_t = 1 \right) - Y_{t+1} \left(\bar A_{t-1}, A_t = 0 \right) | S_t (\bar A_{t-1}) = s\right]. 
+\end{equation}
+Equation~\eqref{eq:causalexcursion_po} is defined with respect to a reference distribution $\bfp$, i.e., the joint distribution of treatments $\bar A_{t-1}:= \{A_1, A_2, \dots, A_{t-1}\}$. We follow common practice in observational mobile health studies where analyses such as GEEs \citep{liang1986} are conducted marginally over $\bfp$. To express the proximal response in terms of the observed data, we assume positivity, consistency, and sequential ignorability \citep{robins1994,robins1997}:
+\begin{assumption}
+\label{ass:po}\normalfont
+We assume consistency, positivity, and sequential ignorability:
+  \begin{itemize}
+  \item Consistency: For each $t \leq T$,
+    $\{Y_{t+1} (\bar{A}_{t} ), O_{t} (\bar A_{t-1}), A_{t} (\bar{A}_{t-1} )\}  = \{Y_{t+1}, O_{t}, A_{t}\}$, i.e., observed values equal the corresponding potential outcomes;
+  \item Positivity: if the joint density~$\{ A_t = a_t, H_t = h_t\}$ is greater
+    than zero, then~$P (A_t = a_t | H_t = h_t ) > 0$;
+  \item Sequential ignorability: For each~$t \leq T$, the potential outcomes 
+  \newline
+  $\{Y_{t+1}(\bar a_t), O_{t+1}(\bar a_t), A_{t+1}(\bar a_t), \dots, Y_{T+1}(\bar a_T)\}$ are independent of $A_{t}$ conditional on the observed history $H_t$.
+  \end{itemize}
+\end{assumption}
+
+\noindent Under Assumption~\ref{ass:po}, Equation \eqref{eq:causalexcursion_po} can be re-expressed in terms of observable data:
+\begin{equation}
+\label{eq:causalexursion}
+    \beta_{\bfp}(t;s)= \E \left[ \E_{{\bfp}} \left[  Y_{t+1} \mid A_t = 1, H_t \right] - \E_{{\bfp}} \left[ Y_{t+1} \mid A_t = 0, H_t \right] \mid S_t = s \right]. 
+\end{equation}
+
+To evaluate the causal excursion effect, we usually start with a working model assumption on the causal effect. Different choices of effect moderators can be used to address various scientific questions, and therefore, our interest lies in making inferences on the corresponding coefficients. 
+% pre-specified effect moderator 
+
+
+\begin{assumption}
+\label{ass:directeffect}
+The causal excursion effect takes a known linear form, i.e. $\beta_{{\bfp}} (t;s) = f_t(s)^\top \beta^\star$, where $f_t(s) \in \mathbb{R}^q$ is a feature vector composed of a $q$-dimensional summary of observed information depending only on state $s$ and decision point $t$. 
+\end{assumption}
+
+Correct causal effect specification, i.e., $\beta_{{\bf p}} (t;s) = f_t(s)^\top \beta^\star$ is not required. Instead, the working model can be interpreted as an $L_2$ projection of the true causal excursion effect onto the space spanned by a $q$-dimensional feature vector that only includes $t$ and $s$, denoted by $f_t(s)^\top \beta^\star$ \citep{dempsey2020, shi2022assessing}. Interpretation as a projection or as a correctly specified causal effect can be viewed as a bias-variance trade-off. The projection interpretation guarantee well-defined parameter interpretation in practice.
+
+
+Previous studies have commonly treat MRTs as a type of experimental studies with prespecified randomization schemes, which leads to the common adoption of the following assumption:
+\begin{assumption}
+\label{ass:p_correct}
+    The randomization probability $p_t(A_t|H_t)$ is known or correctly specified via a parametric model~$p_t(A_t | H_t; \theta)$ for $\theta \in \mathbb{R}^d$.
+\end{assumption}
+
+
+Based on all the assumptions outlined above, a consistent estimator $\hat\beta_n$ can be obtained by minimizing a weighted and centered least squares (WCLS) criterion \citep{boruvka2018}:
+\begin{align}
+\label{eq:wcls}
+     \P_n \Big[\sum_{t=1}^T W_{t} (Y_{t+1}- g_t(H_t)^\top \alpha - (A_{t} - \tilde p_t(1|S_t)) f_t(S_t)^\top \beta)^2 \Big],
+\end{align}
+where~$\mathbb{P}_n$ is an operator denoting the sample average, $W_t = \tilde p_t (A_t|S_t) / p_t (A_t| H_t)$ is a weight where the numerator is an arbitrary function with range $(0,1)$ that only depends on $S_t$, and $g_t(H_t) \in \mathbb{R}^p$ are $p$ control variables. Important to this paper, the linear term $g_t(H_t)^\top \alpha$ is a working model for $\E[W_t Y_{t+1} | H_t]$, which can be viewed as a nuisance function. A high-quality estimation of the nuisance function can help reduce variance and construct more powerful test statistics. See \citet{boruvka2018} for more details on the estimand formulation and the consistency, asymptotic normality, and robustness properties of this method.
+
+
+
+
+% \subsection{Machine Learning and Causal Effect Estimation}
+% \label{sec:mlreview}
+% % The second equation keeps track of confounding, namely the dependence of the treatment variable on controls. 
+
+% % This equation is not of interest per se but it is important for characterizing and removing regularization bias.
+
+% \cite{chernozhukov2018} provided a generic DML approach for obtaining valid inferential statements about focal parameters, using Neyman-orthogonal scores and cross-fitting, in settings where nuisance parameters are estimated using ML methods. 
+% As a motivating example, here we consider the following partially linear regression (PLR) model as in \cite{robinson1988}: 
+% \begin{align*}
+%     Y &=A \beta_0 +m_0(X)+U,  & \E[U |X,A]& =0, \\
+%     A &= p_0(X)+V, & \E[V |X]&=0.
+% \end{align*}
+% Here, $Y$ is the outcome variable, $A$ represents the treatment indicator, $X = (X_1,...,X_p)$ consists of baseline covariates, and $U$ and $V$ are noise variables. The parameter of interest is $\beta_0$, that is, the effect of the treatment.  
+% In many applications, the dimension of baseline covariates,~$dim(X)=p$, is large relative to the sample size $N$. To capture this, modern theoretical analyzes consider $p$ increasing with the sample size.  Traditional analyzes that limit the complexity of nuisance functions $g_0 = (m_0, p_0)$ will fail in these settings. \cite{chernozhukov2018} apply Neyman orthogonality and sample splitting to overcome the failures of traditional methods. Suppose, for clarity, that we randomly split the sample into two parts: a main part of size $n$, with observation numbers indexed by $i \in \mathcal{I}$, and an auxiliary part of size $N-n$, with observations indexed by $i \in \mathcal{I}^\complement$. Let $\hat g_0$ be the estimator of the nuisance parameter $g_0$, which is obtained using the auxiliary sample, and the estimator of $\beta_0$ is obtained using the main sample and satisfying:
+% \begin{equation*}
+%     \frac{1}{n} \sum_{i \in \mathcal{I}} \psi(W;\hat\beta_0,\hat g_0) = 0,
+% \end{equation*}
+% where $\psi$ is an orthogonalized or debiased score function, i.e., it satisfies the property that the Gateaux derivative operator with respect to $g$ vanishes when evaluated at the true parameter values:
+% \begin{equation}
+% \label{eq:neyman_ortho}
+%     \partial_{g} \E \left[\psi(W;\beta_0,g_0) \right](g-g_0) =0.
+% \end{equation}
+
+% Using moment conditions that satisfy Equation (\ref{eq:neyman_ortho}) to construct estimators and inference procedures that are robust to mistakes in nuisance parameters has a long history in statistics. We refer to property (\ref{eq:neyman_ortho}) as \emph{Neyman orthogonality} and to $\psi$ as \emph{Neyman orthogonal score function} due to the fundamental contributions in \cite{neyman1979}, where this notion was introduced. The score functions $\psi$ are not sensitive to biased estimation of $g_0$ in the sense that (\ref{eq:neyman_ortho}) holds. Neyman orthogonality and sample splitting are the main tools for establishing good behavior of an estimator for $\beta_0$.
+
+% % \section{Contributions}
+% % \label{sec:maincontributions}
+
+
+
+
+
+\section{A Supervised Learning Algorithm Agnostic Approach to Moderation Analysis}
+\label{sec:newmethods}
+
+
+% Recall MRT in WCLS. nuisance functions g(H_t)\alpha
+% unlike the PLR, which starts from a model-based perspective, we start from the perspective of a targeted estimand, and propose a set of estimating equations to directly estimate the quantity of interest. 
+% not specifying a data generating model for Y_{t+1}
+
+
+% In contrast to the PLR approach discussed in Section \ref{sec:mlreview}, which relies on model-based formulation and a single parameter of interest~$\theta$ \citep{vansteelandt2022assumption}, we start from an estimand given by~\eqref{eq:causalexursion} and only consider a parametric model for the causal excursion effect, i.e.,~$\beta(t;s) = f_t (S_t)^\top \beta^\star$ for $\beta^\star \in \mathbb{R}^q$ \citep{boruvka2018}. 
+
+% Under Assumption \ref{ass:po}, \ref{ass:directeffect} and \ref{ass:p_correct}, t
+
+The WCLS criterion presented in display \eqref{eq:wcls} provides a set of estimating equations used to make inferences about the causal parameter $\beta^\star$. 
+This approach suggests that the nuisance parameter can be expressed as a sequence of expectations $\mathbf{g} = \{ g_t(H_t) = \E[W_t Y_{t+1} | H_t]\}_{t=1}^T$, with a population value of $\mathbf{g}^\star$. To estimate these quantities, the WCLS criterion only considers linear working models $\{g_t(H_t)^\top \alpha\}_{t=1}^T$. 
+
+However, the construction of linear working models can pose a significant challenge, as researchers must prespecify features from the high-dimensional observed history~$H_t$, which is a non-trivial task. Therefore, we seek to increase the flexibility in modeling nuisance functions.
+Recognizing that the nuisance function $\mathbf{g}$ and the causal parameter $\beta$ satisfy the Neyman orthogonality in estimating equation \eqref{eq:wcls}, we reformulate it into a more general form, which eliminates the modeling assumptions on $g_t (H_t)$ and allows its dimensions to grow with the sample size.
+Based on this, we propose the following \emph{R-WCLS criterion}, which minimizes:
+\begin{equation}
+% \label{eq:psi_neyman}
+\label{eq:r-wcls}
+   \P_n \Big[\sum_{t=1}^T W_t\big(Y_{t+1} - g_t(H_t) -(A_t - \tilde p_t(1|S_t))  f_t (S_t)^\top \beta\big)^2\Big].
+\end{equation} 
+ % constructed from the WCLS criteria~\eqref{eq:wcls}
+ % Here, we assume that $\beta^\star$ satisfies the moment conditions: $\E[\psi(\beta^\star; \mathbf{g}^\star)] =0$, where $\psi(\beta;\mathbf{g})$ is the estimating equation for~$\beta$: 
+
+% Intuitively, Neyman orthogonality implies that the moment conditions used to identify $\beta^\star$ are insensitive to the nuisance parameter estimates, allowing us to directly plug in estimates of $\mathbf{g}^\star$ while still obtaining high-quality estimation for $\beta^\star$. 
+
+
+We can recover WCLS by replacing $g_t(H_t)$ with a linear working model with fixed dimension, i.e., $g(H_t)^\top \alpha$ for $\alpha \in \mathbb{R}^p$. Here is the asymptotic property of the proposed estimator:
+
+\begin{theorem}[Asymptotic property of the R-WCLS estimator]
+\label{thm:asymptotics_r}
+% Assuming the randomization probability $p_t(A_t|H_t)$ is known or correctly specified via parametric model~$p_t(A_t | H_t; \theta)$ for $\theta \in \mathbb{R}^d$, and given 
+Under Assumptions \ref{ass:po}, \ref{ass:directeffect}, and \ref{ass:p_correct}, given invertibility and moment conditions, the estimator $\hat\beta^{(R)}_n$ minimizes \eqref{eq:r-wcls} is consistent and asymptotically normal: $\sqrt{n}(\hat\beta^{(R)}_n - \beta^\star) \rightarrow \mathcal{N}(0,\Sigma_R)$, where $\Sigma_R$ is defined in Appendix \ref{app:r-wcls}. 
+\end{theorem}
+
+
+
+
+For implementation, let~$g_t(H_t,A_t)$ denote a working model for $\E[Y_{t+1} | H_t, A_t]$. As an example, we can leverage supervised learning algorithms to train the nuisance functions $\hat g_t(H_t,A_t)$ with cross-fitting, then use the property: $\hat g_t(H_t) =  \tilde p_t (1 | S_t) \hat g_t (H_t,1) + (1-\tilde p_t (1 | S_t)) \hat g_t (H_t,0)$ to construct an estimate $\mathbf{\hat g} = \{\hat g_t(H_t)\}_{t=1}^T$.   Cross-fitting plays a pivotal role here since it retains the estimator's full-sample efficiency and facilitates informative error analysis. 
+Motivated by the semiparametric efficient influence function \citep{robins1994}, 
+% we recognize that there is potential to build on Equation \eqref{eq:r-wcls} and further improve efficiency. 
+we extend the R-WCLS criterion to a more efficient version with additional details provided in Appendix \ref{app:ar-wcls}.
+
+
+
+A key feature of the R-WCLS criterion is its ability to learn nuisance conditional expectations $\mathbf{g}$ without prespecifying features to build a parametric working model. The advantage of ML orthogonalization is that it can estimate more complicated functions with input of high-dimensional data. It can learn interactions and nonlinearities in a way that it is hard to encode into a linear working model. Furthermore, some ML algorithms, especially those based on decision trees, are more flexible and easier to implement compared to linear regression. For more detailed discussion on the implementation algorithm, improved efficiency, and its connection with other meta-learners, please refer to Appendix \ref{app:R-WCLS} and \ref{app:ar-wcls}.
+
+
+
+
+% These algorithms can readily handle categorical data, outliers, and even missing data, factors that would require special attention when employing linear models. 
+
+
+% In particular, the R-WCLS method recognizes that the conditional expectation can be re-written as $\tilde p_t (1 | S_t) \E[Y_{t+1} | H_t, A_t = 1] + (1-\tilde p_t (1 | S_t)) \E[ Y_{t+1} | H_t, A_t = 0]$, thus we here employs two separate working models for each $\E[Y_{t+1}|H_t,a]$, $a \in \{0,1\}$.
+
+
+
+\subsection{A Doubly-Robust Alternative}
+% that the randomization probability $p_t(A_t|H_t)$ is known or correctly specified.
+
+The previous discussion relies on Assumption \ref{ass:p_correct} to be true. In many MRTs, it may not be possible to correctly implement or collect the desired randomization probabilities, leading to unknown randomization probabilities or uncertainty in their recorded values. In such cases, the R-WCLS criterion in \eqref{eq:r-wcls} can only provide consistent estimates of $\beta^\star$ if the outcome regression model for $\E[Y_{t+1} | H_t, A_t]$ has been correctly specified.
+% \begin{equation*}
+%     \E[Y_{t+1} | H_t, A_t] = \left( \tilde p_t (1 | S_t) g_t^\star (H_t,1) + (1-\tilde p_t (1 | S_t)) g_t^\star (H_t,0)  \right)+ (A_t - \tilde p_t (1 | S_t)) ) f_t (S_t)^\top \beta^\star.
+% \end{equation*}  $g^\star_t(H_t, 1) - g^\star_t(H_t,0) = f_t(S_t)^\top \beta^\star$, where 
+This implies that the fully conditional treatment effect depends only on the specified moderators $S_t$ and the linear model $f_t(S_t)^\top \beta$ is correctly specified. However, in practice, $S_t$ is often a subset of the potential moderators, so this assumption is not expected to hold. Therefore, an estimation procedure that does not rely on a correct model specification will be preferred. In this section, we present an alternative, doubly robust estimator.
+We first define the following estimating equation:
+\begin{equation}
+\label{eq:estimating-eq-psi}
+    \psi_t(\beta; A_t, H_t) = \tilde \sigma^2_t(S_t) \Big(\frac{W_t \big(A_t - \tilde p_t (1|S_t)\big)\big(Y_{t+1}- g_t(H_t,A_t)\big)}{\tilde \sigma^2_t(S_t)} + \beta (t; H_t) - f_t(S_t)^\top \beta\Big) f_t(S_t),
+\end{equation}
+where $\beta (t; H_t) \coloneqq g_t(H_t,1) - g_t(H_t,0) $ is the causal excursion effect under the fully observed history $H_t$, and $\tilde \sigma^2_t(S_t) \coloneqq \tilde p_t (1|S_t) (1- \tilde p_t(1 |S_t)) $. Then, the proposed Doubly-Robust Weighted and Centered Least Square \emph{(DR-WCLS)} criterion is given by: 
+\begin{align}
+\label{eq:drwcls}
+     \mathbb{P}_n \Big[\sum_{t=1}^T \psi_t(\beta; A_t, H_t) \Big] = 0 
+\end{align}
+% \begin{equation}
+%     \mathbb{P}_n \left[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \left(\frac{W_t (A_t - \tilde p_t (1|S_t))(Y_{t+1}- g_t(H_t,A_t))}{\tilde \sigma^2_t(S_t)} + \beta (t; H_t) - f_t(S_t)^\top \beta\right) f_t(S_t) \right]  =0,
+% \end{equation}
+
+Theorem \ref{thm:asymptotics_dr} below shows that the estimator $\hat\beta^{(DR)}_n$ obtained from solving \eqref{eq:drwcls} is doubly robust, that is, \eqref{eq:drwcls} will produce a consistent estimator of~$\beta^\star$ if \emph{either} the randomization probability $p_t(A_t|H_t)$ \emph{or} the conditional expectation $g_t(H_t,A_t)$ is correctly specified.
+
+
+
+\begin{remark}[Connection to the DR-learner]
+The general DR-learner approach was first proposed by~\cite{van2006targeted}. In later research, the DR-learner, a two-stage doubly robust estimator with a single treatment $A$, a fully observed set of confounders $X$, and an outcome $Y$, was proposed \citep{kennedy2020optimal}.  Beyond our extension to the time-varying setting, the main difference of DR-WCLS compared to the existing variants of the DR-learner is that the causal excursion effect is essentially a marginal effect, while the DR-learner estimates a fully conditional causal effect. Therefore, in Equation \eqref{eq:drwcls}, terms such as weight $W_t$, treatment centering probability $\tilde p_t(1|S_t)$, and marginal effect projection weight $\tilde \sigma^2_t (S_t)$ all depend on the moderators (see~\cite{dempsey2020} for a detailed discussion of projection weight). 
+\end{remark}
+
+
+
+\subsection{Algorithm}
+\label{sec:algorithms}
+
+% This section presents the inferential algorithms for the DR-WCLS criterion.
+
+The DR-WCLS algorithm exploits the structure of \eqref{eq:drwcls} to characterize the problem as a two-stage weighted regression estimation that regresses the estimated \emph{pseudo-outcomes} on a feature vector. Cross-fitting is employed to obtain asymptotic theories and convergence results that are agnostic of the supervised learning algorithm used for the estimation of the nuisance parameters, avoiding the Donsker conditions that were prevalent in the classic semiparametric inference literature. 
+
+% Sample splitting  only requires a root-mean-squared-error (RMSE) guarantee of the estimate gˆ of op(n−1/4).
+\textbf{Step I}: Let $K$ be a fixed integer. Form a $K$-fold random partition of $\{1,2,\dots,n\}$ by dividing it to equal parts, each of size $n/k$, assuming $n$ is a multiple of $k$. From each set $I_k$, let $I_k^\complement$ denote the observation indices that are not in $I_k$.
+
+\textbf{Step II}: Learn the appropriate working models for each fold $I_k$ using the individuals in $I_k^\complement$.  Let~$\hat g_t^{(k)} (H_t, A_t)$, $\hat p_t^{(k)} (1 | H_t)$, and $\hat{\tilde p}_t^{(k)} (1 | S_t)$ denote the estimates for~$\E[Y_{t+1} | H_t, A_t]$, $\E[A_t | H_t]$, and $\E[A_t | S_t]$, respectively, that is, estimates of the nuisance parameters in the $k$th fold.  Note that when randomization probabilities are known, $\hat p_t(A_t | H_t)$ is set equal to $p_t (A_t | H_t)$.
+
+\textbf{Step III}: Construct the pseudo-outcomes and perform weighted regression estimation: For an individual $j$ at time $t$, define the pseudo-outcome for $j \in I_k$:
+    $$
+    \tilde Y^{(DR)}_{t+1,j} := \frac{\hat W^{(k)}_{t,j} (A_{t,j} - \hat{\tilde p}^{(k)}_t (1|S_{t,j})) (Y_{t+1,j} - \hat g_t^{(k)} (H_{t,j}, A_{t,j}))}{\hat{\tilde p}^{(k)}_t (1|S_{t,j}) (1-\hat{\tilde p}^{(k)}_t (1|S_{t,j}))} + \left( \hat g_t^{(k)} (H_{t,j}, 1) - \hat g_t^{(k)} (H_{t,j}, 0)\right).
+    $$
+    Then regress~$\tilde Y^{(DR)}_{t+1}$ on $f_t(S_t)^\top \beta$ with weights $\hat{\tilde p}^{(k)}_t (1|S_t) (1-\hat{\tilde p}^{(k)}_t (1|S_t))$ to obtain $\hat\beta_n^{(DR)}$.
+
+
+
+\begin{remark}
+ % is no longer an average of i.i.d. random variables
+Sample splitting
+% estimated nuisance functions are correlated, introducing
+avoids introducing spurious correlation in Step III. Typical approaches would constrain the function $g(\cdot)$ in Step II to belong to a function class with relatively simple statistical complexity, typically referred to as a Donsker function class. Then the Step III estimate is $\sqrt{n}$-consistent and asymptotically normal. \cite{chen2022debiased} shows that neither the sample splitting nor Donsker property is required if the estimate $\hat g(\cdot)$ satisfies leave-one-out stability properties and the moment function satisfies the weak mean-squared-continuity property of \cite{chernozhukov2021simple}. This allows for sample reuse, which can benefit moderately sized sample regimes. Here we aim to stay agnostic about the choice of $g(\cdot)$, but we consider extensions that do not require sample splitting as important future work. 
+\end{remark}
+
+
+
+% \begin{remark}
+% To apply K-fold cross-validation, we need to assume that individual trajectories are independent, as described in \eqref{eq:independent_trajectory}, and that an individual's treatment randomization probability depends solely on their own observed history. 
+% However, new sampling algorithms such as those described by \citet{zhang2022statistical} enable adaptive learning of treatment policies by pooling data across users, which may lead to faster learning. Yet, pooling data introduces dependence between user trajectories, making the K-fold cross-validation approach no longer useful. Therefore, the algorithm we previously outlined cannot be applied in this scenario, and we consider this an important question for future research.
+
+% % When the treatment randomization policy is learned adaptively by partial pooling across users, the K-fold random partition of $n$ individuals becomes invalid. An alternative solution is to use a group-wise cross-validation strategy where users are partitioned into K groups based on their clusters. This approach may have a larger variance in the cross-validation estimate since the validation sets will be smaller and noisier. Nevertheless, it can still provide a useful estimate of model performance and be a good alternative to K-fold cross-validation in the presence of partial pooling data.
+
+% \end{remark}
+
+
+
+
+\section{The Asymptotic Theory}
+
+In this section, we provide a bidirectional asymptotic analysis of the proposed estimator as either the sample size or the time horizon goes towards infinity. Furthermore, we conduct a comparison of estimation efficiency between the existing WCLS estimator and the proposed DR-WCLS estimator.
+
+% Therefore, the DR-WCLS estimator is especially valuable for safeguarding against model misspecification. The asymptotic properties of the DR-WCLS estimator are as follows:
+
+\subsection{Main Asymptotic Properties}
+\label{sec:theoretical}
+
+In this section, we demonstrate the asymptotic theory for the DR-WCLS estimator obtained using the algorithm described in Section \ref{sec:algorithms}. Define $\boldsymbol{\eta}_t(H_t, A_t) = (g(H_t, A_t), p_t(A_t|H_t))$ and denote the $l_{2}$ norm as $\left\Vert X \right\Vert := (X^\top X)^{1/2}$. To guarantee a consistent estimation of the causal parameter, we require the following assumption.
+\begin{assumption}
+\label{ass:nuisance-op1}
+The data-adaptive plug-ins $ \boldsymbol{\hat\eta}_t$ consistently estimate the true nuisance function $\boldsymbol{\eta}_t$, that is: 
+\begin{equation}
+    \P_n \Big[\sum_{t=1}^T \sum_{a \in \{0,1 \}}\Vert \boldsymbol{\hat\eta}_t(H_t, a_t) - \boldsymbol{\eta}_t(H_t, a_t) \Vert^2\Big] = o_p(1),
+\end{equation}
+\end{assumption}
+% Assumption \ref{ass:nuisance-op1} is derived from the discussion in Theorem \ref{thm:asymptotics_dr}, where we require the error term to converge at a rate of $o_p(n^{-1/2})$. This assumption, in conjunction with Assumption \ref{ass:p_correct}, ensures the consistency of the DR-WCLS estimator.
+
+\begin{theorem}[Asymptotic property of DR-WCLS estimator]
+\label{thm:asymptotics_dr}
+Assume $T$ and $K$ are both finite and fixed, and $\hat p_t(A_t|H_t)$ is bounded away from 0 and 1. Under Assumption \ref{ass:po}, \ref{ass:directeffect} and \ref{ass:nuisance-op1}, given invertibility and moment conditions, as $n \rightarrow \infty$, the estimator $\hat\beta^{(DR)}_n$ that solves \eqref{eq:drwcls} is subject to an error term which (up to a multiplicative constant) is bounded above by:
+    \begin{equation}
+    \mathbf{\hat B} = \P_n \Big[\sum_{t=1}^T \sum_{a \in \{0,1 \}}\left\Vert \hat p_t(A_t = 1|H_t)-p_t(A_t = 1|H_t)\right\Vert \left\Vert \hat g_t(H_t,a)- g_t(H_t,a)\right\Vert \Big],
+\end{equation}
+If $\mathbf{\hat B} =  o_p(n^{-1/2})$, then $\hat\beta^{(DR)}_n$ is consistent and asymptotically normal such that $\sqrt{n}(\hat\beta^{(DR)}_n - \beta^\star) \rightarrow \mathcal{N}(0,\Sigma_{DR})$, where $\Sigma_{DR}$ is defined in Appendix \ref{app:dr-wlcs}.  In particular, with the algorithm outlined in Section \ref{sec:algorithms}, $\Sigma_{DR}$ can be consistently estimated by
+ \begin{equation}
+ \label{eq:asymptotic_var}
+     \Big[ \frac{1}{K} \sum_{k=1}^K \mathbb{P}_{n,k} \big \{ \dot m (\hat \beta, \hat \eta_k)  \big \} \Big]^{-1} \times 
+\Big[ \frac{1}{K} \sum_{k=1}^K \mathbb{P}_{n,k} \big \{ m (\hat \beta, \hat \eta_k) m (\hat \beta, \hat \eta_k)^\top \big \} \Big] \times
+\Big[ \frac{1}{K} \sum_{k=1}^K \mathbb{P}_{n,k} \big\{  \dot m (\hat \beta, \hat \eta_k) \big \} \Big]^{-1},
+ \end{equation}
+ where $m (\hat \beta, \hat \eta_k) = \sum_{t=1}^T \psi_t(\hat\beta, \hat \eta_k;H_t, A_t)$ and $\dot m (\hat \beta, \hat \eta_k)  = \frac{\partial m (\beta, \hat \eta_k)}{\partial \beta} \Big|_{\beta = \hat\beta}$.
+\end{theorem}
+% since it is consistent when \emph{either} the randomization probability \emph{or} the conditional expectation is correctly specified.
+It follows that $\hat\beta^{(DR)}_n$ is doubly robust, that is, if either of the nuisance function estimates converges to its true value at a rate of $o_p(n^{-1/2})$, the error term $\mathbf{\hat B}$ will become asymptotically negligible.
+Importantly, the model-agnostic error bound applies to arbitrary first-stage estimators. The bound $\mathbf{\hat B}$ on the DR-WCLS estimator error shows that it can only deviate from $\beta^\star$ by at most a (smoothed) product of errors in the estimation of treatment propensities and conditional expectation of outcomes, thus allowing faster rates for estimating the causal effect even when the nuisance estimates converge at slower rates. For detailed proofs of Theorem \ref{thm:asymptotics_dr}, please refer to Appendix \ref{app:dr-wlcs}. 
+
+
+\begin{remark}
+A variety of flexible options for nuisance estimates are available to attain the convergence rate of $o_p(n^{-1/2})$. For example, if $\left\Vert p_t(1|H_t)-\hat p_t(1|H_t)\right\Vert = o_p(n^{-1/4})$ and $\left\Vert g_t(H_t,a)-\hat g_t(H_t,a)\right\Vert= o_p(n^{-1/4})$, then the  product term is $o_p(n^{-1/2})$ and is thus asymptotically negligible. This occurs when both $\hat g(H_t,a)$ and $\hat p_t(a|H_t)$ are based on correctly specified parametric models, but also achievable for many ML methods under structured assumptions on the nuisance parameters, for example, regularized estimators such as the Lasso and random forest \citep{chernozhukov2018,athey2016efficient}. It is worth noting that, in this setting, completely nonparametric estimators are usually not an option as they tend to converge at rates slower than $n^{-1/4}$ unless there are strong smoothness or sparsity assumptions in place \citep{kennedy2016semiparametric}.
+\end{remark}
+
+
+\subsection{Estimation Efficiency Comparison}
+\label{sec:efficiency}
+
+% semi-para efficiency (done something), you can only show this for fully conditional
+% The proposed WCLS is motivated by the semi-parametric efficiency theory. 
+
+Previous research \citep{qian2020estimating,shi2022assessing} has demonstrated that a locally efficient, semiparametric estimator for the fully conditional causal effect (i.e., $S_t = H_t$) can be derived based on semiparametric efficiency theory \citep{robins1994,newey1990semiparametric,Tsiatis2007}. These findings motivate the development of the methods described above.
+In this section, we investigate the relative efficiency with a focus on the situation in which the moderator of interest is a subset of the complete observed history $S_t \subset H_t$.
+% between the proposed estimators and WCLS, 
+
+The term ``more efficient'' here means that one method achieves a lower asymptotic variance than another method for any linear combination of the causal parameter estimates, that is, the asymptotic variance of $c^\top \hat \beta$ is smaller for any $c \in \mathbb{R}^q$.  This is equivalent to the difference between the asymptotic variance matrices being negative semidefinite. We compare the estimation efficiency of the meta-learning estimators proposed with that of the existing WCLS method. 
+
+
+% which assumes that the randomization probability $p_t(A_t|H_t)$ is known or correctly specified, 
+\begin{theorem}[Efficiency improvement of the DR-WCLS estimator]
+\label{thm:efficiency}
+Under Assumptions \ref{ass:po}, \ref{ass:directeffect}, \ref{ass:p_correct} and \ref{ass:nuisance-op1}, and given invertibility and moment conditions, the DR-WCLS estimator is guaranteed to be at least as efficient as the R-WCLS and the WCLS estimator.
+\end{theorem}
+
+% To demonstrate efficiency gain, we need to assume conditional independence since we estimate the causal excursion effect over time.
+ 
+Theorem \ref{thm:efficiency} indicates further asymptotic efficiency gains by employing our proposed doubly robust alternative.
+% , additionally, its robustness to misspecification, in our opinion, further supports its appeal. 
+\cite{bang2005doubly} do comment that doubly-robust estimators (i.e., DR-WCLS) may be less efficient in finite samples than the inverse probability of treatment weighting (IPTW) estimators (i.e., WCLS) under extremely strong model misspecification. In the current context, if $\hat p(1|H_t)$ is based on a correctly specified parametric model so that $\left\Vert p_t(1|H_t)-\hat p_t(1|H_t)\right\Vert = O_p(n^{-1/2})$, then $\hat g_t(H_t,a_t)$ needs only to be consistent, that is, $\left\Vert g_t(H_t,a_t)-\hat g_t(H_t,a_t)\right\Vert= o_p(1)$ for the DR-WCLS estimator to be least asymptotically as efficient as the WCLS estimator. Our model-agnostic approach reduces the risk of severe model misspecification. The detailed proof is provided in Appendix \ref{app:dif_rndr}.
+
+% The first comparison illustrates the asymptotic efficiency gain achieved when integrating supervised learning techniques into the semi-parametric inference of time-varying moderation effects. 
+ % if $p_t(A_t|H_t)$ is known or correctly specified, but 
+
+
+% The second result 
+
+
+
+
+
+
+\subsection{Time Dimension Asymptotic Properties}
+
+In cases where MRTs have a relatively larger time horizon $T$ compared to the sample size $n$, applying a small sample correction in robust variance estimation proves effective in ensuring the robust performance of the estimator (when $n \approx 40$). In such scenarios, the previous algorithm and its asymptotic properties remain applicable. However, in certain extreme cases where the sample size $n$ is quite small and we are interested in ``individual time-averaged effects'', we consider an analogous asymptotic behavior of the estimated causal parameter when $n$ is fixed and $T$ approaches infinity. In this case, the DR-WCLS criterion can be reformulated as follows: 
+\begin{equation}
+\label{app:eq:bidirectional_asymp}
+    \P_n \Big[\frac{1}{T} \sum_{t=1}^T \psi_t(\beta,H_{t},A_{t})\Big] = 0.
+\end{equation}% Recall the definition of $\psi_t$ in Equation \ref{eq:estimating-eq-psi}. 
+
+In contrast to the previous estimation equation described in Equation \eqref{eq:drwcls}, Equation \eqref{app:eq:bidirectional_asymp} calculates the average over the time horizon. Thus, we introduce a time-average norm and denote $\Vert X_t \Vert_T = \big(\frac{1}{T}\sum_{t=1}^T X_t^\top X_t \big)^{1/2}$. To establish the asymptotic behavior of the estimated causal parameter $\hat\beta^{(DR)}$, we first introduce the following assumptions. 
+\begin{assumption}
+\label{ass:T-infinity}
+ When $T$ approaches infinity, we require the following conditions to hold:
+    \begin{enumerate}
+    \item There exists $\beta^\star$, such that $\lim_{T \rightarrow \infty}\frac{1}{T}  \sum_{t=1}^T \E[\psi_t(\beta^\star ;H_{t},A_t)] =0$.
+    \item The second stage residuals $\xi_t \coloneqq \tilde Y^{(DR)}_{t+1} - f_t(S_t)^\top \beta^\star$ has a bounded conditional fourth moment, that is, $\E[\xi^{4}_t | H_t, A_t ]$ is bounded almost surely by some constant $c_1 >0$ for $\forall t$.
+    \item The $l_2$ norm of the causal effect moderator $\left\Vert f_t(S_t) \right\Vert$, where $f_t(S_t) \in \mathbb{R}^q$,  is bounded almost surely by some constant $c_2 >0$ for $\forall t$.
+    % \item Define $\dot \psi_{t}(\beta;H_{t},A_t)  = \partial \psi_{t}(\beta;H_{t},A_t )/\partial \beta$, then $\E[\dot \psi_{t}(\beta;H_{t},A_t)]$ is bounded almost surely for $\forall t$ by some constant $c_2$.
+        \item The time-average norm of the nuisance function estimates satisfy $\Vert \boldsymbol{\hat\eta}_t - \boldsymbol{\eta}_t \Vert_T^2 = o_p(1)$
+        and
+        \begin{equation}
+            \sum_{a \in \{0,1\}}\left\Vert \hat p_t(a|H_t)- p_t(a|H_t)\right\Vert_T \left\Vert \hat g_t(H_t,a)- g_t(H_t,a)\right\Vert_T = o_p(T^{-1/2}).
+        \end{equation}
+    % \item $ \lim_{T \rightarrow \infty}\frac{1}{T}  \sum_{t=1}^T \text{Var} \big[ \psi_{t}(\beta; H_{t},A_t)|H_t, A_t\big] \rightarrow \Gamma_{\beta}$, where $\Gamma_{\beta}$ is a constant positive definite matrix.
+    \end{enumerate}
+\end{assumption}
+The first assumption is the identifiability condition, which is assumed to ensure the consistency of the estimator $\hat\beta^{(DR)}$. 
+The second assumption is commonly adopted to prevent residuals from being too heavy-tailed, which safeguards the asymptotic normality of $\hat\beta^{(DR)}$. Here, we explicitly set a bounded fourth moment for residuals, ensuring robust statistical inference. This assumption is much weaker than requiring the outcome to be bounded in Euclidean norm, as seen in \cite{yu2023multiplicative}. The third assumption requires the causal effect moderators to be bounded, preventing the estimated causal excursion effect from diverging.
+The fourth assumption outlines the necessary convergence rates for the estimators of the nuisance functions. The first part ensures the consistency of $\hat\beta^{(DR)}$, while the second part is essential for deriving its asymptotic distribution. This condition is commonly employed in the causal inference literature to establish the asymptotic distribution of doubly robust estimators when nuisance functions are estimated, either parametrically or nonparametrically, with appropriate rates. 
+
+Then we obtain the following theorem on the asymptotic property of the proposed DR-WCLS estimator when the time horizon goes to infinity. A detailed proof can be found in Appendix \ref{app:T-infinity}.
+\begin{theorem}
+\label{thm:T-infinity}
+Assume that $n$ is finite and fixed and $\hat p_t(A_t|H_t)$ is bounded away from 0 and 1. Under Assumptions \ref{ass:po}, \ref{ass:directeffect} and \ref{ass:T-infinity}, given invertibility and moment conditions, as $T \rightarrow \infty$, the estimator $\hat\beta$ that solves Equation \eqref{app:eq:bidirectional_asymp} is consistent and asymptotically normal such that $\sqrt{T}(\hat\beta^{(DR)} - \beta^\star)\rightarrow \mathcal{N}(0,B_{\beta}^{-1}\Gamma_{\beta} B_{\beta}^{-1})$, where $B_{\beta}$ and $\Gamma_{\beta}$ are defined in Appendix \ref{app:T-infinity}.
+\end{theorem}
+
+
+For practical implementation, a straightforward approach to train the nuisance function is to use only the historical data $H_t$ available at each time point. 
+However, this method can result in poor estimates for early time points because of the limited size of the training set.
+Sample splitting, on the other hand, is complicated by temporal dependence \citep{gilbert2021causal}, making it challenging to construct independent training and testing sets as done in Section \ref{sec:algorithms}. To address this, we need additional assumptions for time-wise sample splitting.
+
+One key assumption is local dependence, meaning that observations sufficiently distant in the future have little to no impact on the current outcome. This allows us to train the nuisance functions, e.g., $\hat g_t(H_t, A_t)$, using both historical and distant future data without introducing bias. We elaborate on this assumption in Appendix \ref{app:time-samplesplit} and present two time-wise sample split procedures.
+
+% alternative methods such as the $h$-block method or its variants proposed by \cite{burman1994cross} and \cite{racine2000consistent} can be applied. These methods involve inserting a block of length $h$ ($h \geq r$ as in Assumption \ref{ass:time-split}) between the training and test sets to approximate independence. 
+
+ 
+
+
+
+
+\section{Extensions}
+\label{sec:extension}
+
+
+\subsection{Missing Data}
+
+In mHealth studies, it is common for both the proximal outcome~$Y_{t+1}$ and elements of the history~$H_t$ to be missing.  In the case study of a 6-month MRT on medical interns presented in Section~\ref{sec:casestudy}, for example, the proximal outcomes are self-reported mood score and step count. Self-reports are often missing due to non-response, while step count can be missing due to individuals not wearing the wrist sensors. Previous approaches are not equipped to address missing data in the context of MRTs and require complete observation data for their application  \citep{boruvka2018, dempsey2020, qian2020estimating}. Here, we extend the DR-WCLS criterion to be robust to missing data. 
+ 
+% do \emph{not} consider missingness in the moderator set~$\{S_t\}_{t=1}^T$ and 
+
+Specifically, we focus on two types of missing data: one is in the outcome $\{Y_{t+1}\}_{t=1}^T$, and the other is in the observed history $H_{t}$ used in the supervised learning algorithm, but excludes the moderator set $\{S_t\}_{t=1}^T$, which is assumed to be completely observed. Let $R_{t}$ be the binary indicator of whether the proximal outcome $Y_{t+1}$ is observed ($R_t = 1$) or not ($R_t = 0$) at the decision time $t$, and $R_t (\bar a_t)$ denotes the potential observation status.  Clearly, missingness is a post-treatment variable and therefore we require additional assumptions:
+% , and this important future work. 
+% We can use our method to allow for ML methods for DR on missing outcomes which is common in IHS!!!
+
+\begin{assumption}\normalfont
+\label{ass:md_drwcls}
+We assume consistency, missing at random, and positivity:
+\begin{itemize}
+ \item Consistency: For each $t \leq T$,
+    $R_t (\bar A_t) = R_t$, i.e., the observed missing data indicator is equal to the corresponding potential outcome observation status; 
+ \item Missing at random: For each $t \le T$, $R_t(\bar a_{t})$ is independent of $A_t$ conditional on the observed history $H_t$;
+ \item Positivity: if the joint density $\{R_t = r_t, H_t = h_t, A_t = a_t\}$ is greater than zero, then $p(R_t=1|H_t,A_t) = p(R_t|H_t) > 0$.
+        % \item $g_t(H_t,A_t)$, the expected outcome under MAR outcome is correctly specified.  
+\end{itemize}
+\end{assumption}
+
+Under Assumption \ref{ass:md_drwcls}, we can derive a doubly robust extension for missing data by modifying the DR-WCLS criterion as follows:
+\begin{equation}
+\label{eq:md_drwcls}
+\begin{split}
+       \mathbb{P}_n \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \Big(
+       &\frac{{\bf 1}(R_t = 1)}{p (R_t | H_t)} \frac{W_t (A_t - \tilde p_t (1|S_t))\big(Y_{t+1}- g_t(H_t,A_t)\big)}{\tilde \sigma^2_t(S_t)} +\beta (t; H_t) - f_t(S_t)^\top \beta\Big) f_t \Big]  =0.
+       \end{split}
+\end{equation}
+Equation~\eqref{eq:md_drwcls} builds on Equation \eqref{eq:drwcls} by multiplying the first term with the inverse probability of missing data.  
+As the data-missing mechanism is also a complex nuisance function, it can be considered part of the meta-learning algorithm. Redefine $\boldsymbol{\eta}_t(H_t, A_t) = (g(H_t, A_t), p(R_t,A_t|H_t))$. The $\hat \beta^{M}_n$ obtained by solving Equation \eqref{eq:md_drwcls} has the following asymptotic property as $n$ approaches infinity. See Appendix \ref{app:md_drwcls} for the proofs and the time-dimension asymptotic property.
+
+% \begin{corollary}(Asymptotic property for DR-WCLS estimator with missing data)
+% \label{cor:dr_wcls}
+% Under Assumption \ref{ass:md_drwcls}, the estimator $\hat\beta_n$ that solves Equation \eqref{eq:md_drwcls} is doubly robust. Further, if the nuisance estimators satisfy $||p_t(a,R_t|H_t)-\hat p_t(a,R_t|H_t)||~||g(H_t,a)-\hat g(H_t,a)||= o_p(n^{-1/2})$, $\hat\beta_n$ is consistent and asymptotically normal.
+% \end{corollary}
+
+\begin{corollary}(Asymptotic property for the DR-WCLS estimator with missing data)
+\label{cor:dr_wcls}
+Under Assumptions \ref{ass:po}, \ref{ass:directeffect}, \ref{ass:nuisance-op1}, and \ref{ass:md_drwcls}, 
+given invertibility and moment conditions, the estimator $\hat \beta^{M}_n$ that solves \eqref{eq:md_drwcls} is subject to an error term, which (up to a multiplicative constant) is bounded 
+% above
+by:
+\begin{equation}
+    % \mathbf{\hat B}^R = \E \left[\sum_{t=1}^T \sum_{a \in \{0,1 \}}||p_t(a,R_t|H_t)-\hat p_t(a,R_t|H_t)||~||g(H_t,a)-\hat g(H_t,a)|| \right].
+    \mathbf{\hat B}^{M} = \E \Big[\sum_{t=1}^T \sum_{a \in \{0,1 \}}\left\Vert \hat p(R_t=1,a|H_t)- p(R_t=1,a|H_t)\right\Vert \left\Vert \hat g_t(H_t,a)- g_t(H_t,a)\right\Vert \Big].
+\end{equation}
+
+
+If we further assume $\mathbf{\hat B}^{M} =  o_p(n^{-1/2})$, $\hat \beta^{M}_n$ is consistent and asymptotically normal such that $\sqrt{n}(\hat \beta^{M}_n - \beta^\star) \rightarrow \mathcal{N}(0,\Sigma^M_{DR})$, where $\Sigma^M_{DR}$ is defined in Appendix \ref{app:md_drwcls}.
+% \begin{align*}
+%     Q & = \E\left[\sum_{t=1}^T \tilde \sigma^2_t(S_t) f_t (S_t)f_t (S_t)^\top  \right], \\
+%     W &= \E \left[ \left(\sum_{t=1}^T \tilde \sigma^2_t(S_t) (\beta(t;H_t) - f_t(S_t)\beta^\star)f_t(S_t)\right)^2\right].
+% \end{align*}
+
+% with variance consistently estimated by the formula in \eqref{eq:asymptotic_var}, and substitute 
+% \begin{align*}
+%     m &= \sum_{t=1}^T \hat{ \tilde p}_t^{(k)} (1|S_t)(1-\hat{ \tilde p}_t^{(k)} (1|S_t)) (\tilde Y^{(DR)}_{t+1} - f_t(S_t)\hat\beta^{(DR)}_n)f_t(S_t) ,\\
+%     \dot m & = \frac{\partial m(\beta, \eta)}{\partial \beta}  =  \sum_{t=1}^T \hat{ \tilde p}_t^{(k)} (1|S_t)(1-\hat{ \tilde p}_t^{(k)} (1|S_t)) f_t (S_t)f_t (S_t)^\top.
+% \end{align*}
+\end{corollary}
+
+
+
+
+\subsection{Assessing Time-Lagged Effects}
+
+% While missingness in the moderators is an important issue, we do not see it as easily tackled within this framework.  Therefore, we consider this important future work. 
+
+% \subsection{Efficiency gains}
+
+% In an MRT, the randomization probabilities~$p_t (A_t | H_t)$ are known.  However, in observational settings, we may be concerned that the consistency of estimators of $p_t (A_t | H_t)$ cannot be guaranteed.  Therefore, we would like to use a doubly robust estimator of $\beta_{{\bf p}, \pi, \Delta} (t; S_t)$.  An optimal estimating function will be orthogonal to the score functions for the treatment selection probabilities~\citep{bickel1993efficient}. This means the DML-based estimators above may be improved by replacing~\eqref{eq:r-wcls} by itself minus its projection on the score functions for the treatment selection probabilities~\citep{murphy2001marginal}, similarly for Equation \eqref{eq:dr-emee}.  
+
+% Specifically, the R-WCLS and R-EMEE estimators are not doubly robust because the projection of the terms $\pi_u(A_{u} | H_u)/p_u (A_u | H_u)$ from $u = t+1$ to $t+\Delta-1$ onto the scores for treatment have not been subtracted off. This can be done by taking
+% \begin{equation*}
+% \begin{split}
+% \sum_{j=1}^{\Delta-1} \sum_{a_{t+j}} &\left( 1[A_{t+j} = a_{t+j}] - p_{t+j} (a_{t+j} | H_{t+j}) \right) \times W_{t,j}( a_{t+j}, H_{t+j}) \\
+% &\dot \mu (\theta, H_t, A_t) \left( g_{t+j} (a_{t+j}, H_{t+j}) - \mu (\beta, H_t, A_t) \right)     
+% \end{split}
+% \end{equation*}
+% where~$W_{t,j} (a_{t+j}, H_{t+j})$ are the weights up to time~$t+j$ (rather than time $t+\Delta$),~$g_{t+j}(a_{t+j}, H_{t+j})$ is the conditional mean of $W_{t+j,\Delta-j} Y_{t,\Delta}$ given $H_{t+j}$ and $a_{t+j}$, and $\mu(\theta, H_t, A_t)$ is the working model for $E[ W_{t,\Delta} Y_{t,\Delta}  | H_t, A_t]$. Note that if ${\bf p}$ is correctly specified, this term has mean zero even if the conditional means $g_{t+j}$'s are misspecified.  Here we state a result
+
+% \begin{lemma}
+% If $\beta_t (S_t)$ is saturated and $(g_t, \ldots, g_{t+\Delta})$ are non-parametric, then DR-WCLS is the efficient influence function for $\beta$.
+% \end{lemma}
+
+% If the randomization probabilities~${\bf p}$ are unknown, i.e., an observational study, then they must be estimated from the observational data as well.  Additionally, we will need to estimate $g_{t+j} (a_{t+j}, H_{t+j})$ for all $j=1,\ldots,\Delta$ on top of estimating~$g_t(a_t, h_t)$.  In DR-WCLS, we will estimate the treatment selection probabilities and conditional mean models via machine learning methods as well.  
+
+
+% \eqref{eq:r-wcls} by subtracting: 
+% \begin{equation}
+% \label{eq:murphyadjustment}
+% \begin{split}
+% \sum_{t=1}^T W_{t,j} \sum_{u=1}^{\Delta-1} \sum_{a_{t+u,j} \in \{0,1\}} &\left( 1[A_{t+u,j} = a_{t+u,j}] - p_{t+u} (a_{t+u,j} | H_{t+u}) \right) \times  W_{t, u, j} \\
+% &\times  \dot \mu(H_t, A_{t,j};\theta) 
+% \left( g_{t+u} ( H_{t+u}, a_{t+u}) - \mu (H_t, A_{t,j}; \theta) \right)
+% \end{split}
+% \end{equation}
+% Adjustment~\eqref{eq:murphyadjustment} is mean zero under the assumption that the randomization probabilities are known (or correctly specified), i.e., $\E[1[A_{t+u,j} = a_{t+u,j}] | H_{t+u}] = p_{t+u} ( a_{t+u,j} | H_{t+u})$. Under this assumption, the $g_{t+u}$'s do not need to be correctly specified.  Alternatively, one can re-write~\eqref{eq:murphyadjustment} and \eqref{eq:r-wcls} jointly as follows
+% $W_{t,j} = \tilde p_t (A_{t,j} | S_{t,j}) /  p_t (A_{t,j} | H_{t})$, $\mu(H_t, A_{t,j}) = g_t(H_t)^\top \alpha + (A_{t,j} - \tilde p_t(A_{t,j} | S_{t,j})) f_t (S_{t,j})^\top \beta$, $\theta = (\alpha, \beta)$, $\dot \mu = \partial \mu / \partial \theta = (g_t(H_t)^\top, (A_{t,j} - \tilde p_t(A_{t,j} | S_{t,j})) f_t (S_{t,j})^\top)^\top$,
+% for~$u = 1,\ldots, \Delta-1$. Equation \eqref{eq:dr-lagged} emphasizes that if the $g_{t+u}$'s are correctly specified then the adjustment is mean zero and therefore inference remains unbiased even if randomization probabilities are misspecified.  
+
+% Given our experimental setting, we most often think about the $g_{t+u}$'s as working models \citep{murphy2001marginal}; however, we expect additional efficiency gains to combat the curse of the horizon when employing these additional models beyond simply the control variables~$g_t(H_t)$.
+
+
+Beyond the interest in proximal outcomes, additional attention has been paid to lagged outcomes defined at future decision points with a fixed window length $\Delta > 1$, denoted as $Y_{t,\Delta}$, which is a known function of the observed history and the latest treatment: $Y_{t,\Delta}=y(H_{t+\Delta-1}, A_{t+\Delta-1})$.  In practice, $\Delta$ is explicitly chosen to avoid the curse of the horizon problem~\citep{dempsey2020}. 
+% In~\cite{boruvka2018} and \cite{qian2020estimating}, only proximal effects ($\Delta=1$) were considered.  In~\cite{dempsey2020}, for example, decision points were every minute and the horizon was set to $\Delta = 60$ minutes.  However, the alternative policy $\pi$ was chosen so that the density ratios would be near $1$ and thus avoid the curse of the horizon issue.
+While this has been true to date, we acknowledge that larger $\Delta$  will be more common as MRT data sets grow in size and these longer-term outcomes become of primary interest.  Under Assumption~\ref{ass:po}, the causal estimand for lagged effect can be expressed in terms of observable data \citep{shi2022assessing}:
+\begin{equation}
+\label{eq:causalexursion_lag}
+    \beta_{\bfp,\pi}(t+\Delta;s)= \E \left[ \E_{{\bfp}} \left[ W_{t,\Delta-1} Y_{t,\Delta} \mid A_t = 1, H_t \right] - \E_{{\bfp}} \left[ W_{t,\Delta-1} Y_{t,\Delta} \mid A_t = 0, H_t \right] \mid S_t = s \right], 
+\end{equation}
+where $W_{t, u} = \prod_{s=1}^{u} \pi_t (A_{t+s} | H_{t+s}) /  p_t (A_{t+s} | H_{t+s})$, with~$W_{t,0} =1$. Here, we assume the reference distribution for treatment assignments from $t+1$ to $t+\Delta-1$ ($\Delta>1$) is given by a randomization probability generically represented by $\{\pi_{u}(a_{u} | H_{u})\}_{u=t+1}^{t+\Delta-1}$. This generalization contains previous definitions such as lagged effects~\citep{boruvka2018} where $\pi_{u} = p_{u}$ and deterministic choices such as $a_{t+1:(t+\Delta-1)} = {\bf 0}$~\citep{dempsey2020,qian2020estimating}, where $\pi_{u} = {\bf 1}\{a_{u} = 0\}$ and ${\bf 1}\{\cdot\}$ is the indicator function. Furthermore, we assume the time-lagged effects defined in \eqref{eq:causalexursion_lag} takes a linear form $\beta_{{\bfp},\pi} (t +\Delta;s) = f_t(s)^\top \beta^\star$, where $f_t(s) \in \mathbb{R}^q$ is a feature vector depending only on state $s$ and decision point $t$. 
+
+A brief discussion in \cite{shi2022assessing} presented an approach to improve the efficiency of the estimation of the lagged effect and alleviate the curse of the horizon \citep{liu2018breaking}. Specifically, it was shown that an optimal estimating function will be orthogonal to the score functions for the treatment selection probabilities~\citep{bickel1993efficient}. This implies that the estimator can be improved by replacing the estimating equation by itself minus its projection on the score functions for the treatment selection probabilities~\citep{murphy2001marginal}. This can be done in the case of the DR-WCLS estimating equation as follows:
+\begin{equation}
+\label{eq:dr-lagged}
+\begin{split}
+\P_n  \Big[\sum_{t=1}^{T-\Delta+1} \Big[ & W_{t}(A_{t} - \tilde p_t(1|S_{t}))\Big( W_{t,\Delta-1} \left( Y_{t,\Delta} - g_{t+\Delta-1} (H_{t+\Delta-1}, A_{t+\Delta-1}) \right) \\
+&- \sum_{u=0}^{\Delta-2} W_{t,u} \big[ g_{t+u} (H_{t+u}, A_{t+u}) - \sum_{a_{t+u+1}} \pi (a_{t+u+1} | H_{t+u+1} ) g_{t+u+1} (H_{t+u+1}, a_{t+u+1}) \big]\Big) \\
+&+ \tilde\sigma_t^2(S_t) \left( \beta(t+\Delta,H_t) - f_t(S_t)^\top \beta \right)\Big]  f_t(S_t)^\top\Big] =0,
+\end{split}
+\end{equation}
+where $g_{t+u} (H_{t+u}, A_{t+u})$ is a working model for $\E[ W_{t+u+1: t+\Delta-1} Y_{t,\Delta} | H_{t+u}, A_{t+u}]$.  Specifically, $g_{t+\Delta-1} (H_{t+\Delta-1}, A_{t+\Delta-1}) = \E [ Y_{t,\Delta} | H_{t+\Delta-1}, A_{t+\Delta-1} ] $, and $\E[g_{t+u-1} (H_{t+u-1}, A_{t+u-1})] = \E [ \sum_{a_{t+u}} \pi_{t+u} (a_{t+u} | H_{t+u}) g_{t+u} (H_{t+u}, a_{t+u})]$. The parameterized linear working model of the conditional expectation $g_{t+u}(H_{t+u}, A_{t+u})$ in \cite{murphy2001marginal} can be improved by using supervised learning algorithms to construct data-adaptive estimates. 
+Therefore the $\hat\beta^{\Delta}_n$ obtained by solving Equation \eqref{eq:dr-lagged} has the following asymptotic property as $n$ approaches infinity. In addition, the asymptotic property of the time dimension is provided in Appendix \ref{app:lagged}.
+
+\begin{corollary}
+[Asymptotic property for the DR-WCLS estimator for lagged outcomes]
+\label{corollary:lagged}
+Under Assumptions \ref{ass:po}, \ref{ass:nuisance-op1}, assuming the time-lagged causal effect  $\beta_{{\bfp},\pi} (t +\Delta;s) = f_t(s)^\top \beta^\star$, and 
+given invertibility and moment conditions, the $\hat\beta^{\Delta}_n$ obtained by solving Equation \eqref{eq:dr-lagged} is subject to an error term, which is  (up to a multiplicative constant) bounded above by $\sum_{u=0}^{\Delta-1}\mathbf{\hat B}_{u}$, where
+% \begin{equation}
+% \begin{split}
+%     \mathbf{\hat B}_{u} = \E \Bigg[\sum_{t=1}^T \sum_{a_t, \dots,a_{t+u}} & ||\hat p_{t+u}(a_{t+u}|H_{t+u}(a_t, \dots,a_{t+u-1})) - p_{t+u}(a_{t+u}|H_{t+u}(a_t, \dots,a_{t+u-1}))||\\
+%     &\times ||\hat g(H_{t+u}(a_t, \dots,a_{t+u-1}),a_{t+u})- g(H_{t+u}(a_t, \dots,a_{t+u-1}),a_{t+u})||\Bigg].
+% \end{split}
+% \end{equation}
+\begin{equation}
+\begin{split}
+    \mathbf{\hat B}_{u} = \E \Big[\sum_{t=1}^{T-u} \sum_{a_{t+u}} & \left\Vert \hat p_{t+u}(a_{t+u}|H_{t+u}) - p_{t+u}(a_{t+u}|H_{t+u})\right\Vert \left\Vert \hat g_{t+u}(H_{t+u},a_{t+u})- g_{t+u}(H_{t+u},a_{t+u})\right\Vert \Big].
+\end{split}
+\end{equation}
+If we assume that $\mathbf{\hat B}_{u} = o_p (n^{-1/2})$, the estimator $\hat\beta^{\Delta}_n$ is consistent and asymptotically normal such that $\sqrt{n}(\hat\beta^{\Delta}_n - \beta^\star) \rightarrow \mathcal{N}(0,\Sigma^\Delta_{DR})$, where $\Sigma^\Delta_{DR}$ is defined in Appendix \ref{app:lagged}.
+\end{corollary}
+
+% This is equivalent to the previous discussion on the convergence rate of \hat B.
+When $\Delta$ is large, correctly specifying the conditional expectation model $g_t(H_t,A_t)$ is particularly useful to avoid the variance estimation growing exponentially due to the weight $W_{t,\Delta}$, thus offering a remedy for the curse of the horizon. 
+
+
+\section{Simulation}
+\label{sec:sim}
+
+\subsection{Simulation Setup}
+Motivated by the case study, we extend the simulation setup from \cite{boruvka2018} to empirically verify the performance of our proposed estimators, focusing on their main asymptotic properties as the sample size $n$ approaches infinity. First, we present a base data generation model. Consider an MRT with a known randomization probability, and $g(H_t)$ in the generative model is a complex function of high-dimensional history information $H_t$. Let $S_{t} \in \{-1,1\}$ denote a single state variable that is an effect moderator, and $S_t \subset H_t$. We have the generative model as follows:
+\begin{equation}
+\label{eq:generativemodel}
+    Y_{t,j} =  g_t(H_t) + \big(A_{t,j} - p_t(1|H_t)\big)(\beta_{10} + \beta_{11} S_{t,j})+  e_{t,j}.
+\end{equation}
+The randomization probability is $p_t(1|H_{t }) = \text{expit}(\eta_1 A_{t-1,j}+\eta_2 S_{t,j})$ where $\text{expit}(x)=(1+\exp(-x))^{-1}$; the state dynamics are given by $\mathbb{P}(S_{t,j}=1|A_{t-1 },H_{t-1 })=1/2$ with $A_0 = 0$, and the independent error term satisfies $e_{t,j} \sim \mathcal{N}(0,1)$ with $\text{Corr}(e_{u,j}, e_{t,j'}) = {\bf 1}(j=j') 0.5^{|u-t|/2}$. As in~\cite{boruvka2018}, we set $\eta_1 = -0.8, \eta_2 = 0.8, \beta_{10}=-0.2$, and $\beta_{11} = 0.2$. The marginal proximal effect is equal to $\beta_{10} + \beta_{11} \E [S_{t,j} ]=\beta_{10} = -0.2$. The marginal treatment effect is therefore constant over time and is given by $\beta_0^\star = \beta_{10} =  -0.2$.
+
+
+In the following, we set the complex function $g(H_t)$ as a decision tree, and the flow chart Figure \ref{app:fig:generative_tree} in Appendix \ref{app:simulation} visualizes the decision-making process as well as the outcomes. 
+We consider the estimation of the fully marginal proximal treatment effect, thus $f_t(S_t)=1$ in Equation (\ref{eq:generativemodel}) (that is, $S_{t} = \emptyset$). The results below report the average point estimate (Est), standard error (SE) and 95\% confidence interval coverage probabilities (CP) in 1000 replicates. Here, we report results with $N= 100$ showing the relative advantage of R-WCLS and DR-WCLS over WCLS.
+
+
+% \subsection{Estimation Methods}
+% \label{sec:estimationmethod}
+
+\textbf{WCLS}: The estimation model in \cite{boruvka2018} assumes a linear function for the control variables, i.e., $g(H_t;\alpha) = g(H_t)^\top \alpha$. This method is guaranteed to produce a consistent estimate with a valid confidence interval. Thus, it will be used as a reference for comparison of the estimation results from the following method. 
+
+\textbf{R-WCLS}: This estimation model incorporates modern supervised learning techniques to construct a  $\hat g(H_t)$ for the control variables. The plug-in estimators $\hat g(H_t,1)$ and $\hat g(H_t,0)$ are learned separately with corresponding treatment assignments in training data. As the number of control variables is relatively small in this simulation study, we will use random forests. The plug-in estimator is then $\hat g(H_t) = \tilde p_t(1|S_t)\hat g(H_t,1) + (1-\tilde p_t(1|S_t))\hat g(H_t,0) $. 
+
+\textbf{DR-WCLS}: The plug-in estimators $\hat g(H_t,1)$ and $\hat g(H_t,0)$ can be obtained the same way as above, and using these two estimators, we can get $\hat \beta(t;H_t) = \hat g(H_t,1) -\hat g(H_t,0)$. 
+
+
+\subsection{Simulation Results}
+
+Table \ref{tab:tabone} reports the simulation results. ``\%RE gain'' indicates the percentage of times we achieve an efficiency gain out of 1000 Monte Carlo replicates. ``mRE'' stands for the average relative efficiency, and ``RSD'' represents the relative standard deviation between two estimates. The proposed R-WCLS and DR-WCLS methods significantly improve the efficiency of the WCLS when estimating the fully marginal causal effect. In addition, we find that mRE varies with $\beta_{11}$. R-WCLS has a higher mRE than DR-WCLS when $\beta_{11}$ is small, and this reverses when $\beta_{11}$ increases. In our simulation, $\beta_{11}$ being large indicates that an important moderator $S_{t,j}$ was not included in the causal effect model (that is, $f_t(S_t)^\top \beta =\beta_{0}$). Therefore, when model misspecification occurs, DR-WCLS shows better performance than R-WCLS.
+
+% $\beta_{11}$ is larger -> moderation effect larger -> causal effect model for fully marginal treatment effect less accurate -> DR-WCLS better
+
+
+% \begin{table}
+% \caption{Fully marginal causal effect estimation efficiency comparison. \label{tab:tabone}}
+% \begin{center}
+% \begin{tabular}{ccccccc}
+% Method &  Est & SE & CP & \%RE gain  & mRE & RSD \\\hline
+% WCLS &  -0.199 & 0.049 & 0.939 & - & - & -\\
+% R-WCLS  &-0.201 & 0.044  & 0.949 & 99.9\% & 1.249 & 1.267 \\
+% DR-WCLS  & -0.201 & 0.044  & 0.951 & 99.9\% & 1.221 & 1.230 \\
+% \hline
+% \end{tabular}
+% \end{center}
+% \end{table}
+
+% \begin{table}
+% \caption{Fully marginal causal effect estimation efficiency comparison. \label{tab:tabone}}
+% \begin{center}
+% \begin{tabular}{ccccccccc}
+% Method & $\beta_{11}$ & Est & SE & CP & \%RE gain  & mRE & RSD & Oracle \\\hline
+% \multirow{3}{*}{WCLS} & 0.2& -0.198 & 0.049 & 0.946 & - & - & -& -\\
+% & 0.5&-0.195 & 0.050  & 0.945 & - & - & -& - \\
+% &0.8& -0.193 & 0.053  & 0.951 & - & - & - & -\\
+% \hline 
+% \multirow{3}{*}{R-WCLS} & 0.2 &-0.200 & 0.044  & 0.950 & 100\% & 1.231 & 1.260 & 1.260 \\
+% & 0.5&-0.199 & 0.045  & 0.944 & 100\% & 1.218 & 1.255 & 1.247 \\
+% &0.8& -0.200 & 0.048  & 0.956 & 99.9\% & 1.203 & 1.236 & 1.241\\
+% \hline 
+% \multirow{3}{*}{DR-WCLS} & 0.2 & -0.200 & 0.045  & 0.954 & 99.7\% & 1.216 & 1.249 & 1.257 \\
+% & 0.5&-0.199 & 0.045  & 0.947 & 99.9\% & 1.228 & 1.261 & 1.257 \\
+% &0.8& -0.200 & 0.047  & 0.954 & 99.7\% & 1.254 & 1.282 & 1.236 \\
+% \hline
+% \end{tabular}
+% \end{center}
+% \end{table}
+
+
+
+
+\begin{table}[htbp]
+\tbl{Fully marginal causal effect estimation efficiency comparison. The true value of the parameters is $\beta_{0}^\star = -0.2$.}
+{\begin{tabular}{cccccccc}
+\hline
+Method & $\beta_{11}$ & Est & SE & CP & \%RE gain  & mRE & RSD  \\\hline
+\multirow{3}{*}{WCLS} & 0.2& -0.198 & 0.049 & 0.946 & - & - & -\\
+& 0.5&-0.195 & 0.050  & 0.945 & - & - & - \\
+&0.8& -0.193 & 0.053  & 0.951 & - & - & - \\
+\hline 
+\multirow{3}{*}{R-WCLS} & 0.2 &-0.200 & 0.044  & 0.950 & 100\% & 1.231 & 1.260  \\
+& 0.5&-0.199 & 0.045  & 0.944 & 100\% & 1.218 & 1.255  \\
+&0.8& -0.200 & 0.048  & 0.956 & 99.9\% & 1.203 & 1.236 \\
+\hline 
+\multirow{3}{*}{DR-WCLS} & 0.2 & -0.200 & 0.045  & 0.954 & 99.7\% & 1.216 & 1.249  \\
+& 0.5&-0.199 & 0.045  & 0.947 & 99.9\% & 1.228 & 1.261  \\
+&0.8& -0.200 & 0.047  & 0.954 & 99.7\% & 1.254 & 1.282 \\
+\hline
+\end{tabular}}
+\label{tab:tabone}
+\end{table}
+
+
+
+\bigskip
+% \begin{center}
+% {\large\bf SUPPLEMENTARY MATERIAL}
+% \end{center}
+
+% \begin{description}
+
+% \item[Title:] Brief description. (file type)
+
+% \item[R-package for  MYNEW routine:] R-package ÒMYNEWÓ containing code to perform the diagnostic methods described in the article. The package also contains all datasets used as examples in the article. (GNU zipped tar file)
+
+% \item[HIV data set:] Data set used in the illustration of MYNEW method in Section~ 3.2. (.txt file)
+
+% \end{description}
+
+
+
+
+% \begin{table}
+% \caption{D-optimality values for design $X$ under five different scenarios.  \label{tab:tabone}}
+% \begin{center}
+% \begin{tabular}{rrrrr}
+% one & two & three & four & five\\\hline
+% 1.23 & 3.45 & 5.00 & 1.21 & 3.41 \\
+% 1.23 & 3.45 & 5.00 & 1.21 & 3.42 \\
+% 1.23 & 3.45 & 5.00 & 1.21 & 3.43 \\
+% \end{tabular}
+% \end{center}
+% \end{table}
+
+
+\section{Intern Health Study: A Worked Example}
+\label{sec:casestudy}
+
+The Intern Health Study (IHS) is a 6-month micro-randomized trial on medical interns \citep{necamp2020}, which aimed to investigate when to provide mHealth interventions to individuals in stressful work environments to improve their behavior and mental health. In this section, we evaluate the effectiveness of targeted notifications in improving individuals' moods and step counts. The exploratory and MRT analyses conducted in this paper focus on weekly randomization, thus, an individual was randomized to receive mood, activity, sleep, or no notifications with equal probability ($1/4$ each) every week. 
+% Because of the form of the intervention, all participants were assumed available for this intervention throughout the study; i.e., $I_{t,j} =1$.
+We choose the outcome $Y_{t+1,j}$ as the self-reported mood score (a Likert scale taking values from 1 to 10) and step count (cubic root) for individual $j$ in study week $t$. 
+
+
+Missing data occurred throughout the trial when interns did not complete the self-reported mood survey or were not wearing their assigned Fitbit wrist-worn device; thus, multiple imputation was originally used to impute missing daily data. 
+ See \cite{necamp2020} for further details. The following analysis is based on one of the imputed data sets. The data set used in the analyzes contains 1,562 participants. The average weekly mood score when a notification is delivered is 7.14, and 7.16 when there is no notification; the average weekly step count (cubic root) when a notification is delivered is 19.1, and also 19.1 when there is no notification. In Section \ref{sec:casestudy_1} and \ref{sec:casestudy_2}, we evaluate the targeted notification treatment effect for medical interns using our proposed methods and WCLS. 
+
+\subsection{Comparison of the Marginal Effect Estimation}
+\label{sec:casestudy_1}
+First, we are interested in assessing the fully marginal excursion effect (that is, $\beta(t) = \beta_0^\star$). For an individual $j$, the study week is coded as a subscript $t$. $Y_{t+1,j}$ is the self-reported mood score or step count (cubic root) of the individual $j$ in study week $t+1$. $A_t$ is defined as the specific type of notification that targets improving the outcome. For example, if the outcome is the self-reported mood score, sending mood notifications would be the action, thus $\P(A_t=1) = 0.25$. We analyze the marginal causal effect $\beta_0$ of the targeted notifications on self-reported mood score and step count using the following model for WCLS: 
+$$
+    Y_{t+1,j} \sim g_t(H_{t,j})^\top\alpha + (A_{t,j}-\tilde p_t) \beta_0. 
+$$ 
+
+The term $g_t(H_t)^\top\alpha$ represents a linear working model of prognostic control variables that includes two baseline characteristics, study week $t$ and the outcome of the previous week $Y_{t,j}$. For the R-WCLS and DR-WCLS methods, we include a total of 12 control variables and use random forests to construct the plug-in estimators $\hat g(H_t,A_t)$ as described in Section \ref{sec:algorithms}. For a detailed description of the control variables, see Appendix \ref{app:casestudy}. 
+
+
+\begin{table}[htbp]
+\tbl{IHS Study: Fully marginal treatment effect estimation.}
+{\begin{tabular}{cccccc}
+\hline
+Outcome & Method & Estimation & Std.err & P-value & RE  \\\hline
+\multirow{3}{*}{Mood} & WCLS & -0.016 & $9.03 \times 10^{-3}$  & 0.078 & - \\
+& R-WCLS& -0.017 & $8.14 \times 10^{-3}$  & \textbf{0.038} & 1.23  \\
+&DR-WCLS & -0.017 & $8.18 \times 10^{-3}$  & \textbf{0.042} & 1.22  \\
+\hline 
+\multirow{3}{*}{Steps} & WCLS & 0.070 & $2.41 \times 10^{-2}$  & \textbf{0.004} & - \\
+& R-WCLS& 0.065 & $2.34 \times 10^{-2}$  & \textbf{0.005} & 1.06 \\
+& DR-WCLS & 0.070 & $2.37 \times 10^{-2}$  & \textbf{0.003} & 1.03 \\
+\hline
+\end{tabular}}
+\label{tab:fullymarginal}
+\end{table}
+
+
+
+% for mood score as the outcome, we selected prior week's average mood score as the auxiliary variable, and for step count as an outcome, prior week's average step count was chosen.
+
+We report various estimators in Table \ref{tab:fullymarginal} and present more details in Appendix \ref{app:casestudy}. Compared with WCLS, the estimations using R-WCLS and DR-WCLS have a tangible improvement in the standard error estimates. We conclude that sending activity notifications can increase (the cubic root of) step counts by 0.07, and sending mood notifications can negatively affect users' moods by -0.017, with statistical significance at level 95\%. In comparison, R-WCLS and DR-WCLS have enough power to detect a causal relationship between sending mobile prompts and lower mood scores, while WCLS does not. 
+
+
+% with a relative efficiency of 1.23, 1.22 for the mood outcome, and 1.06, 1.03 for the step outcome. 
+
+
+
+
+\subsection{Time-varying Treatment Effect Estimation}
+\label{sec:casestudy_2}
+
+For further analysis, we include study week in the moderated treatment effect model: $\beta(t)  = \beta_0^\star+\beta_1^\star t$, and examine how treatment effect varies over time. Estimated time-varying treatment moderation effects and their relative efficiency are shown in Figure \ref{fig:first}.  The shaded area in Figure \ref{fig:first} represents the 95\% confidence band of the moderation effects as a function of the study week. Narrower confidence bands were observed for estimators constructed using both R-WCLS and DR-WCLS methods. Relative efficiencies between 1.2 and 1.3 were observed over the study week.
+% More details of the moderated analysis are presented in Appendix \ref{app:casestudy}.
+
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=5in]{p_mood.pdf}
+\end{center}
+\caption{Causal effects estimates with confidence intervals of R-WCLS (\textbf{left}) and DR-WCLS  (\textbf{middle}), and their relative efficiency in comparisons with WCLS (\textbf{right}). \label{fig:first}}
+\end{figure}
+
+
+% There is an overall decreasing trend of mood change with study week, which suggests that if the notifications don't serve any therapeutic purposes, it might not be ideal to over-burden the participants with more targeted reminders, since it will bring down their mood. 
+
+Based on the results above, we can conclude that sending notifications does not have a significant impact on mood scores for the first 12 weeks. Nevertheless, sending notifications later in the study is less likely to improve the mood of participants. In light of this, it might not be ideal to overburden participants for an extended period if the notifications do not serve any therapeutic purpose. Additionally, we assessed the time-varying treatment effect on step count, which is detailed in Appendix \ref{app:casestudy}. 
+
+% 
+
+
+% ylab : causal effect on mood score
+% \begin{figure}
+% \begin{center}
+% \includegraphics[width=6in]{RE.png}
+% \end{center}
+% \caption{Estimation relative efficiency for mood outcome (\textbf{left}) and step outcome (\textbf{right}) \label{fig:second}}
+% \end{figure}
+
+\subsection{Treatment Effect Estimation with Missing Data}
+\label{sec:casestudy_3}
+
+Next, we apply our proposed methods to evaluate the treatment effect based on the raw observed data rather than the imputed dataset. To maintain consistency with previous analyses, we still use the weekly average mood score and step count (cubic root) as outcomes. Self-report mood scores and step counts are collected every day, so if no records were observed for the entire week, we indicate the weekly outcome as missing. Otherwise, the average mood score and step count (cubic root) are calculated as outcomes. For mood outcome, there is a total of 31.3\% person/week missing, and for step count outcome, 48.1\% person/week is missing. 
+
+% First, we conducted a regression analysis and verified that the missing indicator and treatment allocations are conditionally independent. 
+We carried out the same analysis as above for marginal treatment effects. Inverse probability weighting is used when implementing estimation using WCLS and R-WCLS criteria. Estimated treatment effects and their relative efficiency are shown in Table \ref{tab:fullymarginal_missing}. 
+It is no longer evident that mood notifications have a significant overall impact on participants' moods, but the step count analysis still indicates a positive effect of sending activity notifications on participants' physical activity levels.
+
+\begin{table}[htbp]
+\tbl{IHS Study: Fully marginal treatment effect estimation with missing outcomes.}
+{\begin{tabular}{ccccc}
+\hline
+Outcome & Method & Estimation & Std.err & P-value  \\\hline
+\multirow{3}{*}{Mood} & WCLS & $7.71 \times 10^{-3}$ & $1.73 \times 10^{-2}$  & 0.655  \\
+& R-WCLS& $1.81 \times 10^{-3}$ & $1.62 \times 10^{-2}$  & 0.911  \\
+&DR-WCLS & $3.00 \times 10^{-3}$ & $1.68 \times 10^{-2}$  & 0.858  \\
+\hline 
+\multirow{3}{*}{Steps} & WCLS & $6.71 \times 10^{-2}$ & $3.94 \times 10^{-2}$  & 0.088 \\
+& R-WCLS& $7.43 \times 10^{-2}$ & $4.05 \times 10^{-2}$  & 0.067  \\
+& DR-WCLS & 0.104 & $4.09 \times 10^{-2}$  & \textbf{0.011}  \\
+\hline
+\end{tabular}}
+\label{tab:fullymarginal_missing}
+\end{table}
+
+
+\section{Discussion}
+\label{sec:discussion}
+
+Scientists wish to take advantage of the large volume of data generated by mobile health systems to better answer scientific questions regarding the time-varying intervention effects. Although machine learning algorithms can effectively handle high-dimensional mobile health data, their black-box nature can sometimes raise concerns about the validity of the results if used without care. In this paper, we introduce two rigorous inferential procedures—(efficient) R-WCLS and DR-WCLS—along with their bidirectional asymptotic properties. These approaches provide flexibility in specifying nuisance models and promise improved estimation efficiency compared to existing methods. In particular, the DR-WCLS criterion is especially powerful when both the treatment randomization probability and the conditional expectation model are correctly specified, resulting in the highest relative asymptotic efficiency. 
+
+% proposed two methods,  to estimate time-varying treatment effects and illustrated both the theoretical and practical benefits of incorporating ML algorithms into the inference procedure. 
+
+
+
+% the doubly robust property of the DR-WCLS estimator make it possible to adapt to scenarios like misspecified treatment model and missing data.  
+
+
+% Although this work represents a major step forward in analyzing MRT data, there are still some interesting questions to explore in the future. For example, all the discussion above relies on sample splitting having little to no impact on the estimation asymptotically, but the effect of the particular random split on the estimate can be important in finite samples. 
+% \cite{chernozhukov2018} introduced a finite sample adjustment to incorporate uncertainty induced by sample splitting, which can be a straightforward and useful extension of our proposed methods. 
+% In addition, the accuracy of different supervised learning algorithms in estimating nuisance components could differ, so it is worth investigating whether there are methods that work best in practice. 
+% About the same topic, we can learn the nuisance component using non-parametric models, such as kernel regression. These methods enable us to obtain an explicit error bound for the DR-WCLS estimator, which serves as sufficient conditions for the nuisance model's smoothness and dimension for the estimator to be $\sqrt{n}$-consistent \citep{kennedy2020optimal}.
+% % Built on this, \cite{newey2018cross} introduced ``doubly cross-fit doubly robust (DCDR) estimators'' whose remainder terms can converge at faster rates than the cross-fit (CF) plug-in estimators. It would be interesting to see if this applies to our situation since it is almost a no-cost gain. 
+% Last but not least, \cite{han2013estimation} proposed a ``multiply robust" estimator that is more robust than doubly robust estimators, which allows multiple models for both the propensity score and the outcome regression. This estimator is consistent if any of the multiple models are correctly specified. It is worth considering extending our proposed method to a multiply robust version. 
+
+\newpage
+\bibliographystyle{biometrika}
+\bibliography{paper-ref}
+
+
+% \newpage
+% \section*{Supplementary material}
+% \label{SM}
+% Further material such as technical details, extended proofs, code, or additional  simulations, figures and examples may appear online, and should be briefly mentioned as Supplementary Material where appropriate.  Please submit any such content as a PDF file along with your paper, entitled `Supplementary material for Title-of-paper'.  
+
+
+\end{document}

@@ -1,0 +1,1699 @@
+\documentclass[supplementary, lineno]{biometrika}
+
+\usepackage{amsmath}
+\usepackage{graphicx,psfrag}
+\usepackage{epsf}
+\usepackage[shortlabels]{enumitem}
+\usepackage[plain,noend]{algorithm2e}
+\usepackage{newtxtext}
+\usepackage[subscriptcorrection]{newtxmath}
+\usepackage{pdflscape}
+\newcommand{\plain}{\color{black}}
+\usepackage{setspace}
+\usepackage{bbm,bm}
+\usepackage{soul,color}
+\usepackage{amsfonts}
+% \usepackage{amssymb}
+\usepackage{newfloat}
+\usepackage{multirow}
+\usepackage{arydshln}
+\usepackage{mathtools}
+% \usepackage{xcolor}
+
+
+%\usepackage{natbib}
+
+\graphicspath{{./art/}}
+
+
+\makeatletter
+\renewcommand{\algocf@captiontext}[2]{#1\algocf@typo. \AlCapFnt{}#2} % text of caption
+\renewcommand{\AlTitleFnt}[1]{#1\unskip}% default definition
+\def\@algocf@capt@plain{top}
+\renewcommand{\algocf@makecaption}[2]{%
+  \addtolength{\hsize}{\algomargin}%
+  \sbox\@tempboxa{\algocf@captiontext{#1}{#2}}%
+  \ifdim\wd\@tempboxa >\hsize%     % if caption is longer than a line
+    \hskip .5\algomargin%
+    \parbox[t]{\hsize}{\algocf@captiontext{#1}{#2}}% then caption is not centered
+  \else%
+    \global\@minipagefalse%
+    \hbox to\hsize{\box\@tempboxa}% else caption is centered
+  \fi%
+  \addtolength{\hsize}{-\algomargin}%
+}
+\makeatother
+
+\usepackage{xr}
+\makeatletter
+
+\newcommand*{\addFileDependency}[1]{% argument=file name and extension
+\typeout{(#1)}% latexmk will find this if $recorder=0
+% however, in that case, it will ignore #1 if it is a .aux or 
+% .pdf file etc and it exists! If it doesn't exist, it will appear 
+% in the list of dependents regardless)
+%
+% Write the following if you want it to appear in \listfiles 
+% --- although not really necessary and latexmk doesn't use this
+%
+\@addtofilelist{#1}
+%
+% latexmk will find this message if #1 doesn't exist (yet)
+\IfFileExists{#1}{}{\typeout{No file #1.}}
+}\makeatother
+
+\newcommand*{\myexternaldocument}[1]{%
+\externaldocument{#1}%
+\addFileDependency{#1.tex}%
+\addFileDependency{#1.aux}%
+}
+%------------End of helper code--------------
+
+% put all the external documents here!
+\myexternaldocument{main}
+
+%%% User-defined macros should be placed here, but keep them to a minimum.
+% \def\Bka{{\it Biometrika}}
+% \def\AIC{\textsc{aic}}
+% \def\T{{ \mathrm{\scriptscriptstyle T} }}
+% \def\v{{\varepsilon}}
+
+% %\addtolength\topmargin{35pt}
+% \DeclareMathOperator{\Thetabb}{\mathcal{C}}
+
+
+\def\pr{\text{pr}}
+\def\E{\mathbb{E}}
+\def\V{\mathbb{V}}
+\def\P{\mathbb{P}}
+\def\given{\, | \,}
+\def\Ep{\E_{\bfp}}
+\def\Eeta{\E_{\eta}}
+\def\U{\mathcal{U}}
+\def\V{\mathcal{V}}
+\def\bfg{\mathbf{g}}
+\def\bfp{\mathbf{p}}
+\newcommand{\indep}{\perp \!\!\! \perp}
+
+
+
+\begin{document}
+
+% \jname{Biometrika}
+% %% The year, volume, and number are determined on publication
+% \jyear{2024}
+% \jvol{103}
+% \jnum{1}
+% \cyear{2024}
+%% The \doi{...} and \accessdate commands are used by the production team
+%\doi{10.1093/biomet/asm023}
+% \accessdate{Advance Access publication on 31 July 2023}
+
+% %% These dates are usually set by the production team
+% \received{2 January 2017}
+% \revised{1 August 2023}
+
+%% The left and right page headers are defined here:
+\markboth{J. Shi et~al.}{Supplementary Materials}
+
+%% Here are the title, author names and addresses
+\title{A Meta-Learning Method for Estimation of Causal Excursion Effects to Assess Time-Varying Moderation}
+
+\author{J. Shi \and W. Dempsey}
+\affil{Department of Biostatistics, University of Michigan,\\ Ann Arbor, U.S.A.
+% \email{herashi@umich.edu}
+% \email{wdem@umich.edu}
+}
+
+
+
+\maketitle
+
+
+
+
+\appendix
+
+% \appendixone
+
+\section{More on R-WCLS}
+\label{app:R-WCLS}
+
+\subsection{Neyman Orthogonality}
+
+To ensure robustness and valid inference for $\beta$, we require Neyman orthogonality for the estimating equation \eqref{eq:r-wcls}~\citep{chernozhukov2015}. The Gateaux derivative operator with respect to $\mathbf{g}$ is:
+\begin{equation}
+\label{eq:Gateaux_deri}
+    G(\mathbf{g}) = \E\Big[\sum_{t=1}^T W_t g_t(H_t)(A_t - \tilde p_t(1|S_t))f_t(S_t)  \Big](\mathbf{g} - \mathbf{g}^\star ) = 0,
+\end{equation}
+thus Equation \eqref{eq:r-wcls} satisfies Neyman orthogonality. Intuitively, Neyman orthogonality implies that the moment conditions used to identify $\beta^\star$ are sufficiently insensitive to the nuisance parameter estimates, allowing us to directly plug in estimates of $\mathbf{g}^\star$ while still obtaining high-quality inference for $\beta$. 
+
+% If Assumption \ref{ass:p_correct} is violated, using the R-WCLS criterion in equation \eqref{eq:r-wcls} will only produce consistent estimates if the fully conditional model for $\E[Y_{t+1} | H_t, A_t]$ is correctly specified, which is difficult to achieve in practice due to the complexity of the true data generation process. 
+
+
+\subsection{Algorithm}
+
+The algorithm for the R-WCLS criterion follows a routine similar to the DR-WCLS algorithm introduced in Section \ref{sec:algorithms}. The details are outlined below:
+
+
+\textbf{Step I}: Let $K$ be a fixed integer. Form a $K$-fold random partition of $\{1,2,\dots,n\}$ by dividing it to equal parts, each of size $n/k$, assuming $n$ is a multiple of $k$. From each set $I_k$, let $I_k^\complement$ denote the observation indices that are not in $I_k$.
+
+\textbf{Step II}: Learn the appropriate working models for each fold $I_k$ using the individuals in $I_k^\complement$.  Let~$\hat g_t^{(k)} (H_t, A_t)$, $\hat p_t^{(k)} (1 | H_t)$, and $\hat{\tilde p}_t^{(k)} (1 | S_t)$ denote the estimates for~$\E[Y_{t+1} | H_t, A_t]$, $\E[A_t | H_t]$, and $\E[A_t | S_t]$, respectively, that is, estimates of the nuisance parameters in the $k$th fold.  Note that when randomization probabilities are known, $\hat p_t(A_t | H_t)$ is set equal to $p_t (A_t | H_t)$.
+
+\textbf{Step III}: For individual $j$ at time $t$, define the pseudo-outcome:
+    $$\tilde Y^{(R)}_{t+1,j} := Y_{t+1,j} - \hat g^{(k)}_t(H_{t,j}, A_{t,j}) + \left(A_{t,j} - \hat{\tilde p}_t^{(k)} (1 | S_{t,j}) \right) \left( \hat g_t^{(k)} (H_{t,j}, 1) - \hat g_t^{(k)} (H_{t,j}, 0) \right),
+    $$
+    where $j \in I_k$. Then regress~$\tilde Y^{(R)}_{t+1}$ on $(A_t - \hat{ \tilde p}_t^{(k)} (1|S_t)) f_t (S_t)^\top \beta$ with weights $\hat W_t^{(k)} = \hat{\tilde p}_t^{(k)} (A_t|S_t)/ \hat p_t^{(k)} (A_t | H_t)$ to obtain estimate $\hat\beta_n^{(R)}$. In particular, with the algorithm outlined above, $\Sigma_R$ can be consistently estimated by:
+ \begin{equation*}
+     \Big[ \frac{1}{K} \sum_{k=1}^K \mathbb{P}_{n,k} \big \{ \dot m (\hat \beta, \hat \eta_k)  \big \} \Big]^{-1} \times 
+\Big[ \frac{1}{K} \sum_{k=1}^K \mathbb{P}_{n,k} \big \{ m (\hat \beta, \hat \eta_k) m (\hat \beta, \hat \eta_k)^\top \big \} \Big] \times
+\Big[ \frac{1}{K} \sum_{k=1}^K \mathbb{P}_{n,k} \big\{  \dot m (\hat \beta, \hat \eta_k) \big \} \Big]^{-1},
+ \end{equation*}
+where $\mathbb{P}_{n,k} \{ \bullet \}$ refers to the empirical average within fold $k$, and
+\begin{align*}
+    m (\hat \beta, \hat \eta_k) &= \sum_{t=1}^T \hat W^{(k)}_t \left( \tilde Y^{(R)}_{t+1}- (A_t - \hat{ \tilde p}_t^{(k)} (1|S_t)) f_t (S_t)^\top \hat\beta^{(R)}_n \right)(A_t - \hat{ \tilde p}_t^{(k)} (1|S_t))f_t (S_t), \\
+    \dot m (\hat \beta, \hat \eta_k) &= \frac{\partial m (\beta, \hat \eta_k)}{\partial \beta} \Big|_{\beta = \hat\beta} =  \sum_{t=1}^T \hat{ \tilde p}_t^{(k)} (1|S_t)(1-\hat{ \tilde p}_t^{(k)} (1|S_t)) f_t (S_t)f_t (S_t)^\top.
+\end{align*}
+
+
+% Construct the pseudo-outcomes and perform weighted regression estimation: For an individual $j$ at time $t$, define the pseudo-outcome for $j \in I_k$:
+%     $$
+%     \tilde Y^{(DR)}_{t+1,j} := \frac{\hat W^{(k)}_{t,j} (A_{t,j} - \hat{\tilde p}^{(k)}_t (1|S_{t,j})) (Y_{t+1,j} - \hat g_t^{(k)} (H_{t,j}, A_{t,j}))}{\hat{\tilde p}^{(k)}_t (1|S_{t,j}) (1-\hat{\tilde p}^{(k)}_t (1|S_{t,j}))} + \left( \hat g_t^{(k)} (H_{t,j}, 1) - \hat g_t^{(k)} (H_{t,j}, 0)\right).
+%     $$
+%     Then regress~$\tilde Y^{(DR)}_{t+1}$ on $f_t(S_t)^\top \beta$ with weights $\hat{\tilde p}^{(k)}_t (1|S_t) (1-\hat{\tilde p}^{(k)}_t (1|S_t))$ to obtain $\hat\beta_n^{(DR)}$.
+
+
+
+\subsection{Connection Between R-WCLS and DR-WCLS}
+\label{sec:connect_rdr}
+
+In recent work from \cite{morzywolek2023general}, a unified framework was presented to estimate heterogeneous treatment effects, resulting in a class of weighted loss functions with nuisance parameters. They showed that the R-Learner \citep{nie2021}  and the DR-Learner \citep{kennedy2020optimal} can be seen as special cases resulting from particular weighting choices. Here, we present a complementary viewpoint by showing a simple relationship between the two proposed R-WCLS and DR-WCLS methods. We begin by adding and subtracting $g_t(H_t,A_t) = A_t g_t (H_t,1) + (1-A_t) g_t (H_t, 0)$ from Equation \eqref{eq:r-wcls}:
+$$
+\mathbb{P}_n \Big[ \sum_{t=1}^T W_t \left( Y_{t+1}
+- g_t(H_t, A_t) + \left(A_t - \tilde p_t (1 | S_t) \right) \left( \beta (t; H_t) - f_t (S_t)^\top \beta \right) \right)^2 \Big].
+$$
+One can then obtain an estimate of $\beta^\star$ by solving the following estimating equation:
+\begin{align}
+%     0 = &\mathbb{P}_n \left[ \sum_{t=1}^T W_t \left( Y_{t+1}
+% - g_t(H_t, A_t) + \left(A_t - \tilde p_t (1 | S_t) \right) \left( \beta (t; H_t) - f_t (S_t)^\top \beta \right) \right)\left(A_t - \tilde p_t (1 | S_t) \right)f_t (S_t) \right] \nonumber\\
+ &0 = \mathbb{P}_n \Big[ \sum_{t=1}^T W_t \left( Y_{t+1}
+- g_t(H_t, A_t)  \right)\left(A_t - \tilde p_t (1 | S_t) \right)f_t (S_t) \Big] + \label{eq:firstterm}\\
+&~~~~~~~~~~~~~~~~~~~~~ \mathbb{P}_n \Big[ \sum_{t=1}^T W_t   \left(A_t - \tilde p_t (1 | S_t) \right)^2 \left( \beta (t; H_t) - f_t (S_t)^\top \beta \right) f_t (S_t) \Big]. \label{eq:secondterm}
+\end{align}
+
+Under the correct specification of the randomization probabilities, the Gateaux derivative with respect to $\mathbf{g}$ of both terms \eqref{eq:firstterm} and \eqref{eq:secondterm} will be 0. However, if the randomization probabilities are not specified correctly, term \eqref{eq:secondterm} may not have a Gateaux derivative of 0.
+To address this, we replace the stochastic term $W_t (A_t - \tilde p_t(1|S_t))^2$ in \eqref{eq:secondterm} with its expectation under the correct randomization probability:
+\begin{align*}
+    \E\Big[ \sum_{t=1}^T \tilde \sigma^2_t(S_t) (\beta (t; H_t) - f_t (S_t)^\top \beta^\star) f_t (S_t)\Big].
+    %\label{eq:gd_2}  (\mathbf{g} - \mathbf{g}^\star) = 0
+\end{align*}
+After this substitution, we recover \eqref{eq:drwcls}. And by doing so, the Gateaux derivative with respect to $\mathbf{g}$ of both terms will no longer be affected by the randomization probability specification. The above derivation links the R-WCLS and DR-WCLS, showing that the doubly-robust estimators can be constructed from R-learner methods. Finally, \eqref{eq:r-wcls} and \eqref{eq:drwcls} yield estimation procedures that are presented in Section~\ref{sec:algorithms}.
+
+% The Gateaux derivative of term (9) with respect to ~$\mathbf{g}$ will yield 0, but term (10) can only yield 0 if the randomization probabilities are specified correctly. ~$\mathbf{g}$ term \eqref{eq:secondterm}  under the correct specification of the randomization probabilities, we have:
+% \begin{align*}
+%     &\E\left[ \sum_{t=1}^T W_t\left(A_t - \tilde p_t (1 | S_t) \right)^2 (\beta (t; H_t) - f_t (S_t)^\top \beta^\star) f_t (S_t)\right] (\mathbf{g} - \mathbf{g}^\star)  \\ % \label{eq:gd_1}
+%     = &\E\left[ \sum_{t=1}^T \tilde \sigma^2_t(S_t) (\beta (t; H_t) - f_t (S_t)^\top \beta^\star) f_t (S_t)\right] (\mathbf{g} - \mathbf{g}^\star) = 0. %\label{eq:gd_2}
+% \end{align*}
+% However, if the randomization probabilities are not specified correctly, the equation above might not hold. 
+
+% &\E\left[ \sum_{t=1}^T W_t\left(A_t - \tilde p_t (1 | S_t) \right)^2 (\beta (t; H_t) - f_t (S_t)^\top \beta^\star) f_t (S_t)\right] (\mathbf{g} - \mathbf{g}^\star)  \\ % \label{eq:gd_1}
+%     = &
+% Specifically, we obtain the DR-WCLS criterion by changing working models in the R-WCLS criterion, i.e., replacing the working model for $\E[W_t Y_{t+1} | H_t]$ with one for each $\E[Y_{t+1} | H_t, A_t]$, and replacing $W_t (A_t - \tilde p_t(1|S_t))^2$ with its expectation under correct randomization probability specification: $\tilde \sigma_t^2 (S_t)$. 
+% this is not the case because~$\E[ W_t (A_t - \tilde p_t(1|S_t))^2 ]$ will not necessarily equal $\tilde \sigma^2_t(S_t)$. 
+
+
+% WE can make the 2 look similar 
+% \begin{align*}
+%     \mathbb{P}_n &\left[\sum_{t=1}^T W_t (A_t - \tilde p_t)(Y_{t+1}- g_t(H_t,A_t)) +\tilde p_t (1- \tilde p_t)\left( \Delta_t (H_t) - f_t(S_t)^\top \beta \right) f_t \right] \\
+%     \mathbb{P}_n &\left[\sum_{t=1}^T W_t (A_t - \tilde p_t)(Y_{t+1}- g_t(H_t,A_t)) + W_t (A_t - \tilde p_t) \left( \tilde p_t (1- \tilde p_t) \Delta_t (H_t) -  (A_t - \tilde p_t) f_t(S_t)^\top \beta \right) f_t \right] \\
+% \end{align*}
+
+
+
+
+
+% a paragraph here, more generality
+% g-model is correctly specified if p is not
+% p is more flexible
+% $p_t(A_t|H_t)$ is unknown or uncertain
+
+
+% If Assumption \ref{ass:p_correct} is violated, using the R-WCLS criterion in equation \eqref{eq:r-wcls} will only produce consistent estimates if the fully conditional model for $\E[Y_{t+1} | H_t, A_t]$ is correctly specified, which is difficult to achieve in practice due to the complexity of the true data-generating process. 
+
+\begin{remark}[Connection to the WCLS criterion]
+The R-WCLS criterion replaces $g_t (H_t)^\top \alpha$ in the WCLS criterion, which was a linear working model for $\E[ W_{t} Y_{t+1} | H_t ]$, with a general choice of working models.  
+Setting $g_t(H_t,A_t)$ to be the linear working model~$g_t(H_t)^\top \alpha + (A_t - \tilde p_t (1|S_t)) f_t(S_t)^\top \beta$, the R-WCLS criterion recovers the original WCLS criterion.  Thus,~\eqref{eq:r-wcls} is a strict generalization of~\eqref{eq:wcls}. 
+\end{remark}
+
+\begin{remark}[Connection to the R-learner]
+In traditional causal inference with a single treatment~$A$, fully-observed set of confounders $X$, and outcome~$Y$, a two-stage estimator, referred to as the R-Learner, was previously proposed by \citet{nie2021}.  Beyond our extension to the time-varying setting, there are two key distinguishing features of R-WCLS in \eqref{eq:r-wcls} compared to R-Learner. 
+First, we focus on estimating a low-dimensional target parameter, whereas R-learner seeks to estimate the conditional average treatment effect and allows it to be a complex function of baseline covariates.
+Second, the weight $W_t$ in R-WCLS criterion implicitly depends on the propensity $\tilde p_t (1|S_t)$, we thereby replace the R-learner data-adaptive model for $\E[W_t Y_{t+1} | H_t]$ with one for each $\E[Y_{t+1} | H_t, a]$, $a \in \{0,1\}$, which is invariant to different choices of moderators $S_t$.
+
+In particular, R-WCLS suggests incorporating data-adaptive plug-ins $\hat g_t(H_t,A_t)$ into the estimating equation instead of directly forming a projection estimation using $\hat g_t(H_t,1) - \hat g_t(H_t,0)$. This consideration is driven by the potential risk of introducing causal bias using the latter approach, unless the ML predictions converge fast enough (at a rate of $O_p(n^{-1/2})$).
+
+% The rationale for the inclusion of data-adaptive plug-ins $g_t(H_t,A_t)$ proposed by R-WCLS, rather than directly forming a projection estimation using $g_t(H_t,1) - g_t(H_t,0)$, stems from the concern that the latter approach may introduce causal bias unless the ML predictions converge at a rate of $\sqrt{n}$.
+\end{remark}
+
+
+
+
+\subsection{Proof of Theorem \ref{thm:asymptotics_r}}
+\label{app:r-wcls}
+
+Assume $\hat\beta^{(R)}_n$ minimizes the R-WCLS criterion:
+\begin{equation}
+\P_n \Big[ \sum_{t=1}^T W_t \left( Y_{t+1} - \left( \tilde p_t (1 | S_t) g_t (1, H_t) + (1-\tilde p_t (1 | S_t)) g_t (0, H_t)  \right) - (A_t - \tilde p_t (1 | S_t)) ) f_t (S_t)^\top \beta \right)^2 \Big].
+\end{equation}
+
+Denote $g^\star_t(H_t) = \tilde p_t (1 | S_t) g_t (H_t,1 ) + (1-\tilde p_t (1 | S_t)) g_t ( H_t,0) = \E[W_tY_{t+1}|H_t]$, where we applied a supervised learning algorithm and obtain an estimator $\hat g_t(H_t)$. The asymptotic properties of the R-WCLS estimator follow from the expansion.
+\begin{align}
+\label{app:eq:estimatingeq_R}
+    0 &= \P_n \Big[\sum_{t=1}^T W_t \left( Y_{t+1}- \hat g(H_t) - (A_t - \tilde p_t (1 | S_t)) f_t (S_t)^\top \hat\beta^{(R)}_n \right)(A_t - \tilde p_t (1 | S_t))f_t (S_t) \Big] \nonumber \\
+    & = \P_n \Big[\sum_{t=1}^T W_t \left( Y_{t+1}- g^\star_t(H_t) -  (A_t - \tilde p_t (1 | S_t)) f_t (S_t)^\top \beta^{\star} \right)(A_t - \tilde p_t (1 | S_t))f_t (S_t) \Big] \nonumber \\
+    & ~~~~~ - \P_n\Big[\sum_{t=1}^T W_t (A_t - \tilde p_t (1 | S_t))^2 f_t (S_t)f_t (S_t)^\top  \Big](\hat\beta^{(R)}_n-\beta^{\star}) \nonumber \\
+    & ~~~~~ + \P_n\Big[\sum_{t=1}^T W_t (A_t - \tilde p_t (1 | S_t)) (g^\star_t(H_t) - \hat g(H_t)) f_t (S_t)  \Big].
+\end{align}
+By the Weak Law of Large Number (WLLN), we have the following:
+\begin{align*}
+    &\P_n\Big[\sum_{t=1}^T W_t (A_t - \tilde p_t (1 | S_t))^2 f_t (S_t)f_t (S_t)^\top  \Big]  \overset{P}{\to} \E\Big[\sum_{t=1}^T \tilde p_t (1 | S_t)(1-\tilde p_t (1 | S_t)) f_t (S_t)f_t (S_t)^\top  \Big], \\
+    &\P_n \Big[\sum_{t=1}^T W_t (A_t - \tilde p_t (1 | S_t)) f_t (S_t) (g^\star(H_t)-\hat g(H_t)) \Big] \overset{P}{\to} 0 ~~~~\text{(by design).}
+\end{align*}
+The second convergence result holds true for any $\hat g(H_t)$ by design because:
+\begin{align*}
+    &\E\Big[\sum_{t=1}^TW_t (A_t - \tilde p_t (1 | S_t)) f_t (S_t) (g^\star(H_t)-\hat g(H_t)) \Big] \\
+    =& \E\Big[\sum_{t=1}^T \E[ \tilde p_t (1 | S_t)(1 - \tilde p_t (1 | S_t)) f_t (S_t) (g^\star(H_t)-\hat g(H_t))|A_t = 1] \\
+    & ~~~~~~~~~~ +\E[ (1-\tilde p_t (1 | S_t))(0 - \tilde p_t (1 | S_t)) f_t (S_t) (g^\star(H_t)-\hat g(H_t))|A_t = 0] \Big] \\
+    =& 0.
+\end{align*}
+
+
+% \begin{align*}
+%     n^{1/2}(\hat\beta^{(R)}_n-\beta^{\star}) & = \Big\{ \P_n\Big[\sum_{t=1}^T W_t (A_t - \tilde p_t (1 | S_t))^2 f_t (S_t)f_t (S_t)^\top \Big]\Big\}^{-1} \times \\
+%     &n^{1/2}\P_n \Big[\sum_{t=1}^T W_t \left( Y_{t+1}- g^\star_t(H_t)- (A_t - \tilde p_t (1 | S_t)) f_t (S_t)^\top \beta^{\star} \right)(A_t - \tilde p_t (1 | S_t))f_t (S_t) + o_p(1)\Big]. 
+% \end{align*}
+Denote $\tilde Y^{(R)}_{t+1} =Y_{t+1}- g^\star_t(H_t) $. Therefore, when $n \rightarrow \infty$, after solving \eqref{app:eq:estimatingeq_R}, we obtain the following:
+\begin{align*}
+    n^{1/2}(\hat\beta^{(R)}_n-\beta^{\star}) & = n^{1/2}~ \P_n \Big\{\sum_{t=1}^T ~ \E\Big[\sum_{t=1}^T \tilde p_t (1 | S_t)(1-\tilde p_t (1 | S_t)) f_t (S_t)f_t (S_t)^\top  \Big]^{-1} \times \\
+    &~~~~~~~~~~~~~~~~~ W_t \left( \tilde Y^{(R)}_{t+1}- (A_t - \tilde p_t (1 | S_t)) f_t (S_t)^\top \beta^{\star} \right)(A_t - \tilde p_t (1 | S_t))f_t (S_t) \Big\} + o_p(1).
+\end{align*}
+By the definition of $\beta^\star$:
+\begin{equation*}
+    \E \left[\sum_{t=1}^T W_t \left( \tilde Y^{(R)}_{t+1}- (A_t - \tilde p_t (1 | S_t)) f_t (S_t)^\top \beta^{\star} \right)(A_t - \tilde p_t (1 | S_t))f_t (S_t) \right] =0
+\end{equation*}
+Therefore, under regularity conditions, the estimator $\hat\beta^{(R)}_n \overset{P}{\to} \beta^{\star}$; that is, $\hat\beta^{(R)}_n$ is a consistent estimator of $\beta^{\star}$. The influence function for $\hat\beta^{(R)}_n$ is:
+\begin{align}
+        &\sum_{t=1}^T ~  \E\Big[\sum_{t=1}^T \tilde p_t (1 | S_t)(1-\tilde p_t (1 | S_t)) f_t (S_t)f_t (S_t)^\top  \Big]^{-1} \times \nonumber \\
+        & ~~~~~~~~~~~~~~~~~~~~~~~~~W_t \left( \tilde Y^{(R)}_{t+1}- (A_t - \tilde p_t (1 | S_t)) f_t (S_t)^\top \beta^{\star} \right)(A_t - \tilde p_t (1 | S_t))f_t (S_t).
+\end{align}
+Under moment conditions, we have asymptotic normality with variance given by $\Sigma_R=Q^{-1} W Q^{-1}$, where
+\begin{align*}
+    Q & = \E\Big[\sum_{t=1}^T \tilde p_t (1 | S_t)(1-\tilde p_t (1 | S_t)) f_t (S_t)f_t (S_t)^\top  \Big], \\
+    W &= \E \Big[ \Big(\sum_{t=1}^T W_t \left( \tilde Y^{(R)}_{t+1}- (A_t - \tilde p_t (1 | S_t)) f_t (S_t)^\top \beta^{\star} \right)(A_t - \tilde p_t (1 | S_t))f_t (S_t) \Big)^2\Big],
+\end{align*}
+due to space constraints, we use $\E[X^2]$ to denote $\E[X X^\top]$. In conclusion, we establish that the estimator minimizing the R-WCLS criterion $\hat\beta^{(R)}_n$ is consistent and asymptotically normal: 
+\begin{equation*}
+    n^{1/2}(\hat\beta^{(R)}_n-\beta^{\star}) \sim \mathcal{N} (0, \Sigma_R).
+\end{equation*}
+
+% add sample splitting
+
+% fix K, n-> \inf
+
+
+
+We further prove that the variance is consistently estimated by Equation \eqref{eq:asymptotic_var}. Using sample splitting, the estimating equation can be written as:
+
+
+\begin{align}
+    0 &= \frac{1}{K}\sum_{k=1}^K \mathbb{P}_{n,k}  \Big[\sum_{t=1}^T W_t \left( Y_{t+1}- \hat g^{(k)}(H_t) - (A_t - \tilde p^{(k)}_t (1 | S_t)) f_t (S_t)^\top \hat\beta^{(R)}_n \right)(A_t - \tilde p^{(k)}_t (1 | S_t))f_t (S_t) \Big] \nonumber \\
+    & = \frac{1}{K}\sum_{k=1}^K \mathbb{P}_{n,k} \Big[\sum_{t=1}^T W_t \left( Y_{t+1}- g^\star_t(H_t) -  (A_t - \tilde p^{(k)}_t (1 | S_t)) f_t (S_t)^\top \beta^{\star} \right)(A_t - \tilde p^{(k)}_t (1 | S_t))f_t (S_t) \Big] \nonumber \\
+    & ~~~~~ - \frac{1}{K}\sum_{k=1}^K \mathbb{P}_{n,k} \Big[\sum_{t=1}^T W_t (A_t - \tilde p^{(k)}_t (1 | S_t))^2 f_t (S_t)f_t (S_t)^\top  \Big](\hat\beta^{(R)}_n-\beta^{\star}) \nonumber \\
+    & ~~~~~ + \frac{1}{K}\sum_{k=1}^K \mathbb{P}_{n,k} \Big[\sum_{t=1}^T W_t (A_t - \tilde p_t (1 | S_t)) (g^\star_t(H_t) - \hat g^{(k)}(H_t)) f_t (S_t)  \Big]
+\end{align}
+
+Assume $K$ is finite and fixed, and we have the same reasoning as above:
+\begin{align*}
+    &\mathbb{P}_{n,k} \Big[\sum_{t=1}^T W_t (A_t - \tilde p^{(k)}_t (1 | S_t))^2 f_t (S_t)f_t (S_t)^\top  \Big]  \overset{P}{\to} \E\Big[\sum_{t=1}^T \tilde p^{(k)}_t (1 | S_t)(1-\tilde p^{(k)}_t (1 | S_t)) f_t (S_t)f_t (S_t)^\top  \Big], \\
+    &\mathbb{P}_{n,k} \Big[\sum_{t=1}^T W_t (A_t - \tilde p^{(k)}_t (1 | S_t)) f_t (S_t) (g^\star(H_t)-\hat g^{(k)}(H_t)) \Big] \overset{P}{\to} 0 ~~~~\text{(by design)}
+\end{align*}
+
+Then we obtain the following:
+% \begin{align*}
+%     n^{1/2}(\hat\beta^{(R)}_n-\beta^{\star}) & = \left\{ \frac{1}{K}\sum_{k=1}^K \mathbb{P}_{n,k} \Big[\sum_{t=1}^T W_t (A_t - \tilde p_t (1 | S_t))^2 f_t (S_t)f_t (S_t)^\top  \Big]\right\}^{-1} \times \\
+%     & n^{1/2}\frac{1}{K}\sum_{k=1}^K \mathbb{P}_{n,k} \Big[\sum_{t=1}^T W_t \left( Y_{t+1}- g^\star_t(H_t)- (A_t - \tilde p_t (1 | S_t)) f_t (S_t)^\top \beta^{\star} \right)(A_t - \tilde p_t (1 | S_t))f_t (S_t) \Big] 
+% \end{align*}
+
+% Further, 
+\begin{align*}
+    n^{1/2}(\hat\beta^{(R)}_n-\beta^{\star}) & = n^{1/2}~ \frac{1}{K}\sum_{k=1}^K \P_{n,k} \bigg[\sum_{t=1}^T ~ \bigg\{\frac{1}{K}\sum_{k=1}^K \E\Big[\sum_{t=1}^T \tilde p^{(k)}_t (1 | S_t)(1-\tilde p^{(k)}_t (1 | S_t)) f_t (S_t)f_t (S_t)^\top  \Big]\bigg\}^{-1} \times \\
+    &~~~~~~~~~~~~~~~~~ W_t \left( \tilde Y^{(R)}_{t+1}- (A_t - \tilde p^{(k)}_t (1 | S_t)) f_t (S_t)^\top \beta^{\star} \right)(A_t - \tilde p^{(k)}_t (1 | S_t))f_t (S_t) \bigg] + o_p(1).
+\end{align*}
+By the definition of $\beta^\star$:
+\begin{equation*}
+    \E \left[\sum_{t=1}^T W_t \left( \tilde Y^{(R)}_{t+1}- (A_t - \tilde p^{(k)}_t (1 | S_t)) f_t (S_t)^\top \beta^{\star} \right)(A_t - \tilde p^{(k)}_t (1 | S_t))f_t (S_t) \right] =0
+\end{equation*}
+Consequently, under regularity conditions, the estimator $\hat\beta^{(R)}_n \overset{P}{\to} \beta^{\star}$; that is, $\hat\beta^{(R)}_n$ is consistent. The influence function for $\hat\beta^{(R)}_n$ is:
+\begin{align}
+        &\frac{1}{K}\sum_{k=1}^K \sum_{t=1}^T ~ \bigg\{ \frac{1}{K}\sum_{k=1}^K \E\Big[\sum_{t=1}^T \tilde p^{(k)}_t (1 | S_t)(1-\tilde p^{(k)}_t (1 | S_t)) f_t (S_t)f_t (S_t)^\top  \Big]\bigg\}^{-1} \times \nonumber \\
+        & ~~~~~~~~~~~~~~~~~~W_t \left( \tilde Y^{(R)}_{t+1}- (A_t - \tilde p^{(k)}_t (1 | S_t)) f_t (S_t)^\top \beta^{\star} \right)(A_t - \tilde p^{(k)}_t (1 | S_t))f_t (S_t).
+\end{align}
+
+Recall
+\begin{align*}
+    m &= \sum_{t=1}^T \hat W^{(k)}_t \left( \tilde Y^{(R)}_{t+1}- (A_t - \hat{ \tilde p}_t^{(k)} (1|S_t)) f_t (S_t)^\top \hat\beta^{(R)}_n \right)(A_t - \hat{ \tilde p}_t^{(k)} (1|S_t))f_t (S_t) ,\\
+    \dot m & = \frac{\partial m(\beta, \eta)}{\partial \beta}  =  \sum_{t=1}^T \hat{ \tilde p}_t^{(k)} (1|S_t)(1-\hat{ \tilde p}_t^{(k)} (1|S_t)) f_t (S_t)f_t (S_t)^\top .
+\end{align*}
+Then the variance can be consistently estimated by:
+\begin{equation*}
+     \Big[ \frac{1}{K} \sum_{k=1}^K \mathbb{P}_{n,k} \big \{ \dot m (\hat \beta, \hat \eta_k)  \big \} \Big]^{-1} \times 
+\Big[ \frac{1}{K} \sum_{k=1}^K \mathbb{P}_{n,k} \big \{ m (\hat \beta, \hat \eta_k) m (\hat \beta, \hat \eta_k)^\top \big \} \Big] \times
+\Big[ \frac{1}{K} \sum_{k=1}^K \mathbb{P}_{n,k} \big\{  \dot m (\hat \beta, \hat \eta_k) \big \} \Big]^{-1}.
+ \end{equation*}
+
+% a draft proof 
+%  \subsection{What if the weight is specified wrong}
+
+%  \begin{align*}
+%     0 &= \P_n \left[\sum_{t=1}^T \hat W_t \left( Y_{t+1}- \hat g(H_t) - (A_t - \tilde p_t (1 | S_t)) f_t (S_t)^\top \hat\beta^{(R)}_n \right)(A_t - \tilde p_t (1 | S_t))f_t (S_t) \right]  \\
+%     & = \P_n \Bigg[\sum_{t=1}^T \tilde p_t \left(\frac{1}{\hat p_t }-\frac{1}{ p_t }+\frac{1}{ p_t }\right)\Bigg( Y_{t+1}- g^\star_t(H_t) + g^\star_t(H_t) -\hat g(H_t) - \\
+%     & ~~~~~~~~~~~~~~~~~~~~~~ (A_t - \tilde p_t (1 | S_t)) f_t (S_t)^\top (\beta^{\star} + \hat\beta^{(R)}_n-\beta^{\star}) \Bigg)(A_t - \tilde p_t (1 | S_t))f_t (S_t) \Bigg]\\
+%     & = \P_n \left[\sum_{t=1}^T W_t \left( Y_{t+1}- g^\star_t(H_t) -  (A_t - \tilde p_t (1 | S_t)) f_t (S_t)^\top \beta^{\star} \right)(A_t - \tilde p_t (1 | S_t))f_t (S_t) \right]  \\
+%     & ~~~~~ +\P_n \left[\sum_{t=1}^T \tilde p_t (A_t - \tilde p_t(1|S_t) )\left( Y_{t+1}- g^\star_t(H_t) -  (A_t - \tilde p_t (1 | S_t)) f_t (S_t)^\top \beta^{\star} \right)\left(\frac{1}{\hat p_t }-\frac{1}{ p_t }\right)f_t(S_t)\right]\\
+%     & ~~~~~ +\P_n \left[\sum_{t=1}^T W_t (A_t - \tilde p_t (1|S_t))(g^\star(H_t)-\hat g_t(H_t))f_t(S_t)\right] \\
+%     & ~~~~~ +\P_n \left[\sum_{t=1}^T\tilde p_t (A_t - \tilde p_t(1|S_t) )(g^\star_t(H_t)- \hat g_t(H_t))\left(\frac{1}{\hat p_t }-\frac{1}{ p_t }\right) f_t(S_t)\right] \\
+%     & ~~~~~ - \P_n\left[\sum_{t=1}^T W_t (A_t - \tilde p_t (1 | S_t))^2 f_t (S_t)f_t (S_t)^\top  \right](\hat\beta^{(R)}_n-\beta^{\star}) \\
+%     & ~~~~~ - \P_n\left[\sum_{t=1}^T \tilde p_t\left(\frac{1}{\hat p_t }-\frac{1}{ p_t }\right) (A_t - \tilde p_t (1 | S_t))^2 f_t (S_t)f_t (S_t)^\top  \right](\hat\beta^{(R)}_n-\beta^{\star}) 
+% \end{align*}
+
+% However, the term below doesn't converge:
+
+% \begin{align*}
+%     &\E\left[\sum_{t=1}^T W_t (A_t - \tilde p_t (1 | S_t))^2 f_t (S_t)f_t (S_t)^\top  \right]  +\E \left[\sum_{t=1}^T \tilde p_t\left(\frac{1}{\hat p_t }-\frac{1}{ p_t }\right) (A_t - \tilde p_t (1 | S_t))^2 f_t (S_t)f_t (S_t)^\top  \right]\\
+%     =& \E\left[\sum_{t=1}^T \tilde p_t (1 | S_t)(1-\tilde p_t (1 | S_t)) f_t (S_t)f_t (S_t)^\top  \right]  \\
+%     & ~~~~~  +\E\left[\sum_{t=1}^T \tilde p_t(1|S_t)(1-\tilde p_t (1 | S_t))^2 \left(\frac{p_t(1|H_t)}{\hat p_t(1|H_t) }-1\right)  f_t (S_t)f_t (S_t)^\top  \right]  \\
+%     &  ~~~~~  +\E\left[\sum_{t=1}^T \tilde p_t (1 | S_t)^2(1-\tilde p_t (1 | S_t))\left(\frac{p_t(0|H_t)}{\hat p_t(0|H_t) }-1\right) f_t (S_t)f_t (S_t)^\top  \right] \\
+%     =& \E\left[\sum_{t=1}^T \tilde p_t (1 | S_t)(1-\tilde p_t (1 | S_t))\left(\frac{(1-\tilde p_t (1 | S_t))p_t(1|H_t)}{\hat p_t(1|H_t) } + \frac{\tilde p_t (1 | S_t) p_t(0|H_t)}{\hat p_t(0|H_t) }\right) f_t (S_t)f_t (S_t)^\top  \right]
+% \end{align*}
+
+% \section{DR-WCLS estimators}
+
+
+\section{An efficient R-WCLS estimator}
+\label{app:ar-wcls}
+
+As presented in the R-WCLS criterion in Equation \eqref{eq:r-wcls}, $ g_t(H_t,A_t)$ is only used to construct the plug-in estimator $g_t(H_t)$, but the difference between $ g_t(H_t,1)$ and $g_t(H_t,0)$, that is, the causal excursion effect under fully observed history, is not incorporated into the estimating equation \eqref{eq:r-wcls}. Here we introduce a more efficient R-WCLS criterion as follows:
+\begin{equation}
+\label{eq:ar-wcls}
+    0 = \mathbb{P}_n \Big[ \sum_{t=1}^T W_t \big( Y_{t+1}
+- g_t(H_t) - \left(A_t - \tilde p_t (1 | S_t) \right) \left( f_t (S_t)^\top \beta + \Lambda_t^\perp  \right) \big)\left(A_t - \tilde p_t (1 | S_t) \right)f_t (S_t) \Big],
+\end{equation}
+where $\Lambda_t^\perp$ denotes the projection of $g_t(H_t,1)-g_t(H_t,0)$ onto the orthogonal complement of $f_t(S_t)$. The definition of the orthogonal complement is provided in Appendix \ref{app:lemma:ar-wcls-implement} \eqref{ass:ortho-condition}, along with details on constructing a plug-in estimator of $\Lambda_t^\perp$. 
+
+% It's worth noting that integrating a data-adaptive plug-in into the estimating procedure carries the risk of introducing causal bias if the ML prediction does not converge fast enough. In this regard, cross-fitting offers a natural solution by training the supervised learning model on more than half of the dataset, thereby enhancing the prediction and mitigating potential bias. In addition, cross-fitting can preserve the estimator's full-sample efficiency and enable informative error analysis.
+% Assume $\hat\beta^{(ER)}_n$ minimizes the efficient R-WCLS criterion and therefore it solves:
+% $$
+%     0 = \P_n \left[ \sum_{t=1}^T W_t \left( Y_{t+1}
+% - g_t(H_t) - \left(A_t - \tilde p_t (1 | S_t) \right) \left( f_t (S_t)^\top \beta + \Lambda_t^\perp  \right) \right)\left(A_t - \tilde p_t (1 | S_t) \right)f_t (S_t) \right]
+% $$
+
+\subsection{Implementation of the efficient R-WCLS criterion}
+\label{app:lemma:ar-wcls-implement}
+
+Let $f_t(S_t)^\perp$ denote the orthogonal complement of $f_t(S_t)$ in $H_t$, which refers to the set of random variables that are uncorrelated with $f_t(S_t)$ smoothing over time. Here, a rigorous definition of the orthogonal complement of $f_t(S_t)$ is given below \citep{Shia2-wcls}:
+\begin{equation}
+    \label{ass:ortho-condition}
+   f_t(S_t)^\perp \coloneqq \Big\{X_t \in H_t : \E\Big[\sum_{t=1}^T \tilde p_t (1- \tilde p_t)X_t f_t(S_t)Big] = 0 \Big\}.
+\end{equation}
+
+To construct $\Lambda_t^\perp$, i.e., the projection of $\beta(t;H_t)$ onto $f_t(S_t)^\perp$, we can apply a linear working model as follows:
+\begin{equation*}
+    \beta(t;H_t) \sim (f_t(S_t)^\perp)^\top\eta + f_t(S_t)^\top \beta.
+\end{equation*}
+
+Therefore, $\Lambda_t^\perp = (f_t(S_t)^\perp)^\top\eta$. This approach allows us to effectively leverage the information from the nuisance functions $\beta(t;H_t) = g_t(H_t,1) - g_t(H_t,0)$, which can be decomposed into $\Lambda_t^\perp$ and $f_t(S_t)^\top \beta$. Most importantly, the inclusion of $\Lambda_t^\perp$ in the estimating equation does not compromise the consistency of the estimator $\hat\beta_n^{(ER)}$. 
+
+
+\begin{lemma}
+\label{lemma:ar-wcls}
+    Let $\hat\beta^{(ER)}_n$ denote the efficient R-WCLS estimator obtained from solving Equation \eqref{eq:ar-wcls} in Appendix \ref{app:ar-wcls}. 
+    % Assume the randomization probability $p_t(A_t|H_t)$ is known or correctly specified via parametric model~$p_t(A_t | H_t; \theta)$ for $\theta \in \mathbb{R}^d$, given invertibility and moment conditions, 
+    Under Assumptions \ref{ass:po}, \ref{ass:directeffect}, and \ref{ass:p_correct}, given invertibility and moment conditions, $\hat\beta^{(ER)}_n$ is consistent and asymptotically normal such that $\sqrt{n}(\hat\beta^{(ER)}_n - \beta^\star) \rightarrow \mathcal{N}(0, \Sigma_{ER})$, where $\Sigma_{ER}$ is defined in Appendix \ref{app:lemma:ar-wcls}.
+\end{lemma}
+
+
+\subsection{Asymptotic properties}
+\label{app:lemma:ar-wcls}
+
+The asymptotic properties of the efficient R-WCLS estimator follow from the expansion:
+
+\begin{align*}
+    0 &= \P_n \Big[\sum_{t=1}^T W_t \left( Y_{t+1}- \hat g(H_t) - (A_t - \tilde p_t (1 | S_t)) \left( f_t (S_t)^\top \hat\beta^{(ER)}_n + \hat \Lambda_t^\perp  \right) \right)(A_t - \tilde p_t (1 | S_t))f_t (S_t) \Big] \nonumber \\
+    & = \P_n \Big[\sum_{t=1}^T W_t \left( Y_{t+1}- g^\star_t(H_t) -  (A_t - \tilde p_t (1 | S_t)) \left(f_t (S_t)^\top \beta^{\star} +\Lambda_t^\perp \right) \right)(A_t - \tilde p_t (1 | S_t))f_t (S_t) \Big] \nonumber \\
+    & ~~~~~ + \P_n\Big[\sum_{t=1}^T W_t (A_t - \tilde p_t (1 | S_t)) (g^\star_t(H_t) - \hat g(H_t)) f_t (S_t)  \Big]\\
+    & ~~~~~ - \P_n\Big[\sum_{t=1}^T W_t (A_t - \tilde p_t (1 | S_t))^2  (\hat \Lambda_t^\perp-\Lambda_t^\perp) f_t (S_t)  \Big]\\
+    & ~~~~~ - \P_n\Big[\sum_{t=1}^T W_t (A_t - \tilde p_t (1 | S_t))^2 f_t (S_t)f_t (S_t)^\top  \Big](\hat\beta^{(ER)}_n-\beta^{\star}) \nonumber \\
+\end{align*}
+By the WLLN, we have:
+\begin{align*}
+    &\P_n\Big[\sum_{t=1}^T W_t (A_t - \tilde p_t (1 | S_t))^2 f_t (S_t)f_t (S_t)^\top  \Big]  \overset{P}{\to} \E\Big[\sum_{t=1}^T \tilde p_t (1 | S_t)(1-\tilde p_t (1 | S_t)) f_t (S_t)f_t (S_t)^\top  \Big], \\
+    &\P_n \Big[\sum_{t=1}^T W_t (A_t - \tilde p_t (1 | S_t)) f_t (S_t) (g^\star(H_t)-\hat g(H_t)) \Big] \overset{P}{\to} 0 ~~~~\text{(by design),} \\
+    & \P_n\Big[\sum_{t=1}^T W_t (A_t - \tilde p_t (1 | S_t))^2  (\hat \Lambda_t^\perp -\Lambda_t^\perp )f_t (S_t)  \Big] \overset{P}{\to} 0 ~~~~\text{(orthogonal projection).}
+\end{align*}
+% We obtain:
+% \begin{align*}
+%     n^{1/2}(\hat\beta^{(ER)}_n-\beta^{\star}) & = \left\{ \P_n\Big[\sum_{t=1}^T W_t (A_t - \tilde p_t (1 | S_t))^2 f_t (S_t)f_t (S_t)^\top  \Big]\right\}^{-1} \times \\
+%     & n^{1/2}\P_n \Big[\sum_{t=1}^T W_t \left( Y_{t+1}- g^\star_t(H_t)- (A_t - \tilde p_t (1 | S_t))\left( f_t (S_t)^\top \beta^{\star} +\Lambda_t^\perp \right) \right)(A_t - \tilde p_t (1 | S_t))f_t (S_t) \Big] 
+% \end{align*}
+Recall $\tilde Y^{(R)}_{t+1} =Y_{t+1}- g^\star_t(H_t) $. Setting $n \rightarrow \infty$, we obtain 
+\begin{align*}
+    n^{1/2}(\hat\beta^{(ER)}_n-\beta^{\star}) & = n^{1/2}~ \P_n \bigg\{\sum_{t=1}^T ~ \E\Big[\sum_{t=1}^T \tilde p_t (1 | S_t)(1-\tilde p_t (1 | S_t)) f_t (S_t)f_t (S_t)^\top  \Big]^{-1} \times \\
+    &~~~~~~~ W_t \left( \tilde Y^{(R)}_{t+1}- (A_t - \tilde p_t (1 | S_t)) \left( f_t (S_t)^\top \beta^{\star} +\Lambda_t^\perp \right)  \right)(A_t - \tilde p_t (1 | S_t))f_t (S_t) \bigg\} + o_p(1).
+\end{align*}
+
+By definition of $\beta^\star$:
+\begin{equation*}
+    \E \Big[\sum_{t=1}^T W_t \left( \tilde Y^{(R)}_{t+1}- (A_t - \tilde p_t (1 | S_t)) \left( f_t (S_t)^\top \beta^{\star} +\Lambda_t^\perp \right)  \right)(A_t - \tilde p_t (1 | S_t))f_t (S_t) \Big] =0
+\end{equation*}
+
+Consequently, under regularity conditions, the estimator $\hat\beta^{(ER)}_n \overset{P}{\to} \beta^{\star}$; that is, $\hat\beta^{(ER)}_n$ is consistent. The influence function for $\hat\beta^{(ER)}_n$ is:
+\begin{align}
+        &\sum_{t=1}^T ~  \E\Big[\sum_{t=1}^T \tilde p_t (1 | S_t)(1-\tilde p_t (1 | S_t)) f_t (S_t)f_t (S_t)^\top  \Big]^{-1} \times \nonumber \\
+        & ~~~~~~~~~~~~~W_t \left( \tilde Y^{(R)}_{t+1}- (A_t - \tilde p_t (1 | S_t)) \left( f_t (S_t)^\top \beta^{\star} +\Lambda_t^\perp \right)  \right)(A_t - \tilde p_t (1 | S_t))f_t (S_t).
+\end{align}
+
+Then under moment conditions, we have asymptotic normality with variance given by $\Sigma_R=Q^{-1} W Q^{-1}$, where
+\begin{align*}
+    Q & = \E\Big[\sum_{t=1}^T \tilde p_t (1 | S_t)(1-\tilde p_t (1 | S_t)) f_t (S_t)f_t (S_t)^\top  \Big], \\
+    W &= \E \Big[ \Big(\sum_{t=1}^T W_t \left( \tilde Y^{(R)}_{t+1}- (A_t - \tilde p_t (1 | S_t)) \left( f_t (S_t)^\top \beta^{\star} +\Lambda_t^\perp \right)  \right)(A_t - \tilde p_t (1 | S_t))f_t (S_t) \Big)^2\Big].
+\end{align*}
+
+In conclusion, we establish that the estimator minimizing the efficient R-WCLS criterion $\hat\beta^{(ER)}_n$ is consistent and asymptotically normal. Under sample splitting, the asymptotic variance can be estimated by Equation \eqref{eq:asymptotic_var} with:
+\begin{align*}
+    m &= \sum_{t=1}^T \hat W^{(k)}_t \left( \tilde Y^{(R)}_{t+1}- (A_t - \hat{ \tilde p}_t^{(k)} (1|S_t)) \left( f_t (S_t)^\top \hat\beta^{(ER)}_n + \hat \Lambda_t^{\perp (k)} \right) \right)(A_t - \hat{ \tilde p}_t^{(k)} (1|S_t))f_t (S_t) ,\\
+    \dot m & = \frac{\partial m(\beta, \eta)}{\partial \beta}  =  \sum_{t=1}^T \hat{ \tilde p}_t^{(k)} (1|S_t)(1-\hat{ \tilde p}_t^{(k)} (1|S_t)) f_t (S_t)f_t (S_t)^\top .
+\end{align*}
+
+\subsection{Efficiency gain over the WCLS estimator}
+\label{app:dif_rnwcls}
+
+
+To reconcile the notations, we write the estimating equation in a general form, from which can obtain a consistent estimate of $\beta^\star$ by solving:
+$$
+\E \Big[ \sum_{t=1}^T W_t \left( Y_{t+1}
+- g_t(H_t) - \left(A_t - \tilde p_t (1 | S_t) \right) \left(  f_t (S_t)^\top \beta + \Lambda_t^\perp \right) \right)\left(A_t - \tilde p_t (1 | S_t) \right)f_t (S_t) \Big] = 0.
+$$
+
+% let $\tilde g_t(H_t,A_t)$ be a working model estimating $\E[Y_{t+1}|H_t,A_t]$. For simplicity, we use $\Delta_t$ to denote $\beta(t;H_t)$, and 
+% \begin{align*}
+%     % \Lambda_t^\perp &= \E\left[ g_t(H_t,A_t = 1) - g_t(H_t, A_t = 0)|[f_t(S_t)]^\perp \right] \\
+%     \tilde \Lambda_t^\perp &= \E\left[ \tilde g_t(H_t,A_t = 1) - \tilde g_t(H_t, A_t = 0)|f_t(S_t)^\perp \right] \\
+%    \tilde g_t(H_t) &= \E[W_t \tilde g_t(H_t,A_t)|H_t] \\
+%    \epsilon(H_t) &= g(H_t)  -\tilde g(H_t) 
+%  % \epsilon(\Delta_t) &= \Delta_t - f_t(S_t)^\top \beta_t^\star - \tilde \Delta_t \\
+%  % \epsilon(H_t, A_t) & = \epsilon(H_t) + (A_t - \tilde p_t)\epsilon(\Delta_t) \\
+% \end{align*}
+
+% Thus, we can write the WCLS method with $\tilde g_t(H_t, A_t) = g_t(H_t)^\top \alpha + (A_t - \tilde p_t)f_t(S_t)^\top \beta$, and therefore $\tilde g(H_t) = g_t(H_t)^\top \alpha$, and $\tilde \Delta_t = \E[\tilde g_t(H_t,A_t = 1) - \tilde g_t(H_t, A_t = 0)] = f_t(S_t)^\top \beta$, therefore $\tilde \Lambda_t^\perp =0$. Recall $ \tilde Y^{(R)}_{t+1} = Y_{t+1}- g(H_t)$, and
+
+For WCLS, denote the linear working model for $\E[Y_{t+1}|H_t,A_t]$ as $\tilde g_t(H_t, A_t)$. We can then write the estimating equation as:%= g_t(H_t)^\top \alpha + (A_t - \tilde p_t)f_t(S_t)^\top \beta$, therefore $\tilde g(H_t) = g_t(H_t)^\top \alpha$ and $\tilde \Lambda_t^\perp =0$. 
+\begin{align*}
+    \E \Big[ \sum_{t=1}^T W_t \left( Y_{t+1}
+- \tilde g_t(H_t) - \left(A_t - \tilde p_t (1 | S_t) \right)  (f_t (S_t)^\top \beta + \tilde \Lambda_t^\perp)\right)\left(A_t - \tilde p_t (1 | S_t) \right)f_t (S_t) \Big] =0.
+\end{align*}
+
+For an efficient R-WCLS estimator, recall $ \tilde Y^{(R)}_{t+1} = Y_{t+1}- g(H_t)$, the estimating equation can be written as:
+\begin{align*}
+   0 &= \E \Big[ \sum_{t=1}^T W_t \left( Y_{t+1}
+- g_t(H_t) - \left(A_t - \tilde p_t (1 | S_t) \right) \left( f_t (S_t)^\top \beta + \Lambda_t^\perp  \right) \right)\left(A_t - \tilde p_t (1 | S_t) \right)f_t (S_t) \Big] \\
+&= \E \Big[ \sum_{t=1}^T W_t \left( \tilde Y^{(R)}_{t+1} - \left(A_t - \tilde p_t (1 | S_t) \right) \left( f_t (S_t)^\top \beta + \Lambda_t^\perp  \right) \right)\left(A_t - \tilde p_t (1 | S_t) \right)f_t (S_t) \Big].
+\end{align*}
+
+Since both methods yield consistent estimates, we now compare their asymptotic variances. To demonstrate that the efficient R-WCLS estimator has a smaller asymptotic variance than the WCLS estimator (i.e., $\Sigma^{(ER)} - \Sigma$ is negative semidefinite), we require the following assumption:
+\begin{assumption}
+\label{ass:conditional-ind}
+    The residual $e_t \coloneqq Y_{t+1} - g(H_t, A_t)$ is  uncorrelated with future states given history~$H_t$ and treatment~$A_t$, i.e., $\E[e_t f_{t'}(S_{t'})\Lambda^\perp_{t'}|H_t, A_t] =0, ~ \forall t < t'$.
+\end{assumption}
+For the WCLS estimator, the asymptotic variance can be calculated as:
+\begin{align*}
+    \Sigma = & \E\Big[\sum_{t=1}^T \tilde p_t (1 | S_t)(1-\tilde p_t (1 | S_t)) f_t (S_t)f_t (S_t)^\top  \Big]^{-1} \times \\
+    &~~~~~ \E \Big[\Big(\sum_{t=1}^T W_t \left( Y_{t+1} -\tilde g_t(H_t) - (A_t - \tilde p_t (1 | S_t)) (f_t (S_t)^\top \beta^{\star}+\tilde \Lambda_t^\perp) \right)(A_t - \tilde p_t (1 | S_t)) f_t (S_t)\Big)^2 \Big] \times\\
+    &~~~~~ \E\Big[\sum_{t=1}^T \tilde p_t (1 | S_t)(1-\tilde p_t (1 | S_t)) f_t (S_t)f_t (S_t)^\top  \Big]^{-1},
+\end{align*}
+and for the efficient R-WCLS estimator, the asymptotic variance can be calculated as:
+\begin{align*}
+    \Sigma^{(ER)} = & \E\Big[\sum_{t=1}^T \tilde p_t (1 | S_t)(1-\tilde p_t (1 | S_t)) f_t (S_t)f_t (S_t)^\top  \Big]^{-1} \times \\
+    &~~~~~~~~~~~~ \E \Big[\Big(\sum_{t=1}^T W_t \left(\tilde Y^{(R)}_{t+1}  - (A_t - \tilde p_t (1 | S_t)) (f_t (S_t)^\top \beta^{\star} + \Lambda_t^\perp )\right)(A_t - \tilde p_t (1 | S_t)) f_t (S_t)\Big)^2 \Big] \times\\
+    &~~~~~~~~~~~~  \E\Big[\sum_{t=1}^T \tilde p_t (1 | S_t)(1-\tilde p_t (1 | S_t)) f_t (S_t)f_t (S_t)^\top  \Big]^{-1}
+\end{align*}
+
+Denote $\epsilon(H_t) = g(H_t)  -\tilde g(H_t)$, we have the following derivation: 
+\begin{align*}
+    & \E \Big[\Big(\sum_{t=1}^T W_t \left( Y_{t+1} -\tilde g_t(H_t) - (A_t - \tilde p_t (1 | S_t)) (f_t (S_t)^\top \beta^{\star}+\tilde \Lambda_t^\perp) \right)(A_t - \tilde p_t (1 | S_t)) f_t (S_t)\Big)^2 \Big] \\
+    =& \E \Big[\Big(\sum_{t=1}^T W_t \left(\tilde Y^{(R)}_{t+1} + \epsilon(H_t) - (A_t - \tilde p_t (1 | S_t)) (f_t (S_t)^\top \beta^{\star}+\tilde \Lambda_t^\perp + \Lambda_t^\perp -\Lambda_t^\perp ) \right)(A_t - \tilde p_t (1 | S_t)) f_t (S_t)\Big)^2 \Big] \\
+    =& \E \Big[\Big(\sum_{t=1}^T W_t \left(\tilde Y^{(R)}_{t+1}  - (A_t - \tilde p_t (1 | S_t))(f_t (S_t)^\top \beta^{\star} + \Lambda_t^\perp )\right)(A_t - \tilde p_t (1 | S_t)) f_t (S_t)\Big)^2 \Big]\\
+    & ~~~~~~ +\E \Big[\Big(\sum_{t=1}^T W_t \epsilon(H_t,A_t)(A_t - \tilde p_t (1 | S_t)) f_t (S_t)\Big)^2 \Big]\\
+    \geq & \E \Big[\Big(\sum_{t=1}^T W_t \left(\tilde Y^{(R)}_{t+1}  - (A_t - \tilde p_t (1 | S_t)) (f_t (S_t)^\top \beta^{\star} + \Lambda_t^\perp )\right)(A_t - \tilde p_t (1 | S_t)) f_t (S_t)\Big)^2 \Big],
+\end{align*}
+where $\epsilon(H_t,A_t) = \epsilon(H_t) + (A_t -\tilde p_t (1 | S_t) )(\Lambda_t^\perp-\tilde \Lambda_t^\perp)$. The interaction term is 0 because:
+\begin{align*}
+    &\E\Big[\sum_{t, t'}^T W_t \left( \tilde Y^{(R)}_{t+1}  - (A_t - \tilde p_t ) (f_t (S_t)^\top \beta^{\star} + \Lambda_t^\perp )\right)(A_t - \tilde p_t)f_t (S_t)W_{t'}\epsilon(H_{t'},A_{t'})(A_{t'} - \tilde p_{t'})f_{t'} (S_{t'})^\top \Big]\\
+    =& \E\Big[\sum_{t, t'}^T W_t \left(Y_{t+1}  - g^\star_t(H_t,A_t) \right) (A_t - \tilde p_t)f_t (S_t)W_{t'}\epsilon(H_{t'},A_{t'})(A_{t'} - \tilde p_{t'})f_{t'} (S_{t'})^\top \Big]
+\end{align*}
+Here the first to second line uses the fact that $f_t(S_t)^\top \beta^\star + \Lambda_t^\perp = g_t(H_t,1) - g_t (H_t, 0)$ so we can then get $\tilde Y^{(R)}_{t+1}  - (A_t - \tilde p_t ) (f_t (S_t)^\top \beta^{\star} + \Lambda_t^\perp ) = Y_{t+1}  - g^\star_t(H_t,A_t) $. For $t \geq t'$, by iterated expectation, we have:
+\begin{align*}
+    & \E\Big[\sum_{t, t'}^T W_t \underbrace{\E\left[\left(Y_{t+1}  - g^\star_t(H_t,A_t) \right) |H_t,A_t\right] }_{=0}W_{t'}\epsilon(H_{t'},A_{t'})(A_{t'} - \tilde p_{t'})f_{t'} (S_{t'})^\top(A_t - \tilde p_t)f_t (S_t)\Big]\\
+    & = 0.
+\end{align*}
+
+For $t<t'$, by iterated expectation, we have:
+
+\begin{align*}
+    & \E\Big[\sum_{t, t'}^T W_t \left(Y_{t+1}  - g^\star_t(H_t,A_t) \right) \E\left[W_{t'}\epsilon(H_{t'},A_{t'})(A_{t'} - \tilde p_{t'})f_{t'} (S_{t'})^\top |H_{t'}\right](A_t - \tilde p_t)f_t (S_t)\Big] \\
+   = & \E\Big[\sum_{t, t'}^T W_t \left(Y_{t+1}  - g^\star_t(H_t,A_t) \right) \E\left[\tilde p_{t'}(1 - \tilde p_{t'})\Lambda_{t'}^\perp f_{t'} (S_{t'})^\top |H_{t'}\right](A_t - \tilde p_t)f_t (S_t)\Big] \\
+   = & \E\Big[\sum_{t, t'}^T W_t \E \big[\underbrace{\left(Y_{t+1}  - g^\star_t(H_t,A_t) \right) \tilde p_{t'}(1 - \tilde p_{t'})\Lambda_{t'}^\perp f_{t'} (S_{t'})^\top  |A_t,H_t }_{\text{conditionally independent by Assumption \ref{ass:conditional-ind}}} \big] (A_t - \tilde p_t)f_t (S_t)\Big] \\
+    = & \E\Big[\sum_{t, t'}^T W_t \underbrace{\E \left[Y_{t+1}  - g^\star_t(H_t,A_t)|A_t,H_t\right] }_{=0}\E\left[\tilde p_{t'}(1 - \tilde p_{t'})\Lambda_{t'}^\perp f_{t'} (S_{t'})^\top |A_t,H_t \right] (A_t - \tilde p_t)f_t (S_t)\Big] \\
+   = & 0.
+\end{align*}
+
+
+
+% For the inner conditional expectation term, we have:
+% \begin{align*}
+%     &\E\left[\E\left[W_{t'}\epsilon(H_{t'},A_{t'})(A_{t'} - \tilde p_{t'})f_{t'} (S_{t'})^\top |H_{t'}\right]|S_{t'}\right]\\
+%     =& \E\left[\E\left[W_{t'}\left(\epsilon(H_{t'}) + (A_{t'} -\tilde p_{t'} (1 | S_{t'}) )\Lambda_{t'}^\perp \right)(A_{t'} - \tilde p_{t'})f_{t'} (S_{t'})^\top |H_{t'}\right] |S_{t'}\right]\\
+%     =& \E\left[\E\left[W_{t'}\epsilon(H_{t'}) (A_{t'} - \tilde p_{t'})f_{t'} (S_{t'})^\top |H_{t'} \right] |S_{t'}\right] + \E\left[\tilde p_{t'}(1 - \tilde p_{t'}) \Lambda_{t'}^\perp  f_{t'} (S_{t'})^\top |S_{t'}\right]\\
+%     =& 0
+% \end{align*}
+
+% For the summation above, the first term is 0 due to the study design, and the second term is 0 because of the orthogonal projections of the treatment effect onto $f_{t'} (S_{t'})$ and $f_{t'} (S_{t'})^\perp$. In conclusion, the interaction term is 0. 
+Therefore, the above derivation shows that $\Sigma^{(ER)}-\Sigma$ is negative semidefinite. This indicates that using the efficient R-WCLS to estimate treatment effect $\beta^\star$ is more efficient than WCLS. In the case when we estimate $\beta_t^\star$ nonparametrically rather than smoothing over time, the interaction terms for $t \neq t'$ do not exist, therefore the conclusion holds without the conditional independence assumption.
+
+
+\section{Proof of Theorem \ref{thm:asymptotics_dr}}
+\label{app:dr-wlcs}
+
+\subsection{Double robustness property}
+
+The following is proof of the double robustness of the DR-WCLS estimator. Assume $\hat \beta^{(DR)}_n$ minimizes the \emph{DR-WCLS} criterion:
+
+\begin{equation*}
+    \mathbb{P}_n \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \Big(\frac{W_t (A_t - \tilde p_t (1|S_t))(Y_{t+1}- g_t(H_t,A_t))}{\tilde \sigma^2_t(S_t)} + \beta (t; H_t) - f_t(S_t)^\top \beta\Big)^2\Big].  
+\end{equation*}
+
+Here the true randomization probability is $p_t(A_t|H_t)$, and the outcome conditional expectation (also known as the outcome regression):
+\begin{equation*}
+    \E[Y_{t+1}|H_t,A_t] = g_t^\star(H_t,A_t)
+\end{equation*}
+Denote $\beta (t; H_t) = g_t^\star(H_t,1)-g_t^\star(H_t,0) $. The corresponding ML estimators are denoted as $\hat g_t(H_t,A_t)$ and $\hat \beta (t; H_t)$. We consider the estimating equation of the objective function above:
+\begin{align*}
+    0 &= \E \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \Big(\frac{W_t (A_t - \tilde p_t (1|S_t))(Y_{t+1}-  g_t(H_t,A_t))}{\tilde \sigma^2_t(S_t)} +  \beta (t; H_t) - f_t(S_t)^\top \beta^{(DR)}\Big) f_t(S_t) \Big]\\
+    & = \E \Big[ \sum_{t=1}^T W_t (A_t - \tilde p_t (1|S_t))(Y_{t+1}-  g_t(H_t,A_t))f_t(S_t) \Big]+ \E \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \left( \beta (t; H_t) - f_t(S_t)^\top \beta^{(DR)} \right)f_t(S_t) \Big] 
+\end{align*}
+
+If the conditional expectation $g_t(H_t,A_t)$ is correctly specified, the first term above boils down to: 
+\begin{align*}
+    & \E \Big[ \sum_{t=1}^T W_t (A_t - \tilde p_t (1|S_t))(Y_{t+1}-  g_t(H_t,A_t))f_t(S_t) \Big] \\
+    = & \E \Big[ \sum_{t=1}^T W_t (A_t - \tilde p_t (1|S_t))\E[Y_{t+1}-  g_t(H_t,A_t)|H_t,A_t]f_t(S_t) \Big]\\
+    =& 0,
+\end{align*}
+and only the second term remains. To estimate $\hat\beta_n^{(DR)}$, we then solve the following equation:
+\begin{align*}
+    \E \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \left( \beta (t; H_t) - f_t(S_t)^\top \beta \right)f_t(S_t) \Big] =0 
+\end{align*}
+By the definition of $\beta^\star$, $\E \big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \left( \beta (t; H_t) - f_t(S_t)^\top \beta^\star \right)f_t(S_t) \big] =0$ holds.
+Under regularity conditions, the estimator $\hat\beta^{(DR)}_n \overset{P}{\to} \beta^{\star}$; that is, $\hat\beta^{(DR)}_n$ is consistent. Another case is when the treatment randomization probability is correctly specified. Then we have:
+\begin{align*}
+    &\E \Big[ \sum_{t=1}^T W_t (A_t - \tilde p_t (1|S_t))(Y_{t+1}-  \hat g_t(H_t,A_t))f_t(S_t) \Big]+ \E \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \left( \hat\beta (t; H_t) - f_t(S_t)^\top \beta  \right)f_t(S_t) \Big] \\
+    =& \E \Big[ \sum_{t=1}^T \tilde p_t (1|S_t)(1 - \tilde p_t (1|S_t))\big(\E[Y_{t+1}|H_t, A_t =1]-  \E[Y_{t+1}|H_t, A_t =0] - \hat\beta(H_t,A_t)\big)f_t(S_t) \Big] \\
+     &+\E \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \big( \hat\beta (t; H_t) - f_t(S_t)^\top \beta  \big)f_t(S_t) \Big]\\
+     =&  \E \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \left( \E[Y_{t+1}|H_t, A_t =1]-  \E[Y_{t+1}|H_t, A_t =0] - f_t(S_t)^\top \beta  \right)f_t(S_t) \Big]
+\end{align*}
+Similar argument as above, under regularity conditions, the estimator $\hat\beta^{(DR)}_n \overset{P}{\to} \beta^{\star}$; that is, $\hat\beta^{(DR)}_n$ is consistent.
+
+
+
+\subsection{Asymptotic properties for DR-WCLS estimators }
+
+Assume $\hat \beta^{(DR)}_n$ minimizes the \emph{DR-WCLS} criterion:
+\begin{equation*}
+    \mathbb{P}_n \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \Big(\frac{\hat W_t (A_t - \tilde p_t (1|S_t))(Y_{t+1}- \hat g_t(H_t,A_t))}{\tilde \sigma^2_t(S_t)} + \hat \beta (t; H_t) - f_t(S_t)^\top \beta^{(DR)}\Big)^2\Big].
+\end{equation*}
+
+The estimated treatment randomization probability is denoted as $\hat p_t = \hat p(A_t|H_t)$, thus we have the weight $W_t$ estimated by $ \hat W_t = \tilde p_t(A_t|S_t)/ \hat p_t(A_t|H_t)$. And the estimating equation is:
+\begin{align}
+    0 &= \P_n \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \Big(\frac{ \tilde p_t (A_t|S_t) (A_t - \tilde p_t (1|S_t))(Y_{t+1}-  \hat g_t(H_t,A_t))}{\hat p_t(A_t|H_t) \tilde \sigma^2_t(S_t)} +  \hat \beta (t; H_t) - f_t(S_t)^\top \beta^{(DR)}\Big) f_t(S_t) \Big].
+\end{align}
+
+Expand the right-hand side, we have:
+\begin{align*}
+    &\P_n \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \Big(\frac{ \tilde p_t (A_t|S_t) (A_t - \tilde p_t (1|S_t))\big(Y_{t+1}-  \hat g_t(H_t,A_t)\big)}{\hat p_t(A_t|H_t) \tilde \sigma^2_t(S_t)} +  \hat \beta (t; H_t) - f_t(S_t)^\top \beta \Big) f_t(S_t) \Big] \\
+    =&\P_n \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \Big(\frac{ \tilde p_t (A_t - \tilde p_t(1|S_t) )\big(Y_{t+1}- g^\star_t(H_t,A_t)+g^\star_t(H_t,A_t)- \hat g_t(H_t,A_t)\big)}{\tilde \sigma^2_t(S_t)}\Big(\frac{1}{\hat p_t }-\frac{1}{ p_t }+\frac{1}{ p_t }\Big) + \\
+    & \beta (t; H_t)-f_t(S_t)^\top \beta^\star  +(\hat \beta (t; H_t)-\beta (t; H_t)) - f_t(S_t)^\top (\beta -\beta^\star)\Big) f_t(S_t) \Big]\\
+    =& \P_n \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t)\Big( \frac{ W_t (A_t - \tilde p_t(1|S_t) )\big(Y_{t+1}- g^\star_t(H_t,A_t)\big)}{\tilde \sigma^2_t(S_t)}+\beta (t; H_t)-f_t(S_t)^\top \beta^\star\Big) f_t(S_t)\Big]\\
+    &   + \P_n \Big[\sum_{t=1}^T \tilde p_t (A_t - \tilde p_t(1|S_t) )\big(Y_{t+1}- g^\star_t(H_t,A_t)\big)\Big(\frac{1}{\hat p_t }-\frac{1}{ p_t }\Big)f_t(S_t)\Big]\\
+    & + \P_n \Big[\sum_{t=1}^T\tilde p_t (A_t - \tilde p_t(1|S_t) )(g^\star_t(H_t,A_t)- \hat g_t(H_t,A_t))\Big(\frac{1}{\hat p_t }-\frac{1}{ p_t }\Big) f_t(S_t)\Big]\\
+    & + \P_n \Big[\sum_{t=1}^T W_t (A_t - \tilde p_t (1|S_t))(g^\star(H_t,A_t)-\hat g_t(H_t,A_t))f_t(S_t)\Big] \\
+    & + \P_n \Big[\sum_{t=1}^T  \tilde \sigma^2_t(S_t) (\hat \beta (t; H_t)-\beta (t; H_t))f_t(S_t)\Big]\\
+    & -\P_n \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) f_t(S_t)f^\top_t(S_t)\Big](\beta -\beta^\star).
+\end{align*}
+By WLLN, the following convergence result holds:
+\begin{align*}
+ \P_n \Big[\sum_{t=1}^T \tilde p_t (A_t - \tilde p_t(1|S_t) )(Y_{t+1}- g^\star_t(H_t,A_t))\Big(\frac{1}{\hat p_t }-\frac{1}{ p_t }\Big)f_t(S_t)\Big]&\overset{P}{\to} 0 ~~~~\text{(correct model specification),} \\
+    % \P_n \left[\sum_{t=1}^T W_t (A_t - \tilde p_t (1|S_t))(g^\star(H_t,A_t)-\hat g_t(H_t,A_t))f_t(S_t)\right]&\overset{P}{\to} 0 ~~~~ \text{(Sample Splitting)} \\
+    % \P_n \left[\sum_{t=1}^T  \tilde \sigma^2_t(S_t) (\hat \beta (t; H_t)-\beta (t; H_t))f_t(S_t)\right]&\overset{P}{\to} 0  ~~~~ \text{(Sample splitting)} \\
+    \P_n \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) f_t(S_t)f^\top_t(S_t)\Big] &\overset{P}{\to} \E\Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) f_t(S_t)f^\top_t(S_t)\Big]. 
+\end{align*}
+and
+\begin{align*}
+    & \P_n \Big[\sum_{t=1}^T W_t (A_t - \tilde p_t (1|S_t))(g^\star(H_t,A_t)-\hat g_t(H_t,A_t))f_t(S_t)\Big] +\\
+    &~~~~~~~~~~~~~~\P_n \Big[\sum_{t=1}^T  \tilde \sigma^2_t(S_t) (\hat \beta (t; H_t)-\beta (t; H_t))f_t(S_t)\Big]\overset{P}{\to} 0 ~~~~\text{(terms cancellation).}
+\end{align*}
+To see this, we have:
+\begin{align*}
+    % &\E \big[  W_t (A_t - \tilde p_t (1|S_t))\big(g^\star(H_t,A_t)-\hat g_t(H_t,A_t)\big)f_t(S_t)\big] + \E \big[   \tilde \sigma^2_t(S_t) \big(\hat \beta (t; H_t)-\beta (t; H_t)\big)f_t(S_t)\big] \\
+    & \E \big[  W_t (A_t - \tilde p_t (1|S_t))\big(g^\star(H_t,A_t)-\hat g_t(H_t,A_t)\big)f_t(S_t) +\tilde \sigma^2_t(S_t) \big(\hat \beta (t; H_t)-\beta (t; H_t)\big)f_t(S_t)\big]\\
+    = &  \E\Big[\E\big[W_t (A_t - \tilde p_t (1|S_t))\big(g^\star(H_t,A_t)-\hat g_t(H_t,A_t)\big) | H_t\big]f_t(S_t) +\tilde \sigma^2_t(S_t) \big(\hat \beta (t; H_t)-\beta (t; H_t)\big)f_t(S_t) \Big]\\
+    = & \E\big[\tilde \sigma^2_t(S_t) \big(\beta (t; H_t)-\hat \beta (t; H_t)\big)f_t(S_t) +\tilde \sigma^2_t(S_t) \big(\hat \beta (t; H_t)-\beta (t; H_t)\big)f_t(S_t) \big]\\
+    = & 0
+\end{align*}
+Apart from the nicely-behaved term above, the only term that might be problematic and causes bias is:
+$$
+\P_n \Big[\sum_{t=1}^T\tilde p_t (A_t - \tilde p_t(1|S_t) )(g^\star_t(H_t,A_t)- \hat g_t(H_t,A_t))\Big(\frac{1}{\hat p_t }-\frac{1}{ p_t }\Big) f_t(S_t)\Big],
+$$
+which will converge to:
+\begin{align*}
+    \E\Big[\sum_{t=1}^T \Big(\underbrace{\sum_{a \in \{0,1 \}} \frac{ \tilde \sigma^2_t(S_t)}{a\hat p_t(1|H_t)+ (1-a)(1-\hat p_t(1|H_t))}(p_t(1|H_t)-\hat p_t(1|H_t))(g(H_t,a)-\hat g(H_t,a))}_{\text{(I)}}\Big) f_t(S_t)\Big].
+\end{align*}
+
+In our context, $T$ is finite and fixed. Therefore, by the fact that $\hat p_t(1|H_t))$ is bounded away from zero and one, along with the Cauchy–Schwarz inequality, we have that (up to a multiplicative constant) term (I) is bounded above by:
+% $$
+% \mathbf{\hat B}_t (H_t) = \sum_{a \in \{0,1 \}}||p_t(1|H_t)-\hat p_t(1|H_t)||~||g(H_t,a)-\hat g(H_t,a)||
+% $$
+%  therefore, the total deviation is bounded (up to a multiplicative constant) above by:
+\begin{equation}
+\label{app:eq-error}
+    \mathbf{\hat B} = \E \Big[\sum_{t=1}^T \sum_{a \in \{0,1 \}}\left\Vert p_t(1|H_t)-\hat p_t(1|H_t)\right\Vert \left\Vert g(H_t,a)-\hat g(H_t,a)\right\Vert \Big].
+\end{equation}
+Assuming we have nuisance estimates that can make $\mathbf{\hat B}$ asymptotically negligible, then the DR-WCLS estimator satisfies:
+\begin{align*}
+    n^{1/2}(\hat\beta^{(DR)}_n-\beta^{\star}) & = n^{1/2}~ \P_n \bigg[\sum_{t=1}^T ~ \E\Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) f_t(S_t)f^\top_t(S_t)\Big]^{-1} \tilde \sigma^2_t(S_t) (\beta(t;H_t) - f_t(S_t)\beta^\star)f_t(S_t) \bigg] + o_p(1),
+\end{align*}
+and it is efficient with influence function:
+\begin{align*}
+        &\sum_{t=1}^T ~  \E\Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) f_t (S_t)f_t (S_t)^\top  \Big]^{-1} \tilde \sigma^2_t(S_t) (\beta(t;H_t) - f_t(S_t)\beta^\star)f_t(S_t).
+\end{align*}
+
+Under moment conditions, we have asymptotic normality with variance given by $\Sigma_{DR}=Q^{-1} W Q^{-1}$, where
+\begin{align*}
+    Q & = \E\Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) f_t (S_t)f_t (S_t)^\top  \Big], \\
+    W &= \E \Big[ \Big(\sum_{t=1}^T \tilde \sigma^2_t(S_t) (\beta(t;H_t) - f_t(S_t)\beta^\star)f_t(S_t)\Big)^2\Big].
+\end{align*}
+
+
+
+\subsection{Asymptotic variance using sample splitting}
+
+Built on the previous doubly robust property, we know that if either the conditional expectation model $g_t(H_t,A_t)$ or the treatment randomization probability $p_t(A_t|H_t)$ is correctly specified, we can obtain a consistent estimator of $\beta^\star$. In this section, we provide the asymptotic variance estimation under sample splitting. Without loss of generality, we assume that the treatment randomization probability $p_t(A_t|H_t)$ is correctly specified. For simplicity, we use $\tilde\sigma_t^{2(k)}$ to denote $\tilde \sigma^2_t(S_t)^{(k)}$ The asymptotic properties of the DR-WCLS estimator follow from the expansion:
+\begin{align*}
+    0 &= \frac{1}{K}\sum_{k=1}^K \mathbb{P}_{n,k} \Big[\sum_{t=1}^T \tilde\sigma_t^{2(k)} \Big(\frac{W_t (A_t - \tilde p^{(k)}_t (1|S_t))(Y_{t+1}- \hat g^{(k)}_t(H_t,A_t))}{\tilde\sigma_t^{2(k)}} + \hat \beta^{(k)} (t; H_t) - f_t(S_t)^\top \hat\beta^{(DR)}_n\Big) f_t(S_t) \Big]\\
+    & =  \frac{1}{K}\sum_{k=1}^K \mathbb{P}_{n,k} \bigg[\sum_{t=1}^T \tilde\sigma_t^{2(k)} \Big(\frac{W_t (A_t - \tilde p_t (1|S_t))(Y_{t+1}- g^\star(H_t,A_t)+g^\star(H_t,A_t)-\hat g^{(k)}_t(H_t,A_t))}{\tilde\sigma_t^{2(k)}} + \\
+    & ~~~~~~~\beta (t; H_t) +(\hat \beta^{(k)} (t; H_t)-\beta (t; H_t)) - f_t(S_t)^\top \beta^\star - f_t(S_t)^\top (\hat\beta^{(DR)}_n-\beta^\star) \Big) f_t(S_t) \bigg]\\
+    & = \frac{1}{K}\sum_{k=1}^K \mathbb{P}_{n,k}  \Big[\sum_{t=1}^T\tilde\sigma_t^{2(k)} \Big( \frac{W_t (A_t - \tilde p^{(k)}_t (1|S_t))(Y_{t+1}- g^\star(H_t,A_t))}{\tilde\sigma_t^{2(k)}}+ \beta(t;H_t)-f_t(S_t)^\top \beta^\star \Big)f_t(S_t)\Big]\\
+    % & = \P_n \left[\sum_{t=1}^T W_t (A_t - \tilde p_t (1|S_t))(Y_{t+1}- g^\star(H_t,A_t))f_t(S_t)\Big]+\P_n \left[\sum_{t=1}^T  \tilde \sigma^2_t(S_t) (\beta (t; H_t)-f_t(S_t)^\top \beta^\star )f_t(S_t)\Big] \\
+    &+\frac{1}{K}\sum_{k=1}^K \mathbb{P}_{n,k}  \Big[\sum_{t=1}^T W_t (A_t - \tilde p^{(k)}_t (1|S_t))(g^\star(H_t,A_t)-\hat g^{(k)}_t(H_t,A_t))f_t(S_t)\Big]\\
+    & + \frac{1}{K}\sum_{k=1}^K \mathbb{P}_{n,k}  \Big[\sum_{t=1}^T  \tilde\sigma_t^{2(k)} (\hat \beta^{(k)} (t; H_t)-\beta (t; H_t))f_t(S_t)\Big]\\
+    & -\frac{1}{K}\sum_{k=1}^K \mathbb{P}_{n,k}  \Big[\sum_{t=1}^T \tilde\sigma_t^{2(k)} f_t(S_t)f^\top_t(S_t)\Big](\hat\beta^{(DR)}_n-\beta^\star)
+\end{align*}
+By the WLLN, we have the term cancellation as follows:
+\begin{align*}
+    & \frac{1}{K}\sum_{k=1}^K \mathbb{P}_{n,k} \Big[\sum_{t=1}^T W_t (A_t - \tilde p^{(k)}_t (1|S_t))(g^\star(H_t,A_t)-\hat g^{(k)}_t(H_t,A_t))f_t(S_t)\Big] +\\
+    &~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\frac{1}{K}\sum_{k=1}^K \mathbb{P}_{n,k} \Big[\sum_{t=1}^T  \tilde\sigma_t^{2(k)} (\hat \beta^{(k)} (t; H_t)-\beta (t; H_t))f_t(S_t)\Big]\overset{P}{\to} 0, 
+\end{align*}
+and
+\begin{align*}
+    % \P_n \left[\sum_{t=1}^T W_t (A_t - \tilde p_t (1|S_t))(Y_{t+1}- g^\star(H_t,A_t))f_t(S_t)\right] &\overset{P}{\to} \E \left[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \beta (t; H_t)\right] \\
+    % \P_n \left[\sum_{t=1}^T  \tilde \sigma^2_t(S_t) (\beta (t; H_t)-f_t(S_t)^\top \beta^\star )f_t(S_t)\right]&\overset{P}{\to} 0\\
+    % \P_n \left[\sum_{t=1}^T W_t (A_t - \tilde p_t (1|S_t))(g^\star(H_t,A_t)-\hat g_t(H_t,A_t))f_t(S_t)\right]&\overset{P}{\to} 0 ~~~~ \text{(Sample Splitting)} \\
+    % \P_n \left[\sum_{t=1}^T  \tilde \sigma^2_t(S_t) (\hat \beta (t; H_t)-\beta (t; H_t))f_t(S_t)\right]&\overset{P}{\to} 0  ~~~~ \text{(Sample splitting)}\\
+    \mathbb{P}_{n,k} \Big[\sum_{t=1}^T \tilde\sigma_t^{2(k)} f_t(S_t)f^\top_t(S_t)\Big] &\overset{P}{\to} \E\Big[\sum_{t=1}^T \tilde\sigma_t^{2(k)} f_t(S_t)f^\top_t(S_t)\Big]. 
+\end{align*}
+
+Denote $\tilde Y^{(DR)}_{t+1} = \frac{W_t (A_t - \tilde p^{(k)}_t (1|S_t))(Y_{t+1}- g^\star(H_t,A_t))}{\tilde\sigma_t^{2(k)}}+ \beta(t;H_t),$ we obtain:
+\begin{align*}
+    n^{1/2}(\hat\beta^{(DR)}_n-\beta^{\star}) & = n^{1/2}~ \frac{1}{K}\sum_{k=1}^K \mathbb{P}_{n,k} \bigg[\sum_{t=1}^T ~ \bigg\{\frac{1}{K}\sum_{k=1}^K \E\Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) f_t(S_t)f^\top_t(S_t)\Big]\bigg\}^{-1} \times \\
+    & ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\tilde\sigma_t^{2(k)} (\tilde Y^{(DR)}_{t+1} - f_t(S_t)\beta^\star)f_t(S_t) \bigg] + o_p(1).
+\end{align*}
+By definition of $\beta^\star$:
+\begin{equation*}
+    \frac{1}{K}\sum_{k=1}^K \E \Big[\sum_{t=1}^T \tilde\sigma_t^{2(k)} \left( \tilde Y^{(DR)}_{t+1}- f_t (S_t)^\top \beta^{\star} \right)f_t (S_t) \Big] =0.
+\end{equation*}
+
+Consequently, the influence function for $\hat\beta^{(DR)}_n$ is:
+\begin{align}
+        &\frac{1}{K}\sum_{k=1}^K \sum_{t=1}^T ~  \bigg\{\frac{1}{K}\sum_{k=1}^K \E\Big[\sum_{t=1}^T \tilde\sigma_t^{2(k)} f_t (S_t)f_t (S_t)^\top  \Big]\bigg\}^{-1} \tilde\sigma_t^{2(k)} (\tilde Y^{(DR)}_{t+1} - f_t(S_t)\beta^\star)f_t(S_t).
+\end{align}
+
+Then, under moment conditions, we have asymptotic normality with variance given by Equation \eqref{eq:asymptotic_var} where:
+% \begin{align*}
+%     m &= \sum_{t=1}^T \hat{ \tilde p}_t^{(k)} (1|S_t)(1-\hat{ \tilde p}_t^{(k)} (1|S_t)) (\tilde Y^{(DR)}_{t+1} - f_t(S_t)\hat\beta^{(DR)}_n)f_t(S_t) ,\\
+%     \dot m & = \frac{\partial m(\beta, \eta)}{\partial \beta}  =  \sum_{t=1}^T \hat{ \tilde p}_t^{(k)} (1|S_t)(1-\hat{ \tilde p}_t^{(k)} (1|S_t)) f_t (S_t)f_t (S_t)^\top .
+% \end{align*}
+  \begin{align*}
+     m (\hat \beta, \hat \eta_k) &= \sum_{t=1}^T \psi_t(\hat\beta, \hat \eta_k;H_t, A_t)=  \sum_{t=1}^T \hat{ \tilde p}_t^{(k)} (1|S_t)(1-\hat{ \tilde p}_t^{(k)} (1|S_t)) (\tilde Y^{(DR)}_{t+1} - f_t(S_t)\hat\beta)f_t(S_t), \\
+     \dot m (\hat \beta, \hat \eta_k)  &= \frac{\partial m (\beta, \hat \eta_k)}{\partial \beta} \Big|_{\beta = \hat\beta} =   \sum_{t=1}^T \hat{ \tilde p}_t^{(k)} (1|S_t)(1-\hat{ \tilde p}_t^{(k)} (1|S_t)) f_t (S_t)f_t (S_t)^\top. 
+ \end{align*}
+In conclusion, we establish that the estimator that minimizes the DR-WCLS criterion $\hat\beta^{(DR)}_n$ is consistent and asymptotically normal. 
+% \begin{equation*}
+%     n^{1/2}(\hat\beta^{(DR)}_n-\beta^{\star}) \sim \mathcal{N} (0, \Sigma_{DR}).
+% \end{equation*}
+
+
+
+\section{Proof of Theorem \ref{thm:T-infinity}}
+\label{app:T-infinity}
+
+The asymptotic property when $T \rightarrow \infty$ is comparatively more challenging, as the dependence between time points is not negligible, and we may expect that the convergence rate can be impacted by the number of other time points on which each time point depends. Intuitively speaking, this means that adding more dependent time points does not necessarily translate to including more information compared to including more independent participants. A similar argument can be found in \cite{ogburn2022causal,van2014causal}. Define the operator $\P_{n,T} = \frac{1}{T}  \sum_{t=1}^T \P_n$, and in this section, when we discuss the convergence rate of certain vectors or matrices, we specifically refer to \emph{coordinate-wise convergence}. To prove consistency, we start with the following expansion:
+\begin{align}
+    &\P_{n,T} \Big[  \tilde \sigma^2_t(S_t) \big(\frac{ \tilde p_t (A_t|S_t) (A_t - \tilde p_t (1|S_t))(Y_{t+1}-  \hat g_t(H_t,A_t))}{\hat p_t(A_t|H_t) \tilde \sigma^2_t(S_t)} +  \hat \beta (t; H_t) - f_t(S_t)^\top \beta\big) f_t(S_t) \Big] \nonumber \\
+    =&\P_{n,T} \Big[  \tilde \sigma^2_t(S_t) \Big(\frac{ \tilde p_t (A_t - \tilde p_t(1|S_t) )\big(Y_{t+1}- g^\star_t(H_t,A_t)+g^\star_t(H_t,A_t)- \hat g_t(H_t,A_t)\big)}{\tilde \sigma^2_t(S_t)}\Big(\frac{1}{\hat p_t }-\frac{1}{ p_t }+\frac{1}{ p_t }\Big) + \nonumber \\
+    & \beta (t; H_t)-f_t(S_t)^\top \beta^\star  +\big(\hat \beta (t; H_t)-\beta (t; H_t)\big) - f_t(S_t)^\top (\beta-\beta^\star)\Big) f_t(S_t) \Big] \nonumber\\
+    =& \P_{n,T} \Big[  \tilde \sigma^2_t(S_t)\Big( \frac{ W_t (A_t - \tilde p_t(1|S_t) )(Y_{t+1}- g^\star_t(H_t,A_t))}{\tilde \sigma^2_t(S_t)}+\beta (t; H_t)-f_t(S_t)^\top \beta^\star\Big) f_t(S_t)\Big] \label{term_1}\\
+    &  + \P_{n,T} \Big[  \tilde p_t (A_t - \tilde p_t(1|S_t) )(Y_{t+1}- g^\star_t(H_t,A_t))\Big(\frac{1}{\hat p_t }-\frac{1}{ p_t }\Big)f_t(S_t)\Big] \label{term_2}\\
+    & + \P_{n,T} \Big[ \tilde p_t (A_t - \tilde p_t(1|S_t) )(g^\star_t(H_t,A_t)- \hat g_t(H_t,A_t))\Big(\frac{1}{\hat p_t }-\frac{1}{ p_t }\Big) f_t(S_t)\Big] \label{term_3}\\
+    &+ \P_{n,T} \big[  W_t (A_t - \tilde p_t (1|S_t))\big(g^\star(H_t,A_t)-\hat g_t(H_t,A_t)\big)f_t(S_t)\big] \label{term_4}\\
+    & + \P_{n,T} \big[   \tilde \sigma^2_t(S_t) \big(\hat \beta (t; H_t)-\beta (t; H_t)\big)f_t(S_t)\big] \label{term_5}\\
+    & -\P_{n,T} \big[  \tilde \sigma^2_t(S_t) f_t(S_t)f^\top_t(S_t)\big](\beta-\beta^\star) \label{term_6}
+\end{align}
+
+Based on Assumption \ref{ass:T-infinity} (1), we can conclude that Term \eqref{term_1} $\overset{p}{\rightarrow} 0$ when $T \rightarrow \infty$. Term \eqref{term_2} is a Martingale Difference Sequence (MDS) with respect to the filtration $\mathcal{F}(H_t, A_t)$, where $\mathcal{F}(H_t, A_t)$ represents the $\sigma$-algebra generated by $\{H_t, A_t\}$. To see this, we show:
+\begin{align*}
+    &\E\Big[  \tilde p_t (A_t - \tilde p_t(1|S_t) )(Y_{t+1}- g^\star_t(H_t,A_t))\Big(\frac{1}{\hat p_t }-\frac{1}{ p_t }\Big)f_t(S_t)|H_t,A_t\Big]\\
+    = &  \tilde p_t (A_t - \tilde p_t(1|S_t) )\E\Big[ (Y_{t+1}- g^\star_t(H_t,A_t))\Big(\frac{1}{\hat p_t }-\frac{1}{ p_t }\Big)|H_t,A_t\Big]f_t(S_t)\\
+    = &  \tilde p_t (A_t - \tilde p_t(1|S_t) )\E\Big[ \E\big[Y_{t+1}- g^\star_t(H_t,A_t)|H_t,A_t, \tilde H_{t+r}\big]\Big(\frac{1}{\hat p_t }-\frac{1}{ p_t }\Big)|H_t,A_t\Big]f_t(S_t)\\
+    = &  \tilde p_t (A_t - \tilde p_t(1|S_t) )\E\Big[ \underbrace{\E\big[Y_{t+1}- g^\star_t(H_t,A_t)|H_t,A_t\big]}_{=0}\Big(\frac{1}{\hat p_t }-\frac{1}{ p_t }\Big)|H_t,A_t\Big]f_t(S_t)\\
+    = & 0.
+\end{align*}
+Thus when $T \rightarrow \infty$, Term \eqref{term_2} $\overset{p}{\rightarrow} 0$. We can also demonstrate that this holds true when the nuisance model is trained on a subset of $\{H_t, A_t, \tilde H_{t+r}\}$.
+In addition, the sum of Term \eqref{term_4} and \eqref{term_5} also forms an MDS with respect to the filtration $\mathcal{F}(H_t)$. 
+\begin{align*}
+    % &\E \big[  W_t (A_t - \tilde p_t (1|S_t))\big(g^\star(H_t,A_t)-\hat g_t(H_t,A_t)\big)f_t(S_t)\big] + \E \big[   \tilde \sigma^2_t(S_t) \big(\hat \beta (t; H_t)-\beta (t; H_t)\big)f_t(S_t)\big] \\
+    & \E \big[  W_t (A_t - \tilde p_t (1|S_t))\big(g^\star(H_t,A_t)-\hat g_t(H_t,A_t)\big)f_t(S_t) +\tilde \sigma^2_t(S_t) \big(\hat \beta (t; H_t)-\beta (t; H_t)\big)f_t(S_t) | H_t\big]\\
+    = &  \E\big[W_t (A_t - \tilde p_t (1|S_t))\big(g^\star(H_t,A_t)-\hat g_t(H_t,A_t)\big) | H_t\big]f_t(S_t) +\tilde \sigma^2_t(S_t) \big(\hat \beta (t; H_t)-\beta (t; H_t)\big)f_t(S_t)\\
+    = & \tilde \sigma^2_t(S_t) \big(\beta (t; H_t)-\hat \beta (t; H_t)\big)f_t(S_t) +\tilde \sigma^2_t(S_t) \big(\hat \beta (t; H_t)-\beta (t; H_t)\big)f_t(S_t) \\
+    = & 0
+\end{align*}
+Thus, when $T \rightarrow \infty$, Term \eqref{term_4} + \eqref{term_5} $\overset{p}{\rightarrow} 0$. Based on Assumption \ref{ass:T-infinity} (4), we have the following inequality for Term \eqref{term_3}:
+\begin{align*}
+    & \frac{1}{T}\sum_{t=1}^T\tilde p_t (A_t - \tilde p_t(1|S_t) )(g^\star_t(H_t,A_t)- \hat g_t(H_t,A_t))\left(\frac{1}{\hat p_t }-\frac{1}{ p_t }\right)\\
+    \preceq & \frac{1}{T}\sum_{t=1}^T \Big( \big(p_t^\star(1|H_t)-\hat p_t(1|H_t)\big)^2\Big)^{1/2} \times \Big( (g_t^\star(H_t,A_t)-\hat g_t(H_t,A_t))^2\Big)^{1/2} \\
+    \preceq &\left( \frac{1}{T}\sum_{t=1}^T (p_t^\star(1|H_t)-\hat p_t(1|H_t))^2 \right)^{1/2}  \times \left(\frac{1}{T}\sum_{t=1}^T \big(g_t^\star(H_t,A_t)-\hat g_t(H_t,A_t)\big)^2\right)^{1/2} \\
+    = & \Vert p_t^\star(1|H_t)-\hat p_t(1|H_t) \Vert_T \Vert g_t^\star(H_t,A_t)-\hat g_t(H_t,A_t) \Vert_T\\
+    =&  o_p(T^{-1/2} ),
+\end{align*}
+% Lastly, based on Assumption \ref{ass:T-infinity}, 
+where we use the notation $\preceq$ to represent the left-hand side is bounded by a constant times the right-hand
+side. 
+In summary, the sum of Terms (1) to (5) is asymptotically negligible, meaning their total converges at the \(o_p(1)\) rate. Assumption \ref{ass:T-infinity} guarantees $\P_{n,T} \big[  \tilde \sigma^2_t(S_t) f_t(S_t)f^\top_t(S_t)\big]$ in Term \eqref{term_6} exists and converges to $B_{\beta}$ when $T \rightarrow \infty$, where:
+\begin{align*}
+    B_{\beta} &= \lim_{T \rightarrow \infty} \frac{1}{T} \sum_{t=1}^T \E[\dot \psi_{t}(\beta;H_{t},A_t)].
+    % \Gamma_{\beta} &= \lim_{T \rightarrow \infty}\frac{1}{T}  \sum_{t=1}^T \E \big[ \psi_{t}(\beta;H_{t},A_t)\psi_{t}(\beta;H_{t},A_t)^\top|H_t, A_t\big]. 
+\end{align*}
+% :
+% \begin{equation}
+% \label{app:eq:small-op1}
+%     \frac{1}{T}\sum_{t=1}^T \psi_t(\hat\beta^{(DR)},\boldsymbol{\hat\eta},H_{t},A_{t}) = \frac{1}{T}\sum_{t=1}^T \psi_t(\beta^\star,\boldsymbol{\eta}^\star,H_{t},A_{t}) + o_p(1).
+% \end{equation}
+In conclusion, $\hat\beta^{(DR)} \overset{p}{\rightarrow} \beta^\star$ when $T \rightarrow \infty$, that is, $\hat\beta^{(DR)}$ is a consistent estimator of the true causal parameter $\beta^\star$. Now we consider the asymptotic normality. First, define $\dot \psi_{t}(\beta;H_{t},A_t)  = \partial \psi_{t}(\beta;H_{t},A_t )/\partial \beta = \tilde \sigma_t^2 (S_t)f_t(S_t)f_t(S_t)^\top$. 
+Next, by the martingale central limit theorem presented in \cite{dvoretzky1972asymptotic}, we need to verify the following two conditions:
+\begin{enumerate}
+    \item (\textbf{Conditional Variance}) There exists a constant positive definite matrix $\Gamma_\beta$ that: $$\frac{1}{T}\sum_{t=1}^T \E[\psi_t(\beta^\star,\boldsymbol{\eta}^\star,H_{t},A_{t})\psi_t(\beta^\star,\boldsymbol{\eta}^\star,H_{t},A_{t})^\top| \mathcal{F}(H_t, A_t) ] \overset{p}{\rightarrow} \Gamma_\beta ;$$ 
+    \item (\textbf{Conditional Lindeberg}) For any $e > 0$, and any fixed $\mathbf{c} \in \mathbb{R}^q$ with $\Vert \mathbf{c} \Vert =1$:
+    % $$\frac{1}{T}\sum_{t=1}^T \E[\psi_t(\beta^\star,\boldsymbol{\eta}^\star,H_{t},A_{t})\psi_t(\beta^\star,\boldsymbol{\eta}^\star,H_{t},A_{t})^\top \mathbbm{1}_{|\psi_t|>e}|\mathcal{F}(H_{t},A_{t})] \overset{p}{\rightarrow} 0.$$
+    $$\frac{1}{T}\sum_{t=1}^T \E[\Vert\mathbf{c}^\top \Gamma_\beta^{-1/2} \psi_t(\beta^\star,\boldsymbol{\eta}^\star,H_{t},A_{t}) \Vert^2 \mathbbm{1}_{\Vert \mathbf{c}^\top\Gamma_\beta^{-1/2} \psi_t\Vert>e\sqrt{T}}|\mathcal{F}(H_{t},A_{t})] \overset{p}{\rightarrow} 0.$$
+\end{enumerate}
+
+To verify Condition 1, recall $\tilde Y^{(DR)}_{t+1} = \frac{W_t (A_t - \tilde p_t (1|S_t))(Y_{t+1}- g^\star(H_t,A_t))}{\tilde\sigma^2_t(S_t)}+ \beta(t;H_t),$
+\begin{align*}
+    \psi_t(\beta^\star,\boldsymbol{\eta}^\star,H_{t},A_{t}) &=\tilde \sigma^2_t(S_t) \Big(\frac{W_t \big(A_t - \tilde p_t (1|S_t)\big)\big(Y_{t+1}- g^\star_t(H_t,A_t)\big)}{\tilde \sigma^2_t(S_t)} + \beta (t; H_t) - f_t(S_t)^\top \beta^\star\Big) f_t(S_t) \\
+    &= \tilde \sigma^2_t(S_t)\big(\tilde Y^{(DR)}_{t+1} - f_t(S_t)^\top \beta^\star \big)f_t(S_t)
+    % &= \Big(W_t \big(A_t - \tilde p_t (1|S_t)\big)\big(Y_{t+1}- g^\star_t(H_t,A_t)\big) + \tilde \sigma^2_t(S_t) \big(\beta (t; H_t) - f_t(S_t)^\top \beta^\star\big)\Big) f_t(S_t)
+\end{align*}
+Then we have the conditional variance as:
+\begin{align*}
+    \E[\psi_t\psi_t^\top| \mathcal{F}(H_t, A_t) ] = & 
+    % \underbrace{\E\big[\big(Y_{t+1}- g^\star_t(H_t,A_t)\big)^2|\mathcal{F}(H_t, A_t)\big]}_{=\xi_t^2}W_t^2 \big(A_t - \tilde p_t (1|S_t)\big)^2f_t(S_t)f_t(S_t)^\top \\
+    \tilde \sigma^4_t(S_t) \E\big[\big(\tilde Y^{(DR)}_{t+1} - f_t(S_t)^\top \beta^\star \big)^2 | \mathcal{F}(H_t, A_t) \big] f_t(S_t)f_t(S_t)^\top \\
+    = & \tilde \sigma^4_t(S_t) \E[\xi_t^2 | \mathcal{F}(H_t, A_t) ]  f_t(S_t)f_t(S_t)^\top
+    % = & \tilde \sigma^4_t(S_t) \big(\beta (t; H_t) - f_t(S_t)^\top \beta^\star\big)^2 f_t(S_t)f_t(S_t)^\top 
+\end{align*}
+Therefore, Condition 1 holds because each summand is bounded:
+% \begin{equation*}
+%     \frac{1}{T}\sum_{t=1}^T\E[\psi_t\psi_t^\top| \mathcal{F}(H_t, A_t) ] = \frac{1}{T}\sum_{t=1}^T \tilde \sigma^4_t(S_t) \big(\beta (t; H_t) - f_t(S_t)^\top \beta^\star\big)^2 f_t(S_t)f_t(S_t)^\top \overset{p}{\rightarrow} \Gamma_\beta
+% \end{equation*}
+\begin{equation*}
+    \frac{1}{T}\sum_{t=1}^T\E[\psi_t\psi_t^\top| \mathcal{F}(H_t, A_t) ] = \frac{1}{T}\sum_{t=1}^T \tilde \sigma^4_t(S_t) \E[\xi_t^2 | \mathcal{F}(H_t, A_t) ] f_t(S_t)f_t(S_t)^\top \overset{p}{\rightarrow} \Gamma_\beta
+\end{equation*}
+
+To verify Condition 2, For any $e>0$ and unit vector $\mathbf{c}$:
+\begin{align*}
+    \frac{1}{T}\sum_{t=1}^T & \E[\Vert\mathbf{c}^\top \Gamma_\beta^{-1/2} \psi_t(\beta^\star,\boldsymbol{\eta}^\star,H_{t},A_{t}) \Vert^2 \mathbbm{1}_{\Vert \mathbf{c}^\top\Gamma_\beta^{-1/2} \psi_t\Vert>e\sqrt{T}}|\mathcal{F}(H_{t},A_{t})]\\
+    & = \frac{1}{T}\sum_{t=1}^T \E[\mathbf{c}^\top \Gamma_\beta^{-1/2} \psi_t \psi_t^\top \Gamma_\beta^{-1/2} \mathbf{c} \mathbbm{1}_{\Vert \mathbf{c}^\top\Gamma_\beta^{-1/2} \psi_t\Vert>e\sqrt{T}}|\mathcal{F}(H_{t},A_{t})] \\
+    & \leq \frac{1}{e^2 T^2}\sum_{t=1}^T\E\big[\big(\mathbf{c}^\top \Gamma_\beta^{-1/2} \psi_t \psi_t^\top \Gamma_\beta^{-1/2} \mathbf{c}\big)^2 |\mathcal{F}( H_t,A_t)\big].
+\end{align*}
+Regarding the limit of the RHS, it suffices to show that $\frac{1}{ T}\sum_{t=1}^T\E\big[\big(\mathbf{c}^\top \Gamma_\beta^{-1/2} \psi_t \psi_t^\top \Gamma_\beta^{-1/2} \mathbf{c}\big)^2 |\mathcal{F}( H_t,A_t)\big]$ is bounded. Based on Assumption \ref{ass:T-infinity}, the following fourth conditional moment is bounded: 
+\begin{align*}
+    &\frac{1}{T}\sum_{t=1}^T\E[\big(\mathbf{c}^\top \Gamma_\beta^{-1/2} \psi_t \psi_t^\top \Gamma_\beta^{-1/2} \mathbf{c}\big)^2| \mathcal{F}(H_t, A_t) ]\\
+    =& \frac{1}{T}\sum_{t=1}^T \E\big[\big( \tilde \sigma^2_t(S_t) \xi_t\big)^4|\mathcal{F}(H_t, A_t)\big](\mathbf{c}^\top \Gamma_\beta^{-1/2}f_t(S_t)f_t(S_t)^\top \Gamma_\beta^{-1/2} \mathbf{c})^2  \\
+    = &\frac{1}{T}\sum_{t=1}^T \tilde \sigma^8_t(S_t) \E[\xi_t^4 | \mathcal{F}(H_t, A_t) ] \times (\mathbf{c}^\top \Gamma_\beta^{-1/2}f_t(S_t)f_t(S_t)^\top \Gamma_\beta^{-1/2} \mathbf{c})^2 \\
+    = & O(1)
+\end{align*}
+Thus, with $T$ sufficiently large, the RHS converges to $0$ in probability. Therefore Condition 2 holds true. At this point, we can state the asymptotic normality property of $\hat\beta^{(DR)}$ when $T \rightarrow \infty$:
+\begin{equation}
+    \sqrt{T}(\hat\beta^{(DR)} - \beta^\star) \sim \mathcal{N}(0,B_{\beta}^{-1}\Gamma_\beta B_{\beta}^{-1})
+\end{equation}
+
+
+The bread $B_{\beta}$ can be consistently estimated by $\P_{n,T}[\tilde \sigma_t^2 (S_t)f_t(S_t)f_t(S_t)^\top]$. As for the meat term, define: 
+\begin{align*}
+    \frac{1}{T}\sum_{t=1}^T M_t & = \frac{1}{T}\sum_{t=1}^T \psi_t(\beta^\star,\boldsymbol{\hat\eta}, H_{t},A_{t})\psi_t(\beta^\star,\boldsymbol{\hat\eta},H_{t},A_{t})^\top \\
+    &~~~~~~~~~~~~~~~~~~~~~~ - \E[\psi_t(\beta^\star,\boldsymbol{\eta}^\star, H_{t},A_{t})\psi_t(\beta^\star,\boldsymbol{\eta}^\star, H_{t},A_{t})^\top| \mathcal{F}(H_t, A_t) ]\\
+    & = \frac{1}{T}\sum_{t=1}^T \hat\psi_{t}\hat\psi_{t}^\top - \E[\psi_{t}\psi_{t}^\top|\mathcal{F}(H_t, A_t)] \\
+    & = \underbrace{\frac{1}{T}\sum_{t=1}^T \hat\psi_{t}\hat\psi_{t}^\top - \psi_{t}\psi_{t}^\top}_{I}+ \underbrace{\frac{1}{T}\sum_{t=1}^T\psi_{t}\psi_{t}^\top -\E[\psi_{t}\psi_{t}^\top|\mathcal{F}(H_t, A_t)]}_{II}.
+\end{align*}
+We can show that by WLLN, term II has mean 0, thus it is $o_p(1)$ when averaging across time. As for term I, based on the decomposition of $\hat\psi_t$ and Assumption \ref{ass:T-infinity} (4), we can also conclude that it is $o_p(1)$. To put it more concrete, we can write the decomposition of $\hat\psi_t = \psi_t(\beta^\star,\boldsymbol{\hat\eta}, H_{t},A_{t})$ as follows:
+\begin{align}
+    \hat\psi_t =&   \tilde \sigma^2_t(S_t) \big(\frac{ \tilde p_t (A_t|S_t) (A_t - \tilde p_t (1|S_t))(Y_{t+1}-  \hat g_t(H_t,A_t))}{\hat p_t(A_t|H_t) \tilde \sigma^2_t(S_t)} +  \hat \beta (t; H_t) - f_t(S_t)^\top \beta^\star\big) f_t(S_t) \nonumber  \\
+    =&    \tilde \sigma^2_t(S_t) \Big(\frac{ \tilde p_t (A_t - \tilde p_t(1|S_t) )\big(Y_{t+1}- g^\star_t(H_t,A_t)+g^\star_t(H_t,A_t)- \hat g_t(H_t,A_t)\big)}{\tilde \sigma^2_t(S_t)}\Big(\frac{1}{\hat p_t }-\frac{1}{ p_t }+\frac{1}{ p_t }\Big)  \nonumber \\
+    &~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ + \beta (t; H_t)-f_t(S_t)^\top \beta^\star  +\big(\hat \beta (t; H_t)-\beta (t; H_t)\big) \Big) f_t(S_t)  \nonumber\\
+    =&    \tilde \sigma^2_t(S_t)\Big( \frac{ W_t (A_t - \tilde p_t(1|S_t) )(Y_{t+1}- g^\star_t(H_t,A_t))}{\tilde \sigma^2_t(S_t)}+\beta (t; H_t)-f_t(S_t)^\top \beta^\star\Big) f_t(S_t) \\
+    &  +    \tilde p_t (A_t - \tilde p_t(1|S_t) )(Y_{t+1}- g^\star_t(H_t,A_t))\Big(\frac{1}{\hat p_t }-\frac{1}{ p_t }\Big)f_t(S_t)\\
+    & +    \tilde p_t (A_t - \tilde p_t(1|S_t) )(g^\star_t(H_t,A_t)- \hat g_t(H_t,A_t))\Big(\frac{1}{\hat p_t }-\frac{1}{ p_t }\Big) f_t(S_t)\\
+    &+    W_t (A_t - \tilde p_t (1|S_t))\big(g^\star(H_t,A_t)-\hat g_t(H_t,A_t)\big)f_t(S_t)\\
+    & +     \tilde \sigma^2_t(S_t) \big(\hat \beta (t; H_t)-\beta (t; H_t)\big)f_t(S_t)
+\end{align}
+Here, \(\hat\psi_t\) is the sum of terms (8) to (12), where Term (8) is exactly \(\psi_t\). Using the inequality \((\sum_{i=1}^5 x_i)^2 \leq 5 \sum_{i=1}^5 x_i^2\), we can prove that Term I converges at the \(o_p(1)\) rate. To see this, the square of Term (8) cancels with the \(\psi_t\psi_t^\top\) in Term I. 
+% For the remaining terms, we focus on each coordinate, as \(f_t(S_t)f_t(S_t)^\top \in \mathbb{R}^{q \times q}\). 
+The mean sum of squares for Terms (9), (11), and (12) converges at \(o_p(1)\) based on Assumption \ref{ass:T-infinity} (4). The only remaining mean sum of squares is for Term (10), which we can prove as follows:
+\begin{align*}
+    & \frac{1}{T}\sum_{t=1}^T\tilde p^2_t (A_t - \tilde p_t(1|S_t) )^2(g^\star_t(H_t,A_t)- \hat g_t(H_t,A_t))^2\left(\frac{1}{\hat p_t }-\frac{1}{ p_t }\right)^2\\
+    % \preceq & \frac{1}{T}\sum_{t=1}^T \Big( \big(p_t^\star(1|H_t)-\hat p_t(1|H_t)\big)^2\Big)^{1/2} \times \Big( (g_t^\star(H_t,A_t)-\hat g_t(H_t,A_t))^2\Big)^{1/2} \\
+    \preceq &~ T \left( \frac{1}{T}\sum_{t=1}^T (p_t^\star(1|H_t)-\hat p_t(1|H_t))^2 \right)  \times \left(\frac{1}{T}\sum_{t=1}^T \big(g_t^\star(H_t,A_t)-\hat g_t(H_t,A_t)\big)^2\right) \\
+    = &~ T \times \Vert p_t^\star(1|H_t)-\hat p_t(1|H_t) \Vert^2_T \times \Vert g_t^\star(H_t,A_t)-\hat g_t(H_t,A_t) \Vert^2_T\\
+    =& o_p(1).
+\end{align*}
+
+% , and $\E[M_tM_{t}^\top]$ is bounded for $\forall t$. Besides, without loss of generality, when $t>t'$:
+% \begin{align*}
+%     \E[M_tM_{t'}^\top] = & \E\big[\big( \hat\psi_{t}\hat\psi_{t}^\top - \E[\psi_{t}\psi_{t}^\top|\mathcal{F}(H_t, A_t)]\big)\big( \hat\psi_{t'}\hat\psi_{t'}^\top - \E[\psi_{t'}\psi_{t'}^\top|\mathcal{F}(H_{t'}, A_{t'})]\big)^\top\big] \\
+%     =&\E\Big[\E\big[\big( \hat\psi_{t}\hat\psi_{t}^\top - \E[\psi_{t}\psi_{t}^\top|\mathcal{F}(H_t, A_t)]\big)\big( \hat\psi_{t'}\hat\psi_{t'}^\top - \E[\psi_{t'}\psi_{t'}^\top|\mathcal{F}(H_{t'}, A_{t'})]\big)\big\vert \mathcal{F}(H_t, A_t)\big]\Big]\\
+%     =&\E\Big[\E\big[ \hat\psi_{t}\hat\psi_{t}^\top \hat\psi_{t'}\hat\psi_{t'}^\top - \hat\psi_{t'}\hat\psi_{t'}^\top\E[\psi_{t}\psi_{t}^\top|\mathcal{F}(H_t, A_t)]- \hat\psi_{t}\hat\psi_{t}^\top \E[\psi_{t'}\psi_{t'}^\top|\mathcal{F}(H_{t'}, A_{t'})] \big\vert \mathcal{F}(H_t, A_t)\big]\Big]\\
+%     &~~~+ \E\big[\E[\psi_{t}\psi_{t}^\top|\mathcal{F}(H_t, A_t)]\E[\psi_{t'}\psi_{t'}^\top|\mathcal{F}(H_{t'}, A_{t'})]\big] \\
+%     =&\E\Big[\E\big[ \hat\psi_{t}\hat\psi_{t}^\top \hat\psi_{t'}\hat\psi_{t'}^\top - \hat\psi_{t'}\hat\psi_{t'}^\top\E[\psi_{t}\psi_{t}^\top|\mathcal{F}(H_t, A_t)] \big\vert \mathcal{F}(H_t, A_t)\big]\Big]\\
+%     -&\E\big[\E[\hat\psi_{t}\hat\psi_{t}^\top|\mathcal{F}(H_t, A_t)]\E[\psi_{t'}\psi_{t'}^\top|\mathcal{F}(H_{t'}, A_{t'})] + \E[\psi_{t}\psi_{t}^\top|\mathcal{F}(H_t, A_t)]\E[\psi_{t'}\psi_{t'}^\top|\mathcal{F}(H_{t'}, A_{t'})] \big],
+% \end{align*}
+% Since 
+
+Overall, we have 
+% \begin{equation*}
+%     \frac{1}{T}\E\Big[\Big(\sum_{t=1}^T M_t \Big)^2\Big] = \frac{1}{T}\text{Var}\Big(\sum_{t=1}^T M_t \Big) \overset{P}{\rightarrow} 0
+% \end{equation*}
+% By Markov inequality, we have the absolute value (Euclidean norm) of the following term converges to $0$ in probability. 
+\begin{equation*}
+    \frac{1}{T}\sum_{t=1}^T M_t \overset{P}{\rightarrow} 0
+\end{equation*}
+which is equivalent to:
+\begin{align*}
+    \frac{1}{T} \sum_{t=1}^T \hat\psi_t \hat\psi_t^\top  - \E[\psi_t \psi_t^\top|\mathcal{F}(H_t,A_t)]\overset{P}{\rightarrow} 0.
+\end{align*}
+Thus, we ensure that even with the nuisance function estimates as plug-ins, we can still consistently estimate $\Gamma_{\beta}$ .
+
+\section{Cross-Fitting for Learning Nuisance Functions}
+\label{app:samplesplit}
+
+\subsection{Sample Split}
+
+The estimation technique developed in this paper relies on K-fold cross-validation obtained by randomly partitioning the sample, i.e., estimate the nuisance models $\hat g_t(H_t, A_t)$ and $\hat p_t(t;H_t)$ on one part of the data (training data) and estimate the parameter of interest $\hat \beta$ on the other part of the data (test data). To partition the entire sample into K folds, we assume that the individuals are independently distributed. As a result, we can divide the entire population into K groups and perform cross-fitting.
+
+
+
+Cross-fitting plays an important role here: the defined regression procedure estimates the pseudo-outcome on a separate sample, independent of the one used in the second-stage regression \citep{kennedy2020optimal}, which allows informative error analysis while being agnostic about the first-stage methods.
+% The residual term that benefits directly from the sample splitting is:
+% $$
+
+% $$
+% \begin{align}
+%     &\P_n \Big[\sum_{t=1}^T W_t (A_t - \tilde p_t (1|S_t))(g^\star(H_t,A_t)-\hat g_t(H_t,A_t))f_t(S_t)\Big] \label{app:eq:sample-split_T}  \\
+%     =&  \P_n \Big[ \sum_{t=1}^T  W_t (A_t - \tilde p_t (1|S_t))(g^\star(H_t,A_t)-\hat g_t^{(k)} (H_t, A_t))f_t(S_t)\Big] \label{app:eq:sample-split}
+% \end{align}
+
+% The use of sample splitting yields conditional independence of such error terms, therefore allowing simple and tight bound. To see this, assume that the observations are independent and recall that $\hat g_t^{(k)} (H_t, A_t)$ is estimated using only the observations in the auxiliary sample. Then, conditioning on the auxiliary sample and recalling that $\E[W_t (A_t - \tilde p_t (1|S_t))f_t(S_t)]=0$, it is easy to verify
+% that term \eqref{app:eq:sample-split} has mean zero and variance of order
+
+% \begin{align*}
+%     \P_n \Big[\Big(\sum_{t=1}^T g^\star(H_t,A_t)-\hat g_t^{(k)} (H_t, A_t)\Big)^2 \Big]\overset{P}{\to} 0.
+% \end{align*}
+% Again, in our context, $T$ is finite and fixed; therefore, the term \eqref{app:eq:sample-split_T} vanishes in probability by the Chebyshev inequality. Similar proof applies for term:
+% \begin{align*}
+%     \P_n \Big[\sum_{t=1}^T  \tilde \sigma^2_t(S_t) (\hat \beta (t; H_t)-\beta (t; H_t))f_t(S_t)\Big]&\overset{P}{\to} 0
+% \end{align*}
+
+
+
+\subsection{Time-Wise Sample Split}
+\label{app:time-samplesplit}
+
+A straightforward approach to train the nuisance function is to use the history data $H_t$ at each time point. This ensures the consistency and asymptotic normality as proved in Appendix \ref{app:T-infinity}, because $H_t$ is conditionally independent of current observations after conditioning on itself. However, this method can lead to highly variable estimates for early time points due to the small training set size. Given that we are conducting an offline evaluation of the causal excursion effect, it is reasonable to incorporate some future data into the estimation of the current nuisance functions to improve precision. 
+
+
+
+Sample split is challenging due to time dependence, and it requires assumptions about local dependence to be valid. However, it can be done under additional assumptions:
+
+\begin{assumption}
+\label{ass:time-split}
+    There exists a positive integer $r$ such that $Y_{t+1}$ is conditionally mean independent of the future at least $r>0$ steps ahead, i.e., $\E[Y_{t+1}|H_t,A_t,\tilde H_{t+r}] = \E[Y_{t+1}|H_t,A_t]$, where $\tilde H_{t+r}$ denotes the information accumulated after time $t+r$.
+    % the potential outcomes and their conditional expectations are independent
+\end{assumption}
+
+This assumption allows us to train the nuisance function $\hat g_t(H_t, A_t)$ using both historical and future data, $\{H_t,A_t,\tilde H_{t+r}\}$, without introducing bias. This condition is easily met if the outcome sequence $\{Y_{t+1}\}_{t=1}^T$ exhibits only local dependence, thus conditioning on observations sufficiently distant does not change the current outcome's conditional expectation (the same applies to the treatment sequence $\{A_t\}_{t=1}^T$). Based on Assumption \ref{ass:time-split} and inspired by the Leave-One-Out and K-fold cross validation methods in the i.i.d. case, we outline two time-wise sample split procedures below.
+
+
+
+First, based on the principle of maximizing the time points in the training data, we propose using the training data defined as $\mathcal{D}^{train}_{t} = \{H_t, A_t, \tilde H_{t+r}\}$. For implementation, we train the nuisance function on $\mathcal{D}^{train}_{t}$ at each time point $t$ and apply it to the testing data, which is a single observation made at time point $t$. In this way, the training and testing data are conditionally independent given the history $H_t$. Appendix \ref{app:T-infinity} shows that this strategy guarantees the consistency and asymptotic normality of the causal parameter estimation as $T \rightarrow \infty$. A significant advantage of this procedure is that it allows us to take advantage of the largest possible training set to learn nuisance functions, which helps to improve their accuracy and ensures that Assumption \ref{ass:T-infinity} (4) holds. Below, we provide an illustrative figure in Figure \ref{fig:time-split}. 
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=5in]{time-wise_1.png}
+\end{center}
+\caption{Time-Wise Cross Fitting. \label{fig:time-split}}
+\end{figure}
+
+One drawback of the aforementioned procedure is its substantial computational burden, as it requires training the nuisance model at every time point. This becomes particularly challenging when the total number of time points $T$ is significantly large. To address this, we propose a time-block sample split method similar to the scheme introduced in \cite{gilbert2021causal}. Below, we provide an illustrative figure in Figure \ref{fig:time-block}. 
+
+\textbf{Step 1}: Select a single observation at random and then subsample all observations within a distance of $q$ from that point. We denote this set of observations as $\mathcal{D}^{test}_{b}$.
+
+\textbf{Step 2}: The training set, denoted as $\mathcal{D}^{train}_{b}$, consists of all units where the minimum distance from any time point in $\mathcal{D}^{test}_{b}$ is at least $r$. The choice of $r$ should refer to Assumption \ref{ass:time-split}.
+
+\textbf{Step 3}: The nuisance functions are learned using the data in $\mathcal{D}^{train}_{b}$ and then applied to the data in $\mathcal{D}^{test}_{b}$ to obtain $\boldsymbol{\hat\eta}^b_t(H_t, A_t)$ for the time points between $t-q$ and $t+q$.
+
+\textbf{Step 4}: Repeat Step 1-3 for $b= 1,2,\dots, B$ times and the resulting estimates averaged to obtain $\boldsymbol{\hat\eta}_t(H_t, A_t) = \sum_{b=1}^B \boldsymbol{\hat\eta}^b_t(H_t, A_t) \mathbf{1}(t \in \mathcal{D}^{test}_{b})/\sum_{b=1}^B \mathbf{1}(t \in \mathcal{D}^{test}_{b})$ for each time point. 
+
+
+% Instead of dividing the data into random subsets, we
+
+
+
+% Thus, under the assumption of a locally dependent longitudinal sequence, $\mathcal{D}^{train}_{t}$ includes all time points independent of $\mathcal{D}^{test}_{t}$. 
+
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=5in]{time-wise.png}
+\end{center}
+\caption{Time-Wise Block Cross Fitting. \label{fig:time-block}}
+\end{figure}
+
+
+Here, $q$ is chosen based on $T$ to approximately reach a target subsample size, such as $n/K$ for some fixed $K$ in K-fold sample split. As the total number of subsamples \( B \) approaches infinity, we can summarize that for time \( t \), the limit training set for \( \boldsymbol{\hat\eta}_t \) is \( \{H_{t-r}, \tilde H_{t+r}\} \) and the test set is always \( \{H_t, A_t\} \). Thus, \( \boldsymbol{\hat\eta}_t(H_t, A_t) \) is a function of \( \{H_t, A_t, \tilde H_{t+r}\} \), aligning with the first scenario. Therefore, the proof in Appendix \ref{app:T-infinity} remains valid after modifying the training set definition.
+
+% Of course, this requires knowing the parameter $r$ governing dependence in the locally dependent time series. If $r$ is unknown, researchers may still be able to provide a reasonable upper bound for $r$ that can be used instead. Alternatively, this procedure will be asymptotically valid if the hyperparameter $r$ is allowed to depend on and grow slowly with $T$.
+
+% To show that this procedure works for the proof shown in Appendix \ref{app:T-infinity}, we redefine the training set to be $\mathcal{D}^{train}_{t} = \{H_{t-q-r},\tilde H_{t+q+r}\}$, while the set $\mathcal{D}^{test}_{t}$ is all the observations collected at time $t'$ where $t-q \leq t' \leq t+q$. Now for the estimating equation at time $t'$, we have the following expansion:
+% \begin{align}
+%     &\P_{n,T} \Big[  \tilde \sigma^2_{t'}(S_{t'}) \big(\frac{ \tilde p_{t'} (A_{t'}|S_{t'}) (A_{t'} - \tilde p_{t'} (1|S_{t'}))(Y_{t'+1}-  \hat g_{t'}(H_{t'},A_{t'}))}{\hat p_{t'}(A_{t'}|H_{t'}) \tilde \sigma^2_{t'}(S_{t'})} +  \hat \beta (t'; H_{t'}) - f_{t'}(S_{t'})^\top \beta\big) f_{t'}(S_{t'}) \Big] \nonumber \\
+%     =&\P_{n,T} \Big[  \tilde \sigma^2_{t'}(S_{t'}) \Big(\frac{ \tilde p_{t'} (A_{t'} - \tilde p_{t'}(1|S_{t'}) )\big(Y_{t'+1}- g^\star_{t'}(H_{t'},A_{t'})+g^\star_{t'}(H_{t'},A_{t'})- \hat g_{t'}(H_{t'},A_{t'})\big)}{\tilde \sigma^2_{t'}(S_{t'})}\Big(\frac{1}{\hat p_{t'} }-\frac{1}{ p_{t'} }+\frac{1}{ p_{t'} }\Big) + \nonumber \\
+%     & \beta (t'; H_{t'})-f_{t'}(S_{t'})^\top \beta^\star  +\big(\hat \beta (t'; H_{t'})-\beta (t'; H_{t'})\big) - f_{t'}(S_{t'})^\top (\beta-\beta^\star)\Big) f_{t'}(S_{t'}) \Big] \nonumber\\
+%     =& \P_{n,T} \Big[  \tilde \sigma^2_{t'}(S_{t'})\Big( \frac{ W_{t'} (A_{t'} - \tilde p_{t'}(1|S_{t'}) )(Y_{t'+1}- g^\star_{t'}(H_{t'},A_{t'}))}{\tilde \sigma^2_{t'}(S_{t'})}+\beta (t'; H_{t'})-f_{t'}(S_{t'})^\top \beta^\star\Big) f_{t'}(S_{t'})\Big] \label{term_1}\\
+%     &  + \P_{n,T} \Big[  \tilde p_{t'} (A_{t'} - \tilde p_{t'}(1|S_{t'}) )(Y_{t'+1}- g^\star_{t'}(H_{t'},A_{t'}))\Big(\frac{1}{\hat p_{t'} }-\frac{1}{ p_{t'} }\Big)f_{t'}(S_{t'})\Big] \label{term_2}\\
+%     & + \P_{n,T} \Big[ \tilde p_{t'} (A_{t'} - \tilde p_{t'}(1|S_{t'}) )(g^\star_{t'}(H_{t'},A_{t'})- \hat g_{t'}(H_{t'},A_{t'}))\Big(\frac{1}{\hat p_{t'} }-\frac{1}{ p_{t'} }\Big) f_{t'}(S_{t'})\Big] \label{term_3}\\
+%     &+ \P_{n,T} \big[  W_{t'} (A_{t'} - \tilde p_{t'} (1|S_{t'}))\big(g^\star(H_{t'},A_{t'})-\hat g_{t'}(H_{t'},A_{t'})\big)f_{t'}(S_{t'})\big] \label{term_4}\\
+%     & + \P_{n,T} \big[   \tilde \sigma^2_{t'}(S_{t'}) \big(\hat \beta (t; H_{t'})-\beta (t; H_{t'})\big)f_{t'}(S_{t'})\big] \label{term_5}\\
+%     & -\P_{n,T} \big[  \tilde \sigma^2_{t'}(S_{t'}) f_{t'}(S_{t'})f^\top_{t'}(S_{t'})\big](\beta-\beta^\star) \label{term_6}
+% \end{align}
+% Based on Assumption \ref{ass:T-infinity} (1), we can conclude that Term \eqref{term_1} $\overset{p}{\rightarrow} 0$ when $T \rightarrow \infty$. In Term \eqref{term_2}, nuisance function $\hat p_{t'}$ is trained on $\mathcal{D}^{train}_{t}$, and thus $\hat p_{t'}(A_{t'}|H_{t'})$ is a function of $\{H_{t'}, A_{t'}, \tilde H_{t+q+r}\}$. Here we prove Term \eqref{term_2} is still an MDS with respect to the filtration $\mathcal{F}(H_{t'}, A_{t'})$, where $\mathcal{F}(H_{t'}, A_{t'})$ represents the $\sigma$-algebra generated by $\{H_{t'}, A_{t'}\}$. To see this, we show:
+% \begin{align*}
+%     &\E\Big[  \tilde p_{t'} (A_{t'} - \tilde p_{t'}(1|S_{t'}) )(Y_{t'+1}- g^\star_{t'}(H_{t'},A_{t'}))\Big(\frac{1}{\hat p_{t'} }-\frac{1}{ p_{t'} }\Big)f_{t'}(S_{t'})|H_{t'}, A_{t'}\Big]\\
+%     = &  \tilde p_{t'} (A_{t'} - \tilde p_{t'}(1|S_{t'}) )\E\Big[ (Y_{t'+1}- g^\star_{t'}(H_{t'},A_{t'}))\Big(\frac{1}{\hat p_{t'} }-\frac{1}{ p_{t'} }\Big)|H_{t'},A_{t'}\Big]f_{t'}(S_{t'})\\
+%     = &  \tilde p_{t'} (A_{t'} - \tilde p_{t'}(1|S_{t'}) )\E\Big[ \E\big[Y_{t'+1}- g^\star_{t'}(H_{t'},A_{t'})|H_{t'},A_{t'}, \tilde H_{t+q+r}\big]\Big(\frac{1}{\hat p_{t'} }-\frac{1}{ p_{t'} }\Big)|H_{t'},A_{t'}\Big]f_{t'}(S_{t'})\\
+%     = &  \tilde p_{t'} (A_{t'} - \tilde p_{t'}(1|S_{t'}) )\E\Big[ \underbrace{\E\big[Y_{{t'}+1}- g^\star_{t'}(H_{t'},A_{t'})|H_{t'},A_{t'}\big]}_{=0}\Big(\frac{1}{\hat p_{t'} }-\frac{1}{ p_{t'} }\Big)|H_{t'},A_{t'}\Big]f_{t'}(S_{t'})\\
+%     = & 0.
+% \end{align*}
+% Thus when $T \rightarrow \infty$, Term \eqref{term_2} $\overset{p}{\rightarrow} 0$. In addition, the sum of Term \eqref{term_4} and \eqref{term_5} also forms an MDS with respect to the filtration $\mathcal{F}(H_{t'})$. Thus, when $T \rightarrow \infty$, Term \eqref{term_4} + \eqref{term_5} $\overset{p}{\rightarrow} 0$. Again, by the Cauchy-Schwartz inequality, Term \eqref{term_3} is controlled as $o_p(T^{-1/2})$. 
+
+
+This block split approach saves the effort of training the nuisance function separately for each time point. However, in this case if $r$ appears to be significantly large, the drawback is that we choose to utilize less data to fit the nuisance function, which might cause the error term between the fitted function and the true conditional expectation to fail to meet Assumption \ref{ass:T-infinity}. This could jeopardize the consistency of causal parameter estimation. However, this is not the case for the first approach. 
+
+% \textbf{Step I}: Let $K$ be a fixed integer. Form a $K$-fold random partition of $\{1,2,\dots,n\}$ by dividing it to equal parts, each of size $n/k$, assuming $n$ is a multiple of $k$. From each set $I_k$, let $I_k^\complement$ denote the observation indices that are not in $I_k$.
+
+% \textbf{Step II}: Learn the appropriate working models for each fold $I_k$ using the individuals in $I_k^\complement$.  Let~$\hat g_t^{(k)} (H_t, A_t)$, $\hat p_t^{(k)} (1 | H_t)$, and $\hat{\tilde p}_t^{(k)} (1 | S_t)$ denote the estimates for~$\E[Y_{t+1} | H_t, A_t]$, $\E[A_t | H_t]$, and $\E[A_t | S_t]$, respectively, that is, estimates of the nuisance parameters in the $k$th fold.  Note that when randomization probabilities are known, $\hat p_t(A_t | H_t)$ is set equal to $p_t (A_t | H_t)$.
+
+% \textbf{Step III}: Construct the pseudo-outcomes and perform weighted regression estimation: For an individual $j$ at time $t$, define the pseudo-outcome:
+%     $$
+%     \tilde Y^{(DR)}_{t+1,j} := \frac{\hat W^{(k)}_{t,j} (A_{t,j} - \hat{\tilde p}^{(k)}_t (1|S_{t,j})) (Y_{t+1,j} - \hat g_t^{(k)} (H_{t,j}, A_{t,j}))}{\hat{\tilde p}^{(k)}_t (1|S_{t,j}) (1-\hat{\tilde p}^{(k)}_t (1|S_{t,j}))} + \left( \hat g_t^{(k)} (H_{t,j}, 1) - \hat g_t^{(k)} (H_{t,j}, 0)\right),
+%     $$
+%     where $j \in I_k$. Then regress~$\tilde Y^{(DR)}_{t+1}$ on $f_t(S_t)^\top \beta$ with weights $\hat{\tilde p}^{(k)}_t (1|S_t) (1-\hat{\tilde p}^{(k)}_t (1|S_t))$ to obtain $\hat\beta_n^{(DR)}$.
+
+
+
+\section{Proof of Theorem \ref{thm:efficiency}}
+\label{app:dif_rndr}
+
+The efficiency comparison we discuss here is under a more general scope where it allows any working model of the conditional mean function $\mathbf{g} = \{g_t(H_t) = \E[W_t Y_{t+1}|H_t]\}_{t=1}^T$, which consumes the WCLS criterion as a special case. Thus, we borrow the R-WCLS pseudo-outcome notation $\tilde Y_{t+1}^{(R)}$ introduced in Appendix \ref{app:R-WCLS}. As stated in Appendix \ref{sec:connect_rdr}, the difference between the R-WCLS and DR-WCLS criterion is that DR-WCLS replaces one term in R-WCLS with its expectation. Denote the following:
+% Under the assumption that the conditional expectation model $g_t(H_t,A_t)$ is known or correctly specified, we have
+\begin{align*}
+% W_t (A_t - \tilde p_t (1|S_t))(Y_{t+1}-  g_t(H_t,A_t))f_t(S_t) +
+    & M_{DR,t} =  \tilde \sigma^2_t(S_t) \left( \beta (t; H_t) - f_t(S_t)^\top \beta \right)f_t(S_t),  \\
+    & M_{R,t} =  W_t(A_t - \tilde p_t (1|S_t)) \left( \tilde Y_{t+1}^{(R)} - (A_t - \tilde p_t) f_t (S_t)^\top \beta \right)f_t (S_t).
+\end{align*}
+% Since $g(H_t,A_t) = g(H_t,0) + A_t(g(H_t,1)-g(H_t,0))$:
+
+% \begin{align*}
+%    & W_t (A_t - \tilde p_t (1|S_t))(Y_{t+1}- g(H_t,A_t))f_t(S_t)\\
+%    =& W_t (A_t - \tilde p_t (1|S_t))(Y_{t+1}-(\tilde p_t g(H_t,1)+(1-\tilde p_t) g(H_t,0) )\\
+%    &~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~+(\tilde p_t g(H_t,1)+(1-\tilde p_t) g(H_t,0) )- g(H_t,A_t))f_t(S_t)\\
+%    =& W_t (A_t - \tilde p_t (1|S_t))(Y_{t+1}-(\tilde p_t g(H_t,1)+(1-\tilde p_t) g(H_t,0) ))f_t(S_t)- \\
+%    & ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~W_t (A_t - \tilde p_t (1|S_t))^2(g(H_t,1)-g(H_t,0))f_t(S_t)
+% \end{align*}
+
+Here we apply the Conditional Jensen's Inequality: since $g(x) = x^2$ is convex,  $\E[X^2|Z] \geq (\E[X|Z])^2$ holds. Then we have the following inequality:
+\begin{align*}
+    \E \Big[\Big(\sum_{t=1}^T M_{R,t}\Big)^2 | H_t\Big] \geq  \Big(\E \Big[\sum_{t=1}^T M_{R,t}| H_t\Big]\Big)^2.
+\end{align*}
+By iterative expectation, we can easily show:
+\begin{align*}
+    \E \Big[\sum_{t=1}^T M_{R,t} \given H_t \Big] = \sum_{t=1}^T M_{DR,t},
+\end{align*}
+Combing the two results above, we have:
+\begin{align*}
+    \E \Big[\Big(\sum_{t=1}^T M_{R,t}\Big)^2 | H_t\Big] \geq \Big( \sum_{t=1}^T M_{DR,t} \Big)^2.
+\end{align*}
+Both sides of the inequality are functions of random variables collected in $H_t$, thus the inequality still holds after taking expectation w.r.t. $H_t$, which yields:
+\begin{align*}
+    \E \Big[\Big(\sum_{t=1}^T M_{R,t}\Big)^2 \Big] \geq \E \Big[\Big(\sum_{t=1}^T M_{DR,t}\Big)^2\Big]
+\end{align*}
+
+Following this, the asymptotic variance of the DR-WCLS estimator can be calculated as:
+\begin{align*}
+    \Sigma^{(DR)} = & \E\Big[\sum_{t=1}^T \tilde p_t (1 | S_t)(1-\tilde p_t (1 | S_t)) f_t (S_t)f_t (S_t)^\top  \Big]^{-1} \times  \E \Big[\Big(\sum_{t=1}^T M_{DR,t}\Big)^2\Big] \times\\
+    &~~~~~~~~~~~~  \E\Big[\sum_{t=1}^T \tilde p_t (1 | S_t)(1-\tilde p_t (1 | S_t)) f_t (S_t)f_t (S_t)^\top  \Big]^{-1}
+\end{align*}
+
+Recall $\Sigma^{(R)}$ from previous proof:
+\begin{align*}
+    \Sigma^{(R)} = & \E\Big[\sum_{t=1}^T \tilde p_t (1 | S_t)(1-\tilde p_t (1 | S_t)) f_t (S_t)f_t (S_t)^\top  \Big]^{-1} \times  \E \Big[\Big(\sum_{t=1}^T M_{R,t}\Big)^2\Big] \times\\
+    &~~~~~~~~~~~~  \E\Big[\sum_{t=1}^T \tilde p_t (1 | S_t)(1-\tilde p_t (1 | S_t)) f_t (S_t)f_t (S_t)^\top  \Big]^{-1}
+\end{align*}
+
+Therefore $\Sigma^{(DR)} -\Sigma^{(R)}$ is negative semidefinite. In conclusion, we proved that the DR-WCLS estimator is more efficient than the R-WCLS (as well as the WCLS) estimator when we estimate the time-varying treatment effect. 
+
+
+% The difference between $M_{DR,t}$ and $M_{R,t}$ is:
+% \begin{align*}
+%     D_t = (W_t (A_t - \tilde p_t (1|S_t))^2-\tilde \sigma^2_t(S_t)) (\beta(t;H_t) -f_t(S_t)^\top \beta^\star )f_t(S_t)
+% \end{align*}
+% \begin{align*}
+%     &\E \left[\sum_{t=1}^T M_{DR,t}^2\right]-\E \left[\sum_{t=1}^T M_{R,t} ^2\right] \\
+%     =&\E \left[\sum_{t=1}^T M_{DR,t} ^2\right]-\E \left[\sum_{t=1}^T \left(M_{DR,t}-D_t \right)^2\right]\\
+%     =& \E \left[\sum_{t}^T (2M_{DR,t}-D_t) D_{t}\right] \\
+%     %W_t (A_t - \tilde p_t (1|S_t))(Y_{t+1}- g(H_t,A_t))f_t(S_t)
+%     =& \E \Biggg[ \sum_{t=1}^T(\tilde \sigma^2_t(S_t)+W_t (A_t - \tilde p_t (1|S_t))^2) (\beta(t;H_t) -f_t(S_t)^\top \beta^\star )f_t(S_t)\\
+%     & ~~~~~~~~~~~~~~~~~~~~~~\times (\tilde \sigma^2_t(S_t)-W_t (A_t - \tilde p_t (1|S_t))^2) (\beta(t;H_t) -f_t(S_t)^\top \beta^\star )f_t(S_t)\Biggg]\\
+%     =& \E \left[\sum_{t=1}^T \left(\tilde \sigma^2_t(S_t)(\beta(t;H_t) -f_t(S_t)^\top \beta^\star )f_t(S_t) \right)^2\right] -\\
+%     & ~~~~~~~~~~~~~~~~~~~~~~ \E \left[\sum_{t=1}^T\left( W_t (A_t - \tilde p_t (1|S_t))^2(\beta(t;H_t) -f_t(S_t)^\top \beta^\star )f_t(S_t) \right)^2\right]
+% \end{align*}
+
+% Since $\E[X^2] \geq (\E[X])^2$, we have:
+% \begin{align*}
+%     & \E \left[\sum_{t=1}^T \left(W_t (A_t - \tilde p_t (1|S_t))^2(\beta(t;H_t) -f_t(S_t)^\top \beta^\star )f_t(S_t) \right)^2\right]\\
+%     &\geq \E \left[\sum_{t=1}^T \left(\tilde \sigma^2_t(S_t)(\beta(t;H_t) -f_t(S_t)^\top \beta^\star )f_t(S_t) \right)^2\right]
+% \end{align*}
+
+
+% Therefore, DR-WCLS can guarantee to improve the estimation efficiency of $\hat\beta_t$ over R-WCLS.
+
+% \appendixtwo
+\section{Proof of Corollary \ref{cor:dr_wcls}}
+\label{app:md_drwcls}
+
+\subsection{Double robustness property}
+To derive the DR-WCLS criterion \eqref{eq:md_drwcls} with the missing indicator $R_t$. Under Assumption \ref{ass:po} and \ref{ass:md_drwcls}, the pseudo outcome $\tilde Y_{t+1}^{(DR)}$ can be written as: 
+
+\begin{align*}
+    \tilde Y_{t+1}^{(DR)} =&\beta(t;H_t) + \frac{A_t R_t(Y_{t+1}-g(H_t,A_t))}{p_t(A_t, R_t|H_t)} - \frac{(1-A_t) R_t(Y_{t+1}-g(H_t,A_t))}{p_t(A_t, R_t|H_t)} \\
+    =&\beta(t;H_t) + \frac{A_t R_t(Y_{t+1}-g(H_t,A_t))}{p(R_t|H_t)p(A_t|H_t)} - \frac{(1-A_t) R_t(Y_{t+1}-g(H_t,A_t))}{p(R_t|H_t)p(A_t|H_t)} \\
+    =&\beta(t;H_t) + \frac{R_t}{p(R_t|H_t)}\Big[\frac{A_t (Y_{t+1}-g(H_t,A_t))}{p(A_t|H_t)} - \frac{(1-A_t)(Y_{t+1}-g(H_t,A_t))}{p(A_t|H_t)}\Big] \\
+    =& \beta(t;H_t) + \frac{{\bf 1}(R_t = 1)}{p (R_t | H_t)}\frac{W_t (A_t - \tilde p_t (1|S_t))(Y_{t+1}- g_t(H_t,A_t))}{\tilde \sigma^2_t(S_t)}
+\end{align*}
+and the corresponding estimating equation is:
+\begin{align*}
+    \mathbb{P}_n \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \Big(\frac{{\bf 1}(R_t = 1)}{p (R_t | H_t)} \frac{W_t (A_t - \tilde p_t (1|S_t))(Y_{t+1}- g_t(H_t,A_t))}{\tilde \sigma^2_t(S_t)} + \beta (t; H_t) - f_t(S_t)^\top \beta\Big) f_t \Big]
+\end{align*}
+
+Furthermore, based on previous proofs, we can conclude that the $\hat\beta_n$ obtained by solving the above estimating equation is doubly robust. 
+
+\subsection{Asymptotic normality}
+
+We use the same notation as the previous section, assume $\hat \beta^{(DR)}_n$ setting the following equation to $0$:
+\begin{align*}
+    \mathbb{P}_n \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \Big(\frac{{\bf 1}(R_t = 1)}{p (R_t | H_t)} \frac{W_t (A_t - \tilde p_t (1|S_t))(Y_{t+1}- g_t(H_t,A_t))}{\tilde \sigma^2_t(S_t)} + \beta (t; H_t) - f_t(S_t)^\top \beta\Big) f_t(S_t) \Big]
+\end{align*}
+
+When the true randomization probability $p_t = p(A_t|H_t)$ and missing mechanism $p_t^R = p(R_t|H_t)$ are unknown, we have the weight $W_t$ estimated by $ \hat W_t = \tilde p_t(A_t|S_t)/ \hat p_t(A_t|H_t)$, and missing mechanism estimated by $\hat p(R_t|H_t)$. Then the estimating equation can be decomposed as:
+\begin{align*}
+    &\P_n \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \Big(\frac{R_t}{\hat p (R_t | H_t)}\frac{ \tilde p_t (A_t|S_t) (A_t - \tilde p_t (1|S_t))(Y_{t+1}-  \hat g_t(H_t,A_t))}{\hat p_t(A_t|H_t) \tilde \sigma^2_t(S_t)} +  \hat \beta (t; H_t) - f_t(S_t)^\top \beta\Big) f_t(S_t) \Big] \\
+    =&\P_n \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \Big(\frac{R_t \tilde p_t (A_t - \tilde p_t(1|S_t) )(Y_{t+1}- g^\star_t(H_t,A_t)+g^\star_t(H_t,A_t)- \hat g_t(H_t,A_t))}{\tilde \sigma^2_t(S_t)}\Big(\frac{1}{\hat p_t \hat p_t^R }-\frac{1}{ p_t p_t^R }+\frac{1}{ p_t p_t^R}\Big) \\
+    &  + \beta (t; H_t)-f_t(S_t)^\top \beta^\star  +(\hat \beta (t; H_t)-\beta (t; H_t)) - f_t(S_t)^\top (\beta-\beta^\star)\Big) f_t(S_t) \Big]\\
+    =& \P_n \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t)\Big( \frac{ R_t W_t (A_t - \tilde p_t(1|S_t) )(Y_{t+1}- g^\star_t(H_t,A_t))}{p_t^R \tilde \sigma^2_t(S_t)}+\beta (t; H_t)-f_t(S_t)^\top \beta^\star\Big) f_t(S_t)\Big]\\
+    &   + \P_n \Big[\sum_{t=1}^T R_t \tilde p_t (A_t - \tilde p_t(1|S_t) )(Y_{t+1}- g^\star_t(H_t,A_t))\Big(\frac{1}{\hat p_t^R \hat p_t }-\frac{1}{p_t^R p_t }\Big)f_t(S_t)\Big]\\
+    & + \P_n \Big[\sum_{t=1}^T R_t\tilde p_t (A_t - \tilde p_t(1|S_t) )(g^\star_t(H_t,A_t)- \hat g_t(H_t,A_t))\Big(\frac{1}{\hat p_t^R \hat p_t }-\frac{1}{ p_t^R p_t }\Big) f_t(S_t)\Big] \\
+    & + \P_n \Big[\sum_{t=1}^T \frac{R_t}{p_t^R}W_t (A_t - \tilde p_t (1|S_t))(g^\star(H_t,A_t)-\hat g_t(H_t,A_t))f_t(S_t)\Big] \\
+    & + \P_n \Big[\sum_{t=1}^T  \tilde \sigma^2_t(S_t) (\hat \beta (t; H_t)-\beta (t; H_t))f_t(S_t)\Big]-\P_n \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) f_t(S_t)f^\top_t(S_t)\Big](\beta_n-\beta^\star)
+\end{align*}
+By the WLLN, we have the following convergence results:
+\begin{align*}
+ & \P_n \Big[\sum_{t=1}^T R_t \tilde p_t (A_t - \tilde p_t(1|S_t) )(Y_{t+1}- g^\star_t(H_t,A_t))\Big(\frac{1}{\hat p_t^R \hat p_t }-\frac{1}{ p_t^R p_t }\Big)f_t(S_t)\Big] \overset{P}{\to} 0, \\
+    &\P_n \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) f_t(S_t)f^\top_t(S_t)\Big] \overset{P}{\to} \E\Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) f_t(S_t)f^\top_t(S_t)\Big] ,
+\end{align*}
+and
+\begin{align*}
+    & \P_n \Big[\sum_{t=1}^T \frac{R_t}{p_t^R} W_t (A_t - \tilde p_t (1|S_t))(g^\star(H_t,A_t)-\hat g_t(H_t,A_t))f_t(S_t)\Big] +\\
+    &~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\P_n \Big[\sum_{t=1}^T  \tilde \sigma^2_t(S_t) (\hat \beta (t; H_t)-\beta (t; H_t))f_t(S_t)\Big]\overset{P}{\to} 0 .
+\end{align*}
+Apart from the nicely-behaved terms above, the only term that might be problematic and causes bias is:
+$$
+\P_n \Big[\sum_{t=1}^T R_t \tilde p_t (A_t - \tilde p_t(1|S_t) )(g^\star_t(H_t,A_t)- \hat g_t(H_t,A_t))\Big(\frac{1}{\hat p_t^R \hat p_t }-\frac{1}{ p_t^R p_t }\Big) f_t(S_t)\Big],
+$$
+which will converge to:
+\begin{align*}
+    &\E\Big[\sum_{t=1}^T \Big(\underbrace{\sum_{a \in \{0,1 \}} {\bf c}(a)(p_t^R(1|H_t) p_t(a|H_t)-\hat p_t^R(1|H_t) \hat p_t(a|H_t))(g^\star(H_t,a)-\hat g(H_t,a))}_{\text{(II)}}\Big) f_t(S_t)\Big],
+\end{align*}
+where ${\bf c}(a)= \frac{ \tilde \sigma^2_t(S_t)/\hat p_t^R(1|H_t)}{a\hat p_t(1|H_t)+ (a-1)(1-\hat p_t(1|H_t))}$. In our context, $T$ is finite and fixed. Therefore, by the fact that $\hat p_t(1|H_t))$ is bounded away from zero and one, along with the Cauchy–Schwarz inequality, we have that (up to a multiplicative constant) term (II) is bounded above by:
+\begin{equation}
+    \mathbf{\hat B}^M = \E \Big[\sum_{t=1}^T \sum_{a \in \{0,1 \}}\left\Vert p_t^R(1|H_t)p_t(a|H_t)-\hat p_t^R(1|H_t) \hat p_t(a|H_t)\right\Vert \left\Vert g^\star(H_t,a)-\hat g(H_t,a)\right\Vert \Big].
+\end{equation}
+Same argument as in the previous section, if $\hat p(a|H_t)$ and $\hat p_t^R(1|H_t)$ are based on a correctly specified parametric model, so that $\left\Vert \hat p_t^R(1|H_t) \hat p_t(a|H_t) - p_t^R(1|H_t) p_t(a|H_t)\right\Vert = O_p(n^{-1/2})$, then we only need $\hat g(H_t,a)$ to be consistent,$\left\Vert g^\star(H_t,a)-\hat g(H_t,a)\right\Vert= o_p(1)$, to make $\mathbf{\hat B}^M$ asymptotically negligible. Thus if we know the treatment and data missingness mechanism, the outcome model can be very flexible. Another way to achieve efficiency is if we have both $\left\Vert \hat p_t^R(1|H_t) \hat p_t(a|H_t) - p_t^R(1|H_t)p_t(a|H_t) \right\Vert = o_p(n^{-1/4})$ and $\left\Vert g^\star(H_t,a)-\hat g(H_t,a)\right\Vert = o_p(n^{-1/4})$, so that their product term is $o_p(n^{-1/2})$ and asymptotically negligible \citep{kennedy2016semiparametric}. This of course occurs if both $\hat g(H_t,a)$ and $\hat p_t^R(1|H_t) \hat p_t(a|H_t)$ are based on correctly specified models, but it can also hold even for estimators that are very flexible and not based on parametric models. 
+
+Assuming we have nuisance estimates that can make $\mathbf{\hat B}^M$ asymptotically negligible, then the DR-WCLS estimator satisfies:
+\begin{align*}
+    n^{1/2}(\hat\beta^{(DR)}_n-\beta^{\star}) = n^{1/2}~ \P_n \Big[\sum_{t=1}^T ~ \E& \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) f_t(S_t)f^\top_t(S_t)\Big]^{-1} \tilde \sigma^2_t(S_t) \big(\beta(t;H_t) - \\
+    & f_t(S_t)\beta^\star\big)f_t(S_t) \Big] + o_p(1),
+\end{align*}
+and it is efficient with influence function:
+\begin{align*}
+        &\sum_{t=1}^T ~  \E\Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) f_t (S_t)f_t (S_t)^\top  \Big]^{-1} \tilde \sigma^2_t(S_t) (\beta(t;H_t) - f_t(S_t)\beta^\star)f_t(S_t).
+\end{align*}
+In conclusion, under moment conditions, we have asymptotic normality with variance given by $\Sigma^M_{DR}=Q^{-1} W Q^{-1}$, where
+\begin{align*}
+    Q & = \E\Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) f_t (S_t)f_t (S_t)^\top  \Big], \\
+    W &= \E \Big[ \Big(\sum_{t=1}^T \tilde \sigma^2_t(S_t) (\beta(t;H_t) - f_t(S_t)\beta^\star)f_t(S_t)\Big)^2\Big].
+\end{align*}
+
+\subsection{Algorithm}
+\label{app:sec:md-algorithm}
+
+\textbf{Step I} Let $K$ be a fixed integer. Form a K-fold random partition of $\{1,2,\dots,N\}$ by dividing it to equal parts, each of size $n := N/K$, assuming $N$ is a multiple of $K$. Form each set $I_k$, let $I_k^\complement$ denote the observation indices that are not in $I_k$.
+
+\textbf{Step II} For each fold, use any supervised learning algorithm to estimate the appropriate working models.  Let~$\hat g_t^{(k)} (H_t, A_t)$, $\hat p_t^{(k)} (1 | H_t)$, $\hat p_t^{(k)} (R_t | H_t)$ and $\hat{\tilde p}_t^{(k)} (1 | S_t)$ denote the estimates for~$\E[Y_{t+1} | H_t, A_t]$, $\E[A_t | H_t]$,$\E[R_t | H_t]$, and $\E[A_t | S_t]$ respectively using individuals in $I_k^\complement$, i.e., estimates of the nuisance parameters the $k$th fold.  
+% Note that when randomization probabilities are known, the numerator of the weight is $\tilde p_t(A_t | S_t)$. 
+
+\textbf{Step III} Construct the pseudo-outcomes and perform weighted regression estimation:
+    $$
+    \tilde Y^{(DR)}_{t+1} := \frac{{\bf 1}(R_t = 1) \hat W^{(k)}_t (A_t - \hat{\tilde p}^{(k)}_t (1|S_t)) (Y_{t+1} - \hat g_t^{(k)} (H_t, A_t))}{\tilde \sigma^2_t(S_t)\hat p_t^{(k)} (R_t | H_t)} + \left( \hat g_t^{(k)} (H_t, 1) - \hat g_t^{(k)} (H_t, 0)\right)
+    $$
+    where nuisance parameters are from the appropriate fold.  Then regress~$\tilde Y^{(DR)}_{t+1}$ on $f_t(S_t)^\top \beta$ with weights $\hat{\tilde p}^{(k)}_t (1|S_t) (1-\hat{\tilde p}^{(k)}_t (1|S_t))$ to obtain $\hat\beta^{M}_n$.
+
+
+% \section{Normalized weights}
+
+% When use any weighting method (e.g. IPW), good practice is to normalize weights, we here introduce a weight stabilization version for the DR-WLCS estimator. 
+
+% Define a weight stabilizer $w^s_t$:
+% \begin{align*}
+%     w^s_t = \P_n \left[ \frac{W_{t,j}(A_{t,j} - \tilde p_{t})}{\tilde \sigma^2_t(S_t)}\right]
+% \end{align*}
+
+% Therefore, the DR-WCLS criterion can be rewritten as minimizing:
+
+% \begin{align}
+%         \mathbb{P}_n \left[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \left(\frac{W_t (A_t - \tilde p_t (1|S_t))(Y_{t+1}- g_t(H_t,A_t))}{\tilde \sigma^2_t(S_t)w^s_t} + \beta (t; H_t) - f_t(S_t)^\top \beta^{(DR)}\right)^2\right]  
+% \end{align}
+
+% This could be further extended to incorporating the missing indicator $R_{t,j}$, and the DR-WCLS criterion will be minimizing:
+
+% \begin{align}
+%         \mathbb{P}_n \left[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \left(\frac{R_t W_t (A_t - \tilde p_t (1|S_t))(Y_{t+1}- g_t(H_t,A_t))}{p(R_t|H_t)\tilde \sigma^2_t(S_t)w^{sr}_t} + \beta (t; H_t) - f_t(S_t)^\top \beta^{(DR)}\right)^2\right]  
+% \end{align}
+% with:
+% \begin{align*}
+%     w^{sr}_t = \P_n \left[ \frac{R_{t,j} W_{t,j}(A_{t,j} - \tilde p_{t})}{p(R_{t,j}|H_t)\tilde \sigma^2_t(S_t)}\right]
+% \end{align*}
+
+% In conclusion, normalized weights lead to more stable estimates, and we will be using this in the case study.
+
+
+
+
+\subsection{Time dimension asymptotic property}
+
+Redefine $\boldsymbol{\eta}_t(H_t, A_t) = (g(H_t, A_t), p(R_t,A_t|H_t))$ for this section. First define:
+\begin{align*}
+    \psi^M_t (\beta^\star ;H_{t},& A_t,R_t) = \\
+    & \tilde \sigma^2_t(S_t) \Big(\frac{{\bf 1}(R_t = 1)}{p (R_t | H_t)} \frac{W_t (A_t - \tilde p_t (1|S_t))(Y_{t+1}- g_t(H_t,A_t))}{\tilde \sigma^2_t(S_t)} + \beta (t; H_t) - f_t(S_t)^\top \beta\Big) f_t
+\end{align*}
+And then reformulate the estimating equation as follows: 
+\begin{equation}
+\label{eq:md_drwcls-T}
+    \P_n \Big[\frac{1}{T}\sum_{t=1}^T \psi^M_t(\beta^\star ;H_{t},A_t,R_t)  \Big] =0
+\end{equation}
+
+
+We need to further adjust Assumption \ref{ass:T-infinity} as follows. The psuedo-outcome $\tilde Y^{(DR)}_{t+1}$ is defined as in Appendix \ref{app:sec:md-algorithm} Step III.
+\begin{assumption}
+\label{app:ass:md-T-infty}
+In the presence of missing data, we require the following to hold when $T \rightarrow \infty$:
+    \begin{enumerate}
+    \item There exists $\beta^\star$, such that $\lim_{T \rightarrow \infty}\frac{1}{T}  \sum_{t=1}^T\E[\psi^M_t(\beta^\star ;H_{t},A_t,R_t)] =0$.
+    \item The residual's conditional fourth moment $\xi^{4}_t(H_t,A_t) \coloneqq \E\big[\big(\tilde Y^{(DR)}_{t+1} - f_t(S_t)^\top \beta^\star \big)^{4} | H_t, A_t \big]$ is bounded almost surely by some constant $c_1 >0$ for $\forall t$.
+    % \item The absolute value of the true causal effect $|\beta(t;H_t)|$ is bounded almost surely by some constant $c_1 >0$ for $\forall t$.
+    \item The Euclidean norm of the causal effect moderator $f_t(S_t) \in \mathbb{R}^q$ is bounded almost surely by some constant $c_2 >0$ for $\forall t$.
+    \item $\Vert \boldsymbol{\hat\eta}_t - \boldsymbol{\eta}_t \Vert_T^2 = o_p(1)$
+    and
+    \begin{equation}
+    \sum_{a \in \{0,1 \}}\left\Vert \hat p(R_t=1,a|H_t)- p(R_t=1,a|H_t)\right\Vert_T  \left\Vert \hat g_t(H_t,a)- g_t(H_t,a)\right\Vert_T =o_p(T^{-1/2}).
+        \end{equation}
+    \end{enumerate}
+\end{assumption}
+In addition to the key assumptions, we define the following quantities:
+\begin{align*}
+    B^M_{\beta} &= \lim_{T \rightarrow \infty} \frac{1}{T} \sum_{t=1}^T \E[\dot \psi^M_{t}(\beta;H_{t},A_t)].\\
+    \Gamma^M_{\beta} &= \lim_{T \rightarrow \infty}\frac{1}{T}  \sum_{t=1}^T \E \big[ \psi^M_{t}(\beta;H_{t},A_t)\psi^M_{t}(\beta;H_{t},A_t)^\top|H_t, A_t\big]. 
+\end{align*}
+The first term $B^M_{\beta}$ matches the expression of $B_{\beta}$ in Theorem \ref{thm:T-infinity}, while $\Gamma^M_{\beta}$ is slightly adjusted to accommodate the missing indicator. With all the notation and assumptions set, we can now state the following corollary:
+\begin{corollary}
+\label{thm:T-infinity-md}
+Assume that the sample size $n$ is finite and fixed and $\hat p_t(A_t|H_t)$ is bounded away from 0 and 1. Under Assumptions \ref{ass:po}, \ref{ass:directeffect}, \ref{ass:md_drwcls}, and \ref{app:ass:md-T-infty}, given invertibility and moment conditions, as $T \rightarrow \infty$, the estimator $\hat\beta^{M}$ that solves Equation \eqref{eq:md_drwcls-T} is consistent and asymptotically normal such that $\sqrt{T}(\hat\beta^{M} - \beta^\star)\rightarrow \mathcal{N}(0,(B_{\beta}^M)^{-1}\Gamma^M_{\beta} (B_{\beta}^M)^{-1})$.
+% , where $B_{\beta}^M$ and $\Gamma^M_{\beta}$ are defined above.
+\end{corollary}
+The proof resembles closely that in Appendix \ref{app:T-infinity}. We omit the details here.
+
+\section{Proof of Corollary \ref{corollary:lagged}}
+\label{app:lagged}
+
+The estimating equation is written as the following:
+\begin{equation*}
+\begin{split}
+\P_n  \Bigg[\sum_{t=1}^{T-\Delta+1} \bigg[ & W_{t,j}(A_{t,j} - \tilde p_t(1|S_{t}))\bigg( W_{t,\Delta-1, j} \left( Y_{t,\Delta,j} - g_{t+\Delta-1} (H_{t+\Delta-1}, A_{t+\Delta-1,j}) \right) \\
+&- \sum_{u=0}^{\Delta-2} W_{t,u,j} \Big( g_{t+u} (H_{t+u}, A_{t+u,j}) - \sum_{a_{t+u+1}} \pi (a_{t+u+1} | H_{t+u+1} ) g_{t+u+1} (H_{t+u+1}, a_{t+u+1}) \Big)\bigg) \\
+&+ \tilde\sigma_t^2 \left( \beta(t+\Delta,H_t) - f_t(S_t)^\top \beta \right)\bigg]  f_t(S_t)^\top\Bigg] =0,
+\end{split}
+\end{equation*}
+where $W_{t,0,j}=1$. Using supervised learning estimates, we can get data-adaptive plug-ins for $g$'s and $p$'s. First, we prove this statement:
+\begin{equation*}
+    \E[g_{t+u-1} (H_{t+u-1}, A_{t+u-1})] = \E \Big[ \sum_{a_{t+u}} \pi_{t+u} (a_{t+u} | H_{t+u}) g_{t+u} (H_{t+u}, a_{t+u}) \Big],
+\end{equation*}
+which follows a simple iterative conditional expectation:
+\begin{align*}
+    \E\left[g_{t+u-1} (H_{t+u-1}, A_{t+u-1})\right]= &\E \left[W_{t+u}g_{t+u}(H_{t+u},A_{t+u})\right]\\
+    = &\E \left[\E\left[W_{t+u}g_{t+u}(H_{t+u},A_{t+u})|H_{t+u}\right]\right]\\
+    = & \E \Big[ \sum_{a_{t+u}} \pi_{t+u} (a_{t+u} | H_{t+u}) g_{t+u} (H_{t+u}, a_{t+u}) \Big]
+\end{align*}
+
+
+\subsection{Double Robustness}
+
+To show the double robustness property of the estimator, we first assume the weight is correctly specified, we have the cancellation terms:
+\begin{align*}
+    & W_{t,u} g_{t+u} (H_{t+u}, A_{t+u})  =  \sum_{a_{t+u}}W_{t,u-1} \pi (a_{t+u} | H_{t+u} ) g_{t+u} (H_{t+u}, a_{t+u}), \\
+    & \E[W_{t}(A_t - \tilde p_t(1|S_t))g_t(H_t,A_t)] = \tilde \sigma_t^2 \beta(t+\Delta,H_t),
+\end{align*}
+where $u \in \{1,2,\dots,\Delta-1\}$. Therefore, we are left with solving:
+\begin{align*}
+    &\E \Big[\sum_{t=1}^{T-\Delta+1} \big(W_{t}(A_t-\tilde p_t) W_{t,\Delta-1}Y_{t,\Delta} - \tilde \sigma_t^2 f_t(S_t)^\top\beta\big)f_t(S_t)^\top\Big]\\
+    =& \E\Big[\sum_{t=1}^{T-\Delta+1} \tilde \sigma^2_{t}  \big(  \E[W_{t,\Delta-1}Y_{t,\Delta}|H_t,1]-\E[W_{t,\Delta-1}Y_{t,\Delta}|H_t,0] - f_t(S_t)^\top \beta \big) f_t(S_t)   \Big]\\
+    =& 0
+\end{align*}
+Then when we assume the $g$'s are correctly specified, the following holds:
+\begin{align*}
+    &\E\left[ Y_{t,\Delta} - g_{t+\Delta-1} (H_{t+\Delta-1}, A_{t+\Delta-1})\right] = 0 \\
+    &\E\left[g_{t+u} (H_{t+u}, A_{t+u})\right] - \sum_{a_{t+u+1}} \pi (a_{t+u+1} | H_{t+u+1} ) g_{t+u+1} (H_{t+u+1}, a_{t+u+1})  = 0,
+\end{align*}
+where $u \in \{1,2,\dots, \Delta-2\}$. As a result, we are left to solve:
+\begin{align*}
+    \E\Big[\sum_{t=1}^{T-\Delta+1} \tilde \sigma^2_{t}  \left( \beta(t+\Delta;H_t)  - f_t(S_t)^\top \beta \right) f_t(S_t)   \Big] =0.  
+    % =& 0
+\end{align*}
+
+When $\Delta$ is large and we have a fairly accurate understanding of the nuisance functions $\{g_{t+u}\}_{u=1}^{\Delta-1}$, our proposed method is especially useful. It helps to prevent the variance estimation from growing exponentially due to the weight $W_{t,\Delta}$, thus providing a solution to the curse of the horizon. Furthermore, under the assumption that the $g$'s are correctly specified, we have the DR-WCLS estimator satisfies:
+\begin{align*}
+    n^{1/2}(\hat\beta^{\Delta}_n-\beta^{\star}) = n^{1/2}~ \P_n & \Big[\sum_{t=1}^{T-\Delta+1} ~ \E\Big[\sum_{t=1}^{T-\Delta+1} \tilde \sigma^2_t(S_t) f_t(S_t)f^\top_t(S_t)\Big]^{-1} \times \\
+    & ~~~~~~~~~~~~~~~~~~~~~~~ \tilde \sigma^2_t(S_t) (\beta(t+\Delta;H_t) - f_t(S_t)\beta^\star)f_t(S_t) \Big] + o_p(1),
+\end{align*}
+and it is efficient with influence function:
+\begin{align*}
+        &\sum_{t=1}^{T-\Delta+1} ~  \E\Big[\sum_{t=1}^{T-\Delta+1} \tilde \sigma^2_t(S_t) f_t (S_t)f_t (S_t)^\top  \Big]^{-1} \tilde \sigma^2_t(S_t) \big(\beta(t+\Delta;H_t) - f_t(S_t)\beta^\star \big)f_t(S_t).
+\end{align*}
+In conclusion, under moment conditions, we have asymptotic normality with variance given by $\Sigma^\Delta_{DR}=Q^{-1} W Q^{-1}$, where
+\begin{align*}
+    Q & = \E\Big[\sum_{t=1}^{T-\Delta+1} \tilde \sigma^2_t(S_t) f_t (S_t)f_t (S_t)^\top  \Big], \\
+    W &= \E \Big[ \Big(\sum_{t=1}^{T-\Delta+1} \tilde \sigma^2_t(S_t) (\beta(t+ \Delta;H_t) - f_t(S_t)\beta^\star)f_t(S_t)\Big)^2\Big].
+\end{align*}
+
+
+\subsection{Asymptotic property}
+
+We start the proof with the smallest lagged effect, i.e. setting $\Delta=2$. Thus, we can rewrite the \eqref{eq:dr-lagged} as:
+
+\begin{equation*}
+\begin{split}
+\E &\bigg[\sum_{t=1}^{T-1} \Big[\tilde p_t\left(\frac{1}{\hat p_t}-\frac{1}{p_t}+\frac{1}{ p_t}\right) (A_t - \tilde p_t(1))\bigg(\pi_{t+1}\left(\frac{1}{\hat p_{t+1}}-\frac{1}{p_{t+1}}+\frac{1}{ p_{t+1}}\right) \left( Y_{t,2} -g^\star_{t+1} +g^\star_{t+1} -  \hat g_{t+1}  \right) \\
+&-\Big( \hat g_{t}  - g^\star_{t} + g^\star_{t} - \sum_{a_{t+1}} \pi_{t+1} (\hat g_{t+1}(a_{t+1}) -g^\star_{t+1}(a_{t+1})+g^\star_{t+1}(a_{t+1}) ) \Big) \bigg)\\
+&+ \tilde \sigma^2_t \left( \hat\beta(t+\Delta;H_t) - \beta(t+\Delta;H_t)+ \beta(t+\Delta;H_t) - f_t(S_t)^\top (\hat\beta -\beta^\star +\beta^\star) \right) \Big] f_t(S_t)^\top\bigg] =0
+\end{split}
+\end{equation*}
+
+Recall the previous cancellation terms when $g$'s and $p_t$'s are correctly specified, we can simplify the equation above as:
+\begin{equation*}
+\begin{split}
+0 &= \E \bigg[\sum_{t=1}^{T-1} \Big[\tilde p_t\Big(\frac{1}{\hat p_t}-\frac{1}{p_t}+\frac{1}{ p_t}\Big) (A_t - \tilde p_t(1))\Big(\pi_{t+1}\Big(\frac{1}{\hat p_{t+1}}-\frac{1}{p_{t+1}}\Big) \left( g^\star_{t+1} -  \hat g_{t+1}  \right) -\left( \hat g_{t}  - g^\star_{t}  \right) \Big)\\
+&~~~~~~~~~~~+\tilde \sigma^2_t \left( \hat\beta(t+\Delta;H_t) - \beta(t+\Delta;H_t)+ \beta(t+\Delta;H_t) - f_t(S_t)^\top (\hat\beta -\beta^\star +\beta^\star) \right) \Big] f_t(S_t)^\top\bigg]\\
+&= \E \bigg[\sum_{t=1}^{T-1} \Big[\tilde p_t(A_t - \tilde p_t(1))\Big(\frac{1}{\hat p_t}-\frac{1}{p_t}\Big) \Big(\pi_{t+1}\Big(\frac{1}{\hat p_{t+1}}-\frac{1}{p_{t+1}}\Big) \left( g^\star_{t+1} -  \hat g_{t+1}  \Big) -\left( \hat g_{t}  - g^\star_{t}  \right) \right)\\
+&~~~~~~~~~~~+W_t(A_t - \tilde p_t(1))\Big(\pi_{t+1}\Big(\frac{1}{\hat p_{t+1}}-\frac{1}{p_{t+1}}\Big) \left( g^\star_{t+1} -  \hat g_{t+1}  \right)  \Big) \\
+&~~~~~~~~~~~+\tilde \sigma^2_t \left(  \beta(t+\Delta;H_t) - f_t(S_t)^\top (\hat\beta -\beta^\star +\beta^\star) \right) \Big] f_t(S_t)^\top\bigg].
+\end{split}
+\end{equation*}
+Then the deviation is:
+\begin{equation*}
+\begin{split}
+&\E \bigg[\sum_{t=1}^{T-1} \Big[\tilde p_t(A_t - \tilde p_t(1))\Big(\frac{1}{\hat p_t}-\frac{1}{p_t}\Big) \Big(\pi_{t+1}\left(\frac{1}{\hat p_{t+1}}-\frac{1}{p_{t+1}}\right) \left( g^\star_{t+1} -  \hat g_{t+1}  \right) +\left(g^\star_{t} - \hat g_{t}  \right) \Big)\\
+&~~~~~~~~~~~+W_t(A_t - \tilde p_t(1))\Big(\pi_{t+1}\left(\frac{1}{\hat p_{t+1}}-\frac{1}{p_{t+1}}\right) \left( g^\star_{t+1} -  \hat g_{t+1}  \right)  \Big)\Big] f_t(S_t)^\top\bigg],
+\end{split}
+\end{equation*}
+which could be decomposed into two parts, first is inherited from the previous stage:
+\begin{equation}
+\label{app:eq-deviation_1}
+\begin{split}
+\E \bigg[\sum_{t=1}^{T-1} \Big[\tilde p_t(A_t - \tilde p_t(1))\Big(\frac{1}{\hat p_t}-\frac{1}{p_t}\Big) \left( \hat g_{t}  - g^\star_{t} \right)\Big] f_t(S_t)^\top\bigg],
+\end{split}
+\end{equation}
+and the second part contains two more terms which are the deviation generated from the second stage:
+\begin{equation}
+\label{app:eq-deviation_2}
+\begin{split}
+&\E \bigg[\sum_{t=1}^{T-1} \Big[\tilde p_t(A_t - \tilde p_t(1))\pi_{t+1}\Big(\frac{1}{\hat p_t}-\frac{1}{p_t}\Big) \Big(\frac{1}{\hat p_{t+1}}-\frac{1}{p_{t+1}}\Big) \left( g^\star_{t+1} -  \hat g_{t+1}  \right) \\
+&~~~~~~~~~~~+W_t(A_t - \tilde p_t(1))\pi_{t+1}\Big(\frac{1}{\hat p_{t+1}}-\frac{1}{p_{t+1}}\Big) \left( g^\star_{t+1} -  \hat g_{t+1}  \right)  \Big] f_t(S_t)^\top\bigg].
+\end{split}
+\end{equation}
+
+We focus on analyzing the second term above. Because if the second term is asymptotically negligible, then the first term will naturally be asymptotically negligible. The second term will converge to:
+% \begin{align*}
+%     \E\Bigg[\sum_{t=1}^T \bigg(\sum_{a_t,a_{t+1} \in \{0,1 \}} \mathbf{c}_t \mathbf{c}_{t+1}(\hat p_t(a_t|H_t)-& p_t(a_t|H_t)) \times (\hat p_{t+1}(a_{t+1}|H_{t+1}(a_t))- p_t(a_{t+1}|H_{t+1}(a_t)))\\
+%     & \times (\hat g(H_{t+1}(a_t),a_{t+1})- g(H_{t+1}(a_t),a_{t+1}))\bigg) f_t(S_t)\Bigg]
+% \end{align*}
+\begin{align*}
+    \E\bigg[\sum_{t=1}^{T-1} \Big(\sum_{a_t,a_{t+1} }  \mathbf{c}_{t+1} \big(\hat p_{t+1}(a_{t+1}|H_{t+1}(a_t))&- p_t(a_{t+1}|H_{t+1}(a_t))\big)\\
+    &\times \big(\hat g(H_{t+1}(a_t),a_{t+1})- g(H_{t+1}(a_t),a_{t+1})\big)\Big) f_t(S_t)\bigg],
+\end{align*}
+where
+\begin{align*}
+    % \mathbf{c}_t &= \frac{ \tilde \sigma^2_t}{a_t\hat p_t(1|H_t)+ (1-a_t)(1-\hat p_t(1|H_t))}\\
+    \mathbf{c}_{t+1} & = \frac{ \tilde \sigma^2_t}{a_{t+1}\hat p_{t+1}(1|H_{t+1}(a_t))+ (1-a_{t+1})(1-\hat p_{t+1}(1|H_{t+1}(a_t)))}.
+\end{align*}
+
+In our context, $T$ is finite and fixed. Therefore, by the fact that $\hat p_{t+1}(a_{t+1}|H_{t+1}(a_t))$ is bounded away from zero and one, along with the Cauchy-Schwarz inequality, we have that (up to a multiplicative constant) the term within the parentheses is bounded above by:
+% \begin{align}
+%      \mathbf{\hat B} = \E \Bigg[\sum_{t=1}^T \sum_{a_t,a_{t+1}}&||\hat p_t(a_t|H_t)- p_t(a_t|H_t)||\times ||\hat p_{t+1}(a_{t+1}|H_{t+1}(a_t))- p_t(a_{t+1}|H_{t+1}(a_t)) ||  \nonumber\\
+%     &~~~~~~~~~~~ \times ||\hat g(H_{t+1}(a_t),a_{t+1})- g(H_{t+1}(a_t),a_{t+1})||\Bigg]
+% \end{align}
+% By Holder's inequality, the $||\cdot||$ notation here is the $l^3$ norm, where $||X|| = \E[X^3]^{1/3}$. 
+\begin{equation}
+         \mathbf{\hat B}_{1} = \E \Big[\sum_{t=1}^{T-1} \sum_{a_t,a_{t+1}}\left\Vert \hat p_{t+1}(a_{t+1}|H_{t+1}(a_t))- p_t(a_{t+1}|H_{t+1}(a_t)) \right\Vert \left\Vert \hat g(H_{t+1}(a_t),a_{t+1})- g(H_{t+1}(a_t),a_{t+1})\right\Vert\Big].
+\end{equation}
+
+Summarizing the deviation term above, the estimated $\hat\beta^{\Delta}_n$ ($\Delta$ =2) is subject to an error term, which is  (up to a multiplicative constant) bounded above by $\mathbf{\hat B} +\mathbf{\hat B}_{1}$, where $\mathbf{\hat B}$ is defined as in \eqref{app:eq-error}. To make $\mathbf{\hat B} +\mathbf{\hat B}_{1}$ asymptotically negligible, not only do we have the same requirement of the convergence rate of $\hat g_t(H_t,A_t)$ and $\hat p_t(A_t|H_t)$ as discussed before, but also require the lagged nuisance terms, $\hat g_{t+1}(H_{t+1},A_{t+1})$ and $\hat p_{t+1}(A_{t+1}|H_{t+1})$ to satisfy $\mathbf{\hat B}_{1}= o_p(n^{-1/2})$. 
+
+Furthermore, when $\Delta = 3$, apart from the two deviation parts presented in \eqref{app:eq-deviation_1} and \eqref{app:eq-deviation_2}, we have a third part containing four more terms written as:
+\begin{equation}
+\label{app:eq-deviation_3}
+\begin{split}
+&\E \bigg[\sum_{t=1}^{T-2} \Big[\tilde p_t(A_t - \tilde p_t(1))\pi_{t+1}\pi_{t+2}\Big(\frac{1}{\hat p_t}-\frac{1}{p_t}\Big) \Big(\frac{1}{\hat p_{t+1}}-\frac{1}{p_{t+1}}\Big)\Big(\frac{1}{\hat p_{t+2}}-\frac{1}{p_{t+2}}\Big) \left( g^\star_{t+2} -  \hat g_{t+2}  \right) \\
+&~~~~~~~~~~~+\tilde p_t(A_t - \tilde p_t(1))\pi_{t+1}\pi_{t+2}\Big(\frac{1}{\hat p_t}-\frac{1}{p_t}\Big) \frac{1}{p_{t+1}}\Big(\frac{1}{\hat p_{t+2}}-\frac{1}{p_{t+2}}\Big) \left( g^\star_{t+2} -  \hat g_{t+2}  \right)\\
+&~~~~~~~~~~~+W_t(A_t - \tilde p_t(1))\pi_{t+1}\pi_{t+2}\Big(\frac{1}{\hat p_{t+1}}-\frac{1}{p_{t+1}}\Big) \Big(\frac{1}{\hat p_{t+2}}-\frac{1}{p_{t+2}}\Big) \left( g^\star_{t+2} -  \hat g_{t+2}  \right) \\
+&~~~~~~~~~~~+W_t(A_t - \tilde p_t(1))\pi_{t+1}\pi_{t+2}\frac{1}{p_{t+1}}\Big(\frac{1}{\hat p_{t+2}}-\frac{1}{p_{t+2}}\Big) \left( g^\star_{t+2} -  \hat g_{t+2}  \right)  \Big] f_t(S_t)^\top\bigg].
+\end{split}
+\end{equation}
+
+The same argument as above, our focus should be on analyzing the last term above. Because if the last term is asymptotically negligible, the first three terms will naturally be asymptotically negligible. This conclusion can be readily generalized to a bigger $\Delta$, and the proof follows the same expansion as shown for $\Delta=2$ and 3. For a specific value of $\Delta$, the estimation $\hat\beta^{\Delta}_n$ obtained by solving equation \eqref{eq:dr-lagged} is subject to an error containing in total $2^{\Delta}-1$ terms, which are  (up to a multiplicative constant) bounded above by $\sum_{u=0}^{\Delta-1}\mathbf{\hat B}_{u}$, where
+\begin{equation*}
+\begin{split}
+    \mathbf{\hat B}_{u} = \E \Big[\sum_{t=1}^{T-u} \sum_{a_t, \dots,a_{t+u}} & \left\Vert \hat p_{t+u}(a_{t+u}|H_{t+u}(a_t, \dots,a_{t+u-1})) - p_{t+u}(a_{t+u}|H_{t+u}(a_t, \dots,a_{t+u-1}))\right\Vert\\
+    &\times \left\Vert \hat g(H_{t+u}(a_t, \dots,a_{t+u-1}),a_{t+u})- g(H_{t+u}(a_t, \dots,a_{t+u-1}),a_{t+u})\right\Vert\Big],
+\end{split}
+\end{equation*}
+which can be simplified as:
+\begin{equation}
+\begin{split}
+    \mathbf{\hat B}_{u} = \E \Big[\sum_{t=1}^{T-u} \sum_{a_{t+u}} & \left\Vert \hat p_{t+u}(a_{t+u}|H_{t+u}) - p_{t+u}(a_{t+u}|H_{t+u})\right\Vert \left\Vert \hat g(H_{t+u},a_{t+u})- g(H_{t+u},a_{t+u})\right\Vert \Big].
+\end{split}
+\end{equation}
+If for each $u \in \{0,1,\dots, \Delta-1\}$, $\mathbf{\hat B}_{u}= o_p(n^{-1/2})$, then the summation $\sum_{u=0}^{\Delta-1}\mathbf{\hat B}_{u}= o_p(n^{-1/2})$.
+
+\subsection{Time dimension asymptotic property}
+
+
+
+First define:
+\begin{align*}
+    \psi^{\Delta}_t (\beta^\star ;H_{t+\Delta-1},& A_{t+\Delta-1}) = W_{t}(A_{t} - \tilde p_t(1|S_{t}))\Big( W_{t,\Delta-1} \left( Y_{t,\Delta} - g_{t+\Delta-1} (H_{t+\Delta-1}, A_{t+\Delta-1}) \right) \\
+&- \sum_{u=0}^{\Delta-2} W_{t,u} \big[ g_{t+u} (H_{t+u}, A_{t+u}) - \sum_{a_{t+u+1}} \pi (a_{t+u+1} | H_{t+u+1} ) g_{t+u+1} (H_{t+u+1}, a_{t+u+1}) \big]\Big) \\
+&+ \tilde\sigma_t^2(S_t) \left( \beta(t+\Delta,H_t) - f_t(S_t)^\top \beta \right)\Big]  f_t(S_t)^\top
+\end{align*}
+And then reformulate the estimating equation as follows: 
+\begin{equation}
+\label{eq:lagged_drwcls-T}
+\P_n  \Big[\sum_{t=1}^{T-\Delta+1} \Big[\psi^{\Delta}_t (\beta^\star ;H_{t+\Delta-1}, A_{t+\Delta-1}) \Big] =0.
+\end{equation}
+To state the following assumption, we define the pseudo-outcome as:
+\begin{equation}
+\begin{split}
+        \tilde Y^{(DR)}_{t,\Delta} &= \frac{W_{t}(A_{t} - \tilde p_t(1|S_{t}))}{\tilde\sigma_t^2(S_t)}\Big( W_{t,\Delta-1} \left( Y_{t,\Delta} - g_{t+\Delta-1} (H_{t+\Delta-1}, A_{t+\Delta-1}) \right) \\
+&- \sum_{u=0}^{\Delta-2} W_{t,u} \big[ g_{t+u} (H_{t+u}, A_{t+u}) - \sum_{a_{t+u+1}} \pi (a_{t+u+1} | H_{t+u+1} ) g_{t+u+1} (H_{t+u+1}, a_{t+u+1}) \big]\Big)+  \beta(t+\Delta,H_t).
+\end{split}
+\end{equation}
+Then we further adjust Assumption \ref{ass:T-infinity} as follows.
+\begin{assumption}
+\label{app:ass:lagged-T-infty}
+In the presence of missing data, we require the following to hold when $T \rightarrow \infty$:
+    \begin{enumerate}
+    \item There exists $\beta^\star$, such that $\lim_{T \rightarrow \infty}\frac{1}{T}  \sum_{t=1}^T\E[\psi^{\Delta}_t (\beta^\star ;H_{t+\Delta-1}, A_{t+\Delta-1})] =0$.
+    \item The residual's conditional fourth moment $\xi^{4}_t(H_t,A_t) \coloneqq \E\big[\big(\tilde Y^{(DR)}_{t,\Delta} - f_t(S_t)^\top \beta^\star \big)^{4} | H_t, A_t \big]$ is bounded almost surely by some constant $c_1 >0$ for $\forall t$.
+    % \item Given $\Delta$, the absolute value of the true lagged causal effect $|\beta(t+\Delta;H_t)|$ is bounded almost surely by some constant $c_1 >0$ for $\forall t$.
+    \item The Euclidean norm of the causal effect moderator $f_t(S_t) \in \mathbb{R}^q$ is bounded almost surely by some constant $c_2 >0$ for $\forall t$.
+    \item $\Vert \boldsymbol{\hat\eta}_t - \boldsymbol{\eta}_t \Vert_T^2 = o_p(1)$
+    and
+    \begin{equation}
+\begin{split}
+    \sum_{u=0}^{\Delta -1}  \sum_{a_{t+u} } & \left\Vert \hat p_{t+u}(a_{t+u}|H_{t+u}) - p_{t+u}(a_{t+u}|H_{t+u})\right\Vert_T \left\Vert \hat g(H_{t+u},a_{t+u})- g(H_{t+u},a_{t+u})\right\Vert_T = o_p(T^{-1/2}).
+\end{split}
+\end{equation}
+\end{enumerate}
+\end{assumption}
+In addition to the key assumptions, we define the following quantities:
+\begin{align*}
+    B^{\Delta}_{\beta} &= \lim_{T \rightarrow \infty} \frac{1}{T} \sum_{t=1}^T \E[\dot \psi^{\Delta}_t (\beta^\star ;H_{t+\Delta-1}, A_{t+\Delta-1})].\\
+    \Gamma^{\Delta}_{\beta} &= \lim_{T \rightarrow \infty}\frac{1}{T}  \sum_{t=1}^T \E \big[ \psi^{\Delta}_t (\beta^\star ;H_{t+\Delta-1}, A_{t+\Delta-1})\psi^{\Delta}_t (\beta^\star ;H_{t+\Delta-1}, A_{t+\Delta-1})^\top|H_t, A_t\big]. 
+\end{align*}
+Again, the first term $B^{\Delta}_{\beta}$ matches the expression of $B_{\beta}$ in Theorem \ref{thm:T-infinity}. With all the notation and assumptions set, we can now state the following corollary:
+\begin{corollary}
+\label{thm:T-infinity-lagged}
+Assume that $n$ is finite and fixed, and $\hat p_t(A_t|H_t)$ is bounded away from 0 and 1. Under Assumptions \ref{ass:po}, \ref{ass:directeffect} and \ref{app:ass:lagged-T-infty}, given invertibility and moment conditions, as $T \rightarrow \infty$, the estimator $\hat\beta^{\Delta}$ that solves Equation \eqref{eq:lagged_drwcls-T} is consistent and asymptotically normal such that $\sqrt{T}(\hat\beta^{\Delta} - \beta^\star)\rightarrow \mathcal{N}(0,(B^{\Delta})^{-1}\Gamma^{\Delta}_{\beta} (B^{\Delta})^{-1})$.
+\end{corollary}
+The proof resembles closely that in Appendix \ref{app:T-infinity}. We omit the details here.
+
+
+\section{Extensions}
+
+
+\subsection{Binary Outcomes}
+\citet{qian2020estimating} proposed an estimator of the marginal excursion effect (EMEE) by adopting a log relative risk model to examine whether a particular time-varying intervention has an effect on a binary longitudinal outcome. The causal excursion effect is defined by:
+\begin{align}
+        \beta_{\mathbf{p}} (t;s) &= \log \frac{\E \left[ Y_{t+1}(\bar A_{t-1}, 1)\given S_t(\bar A_{t-1})=s \right]}{\E \left[ Y_{t+1}(\bar A_{t-1}, 0)\given S_t(\bar A_{t-1})=s \right]}\\
+        & = \log \frac{\E \left[ \E \left[ Y_{t+1}\given{A_t=1,H_t}\right]\given S_t =s \right]}{\E \left[ \E \left[Y_{t+1}\given{A_t=0,H_t}\right]\given S_t=s\right]}.
+\end{align}
+
+Assuming $\beta_{{\bf p}} (t;s) = f_t(s)^\top \beta^\star$, where $f_t(s) \in \mathbb{R}^q$ is a feature vector of a $q$-dimension and only depends on state $s$ and decision point $t$, a consistent estimator for $\beta^*$ can be obtained by solving a set of weighted estimating equations:
+\begin{equation}
+\label{eq:mrtstandard_binary}
+\mathbb{P}_n \left[ \sum_{t=1}^T W_t e^{-A_{t} f_t (S_t)^\top \beta} \left( Y_{t+1} - e^{g_t(H_t)^\top \alpha + A_t f_t (S_t)^\top \beta} \right) \left( \begin{array}{c} g_t(H_t) \\ (A_{t} - \tilde p_t (1 \mid S_t) ) f_t(S_t) \end{array} \right) \right] = 0.
+\end{equation}
+See \cite{qian2020estimating} for more details on the estimand formulation and consistency, asymptotic normality, and robustness properties of the estimation method EMEE.
+
+% \subsubsection{A doubly-robust alternative}
+
+
+% we can re-write it in general form:
+% \begin{equation}
+%     \mathbb{P}_n \bigg[ \sum_{t=1}^T  W_t e^{-A_{t} f_t (S_t)^\top \beta}  \left( Y_{t+1} - g_t (H_t, A_t) \right) (A_{t} - \tilde p_t (1 \mid S_t) ) f_t(S_t)  \bigg] = 0
+%     \label{eq:dml-emee}
+% \end{equation}
+% Plugging in the working model $g_t (H_t, A_t) = e^{g_t(H_t)^\top \alpha + A_t f_t(S_t)^\top \beta}$ we get the EMEE estimator.  
+
+% \begin{equation}
+% \begin{split}
+%     \mathbb{P}_n \bigg[ \sum_{t=1}^T  \tilde p_t (1| S_t) (1 - \tilde p_t (1 \mid S_t) ) \left( e^{-f_t (S_t)^\top \beta} g_t(H_t, 1) - g_t (H_t, 0) \right)  f_t(S_t)  \bigg] = 0
+% \end{split}
+%     \label{eq:dr-emee}
+% \end{equation}
+
+Based on Equation \eqref{eq:mrtstandard_binary}, we propose a doubly robust alternative to EMEE, termed ``DR-EMEE''. A doubly robust estimator for the log-relative risk is constructed by solving the following set of estimating equations:
+\begin{equation}
+\label{eq:dr-emee}
+\begin{split}
+    \mathbb{P}_n \bigg[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \bigg (&\frac{W_t e^{-A_{t} f_t (S_t)^\top \beta} (A_t - \tilde p_t (1|S_t))(Y_{t+1}- g_t(H_t,A_t))}{\tilde \sigma^2_t(S_t)}  \\
+    &~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~+ e^{-f_t (S_t)^\top \beta} g_t(H_t, 1) - g_t (H_t, 0)\bigg) f_t \bigg] = 0.
+\end{split}
+\end{equation}
+
+
+% with an expectation of a potential performance improvement by using models for $g_t(H_t,0)$ and $g_t(H_t, 1)$ over a working model only for $g_t(H_t,0)$.
+
+% for the conditional expectation and the treatment randomization probability
+
+\begin{corollary}[Asymptotic property for DR-EMEE estimator]
+\label{corollary:binary}
+Upon correctly specifying either conditional expectation model $g_t(H_t,A_t)$ or treatment randomization probability $p_t(A_t|H_t)$, given invertibility and moment conditions, the estimator $\hat\beta_n$ obtained from solving Equation \eqref{eq:dr-emee} is consistent and asymptotically normal such that $\sqrt{n}(\hat\beta_n - \beta^\star) \rightarrow \mathcal{N}(0,\Sigma^b_{DR})$, where $\Sigma^b_{DR}$ is defined in Appendix \ref{app:dr-emee}.
+\end{corollary}
+
+
+
+
+
+
+
+
+\subsection{Doubly robust property}
+Equation \eqref{eq:dr-emee} presented a doubly-robust alternative to estimating the causal excursion effect for a binary longitudinal outcome. Here we prove that the estimator is doubly robust.
+% $$
+% \mathbb{P}_n \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \Big(\frac{W_t e^{-A_{t} f_t (S_t)^\top \beta} (A_t - \tilde p_t (1|S_t))(Y_{t+1}- g_t(H_t,A_t))}{\tilde \sigma^2_t(S_t)} + e^{-f_t (S_t)^\top \beta} g_t(H_t, 1) - g_t (H_t, 0)\Big) f_t \Big]  =0.
+% $$
+If the conditional mean model $g(H_t,A_t)$ is specified correctly, then we have the following.
+\begin{align*}
+    &\E \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \Big(\frac{W_t e^{-A_{t} f_t (S_t)^\top \beta^\star} (A_t - \tilde p_t (1|S_t))(Y_{t+1}- g_t(H_t,A_t))}{\tilde \sigma^2_t(S_t)} + e^{-f_t (S_t)^\top \beta^\star} g_t(H_t, 1) - g_t (H_t, 0)\Big) f_t \Big] \\
+    =& \E \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \left( e^{-f_t (S_t)^\top \beta^\star} g_t(H_t, 1) - g_t (H_t, 0)\right) f_t \Big]=0,
+\end{align*}
+which indicates the estimator satisfies the following at every time point:
+\begin{equation*}
+    f_t (S_t)^\top \beta^\star = \text{log}\frac{g_t(H_t, 1)}{g_t (H_t, 0)} = \text{log} \frac{\E[Y_{t+1}|H_t, A_t = 1]}{\E[Y_{t+1}|H_t, A_t = 0]}.
+\end{equation*}
+Under regularity conditions, the estimator 
+$\hat\beta_n \overset{P}{\to} \beta^{\star}$; that is, $\hat\beta_n$ obtained from solving Equation \eqref{eq:dr-emee} is a consistent estimator of $\beta^{\star}$. On the other hand, if the treatment randomization probability $p(A_t|H_t)$ is correctly specified, then we have:
+\begin{align*}
+    &\E \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \Big(\frac{W_t e^{-A_{t} f_t (S_t)^\top \beta^\star} (A_t - \tilde p_t (1|S_t))(Y_{t+1}- g_t(H_t,A_t))}{\tilde \sigma^2_t(S_t)} + e^{-f_t (S_t)^\top \beta^\star} g_t(H_t, 1) - g_t (H_t, 0)\Big) f_t \Big] \\
+    =&\E \Big[\sum_{t=1}^T  W_t e^{-A_{t} f_t (S_t)^\top \beta^\star} (A_t - \tilde p_t (1|S_t))(Y_{t+1}- g_t(H_t,A_t))f_t + \tilde \sigma^2_t(S_t) \left( e^{-f_t (S_t)^\top \beta^\star} g_t(H_t, 1) - g_t (H_t, 0)\right) f_t \Big]\\
+    = & \E \Big[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \left( e^{-f_t (S_t)^\top \beta^\star}\E[Y_{t+1}|H_t, A_t = 1]  - \E[Y_{t+1}|H_t, A_t = 0]\right) f_t \Big],
+\end{align*}
+which indicates the estimator satisfies that at every time point:
+\begin{equation*}
+    f_t (S_t)^\top \beta^\star  = \text{log} \frac{\E[Y_{t+1}|H_t, A_t = 1]}{\E[Y_{t+1}|H_t, A_t = 0]}.
+\end{equation*}
+Under regularity conditions, the estimator 
+$\hat\beta_n \overset{P}{\to} \beta^{\star}$; that is, $\hat\beta_n$ obtained from solving Equation \eqref{eq:dr-emee} is a consistent estimator of $\beta^{\star}$. In conclusion, $\hat\beta_n$ obtained by solving Equation \eqref{eq:dr-emee} is doubly robust. 
+
+
+\subsection{Proof of Corollary \ref{corollary:binary}}
+\label{app:dr-emee}
+
+Denote the following estimating equation as:
+\begin{equation}
+\begin{split}
+    \psi^b_t (\beta;H_t, A_t) &= W_t   e^{-A_t f_t(S_t)^\top \beta}  A_t \left(A_t-\tilde{p}_t(1|S_t)\right) \left( Y_{t+1} - g_t(H_t,A_t)\right)f_t(S_t)f_t(S_t)^\top +\\
+&~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ \tilde \sigma^2_t(S_t) e^{-f_t(S_t)^\top \beta}  g(H_t,1)f_t(S_t)f_t(S_t)^\top. 
+\end{split}
+\end{equation}
+Therefore, Equation \eqref{eq:dr-emee} can be written as:
+\begin{align*}
+    m_n(\beta) &= \sum_{t=1}^{T} \psi^b_t (\beta;H_t, A_t). 
+\end{align*}
+
+For the log-linear model, there is no closed-form solution; However, by Theorem 5.9 and Problem 5.27 of \cite{van2000asymptotic}. Given either nuisance model is correctly specified, $m_n(\beta)$ is continuously differentiable and hence Lipschitz continuous, Theorem 5.21 of \cite{van2000asymptotic} implies that $\sqrt{n}\{\hat\beta^{(DR)}_n-\beta^\star\}$ is asymptotically normal with mean zero and covariance matrix:
+$$
+\E\left[\dot{m}_n(\beta^\star)\right]^{-1}\E\left[m_n(\beta^\star)m_n(\beta^\star)^\top\right]\E\left[\dot{m}_n(\beta^\star)\right]^{-1^\top}.
+$$
+
+
+
+Since $e^{- f_t(S_t)^\top \beta^\star} \E \left(Y_{t,\Delta} \given H_t ,A_t=1 \right) =\E \left(Y_{t,\Delta} \given H_t ,A_t=0 \right)$, thus, we have the following:
+\begin{align*}
+    \E\left[\dot{m}_n(\beta^\star)\right] = \E \Big[\sum_{t=1}^{T}\tilde \sigma^2_t(S_t) g^\star_t(H_t,0)f_t(S_t)f_t(S_t)^\top   \Big]
+\end{align*}
+and, 
+\begin{align*}
+\E\left[m_n(\beta^\star)m_n(\beta^\star)^\top\right] = \E \Big[   \sum_{t=1}^{T} \tilde \sigma^2_t(S_t) \tilde \epsilon_{t,J} f_{t,J}(S_t) \times    \sum_{t=1}^{T} \tilde \sigma^2_t(S_t) \tilde \epsilon_{t,J^\prime} f_{t,J^\prime}(S_t)^\top \Big]
+\end{align*}
+where $\tilde \epsilon_{t,J} = e^{- f_t(S_{t,J})^\top \beta^\star}g^\star_t(H_t,1) - g^\star_t(H_t,0) $.
+
+% % \begin{align*}
+% %      & \mathbb{P}_n \left[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \left(\frac{\hat W_t e^{-A_{t} f_t (S_t)^\top \beta^{(DR)}} (A_t - \tilde p_t)(Y_{t+1}- \hat g_t(H_t,A_t))}{\tilde \sigma^2_t(S_t)} + e^{-f_t (S_t)^\top \beta^{(DR)}} \hat g_t(H_t, 1) - \hat g_t (H_t, 0)\right) f_t \right]\\
+% %      =&\P_n \Bigg[\sum_{t=1}^T \tilde \sigma^2_t(S_t) \Big(\frac{ \tilde p_t (A_t - \tilde p_t(1))e^{-A_{t} f_t (S_t)^\top \beta^{(DR)}}(Y_{t+1}- g^\star_t(H_t,A_t)+g^\star_t(H_t,A_t)- \hat g_t(H_t,A_t))}{\tilde \sigma^2_t(S_t)}\left(\frac{1}{\hat p_t }-\frac{1}{ p_t }+\frac{1}{ p_t }\right) + \\
+% %     &~~~~~~~~~~~~~~~~~~ (e^{-f_t (S_t)^\top \beta^{(DR)}} -e^{-f_t (S_t)^\top \beta^\star}) \hat g_t(H_t, 1)+e^{-f_t (S_t)^\top \beta^\star} (\hat g_t(H_t, 1)- g^\star_t(H_t, 1))+ \\
+% %     &~~~~~~~~~~~~~~~~~~  e^{-f_t (S_t)^\top \beta^\star}g^\star_t(H_t, 1)- g^\star_t(H_t, 0) - \hat g_t (H_t, 0)+g^\star_t(H_t, 0)\Big) f_t(S_t) \Bigg]\\
+% %     =& \P_n \left[\sum_{t=1}^T \tilde \sigma^2_t(S_t)\left( \frac{ W_t e^{-A_{t} f_t (S_t)^\top \beta^{\star}}(A_t - \tilde p_t(1) )(Y_{t+1}- g^\star_t(H_t,A_t))}{\tilde \sigma^2_t(S_t)}+e^{-f_t (S_t)^\top \beta^\star}g^\star_t(H_t, 1)- g^\star_t(H_t, 0)\right) f_t(S_t)\right]+\\
+% %     &   \P_n \left[\sum_{t=1}^T \tilde p_t (A_t - \tilde p_t(1|S_t) )e^{-A_{t} f_t (S_t)^\top \beta^\star}(Y_{t+1}- g^\star_t(H_t,A_t))\left(\frac{1}{\hat p_t }-\frac{1}{ p_t }\right)f_t(S_t)\right]+\\
+% %     & \P_n \left[\sum_{t=1}^T\tilde p_t (A_t - \tilde p_t(1|S_t) )e^{-A_{t} f_t (S_t)^\top \beta^\star}(g^\star_t(H_t,A_t)- \hat g_t(H_t,A_t))\left(\frac{1}{\hat p_t }-\frac{1}{ p_t }\right) f_t(S_t)\right]+\\
+% %     &\P_n \left[\sum_{t=1}^T W_t (A_t - \tilde p_t (1|S_t))e^{-A_{t} f_t (S_t)^\top \beta^\star}(g^\star(H_t,A_t)-\hat g_t(H_t,A_t))f_t(S_t)\right]+\\
+% %     & \P_n \left[\sum_{t=1}^T  \tilde \sigma^2_t(S_t) (\hat \beta (t; H_t)-\beta (t; H_t))f_t(S_t)\right]\\
+% %     & -\P_n \left[\sum_{t=1}^T \tilde \sigma^2_t(S_t) f_t(S_t)f^\top_t(S_t)\right](\hat\beta^{(DR)}_n-\beta^\star)
+% % \end{align*}
+
+% \appendixthree
+\section{More on simulation studies}
+\label{app:simulation}
+
+\subsection{The decision tree}
+
+We generated ten time-varying continuous variables and ten time-varying discrete variables, and randomly picked two of each indicating as $X_{1,t}, \dots,X_{4,t}$. The cutoff values are selected to ensure that each outcome has a non-zero probability to be reached, and the outcome values are five random numbers generated from a uniform distribution on $(-1,1)$.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=3in]{art/decision_tree.pdf}
+\end{center}
+\caption{The decision tree used to generate $g(H_t)$, where~$\{X_{1,t}, \dots,X_{4,t}\} \subset H_t$ \label{app:fig:generative_tree}}
+\end{figure}
+
+
+\section{More on Case Study}
+\label{app:casestudy}
+
+
+\subsection{Control variable selection}
+
+In Section \ref{sec:casestudy_1} and \ref{sec:casestudy_2}, we include in total 12 variables in the nuisance parameter estimation for R-WCLS and DR-WCLS methods, including the prior week's average step count, sleep time, and mood score, study week, sex, PHQ total score, depression at baseline, neuroticism at baseline, early family environment at baseline, pre-intern mood, sleep, and step count.  
+
+In the WCLS model for mood outcome, we include the prior week's average mood score, depression at baseline, neuroticism at baseline, and study week as control variables; for step count outcome, we include the prior week's average step count, pre-intern step count and study week as control variables. 
+
+In Section \ref{sec:casestudy_3}, we added two more variables to the estimation of nuisance parameters for the R-WCLS and DR-WCLS methods: the cumulative observation rate and the observation indicator from the previous week $R_{t-1,j}$. 
+
+\subsection{Time-varying treatment effect on step count}
+
+Estimated time-varying treatment moderation effects and their relative efficiency are shown in Figure \ref{fig:second} below.  We compare our proposed approach with the WCLS method. Similar to the mood outcome, a much narrower confidence band is observed when either R-WCLS or DR-WCLS method is used, indicating the estimation is more efficient at every time point. 
+
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=5in]{art/p_step.pdf}
+\end{center}
+\caption{Causal effects estimates with confidence intervals of R-WCLS (\textbf{left}) and DR-WCLS  (\textbf{middle}), and their relative efficiency in comparisons with WCLS (\textbf{right}). \label{fig:second}}
+\end{figure}
+
+
+%
+Furthermore, it is evident to see that the causal excursion effect of mobile prompts for step count change is positive in the first several weeks of the study, which means that sending targeted reminders is beneficial to increasing physical activity levels. In the later stages of the study, the effect fades away, possibly due to habituation to smartphone reminders. 
+
+\section{Code to Replicate Simulation and Case Study Results}
+The R code used to generate the simulation experiments and case study results in this paper can be obtained at \verb"https://github.com/Herashi/DML-WCLS".
+
+\bibliographystyle{biometrika}
+\bibliography{paper-ref}
+
+
+
+\end{document}

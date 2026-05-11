@@ -1,0 +1,849 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\newtheorem{assumption}{Assumption}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+\newtheorem{definition}{Definition}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\I}{\mathbb{I}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\expit}{\operatorname{expit}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\1}{\mathbf{1}}
+
+\title{Future-Path Incremental Excursion Effects in Micro-Randomized Trials\\
+\large Detailed notation, identification, and estimation}
+\author{}
+\date{April 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note develops a long-horizon analogue of causal excursion effects in micro-randomized trials (MRTs). The target parameter is the derivative of the expected downstream utility at the observed MRT randomization policy under an incremental tilt of the entire future sequence of treatment assignment laws from decision time $t$ through the end of follow-up. We derive three equivalent representations of the parameter: a weighted-policy derivative, a t   reatment-score representation, and an outcome-regression representation. We then derive a backward recursion that separates local effects at each future decision time from continuation effects. For estimation, we show that the most basic score estimator is unbiased in an MRT because the randomization probabilities are known, and that an augmented estimator based on a working outcome regression remains unbiased for any working regression while improving efficiency when the working model is well chosen. This approach avoids making strong assumptions such as stating the process is a time-homogeneous Markov Decision Process while avoiding the long-horizon problems that come from trying to study distal outcomes within the causal excursion effect framework.
+\end{abstract}
+
+\section{Introduction and overview}
+
+Causal excursion effects were introduced for MRTs to quantify the effect of a treatment at a decision point on a short-horizon proximal outcome while averaging over future treatment assignments under the experimental policy. This framework is especially natural for mobile health interventions, where treatment is repeatedly randomized and treatment effects may vary over time and context. Kennedy's incremental intervention framework provides a complementary idea: instead of contrasting deterministic treatment regimes, it perturbs the observed treatment mechanism along a smooth path on the odds scale, thereby avoiding the hard positivity requirements associated with setting treatment deterministically for everyone. Recent work on distal causal excursion effects extends the excursion-effect perspective from proximal outcomes to long-term distal outcomes.
+
+This note combines those ideas. The goal is to formalize a parameter for the first-order effect of perturbing the \emph{entire future policy path} from time $t$ through $T$, rather than perturbing only the decision at time $t$. The resulting parameter is local to the observed MRT policy.  The analysis is possible because the derivative of the future-path likelihood ratio is a sum of mean-zero treatment scores rather than a product of inverse-probability weights which causes the `curse of horizon' in traditional causal excursion effect analyses.
+
+We proceed in four steps. First, we define a future-path incremental policy and the corresponding derivative estimand. Second, we derive equivalent identifying representations. Third, we derive a recursive characterization useful for interpretation and estimation. Fourth, we discuss estimation.
+
+\section{Observed data, histories, and utility}
+
+\subsection{Observed data structure}
+
+For one individual, let the observed data be
+\[
+O = (X_1, A_1, X_2, A_2, \dots, X_T, A_T, X_{T+1}),
+\]
+where $X_t$ denotes the post-treatment information observed between decisions $t-1$ and $t$, and $A_t \in \{0,1\}$ is the binary treatment assigned at decision time $t$. Define the pre-treatment history at time $t$ by
+\[
+H_t = (X_1, A_1, \dots, X_t).
+\]
+Equivalently, one may write $H_t = (\bar X_t, \bar A_{t-1})$.
+
+We assume the study is an MRT, so that for each decision time $u$ the treatment assignment probability
+\[
+p_t(H_t) = \Prob(A_t = 1 \mid H_t)
+\]
+is known by design. To reduce notation, we will usually write $p_t$ for $p_t(H_t)$ when the dependence on $H_t$ is clear. Finally, let $S_t \subseteq H_t$ denote a potential moderator at time $t$.
+
+\subsection{Potential outcomes under stochastic policies}
+
+Let $q = (q_1,\dots,q_T)$ denote a sequence of stochastic treatment laws, where each $q_t(1 \mid H_t) \in (0,1)$ is the probability of treatment at time $t$ under policy $q$. For a given policy $q$, let $O^q$ denote the potential observed trajectory under policy $q$, and let $U_t^q$ denote a post-$t$ utility defined from that trajectory.
+
+\begin{assumption}[Consistency]
+If the observed treatment assignment law coincides with $q$ along a realized trajectory, then the observed post-$t$ utility equals the corresponding potential utility under $q$.
+\end{assumption}
+
+\begin{assumption}[Sequential randomization]
+In the MRT, treatment at time $t$ is randomized according to the known law $p_t(H_t)$. Equivalently, for the observed law,
+\[
+A_t \perp\!\!\!\perp \{O^q: q \text{ any policy}\} \mid H_t,
+\qquad \Prob(A_t = 1 \mid H_t) = p_t(H_t).
+\]
+\end{assumption}
+
+These assumptions are standard in the potential-outcomes formulation of MRTs.
+
+\subsection{Future utility}
+
+The main scientific target is a downstream utility that aggregates outcomes from time $t$ onward. Let
+\[
+U_t = \sum_{v=t}^{T} c_{t,v} Y_{v+1},
+\qquad c_{t,v} \ge 0,
+\qquad \sum_{v=t}^{T} c_{t,v} = 1,
+\]
+where $Y_{v+1}$ is a scalar outcome embedded in $L_{v+1}$.
+
+The canonical example is the long-term average proximal outcome
+\[
+U_t = \frac{1}{T-t+1}\sum_{v=t}^{T} Y_{v+1}.
+\]
+More generally, $U_t$ may be any distal endpoint measurable with respect to $X_{T+1}$, such as a study-end habit-formation measure.
+
+\section{Future-path incremental interventions}
+
+\subsection{Tilting the future sequence of policies}
+
+Fix measurable direction functions $g_u(H_u)$ for $u=t,\dots,T$. For each scalar perturbation parameter $\varepsilon$ and each future time $u \ge t$, define the incrementally tilted future treatment law
+\[
+q_{u,\varepsilon}^g(1 \mid H_u)
+=
+\expit\!\left\{ \logit p_u(H_u) + \varepsilon g_u(H_u) \right\}.
+\]
+For $u<t$, leave the policy unchanged:
+\[
+q_{u,\varepsilon}^g(1 \mid H_u)=p_u(H_u).
+\]
+We can move beyond this and consider policy changes prior to time t, but for now this is not done for simplicity. The choice $g_u(H_u) \equiv 1$ gives a common log-odds tilt from time $t$ onward. More generally, $g_u(H_u)$ can vary with time and history, allowing the derivative to target a specific direction in policy space.
+
+\subsection{The value curve and derivative estimand}
+
+Define the future-path value at moderator state $s$ by
+\[
+\Psi_t^g(\varepsilon, s)
+=
+\E_{\varepsilon}\!\left( U_t \mid S_t = s \right),
+\]
+where $\E_{\varepsilon}$ denotes expectation under the policy sequence that uses $q_{u,\varepsilon}^g$ for $u=t,\dots,T$ and the observed policy elsewhere.
+
+\begin{definition}[Future-path incremental excursion derivative]
+The future-path incremental excursion derivative at time $t$ and state $s$ is
+\[
+\theta_t^g(s)
+=
+\left. \frac{d}{d\varepsilon} \Psi_t^g(\varepsilon,s) \right|_{\varepsilon=0}.
+\]
+\end{definition}
+We can interpret $\theta_t^g(s)$ as the local slope at the observed MRT randomization policy of the expected downstream utility under an infinitesimal tilt of the \emph{entire future treatment sequence} from time $t$ onward toward policy~$g$.
+
+\subsection{Coordinate-wise gradient}
+
+It is often useful to define a separate perturbation parameter for each future time. Let $\bm\varepsilon = (\varepsilon_t,\dots,\varepsilon_T)$ and define
+\[
+q_{u,\bm\varepsilon}(1 \mid H_u)
+=
+\expit\!\left\{ \logit p_u(H_u) + \varepsilon_u \right\},
+\qquad u=t,\dots,T.
+\]
+Then the coordinate-wise future-policy gradient is
+\[
+\theta_{t,u}(s)
+=
+\left.
+\frac{\partial}{\partial \varepsilon_u}
+\E_{\bm\varepsilon}(U_t \mid S_t=s)
+\right|_{\bm\varepsilon=\bm 0},
+\qquad u=t,\dots,T.
+\]
+The directional derivative satisfies
+\[
+\theta_t^g(s) = \sum_{u=t}^{T} \theta_{t,u}^g(s)
+\]
+for the appropriate choice of direction functions $g_u$.
+
+\section{Identification and detailed derivations}
+
+In this section we derive three equivalent representations of the derivative. The first is a weighted-policy representation; the second is a treatment-score representation; the third is an outcome-regression representation.
+
+\subsection{Likelihood-ratio representation}
+
+Define the future-path likelihood ratio under the incremental perturbation by
+\[
+W_{t:T}^g(\varepsilon)
+=
+\prod_{u=t}^{T}
+\frac{q_{u,\varepsilon}^g(A_u \mid H_u)}{p_u(A_u \mid H_u)}.
+\]
+Under consistency and sequential randomization,
+\[
+\Psi_t^g(\varepsilon,s)
+=
+\E\!\left\{ U_t W_{t:T}^g(\varepsilon) \mid S_t=s \right\}.
+\]
+
+\begin{proposition}[Derivative of the future-path value]
+\label{prop:score-representation}
+Assume the derivative may be interchanged with conditional expectation. Then
+\[
+\theta_t^g(s)
+=
+\E\!\left[
+U_t
+\sum_{u=t}^{T} g_u(H_u)\{A_u-p_u(H_u)\}
+\;\middle|\; S_t=s
+\right].
+\]
+\end{proposition}
+
+\begin{proof}
+Write
+\[
+\theta_t^g(s)
+=
+\left.
+\frac{d}{d\varepsilon}
+\E\!\left\{ U_t W_{t:T}^g(\varepsilon) \mid S_t=s \right\}
+\right|_{\varepsilon=0}
+=
+\E\!\left\{
+U_t \left.
+\frac{d}{d\varepsilon}W_{t:T}^g(\varepsilon)
+\right|_{\varepsilon=0}
+\middle| S_t=s \right\}.
+\]
+By the product rule,
+\[
+\frac{d}{d\varepsilon}W_{t:T}^g(\varepsilon)
+=
+W_{t:T}^g(\varepsilon)
+\sum_{u=t}^{T}
+\frac{d}{d\varepsilon}
+\log q_{u,\varepsilon}^g(A_u \mid H_u).
+\]
+Since $W_{t:T}^g(0)=1$, it suffices to compute the derivative of the log-likelihood contribution for one Bernoulli treatment assignment. Let
+\[
+\pi_{u,\varepsilon}(H_u) = q_{u,\varepsilon}^g(1 \mid H_u).
+\]
+Then
+\[
+q_{u,\varepsilon}^g(A_u \mid H_u)
+=
+\pi_{u,\varepsilon}(H_u)^{A_u}
+\{1-\pi_{u,\varepsilon}(H_u)\}^{1-A_u},
+\]
+so
+\[
+\log q_{u,\varepsilon}^g(A_u \mid H_u)
+=
+A_u \log \pi_{u,\varepsilon}(H_u)
++
+(1-A_u)\log\{1-\pi_{u,\varepsilon}(H_u)\}.
+\]
+Differentiate with respect to $\varepsilon$:
+\[
+\frac{d}{d\varepsilon}
+\log q_{u,\varepsilon}^g(A_u \mid H_u)
+=
+\frac{\pi'_{u,\varepsilon}(H_u)}{\pi_{u,\varepsilon}(H_u)\{1-\pi_{u,\varepsilon}(H_u)\}}
+\{A_u-\pi_{u,\varepsilon}(H_u)\}.
+\]
+Because
+\[
+\pi_{u,\varepsilon}(H_u)
+=
+\expit\!\left\{\logit p_u(H_u)+\varepsilon g_u(H_u)\right\},
+\]
+we have
+\[
+\pi'_{u,\varepsilon}(H_u)
+=
+\pi_{u,\varepsilon}(H_u)\{1-\pi_{u,\varepsilon}(H_u)\}g_u(H_u).
+\]
+Therefore
+\[
+\left.
+\frac{d}{d\varepsilon}
+\log q_{u,\varepsilon}^g(A_u \mid H_u)
+\right|_{\varepsilon=0}
+=
+g_u(H_u)\{A_u-p_u(H_u)\}.
+\]
+Summing over $u=t,\dots,T$ yields
+\[
+\left.
+\frac{d}{d\varepsilon}W_{t:T}^g(\varepsilon)
+\right|_{\varepsilon=0}
+=
+\sum_{u=t}^{T} g_u(H_u)\{A_u-p_u(H_u)\}.
+\]
+Substituting into the expression for $\theta_t^g(s)$ completes the proof.
+\end{proof}
+
+\begin{corollary}[Coordinate-wise gradient]
+For $u=t,\dots,T$,
+\[
+\theta_{t,u}(s)
+=
+\E\!\left[ U_t\{A_u-p_u(H_u)\} \mid S_t=s \right].
+\]
+\end{corollary}
+
+\begin{proof}
+Repeat the proof of Proposition \ref{prop:score-representation} with a separate perturbation parameter $\varepsilon_u$ at time $u$ only.
+\end{proof}
+
+\subsection{Outcome-regression representation}
+
+For each $u \ge t$, define the outcome regression
+\[
+m_{t,u}(h,a) = \E(U_t \mid H_u=h, A_u=a).
+\]
+This regression keeps the observed policy for all later treatments $u+1,\dots,T$; it is not itself the value under the incrementally tilted policy.
+
+\begin{proposition}[Outcome-regression representation]
+\label{prop:or-representation}
+For each $u \ge t$,
+\[
+\E\!\left[ \{A_u-p_u(H_u)\}U_t \mid H_u \right]
+=
+p_u(H_u)\{1-p_u(H_u)\}
+\{ m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\}.
+\]
+Hence
+\[
+\theta_t^g(s)
+=
+\sum_{u=t}^{T}
+\E\!\left[
+g_u(H_u)
+p_u(H_u)\{1-p_u(H_u)\}
+\{m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\}
+\mid S_t=s
+\right].
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $u \ge t$. By iterated expectation,
+\begin{align*}
+\E\!\left[ \{A_u-p_u(H_u)\}U_t \mid H_u \right]
+&=
+\E\!\left[
+\E\!\left[ \{A_u-p_u(H_u)\}U_t \mid H_u, A_u \right]
+\middle| H_u
+\right] \\
+&=
+\E\!\left[
+\{A_u-p_u(H_u)\}m_{t,u}(H_u,A_u)
+\middle| H_u
+\right].
+\end{align*}
+Because $A_u \in \{0,1\}$,
+\begin{align*}
+&\E\!\left[
+\{A_u-p_u(H_u)\}m_{t,u}(H_u,A_u)
+\middle| H_u
+\right] \\
+&\qquad=
+(1-p_u(H_u))m_{t,u}(H_u,1)\Prob(A_u=1\mid H_u)
+-
+p_u(H_u)m_{t,u}(H_u,0)\Prob(A_u=0\mid H_u) \\
+&\qquad=
+p_u(H_u)\{1-p_u(H_u)\}m_{t,u}(H_u,1)
+-
+p_u(H_u)\{1-p_u(H_u)\}m_{t,u}(H_u,0) \\
+&\qquad=
+p_u(H_u)\{1-p_u(H_u)\}
+\{m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\}.
+\end{align*}
+The representation for $\theta_t^g(s)$ follows by substituting this identity into Proposition \ref{prop:score-representation} and applying iterated expectation.
+\end{proof}
+
+% \begin{remark}
+% The representation in Proposition \ref{prop:or-representation} shows that the derivative is a sum of future local treatment contrasts in the eventual utility $U_t$. This is the main sense in which the derivative preserves timing information while avoiding the full product-weight structure of a finite-horizon policy contrast.
+% \end{remark}
+
+\section{Recursive characterization}
+
+While Proposition \ref{prop:or-representation} is useful for identification, it is helpful to reorganize the long-horizon utility into a prefix that has already been realized by time $u$ and a tail that remains to be generated from time $u$ onward. This yields a Bellman-style recursion that is directly useful for estimation.
+
+\subsection{Prefix-tail decomposition and the role of the decision time $u$}
+
+Fix the starting time $t$ and a future decision time $u \in \{t,\dots,T\}$. Define the realized prefix
+\[
+R_{t,u-1} := \sum_{v=t}^{u-1} c_{t,v} Y_{v+1},
+\]
+with the convention $R_{t,t-1}=0$, and define the tail utility from time $u$ onward by
+\[
+U_{t,u}^{\mathrm{tail}} := \sum_{v=u}^{T} c_{t,v} Y_{v+1}.
+\]
+Then
+\[
+U_t = R_{t,u-1} + U_{t,u}^{\mathrm{tail}}.
+\]
+Each coordinate $u$ of the future-path derivative is associated with its own tail beginning at the decision time where the treatment score $A_u-p_u(H_u)$ is formed. Thus, the tail representation is used coordinate-wise and then summed over $u=t,\dots,T$ in the final expression for $\theta_t^g(s)$.
+
+Because $R_{t,u-1}$ is $H_u$-measurable, it drops out against the centered treatment score:
+\[
+\E\!\left[\{A_u-p_u(H_u)\}R_{t,u-1}\mid H_u\right]=0.
+\]
+Hence
+\[
+\E\!\left[\{A_u-p_u(H_u)\}U_t\mid H_u\right]
+=
+\E\!\left[\{A_u-p_u(H_u)\}U_{t,u}^{\mathrm{tail}}\mid H_u\right].
+\]
+This is the basic reason why a tail recursion is sufficient for the augmented estimator.
+
+\subsection{Bellman-style recursion for the tail utility}
+
+Fix the starting time $t$. Define $V_{t,T+1}(H_{T+1})=0$. For $u=T,T-1,\dots,t$, define
+\[
+Q_{t,u}(H_u,a)
+=
+\E\!\left[
+ c_{t,u}Y_{u+1} + V_{t,u+1}(H_{u+1})
+\mid H_u, A_u=a
+\right],
+\]
+\[
+V_{t,u}(H_u)
+=
+p_u(H_u)Q_{t,u}(H_u,1)
++
+\{1-p_u(H_u)\}Q_{t,u}(H_u,0).
+\]
+The function $Q_{t,u}(H_u,a)$ is the conditional expected \emph{tail utility} from time $u$ onward under the observed policy for later treatments, given that the treatment at time $u$ is set to $a$.
+
+\begin{proposition}[Recursive representation of the tail utility]
+\label{prop:tail-recursion}
+For each $u \ge t$,
+\[
+Q_{t,u}(H_u,a)=\E\!\left(U_{t,u}^{\mathrm{tail}}\mid H_u,A_u=a\right).
+\]
+Consequently,
+\[
+m_{t,u}(H_u,a)=R_{t,u-1}+Q_{t,u}(H_u,a).
+\]
+Moreover,
+\[
+\E\!\left[ \{A_u-p_u(H_u)\}U_t \mid H_u \right]
+=
+p_u(H_u)\{1-p_u(H_u)\}
+\{ Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0)\}.
+\]
+Hence
+\[
+\theta_t^g(s)
+=
+\sum_{u=t}^{T}
+\E\!\left[
+ g_u(H_u)
+p_u(H_u)\{1-p_u(H_u)\}
+ \{Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0)\}
+ \mid S_t=s
+\right].
+\]
+\end{proposition}
+
+\begin{proof}
+We proceed by backward induction. For $u=T$,
+\[
+Q_{t,T}(H_T,a)
+=
+\E\!\left[c_{t,T}Y_{T+1}\mid H_T,A_T=a\right]
+=
+\E\!\left(U_{t,T}^{\mathrm{tail}}\mid H_T,A_T=a\right).
+\]
+Assume for some $u+1\le T$ that
+\[
+V_{t,u+1}(H_{u+1})=\E\!\left(U_{t,u+1}^{\mathrm{tail}}\mid H_{u+1}\right).
+\]
+Then
+\begin{align*}
+Q_{t,u}(H_u,a)
+&=
+\E\!\left[
+ c_{t,u}Y_{u+1}+V_{t,u+1}(H_{u+1})
+ \mid H_u,A_u=a
+\right] \\
+&=
+\E\!\left[
+ c_{t,u}Y_{u+1}+U_{t,u+1}^{\mathrm{tail}}
+ \mid H_u,A_u=a
+\right] \\
+&=
+\E\!\left(U_{t,u}^{\mathrm{tail}}\mid H_u,A_u=a\right).
+\end{align*}
+This proves the first display. The identity
+\[
+m_{t,u}(H_u,a)=R_{t,u-1}+Q_{t,u}(H_u,a)
+\]
+then follows from the decomposition $U_t=R_{t,u-1}+U_{t,u}^{\mathrm{tail}}$ and the fact that $R_{t,u-1}$ is $H_u$-measurable. Finally,
+\begin{align*}
+\E\!\left[ \{A_u-p_u(H_u)\}U_t \mid H_u \right]
+&=
+\E\!\left[ \{A_u-p_u(H_u)\}U_{t,u}^{\mathrm{tail}} \mid H_u \right] \\
+&=
+p_u(H_u)\{1-p_u(H_u)\}
+\{ Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0)\},
+\end{align*}
+using the same two-point calculation as in Proposition \ref{prop:or-representation}, now applied to the tail regression $Q_{t,u}(H_u,a)$. Substituting into Proposition \ref{prop:score-representation} yields the final display.
+\end{proof}
+
+% \subsection{Derivative recursion}
+
+% Define $D_{t,T+1}(H_{T+1})=0$. For $u=T,T-1,\dots,t$, define the conditional derivative recursion
+% \begin{equation}
+% \label{eq:D-recursion}
+% D_{t,u}(H_u)
+% =
+% g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+% \{Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0)\}
+% +
+% \E\!\left[ D_{t,u+1}(H_{u+1}) \mid H_u \right].
+% \end{equation}
+
+% \begin{proposition}[Backward recursion for the derivative]
+% \label{prop:D-recursion}
+% For every $t$,
+% \[
+% \theta_t^g(s)=\E\!\left\{ D_{t,t}(H_t) \mid S_t=s \right\}.
+% \]
+% \end{proposition}
+
+% \begin{proof}
+% By Proposition \ref{prop:tail-recursion},
+% \[
+% \theta_t^g(s)
+% =
+% \sum_{u=t}^{T}\E\!\left[\xi_{t,u}(H_u)\mid S_t=s\right],
+% \]
+% where
+% \[
+% \xi_{t,u}(H_u)
+% =
+% g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+% \{Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0)\}.
+% \]
+% Now define recursively
+% \[
+% D_{t,u}(H_u)=\xi_{t,u}(H_u)+\E\{D_{t,u+1}(H_{u+1})\mid H_u\},
+% \qquad D_{t,T+1}=0.
+% \]
+% Repeated substitution gives
+% \[
+% D_{t,t}(H_t)
+% =
+% \sum_{u=t}^{T}
+% \E\!\left[\xi_{t,u}(H_u)\mid H_t\right].
+% \]
+% Taking conditional expectation given $S_t=s$ yields the claim.
+% \end{proof}
+
+% \begin{remark}
+% The recursion in \eqref{eq:D-recursion} is useful primarily for interpretation. The first term is the immediate contribution of tilting treatment at time $u$, while the second term propagates the impact of later perturbations back through the history. The $Q/V$ recursion is the object used directly in the augmented estimator below; the $D$ recursion is a derivative-to-go decomposition.
+% \end{remark}
+
+\section{Estimation}
+
+To keep notation focused, we first discuss the marginal parameter
+\[
+\psi_t^g = \E\!\left[
+U_t\sum_{u=t}^{T} g_u(H_u)\{A_u-p_u(H_u)\}
+\right].
+\]
+The state-specific quantity $\theta_t^g(s)$ can then be estimated either by stratification/smoothing in $s$ or by projecting onto a working model in $S_t$.
+
+\subsection{A direct score estimator}
+
+Define
+\[
+G_t^g = \sum_{u=t}^{T} g_u(H_u)\{A_u-p_u(H_u)\}.
+\]
+A direct unbiased estimator of $\psi_t^g$ is the sample mean of $U_t G_t^g$:
+\[
+\widehat\psi_{t,\mathrm{dir}}^g
+=
+\frac{1}{n}\sum_{i=1}^{n} U_{it} G_{it}^g.
+\]
+This estimator is unbiased in an MRT because the treatment probabilities are known by design and $\psi_t^g$ itself is the expectation of the observed-data score $U_t G_t^g$.
+
+For moderation, a convenient working model is
+\[
+\theta_t^g(S_t) \approx f_t(S_t)^\top \beta,
+\]
+where $f_t(S_t)$ is a chosen feature vector. A projection estimator solves
+\[
+\sum_{i=1}^{n}
+\left\{ U_{it}G_{it}^g - f_t(S_{it})^\top \beta \right\}
+f_t(S_{it})=0,
+\]
+or a weighted analogue if one wishes to target a weighted least-squares projection.
+
+\subsection{An augmented estimator: full-regression form}
+
+The direct estimator can be noisy when $U_t$ is variable. To reduce variance, introduce a working regression $m_{t,u}(H_u,A_u)$ for each $u \ge t$. Define the coordinate-wise augmented pseudo-outcome
+\begin{align}
+\phi_{t,u}^{\mathrm{full}}(O; m_{t,u})
+&=
+g_u(H_u)\{A_u-p_u(H_u)\}
+\left\{U_t - m_{t,u}(H_u,A_u)\right\} \nonumber \\
+&\quad+
+g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+\left\{m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\right\}. 
+\label{eq:aug-score-full}
+\end{align}
+Then define
+\[
+\phi_t^{g,\mathrm{full}}(O; m)=\sum_{u=t}^{T}\phi_{t,u}^{\mathrm{full}}(O; m_{t,u}).
+\]
+
+\begin{proposition}[Augmented unbiasedness: full-regression form]
+\label{prop:aug-unbiased-full}
+For any measurable working regressions $m_{t,u}$ with finite expectation,
+\[
+\E\{\phi_t^{g,\mathrm{full}}(O;m)\} = \psi_t^g.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $u \ge t$. Taking expectations in \eqref{eq:aug-score-full},
+\begin{align*}
+\E\{\phi_{t,u}^{\mathrm{full}}(O;m_{t,u})\}
+&=
+\E\!\left[
+g_u(H_u)\{A_u-p_u(H_u)\}U_t
+\right] \\
+&\quad-
+\E\!\left[
+g_u(H_u)\{A_u-p_u(H_u)\}m_{t,u}(H_u,A_u)
+\right] \\
+&\quad+
+\E\!\left[
+g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+\{m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\}
+\right].
+\end{align*}
+By Proposition \ref{prop:or-representation}, applied with $U_t$ replaced by the working regression $m_{t,u}(H_u,A_u)$, the last two terms cancel exactly. Therefore
+\[
+\E\{\phi_{t,u}^{\mathrm{full}}(O;m_{t,u})\}
+=
+\E\!\left[
+g_u(H_u)\{A_u-p_u(H_u)\}U_t
+\right].
+\]
+Summing over $u=t,\dots,T$ yields the claim.
+\end{proof}
+
+\subsection{An augmented estimator: tail-regression form}
+
+The Bellman recursion naturally supplies working regressions for the tail utility rather than for the full utility. Using the decomposition
+\[
+m_{t,u}(H_u,a)=R_{t,u-1}+Q_{t,u}(H_u,a),
+\]
+we can rewrite the augmentation in terms of the tail regressions $Q_{t,u}$. Define
+\begin{align}
+\phi_{t,u}^{\mathrm{tail}}(O; Q_{t,u})
+&=
+g_u(H_u)\{A_u-p_u(H_u)\}
+\left\{U_{t,u}^{\mathrm{tail}} - Q_{t,u}(H_u,A_u)\right\} \nonumber \\
+&\quad+
+g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+\left\{Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0)\right\}. 
+\label{eq:aug-score-tail}
+\end{align}
+Then define
+\[
+\phi_t^{g,\mathrm{tail}}(O; Q)=\sum_{u=t}^{T}\phi_{t,u}^{\mathrm{tail}}(O; Q_{t,u}).
+\]
+
+\begin{proposition}[Equivalence of the two augmented forms]
+\label{prop:aug-equivalence}
+For any collection of working tail regressions $Q_{t,u}$, define $m_{t,u}(H_u,a)=R_{t,u-1}+Q_{t,u}(H_u,a)$. Then for every observation,
+\[
+\phi_{t,u}^{\mathrm{full}}(O;m_{t,u})=\phi_{t,u}^{\mathrm{tail}}(O;Q_{t,u}),
+\qquad u=t,\dots,T.
+\]
+Consequently,
+\[
+\phi_t^{g,\mathrm{full}}(O;m)=\phi_t^{g,\mathrm{tail}}(O;Q).
+\]
+In particular,
+\[
+\E\{\phi_t^{g,\mathrm{tail}}(O;Q)\}=\psi_t^g
+\]
+for any measurable working tail regressions $Q_{t,u}$ with finite expectation.
+\end{proposition}
+
+\begin{proof}
+Because $U_t=R_{t,u-1}+U_{t,u}^{\mathrm{tail}}$ and $m_{t,u}(H_u,A_u)=R_{t,u-1}+Q_{t,u}(H_u,A_u)$,
+\[
+U_t-m_{t,u}(H_u,A_u)=U_{t,u}^{\mathrm{tail}}-Q_{t,u}(H_u,A_u).
+\]
+Also,
+\[
+m_{t,u}(H_u,1)-m_{t,u}(H_u,0)=Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0),
+\]
+since the prefix $R_{t,u-1}$ does not depend on $A_u$. Substituting these two identities into \eqref{eq:aug-score-full} yields \eqref{eq:aug-score-tail}. The unbiasedness statement then follows from Proposition \ref{prop:aug-unbiased-full}.
+\end{proof}
+
+\subsection{Recursive estimation of the tail regressions $Q_{t,u}$}
+
+The tail form in \eqref{eq:aug-score-tail} is the most natural one when the working regressions are built recursively. For each fixed starting time $t$, one may estimate $Q_{t,u}$ backwards in $u$ as follows.
+
+\paragraph{Step 1: Initialization.}
+Set
+\[
+\widehat V_{t,T+1}(H_{T+1})=0.
+\]
+
+\paragraph{Step 2: Backward regression.}
+For $u=T,T-1,\dots,t$, define the pseudo-response
+\[
+Z_{t,u}=c_{t,u}Y_{u+1}+\widehat V_{t,u+1}(H_{u+1}).
+\]
+Fit a regression of $Z_{t,u}$ on $(H_u,A_u)$ to obtain an estimate $\widehat Q_{t,u}(h,a)$ of
+\[
+Q_{t,u}(h,a)=\E\!\left(Z_{t,u}\mid H_u=h,A_u=a\right).
+\]
+This can be done either by separate regressions within treatment groups $A_u=0$ and $A_u=1$, or by one joint regression in $(H_u,A_u)$ and then predicting at $a=0$ and $a=1$.
+
+\paragraph{Step 3: Policy averaging.}
+Update the estimated continuation value under the observed policy by
+\[
+\widehat V_{t,u}(h)=p_u(h)\widehat Q_{t,u}(h,1)+\{1-p_u(h)\}\widehat Q_{t,u}(h,0).
+\]
+
+\paragraph{Step 4: Construct the augmented pseudo-outcome.}
+For each $u=t,\dots,T$, define
+\[
+\widehat\phi_{t,u}^{\mathrm{tail}}
+=
+g_u(H_u)\{A_u-p_u(H_u)\}
+\left\{U_{t,u}^{\mathrm{tail}}-\widehat Q_{t,u}(H_u,A_u)\right\}
++
+g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+\left\{\widehat Q_{t,u}(H_u,1)-\widehat Q_{t,u}(H_u,0)\right\},
+\]
+and then sum over $u$ to form
+\[
+\widehat\phi_t^{g,\mathrm{tail}}=\sum_{u=t}^{T}\widehat\phi_{t,u}^{\mathrm{tail}}.
+\]
+The resulting estimator of $\psi_t^g$ is the sample average
+\[
+\widehat\psi_{t,\mathrm{aug}}^g=\frac{1}{n}\sum_{i=1}^n \widehat\phi_{it}^{g,\mathrm{tail}}.
+\]
+
+\paragraph{Step 5: Moderation or projection.}
+If the target is a projection $\theta_t^g(S_t)\approx f_t(S_t)^\top\beta$, replace $U_{it}G_{it}^g$ by $\widehat\phi_{it}^{g,\mathrm{tail}}$ in the projection equation:
+\[
+\sum_{i=1}^{n}
+\left\{ \widehat\phi_{it}^{g,\mathrm{tail}} - f_t(S_{it})^\top \beta \right\} f_t(S_{it}) = 0.
+\]
+
+% \begin{remark}
+% The backward recursion does not eliminate the high-dimensional prediction problem when the histories $H_u$ are rich, but it replaces direct regression on the long-horizon target $U_t$ by a sequence of one-step-ahead regression problems. This is the main statistical and computational benefit of the recursion.
+% \end{remark}
+
+% \section{Inference}
+
+% This section outlines two routes to asymptotic inference for the target estimand: stacked estimating equations when the nuisance regressions are finite-dimensional, and cross-fitted plug-in inference when the nuisance regressions are learned flexibly.
+
+% \subsection{Stacked estimating equations}
+
+% Suppose the working tail regressions are indexed by finite-dimensional parameters,
+% \[
+% Q_{t,u}(h,a;\alpha_{t,u}),\qquad u=t,\dots,T,
+% \]
+% and let $\alpha_t=(\alpha_{t,t}^\top,\dots,\alpha_{t,T}^\top)^\top$ denote the stacked nuisance parameter. Let $\widehat\alpha_t$ solve a collection of estimating equations
+% \[
+% \frac{1}{n}\sum_{i=1}^{n} S_{t,u}(O_i;\alpha_{t,u})=0,
+% \qquad u=t,\dots,T,
+% \]
+% for example score equations from the regressions used in the backward recursion.
+
+% For the marginal target $\psi_t^g$, define
+% \[
+% \Psi_t(O;\psi,\alpha_t)
+% =
+% \phi_t^{g,\mathrm{tail}}(O;Q_{t,\cdot}(\alpha_t)) - \psi.
+% \]
+% Then a stacked estimator $(\widehat\psi_t^g,\widehat\alpha_t)$ solves
+% \[
+% \frac{1}{n}\sum_{i=1}^{n}
+% \begin{pmatrix}
+% \Psi_t(O_i;\psi,\alpha_t) \\
+% S_t(O_i;\alpha_t)
+% \end{pmatrix}
+% =0,
+% \]
+% where $S_t$ denotes the stack of nuisance estimating equations.
+
+% Likewise, for the projection target $\beta$, define
+% \[
+% \Psi_{t,\beta}(O;\beta,\alpha_t)
+% =
+% f_t(S_t)\left\{\phi_t^{g,\mathrm{tail}}(O;Q_{t,\cdot}(\alpha_t)) - f_t(S_t)^\top\beta\right\},
+% \]
+% and solve the stacked system
+% \[
+% \frac{1}{n}\sum_{i=1}^{n}
+% \begin{pmatrix}
+% \Psi_{t,\beta}(O_i;\beta,\alpha_t) \\
+% S_t(O_i;\alpha_t)
+% \end{pmatrix}
+% =0.
+% \]
+% Under standard M-estimation regularity conditions---existence of a unique solution, differentiability of the estimating map, nonsingularity of the Jacobian, and finite second moments---the resulting estimators are asymptotically linear and asymptotically normal with sandwich covariance determined by the Godambe information of the stacked system.
+
+% \subsection{Cross-fitting and flexible nuisance estimation}
+
+% When the regressions $Q_{t,u}$ are estimated by flexible machine-learning methods, it is often preferable to use sample splitting and cross-fitting. Partition the data into $K$ folds. For each fold $k$, estimate the backward regressions $\widehat Q_{t,u}^{(-k)}$ using only the observations outside fold $k$, construct the pseudo-outcomes $\widehat\phi_{it}^{g,\mathrm{tail},(-k)}$ for observations in fold $k$, and then average across folds.
+
+% Because Proposition \ref{prop:aug-unbiased-full} holds for \emph{any} measurable working regressions with finite expectation, consistency of the plug-in estimator does not require the working regressions to converge to the true conditional means. Cross-fitting is nevertheless useful for asymptotic linearity because it decouples nuisance estimation from score evaluation and simplifies empirical-process arguments. Under conditions ensuring that the cross-fitted pseudo-outcomes converge in $L_2$ to a limit with finite variance, one obtains the asymptotic expansion
+% \[
+% \sqrt{n}\left(\widehat\psi_{t,\mathrm{aug}}^g-\psi_t^g\right)
+% =
+% \frac{1}{\sqrt{n}}\sum_{i=1}^{n}
+% \left\{\phi_t^{g,\mathrm{tail}}(O_i;Q_t^\ast)-\psi_t^g\right\}+o_p(1),
+% \]
+% for some limiting working regressions $Q_t^\ast=(Q_{t,t}^\ast,\dots,Q_{t,T}^\ast)$. Hence
+% \[
+% \sqrt{n}\left(\widehat\psi_{t,\mathrm{aug}}^g-\psi_t^g\right)
+% \overset{d}{\longrightarrow}
+% N\!\left(0,\Var\left\{\phi_t^{g,\mathrm{tail}}(O;Q_t^\ast)\right\}\right).
+% \]
+% An analogous statement holds for the projection estimator $\widehat\beta$ obtained from the cross-fitted estimating equation
+% \[
+% \frac{1}{n}\sum_{i=1}^{n}
+%  f_t(S_{it})\left\{\widehat\phi_{it}^{g,\mathrm{tail}}-f_t(S_{it})^\top\beta\right\}=0.
+% \]
+% In practice, one may estimate the asymptotic covariance either by the empirical variance of the estimated influence contributions or by a nonparametric bootstrap applied to the full cross-fitting pipeline.
+
+% \begin{remark}
+% In the pure MRT setting, the randomization probabilities are known by design, so the augmented estimators above are best viewed as variance-reduced or orthogonalized estimators rather than classically doubly robust estimators. Classical double robustness would re-enter if additional unknown nuisance processes, such as censoring, missingness, or deviations between the intended and realized treatment probabilities, were introduced.
+% \end{remark}
+
+
+\section*{References}
+
+\begin{thebibliography}{9}
+
+\bibitem{Kennedy2019}
+Kennedy, E. H. (2019).
+\newblock Nonparametric causal effects based on incremental propensity score interventions.
+\newblock \emph{Journal of the American Statistical Association}, 114(526), 645--656.
+
+\bibitem{ShiDempsey2023}
+Shi, J., and Dempsey, W. (2023).
+\newblock A meta-learning method for estimation of causal excursion effects to assess time-varying moderation.
+\newblock \emph{arXiv preprint} arXiv:2306.16297.
+
+\bibitem{Qian2025}
+Qian, T. (2025).
+\newblock Distal causal excursion effects: modeling long-term effects of time-varying treatments in micro-randomized trials.
+\newblock \emph{Biometrics}, 81(4), ujaf134.
+
+\end{thebibliography}
+
+\end{document}
