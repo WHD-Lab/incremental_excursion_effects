@@ -13,15 +13,25 @@
 
 ## Git notes
 
-- The repo root is the top-level folder `Incremental_Excursion_Effects/`.
+- The repo root is the top-level folder `incremental_excursion_effects/`.
 - The nested GitHub scaffold folder was an initialization mistake and has been removed.
+
+## Required session start
+
+Every new or reopened Codex chat should begin by:
+
+1. Reading `project_status/HANDOFF.md`.
+2. Verifying that `HANDOFF.md` is the most recent handoff for the current conversation.
+3. Checking `CURRENT_STATUS.md` and `NEXT_STEPS.md` for any newer updates that affect the next action.
+4. Summarizing the current state before doing the next step.
 
 ## Suggested session habit
 
 At the end of a substantial work session:
 
-1. Update `CURRENT_STATUS.md`.
-2. Update `NEXT_STEPS.md`.
-3. Commit manuscript changes and status-note changes together.
+1. Update `HANDOFF.md`.
+2. Update `CURRENT_STATUS.md`.
+3. Update `NEXT_STEPS.md`.
+4. Commit manuscript changes and status-note changes together.
 
 This should make it much easier to resume work on another computer or in another Codex session.

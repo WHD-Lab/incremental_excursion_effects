@@ -23,6 +23,7 @@ Working repository for the Biometrika paper on future-path incremental excursion
   Initial simulation code and figures. This is a starting point for the paper simulation section, not the final simulation suite.
 - `project_status/`
   Lightweight handoff notes for current status, next steps, and repo conventions. This is the best place to leave context for work across computers or future Codex sessions.
+  Start new Codex sessions by reading `project_status/HANDOFF.md` and verifying it is the most recent handoff for the current conversation.
 
 ## Suggested workflow
 
@@ -39,6 +40,8 @@ The repo ignores common LaTeX auxiliary files such as `.aux`, `.log`, and `.sync
 
 The `project_status/` folder is worth keeping. I recommend using it for:
 
+- `HANDOFF.md`
+  Primary handoff file. Read this first at the start of every new Codex session, verify it is the latest handoff for the current conversation, summarize the current state, then do the next step.
 - `CURRENT_STATUS.md`
   Short summary of where the draft stands right now.
 - `NEXT_STEPS.md`

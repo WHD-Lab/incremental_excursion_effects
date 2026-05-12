@@ -87,7 +87,7 @@ where $A_t \in \{0,1\}$ is the binary treatment assigned at decision time $t$ an
 \label{ass:core}
 If the observed treatment assignment law coincides with $q$ along a realized trajectory, then the observed utility equals the corresponding potential utility under $q$. In addition, for each decision time $t$,
 \[
-A_t \indep \!\!\! \indep \{O^q : q \text{ any policy}\} \given H_t,
+A_t \indep \{O^q : q \text{ any policy}\} \given H_t,
 \qquad
 \P(A_t=1\given H_t)=p_t(H_t).
 \]
@@ -222,7 +222,8 @@ The future-path derivative decomposes as
 \[
 \theta_t^g
 =
-\sum_{u=t}^{T}\theta_{t,u}^g,
+\sum_{u=t}^{T}\theta_{t,u}^g, \quad \text{where} \quad
+\theta_{t,u}^g = \E\!\left[U_t g_u(H_u)\{A_u-p_u(H_u)\}\right].
 \]
 where each coordinate-specific derivative admits a one-step score representation.
 \end{corollary}
@@ -234,9 +235,7 @@ We next establish an equivalent outcome-regression representation that shows tha
 \begin{proposition}[Outcome-regression representation]
 \label{prop:or}
 For each $u\ge t$, define
-\[
-m_{t,u}(h,a)=\E(U_t \given H_u=h,A_u=a).
-\]
+$m_{t,u}(h,a)=\E(U_t \mid H_u=h,A_u=a)$.
 Then
 \[
 \theta_{t,u}^g
@@ -264,7 +263,7 @@ In standard excursion-effect analyses, the estimand is expressed through a local
 \label{sec:recursive}
 
 The outcome-regression representation may not be useful in practice because it conditions on the full long-horizon utility. A more convenient formulation separates the part of the utility realized prior to a given decision time from the remaining post-decision tail. This yields a Bellman-style recursion that will also be the basis for estimation.
-We focus on the case where the utility is a weighted average of future proximal outcomes, as in the canonical long-term average proximal outcome.  For general utilities, the recursion can be derived by replacing the utility with a working regression and then fitting the continuation regressions backwards in time.
+We focus on the case where the utility is a weighted average of future proximal outcomes, as in the canonical long-term average proximal outcome. For general utilities, the recursion can be derived by replacing the utility with a working regression and then fitting the continuation regressions backwards in time; see Appendix XX for further details and proof.
 
 Fix $t$ and $u\in\{t,\ldots,T\}$. Define the realized prefix $R_{t,u-1} := \sum_{v=t}^{u-1}c_{t,v}Y_{v+1}$,
 with the convention $R_{t,t-1}=0$, and define the tail utility $U_{t,u}^{\mathrm{tail}} := \sum_{v=u}^{T}c_{t,v}Y_{v+1}$. Then $U_t = R_{t,u-1}+U_{t,u}^{\mathrm{tail}}$. Because $R_{t,u-1}$ is $H_u$-measurable, 
