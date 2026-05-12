@@ -293,9 +293,7 @@ c_{t,u}Y_{u+1}+V_{t,u+1}(H_{u+1})
 \[
 V_{t,u}(H_u)
 :=
-p_u(H_u)Q_{t,u}(H_u,1)
-+
-\{1-p_u(H_u)\}Q_{t,u}(H_u,0).
+p_u(H_u)Q_{t,u}(H_u,1)+\{1-p_u(H_u)\}Q_{t,u}(H_u,0).
 \]
 Then, for each $u\ge t$,
 \[
@@ -609,6 +607,21 @@ for any measurable working tail regressions $Q_{t,u}$ with finite expectation.
 \end{corollary}
 
 The tail form is more natural computationally because it replaces direct modeling of the full long-horizon utility by a sequence of continuation regressions. This is the principal statistical benefit of the recursion in Subsection~\ref{sec:recursive}.
+
+\begin{remark}[Purely distal outcomes]
+\label{rem:distal-tail}
+When the utility is a purely distal outcome, such as $U_t=Y_{T+1}$, the additive prefix-tail decomposition from Subsection~\ref{sec:recursive} is no longer literal because there is no nontrivial realized prefix to remove. The same continuation-value logic still applies, however. In that setting one may define $V_{t,T+1}(H_{T+1}) := U_t$ and then recurse backward by
+\[
+Q_{t,u}(H_u,a)
+=
+\E\!\left\{V_{t,u+1}(H_{u+1})\given H_u,A_u=a\right\},
+\qquad
+V_{t,u}(H_u)
+=
+p_u(H_u)Q_{t,u}(H_u,1)+\{1-p_u(H_u)\}Q_{t,u}(H_u,0).
+\]
+By iterated expectation, $Q_{t,u}(H_u,a)=\E(U_t\given H_u,A_u=a)=m_{t,u}(H_u,a)$, so the outcome-regression representation, the direct score estimator, and the augmented estimator all continue to hold with the same local contrast $Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0)$. Thus the recursion should be interpreted more generally as a backward sequence of continuation regressions, of which the additive tail-utility construction is a particularly convenient special case. Appendix~\ref{app:distal} records the details.
+\end{remark}
 
 \subsection{Recursive nuisance estimation}
 
@@ -1058,6 +1071,136 @@ g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
 This is precisely the claimed representation. The nonnegativity of the direction functions ensures that the weights are nonnegative, and the positivity of the denominator ensures that they normalize correctly.
 \end{proof}
 
+
+\section{Purely Distal Outcomes}
+\label{app:distal}
+
+This section records the recursive formulation for the special case in which the scientific utility is a purely distal endpoint rather than an additive sum of future proximal outcomes. Fix a starting time $t$ and suppose $U_t$ is measurable with respect to the terminal history $H_{T+1}$, for example $U_t=Y_{T+1}$.
+
+\begin{proposition}[Continuation recursion for a distal endpoint]
+\label{prop:distal-recursion}
+Define
+\[
+V_{t,T+1}(H_{T+1}) := U_t.
+\]
+For $u=T,T-1,\ldots,t$, define
+\[
+Q_{t,u}(H_u,a)
+:=
+\E\!\left\{V_{t,u+1}(H_{u+1})\given H_u,A_u=a\right\},
+\]
+\[
+V_{t,u}(H_u)
+:=
+p_u(H_u)Q_{t,u}(H_u,1)+\{1-p_u(H_u)\}Q_{t,u}(H_u,0).
+\]
+Then, for every $u\in\{t,\ldots,T\}$ and $a\in\{0,1\}$,
+\[
+Q_{t,u}(H_u,a)=\E(U_t\given H_u,A_u=a)=m_{t,u}(H_u,a).
+\]
+Consequently,
+\[
+\theta_t^g
+=
+\sum_{u=t}^{T}
+\E\!\left[
+g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+\{Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0)\}
+\right].
+\]
+\end{proposition}
+
+\begin{proof}
+We prove by backward induction that
+\[
+V_{t,u}(H_u)=\E(U_t\given H_u)
+\]
+for $u=T+1,T,\ldots,t$. The claim is immediate at $u=T+1$ from the definition $V_{t,T+1}(H_{T+1})=U_t$. Suppose it holds at time $u+1$. Then
+\begin{align*}
+Q_{t,u}(H_u,a)
+&=
+\E\!\left\{V_{t,u+1}(H_{u+1})\given H_u,A_u=a\right\} \\
+&=
+\E\!\left[\E(U_t\given H_{u+1})\given H_u,A_u=a\right] \\
+&=
+\E(U_t\given H_u,A_u=a),
+\end{align*}
+which proves the stated identity for $Q_{t,u}$. Averaging over $A_u$ under the observed policy gives
+\begin{align*}
+V_{t,u}(H_u)
+&=
+p_u(H_u)Q_{t,u}(H_u,1)+\{1-p_u(H_u)\}Q_{t,u}(H_u,0) \\
+&=
+\E\!\left\{\E(U_t\given H_u,A_u)\given H_u\right\} \\
+&=
+\E(U_t\given H_u),
+\end{align*}
+closing the induction. The displayed representation for $\theta_t^g$ then follows immediately from Proposition~\ref{prop:or} after substituting $m_{t,u}(H_u,a)=Q_{t,u}(H_u,a)$.
+\end{proof}
+
+\begin{corollary}[Estimators for a distal endpoint]
+\label{cor:distal-estimation}
+In the purely distal setting, the direct estimator remains
+\[
+\widehat\psi_{t,\mathrm{dir}}^g
+=
+\frac{1}{n}\sum_{i=1}^{n}U_{it}G_{it}^g,
+\qquad
+G_{it}^g=\sum_{u=t}^{T}g_u(H_{iu})\{A_{iu}-p_u(H_{iu})\}.
+\]
+For any measurable working regressions $Q_{t,u}$ with finite expectation, define
+\begin{align}
+\phi_{t,u}^{g,\mathrm{distal}}(O;Q_{t,u})
+&=
+g_u(H_u)\{A_u-p_u(H_u)\}
+\{U_t-Q_{t,u}(H_u,A_u)\} \nonumber \\
+&\quad+
+g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+\{Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0)\},
+\label{eq:aug-score-distal}
+\end{align}
+and let
+\[
+\phi_t^{g,\mathrm{distal}}(O;Q)=\sum_{u=t}^{T}\phi_{t,u}^{g,\mathrm{distal}}(O;Q_{t,u}).
+\]
+Then
+\[
+\E\!\left\{\phi_t^{g,\mathrm{distal}}(O;Q)\right\}=\theta_t^g.
+\]
+If $\widehat Q_{t,u}$ are fitted by the backward recursion
+\[
+\widehat V_{t,T+1}(H_{T+1}) := U_t,
+\]
+\[
+Z_{t,u}=\widehat V_{t,u+1}(H_{u+1}),
+\qquad
+\widehat Q_{t,u}(h,a)\approx \E(Z_{t,u}\given H_u=h,A_u=a),
+\]
+\[
+\widehat V_{t,u}(h)
+=
+p_u(h)\widehat Q_{t,u}(h,1)+\{1-p_u(h)\}\widehat Q_{t,u}(h,0),
+\]
+then the sample average of \eqref{eq:aug-score-distal} gives a recursive augmented estimator for $\theta_t^g$.
+\end{corollary}
+
+\begin{proof}
+The direct estimator is unchanged because Theorem~\ref{thm:score} holds for any utility $U_t$. For the augmented form, take expectations in \eqref{eq:aug-score-distal}. The first term contributes
+\[
+\E\!\left[g_u(H_u)\{A_u-p_u(H_u)\}U_t\right].
+\]
+By Proposition~\ref{prop:or}, applied with $U_t$ replaced by the working regression $Q_{t,u}(H_u,A_u)$, the remaining two terms cancel exactly. Hence
+\[
+\E\!\left\{\phi_{t,u}^{g,\mathrm{distal}}(O;Q_{t,u})\right\}
+=
+\E\!\left[g_u(H_u)\{A_u-p_u(H_u)\}U_t\right].
+\]
+Summing over $u=t,\ldots,T$ and invoking Theorem~\ref{thm:score} yields
+\[
+\E\!\left\{\phi_t^{g,\mathrm{distal}}(O;Q)\right\}=\theta_t^g.
+\]
+The backward recursion for $\widehat Q_{t,u}$ is the sample analogue of Proposition~\ref{prop:distal-recursion}: since $V_{t,T+1}(H_{T+1})=U_t$ in the population, the natural terminal pseudo-response is $U_t$, and each earlier regression targets the conditional expectation of the next continuation value.
+\end{proof}
 
 \section{Proofs for Section \ref{sec:estimation}}
 \label{app:estimation}
