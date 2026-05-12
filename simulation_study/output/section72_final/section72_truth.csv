@@ -1,0 +1,2 @@
+config,n,r,seed,theta_true,horizon,burden_max,utility,utility_gamma
+section72_baseline,300,1000,20260511,0.007411989383756072,100,2,uniform,1.0

@@ -1,0 +1,443 @@
+from __future__ import annotations
+
+import csv
+import math
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+
+
+@dataclass(frozen=True)
+class SimConfig:
+    name: str
+    horizon: int
+    burden_max: int
+    initial_state_prob: float
+    utility: str
+    utility_gamma: float
+
+
+def expit(x: np.ndarray | float) -> np.ndarray | float:
+    return 1.0 / (1.0 + np.exp(-x))
+
+
+def clip_prob(x: np.ndarray | float) -> np.ndarray | float:
+    return np.clip(x, 1e-6, 1 - 1e-6)
+
+
+def baseline_config() -> SimConfig:
+    return SimConfig(
+        name="section72_baseline",
+        horizon=100,
+        burden_max=2,
+        initial_state_prob=0.5,
+        utility="uniform",
+        utility_gamma=1.0,
+    )
+
+
+def harder_config() -> SimConfig:
+    return SimConfig(
+        name="section73_long_horizon",
+        horizon=100,
+        burden_max=4,
+        initial_state_prob=0.5,
+        utility="geometric",
+        utility_gamma=0.97,
+    )
+
+
+def all_states(cfg: SimConfig) -> list[tuple[int, int, int]]:
+    return [
+        (s, l, b)
+        for s in (0, 1)
+        for l in (0, 1)
+        for b in range(cfg.burden_max + 1)
+    ]
+
+
+def utility_weights(cfg: SimConfig) -> np.ndarray:
+    if cfg.utility == "uniform":
+        w = np.ones(cfg.horizon, dtype=float)
+    elif cfg.utility == "geometric":
+        w = cfg.utility_gamma ** np.arange(cfg.horizon, dtype=float)
+    else:
+        raise ValueError(f"Unknown utility type: {cfg.utility}")
+    return w / w.sum()
+
+
+def treatment_prob(time_idx: int, states: np.ndarray, cfg: SimConfig) -> np.ndarray:
+    s = states[:, 0]
+    b = states[:, 2]
+    if cfg.name == "section72_baseline":
+        return np.full(states.shape[0], 0.5, dtype=float)
+    time_scaled = (time_idx - 1) / max(cfg.horizon - 1, 1)
+    logits = -0.2 + 0.45 * s - 0.35 * (b >= 2) + 0.25 * time_scaled
+    return clip_prob(expit(logits))
+
+
+def reward_prob(time_idx: int, states: np.ndarray, actions: np.ndarray, cfg: SimConfig) -> np.ndarray:
+    s = states[:, 0]
+    l = states[:, 1]
+    b = states[:, 2]
+    if cfg.name == "section72_baseline":
+        mu = (
+            0.25
+            + 0.14 * s
+            + 0.08 * l
+            + actions * (0.10 - 0.06 * s + 0.06 * l - 0.04 * (b == cfg.burden_max))
+        )
+        return clip_prob(mu)
+    time_scaled = (time_idx - 1) / max(cfg.horizon - 1, 1)
+    logits = (
+        -0.8
+        + 0.9 * s
+        + 0.5 * l
+        - 0.25 * b
+        + actions * (0.65 - 0.45 * s + 0.35 * l - 0.18 * b + 0.25 * time_scaled)
+    )
+    return clip_prob(expit(logits))
+
+
+def next_burden(burden: int, action: int, cfg: SimConfig) -> int:
+    if action == 1:
+        return min(cfg.burden_max, burden + 1)
+    return max(0, burden - 1)
+
+
+def next_state_prob_scalar(time_idx: int, state: tuple[int, int, int], action: int, y_next: int, cfg: SimConfig) -> float:
+    s, _, burden = state
+    new_b = next_burden(burden, action, cfg)
+    if cfg.name == "section72_baseline":
+        p = 0.20 + 0.45 * s + 0.18 * y_next - 0.08 * action + 0.06 * (new_b == 0)
+        return float(clip_prob(p))
+    time_scaled = time_idx / max(cfg.horizon, 1)
+    logits = -1.0 + 1.1 * s + 0.7 * y_next - 0.20 * action - 0.15 * new_b + 0.20 * time_scaled
+    return float(clip_prob(expit(logits)))
+
+
+def simulate_dataset(n: int, cfg: SimConfig, rng: np.random.Generator) -> dict[str, np.ndarray]:
+    states = np.zeros((n, cfg.horizon, 3), dtype=int)
+    actions = np.zeros((n, cfg.horizon), dtype=int)
+    outcomes = np.zeros((n, cfg.horizon), dtype=int)
+    probs = np.zeros((n, cfg.horizon), dtype=float)
+
+    current_states = np.column_stack(
+        [
+            rng.binomial(1, cfg.initial_state_prob, size=n).astype(int),
+            np.zeros(n, dtype=int),
+            np.zeros(n, dtype=int),
+        ]
+    )
+
+    for u in range(cfg.horizon):
+        time_idx = u + 1
+        states[:, u, :] = current_states
+        p = treatment_prob(time_idx, current_states, cfg)
+        a = rng.binomial(1, p).astype(int)
+        y = rng.binomial(1, reward_prob(time_idx, current_states, a, cfg)).astype(int)
+        probs[:, u] = p
+        actions[:, u] = a
+        outcomes[:, u] = y
+
+        next_states = np.zeros_like(current_states)
+        for i in range(n):
+            s, _, burden = current_states[i]
+            new_b = next_burden(int(burden), int(a[i]), cfg)
+            p_next_s = next_state_prob_scalar(time_idx, tuple(current_states[i]), int(a[i]), int(y[i]), cfg)
+            next_s = int(rng.binomial(1, p_next_s))
+            next_states[i] = (next_s, int(y[i]), new_b)
+        current_states = next_states
+
+    return {
+        "states": states,
+        "actions": actions,
+        "outcomes": outcomes,
+        "probs": probs,
+    }
+
+
+def state_indexer(cfg: SimConfig) -> tuple[list[tuple[int, int, int]], dict[tuple[int, int, int], int]]:
+    states = all_states(cfg)
+    mapping = {state: idx for idx, state in enumerate(states)}
+    return states, mapping
+
+
+def exact_recursions(cfg: SimConfig) -> dict[str, np.ndarray]:
+    states, mapping = state_indexer(cfg)
+    n_states = len(states)
+    weights = utility_weights(cfg)
+
+    q = np.zeros((cfg.horizon, n_states, 2), dtype=float)
+    v = np.zeros((cfg.horizon + 1, n_states), dtype=float)
+    dist = np.zeros((cfg.horizon, n_states), dtype=float)
+
+    for state in states:
+        if state[1] == 0 and state[2] == 0:
+            idx = mapping[state]
+            dist[0, idx] = cfg.initial_state_prob if state[0] == 1 else 1 - cfg.initial_state_prob
+
+    for u in range(cfg.horizon - 1, -1, -1):
+        time_idx = u + 1
+        for state in states:
+            state_idx = mapping[state]
+            state_arr = np.array([state], dtype=int)
+            p_obs = float(treatment_prob(time_idx, state_arr, cfg)[0])
+            for action in (0, 1):
+                py = float(reward_prob(time_idx, state_arr, np.array([action]), cfg)[0])
+                total = 0.0
+                for y_next, p_y in ((1, py), (0, 1 - py)):
+                    p_next_s = next_state_prob_scalar(time_idx, state, action, y_next, cfg)
+                    new_b = next_burden(state[2], action, cfg)
+                    next0 = mapping[(0, y_next, new_b)]
+                    next1 = mapping[(1, y_next, new_b)]
+                    future = (1 - p_next_s) * v[u + 1, next0] + p_next_s * v[u + 1, next1]
+                    total += p_y * (weights[u] * y_next + future)
+                q[u, state_idx, action] = total
+            v[u, state_idx] = p_obs * q[u, state_idx, 1] + (1 - p_obs) * q[u, state_idx, 0]
+
+    for u in range(cfg.horizon - 1):
+        time_idx = u + 1
+        for state in states:
+            state_idx = mapping[state]
+            mass = dist[u, state_idx]
+            if mass == 0:
+                continue
+            state_arr = np.array([state], dtype=int)
+            p_obs = float(treatment_prob(time_idx, state_arr, cfg)[0])
+            for action, p_a in ((1, p_obs), (0, 1 - p_obs)):
+                py = float(reward_prob(time_idx, state_arr, np.array([action]), cfg)[0])
+                for y_next, p_y in ((1, py), (0, 1 - py)):
+                    p_next_s = next_state_prob_scalar(time_idx, state, action, y_next, cfg)
+                    new_b = next_burden(state[2], action, cfg)
+                    dist[u + 1, mapping[(0, y_next, new_b)]] += mass * p_a * p_y * (1 - p_next_s)
+                    dist[u + 1, mapping[(1, y_next, new_b)]] += mass * p_a * p_y * p_next_s
+
+    theta = 0.0
+    for u in range(cfg.horizon):
+        time_idx = u + 1
+        for state in states:
+            state_idx = mapping[state]
+            mass = dist[u, state_idx]
+            if mass == 0:
+                continue
+            state_arr = np.array([state], dtype=int)
+            p_obs = float(treatment_prob(time_idx, state_arr, cfg)[0])
+            theta += mass * p_obs * (1 - p_obs) * (q[u, state_idx, 1] - q[u, state_idx, 0])
+
+    return {
+        "states": states,
+        "mapping": mapping,
+        "q": q,
+        "v": v,
+        "dist": dist,
+        "theta": float(theta),
+        "weights": weights,
+    }
+
+
+def full_utility(outcomes: np.ndarray, weights: np.ndarray) -> np.ndarray:
+    return outcomes @ weights
+
+
+def tail_utilities(outcomes: np.ndarray, weights: np.ndarray) -> np.ndarray:
+    n, t_horizon = outcomes.shape
+    tails = np.zeros((n, t_horizon), dtype=float)
+    running = np.zeros(n, dtype=float)
+    for u in range(t_horizon - 1, -1, -1):
+        running = running + weights[u] * outcomes[:, u]
+        tails[:, u] = running
+    return tails
+
+
+def feature_matrix(states: np.ndarray, actions: np.ndarray, time_idx: int, horizon: int) -> np.ndarray:
+    s = states[:, 0].astype(float)
+    l = states[:, 1].astype(float)
+    b = states[:, 2].astype(float)
+    a = actions.astype(float)
+    t = np.full(states.shape[0], (time_idx - 1) / max(horizon - 1, 1), dtype=float)
+    return np.column_stack(
+        [
+            np.ones(states.shape[0], dtype=float),
+            s,
+            l,
+            b,
+            a,
+            s * a,
+            l * a,
+            b * a,
+            t,
+        ]
+    )
+
+
+def fit_ols(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+    coef, *_ = np.linalg.lstsq(x, y, rcond=None)
+    return coef
+
+
+def predict_ols(
+    states: np.ndarray,
+    actions: np.ndarray,
+    time_idx: int,
+    horizon: int,
+    coef: np.ndarray,
+) -> np.ndarray:
+    return feature_matrix(states, actions, time_idx, horizon) @ coef
+
+
+def oracle_q_for_observed_states(dataset: dict[str, np.ndarray], exact: dict[str, np.ndarray], cfg: SimConfig) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    n = dataset["states"].shape[0]
+    q_obs = np.zeros((n, cfg.horizon), dtype=float)
+    q0 = np.zeros((n, cfg.horizon), dtype=float)
+    q1 = np.zeros((n, cfg.horizon), dtype=float)
+    mapping = exact["mapping"]
+    q_table = exact["q"]
+    for u in range(cfg.horizon):
+        for i in range(n):
+            idx = mapping[tuple(int(x) for x in dataset["states"][i, u, :])]
+            q0[i, u] = q_table[u, idx, 0]
+            q1[i, u] = q_table[u, idx, 1]
+            q_obs[i, u] = q_table[u, idx, int(dataset["actions"][i, u])]
+    return q_obs, q0, q1
+
+
+def estimator_direct(dataset: dict[str, np.ndarray], weights: np.ndarray) -> tuple[float, np.ndarray]:
+    utility = full_utility(dataset["outcomes"], weights)
+    g = np.sum(dataset["actions"] - dataset["probs"], axis=1)
+    contrib = utility * g
+    return float(np.mean(contrib)), contrib
+
+
+def estimator_aug_full_working(dataset: dict[str, np.ndarray], weights: np.ndarray, cfg: SimConfig) -> tuple[float, np.ndarray]:
+    n = dataset["states"].shape[0]
+    utility = full_utility(dataset["outcomes"], weights)
+    contrib_total = np.zeros(n, dtype=float)
+    for u in range(cfg.horizon):
+        time_idx = u + 1
+        states_u = dataset["states"][:, u, :]
+        a_u = dataset["actions"][:, u]
+        p_u = dataset["probs"][:, u]
+        coef = fit_ols(feature_matrix(states_u, a_u, time_idx, cfg.horizon), utility)
+        m_obs = predict_ols(states_u, a_u, time_idx, cfg.horizon, coef)
+        m0 = predict_ols(states_u, np.zeros(n, dtype=int), time_idx, cfg.horizon, coef)
+        m1 = predict_ols(states_u, np.ones(n, dtype=int), time_idx, cfg.horizon, coef)
+        contrib_total += (a_u - p_u) * (utility - m_obs) + p_u * (1 - p_u) * (m1 - m0)
+    return float(np.mean(contrib_total)), contrib_total
+
+
+def estimator_aug_tail_working(dataset: dict[str, np.ndarray], weights: np.ndarray, cfg: SimConfig) -> tuple[float, np.ndarray]:
+    n = dataset["states"].shape[0]
+    tails = tail_utilities(dataset["outcomes"], weights)
+    contrib_total = np.zeros(n, dtype=float)
+    v_next = np.zeros(n, dtype=float)
+    for u in range(cfg.horizon - 1, -1, -1):
+        time_idx = u + 1
+        states_u = dataset["states"][:, u, :]
+        a_u = dataset["actions"][:, u]
+        p_u = dataset["probs"][:, u]
+        z = weights[u] * dataset["outcomes"][:, u] + v_next
+        coef = fit_ols(feature_matrix(states_u, a_u, time_idx, cfg.horizon), z)
+        q_obs = predict_ols(states_u, a_u, time_idx, cfg.horizon, coef)
+        q0 = predict_ols(states_u, np.zeros(n, dtype=int), time_idx, cfg.horizon, coef)
+        q1 = predict_ols(states_u, np.ones(n, dtype=int), time_idx, cfg.horizon, coef)
+        contrib_total += (a_u - p_u) * (tails[:, u] - q_obs) + p_u * (1 - p_u) * (q1 - q0)
+        v_next = p_u * q1 + (1 - p_u) * q0
+    return float(np.mean(contrib_total)), contrib_total
+
+
+def estimator_aug_tail_oracle(dataset: dict[str, np.ndarray], exact: dict[str, np.ndarray], weights: np.ndarray, cfg: SimConfig) -> tuple[float, np.ndarray]:
+    tails = tail_utilities(dataset["outcomes"], weights)
+    q_obs, q0, q1 = oracle_q_for_observed_states(dataset, exact, cfg)
+    contrib = np.sum(
+        (dataset["actions"] - dataset["probs"]) * (tails - q_obs)
+        + dataset["probs"] * (1 - dataset["probs"]) * (q1 - q0),
+        axis=1,
+    )
+    return float(np.mean(contrib)), contrib
+
+
+def se_from_contrib(contrib: np.ndarray) -> float:
+    n = contrib.shape[0]
+    return float(np.std(contrib, ddof=1) / math.sqrt(n))
+
+
+def summarise_replicates(records: list[dict[str, float]], theta_true: float) -> list[dict[str, float | str]]:
+    order = [
+        "direct",
+        "aug_full_working",
+        "aug_tail_working",
+        "aug_tail_oracle",
+    ]
+    present = {record["estimator"] for record in records}
+    estimators = [name for name in order if name in present]
+    direct_vals = np.array(
+        [r["estimate"] for r in records if r["estimator"] == "direct"],
+        dtype=float,
+    )
+    direct_var = float(np.var(direct_vals, ddof=1)) if direct_vals.size > 1 else float("nan")
+    out = []
+    for est in estimators:
+        vals = np.array([r["estimate"] for r in records if r["estimator"] == est], dtype=float)
+        ses = np.array([r["se"] for r in records if r["estimator"] == est], dtype=float)
+        covered = np.array([r["covered"] for r in records if r["estimator"] == est], dtype=float)
+        mc_sd = float(np.std(vals, ddof=1))
+        variance_ratio = float("nan")
+        if np.isfinite(direct_var) and direct_var > 0 and vals.size > 1:
+            variance_ratio = direct_var / float(np.var(vals, ddof=1))
+        out.append(
+            {
+                "estimator": est,
+                "truth": theta_true,
+                "mean_estimate": float(np.mean(vals)),
+                "bias": float(np.mean(vals) - theta_true),
+                "mc_sd": mc_sd,
+                "rmse": float(np.sqrt(np.mean((vals - theta_true) ** 2))),
+                "mean_se": float(np.mean(ses)),
+                "coverage": float(np.mean(covered)),
+                "rel_eff_vs_direct": variance_ratio,
+            }
+        )
+    return out
+
+
+def write_csv(path: Path, rows: list[dict[str, object]]) -> None:
+    if not rows:
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def run_mc(n: int, r: int, seed: int, cfg: SimConfig) -> tuple[dict[str, object], list[dict[str, float]]]:
+    rng = np.random.default_rng(seed)
+    exact = exact_recursions(cfg)
+    weights = exact["weights"]
+    records: list[dict[str, float]] = []
+    for rep in range(r):
+        rep_rng = np.random.default_rng(rng.integers(1, 2**31 - 1))
+        data = simulate_dataset(n, cfg, rep_rng)
+        est_direct, contrib_direct = estimator_direct(data, weights)
+        est_full, contrib_full = estimator_aug_full_working(data, weights, cfg)
+        est_tail, contrib_tail = estimator_aug_tail_working(data, weights, cfg)
+        est_oracle, contrib_oracle = estimator_aug_tail_oracle(data, exact, weights, cfg)
+        for name, estimate, contrib in (
+            ("direct", est_direct, contrib_direct),
+            ("aug_full_working", est_full, contrib_full),
+            ("aug_tail_working", est_tail, contrib_tail),
+            ("aug_tail_oracle", est_oracle, contrib_oracle),
+        ):
+            se = se_from_contrib(contrib)
+            records.append(
+                {
+                    "replicate": rep + 1,
+                    "estimator": name,
+                    "estimate": float(estimate),
+                    "se": se,
+                    "covered": float(abs(estimate - exact["theta"]) <= 1.96 * se),
+                }
+            )
+    return exact, records

@@ -1,0 +1,39 @@
+# Simulation Study
+
+This folder holds the paper-facing simulation code for Sections 7.2 and 7.3.
+
+## Files
+
+- `section72_73_common.py`
+  Shared simulation engine, exact recursion for the target parameter, and estimator code.
+- `simulate_section72_estimators.py`
+  Finite-sample comparison for the direct and augmented estimators in the baseline Section 7.2 setting.
+- `simulate_section73_long_horizon.py`
+  Omitted-moderator simulation for Section 7.3 with three binary state variables and two directional targets.
+
+## Design goals
+
+- Section 7.2:
+  Compare the direct score estimator with augmented estimators under a data-generating mechanism aligned with the paper's target parameter.
+- Section 7.3:
+  Study omitted incremental moderators beyond the variables used by the policy. The policy depends only on `S1`, while the directional targets depend on `S2` and `S3`.
+
+## Run
+
+From the project root:
+
+```bash
+python simulation_study/simulate_section72_estimators.py --r 200 --n 300
+python simulation_study/simulate_section73_long_horizon.py --r 200 --n 300
+```
+
+Both scripts write CSV outputs into subfolders under `simulation_study/output/`.
+
+The outputs include:
+
+- `*_truth.csv`
+  The exact target value computed from the discrete-state recursion.
+- `*_replicates.csv`
+  Replicate-level estimates, standard errors, and coverage indicators.
+- `*_summary.csv`
+  Monte Carlo summaries by estimator.

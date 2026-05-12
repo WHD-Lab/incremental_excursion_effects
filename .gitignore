@@ -12,4 +12,9 @@ __pycache__/
 *.pyc
 .venv/
 
+simulation_study/output/section72/
+simulation_study/output/section73/
+simulation_study/output/*check*/
+aim1_simulation_example/paper_run/tables/cee_state1_*.csv
+
 .DS_Store
