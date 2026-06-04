@@ -1,0 +1,121 @@
+# Pessimistic Policy-Improvement Simulations
+
+This subfolder records the intended structure for the Section 7.4 simulations on pessimistic natural-gradient policy improvement. The goal is to keep the LCB method as a reusable layer that can be applied first to the Section 7.2 baseline simulation and then to the richer Section 7.3 omitted-moderator simulation.
+
+## Manuscript Link
+
+The math lives in `main_biometrika.tex`:
+
+- Section 4.2 defines the linear log-odds policy class, the gradient `Gamma_t`, the local metric `M_t`, and the trust region `eta' M_t eta <= c`.
+- Section 5.5 defines `Gamma_hat`, `M_hat`, `Sigma_hat`, the plug-in natural-gradient update, the pessimistic LCB, and the recommendation rule.
+- Section 7.4 should describe the simulation operating characteristics.
+- Appendix `app:pessimistic-policy` gives the vector asymptotics, LCB derivation, and high-confidence local improvement proof.
+
+## Shared LCB Layer
+
+The LCB layer should be independent of the data-generating mechanism. Each simulation only needs to provide the observed data, exact recursion hooks, and policy features.
+
+Recommended shared helper functions:
+
+```python
+policy_features(states, time_idx, cfg) -> np.ndarray
+estimate_gradient(data, exact, cfg) -> Gamma_hat, Sigma_hat
+estimate_metric(data, cfg) -> M_hat
+exact_gradient_metric(exact, cfg) -> Gamma_true, M_true
+trust_region_update(Gamma, M, c) -> eta
+lcb(eta, Gamma_hat, Sigma_hat, n, alpha) -> float
+pessimistic_update(Gamma_hat, M_hat, Sigma_hat, n, alpha, c) -> eta, lcb
+value_under_eta(eta, exact, cfg) -> float
+probability_shift_stats(eta, data, cfg) -> dict
+summarize_policy_replicates(records) -> rows
+```
+
+The current first pass is implemented in `simulation_study/simulate_section74_pessimistic_policy_improvement.py`. As we add the Section 7.3 version, common pieces should move into a module such as `simulation_study/pessimistic_policy_common.py`.
+
+## Metric Formulas
+
+For each replicate and trust-region radius `c`, save:
+
+- `Gamma_hat`: estimated vector gradient.
+- `Sigma_hat`: covariance of the vector gradient pseudo-outcomes.
+- `M_hat`: empirical randomized-design metric.
+- `Gamma_true`: exact gradient from recursion.
+- `M_true`: exact metric from recursion.
+- `eta_method`: proposed update for each method.
+- `V0`: exact value of the behavior policy.
+- `V_eta`: exact value under the proposed tilted policy.
+
+Then compute:
+
+```text
+recommend = LCB(eta_hat) > 0
+
+positive_linear_improvement = eta_hat' Gamma_true > 0
+
+finite_value_gain = V(eta_hat) - V0
+
+oracle_regret = oracle_linear_gain - eta_hat' Gamma_true
+
+ellipsoid_coverage =
+  n (Gamma_true - Gamma_hat)' Sigma_hat^{-1} (Gamma_true - Gamma_hat)
+    <= chi2_{d, 1-alpha}
+
+probability_shift =
+  abs(expit(logit(p) + f' eta_hat) - p)
+```
+
+Probability-shift reporting should include mean, median, 90th percentile, maximum, and any clipping fraction if clipping is used.
+
+## Simulation Stages
+
+### Stage 1: Section 7.2 Baseline DGP
+
+Use `section72_73_common.py` and `baseline_config()` to isolate the policy-improvement machinery in a controlled setting. This stage should compare:
+
+- `no_update`
+- `oracle`
+- `plugin_ng`
+- `pessimistic_lcb`
+
+Primary questions:
+
+- Does the confidence ellipsoid cover the true gradient?
+- When the pessimistic method recommends an update, is true linearized improvement positive?
+- How much finite value gain is achieved relative to the behavior policy?
+- How conservative is the LCB rule compared with the plug-in natural-gradient update?
+- How large are the induced treatment-probability shifts?
+
+### Stage 2: Section 7.3 Richer DGP
+
+Reuse the same LCB layer, but use the Section 7.3 state process and treatment assignment. This tests the method when the policy-feature class may omit scientifically meaningful moderators.
+
+Primary questions:
+
+- Does the LCB rule remain conservative in a richer history setting?
+- Does the plug-in update move in unstable directions when omitted moderators matter?
+- Does the pessimistic method abstain more often when the policy-feature class is under-specified?
+- How do value gain and probability shifts compare with Stage 1?
+
+## Output Convention
+
+Use the standard simulation-study output pattern:
+
+```text
+simulation_study/output/section74/section74_truth.csv
+simulation_study/output/section74/section74_replicates.csv
+simulation_study/output/section74/section74_summary.csv
+```
+
+If Stage 2 becomes a separate run, use either a `scenario` column or a separate folder such as:
+
+```text
+simulation_study/output/section74_richer/
+```
+
+## Implementation Notes
+
+- Keep policy features history-only. Do not include current action in `f`.
+- Keep the LCB machinery vectorized and DGP-agnostic.
+- Prefer exact discrete-state recursion for `Gamma_true`, `M_true`, and `V(eta)` whenever the state space is small enough.
+- Use the augmented tail pseudo-outcome for the main estimator, with direct-score estimates as an optional benchmark.
+- Treat `c` as a policy-change budget, not a tuned hyperparameter. Report results over a small prespecified grid.

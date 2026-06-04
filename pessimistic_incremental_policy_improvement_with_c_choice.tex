@@ -1,0 +1,876 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm, bm}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{assumption}{Assumption}
+\newtheorem{remark}{Remark}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pbb}{\mathbb{P}}
+\newcommand{\Pn}{\mathbb{P}_n}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\expit}{\operatorname{expit}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\KL}{\operatorname{KL}}
+
+\title{Pessimistic Incremental Policy Improvement for pJITAIs}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Motivation and Scope}
+
+This note develops a weak-assumption approach to improving a deployed randomized
+policy, such as a Thompson-sampling personalized just-in-time adaptive
+intervention (pJITAI), using incremental policy effects. The goal is not to
+estimate a globally optimal dynamic treatment regime. Instead, the goal is to
+construct a small, scientifically interpretable update to the deployed
+randomized policy and to recommend that update only when the data provide
+high-confidence evidence of local improvement.
+
+The central idea is to use incremental effects to estimate the local gradient of
+policy value at the deployed policy. A trust region restricts candidate policies
+to remain close to the behavior policy, thereby avoiding the extrapolation and
+instability that arise in full off-policy evaluation of distant policies. A
+pessimistic lower confidence bound is then used to recommend a policy update
+only when the estimated local improvement is sufficiently large relative to
+statistical uncertainty.
+
+The resulting guarantee is local. Under minimal assumptions, the method can
+guarantee high-confidence improvement in the first-order, linearized value
+objective. Under an additional local curvature condition, the same strategy can
+be upgraded to a high-confidence guarantee for finite policy-value improvement.
+Thus the proposed method should be viewed as a conservative local policy
+improvement procedure, not as a global optimal-policy learning method.
+
+\paragraph{What this method guarantees.}
+The method guarantees that, with high probability, the selected update has
+positive local directional derivative:
+\[
+\widehat\eta^\top \Gamma>0.
+\]
+This is a guarantee of first-order improvement. If the value surface is locally
+smooth and the trust region is sufficiently small, this first-order improvement
+can imply improvement in the actual finite-shift value.
+
+\paragraph{What this method does not guarantee.}
+The method does not guarantee global optimality. It also does not guarantee
+finite-value improvement without either a sufficiently small trust region, a
+local curvature condition, or an independent off-policy validation step. These
+limitations are intentional: the goal is to obtain a weak-assumption,
+behavior-anchored improvement rule rather than a highly model-dependent global
+policy optimization procedure.
+
+\section{Setup}
+
+Consider a micro-randomized trial or pJITAI with observed trajectory
+\[
+O=(X_1,A_1,X_2,A_2,\ldots,X_T,A_T,X_{T+1}),
+\]
+where $A_t\in\{0,1\}$ is the treatment delivered at decision time $t$ and
+\[
+H_t=(X_1,A_1,\ldots,X_t)
+\]
+is the history available immediately before treatment at time $t$. Let
+\[
+p_t(H_t)=\Pbb(A_t=1\mid H_t)
+\]
+denote the known randomized treatment probability under the deployed behavior
+policy.
+
+Let $U$ denote the policy value outcome. Depending on the scientific question,
+$U$ may be cumulative proximal reward, burden-adjusted utility, or a distal
+clinical outcome. We consider a local stochastic policy class anchored at the
+deployed policy:
+\[
+q_{\eta,t}(1\mid H_t)
+=
+\expit\left\{
+\logit p_t(H_t)+f_t(H_t)^\top\eta
+\right\},
+\qquad \eta\in\R^d,
+\]
+where $f_t(H_t)\in\R^d$ is a vector of policy features. The baseline policy is
+recovered at $\eta=0$:
+\[
+q_{0,t}(1\mid H_t)=p_t(H_t).
+\]
+
+Let
+\[
+V(\eta)=\E_{q_\eta}(U)
+\]
+denote the value of the candidate policy. The objective is to construct a small,
+data-supported policy update $\eta$ such that $V(\eta)>V(0)$, or at least
+\[
+\eta^\top\nabla_\eta V(0)>0,
+\]
+with high confidence.
+
+\section{Incremental Policy Gradient}
+
+Under consistency and sequential randomization, the incremental policy
+derivative at the deployed policy is
+\[
+\Gamma=\nabla_\eta V(0).
+\]
+The score representation is
+\[
+\Gamma
+=
+\E\left[
+U \sum_{t=1}^T f_t(H_t)\{A_t-p_t(H_t)\}
+\right].
+\]
+This representation follows from differentiating the likelihood ratio of the
+log-odds tilted policy at $\eta=0$. The important feature is that the derivative
+is a sum of martingale treatment scores rather than a product of long-horizon
+importance weights.
+
+For proximal reward $U=\sum_{t=1}^T\omega_tY_{t+1}$, the gradient can be written
+as
+\[
+\Gamma
+=
+\sum_{t=1}^T
+\E\left[
+\omega_t f_t(H_t)p_t(H_t)\{1-p_t(H_t)\}
+\Delta_t(H_t)
+\right],
+\]
+where
+\[
+\Delta_t(H_t)
+=
+\E(Y_{t+1}\mid H_t,A_t=1)
+-
+\E(Y_{t+1}\mid H_t,A_t=0).
+\]
+Thus $\Gamma$ is the local value gradient for the linear log-odds perturbation
+class.
+
+An augmented estimator may be constructed by estimating outcome regressions. For
+proximal reward, let
+\[
+m_t(H_t,a)=\E(Y_{t+1}\mid H_t,A_t=a).
+\]
+The augmented gradient pseudo-outcome is
+\[
+\Phi_\Gamma(O)
+=
+\sum_{t=1}^T
+\omega_t
+\left[
+f_t(H_t)\{A_t-p_t(H_t)\}\{Y_{t+1}-m_t(H_t,A_t)\}
++
+f_t(H_t)p_t(H_t)\{1-p_t(H_t)\}
+\{m_t(H_t,1)-m_t(H_t,0)\}
+\right].
+\]
+Then
+\[
+\E\{\Phi_\Gamma(O)\}=\Gamma
+\]
+when the regressions are correctly specified, and the same form is unbiased for
+any fixed working regressions when treatment probabilities are known by design.
+With cross-fitting and suitable nuisance convergence conditions, this estimator
+can be made asymptotically linear.
+
+\section{Local Design Metric and Trust Region}
+
+Define the local randomized-design metric
+\[
+M
+=
+\sum_{t=1}^T
+\E\left[
+p_t(H_t)\{1-p_t(H_t)\}f_t(H_t)f_t(H_t)^\top
+\right].
+\]
+This metric is the second-order local approximation to the average distance
+between the updated policy $q_\eta$ and the deployed policy $p$. For small
+$\eta$,
+\[
+\sum_{t=1}^T
+\E\left[
+\KL\{q_{\eta,t}(\cdot\mid H_t),p_t(\cdot\mid H_t)\}
+\right]
+=
+\frac{1}{2}\eta^\top M\eta+o(\|\eta\|^2).
+\]
+Thus the trust region
+\[
+\mathcal E_c
+=
+\{\eta\in\R^d:\eta^\top M\eta\le c\}
+\]
+can be interpreted as a local average-KL neighborhood of the deployed policy.
+
+\section{Population Local Improvement}
+
+The population local trust-region problem is
+\[
+\eta_c^\star
+=
+\arg\max_{\eta\in\mathcal E_c}
+\eta^\top\Gamma.
+\]
+When $M$ is positive definite and $\Gamma\ne 0$, the solution is
+\[
+\eta_c^\star
+=
+\sqrt{
+\frac{c}{\Gamma^\top M^{-1}\Gamma}
+}
+M^{-1}\Gamma.
+\]
+The corresponding linearized improvement is
+\[
+(\eta_c^\star)^\top\Gamma
+=
+\sqrt{c\,\Gamma^\top M^{-1}\Gamma}.
+\]
+Thus, at the population level, any nonzero gradient implies the existence of a
+positive first-order improvement direction in every trust region.
+
+To translate linearized improvement into finite-value improvement, impose local
+curvature control.
+
+\begin{assumption}[Local curvature]
+There exists $L<\infty$ such that, for all $\eta\in\mathcal E_c$,
+\[
+V(\eta)-V(0)
+\ge
+\eta^\top\Gamma
+-
+\frac{L}{2}\eta^\top M\eta.
+\]
+\end{assumption}
+
+Under this assumption,
+\[
+V(\eta_c^\star)-V(0)
+\ge
+\sqrt{c\,\Gamma^\top M^{-1}\Gamma}
+-
+\frac{L}{2}c.
+\]
+Therefore $V(\eta_c^\star)>V(0)$ whenever
+\[
+0<c<
+\frac{4\Gamma^\top M^{-1}\Gamma}{L^2}.
+\]
+This condition formalizes the usual trust-region intuition: if the update is
+small enough and the gradient is nonzero, local improvement in the linearized
+objective implies finite-value improvement.
+
+\section{Pessimistic Local Policy Improvement}
+
+Let $\widehat\Gamma$ be an estimator of $\Gamma$, obtained for example from an
+augmented incremental-effect estimator, and suppose
+\[
+\sqrt n(\widehat\Gamma-\Gamma)
+\rightsquigarrow
+N(0,\Sigma).
+\]
+Let $\widehat\Sigma$ be a consistent estimator of $\Sigma$. Define the
+asymptotic $(1-\alpha)$ confidence ellipsoid
+\[
+\mathcal C_{1-\alpha}
+=
+\left\{
+\gamma\in\R^d:
+n(\gamma-\widehat\Gamma)^\top
+\widehat\Sigma^{-1}
+(\gamma-\widehat\Gamma)
+\le
+\chi^2_{d,1-\alpha}
+\right\}.
+\]
+For any candidate update $\eta$, define the uniform lower confidence bound for
+linearized improvement:
+\[
+\operatorname{LCB}_{\mathrm{lin}}(\eta)
+=
+\inf_{\gamma\in\mathcal C_{1-\alpha}}\eta^\top\gamma.
+\]
+Because the objective is linear in $\gamma$, this has the closed form
+\[
+\operatorname{LCB}_{\mathrm{lin}}(\eta)
+=
+\eta^\top\widehat\Gamma
+-
+\sqrt{
+\frac{\chi^2_{d,1-\alpha}}{n}
+\eta^\top\widehat\Sigma\eta
+}.
+\]
+
+Let $\widehat M$ be a consistent estimator of $M$, and define the estimated
+trust region
+\[
+\widehat{\mathcal E}_c
+=
+\{\eta\in\R^d:\eta^\top\widehat M\eta\le c\}.
+\]
+The pessimistic local policy update is
+\[
+\widehat\eta_{\mathrm{lin}}
+=
+\arg\max_{\eta\in\widehat{\mathcal E}_c}
+\operatorname{LCB}_{\mathrm{lin}}(\eta).
+\]
+The update is recommended only if
+\[
+\operatorname{LCB}_{\mathrm{lin}}(\widehat\eta_{\mathrm{lin}})>0.
+\]
+
+If local curvature is also used, define the curvature-adjusted lower confidence
+bound
+\[
+\operatorname{LCB}_{\mathrm{val}}(\eta)
+=
+\operatorname{LCB}_{\mathrm{lin}}(\eta)
+-
+\frac{\widehat L}{2}\eta^\top\widehat M\eta,
+\]
+where $\widehat L$ is a chosen or estimated curvature bound. Then define
+\[
+\widehat\eta_{\mathrm{safe}}
+=
+\arg\max_{\eta\in\widehat{\mathcal E}_c}
+\operatorname{LCB}_{\mathrm{val}}(\eta),
+\]
+and recommend the policy update only if
+\[
+\operatorname{LCB}_{\mathrm{val}}(\widehat\eta_{\mathrm{safe}})>0.
+\]
+
+
+\section{Choosing the Trust-Region Radius}
+
+The trust-region radius $c$ should be interpreted as a policy-change budget, not
+as a purely statistical tuning parameter. The local constraint
+\[
+\eta^\top M\eta\le c
+\]
+controls how far the updated stochastic policy is allowed to move from the
+deployed randomized policy. Since
+\[
+\sum_{t=1}^T
+\E\left[
+\KL\{q_{\eta,t}(\cdot\mid H_t),p_t(\cdot\mid H_t)\}
+\right]
+=
+\frac{1}{2}\eta^\top M\eta+o(\|\eta\|^2),
+\]
+the quantity $c/2$ can be viewed as an approximate average KL budget. Thus a
+small $c$ corresponds to a conservative update that remains close to the
+behavior pJITAI, while a larger $c$ allows more aggressive policy movement.
+
+\paragraph{Calibration by induced probability changes.}
+In practice, $c$ should be calibrated by the probability changes induced by the
+updated policy. For a candidate update $\eta$, define
+\[
+\Delta q_{\eta,t}(H_t)
+=
+q_{\eta,t}(1\mid H_t)-p_t(H_t).
+\]
+For each proposed value of $c$, one should summarize the empirical distribution
+of
+\[
+|\Delta q_{\widehat\eta_c,t}(H_{it})|
+\]
+over observed participants and decision times. Scientifically interpretable
+summaries include the mean, median, 90th percentile, and maximum absolute
+probability shift. A reasonable trust region should correspond to changes that
+are clinically and operationally plausible, such as median absolute shifts of a
+few percentage points and upper-tail shifts that remain below a pre-specified
+safety threshold.
+
+\paragraph{Probability clipping and feasibility.}
+The trust-region choice should also respect probability bounds. If the updated
+policy is clipped to
+\[
+p_{\min}\le q_{\eta,t}(1\mid H_t)\le p_{\max},
+\]
+then $c$ should be chosen so that clipping is rare or scientifically intended.
+Frequent clipping indicates that the nominal trust region is too large for the
+chosen feature class or behavior policy.
+
+\paragraph{Prespecified grid of policy-change budgets.}
+A practical recommendation is to prespecify a small grid of KL budgets
+\[
+\delta\in\{0.001,0.005,0.01,0.02\},
+\]
+where
+\[
+\delta \approx \frac{1}{2}c.
+\]
+Equivalently,
+\[
+c=2\delta.
+\]
+These values should not be treated as universal. They should be calibrated to
+the decision frequency, outcome scale, clinical burden, and operational
+constraints of the pJITAI. The analysis should report sensitivity over this
+grid, including both the estimated lower confidence bound and the induced
+probability shifts.
+
+\paragraph{Plug-in natural-gradient update.}
+For the non-pessimistic plug-in update, let
+\[
+\widehat b=\widehat M^{-1}\widehat\Gamma.
+\]
+The trust-region update is
+\[
+\widehat\eta_c
+=
+\sqrt{
+\frac{c}{\widehat b^\top\widehat M\widehat b}
+}
+\widehat b.
+\]
+Thus, without pessimism, $c$ only scales the centered least-squares or natural
+gradient direction. The direction is determined by $\widehat M^{-1}\widehat
+\Gamma$, while $c$ determines how far to move along that direction.
+
+\paragraph{Pessimistic update.}
+For the pessimistic lower-confidence-bound update, $c$ controls the admissible
+scale of the candidate update:
+\[
+\widehat\eta_{\mathrm{lin}}
+=
+\arg\max_{\eta^\top\widehat M\eta\le c}
+\left[
+\eta^\top\widehat\Gamma
+-
+\sqrt{
+\frac{\chi^2_{d,1-\alpha}}{n}\eta^\top\widehat\Sigma\eta
+}
+\right].
+\]
+The uncertainty penalty may rotate the selected direction away from the
+plug-in natural-gradient direction when some components of $\widehat\Gamma$ are
+estimated imprecisely. Thus, in the pessimistic procedure, $c$ controls the
+allowable movement, while the lower confidence bound determines whether there
+is enough evidence to recommend moving at all.
+
+\paragraph{Curvature-adjusted update.}
+When a curvature penalty is included,
+\[
+\operatorname{LCB}_{\mathrm{val}}(\eta)
+=
+\operatorname{LCB}_{\mathrm{lin}}(\eta)
+-
+\frac{\widehat L}{2}\eta^\top\widehat M\eta,
+\]
+the radius $c$ also affects the bias from using a local linear approximation.
+Larger values of $c$ allow greater potential improvement but make the local
+approximation less reliable. Smaller values of $c$ give a more credible local
+guarantee but may produce negligible policy change. This tradeoff should be
+reported explicitly.
+
+\paragraph{Recommended reporting.}
+For each value of $c$ in a prespecified grid, report:
+\begin{enumerate}
+\item the selected update $\widehat\eta_c$;
+\item the lower confidence bound for linearized improvement;
+\item if used, the curvature-adjusted lower confidence bound;
+\item the average KL approximation $\widehat\eta_c^\top \widehat M\widehat\eta_c/2$;
+\item the mean, median, 90th percentile, and maximum absolute probability
+shift;
+\item the proportion of decision points affected by probability clipping;
+\item whether the procedure recommends updating or abstaining.
+\end{enumerate}
+
+The final policy recommendation should be based on a value of $c$ that was
+pre-specified or selected from the grid according to transparent criteria:
+positive lower confidence bound, plausible probability changes, limited
+clipping, and scientific acceptability. This preserves the interpretation of
+the procedure as cautious local policy improvement rather than data-adaptive
+global policy search.
+
+\section{Main Guarantee}
+
+\begin{theorem}[High-confidence local policy improvement]
+Suppose the following conditions hold.
+
+\begin{enumerate}[label=(\roman*)]
+\item The value map $V(\eta)$ is differentiable at $\eta=0$ with gradient
+$\Gamma=\nabla_\eta V(0)$.
+\item The estimator $\widehat\Gamma$ satisfies
+\[
+\sqrt n(\widehat\Gamma-\Gamma)
+\rightsquigarrow N(0,\Sigma),
+\]
+and $\widehat\Sigma\to_p\Sigma$ with $\Sigma$ positive definite.
+\item The confidence ellipsoid $\mathcal C_{1-\alpha}$ satisfies
+\[
+\Pbb\{\Gamma\in\mathcal C_{1-\alpha}\}\to 1-\alpha.
+\]
+\item $\widehat M\to_p M$, where $M$ is positive definite.
+\end{enumerate}
+
+Then, with probability approaching at least $1-\alpha$,
+\[
+\eta^\top\Gamma
+\ge
+\operatorname{LCB}_{\mathrm{lin}}(\eta)
+\]
+simultaneously for all $\eta\in\R^d$. Consequently, if
+\[
+\widehat\eta_{\mathrm{lin}}
+=
+\arg\max_{\eta\in\widehat{\mathcal E}_c}
+\operatorname{LCB}_{\mathrm{lin}}(\eta)
+\]
+satisfies
+\[
+\operatorname{LCB}_{\mathrm{lin}}(\widehat\eta_{\mathrm{lin}})>0,
+\]
+then
+\[
+\widehat\eta_{\mathrm{lin}}^\top\Gamma>0
+\]
+with probability approaching at least $1-\alpha$. That is, the selected update
+has positive first-order improvement with high confidence.
+
+If, in addition, the local curvature condition holds and $\widehat L\ge L$ with
+probability approaching one, then with probability approaching at least
+$1-\alpha$,
+\[
+V(\eta)-V(0)
+\ge
+\operatorname{LCB}_{\mathrm{val}}(\eta)
+\]
+simultaneously for all $\eta\in\widehat{\mathcal E}_c$. Consequently, if
+\[
+\operatorname{LCB}_{\mathrm{val}}(\widehat\eta_{\mathrm{safe}})>0,
+\]
+then
+\[
+V(\widehat\eta_{\mathrm{safe}})>V(0)
+\]
+with probability approaching at least $1-\alpha$.
+\end{theorem}
+
+\begin{proof}
+First consider the linearized improvement. On the event
+$\{\Gamma\in\mathcal C_{1-\alpha}\}$, for any fixed $\eta$,
+\[
+\eta^\top\Gamma
+\ge
+\inf_{\gamma\in\mathcal C_{1-\alpha}}\eta^\top\gamma
+=
+\operatorname{LCB}_{\mathrm{lin}}(\eta).
+\]
+Because the same confidence set $\mathcal C_{1-\alpha}$ is used for all
+directions $\eta$, the inequality holds simultaneously for every $\eta$ on this
+event. By assumption,
+\[
+\Pbb\{\Gamma\in\mathcal C_{1-\alpha}\}\to 1-\alpha.
+\]
+Therefore, with probability approaching at least $1-\alpha$,
+\[
+\eta^\top\Gamma
+\ge
+\operatorname{LCB}_{\mathrm{lin}}(\eta)
+\qquad \text{for all }\eta.
+\]
+In particular, this inequality holds at the data-selected direction
+$\widehat\eta_{\mathrm{lin}}$, since the bound is uniform over $\eta$.
+Therefore, if
+\[
+\operatorname{LCB}_{\mathrm{lin}}(\widehat\eta_{\mathrm{lin}})>0,
+\]
+then
+\[
+\widehat\eta_{\mathrm{lin}}^\top\Gamma
+\ge
+\operatorname{LCB}_{\mathrm{lin}}(\widehat\eta_{\mathrm{lin}})
+>0.
+\]
+This proves the high-confidence first-order improvement statement.
+
+The closed-form expression for the lower confidence bound follows from solving
+\[
+\inf_{\gamma:
+n(\gamma-\widehat\Gamma)^\top\widehat\Sigma^{-1}
+(\gamma-\widehat\Gamma)
+\le \chi^2_{d,1-\alpha}}
+\eta^\top\gamma.
+\]
+By the Cauchy--Schwarz inequality in the norm induced by
+$\widehat\Sigma^{-1}$, the infimum is attained in the direction
+$-\widehat\Sigma\eta$, giving
+\[
+\operatorname{LCB}_{\mathrm{lin}}(\eta)
+=
+\eta^\top\widehat\Gamma
+-
+\sqrt{
+\frac{\chi^2_{d,1-\alpha}}{n}
+\eta^\top\widehat\Sigma\eta
+}.
+\]
+
+Now suppose the local curvature condition holds:
+\[
+V(\eta)-V(0)
+\ge
+\eta^\top\Gamma-\frac{L}{2}\eta^\top M\eta
+\]
+for all $\eta$ in the trust region. On the same confidence event, and using
+$\widehat L\ge L$ and consistency of $\widehat M$ for $M$ so that the estimated
+quadratic penalty is asymptotically conservative over the trust region,
+\[
+V(\eta)-V(0)
+\ge
+\operatorname{LCB}_{\mathrm{lin}}(\eta)
+-
+\frac{\widehat L}{2}\eta^\top\widehat M\eta
+=
+\operatorname{LCB}_{\mathrm{val}}(\eta)
+\]
+simultaneously for all $\eta\in\widehat{\mathcal E}_c$, up to asymptotically
+negligible error. Hence, at the data-selected direction
+$\widehat\eta_{\mathrm{safe}}$,
+\[
+V(\widehat\eta_{\mathrm{safe}})-V(0)
+\ge
+\operatorname{LCB}_{\mathrm{val}}(\widehat\eta_{\mathrm{safe}}).
+\]
+If the right-hand side is positive, then
+\[
+V(\widehat\eta_{\mathrm{safe}})>V(0).
+\]
+This establishes high-confidence finite-value improvement under the curvature
+condition.
+\end{proof}
+
+\section{Updated Policy}
+
+When the update is recommended, the improved stochastic policy is
+\[
+q_{\widehat\eta,t}(1\mid H_t)
+=
+\expit\left\{
+\logit p_t(H_t)+f_t(H_t)^\top\widehat\eta
+\right\}.
+\]
+In practice one may also impose probability clipping,
+\[
+p_{\min}\le q_{\widehat\eta,t}(1\mid H_t)\le p_{\max},
+\]
+to preserve positivity, safety, and continued exploration.
+
+\section{Interpretation}
+
+The method can be summarized as
+\[
+\text{incremental gradient}
++
+\text{trust region}
++
+\text{pessimistic lower confidence bound}
+=
+\text{high-confidence local policy improvement}.
+\]
+The incremental gradient supplies a weak-assumption estimate of how value would
+change under local policy perturbations. The trust region prevents the proposed
+policy from moving too far from the randomized behavior policy; its radius is
+interpreted as a policy-change budget calibrated by average KL and induced
+probability shifts. The pessimistic
+lower bound ensures that updates are recommended only when the evidence for
+positive local improvement is strong enough to overcome sampling uncertainty.
+
+This approach is most appropriate when the scientific goal is cautious policy
+refinement rather than global policy replacement. It is especially natural for
+pJITAIs, where continued stochasticity, burden control, and preservation of
+randomization may be desirable.
+
+\section{Simulation Studies}
+
+The simulations should evaluate both statistical validity and policy-improvement
+behavior. The goal is not merely to show that the estimator is unbiased, but to
+understand when the pessimistic update recommends a policy, when it abstains,
+and when recommended updates improve value.
+
+\subsection{Simulation 1: First-order improvement under a linear reward model}
+
+Generate a contextual bandit or short-horizon MRT with
+\[
+Y_{t+1}=\mu_t(H_t)+A_t \Delta_t(H_t)+\epsilon_{t+1},
+\]
+where
+\[
+\Delta_t(H_t)=f_t(H_t)^\top\beta_0.
+\]
+Use a fixed randomized policy $p_t(H_t)$, estimate $\Gamma$, $M$, and
+$\Sigma$, and compare:
+
+\begin{enumerate}
+\item plug-in natural-gradient update;
+\item pessimistic LCB update;
+\item no-update baseline;
+\item oracle local trust-region update.
+\end{enumerate}
+
+Metrics:
+\begin{enumerate}
+\item coverage of the gradient confidence ellipsoid;
+\item probability of recommending an update;
+\item probability that a recommended update has $\eta^\top\Gamma>0$;
+\item magnitude of oracle regret in the linearized objective;
+\item conservativeness as a function of sample size and signal strength.
+\end{enumerate}
+
+\subsection{Simulation 2: Weak-gradient and null-gradient settings}
+
+Set $\Gamma=0$ or nearly zero by choosing either $\Delta_t(H_t)=0$ or effect
+heterogeneity that cancels in the policy-feature span. This simulation evaluates
+whether the pessimistic rule abstains when no reliable local improvement
+direction exists.
+
+Metrics:
+\begin{enumerate}
+\item false recommendation probability under $\Gamma=0$;
+\item distribution of plug-in update direction under weak signal;
+\item comparison of plug-in versus LCB update;
+\item sensitivity to dimension $d$ and covariance estimation.
+\end{enumerate}
+
+\subsection{Simulation 3: Finite-value improvement and curvature}
+
+Generate outcomes so that the value surface is nonlinear in $\eta$, for example
+through treatment burden, saturation, or diminishing returns:
+\[
+Y_{t+1}=\mu_t(H_t)+A_t\Delta_t(H_t)-\lambda A_t B_t(H_t)
+-\kappa \{q_{\eta,t}(H_t)-p_t(H_t)\}^2+\epsilon_{t+1}.
+\]
+Vary the curvature parameter $\kappa$ and trust-region radius $c$.
+
+Metrics:
+\begin{enumerate}
+\item probability that recommended updates improve actual finite value
+$V(\widehat\eta)-V(0)$;
+\item discrepancy between linearized improvement and finite-value improvement;
+\item performance of curvature-adjusted LCBs;
+\item sensitivity to trust-region radius $c$;
+\item calibration of $c$ by induced probability shifts and average KL.
+\end{enumerate}
+
+\subsection{Simulation 4: Thompson-sampling pJITAI behavior policy}
+
+Simulate a pJITAI that updates $p_t(H_t)$ using Thompson sampling from a
+possibly misspecified linear reward model. The analysis treats the realized
+$p_t(H_t)$ as known and uses incremental effects to estimate local improvement
+directions.
+
+Vary:
+\begin{enumerate}
+\item correct versus misspecified Thompson-sampling reward model;
+\item slow versus fast learning;
+\item weak versus strong personalization;
+\item probability clipping;
+\item posterior uncertainty calibration.
+\end{enumerate}
+
+Candidate directions:
+\begin{enumerate}
+\item overall dosage direction $g=1$;
+\item personalization-strength direction;
+\item shrinkage-to-global direction;
+\item exploration/uncertainty direction;
+\item linear policy-feature direction $f_t(H_t)^\top\eta$.
+\end{enumerate}
+
+Metrics:
+\begin{enumerate}
+\item whether the method recommends more personalization when personalization is
+truly beneficial;
+\item whether it recommends shrinkage when the Thompson sampler overfits;
+\item whether it abstains under weak evidence;
+\item comparison with standard causal excursion effect analysis.
+\end{enumerate}
+
+\subsection{Simulation 5: Comparison to finite-shift off-policy evaluation}
+
+Compare the local pessimistic update to a finite-shift off-policy optimization
+approach based on inverse-probability or doubly robust value estimation.
+
+Vary horizon length $T$, positivity, and distance between candidate policies and
+the behavior policy.
+
+Metrics:
+\begin{enumerate}
+\item variance and bias of value estimates;
+\item rate of unsafe recommendations;
+\item value improvement among recommended policies;
+\item stability under long horizons;
+\item interpretability of recommended policy changes.
+\end{enumerate}
+
+\subsection{Simulation 6: Future-path clinical utility}
+
+Extend the outcome from proximal reward to a future-path utility
+\[
+U_t=\sum_{v=t}^T c_{t,v}Y_{v+1}.
+\]
+Evaluate whether the method can identify locally improving policy directions
+when proximal effects and distal effects differ, for example when frequent
+messages improve immediate engagement but increase later burden.
+
+Metrics:
+\begin{enumerate}
+\item proximal improvement versus distal improvement;
+\item cases where proximal-gradient and distal-gradient directions disagree;
+\item performance of augmented tail-regression estimators;
+\item probability of recommending updates that improve clinical utility.
+\end{enumerate}
+
+\section{Remarks}
+
+\begin{remark}[Minimal assumptions]
+The primary guarantee requires identification and asymptotic normality of the
+incremental gradient, known randomized treatment probabilities, a finite
+policy-feature class, and a well-conditioned local metric. It does not require a
+correctly specified MDP, a globally correct reinforcement-learning model, or
+stable full-sequence importance weights for distant policies.
+\end{remark}
+
+\begin{remark}[Local rather than global guarantee]
+The theorem provides a high-confidence guarantee for local policy improvement.
+It does not claim that $q_{\widehat\eta}$ is globally optimal. The guarantee is
+relative to the deployed randomized policy and the chosen policy-feature class.
+\end{remark}
+
+\begin{remark}[Linearized versus finite-value improvement]
+Without the curvature condition, the theorem certifies positive first-order
+improvement, $\widehat\eta^\top\Gamma>0$. To certify actual finite-policy
+improvement, one needs either a sufficiently small trust region, an explicit
+curvature bound, or an independent off-policy evaluation of the proposed finite
+update.
+\end{remark}
+
+\begin{remark}[Post-selection inference]
+Because the lower confidence bound is constructed from a confidence ellipsoid
+for the entire gradient vector $\Gamma$, it is uniform over candidate
+directions. Therefore selecting $\widehat\eta$ by maximizing this lower bound
+does not invalidate the first-order improvement guarantee. Inference for the
+actual value of the selected finite policy, however, is a different and harder
+post-selection problem.
+\end{remark}
+
+\end{document}

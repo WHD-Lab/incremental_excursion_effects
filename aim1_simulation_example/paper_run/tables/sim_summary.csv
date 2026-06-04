@@ -1,11 +1,11 @@
 quantity,mean,mc_sd
-State-0 CEE,0.049726,0.007873
-State-1 CEE,-0.000242,0.014116
-State-0 incremental effect under TS,0.008866,0.000105
-State-1 incremental effect under TS,-0.000663,0.001856
-TS value gain vs 0.5 policy,0.022798,0.004056
-Oracle gain vs 0.5 policy,0.062576,0.003913
-"Mean p_TS in state 1, U=+1",0.713087,0.014046
-"Mean p_TS in state 1, U=-1",0.291559,0.013840
-"Late mean p_TS in state 1, U=+1",0.769347,0.015258
-"Late mean p_TS in state 1, U=-1",0.233843,0.015616
+State-0 CEE,0.049847,0.007737
+State-1 CEE,-0.000142,0.014158
+State-0 incremental effect under TS,0.008864,0.000109
+State-1 incremental effect under TS,-0.000568,0.001839
+TS value gain vs 0.5 policy,0.022630,0.003970
+Oracle gain vs 0.5 policy,0.062366,0.003943
+"Mean p_TS in state 1, U=+1",0.713512,0.014060
+"Mean p_TS in state 1, U=-1",0.291737,0.013314
+"Late mean p_TS in state 1, U=+1",0.770050,0.015167
+"Late mean p_TS in state 1, U=-1",0.234442,0.015131

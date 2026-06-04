@@ -1,6 +1,7 @@
 import argparse
 import csv
 import math
+import shutil
 from functools import lru_cache
 from pathlib import Path
 
@@ -245,6 +246,10 @@ def mean_se_band(matrix: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray
     return mean, mean - 1.96 * se, mean + 1.96 * se
 
 
+def pointwise_sd(matrix: np.ndarray) -> np.ndarray:
+    return np.nanstd(matrix, axis=0, ddof=1)
+
+
 def write_summary_table(path: Path, metrics: dict):
     rows = [
         ("State-0 CEE", "cee_s0"),
@@ -301,6 +306,12 @@ def main():
     parser.add_argument("--r", type=int, default=200, help="Monte Carlo replicates")
     parser.add_argument("--seed", type=int, default=20260423)
     parser.add_argument("--out", type=str, default=".")
+    parser.add_argument(
+        "--talk-fig-dir",
+        type=str,
+        default=None,
+        help="Optional central folder where generated PDF/PNG figures are copied.",
+    )
     parser.add_argument("--skip-plots", action="store_true")
     args = parser.parse_args()
 
@@ -365,21 +376,26 @@ def main():
     traj_neg_mat = np.vstack(traj_neg_all)
     mean_traj_pos, lo_traj_pos, hi_traj_pos = mean_se_band(traj_pos_mat)
     mean_traj_neg, lo_traj_neg, hi_traj_neg = mean_se_band(traj_neg_mat)
+    sd_traj_pos = pointwise_sd(traj_pos_mat)
+    sd_traj_neg = pointwise_sd(traj_neg_mat)
     time = np.arange(1, args.t + 1)
 
     # Figure 1b: policy-local incremental effect over time (state 1), g=1
     inc_s1_mat = np.vstack(inc_s1_time_all)
     mean_inc_s1, lo_inc_s1, hi_inc_s1 = mean_se_band(inc_s1_mat)
+    sd_inc_s1 = pointwise_sd(inc_s1_mat)
 
     # Figure 1c: side-by-side comparison for g=1 vs deployable g_hat(H)
     inc_s1_deployable_mat = np.vstack(inc_s1_deployable_g_time_all)
     mean_inc_s1_deployable, lo_inc_s1_deployable, hi_inc_s1_deployable = mean_se_band(
         inc_s1_deployable_mat
     )
+    sd_inc_s1_deployable = pointwise_sd(inc_s1_deployable_mat)
     inc_s1_oracle_mat = np.vstack(inc_s1_oracle_g_time_all)
     mean_inc_s1_oracle, lo_inc_s1_oracle, hi_inc_s1_oracle = mean_se_band(
         inc_s1_oracle_mat
     )
+    sd_inc_s1_oracle = pointwise_sd(inc_s1_oracle_mat)
 
     # Save pointwise summaries for manuscript plotting if needed.
     summary_csv = tab_dir / "sim_time_series_summary.csv"
@@ -391,15 +407,23 @@ def main():
                 "p_pos_mean",
                 "p_pos_lo",
                 "p_pos_hi",
+                "p_pos_sd",
                 "p_neg_mean",
                 "p_neg_lo",
                 "p_neg_hi",
+                "p_neg_sd",
+                "inc_g1_mean",
+                "inc_g1_lo",
+                "inc_g1_hi",
+                "inc_g1_sd",
                 "inc_deploy_mean",
                 "inc_deploy_lo",
                 "inc_deploy_hi",
+                "inc_deploy_sd",
                 "inc_oracle_mean",
                 "inc_oracle_lo",
                 "inc_oracle_hi",
+                "inc_oracle_sd",
             ]
         )
         for j, t_val in enumerate(time):
@@ -409,17 +433,41 @@ def main():
                     float(mean_traj_pos[j]),
                     float(lo_traj_pos[j]),
                     float(hi_traj_pos[j]),
+                    float(sd_traj_pos[j]),
                     float(mean_traj_neg[j]),
                     float(lo_traj_neg[j]),
                     float(hi_traj_neg[j]),
+                    float(sd_traj_neg[j]),
+                    float(mean_inc_s1[j]),
+                    float(lo_inc_s1[j]),
+                    float(hi_inc_s1[j]),
+                    float(sd_inc_s1[j]),
                     float(mean_inc_s1_deployable[j]),
                     float(lo_inc_s1_deployable[j]),
                     float(hi_inc_s1_deployable[j]),
+                    float(sd_inc_s1_deployable[j]),
                     float(mean_inc_s1_oracle[j]),
                     float(lo_inc_s1_oracle[j]),
                     float(hi_inc_s1_oracle[j]),
+                    float(sd_inc_s1_oracle[j]),
                 ]
             )
+
+    replicate_curve_csv = tab_dir / "sim_time_series_replicate_curves.csv"
+    curve_specs = [
+        ("p_pos", traj_pos_mat),
+        ("p_neg", traj_neg_mat),
+        ("inc_g1", inc_s1_mat),
+        ("inc_deploy", inc_s1_deployable_mat),
+        ("inc_oracle", inc_s1_oracle_mat),
+    ]
+    with replicate_curve_csv.open("w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["replicate", "time", "quantity", "value"])
+        for label, mat in curve_specs:
+            for rep_idx in range(mat.shape[0]):
+                for time_idx, t_val in enumerate(time):
+                    w.writerow([rep_idx + 1, int(t_val), label, float(mat[rep_idx, time_idx])])
 
     if not args.skip_plots:
         try:
@@ -429,54 +477,125 @@ def main():
             plt = None
 
         if plt is not None:
-            plt.figure(figsize=(8, 4.8))
-            plt.fill_between(time, lo_traj_pos, hi_traj_pos, alpha=0.2, label="U=+1 95% band")
-            plt.fill_between(time, lo_traj_neg, hi_traj_neg, alpha=0.2, label="U=-1 95% band")
-            plt.plot(time, mean_traj_pos, label="U=+1 mean", linewidth=2)
-            plt.plot(time, mean_traj_neg, label="U=-1 mean", linewidth=2)
-            plt.axvline(args.t // 2, color="gray", linestyle="--", linewidth=1)
-            plt.ylim(0.05, 0.95)
-            plt.xlabel("Decision Time")
-            plt.ylabel("TS Treatment Probability (State=1)")
-            plt.title("TS Probabilities in State 1 by Latent Type")
-            plt.legend()
-            plt.tight_layout()
-            plt.savefig(fig_dir / "sim_policy_probs_by_type.pdf")
-            plt.close()
+            def save_figure(fig, stem: str, *, tight: bool = True):
+                if tight:
+                    fig.tight_layout()
+                fig.savefig(fig_dir / f"{stem}.pdf", bbox_inches="tight")
+                fig.savefig(fig_dir / f"{stem}.png", dpi=220, bbox_inches="tight")
+                plt.close(fig)
 
-            plt.figure(figsize=(8, 4.8))
-            plt.fill_between(time, lo_inc_s1, hi_inc_s1, alpha=0.25, label="State 1 95% band")
-            plt.plot(time, mean_inc_s1, linewidth=2, label="State 1 mean")
-            plt.axhline(0.0, color="gray", linestyle="--", linewidth=1)
-            plt.axvline(args.t // 2, color="gray", linestyle="--", linewidth=1)
-            plt.xlabel("Decision Time")
-            plt.ylabel("Policy-local incremental effect")
-            plt.title("State-1 Policy-Local Incremental Effect Over Time")
-            plt.legend()
-            plt.tight_layout()
-            plt.savefig(fig_dir / "sim_incremental_state1_over_time.pdf")
-            plt.close()
+            def draw_policy_probs(stem: str, *, show_bands: bool):
+                fig, ax = plt.subplots(figsize=(8, 4.8))
+                if show_bands:
+                    ax.fill_between(time, lo_traj_pos, hi_traj_pos, alpha=0.2, label="U=+1 95% band")
+                    ax.fill_between(time, lo_traj_neg, hi_traj_neg, alpha=0.2, label="U=-1 95% band")
+                ax.plot(time, mean_traj_pos, label="U=+1 mean", linewidth=2)
+                ax.plot(time, mean_traj_neg, label="U=-1 mean", linewidth=2)
+                ax.axvline(args.t // 2, color="gray", linestyle="--", linewidth=1)
+                ax.set_ylim(0.05, 0.95)
+                ax.set_xlabel("Decision time")
+                ax.set_ylabel("TS treatment probability (state 1)")
+                suffix = " with 95% bands" if show_bands else " without uncertainty bands"
+                ax.set_title(f"TS probabilities in state 1 by latent type{suffix}")
+                ax.legend(frameon=False)
+                save_figure(fig, stem)
+
+            def draw_direction(stem: str, mean_vals, lo_vals, hi_vals, title: str, color: str, *, show_band: bool):
+                fig, ax = plt.subplots(figsize=(8, 4.8))
+                if show_band:
+                    ax.fill_between(
+                        time,
+                        lo_vals,
+                        hi_vals,
+                        alpha=0.22,
+                        color=color,
+                        label="Pointwise 95% Monte Carlo band",
+                    )
+                ax.plot(time, mean_vals, linewidth=2.4, color=color, label="Mean")
+                ax.axhline(0.0, color="gray", linestyle="--", linewidth=1)
+                ax.axvline(args.t // 2, color="gray", linestyle="--", linewidth=1)
+                ax.set_xlabel("Decision time")
+                ax.set_ylabel("State-1 policy-local incremental effect")
+                ax.set_title(title)
+                ax.legend(frameon=False)
+                save_figure(fig, stem)
+
+            draw_policy_probs("sim_policy_probs_by_type", show_bands=True)
+            draw_policy_probs("sim_policy_probs_by_type_no_uncertainty", show_bands=False)
+
+            draw_direction(
+                "sim_incremental_g1_state1",
+                mean_inc_s1,
+                lo_inc_s1,
+                hi_inc_s1,
+                "State-1 incremental effect, g=1",
+                "#4daf4a",
+                show_band=True,
+            )
+            draw_direction(
+                "sim_incremental_g1_state1_no_uncertainty",
+                mean_inc_s1,
+                lo_inc_s1,
+                hi_inc_s1,
+                "State-1 incremental effect, g=1",
+                "#4daf4a",
+                show_band=False,
+            )
+            draw_direction(
+                "sim_incremental_deployable_g_state1",
+                mean_inc_s1_deployable,
+                lo_inc_s1_deployable,
+                hi_inc_s1_deployable,
+                "State-1 incremental effect, deployable g",
+                "#1f78b4",
+                show_band=True,
+            )
+            draw_direction(
+                "sim_incremental_deployable_g_state1_no_uncertainty",
+                mean_inc_s1_deployable,
+                lo_inc_s1_deployable,
+                hi_inc_s1_deployable,
+                "State-1 incremental effect, deployable g",
+                "#1f78b4",
+                show_band=False,
+            )
+            draw_direction(
+                "sim_incremental_oracle_g_state1",
+                mean_inc_s1_oracle,
+                lo_inc_s1_oracle,
+                hi_inc_s1_oracle,
+                "State-1 incremental effect, oracle g=U",
+                "#984ea3",
+                show_band=True,
+            )
+            draw_direction(
+                "sim_incremental_oracle_g_state1_no_uncertainty",
+                mean_inc_s1_oracle,
+                lo_inc_s1_oracle,
+                hi_inc_s1_oracle,
+                "State-1 incremental effect, oracle g=U",
+                "#984ea3",
+                show_band=False,
+            )
 
             fig, axes = plt.subplots(1, 2, figsize=(11, 4.8), sharex=True, sharey=False)
-            axes[0].fill_between(time, lo_inc_s1, hi_inc_s1, alpha=0.25)
-            axes[0].plot(time, mean_inc_s1, linewidth=2)
+            axes[0].fill_between(time, lo_inc_s1, hi_inc_s1, alpha=0.22, color="#4daf4a")
+            axes[0].plot(time, mean_inc_s1, linewidth=2, color="#4daf4a")
             axes[0].axhline(0.0, color="gray", linestyle="--", linewidth=1)
             axes[0].axvline(args.t // 2, color="gray", linestyle="--", linewidth=1)
             axes[0].set_title("g=1 (global upward tilt)")
             axes[0].set_xlabel("Decision Time")
             axes[0].set_ylabel("State-1 policy-local effect")
 
-            axes[1].fill_between(time, lo_inc_s1_deployable, hi_inc_s1_deployable, alpha=0.25)
-            axes[1].plot(time, mean_inc_s1_deployable, linewidth=2)
+            axes[1].fill_between(time, lo_inc_s1_deployable, hi_inc_s1_deployable, alpha=0.22, color="#1f78b4")
+            axes[1].plot(time, mean_inc_s1_deployable, linewidth=2, color="#1f78b4")
             axes[1].axhline(0.0, color="gray", linestyle="--", linewidth=1)
             axes[1].axvline(args.t // 2, color="gray", linestyle="--", linewidth=1)
             axes[1].set_title("g=sign( E[theta1|H]-E[theta0|H] ) (deployable)")
             axes[1].set_xlabel("Decision Time")
 
             fig.suptitle("State-1 Policy-Local Incremental Effects: g Comparison", y=1.02)
-            plt.tight_layout()
-            plt.savefig(fig_dir / "sim_incremental_g_comparison.pdf", bbox_inches="tight")
-            plt.close()
+            save_figure(fig, "sim_incremental_g_comparison", tight=True)
 
             fig = plt.figure(figsize=(11, 8.5))
             gs = fig.add_gridspec(2, 4, hspace=0.45, wspace=0.35)
@@ -484,67 +603,100 @@ def main():
             ax2 = fig.add_subplot(gs[0, 2:4])
             ax3 = fig.add_subplot(gs[1, 1:3])
 
-            def draw_panel(ax, mean_vals, lo_vals, hi_vals, title):
-                ax.fill_between(time, lo_vals, hi_vals, alpha=0.25)
-                ax.plot(time, mean_vals, linewidth=2)
+            def draw_panel(ax, mean_vals, lo_vals, hi_vals, title, color):
+                ax.fill_between(time, lo_vals, hi_vals, alpha=0.22, color=color)
+                ax.plot(time, mean_vals, linewidth=2, color=color)
                 ax.axhline(0.0, color="gray", linestyle="--", linewidth=1)
                 ax.axvline(args.t // 2, color="gray", linestyle="--", linewidth=1)
                 ax.set_title(title)
                 ax.set_xlabel("Decision Time")
                 ax.set_ylabel("State-1 policy-local effect")
 
-            draw_panel(ax1, mean_inc_s1, lo_inc_s1, hi_inc_s1, "g=1 (global upward tilt)")
+            draw_panel(ax1, mean_inc_s1, lo_inc_s1, hi_inc_s1, "g=1 (global upward tilt)", "#4daf4a")
             draw_panel(
                 ax2,
                 mean_inc_s1_deployable,
                 lo_inc_s1_deployable,
                 hi_inc_s1_deployable,
                 "g=sign(E[theta1|H]-E[theta0|H]) (deployable)",
+                "#1f78b4",
             )
-            draw_panel(ax3, mean_inc_s1_oracle, lo_inc_s1_oracle, hi_inc_s1_oracle, "g=U (oracle benchmark)")
+            draw_panel(
+                ax3,
+                mean_inc_s1_oracle,
+                lo_inc_s1_oracle,
+                hi_inc_s1_oracle,
+                "g=U (oracle benchmark)",
+                "#984ea3",
+            )
 
             fig.suptitle("State-1 Policy-Local Incremental Effects: Three g Directions", y=0.98)
-            plt.savefig(fig_dir / "sim_incremental_g_three_panel.pdf", bbox_inches="tight")
-            plt.close()
+            save_figure(fig, "sim_incremental_g_three_panel", tight=False)
 
-            fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.6), sharex=True)
+            def draw_two_panel(stem: str, *, show_bands: bool):
+                fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.6), sharex=True)
 
-            axes[0].fill_between(time, lo_traj_pos, hi_traj_pos, alpha=0.18, color="#1b9e77")
-            axes[0].fill_between(time, lo_traj_neg, hi_traj_neg, alpha=0.18, color="#d95f02")
-            axes[0].plot(time, mean_traj_pos, linewidth=2, color="#1b9e77", label="$U=+1$")
-            axes[0].plot(time, mean_traj_neg, linewidth=2, color="#d95f02", label="$U=-1$")
-            axes[0].axvline(args.t // 2, color="gray", linestyle="--", linewidth=1)
-            axes[0].set_ylim(0.05, 0.95)
-            axes[0].set_xlabel("Decision Time")
-            axes[0].set_ylabel("Treatment probability")
-            axes[0].set_title("Thompson sampling in state 1")
-            axes[0].legend(frameon=False)
+                if show_bands:
+                    axes[0].fill_between(time, lo_traj_pos, hi_traj_pos, alpha=0.18, color="#1b9e77")
+                    axes[0].fill_between(time, lo_traj_neg, hi_traj_neg, alpha=0.18, color="#d95f02")
+                axes[0].plot(time, mean_traj_pos, linewidth=2, color="#1b9e77", label="$U=+1$")
+                axes[0].plot(time, mean_traj_neg, linewidth=2, color="#d95f02", label="$U=-1$")
+                axes[0].axvline(args.t // 2, color="gray", linestyle="--", linewidth=1)
+                axes[0].set_ylim(0.05, 0.95)
+                axes[0].set_xlabel("Decision time")
+                axes[0].set_ylabel("Treatment probability")
+                axes[0].set_title("Thompson sampling in state 1")
+                axes[0].legend(frameon=False)
 
-            axes[1].fill_between(
-                time,
-                lo_inc_s1_deployable,
-                hi_inc_s1_deployable,
-                alpha=0.18,
-                color="#1f78b4",
-            )
-            axes[1].plot(
-                time,
-                mean_inc_s1_deployable,
-                linewidth=2,
-                color="#1f78b4",
-                label="Deployable direction",
-            )
-            axes[1].axhline(0.0, color="gray", linestyle="--", linewidth=1)
-            axes[1].axvline(args.t // 2, color="gray", linestyle="--", linewidth=1)
-            axes[1].set_xlabel("Decision Time")
-            axes[1].set_ylabel("Incremental effect")
-            axes[1].set_title("Time-varying incremental effect")
-            axes[1].legend(frameon=False)
+                if show_bands:
+                    axes[1].fill_between(
+                        time,
+                        lo_inc_s1_deployable,
+                        hi_inc_s1_deployable,
+                        alpha=0.18,
+                        color="#1f78b4",
+                    )
+                axes[1].plot(
+                    time,
+                    mean_inc_s1_deployable,
+                    linewidth=2,
+                    color="#1f78b4",
+                    label="Deployable direction",
+                )
+                axes[1].axhline(0.0, color="gray", linestyle="--", linewidth=1)
+                axes[1].axvline(args.t // 2, color="gray", linestyle="--", linewidth=1)
+                axes[1].set_xlabel("Decision time")
+                axes[1].set_ylabel("Incremental effect")
+                suffix = "with 95% bands" if show_bands else "without uncertainty bands"
+                axes[1].set_title(f"Time-varying incremental effect ({suffix})")
+                axes[1].legend(frameon=False)
 
-            fig.tight_layout()
-            fig.savefig(fig_dir / "sim_two_panel_policy_incremental.pdf", bbox_inches="tight")
-            fig.savefig(fig_dir / "sim_two_panel_policy_incremental.png", dpi=220, bbox_inches="tight")
-            plt.close(fig)
+                save_figure(fig, stem)
+
+            draw_two_panel("sim_two_panel_policy_incremental", show_bands=True)
+            draw_two_panel("sim_two_panel_policy_incremental_no_uncertainty", show_bands=False)
+
+            if args.talk_fig_dir is not None:
+                talk_fig_dir = Path(args.talk_fig_dir).resolve()
+                talk_fig_dir.mkdir(parents=True, exist_ok=True)
+                copied = []
+                for figure_path in sorted(fig_dir.glob("*")):
+                    if figure_path.suffix.lower() in {".pdf", ".png"}:
+                        dest = talk_fig_dir / figure_path.name
+                        shutil.copy2(figure_path, dest)
+                        copied.append(dest.name)
+                manifest = talk_fig_dir / "README.md"
+                manifest.write_text(
+                    "# Policy Simulation Figures\n\n"
+                    "Generated by `aim1_simulation_example/simulate_cee_vs_incremental.py`.\n\n"
+                    "Source output folder: "
+                    f"`{fig_dir.as_posix()}`\n\n"
+                    "## Files\n\n"
+                    + "\n".join(f"- `{name}`" for name in copied)
+                    + "\n",
+                    encoding="utf-8",
+                )
+                print(f"Copied {len(copied)} talk figure files to {talk_fig_dir}")
 
     # Figure 1b data for ggplot2 overlay (person-level vs run-level aggregate CEE in state 1)
     person_rows = []

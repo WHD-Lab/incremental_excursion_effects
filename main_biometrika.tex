@@ -46,7 +46,7 @@
 \maketitle
 
 \begin{abstract}
-% To be written after Sections 2--6 are stabilized.
+Micro-randomized trials are designed to assess time-varying treatment effects for just-in-time adaptive interventions, but standard causal excursion effects primarily target proximal outcomes following a single decision time. Many scientific questions instead concern distal or cumulative outcomes that depend on the entire future treatment path. We propose a future-path incremental excursion effect, defined as the local derivative of expected downstream utility under an infinitesimal log-odds tilt of future treatment probabilities from a given decision time onward. The estimand remains anchored to the observed randomized policy while avoiding unstable products of long-horizon inverse-probability weights. We derive likelihood-ratio, score, outcome-regression, and recursive continuation-value representations, yielding direct and augmented estimators for marginal and moderated effects. We also connect linear policy directions to centered least squares and natural-gradient policy improvement, and develop a pessimistic lower-confidence-bound rule for recommending conservative local policy updates. Large-sample theory establishes asymptotic normality for the proposed estimators. Simulations illustrate that the estimand captures future-path policy-relevant heterogeneity that may be invisible to proximal excursion effects, that recursive augmentation can substantially improve precision, and that the pessimistic update rule can trade off local value improvement against statistical uncertainty.
 \end{abstract}
 
 \begin{keywords}
@@ -184,7 +184,7 @@ Theorem~\ref{thm:score} below will show that the directional derivative and the 
 
 We next derive three equivalent observed-data representations of the future-path derivative: a likelihood-ratio representation, a score representation, and an outcome-regression representation. These forms will be used in the interpretation of the estimand and in the recursive estimation strategy developed below.
 
-For the likelihood-ratio representation, we need to define the future-path likelihood ratio as
+For the likelihood-ratio representation, we define the future-path likelihood ratio as
 \[
 W_{t:T}^g(\varepsilon)
 =
@@ -203,7 +203,8 @@ Under Assumption~\ref{ass:core}, for each $\varepsilon$,
 \E\!\left\{ U_t W_{t:T}^g(\varepsilon) \right\}.
 \]
 If differentiation under the expectation is justified at $\varepsilon=0$, then
-\[
+\begin{equation}
+\label{eq:theta-t-g-main}
 \theta_t^g
 =
 \E\!\left[
@@ -211,7 +212,7 @@ U_t
 \sum_{u=t}^{T}
 g_u(H_u)\{A_u - p_u(H_u)\}
 \right].
-\]
+\end{equation}
 \end{theorem}
 
 A corollary of Theorem~\ref{thm:score} is that the same differentiation argument applied one coordinate at a time gives the following decomposition.
@@ -230,7 +231,7 @@ where each coordinate-specific derivative admits a one-step score representation
 
 The key technical advantage over distal excursion-effect formulations based on deterministic regime contrasts is that the derivative yields a \emph{sum} of centered actions rather than a \emph{product} of inverse-probability weights. This allows us to assess effects over longer time-horizons where the distal excursion effect would otherwise become unstable.
 
-We next establish an equivalent outcome-regression representation that shows that each future decision time contributes a local treatment contrast in the utility $U_t$ weighted by the overlap factor $p_u(H_u)\{1-p_u(H_u)\}$ and the direction $g_u(H_u)$. We then refine this representation by separating the realized prefix of the outcome from the post-$u$ tail, which leads to a recursive continuation-value representation.
+We next establish an equivalent outcome-regression representation that shows that each future decision time contributes a local treatment contrast in the utility $U_t$ weighted by the overlap factor $p_u(H_u)\{1-p_u(H_u)\}$ and the direction $g_u(H_u)$. We then refine this representation and build a recursive continuation-value representation that is useful for estimation.
 
 \begin{proposition}[Outcome-regression representation]
 \label{prop:or}
@@ -262,8 +263,8 @@ In standard excursion-effect analyses, the estimand is expressed through a local
 \subsection{Prefix-tail decomposition}
 \label{sec:recursive}
 
-The outcome-regression representation may not be useful in practice because it conditions on the full long-horizon utility. A more convenient formulation separates the part of the utility realized prior to a given decision time from the remaining post-decision tail. This yields a Bellman-style recursion that will also be the basis for estimation.
-We focus on the case where the utility is a weighted average of future proximal outcomes, as in the canonical long-term average proximal outcome. For general utilities, the recursion can be derived by replacing the utility with a working regression and then fitting the continuation regressions backwards in time; see Appendix~\ref{app:distal} for the purely distal-endpoint case and its associated estimator construction.
+The outcome-regression representation may not be useful in practice because it conditions on the full long-horizon utility. A more convenient formulation separates the part of the utility realized prior to a given decision time from the remaining post-decision tail. This yields a Bellman-style recursion.
+In this section, we focus on the case where the utility is a weighted average of future proximal outcomes. For general utilities, the recursion can be derived by replacing the utility with a working regression and then fitting the continuation regressions backwards in time; see Appendix~\ref{app:distal} for the purely distal-endpoint case and its associated estimator construction.
 
 Fix $t$ and $u\in\{t,\ldots,T\}$. Define the realized prefix $R_{t,u-1} := \sum_{v=t}^{u-1}c_{t,v}Y_{v+1}$,
 with the convention $R_{t,t-1}=0$, and define the tail utility $U_{t,u}^{\mathrm{tail}} := \sum_{v=u}^{T}c_{t,v}Y_{v+1}$. Then $U_t = R_{t,u-1}+U_{t,u}^{\mathrm{tail}}$. Because $R_{t,u-1}$ is $H_u$-measurable, 
@@ -402,7 +403,7 @@ Hence the normalized derivative is a directional future-path extension of ratio-
 When the horizon reduces to one decision time and the utility reduces to the immediate outcome, the normalized derivative recovers the corresponding one-time-point binary-treatment contrast.
 \end{proposition}
 
-Beyond the connection to conditional covariances, the future-path derivative also has a natural interpretation as a weighted average of downstream treatment contrasts.  Specifically, Theorem~\ref{thm:overlap} below shows that the future-path derivative can be written as a weighted average of downstream treatment contrasts, where the weights are proportional to the overlap factor $p_u(H_u)\{1-p_u(H_u)\}$ and the direction function $g_u(H_u)$.  
+Beyond the connection to conditional covariances, the future-path derivative also has a natural interpretation as a weighted average of downstream treatment contrasts.  Specifically, Theorem~\ref{thm:overlap} below shows that the future-path derivative can be written as a weighted average of downstream treatment contrasts, where the weights are proportional to the overlap weight $p_u(H_u)\{1-p_u(H_u)\}$ and the direction function $g_u(H_u)$.  
 
 \begin{theorem}[Tilted overlap-weighted representation]
 \label{thm:overlap}
@@ -429,10 +430,7 @@ Then the normalized future-path derivative can be written as
 \omega_{t,u}^g(H_u)\{m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\}
 \right].
 \]
-In particular, the weights are proportional to
-\[
-g_u(H_u) p_u(H_u)\{1-p_u(H_u)\},
-\]
+In particular, the weights are proportional to $g_u(H_u) p_u(H_u)\{1-p_u(H_u)\}$,
 so the estimand is a tilted overlap-weighted average of downstream treatment contrasts across future decision times.
 \end{theorem}
 
@@ -440,20 +438,29 @@ Thus, the parameter emphasizes histories and decision times with genuine local t
 
 \subsection{Linear policy directions, centered least squares, and fixed-direction moderation}
 
-The choice of the perturbation direction $g$ plays two distinct roles. First, one may fix $g$ in advance and study how the corresponding scalar derivative varies with a moderator. This has been the primary focus of the paper up to this section. Second, one may place a model on $g$ itself and try to learn optimal, local policy-gradient directions. In this paper, we only consider a linear class of future-path log-odds perturbations
+The choice of the perturbation direction $g$ plays two distinct roles. First, one may fix $g$ in advance and study how the corresponding scalar derivative varies with a moderator. This has been the primary focus of the paper up to this section. Second, one may place a low-dimensional model on $g$ itself and use the derivative to learn cautious local policy-improvement directions. We consider the linear class
 \[
-g_{t,u,v}(H_u)=f_{t,u}(H_u)^\top v,
+g_{t,u,\eta}(H_u)=f_{t,u}(H_u)^\top \eta,
 \qquad u=t,\ldots,T,
 \]
-where $v\in\mathbb{R}^d$ indexes allowable local changes to the future treatment policy. The future-path derivative in direction $v$ is
+where $f_{t,u}(H_u)\in\mathbb{R}^d$ is a vector of policy features and $\eta\in\mathbb{R}^d$ indexes an allowable future-path log-odds perturbation. Equivalently, for a finite update $\eta$ one may view the locally tilted policy as
 \[
-\psi_t(v)
+q_{t,u,\eta}(1\given H_u)
+:=
+\expit\!\left\{
+\logit p_u(H_u)+f_{t,u}(H_u)^\top\eta
+\right\},
+\qquad u=t,\ldots,T.
+\]
+The future-path derivative in direction $\eta$ is
+\[
+\psi_t(\eta)
 =
 \left.
 \frac{d}{d\varepsilon}\E_\varepsilon(U_t)
 \right|_{\varepsilon=0}
 =
-v^\top \Gamma_t,
+\eta^\top \Gamma_t,
 \]
 where
 \[
@@ -463,26 +470,12 @@ where
 \E\!\left[
 f_{t,u}(H_u)
 p_u(H_u)\{1-p_u(H_u)\}
-\left( m_{t,u}(H_u,1)-m_{t,u}(H_u,0) \right) 
+\left\{ m_{t,u}(H_u,1)-m_{t,u}(H_u,0) \right\}
 \right],
 \]
-We connect linear policy directions to centered least squares that is central in effect moderation~\cite{boruvka2018assessing,qian2021estimating}. 
-A centered least-squares equation based on the effect moderation analyses is given by
-\[
-\mathbb{P}_n \!\left[
-\left\{
-U_t-\sum_{u=t} f_{t,u} (H_u)^\top \alpha + \sum_{u=t}^T (A_u - p_u (H_u)) f_{t,u}(H_u)^\top\beta \right\}
-\right]=0.
-\]
-% Using $\E(R_u\given H_u)=0$ and the martingale property of the treatment residuals, the cross-time design terms vanish for distinct decision times, while
+Thus $\Gamma_t$ is the local gradient of the value of the future treatment path, evaluated at the randomized policy, within the chosen log-odds policy-feature class.
 
-% \[
-% \E(R_u^2\given H_u)=p_u(H_u)\{1-p_u(H_u)\}.
-% \]
-% Consequently, the population coefficient satisfies
-The solution~$(\hat \alpha, \hat \beta)$ will converge to population parameters~$(\alpha^\star, \beta^\star)$.  Importantly, the population parameter $\beta^\star$ will satisfy
-$\beta_t^\star= M_t^{-1}\Gamma_t$,
-where
+We connect this gradient to centered least squares, which is central in effect moderation~\citep{boruvka2018assessing,qian2021estimating}. Let
 \[
 M_t
 =
@@ -492,7 +485,31 @@ p_u(H_u)\{1-p_u(H_u)\}
 f_{t,u}(H_u)f_{t,u}(H_u)^\top
 \right].
 \]
-This provides a natural interpretation of the unweighted centered least-squares coefficient as the natural-gradient direction under the local randomized-design metric $\|v\|_{M_t}^2=v^\top M_t v$. Thus $\hat \beta_t$ answers a policy-gradient question around which linear combination of the features defines the local direction in which future treatment probabilities should be increased to improve $U_t$ given the linear policy class defined by the feature set $f_{t,u}(H_u)$. 
+The corresponding population centered least-squares coefficient is $\beta^\star=M_t^{-1}\Gamma_t$, when $M_t$ is nonsingular. This gives a natural-gradient interpretation: $M_t$ is the local randomized-design metric, and $\beta^\star$ is the steepest local value-improvement direction under the norm $\|\eta\|_{M_t}^2=\eta^\top M_t\eta$.
+
+This metric also has a policy-distance interpretation. For small $\eta$,
+\[
+\sum_{u=t}^{T}
+\E\!\left[
+\mathrm{KL}\{q_{t,u,\eta}(\cdot\given H_u),p_u(\cdot\given H_u)\}
+\right]
+=
+\frac{1}{2}\eta^\top M_t\eta+o(\|\eta\|^2).
+\]
+Hence the trust region $\mathcal E_{t,c}=\{\eta:\eta^\top M_t\eta\le c\}$ is an approximate average-KL neighborhood of the observed randomized policy from time $t$ onward. The population local policy-improvement problem
+\[
+\eta_{t,c}^\star
+:=
+\arg\max_{\eta^\top M_t\eta\le c}\eta^\top\Gamma_t
+\]
+has the closed-form solution
+\[
+\eta_{t,c}^\star
+=
+\sqrt{\frac{c}{\Gamma_t^\top M_t^{-1}\Gamma_t}}\,
+M_t^{-1}\Gamma_t
+\]
+when $\Gamma_t\ne 0$. Thus the centered least-squares direction is the natural-gradient direction, while $c$ controls how far the updated stochastic policy is allowed to move from the original randomized policy. Section~\ref{sec:pessimistic-policy} develops an estimator and a pessimistic lower-confidence-bound rule for recommending such updates only when the data provide evidence of local improvement.
 
 % \subsection{Moderated versions}
 
@@ -505,42 +522,23 @@ This provides a natural interpretation of the unweighted centered least-squares 
 \label{sec:estimation}
 
 We first consider estimation of the marginal parameter $\theta_t^g$. By Theorem~\ref{thm:score},
-\[
-\theta_t^g
-=
-\E\!\left[
-U_t\sum_{u=t}^{T}g_u(H_u)\{A_u-p_u(H_u)\}
-\right].
-\]
-Moderated targets can be handled either by stratification or smoothing in $S_t$, or by projecting onto a working model of the form
-\[
-\theta_t^g(S_t)\approx f_t(S_t)^\top\beta,
-\]
+the target parameter~$\theta_t^g$ can be interpreted as the expected value of the utility at time $t$ weighted by the centered sum of future-path scores as represented in~\eqref{eq:theta-t-g-main}.
+Moderated targets can be handled either by stratification or smoothing in $S_t$, or by projecting onto a working model of the form $\theta_t^g(S_t)\approx f_t(S_t)^\top\beta$,
 where $f_t(S_t)$ is a chosen feature vector. We describe the estimators for the marginal parameter first and then note how the same pseudo-outcomes enter a projection step for moderation analysis.
 
 \subsection{Direct score estimation}
+We start by building a direct score estimator of $\theta_t^g$ that only uses the known treatment probabilities and the observed utility, with no nuisance regression required.
 
 \begin{proposition}[Unbiased score estimator in a micro-randomized trial]
 \label{prop:direct}
-Define
-\[
-G_t^g=\sum_{u=t}^{T}g_u(H_u)\{A_u-p_u(H_u)\}.
-\]
-Then a direct estimator of $\theta_t^g$ is the empirical average
-\[
-\widehat\psi_{t,\mathrm{dir}}^g
-=
-\frac{1}{n}\sum_{i=1}^{n}U_{it}G_{it}^g.
-\]
-Under the micro-randomized trial design,
-\[
-\E(\widehat\psi_{t,\mathrm{dir}}^g)=\theta_t^g.
-\]
+Define $G_t^g=\sum_{u=t}^{T}g_u(H_u)\{A_u-p_u(H_u)\}$. Then a direct estimator of $\theta_t^g$ is the empirical average $\widehat\psi_{t,\mathrm{dir}}^g = \frac{1}{n}\sum_{i=1}^{n}U_{it}G_{it}^g$. Under the micro-randomized trial design, $\E(\widehat\psi_{t,\mathrm{dir}}^g)=\theta_t^g$.
 \end{proposition}
 
-The direct estimator uses only the known treatment probabilities and the observed utility, with no nuisance regression required. Its main limitation is variance: when $U_t$ is highly variable, directly multiplying it by the centered future-path score can lead to noisy estimation.
+The main limitation of the above estimator is variance. When $U_t$ is highly variable, directly multiplying it by the centered future-path score can lead to noisy estimation. We next build an augmented estimator that uses a working regression to remove a substantial amount of predictable variation from the long-horizon utility.
 
 \subsection{Augmented estimation}
+
+In this section, we leverage the recursive continuation-value representation of the tail utility to build an augmented estimator that uses a working regression to remove a substantial amount of predictable variation from the long-horizon utility.
 
 \begin{theorem}[Augmented estimating equation]
 \label{thm:augmented}
@@ -568,18 +566,19 @@ Then, for any collection of working regressions with finite expectation,
 \E\{\phi_t^{g,\mathrm{full}}(O;m)\}=\theta_t^g.
 \]
 Accordingly, an augmented estimator is
-\[
+\begin{equation}
 \widehat\psi_{t,\mathrm{aug}}^g
 =
 \frac{1}{n}\sum_{i=1}^{n}\phi_{it}^{g,\mathrm{full}}(O_i;\widehat m).
-\]
+\label{eq:aug-estimator}
+\end{equation}
 \end{theorem}
 
-The augmentation is unbiased for \emph{any} working regression. In the micro-randomized trial setting with known assignment probabilities, it is therefore best viewed as a variance-reduction device rather than as a classical doubly robust correction for confounding. When the working regressions are well chosen, they remove a substantial amount of predictable variation from the long-horizon utility.
+The augmentation is unbiased for \emph{any} working regression. In the micro-randomized trial setting with known assignment probabilities, \eqref{eq:aug-estimator} is best viewed as a variance-reduction device rather than as a doubly robust correction for confounding. Well chosen working regressions remove a substantial amount of predictable variation from the long-horizon utility.
 
 \begin{corollary}[Tail-regression form]
 \label{cor:tail}
-Suppose $m_{t,u}(H_u,a)=R_{t,u-1}+Q_{t,u}(H_u,a)$, where $R_{t,u-1}$ is the realized prefix from Subsection~\ref{sec:recursive}. Then
+Suppose $m_{t,u}(H_u,a)=R_{t,u-1}+Q_{t,u}(H_u,a)$, where $R_{t,u-1}$ is the realized prefix from Section~\ref{sec:recursive}. Then
 \[
 \phi_{t,u}^{\mathrm{full}}(O;m_{t,u})
 =
@@ -605,38 +604,29 @@ Consequently,
 for any measurable working tail regressions $Q_{t,u}$ with finite expectation.
 \end{corollary}
 
-The tail form is more natural computationally because it replaces direct modeling of the full long-horizon utility by a sequence of continuation regressions. This is the principal statistical benefit of the recursion in Subsection~\ref{sec:recursive}.
+The tail form is more natural computationally because it replaces direct modeling of the full long-horizon utility by a sequence of continuation regressions. This is the primary benefit of the recursion in Section~\ref{sec:recursive}.
 
 \begin{remark}[Purely distal outcomes]
 \label{rem:distal-tail}
-When the utility is a purely distal outcome, such as $U_t=Y_{T+1}$, the additive prefix-tail decomposition from Subsection~\ref{sec:recursive} is no longer literal because there is no nontrivial realized prefix to remove. The same continuation-value logic still applies, however. In that setting one may define $V_{t,T+1}(H_{T+1}) := U_t$ and then recurse backward by
-\[
+When the utility is a distal outcome such as $U_t=Y_{T+1}$ the additive prefix-tail decomposition from Section~\ref{sec:recursive} cannot be used; however, the same approach is valid with minor changes. Specifically, one may define $V_{t,T+1}(H_{T+1}) := U_t$ and then
+\begin{align*}
 Q_{t,u}(H_u,a)
-=
-\E\!\left\{V_{t,u+1}(H_{u+1})\given H_u,A_u=a\right\},
-\qquad
+&= \E\!\left\{V_{t,u+1}(H_{u+1})\given H_u,A_u=a\right\}, \\
 V_{t,u}(H_u)
-=
-p_u(H_u)Q_{t,u}(H_u,1)+\{1-p_u(H_u)\}Q_{t,u}(H_u,0).
-\]
-By iterated expectation, $Q_{t,u}(H_u,a)=\E(U_t\given H_u,A_u=a)=m_{t,u}(H_u,a)$, so the outcome-regression representation, the direct score estimator, and the augmented estimator all continue to hold with the same local contrast $Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0)$. Thus the recursion should be interpreted more generally as a backward sequence of continuation regressions, of which the additive tail-utility construction is a particularly convenient special case. Appendix~\ref{app:distal} records the details.
+&= p_u(H_u)Q_{t,u}(H_u,1)+\{1-p_u(H_u)\}Q_{t,u}(H_u,0).
+\end{align*}
+By iterated expectation, $Q_{t,u}(H_u,a)=\E(U_t\given H_u,A_u=a)=m_{t,u}(H_u,a)$, so the outcome-regression representation, the direct score estimator, and the augmented estimator all continue to hold with the same local contrast $Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0)$. Thus the recursion should be interpreted more generally as a backward sequence of continuation regressions, of which the additive tail-utility construction is a particularly convenient special case. See Appendix~\ref{app:distal} for further details.
 \end{remark}
 
 \subsection{Recursive nuisance estimation}
 
+Here, we focus on the additive outcome setting~$U_t = \sum_{v=t}^T c_{t,v} Y_{v+1}$ and establish a backward fitting procedure.
+
 \begin{proposition}[Backward fitting of continuation regressions]
 \label{prop:backward}
 For each fixed starting time $t$, the working tail regressions can be estimated backwards in $u$ as follows.
-
-Set
-\[
-\widehat V_{t,T+1}(H_{T+1})=0.
-\]
-For $u=T,T-1,\ldots,t$, form the pseudo-response
-\[
-Z_{t,u}=c_{t,u}Y_{u+1}+\widehat V_{t,u+1}(H_{u+1}),
-\]
-fit a regression of $Z_{t,u}$ on $(H_u,A_u)$ to obtain $\widehat Q_{t,u}(h,a)$, and then update
+First, set $\widehat V_{t,T+1}(H_{T+1})=0$. For $u=T,T-1,\ldots,t$, form the pseudo-response $Z_{t,u}=c_{t,u}Y_{u+1}+\widehat V_{t,u+1}(H_{u+1})$ and then
+fit a regression of $Z_{t,u}$ on $(H_u,A_u)$ to obtain $\widehat Q_{t,u}(h,a)$.  Then update
 \[
 \widehat V_{t,u}(h)
 =
@@ -654,12 +644,13 @@ The resulting estimates are plugged into \eqref{eq:aug-score-tail-main} to const
 =
 \frac{1}{n}\sum_{i=1}^{n}\widehat\phi_{it}^{g,\mathrm{tail}}.
 \]
-If the scientific target is a projection onto a moderation model, one replaces $U_{it}G_{it}^g$ in the projection equation by $\widehat\phi_{it}^{g,\mathrm{tail}}$.
 \end{proposition}
 
 In practice, the regressions for $\widehat Q_{t,u}$ may be fit either separately within treatment groups or jointly as functions of $(H_u,A_u)$ and then evaluated at $a=0$ and $a=1$. The recursion does not eliminate the challenge of prediction from rich histories, but it converts a difficult long-horizon regression problem into a sequence of one-step-ahead regressions.
 
 \subsection{Large-sample theory}
+
+We next establish large-sample theory for both the direct and augmented estimators.
 
 \begin{theorem}[Asymptotic linearity and normality]
 \label{thm:asym}
@@ -671,11 +662,8 @@ Assume the observations are independent across individuals and the relevant seco
 \left\{U_{it}G_{it}^g-\theta_t^g\right\}
 +o_p(1),
 \]
-and is therefore asymptotically normal with variance
-\[
-\Var\!\left\{U_tG_t^g\right\}.
-\]
-If, in addition, the working regressions are estimated either in finite-dimensional regular models or by cross-fitted flexible procedures for which the estimated pseudo-outcomes satisfy an $L_2$-stable asymptotically linear expansion, then
+and is therefore asymptotically normal with variance $\Var\!\left\{U_tG_t^g\right\}$.
+If, in addition, the working regressions are estimated either in finite-dimensional regular models or by cross-fitting, then
 \[
 \sqrt{n}\left(\widehat\psi_{t,\mathrm{aug}}^g-\theta_t^g\right)
 =
@@ -691,23 +679,152 @@ N\!\left(0,\Var\!\left\{\phi_t^{g,\mathrm{tail}}(O;Q_t^\ast)\right\}\right).
 \]
 \end{theorem}
 
-\begin{remark}
-Depending on presentation, the final paper may separate results for fixed horizon, increasing horizon, and cross-fitted nuisance estimators. It may also be useful to state a projection-version asymptotic result for $\widehat\beta$, obtained by replacing the raw score or augmented pseudo-outcome with the estimating equation
+\subsection{Pessimistic natural-gradient policy improvement}
+\label{sec:pessimistic-policy}
+
+We now return to the linear policy class from Section~\ref{sec:weighted}. For fixed starting time $t$, let $F_{t,u}=f_{t,u}(H_u)$ and define the vector tail pseudo-outcome
+\begin{align}
+\Phi_t^\Gamma(O;Q)
+&:=
+\sum_{u=t}^{T}
+F_{t,u}\{A_u-p_u(H_u)\}
+\{U_{t,u}^{\mathrm{tail}}-Q_{t,u}(H_u,A_u)\} \nonumber\\
+&\quad+
+\sum_{u=t}^{T}
+F_{t,u}p_u(H_u)\{1-p_u(H_u)\}
+\{Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0)\}.
+\label{eq:gamma-pseudo}
+\end{align}
+This is simply the augmented tail pseudo-outcome \eqref{eq:aug-score-tail-main} stacked over the coordinates of the policy-feature vector. By Corollary~\ref{cor:tail}, $\E\{\Phi_t^\Gamma(O;Q)\}=\Gamma_t$ for any fixed working tail regressions with finite expectation. We estimate
 \[
-\frac{1}{n}\sum_{i=1}^{n}
-f_t(S_{it})
-\left\{\widehat\phi_{it}^{g,\mathrm{tail}}-f_t(S_{it})^\top\beta\right\}
-=
-0.
+\widehat\Gamma_t
+:=
+\frac{1}{n}\sum_{i=1}^{n}\widehat\Phi_{it}^\Gamma,
+\qquad
+\widehat\Sigma_t
+:=
+\frac{1}{n-1}\sum_{i=1}^{n}
+(\widehat\Phi_{it}^\Gamma-\widehat\Gamma_t)
+(\widehat\Phi_{it}^\Gamma-\widehat\Gamma_t)^\top,
 \]
-\end{remark}
+and
+\[
+\widehat M_t
+:=
+\frac{1}{n}\sum_{i=1}^{n}\sum_{u=t}^{T}
+p_u(H_{iu})\{1-p_u(H_{iu})\}
+f_{t,u}(H_{iu})f_{t,u}(H_{iu})^\top .
+\]
+The non-pessimistic plug-in natural-gradient update in the trust region
+$\widehat{\mathcal E}_{t,c}=\{\eta:\eta^\top\widehat M_t\eta\le c\}$ is
+\[
+\widehat\eta_{t,c}^{\mathrm{plug}}
+=
+\sqrt{
+\frac{c}{\widehat\Gamma_t^\top\widehat M_t^{-1}\widehat\Gamma_t}
+}
+\widehat M_t^{-1}\widehat\Gamma_t,
+\]
+when $\widehat\Gamma_t\ne 0$.
+
+The plug-in update can be unstable when some gradient components are imprecisely estimated. To obtain a cautious policy-improvement rule, let
+\[
+\widehat{\mathcal C}_{t,1-\alpha}
+:=
+\left\{
+\gamma\in\mathbb{R}^d:
+n(\gamma-\widehat\Gamma_t)^\top
+\widehat\Sigma_t^{-1}
+(\gamma-\widehat\Gamma_t)
+\le
+\chi^2_{d,1-\alpha}
+\right\}
+\]
+be the asymptotic $(1-\alpha)$ confidence ellipsoid for $\Gamma_t$. For a candidate update $\eta$, define the pessimistic lower confidence bound for linearized improvement by
+\[
+\operatorname{LCB}_{t,\mathrm{lin}}(\eta)
+:=
+\inf_{\gamma\in\widehat{\mathcal C}_{t,1-\alpha}}\eta^\top\gamma
+=
+\eta^\top\widehat\Gamma_t
+-
+\sqrt{\frac{\chi^2_{d,1-\alpha}}{n}\eta^\top\widehat\Sigma_t\eta}.
+\]
+The pessimistic natural-gradient update is
+\[
+\widehat\eta_{t,c}^{\mathrm{pess}}
+:=
+\arg\max_{\eta\in\widehat{\mathcal E}_{t,c}}
+\operatorname{LCB}_{t,\mathrm{lin}}(\eta),
+\]
+and the policy update is recommended only when
+\[
+\operatorname{LCB}_{t,\mathrm{lin}}(\widehat\eta_{t,c}^{\mathrm{pess}})>0.
+\]
+When the update is recommended, the revised stochastic policy is
+\[
+\widehat q_{t,u}(1\given H_u)
+=
+\expit\!\left\{
+\logit p_u(H_u)+f_{t,u}(H_u)^\top\widehat\eta_{t,c}^{\mathrm{pess}}
+\right\},
+\qquad u=t,\ldots,T,
+\]
+possibly with prespecified clipping to preserve exploration and operational safety.
+
+\begin{theorem}[High-confidence local policy improvement]
+\label{thm:pessimistic-policy}
+Assume $\widehat\Gamma_t$ is asymptotically linear with influence function $\Phi_t^\Gamma(O;Q_t^\ast)-\Gamma_t$, $\widehat\Sigma_t\overset{p}{\to}\Sigma_t$ with $\Sigma_t$ positive definite, and $\widehat M_t\overset{p}{\to}M_t$ with $M_t$ positive definite. If the confidence ellipsoid above has asymptotic coverage $1-\alpha$, then with probability approaching at least $1-\alpha$,
+\[
+\eta^\top\Gamma_t
+\ge
+\operatorname{LCB}_{t,\mathrm{lin}}(\eta)
+\qquad\text{for all }\eta\in\mathbb{R}^d.
+\]
+Consequently, if
+$\operatorname{LCB}_{t,\mathrm{lin}}(\widehat\eta_{t,c}^{\mathrm{pess}})>0$,
+then
+\[
+(\widehat\eta_{t,c}^{\mathrm{pess}})^\top\Gamma_t>0
+\]
+with probability approaching at least $1-\alpha$.
+
+If, in addition, the value map obeys the local curvature bound
+\[
+V_t(\eta)-V_t(0)
+\ge
+\eta^\top\Gamma_t-\frac{L}{2}\eta^\top M_t\eta
+\]
+over the trust region, then the curvature-adjusted lower bound
+\[
+\operatorname{LCB}_{t,\mathrm{val}}(\eta)
+:=
+\operatorname{LCB}_{t,\mathrm{lin}}(\eta)
+-
+\frac{L}{2}\eta^\top\widehat M_t\eta
+\]
+is asymptotically conservative for finite policy-value improvement. Thus a positive curvature-adjusted lower bound gives a high-confidence sufficient condition for $V_t(\eta)>V_t(0)$.
+\end{theorem}
+
+The trust-region radius $c$ is a policy-change budget rather than a purely statistical tuning parameter. In applications it should be prespecified or varied over a small sensitivity grid and reported together with the induced probability changes $|\widehat q_{t,u}(1\given H_{iu})-p_u(H_{iu})|$, the approximate KL budget $\widehat\eta^\top\widehat M_t\widehat\eta/2$, and the fraction of decision points affected by clipping.
+
+% \begin{remark}
+% Depending on presentation, the final paper may separate results for fixed horizon, increasing horizon, and cross-fitted nuisance estimators. It may also be useful to state a projection-version asymptotic result for $\widehat\beta$, obtained by replacing the raw score or augmented pseudo-outcome with the estimating equation
+% \[
+% \frac{1}{n}\sum_{i=1}^{n}
+% f_t(S_{it})
+% \left\{\widehat\phi_{it}^{g,\mathrm{tail}}-f_t(S_{it})^\top\beta\right\}
+% =
+% 0.
+% \]
+% \end{remark}
 
 \section{Simulation Study}
 \label{sec:sim}
 
 \subsection{A motivating personalized-policy example}
 
-We begin with a simple personalized-policy example based on the code in `aim1\_simulation\_example/`. This first experiment is not intended as a formal estimator comparison. Its role is instead conceptual: it illustrates the distinction between moderated causal excursion effects estimated under a micro-randomized trial and future-path incremental effects defined relative to a personalized deployment policy. The example isolates the setting that motivates the proposed estimand. Treatment effects are heterogeneous in a manner that matters for individualized decision making, yet that heterogeneity can be largely invisible to a marginal proximal excursion effect.
+We begin with a simple personalized-policy example. This first experiment is not intended as a formal estimator comparison. Its role is instead conceptual: it illustrates the distinction between moderated causal excursion effects estimated under a micro-randomized trial and future-path incremental effects defined relative to a personalized deployment policy. The example isolates the setting that motivates the proposed estimand. Treatment effects are heterogeneous in a manner that matters for individualized decision making, yet that heterogeneity can be largely invisible to a marginal proximal excursion effect.
 
 \noindent\textit{Setup.}
 
@@ -715,7 +832,7 @@ We consider a stylized binary-outcome setting with $n=300$ individuals and $T=10
 
 The simulation proceeds in two phases. In the first phase, data are generated under a micro-randomized trial with $A_{it}\sim \text{Bernoulli}(0.5)$ independently across decision times given the state. These data are used to compute empirical state-specific causal excursion effects. In the second phase, treatment is delivered under an individualized Thompson sampling policy, with separate Beta-Bernoulli posteriors maintained for each individual, state, and action. The treatment probability at each decision time is clipped to $[0.1,0.9]$ to preserve exploration. We compare the Thompson sampling policy with a reference policy that treats with probability $0.5$ and with an oracle policy that treats if and only if the true treatment effect is positive.
 
-For each Monte Carlo replicate, the code records four summaries. First, it computes empirical state-specific proximal causal excursion effects under the micro-randomized trial. Second, it computes state-specific incremental effects under the Thompson sampling policy, which in this stylized one-step setting reduce to averages of $p_{it}(1-p_{it})\tau(H_{it})$ over the deployment history. Third, it reports policy-value differences relative to the $0.5$ reference policy. Fourth, it records how the Thompson sampling probabilities evolve in state~1 for individuals with $U_i=+1$ and $U_i=-1$. The last summary is useful for visualizing whether the deployment policy learns to separate the two latent subgroups.
+For each Monte Carlo replicate, we summarize four quantities. First, we compute empirical state-specific proximal causal excursion effects under the micro-randomized trial. Second, we compute state-specific incremental effects under the Thompson sampling policy, which in this stylized one-step setting reduce to averages of $p_{it}(1-p_{it})\tau(H_{it})$ over the deployment history. Third, we report policy-value differences relative to the $0.5$ reference policy. Fourth, we summarize how the Thompson sampling probabilities evolve in state~1 for individuals with $U_i=+1$ and $U_i=-1$. The last summary is useful for visualizing whether the deployment policy learns to separate the two latent subgroups.
 
 \noindent\textit{Results.}
 
@@ -730,7 +847,7 @@ Taken together, these results suggest that marginal proximal excursion effects a
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{aim1_simulation_example/paper_run/figures/sim_two_panel_policy_incremental.pdf}
-\caption{Motivating personalized-policy example. The left panel shows the mean Thompson sampling probability in state~1 for individuals with $U_i=+1$ and $U_i=-1$. The right panel shows the time-varying incremental effect for the deployable direction, with pointwise $95\%$ Monte Carlo bands.}
+\caption{Motivating personalized-policy example. The left panel shows the mean Thompson sampling probability in state~1 for individuals with $U_i=+1$ and $U_i=-1$. The right panel shows the time-varying incremental effect for the deployable direction, with across-replicate variability bands given by the mean plus or minus $1.96$ Monte Carlo standard deviations.}
 \label{fig:sim-motivation}
 \end{figure}
 
@@ -760,7 +877,7 @@ We simulate trajectories for $n=300$ individuals over $T=100$ decision times und
 \[
 U_t=\sum_{v=t}^{T}c_{t,v}Y_{v+1},
 \]
-with uniform weights $c_{t,v}$, so the target is a long-run average future-path derivative. Because the state space is discrete and low dimensional, the true value of $\theta_t^g$ can be computed exactly by backward recursion. Throughout this subsection, results will be based on $1000$ Monte Carlo replicates.
+with uniform weights $c_{t,v}$, so the target is a long-run average future-path derivative. Because the state space is discrete and low dimensional, the true value of $\theta_t^g$ can be computed exactly by backward recursion. Throughout this section, results will be based on $1000$ Monte Carlo replicates.
 
 \noindent\textit{Estimators.}
 For each replicate, we computed:
@@ -808,7 +925,7 @@ This simulation addresses two questions. First, can the proposed estimand distin
 We consider two fixed directions. The first, $g^{(2)}$, points in the direction indexed by $S_{2t}$ and therefore targets a genuine omitted incremental moderator. The second, $g^{(3)}$, points in the direction indexed by $S_{3t}$ and serves as a null comparison. If the proposed method is working as intended, the estimated derivative for $g^{(2)}$ should be detectably nonzero, whereas the derivative for $g^{(3)}$ should be close to zero.
 
 \noindent\textit{Performance summaries.}
-For each target direction, we report the same finite-sample summaries as in Subsection~7.2. Table~\ref{tab:sim-moderation} complements the estimator comparison in Table~\ref{tab:sim-estimators} with a more scientific demonstration of what the parameter can reveal. For the genuine omitted moderator, the true directional effect was 0.0112, whereas for the null variable it was essentially zero. The augmented tail estimator recovered both targets accurately and was about 179 times as efficient as the direct estimator for $g^{(2)}$ and about 167 times as efficient for $g^{(3)}$.
+For each target direction, we report the same finite-sample summaries as in Section~7.2. Table~\ref{tab:sim-moderation} complements the estimator comparison in Table~\ref{tab:sim-estimators} with a more scientific demonstration of what the parameter can reveal. For the genuine omitted moderator, the true directional effect was 0.0112, whereas for the null variable it was essentially zero. The augmented tail estimator recovered both targets accurately and was about 179 times as efficient as the direct estimator for $g^{(2)}$ and about 167 times as efficient for $g^{(3)}$.
 
 \begin{table}[t]
 \centering
@@ -828,7 +945,40 @@ $g^{(3)}$ & Oracle tail regression & 0.0000 & 0.0002 & 0.0089 & 0.0089 & 0.947 &
 \end{tabular}
 \end{table}
 
-These three subsections serve different roles in the paper. Subsection~7.1 is a motivating illustration that separates the scientific content of proximal causal excursion effects from future-path incremental effects. Subsection~7.2 provides the main finite-sample estimator comparison. Subsection~7.3 shows how the proposed directional derivative can identify scientifically meaningful incremental moderation beyond the variables used by the deployment policy.
+\subsection{Pessimistic natural-gradient policy improvement}
+
+The fourth simulation evaluates the policy-improvement procedure in Section~\ref{sec:pessimistic-policy}. The goal is different from the previous estimator-comparison studies: here we ask whether the estimated natural-gradient direction leads to locally improving policy updates, and whether the pessimistic lower confidence bound appropriately abstains when sampling uncertainty is large.
+
+\noindent\textit{Design.}
+We use the baseline micro-randomized trial data-generating mechanism from Section~7.2, with $n=300$ individuals and $T=100$ decision times. The policy-feature vector contains an intercept, the current binary state, the lagged outcome, the cumulative burden summary, and scaled decision time. Thus the candidate update tilts the future treatment log-odds by $f_{t,u}(H_u)^\top\eta$. The true gradient $\Gamma_t$, metric $M_t$, oracle trust-region update, and finite policy values under tilted policies are computed by the same discrete-state recursion used to compute the target parameter in Sections~7.2 and~7.3.
+
+\noindent\textit{Methods.}
+For each Monte Carlo replicate, we estimate $\Gamma_t$ with the vector version of the oracle tail-regression pseudo-outcome in \eqref{eq:gamma-pseudo}; estimate $M_t$ by the empirical randomized-design moment; and estimate $\Sigma_t$ by the sample covariance of the vector pseudo-outcomes. We compare four rules over a prespecified grid of trust-region radii: no update, the oracle trust-region update, the plug-in natural-gradient update, and the pessimistic lower-confidence-bound update. The pessimistic update is implemented only when its lower confidence bound for linearized improvement is positive; otherwise the rule abstains and leaves the behavior policy unchanged.
+
+\noindent\textit{Performance summaries.}
+The primary summaries are the probability of recommending an update, the probability that a recommended update has positive true linearized improvement, finite policy-value gain relative to the behavior policy, the lower confidence bound, and the induced probability shifts. Table~\ref{tab:pessimistic-policy-sim} reports results from 200 Monte Carlo replicates. The value gains are small because this simulation uses the baseline data-generating mechanism from Section~7.2 and evaluates local trust-region updates, but the operating characteristics are informative. The plug-in natural-gradient rule recommends an update in every replicate and has positive true linearized improvement in 92\% of replicates. In contrast, the pessimistic rule recommends in only about 11--12\% of replicates, but every recommended update has positive true linearized improvement. The empirical coverage of the gradient confidence ellipsoid is 0.96 for all trust-region radii, close to the nominal 0.95 level.
+
+\begin{table}[t]
+\centering
+\caption{Operating characteristics of the pessimistic natural-gradient update in the baseline simulation. Value gains are multiplied by $10^4$ and 90th-percentile probability shifts are multiplied by $10^3$.}
+\label{tab:pessimistic-policy-sim}
+\begin{tabular}{c|ccc|ccc}
+\hline
+ & \multicolumn{3}{c|}{Finite value gain} & \multicolumn{3}{c}{Pessimistic LCB rule} \\
+$c$ & Oracle & Plug-in & LCB & Recommend & Positive & P90 shift \\
+\hline
+0.002 & 1.198 & 0.590 & 0.097 & 0.120 & 1.000 & 0.426 \\
+0.005 & 1.892 & 0.931 & 0.154 & 0.120 & 1.000 & 0.674 \\
+0.010 & 2.673 & 1.315 & 0.208 & 0.115 & 1.000 & 0.918 \\
+0.020 & 3.773 & 1.855 & 0.302 & 0.120 & 1.000 & 1.362 \\
+0.050 & 5.946 & 2.918 & 0.438 & 0.110 & 1.000 & 1.960 \\
+\hline
+\end{tabular}
+\end{table}
+
+These results show the intended tradeoff. The plug-in rule produces larger average gains because it always moves, but it also accepts directions that are estimated imprecisely and are not always improving. The pessimistic rule gives up many potential updates in exchange for a high-confidence recommendation set. Increasing $c$ produces larger value gains and larger changes in treatment probabilities, as expected for a trust-region radius, while the recommendation rate remains governed primarily by uncertainty about the gradient direction.
+
+These four sections serve different roles in the paper. Section~7.1 is a motivating illustration that separates the scientific content of proximal causal excursion effects from future-path incremental effects. Section~7.2 provides the main finite-sample estimator comparison. Section~7.3 shows how the proposed directional derivative can identify scientifically meaningful incremental moderation beyond the variables used by the deployment policy. Section~7.4 evaluates how the derivative can be converted into a conservative local policy-improvement rule.
 
 \section{Discussion}
 \label{sec:discussion}
@@ -1352,6 +1502,103 @@ so the summands again have mean zero. A central limit theorem therefore gives
 N\!\left(0,\Var\{\phi_t^{g,\mathrm{tail}}(O;Q_t^\ast)\}\right).
 \]
 \end{proof}
+
+\section{Proofs and Details for Section \ref{sec:pessimistic-policy}}
+\label{app:pessimistic-policy}
+
+\begin{proof}[Vector asymptotic expansion for $\widehat\Gamma_t$]
+For any fixed $\eta\in\mathbb{R}^d$, substituting $g_{t,u,\eta}(H_u)=f_{t,u}(H_u)^\top\eta$ into Corollary~\ref{cor:tail} gives
+\[
+\eta^\top \E\{\Phi_t^\Gamma(O;Q)\}
+=
+\theta_t^{g_{t,\eta}}
+=
+\eta^\top\Gamma_t.
+\]
+Since this identity holds for every $\eta$, $\E\{\Phi_t^\Gamma(O;Q)\}=\Gamma_t$. If the fitted nuisance functions are obtained in regular finite-dimensional models or by cross-fitting and satisfy the empirical mean-square stability condition used in Theorem~\ref{thm:asym}, then
+\[
+\widehat\Gamma_t-\Gamma_t
+=
+\frac{1}{n}\sum_{i=1}^{n}
+\left\{\Phi_t^\Gamma(O_i;Q_t^\ast)-\Gamma_t\right\}
++o_p(n^{-1/2}).
+\]
+The multivariate central limit theorem yields
+\[
+\sqrt n(\widehat\Gamma_t-\Gamma_t)
+\overset{d}{\longrightarrow}
+N(0,\Sigma_t),
+\qquad
+\Sigma_t=\Var\{\Phi_t^\Gamma(O;Q_t^\ast)\}.
+\]
+The sample covariance of the estimated vector pseudo-outcomes is consistent under the same stability conditions and finite fourth moments.
+\end{proof}
+
+\begin{proof}[of Theorem~\ref{thm:pessimistic-policy}]
+On the event $\{\Gamma_t\in\widehat{\mathcal C}_{t,1-\alpha}\}$, for every candidate direction $\eta$,
+\[
+\eta^\top\Gamma_t
+\ge
+\inf_{\gamma\in\widehat{\mathcal C}_{t,1-\alpha}}\eta^\top\gamma
+=
+\operatorname{LCB}_{t,\mathrm{lin}}(\eta).
+\]
+Because the same confidence set is used for all directions, the inequality holds uniformly over $\eta$. The assumed asymptotic coverage of the ellipsoid therefore implies that the uniform inequality holds with probability approaching at least $1-\alpha$. Evaluating the inequality at the data-selected maximizer $\widehat\eta_{t,c}^{\mathrm{pess}}$ proves that a positive lower confidence bound implies
+\[
+(\widehat\eta_{t,c}^{\mathrm{pess}})^\top\Gamma_t
+\ge
+\operatorname{LCB}_{t,\mathrm{lin}}(\widehat\eta_{t,c}^{\mathrm{pess}})
+>0
+\]
+with probability approaching at least $1-\alpha$.
+
+It remains to justify the closed form for the lower confidence bound. Write $r^2=\chi^2_{d,1-\alpha}/n$. The ellipsoid can be expressed as
+\[
+\gamma=\widehat\Gamma_t+\widehat\Sigma_t^{1/2}z,
+\qquad
+\|z\|_2\le r.
+\]
+Thus
+\[
+\inf_{\gamma\in\widehat{\mathcal C}_{t,1-\alpha}}\eta^\top\gamma
+=
+\eta^\top\widehat\Gamma_t
++
+\inf_{\|z\|_2\le r} z^\top\widehat\Sigma_t^{1/2}\eta
+=
+\eta^\top\widehat\Gamma_t
+-
+r\{\eta^\top\widehat\Sigma_t\eta\}^{1/2},
+\]
+which is the displayed expression.
+
+For the finite-value statement, assume the curvature bound holds over the relevant trust region. Combining it with the uniform lower bound gives, with probability approaching at least $1-\alpha$,
+\[
+V_t(\eta)-V_t(0)
+\ge
+\operatorname{LCB}_{t,\mathrm{lin}}(\eta)
+-
+\frac{L}{2}\eta^\top M_t\eta
+\]
+uniformly over the trust region. Consistency of $\widehat M_t$ makes the empirical quadratic penalty asymptotically equivalent, or conservative if an upper curvature bound larger than $L$ is used. Therefore a positive curvature-adjusted lower bound is a sufficient high-confidence condition for finite policy-value improvement.
+\end{proof}
+
+\subsection*{Choosing and Reporting the Trust-Region Radius}
+
+The radius $c$ should be treated as a prespecified policy-change budget. Since $\eta^\top M_t\eta/2$ is the second-order approximation to the average KL distance between the updated stochastic policy and the randomized behavior policy, reporting should include the empirical quantity $\widehat\eta^\top\widehat M_t\widehat\eta/2$. It should also include summaries of the induced probability shifts
+\[
+\left|
+\expit\{\logit p_u(H_{iu})+f_{t,u}(H_{iu})^\top\widehat\eta\}
+-p_u(H_{iu})
+\right|
+\]
+over individuals and decision times, such as the mean, median, 90th percentile, maximum, and the proportion of decision points affected by any prespecified clipping bounds. In simulations and applications, a small grid of radii is preferable to data-adaptive global search, because the interpretation is cautious local refinement rather than unrestricted policy optimization.
+
+\section{Code Availability}
+\label{app:code}
+
+Replication code for the simulation studies and numerical summaries will be made available at
+\verb|https://github.com/WHD-Lab/incremental_excursion_effects|.
 
 \bibliographystyle{DR_WCLS__BmkA_/biometrika}
 \bibliography{main}
