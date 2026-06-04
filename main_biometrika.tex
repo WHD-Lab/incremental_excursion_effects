@@ -956,27 +956,25 @@ We use the baseline micro-randomized trial data-generating mechanism from Sectio
 For each Monte Carlo replicate, we estimate $\Gamma_t$ with the vector version of the oracle tail-regression pseudo-outcome in \eqref{eq:gamma-pseudo}; estimate $M_t$ by the empirical randomized-design moment; and estimate $\Sigma_t$ by the sample covariance of the vector pseudo-outcomes. We compare four rules over a prespecified grid of trust-region radii: no update, the oracle trust-region update, the plug-in natural-gradient update, and the pessimistic lower-confidence-bound update. The pessimistic update is implemented only when its lower confidence bound for linearized improvement is positive; otherwise the rule abstains and leaves the behavior policy unchanged.
 
 \noindent\textit{Performance summaries.}
-The primary summaries are the probability of recommending an update, the probability that a recommended update has positive true linearized improvement, finite policy-value gain relative to the behavior policy, the lower confidence bound, and the induced probability shifts. Table~\ref{tab:pessimistic-policy-sim} reports results from 200 Monte Carlo replicates. The value gains are small because this simulation uses the baseline data-generating mechanism from Section~7.2 and evaluates local trust-region updates, but the operating characteristics are informative. The plug-in natural-gradient rule recommends an update in every replicate and has positive true linearized improvement in 92\% of replicates. In contrast, the pessimistic rule recommends in only about 11--12\% of replicates, but every recommended update has positive true linearized improvement. The empirical coverage of the gradient confidence ellipsoid is 0.96 for all trust-region radii, close to the nominal 0.95 level.
+The primary summaries are the probability of recommending an update, the probability that a recommended update has positive true linearized improvement, finite policy-value gain relative to the behavior policy, the lower confidence bound, and the induced probability shifts. Table~\ref{tab:pessimistic-policy-sim} reports results from 200 Monte Carlo replicates at the representative radius $c=0.02$. The value gains are small because this simulation uses the baseline data-generating mechanism from Section~7.2 and evaluates local trust-region updates, but the sample-size comparison is informative. When $n=300$, the plug-in natural-gradient rule works well on average and has positive true linearized improvement in 92\% of replicates. As sampling uncertainty increases, however, the plug-in rule continues to recommend an update in every replicate and accepts harmful directions more often: the positive-improvement rate falls to 79\% when $n=100$ and 68.5\% when $n=50$. The pessimistic rule is designed for this failure mode. It recommends much less often, but its recommended updates have higher conditional improvement rates across all three sample sizes.
 
 \begin{table}[t]
 \centering
-\caption{Operating characteristics of the pessimistic natural-gradient update in the baseline simulation. Value gains are multiplied by $10^4$ and 90th-percentile probability shifts are multiplied by $10^3$.}
+\caption{Operating characteristics of plug-in and pessimistic natural-gradient updates in the baseline simulation at $c=0.02$. Value gains are multiplied by $10^4$.}
 \label{tab:pessimistic-policy-sim}
 \begin{tabular}{c|ccc|ccc}
 \hline
- & \multicolumn{3}{c|}{Finite value gain} & \multicolumn{3}{c}{Pessimistic LCB rule} \\
-$c$ & Oracle & Plug-in & LCB & Recommend & Positive & P90 shift \\
+ & \multicolumn{3}{c|}{Finite value gain} & \multicolumn{3}{c}{Update behavior} \\
+$n$ & Oracle & Plug-in & LCB & Plug-in positive & LCB recommend & LCB positive if recommended \\
 \hline
-0.002 & 1.198 & 0.590 & 0.097 & 0.120 & 1.000 & 0.426 \\
-0.005 & 1.892 & 0.931 & 0.154 & 0.120 & 1.000 & 0.674 \\
-0.010 & 2.673 & 1.315 & 0.208 & 0.115 & 1.000 & 0.918 \\
-0.020 & 3.773 & 1.855 & 0.302 & 0.120 & 1.000 & 1.362 \\
-0.050 & 5.946 & 2.918 & 0.438 & 0.110 & 1.000 & 1.960 \\
+300 & 3.773 & 1.855 & 0.302 & 0.920 & 0.120 & 1.000 \\
+100 & 3.773 & 1.110 & 0.135 & 0.790 & 0.085 & 0.882 \\
+ 50 & 3.773 & 0.844 & 0.127 & 0.685 & 0.080 & 0.875 \\
 \hline
 \end{tabular}
 \end{table}
 
-These results show the intended tradeoff. The plug-in rule produces larger average gains because it always moves, but it also accepts directions that are estimated imprecisely and are not always improving. The pessimistic rule gives up many potential updates in exchange for a high-confidence recommendation set. Increasing $c$ produces larger value gains and larger changes in treatment probabilities, as expected for a trust-region radius, while the recommendation rate remains governed primarily by uncertainty about the gradient direction.
+These results show the intended tradeoff. The plug-in rule can be effective when the gradient is estimated precisely enough, but it is optimistic because it treats the estimated direction as if it were known. The pessimistic rule does not seek to maximize average movement; it seeks to screen out updates whose local improvement is not well supported by the data. Thus the relevant comparison is not whether the pessimistic rule always has the largest average gain, but whether it reduces the rate of unsupported policy changes in settings where plug-in updates become unreliable. A richer omitted-moderator setting, such as the one in Section~7.3, should provide a stronger stress test because the policy-feature vector can point toward directions whose apparent improvement is driven by sampling noise or incomplete moderation.
 
 These four sections serve different roles in the paper. Section~7.1 is a motivating illustration that separates the scientific content of proximal causal excursion effects from future-path incremental effects. Section~7.2 provides the main finite-sample estimator comparison. Section~7.3 shows how the proposed directional derivative can identify scientifically meaningful incremental moderation beyond the variables used by the deployment policy. Section~7.4 evaluates how the derivative can be converted into a conservative local policy-improvement rule.
 
