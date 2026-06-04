@@ -5,7 +5,7 @@
 - Review Sections 2 through 7 for mathematical correctness, pacing, and Biometrika voice.
 - Decide what should stay in the main text versus move to appendix if the current theory exposition is too dense.
 - Draft the Introduction after the core theory-and-simulation narrative is stable.
-- Draft the Discussion and then write the Abstract last.
+- Draft the Discussion after the Section 7.4 simulation story is stable.
 
 ## Theory
 
@@ -18,7 +18,10 @@
 
 ## Simulation / presentation
 
-- Check whether Section 7 needs one more framing pass so the three simulation subsections feel like a single coherent story rather than three separate add-ons.
+- First priority: implement the richer Section 7.3-style stress test for pessimistic natural-gradient policy improvement.
+- Use the richer stress test to show settings where plug-in natural-gradient updates fail because estimated policy directions are optimistic or incompletely moderated.
+- Revisit Table 4 after the richer stress test; the current baseline table shows the sample-size failure mode at `c=0.02`.
+- Check whether Section 7 needs one more framing pass so the four simulation subsections feel like a single coherent story rather than separate add-ons.
 - Confirm that each simulation table and figure is earning its space in the main paper.
 
 ## Repo / workflow
