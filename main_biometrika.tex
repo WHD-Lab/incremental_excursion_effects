@@ -46,7 +46,7 @@
 \maketitle
 
 \begin{abstract}
-Micro-randomized trials are designed to assess time-varying treatment effects for just-in-time adaptive interventions, but standard causal excursion effects primarily target proximal outcomes following a single decision time. Many scientific questions instead concern distal or cumulative outcomes that depend on the entire future treatment path. We propose a future-path incremental excursion effect, defined as the local derivative of expected downstream utility under an infinitesimal log-odds tilt of future treatment probabilities from a given decision time onward. The estimand remains anchored to the observed randomized policy while avoiding unstable products of long-horizon inverse-probability weights. We derive likelihood-ratio, score, outcome-regression, and recursive continuation-value representations, yielding direct and augmented estimators for marginal and moderated effects. We also connect linear policy directions to centered least squares and natural-gradient policy improvement, and develop a pessimistic lower-confidence-bound rule for recommending conservative local policy updates. Large-sample theory establishes asymptotic normality for the proposed estimators. Simulations illustrate that the estimand captures future-path policy-relevant heterogeneity that may be invisible to proximal excursion effects, that recursive augmentation can substantially improve precision, and that the pessimistic update rule can trade off local value improvement against statistical uncertainty.
+Micro-randomized trials are designed to assess time-varying treatment effects for just-in-time adaptive interventions, but standard causal excursion effects primarily target proximal outcomes following a single decision time. Many scientific questions instead concern distal or cumulative outcomes that depend on the entire future treatment path. We propose a future-path incremental excursion effect, defined as the local derivative of expected downstream utility under an infinitesimal log-odds tilt of future treatment probabilities from a given decision time onward. The estimand remains anchored to the observed randomized policy while avoiding unstable products of long-horizon inverse-probability weights. We derive likelihood-ratio, score, outcome-regression, and recursive continuation-value representations, yielding direct and augmented estimators for marginal effects and pseudo-outcomes for subsequent moderation projections. We also connect linear policy directions to centered least squares and natural-gradient policy improvement, and develop a pessimistic lower-confidence-bound rule for recommending conservative local policy updates. Large-sample theory establishes asymptotic normality for the proposed estimators. Simulations illustrate that the estimand captures future-path policy-relevant heterogeneity that may be invisible to proximal excursion effects, that recursive augmentation can substantially improve precision, and that the pessimistic update rule can trade off local value improvement against statistical uncertainty.
 \end{abstract}
 
 \begin{keywords}
@@ -64,7 +64,7 @@ The causal excursion effect was introduced to assess whether a time-varying trea
 
 This perspective has been central to the development of just-in-time adaptive interventions because it aligns the estimand with intervention design: the aim is not only to ask whether treatment works on average, but whether its effect depends on the current state, calendar time, prior burden, or other decision-time features \citep{boruvka2018assessing,qian2022mrt}. In the standard proximal formulation, however, the excursion is local to the current decision time and the outcome is measured over a short window immediately following treatment. This keeps the estimand interpretable, but it restricts attention to short-term effects.
 
-Our parameter extends this logic to distal or cumulative outcomes. Rather than perturbing only the treatment decision at time $t$, we infinitesimally tilt the \emph{entire future treatment path} from time $t$ onward. It is therefore natural to view $\theta_t^g$ as a \emph{causal incremental excursion effect}: it remains local to the observed micro-randomized trial policy, but the locality is expressed through an incremental log-odds tilt rather than a deterministic one-time excursion. When the direction functions or summaries vary with time or history, the resulting moderated parameters assess \emph{time-varying incremental moderation}. In this sense, the proposed estimand plays for distal outcomes the role that the causal excursion effect plays for proximal outcomes, while replacing a single decision-point contrast by a future-path policy derivative.
+Our parameter extends this logic to distal or cumulative outcomes. Rather than perturbing only the treatment decision at time $t$, we infinitesimally tilt the \emph{entire future treatment path} from time $t$ onward. It is therefore natural to view $\theta_t^g$ as a \emph{causal incremental excursion effect}: it remains local to the observed micro-randomized trial policy, but the locality is expressed through an incremental log-odds tilt rather than a deterministic one-time excursion. Indexing the starting time yields a time-varying future-path effect curve, while history-dependent directions encode prespecified ways of reallocating treatment odds along the remaining path. Moderation by a decision-time summary is a separate conditional or projection target. In this sense, the proposed estimand plays for distal outcomes the role that the causal excursion effect plays for proximal outcomes, while replacing a single decision-point contrast by a future-path policy derivative.
 
 
 
@@ -77,25 +77,45 @@ Our parameter extends this logic to distal or cumulative outcomes. Rather than p
 \[
 O = (X_1, A_1, X_2, A_2, \ldots, X_T, A_T, X_{T+1}),
 \]
-where $A_t \in \{0,1\}$ is the binary treatment assigned at decision time $t$ and $X_t$ denotes information observed between decisions $t-1$ and $t$. Define the pre-treatment history at time $t$ by $H_t = (X_1, A_1, \ldots, X_t)$, or equivalently $H_t=(\bar X_t,\bar A_{t-1})$. We assume the study is a micro-randomized trial, so that the treatment assignment probability $p_t(H_t) = \P(A_t = 1 \given H_t)$ is known by design. We write $p_t$ in place of $p_t(H_t)$ when the dependence on the history is clear. Moderated versions of the estimand will later be indexed by a summary variable $S_t \subseteq H_t$, but throughout this section we focus on the marginal parameter.
+where $A_t \in \{0,1\}$ is the binary treatment assigned at decision time $t$ and $X_t$ denotes information observed between decisions $t-1$ and $t$. Define the pre-treatment history at time $t$ by $H_t = (X_1, A_1, \ldots, X_t)$, or equivalently $H_t=(\bar X_t,\bar A_{t-1})$. We assume the study is a micro-randomized trial, so that the treatment assignment probability $p_t(H_t) = \P(A_t = 1 \given H_t)$ is known by design. We write $p_t$ in place of $p_t(H_t)$ when the dependence on the history is clear. Moderated versions may be indexed by a lower-dimensional summary $S_t$ measurable with respect to $H_t$, but throughout this section we focus on the marginal parameter.
+
+For clarity, the main development assumes that treatment is available at every decision time. If $I_t$ is a binary availability indicator in an application, it is included in $H_t$, treatment is set to zero when $I_t=0$, and all policy tilts and score terms below are multiplied by $I_t$. Thus the results apply to the usual micro-randomized trial setting after restricting each intervention to available decision times.
 
 \subsection{Potential outcomes and future utility}
 
-\noindent Let $q=(q_1,\ldots,q_T)$ denote a sequence of stochastic treatment laws, where each $q_u(1\given H_u)\in(0,1)$ is the probability of treatment at time $u$ under policy $q$. For a given policy $q$, let $O^q$ denote the corresponding potential trajectory. For each starting time $t$, let $U_t^q$ denote a post-$t$ utility defined from that potential trajectory.
-
-\begin{assumption}[Consistency and sequential randomization]
-\label{ass:core}
-If the observed treatment assignment law coincides with $q$ along a realized trajectory, then the observed utility equals the corresponding potential utility under $q$. In addition, for each decision time $t$,
+\noindent For each deterministic treatment sequence $\bar a_T=(a_1,\ldots,a_T)$, let $X_{u+1}(\bar a_u)$ denote the covariate and outcome information that would be observed after treatments $\bar a_u$. The corresponding pre-treatment counterfactual history is
 \[
-A_t \indep \{O^q : q \text{ any policy}\} \given H_t,
-\qquad
-\P(A_t=1\given H_t)=p_t(H_t).
+H_u(\bar a_{u-1})
+=
+\{X_1,a_1,X_2(a_1),\ldots,a_{u-1},X_u(\bar a_{u-1})\}.
 \]
+Let $O^{\bar a_T}$ be the trajectory assembled from these deterministic-path potential variables, and define $U_t(\bar a_T)=\mathcal U_t(O^{\bar a_T})$. Let $q=(q_1,\ldots,q_T)$ be a sequence of stochastic treatment laws, with $q_u(1\given h)\in[0,1]$. The counterfactual trajectory $O^q$ is generated recursively by drawing $A_u^q$ from $q_u(\cdot\given H_u^q)$ and then revealing $X_{u+1}(\bar A_u^q)$. For each starting time $t$, let $U_t^q=\mathcal U_t(O^q)$ be a prespecified scalar utility of the counterfactual trajectory from time $t$ onward. We write $U_t=\mathcal U_t(O)$ for its observed-data version and $U_t^p$ for the utility under the trial policy. By consistency below, $U_t=U_t^p$ almost surely.
+
+\begin{assumption}[Consistency, no interference, and sequential randomization]
+\label{ass:core}
+Each individual's potential trajectory depends only on that individual's treatment sequence. If $\bar A_u=\bar a_u$, then $X_{u+1}=X_{u+1}(\bar a_u)$; consequently, the observed utility equals the utility of the potential trajectory indexed by the observed treatment path. In addition, at each decision time $u$,
+\[
+A_u \indep
+\left\{X_{v+1}(\bar a_v):v\ge u,\ \bar a_v\in\{0,1\}^v\right\}
+\given H_u,
+\qquad
+\P(A_u=1\given H_u)=p_u(H_u),
+\]
+where $p_u$ is known by design.
 \end{assumption}
 
-These assumptions are standard in the potential-outcomes formulation of micro-randomized trials and are guaranteed by design when the implemented randomization probabilities are equal to the recorded probabilities. 
+\begin{assumption}[Positivity and differentiation]
+\label{ass:regularity}
+There is a constant $\delta>0$ such that
+\[
+\delta\le p_u(H_u)\le 1-\delta
+\]
+almost surely for every decision time. For each starting time $t$, the direction functions are fixed, prespecified measurable functions, and there is a neighborhood of zero on which the likelihood-ratio representation below and its derivative are dominated by integrable random variables. In particular, differentiation may be interchanged with expectation at $\varepsilon=0$.
+\end{assumption}
 
-The utility $U_t$ may be any scalar functional of the trajectory from time $t$ onward. A convenient general form is
+Sequential randomization and the known assignment probabilities follow from correct implementation and recording of the micro-randomized trial design. Consistency and no interference are separate causal assumptions. The domination condition in Assumption~\ref{ass:regularity} is automatic, for example, when $U_t$ and the direction functions are bounded.
+
+The primary scientific utility in this paper is a long-run summary of outcomes after decision time $t$. A convenient class is
 \[
 U_t
 =
@@ -105,17 +125,17 @@ c_{t,v}\ge 0,
 \qquad
 \sum_{v=t}^{T} c_{t,v}=1,
 \]
-where $Y_{v+1}$ is a scalar, proximal outcome component embedded in $X_{v+1}$~\citep{boruvka2018assessing}. A canonical example is the long-term average proximal outcome
+where $Y_{v+1}$ is a scalar outcome or prespecified reward embedded in $X_{v+1}$~\citep{boruvka2018assessing}. The leading example is the long-term average outcome
 \[
 U_t
 =
 \frac{1}{T-t+1}\sum_{v=t}^{T}Y_{v+1},
 \]
-but the theory below also covers more general distal endpoints measurable with respect to $X_{T+1}$.  Throughout, for simplicity, we assume the utility $U_t$ depends on all treatment assignments from time $t$ onward to time~$T$.  If the utility is only a function of the treatment assignments from time~$t$ to time~$t+\Delta$, the theory extends naturally by replacing $T$ with $t+\Delta-1$ in our arguments below.  
+The same class includes discounted averages, and $Y_{v+1}$ may encode a net reward that subtracts a prespecified treatment-burden or intervention-cost penalty. The theory also covers terminal or otherwise distal endpoints measurable with respect to $H_{T+1}$; Appendix~\ref{app:distal} gives the corresponding recursion. The immediate proximal utility $U_t=Y_{t+1}$ is a one-decision-time boundary case and is used only for comparison with standard causal excursion effects. If a utility depends only on treatments through time $t+\Delta-1$, then $T$ is replaced by $t+\Delta-1$ in the intervention and score below.
 
 \subsection{Future-path incremental intervention}
 
-\noindent Fix a starting decision time $t$ and measurable direction functions $g_u(H_u)$ for $u=t,\ldots,T$. For each scalar perturbation parameter $\varepsilon$, define the incrementally tilted future treatment law
+\noindent For each starting decision time $t$, fix a collection of prespecified measurable direction functions $g^t=\{g_{t,u}:u=t,\ldots,T\}$. To simplify notation, we write $g_u$ for $g_{t,u}$ when $t$ is fixed. For each scalar perturbation parameter $\varepsilon$, define the incrementally tilted future treatment law
 \[
 q_{u,\varepsilon}^g(1 \given H_u)
 =
@@ -130,6 +150,8 @@ q_{u,\varepsilon}^g(1\given H_u)=p_u(H_u),
 \qquad u<t.
 \]
 Thus the perturbation begins at time $t$ and acts on the entire future treatment sequence. The choice $g_u(H_u)\equiv 1$ gives a common log-odds tilt from time $t$ onward, whereas more general direction functions allow the perturbation to vary across decision times and histories.
+
+The scale and sign of the direction are part of the estimand. Indeed, multiplying every $g_u$ by a constant $a$ multiplies the derivative below by $a$. We therefore require the scale to be fixed before analysis. Unless otherwise stated, simple directions satisfy $|g_u(H_u)|\le1$: nonnegative directions represent local increases in treatment odds, negative directions represent decreases, and sign-changing directions represent history-dependent reallocations. If a direction is learned from data, the scalar-target theory is interpreted conditionally on an independent training sample; joint policy learning is treated separately in Section~\ref{sec:pessimistic-policy}.
 
 \begin{definition}[Future-path incremental excursion derivative]
 \label{def:fpied}
@@ -149,7 +171,7 @@ where $\E_\varepsilon$ denotes expectation under the policy sequence that uses $
 \]
 \end{definition}
 
-The parameter $\theta_t^g$ is the local slope, at the observed treatment assignment policy~$\{ p_u \}_{u=t}^T$, of the expected downstream utility under an infinitesimal tilt of the \emph{entire} future treatment path from time $t$ onward. Unlike a proximal causal excursion effect, it allows future treatments to contribute directly to the causal effect on the outcome of interest. We define a coordinate-wise derivative to highlight the individual contribution of each future treatment decision.
+The parameter $\theta_t^g$ is the local slope, at the observed treatment assignment policy~$\{ p_u \}_{u=t}^T$, of the expected downstream utility under an infinitesimal tilt of the \emph{entire} future treatment path from time $t$ onward. Unlike a proximal causal excursion effect, it allows future treatments to contribute directly to the causal effect on the outcome of interest. The collection $\{\theta_t^{g^t}:t=1,\ldots,T\}$ is the paper's time-varying future-path effect curve: each component changes the starting point of the remaining-path intervention rather than changing the scientific target to a proximal outcome. We continue to suppress the starting-time superscript on $g^t$ when no ambiguity arises. All pointwise results below hold for an arbitrary fixed $t$ under a fixed study horizon. We define a coordinate-wise derivative to highlight the individual contribution of each future treatment decision.
 
 \begin{definition}[Coordinate-wise derivative]
 \label{def:coordinate}
@@ -175,7 +197,7 @@ u=t,\ldots,T.
 \]
 \end{definition}
 
-Theorem~\ref{thm:score} below will show that the directional derivative and the coordinate-wise derivatives contain the same information. The coordinate-wise representation is useful both for interpretation and for the connection to covariance-ratio and overlap-weighted effect parameters in Section~\ref{sec:weighted}. Moderated versions conditional on $S_t=s$ are obtained by replacing marginal expectations with conditional expectations given $S_t=s$.
+Theorem~\ref{thm:score} below shows that the directional derivative equals the sum of its coordinate-wise contributions. The individual coordinates contain more information than their scalar sum and are useful for interpretation and for the connection to covariance-ratio and overlap-weighted effect parameters in Section~\ref{sec:weighted}. Throughout the main development, $\theta_t^g$ is a marginal, time-indexed target. Moderation by a lower-dimensional summary $S_t$ measurable with respect to $H_t$ requires a separately defined conditional or projection target rather than an informal replacement of marginal expectations.
 
 
 
@@ -196,13 +218,13 @@ This is the product of the likelihood ratios for each future treatment decision 
 
 \begin{theorem}[Likelihood-ratio and score identification]
 \label{thm:score}
-Under Assumption~\ref{ass:core}, for each $\varepsilon$,
+Under Assumptions~\ref{ass:core} and~\ref{ass:regularity}, for each $\varepsilon$ in the neighborhood specified in Assumption~\ref{ass:regularity},
 \[
 \Psi_t^g(\varepsilon)
 =
 \E\!\left\{ U_t W_{t:T}^g(\varepsilon) \right\}.
 \]
-If differentiation under the expectation is justified at $\varepsilon=0$, then
+Moreover,
 \begin{equation}
 \label{eq:theta-t-g-main}
 \theta_t^g
@@ -258,7 +280,7 @@ g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
 \]
 \end{proposition}
 
-In standard excursion-effect analyses, the estimand is expressed through a local treatment contrast at decision time $t$ under a reference treatment schedule \citep{boruvka2018assessing,qian2021estimating}. Here, Theorem~\ref{thm:score} and Proposition~\ref{prop:or} show that the parameter is still local to the observed policy, but it aggregates local treatment scores over all future decision times $u=t,\ldots,T$. This is what allows the estimand to target a distal outcome without reverting to the unstable product-weight structure that arises in longer-horizon deterministic-policy contrasts. The moderated version therefore provides a natural target for asking whether the \emph{incremental} value of increasing or decreasing future treatment probabilities depends on the current state.
+In standard excursion-effect analyses, the estimand is expressed through a local treatment contrast at decision time $t$ under a reference treatment schedule \citep{boruvka2018assessing,qian2021estimating}. Here, Theorem~\ref{thm:score} and Proposition~\ref{prop:or} show that the parameter is still local to the observed policy, but it aggregates local treatment scores over all future decision times $u=t,\ldots,T$. This is what allows the estimand to target a distal outcome without reverting to the unstable product-weight structure that arises in longer-horizon deterministic-policy contrasts. Comparing the marginal derivatives across starting times describes how the incremental value of changing the remaining treatment path evolves over follow-up; moderation by current state requires an additional conditional or projection definition.
 
 \subsection{Prefix-tail decomposition}
 \label{sec:recursive}
@@ -350,7 +372,7 @@ g_u(H_u)\Cov\!\left\{A_u, m_{t,u}(H_u,A_u) \given H_u\right\}
 \]
 \end{proposition}
 
-This is the longitudinal analogue of using conditional covariance to encode local treatment-response slopes. Proposition~\ref{prop:cov-un} shows that the future-path derivative is naturally an \emph{unnormalized} expected conditional covariance. This is the object most directly tied to the incremental score derivation and is therefore the primary estimand. It is also useful to consider a normalized version obtained by dividing by the corresponding expected conditional variance term. This mirrors the distinction emphasized by Hines, Diaz-Ordaz, and Vansteelandt between covariance-based numerators and ratio-of-covariances summaries in average derivative problems. In our setting the normalized version is a secondary summary that isolates the average downstream treatment contrast among decision times and histories receiving the greatest overlap weight.  We next extend definitions of the conditional covariances to our current setting.
+This is the longitudinal analogue of using conditional covariance to encode local treatment-response slopes. Proposition~\ref{prop:cov-un} shows that the future-path derivative is naturally an \emph{unnormalized} expected conditional covariance. This is the object most directly tied to the incremental score derivation and is therefore the primary estimand. It is also useful to consider a ratio obtained by dividing by the corresponding signed expected conditional-variance term. This mirrors the distinction emphasized by Hines, Diaz-Ordaz, and Vansteelandt between covariance-based numerators and ratio-of-covariances summaries in average derivative problems. When $g$ is nonnegative, the ratio is an overlap-weighted average downstream contrast. When $g$ changes sign, it remains a normalized policy derivative but is not a weighted average and may be unstable if positive and negative denominator contributions nearly cancel.
 
 \begin{definition}[Normalized future-path derivative]
 \label{def:normalized}
@@ -400,10 +422,10 @@ Hence the normalized derivative is a directional future-path extension of ratio-
 \frac{\E\{\Cov(A,Y \given X)\}}
 {\E\{\Var(A \given X)\}}.
 \]
-When the horizon reduces to one decision time and the utility reduces to the immediate outcome, the normalized derivative recovers the corresponding one-time-point binary-treatment contrast.
+When the horizon reduces to one decision time and the utility reduces to the immediate outcome, the normalized derivative is the corresponding $g_t(H_t)p_t(H_t)\{1-p_t(H_t)\}$-weighted average conditional treatment contrast. It equals an unweighted average treatment effect only under additional conditions, such as constant treatment effects or constant effective weights.
 \end{proposition}
 
-Beyond the connection to conditional covariances, the future-path derivative also has a natural interpretation as a weighted average of downstream treatment contrasts.  Specifically, Theorem~\ref{thm:overlap} below shows that the future-path derivative can be written as a weighted average of downstream treatment contrasts, where the weights are proportional to the overlap weight $p_u(H_u)\{1-p_u(H_u)\}$ and the direction function $g_u(H_u)$.  
+For nonnegative directions, the normalized future-path derivative has a natural interpretation as a weighted average of downstream treatment contrasts. Specifically, Theorem~\ref{thm:overlap} shows that its weights are proportional to the overlap weight $p_u(H_u)\{1-p_u(H_u)\}$ and the direction function $g_u(H_u)$.
 
 \begin{theorem}[Tilted overlap-weighted representation]
 \label{thm:overlap}
@@ -434,11 +456,11 @@ In particular, the weights are proportional to $g_u(H_u) p_u(H_u)\{1-p_u(H_u)\}$
 so the estimand is a tilted overlap-weighted average of downstream treatment contrasts across future decision times.
 \end{theorem}
 
-Thus, the parameter emphasizes histories and decision times with genuine local treatment uncertainty. This connects the future-path incremental excursion derivative to overlap-weighted outcomes and to the logic of marginal interventional effects under infinitesimal log-odds tilts~\citep{zhou2025marginalinterventionaleffects}. The normalized version can be read as a future-path, direction-specific analogue of an overlap-weighted treatment contrast, whereas the unnormalized version remains the primary policy-derivative object.
+Thus, for nonnegative directions, the parameter emphasizes histories and decision times with genuine local treatment uncertainty. This connects the future-path incremental excursion derivative to overlap-weighted outcomes and to the logic of marginal interventional effects under infinitesimal log-odds tilts~\citep{zhou2025marginalinterventionaleffects}. For signed directions, the unnormalized derivative remains the primary policy-gradient object and the overlap-average language is not used.
 
-\subsection{Linear policy directions, centered least squares, and fixed-direction moderation}
+\subsection{Linear policy directions and centered least squares}
 
-The choice of the perturbation direction $g$ plays two distinct roles. First, one may fix $g$ in advance and study how the corresponding scalar derivative varies with a moderator. This has been the primary focus of the paper up to this section. Second, one may place a low-dimensional model on $g$ itself and use the derivative to learn cautious local policy-improvement directions. We consider the linear class
+The choice of the perturbation direction $g$ plays two distinct roles. First, one may fix $g$ in advance and study the time-indexed sequence $\{\theta_t^g:t=1,\ldots,T\}$, with each component describing a tilt of the remaining treatment path from its own starting time. Second, one may place a low-dimensional model on $g$ itself and use the derivative to learn cautious local policy-improvement directions. Moderation by a decision-time summary is a separate projection problem and does not alter the definition of the fixed direction. We consider the linear class
 \[
 g_{t,u,\eta}(H_u)=f_{t,u}(H_u)^\top \eta,
 \qquad u=t,\ldots,T,
@@ -523,8 +545,7 @@ when $\Gamma_t\ne 0$. Thus the centered least-squares direction is the natural-g
 
 We first consider estimation of the marginal parameter $\theta_t^g$. By Theorem~\ref{thm:score},
 the target parameter~$\theta_t^g$ can be interpreted as the expected value of the utility at time $t$ weighted by the centered sum of future-path scores as represented in~\eqref{eq:theta-t-g-main}.
-Moderated targets can be handled either by stratification or smoothing in $S_t$, or by projecting onto a working model of the form $\theta_t^g(S_t)\approx f_t(S_t)^\top\beta$,
-where $f_t(S_t)$ is a chosen feature vector. We describe the estimators for the marginal parameter first and then note how the same pseudo-outcomes enter a projection step for moderation analysis.
+The estimators in this section target this marginal, fixed-direction parameter. Their pseudo-outcomes may subsequently be used in a separately defined projection analysis for moderation, but a pointwise conditional effect given a continuous or high-dimensional history is not obtained merely by replacing marginal expectations with conditional expectations.
 
 \subsection{Direct score estimation}
 We start by building a direct score estimator of $\theta_t^g$ that only uses the known treatment probabilities and the observed utility, with no nuisance regression required.
@@ -681,7 +702,7 @@ N\!\left(0,\Var\!\left\{\phi_t^{g,\mathrm{tail}}(O;Q_t^\ast)\right\}\right).
 
 \subsection{Semiparametric efficiency for a fixed direction}
 
-We now restrict attention to the scalar fixed-direction target $\theta_t^g$ in the fixed-horizon regime where the study length $T$ is fixed and the number of individuals $n$ tends to infinity. We treat the treatment randomization probabilities $\{p_u\}_{u=t}^T$ as known by design and consider the nonparametric model in which the joint law of the baseline covariates and the post-treatment transitions is unrestricted, subject only to Assumption~\ref{ass:core} and square integrability. This formulation parallels the efficient-excursion development for micro-randomized trials in \citet{qian2021estimating} and, more directly, the efficient-score framing in \citet{cheng2023efficient}, but is adapted here to the future-path derivative target. Let
+We now restrict attention to the scalar fixed-direction target $\theta_t^g$ in the fixed-horizon regime where the study length $T$ is fixed and the number of individuals $n$ tends to infinity. We treat the treatment randomization probabilities $\{p_u\}_{u=1}^T$ as known by design and consider the nonparametric model in which the joint law of the baseline covariates and the post-treatment transitions is unrestricted, subject to Assumptions~\ref{ass:core} and~\ref{ass:regularity} and square integrability. This formulation parallels the efficient-excursion development for micro-randomized trials in \citet{qian2021estimating} and, more directly, the efficient-score framing in \citet{cheng2023efficient}, but is adapted here to the future-path derivative target. Let
 \[
 m_{t,u}^0(H_u,a)
 :=
@@ -1237,7 +1258,7 @@ The identity
 \[
 \Var(A_u\given H_u)=p_u(H_u)\{1-p_u(H_u)\}
 \]
-holds because $A_u$ is Bernoulli with success probability $p_u(H_u)$. Substituting this identity and the covariance representation from Proposition \ref{prop:cov-un} into Definition \ref{def:normalized} yields the displayed formula. When the horizon consists of a single decision time and $U_t=Y_{t+1}$, the continuation contrast reduces to the one-step treatment contrast, so the normalized derivative reduces to the corresponding one-time-point binary-treatment effect.
+holds because $A_u$ is Bernoulli with success probability $p_u(H_u)$. Substituting this identity and the covariance representation from Proposition \ref{prop:cov-un} into Definition \ref{def:normalized} yields the displayed formula. When the horizon consists of a single decision time and $U_t=Y_{t+1}$, the continuation contrast reduces to the one-step conditional treatment contrast. The ratio therefore averages that contrast with weights proportional to $g_t(H_t)p_t(H_t)\{1-p_t(H_t)\}$; it is not generally an unweighted average treatment effect.
 \end{proof}
 
 \begin{proof}[of Theorem~\ref{thm:overlap}]
