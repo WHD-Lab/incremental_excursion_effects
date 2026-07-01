@@ -11,9 +11,11 @@ from section72_73_common import (
     SimConfig,
     baseline_config,
     clip_prob,
+    crossfit_tail_predictions,
     exact_recursions,
     expit,
     full_utility,
+    make_fold_ids,
     next_burden,
     next_state_prob_scalar,
     reward_prob,
@@ -21,6 +23,7 @@ from section72_73_common import (
     tail_utilities,
     treatment_prob,
     write_csv,
+    write_run_manifest,
 )
 
 
@@ -28,20 +31,31 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Run Section 7.4 pessimistic natural-gradient policy-improvement simulation."
     )
-    parser.add_argument("--n", type=int, default=300, help="Sample size per replicate.")
+    parser.add_argument(
+        "--n-grid",
+        type=str,
+        default="300,100,50",
+        help="Comma-separated sample sizes per replicate.",
+    )
     parser.add_argument("--r", type=int, default=200, help="Number of Monte Carlo replicates.")
     parser.add_argument("--seed", type=int, default=20260601, help="Random seed.")
+    parser.add_argument(
+        "--folds",
+        type=int,
+        default=5,
+        help="Number of individual-level cross-fitting folds.",
+    )
     parser.add_argument("--alpha", type=float, default=0.05, help="Gradient ellipsoid error level.")
     parser.add_argument(
         "--c-grid",
         type=str,
-        default="0.002,0.01,0.02",
+        default="0.002,0.005,0.01,0.02,0.05",
         help="Comma-separated trust-region radii.",
     )
     parser.add_argument(
         "--out",
         type=Path,
-        default=Path("simulation_study") / "output" / "section74",
+        default=Path("simulation_study") / "output" / "section74_final",
         help="Output directory for CSV summaries.",
     )
     return parser.parse_args()
@@ -141,34 +155,70 @@ def exact_gradient_metric(exact: dict[str, object], cfg: SimConfig) -> tuple[np.
     return gamma, mat
 
 
-def value_under_eta(eta: np.ndarray, exact: dict[str, object], cfg: SimConfig) -> float:
+def policy_value_components(
+    exact: dict[str, object],
+    cfg: SimConfig,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     states, mapping = exact["states"], exact["mapping"]
-    weights = exact["weights"]
     n_states = len(states)
-    dist = np.zeros((cfg.horizon, n_states), dtype=float)
+    initial_dist = np.zeros(n_states, dtype=float)
     for state in states:
         if state[1] == 0 and state[2] == 0:
-            dist[0, mapping[state]] = cfg.initial_state_prob if state[0] == 1 else 1 - cfg.initial_state_prob
-    value = 0.0
+            initial_dist[mapping[state]] = (
+                cfg.initial_state_prob if state[0] == 1 else 1 - cfg.initial_state_prob
+            )
+    reward = np.zeros((cfg.horizon, n_states, 2), dtype=float)
+    transition = np.zeros(
+        (max(cfg.horizon - 1, 0), n_states, 2, n_states),
+        dtype=float,
+    )
     states_arr = np.array(states, dtype=int)
     for u in range(cfg.horizon):
         time_idx = u + 1
-        q_eta = tilted_prob(time_idx, states_arr, cfg, eta)
+        for action in (0, 1):
+            reward[u, :, action] = reward_prob(
+                time_idx,
+                states_arr,
+                np.full(n_states, action, dtype=int),
+                cfg,
+            )
+        if u == cfg.horizon - 1:
+            continue
         for state_idx, state in enumerate(states):
-            mass = dist[u, state_idx]
-            if mass == 0:
-                continue
-            state_arr = np.array([state], dtype=int)
-            for action, p_a in ((1, q_eta[state_idx]), (0, 1 - q_eta[state_idx])):
-                py = float(reward_prob(time_idx, state_arr, np.array([action]), cfg)[0])
-                value += mass * p_a * py * weights[u]
-                if u == cfg.horizon - 1:
-                    continue
+            for action in (0, 1):
+                py = reward[u, state_idx, action]
                 for y_next, p_y in ((1, py), (0, 1 - py)):
                     p_next_s = next_state_prob_scalar(time_idx, state, action, y_next, cfg)
                     new_b = next_burden(state[2], action, cfg)
-                    dist[u + 1, mapping[(0, y_next, new_b)]] += mass * p_a * p_y * (1 - p_next_s)
-                    dist[u + 1, mapping[(1, y_next, new_b)]] += mass * p_a * p_y * p_next_s
+                    transition[u, state_idx, action, mapping[(0, y_next, new_b)]] += (
+                        p_y * (1 - p_next_s)
+                    )
+                    transition[u, state_idx, action, mapping[(1, y_next, new_b)]] += (
+                        p_y * p_next_s
+                    )
+    return initial_dist, reward, transition
+
+
+def value_under_eta(eta: np.ndarray, exact: dict[str, object], cfg: SimConfig) -> float:
+    if "_policy_value_components" not in exact:
+        exact["_policy_value_components"] = policy_value_components(exact, cfg)
+    initial_dist, reward, transition = exact["_policy_value_components"]
+    states_arr = np.array(exact["states"], dtype=int)
+    weights = exact["weights"]
+    dist = initial_dist.copy()
+    value = 0.0
+    for u in range(cfg.horizon):
+        q_eta = tilted_prob(u + 1, states_arr, cfg, eta)
+        expected_reward = (
+            (1 - q_eta) * reward[u, :, 0] + q_eta * reward[u, :, 1]
+        )
+        value += weights[u] * float(dist @ expected_reward)
+        if u < cfg.horizon - 1:
+            transition_eta = (
+                (1 - q_eta)[:, None] * transition[u, :, 0, :]
+                + q_eta[:, None] * transition[u, :, 1, :]
+            )
+            dist = dist @ transition_eta
     return float(value)
 
 
@@ -201,6 +251,31 @@ def gradient_contributions(dataset: dict[str, np.ndarray], exact: dict[str, obje
         p = dataset["probs"][:, u]
         term = (a - p) * (tails[:, u] - q_obs[:, u]) + p * (1 - p) * (q1[:, u] - q0[:, u])
         contrib += feats * term[:, None]
+    return contrib
+
+
+def crossfit_gradient_contributions(
+    dataset: dict[str, np.ndarray],
+    cfg: SimConfig,
+    weights: np.ndarray,
+    fold_ids: np.ndarray,
+) -> np.ndarray:
+    tails = tail_utilities(dataset["outcomes"], weights)
+    q_obs, q0, q1 = crossfit_tail_predictions(
+        dataset,
+        weights,
+        cfg,
+        fold_ids,
+    )
+    contrib = np.zeros((dataset["states"].shape[0], 5), dtype=float)
+    for u in range(cfg.horizon):
+        feats = policy_features(dataset["states"][:, u, :], u + 1, cfg)
+        a = dataset["actions"][:, u]
+        p = dataset["probs"][:, u]
+        scalar = (a - p) * (tails[:, u] - q_obs[:, u]) + p * (1 - p) * (
+            q1[:, u] - q0[:, u]
+        )
+        contrib += feats * scalar[:, None]
     return contrib
 
 
@@ -242,17 +317,28 @@ def probability_shift_stats(dataset: dict[str, np.ndarray], cfg: SimConfig, eta:
 
 
 def summarise(records: list[dict[str, object]]) -> list[dict[str, object]]:
-    keys = sorted({(r["method"], r["c"]) for r in records})
+    keys = sorted({(r["n"], r["gradient_estimator"], r["method"], r["c"]) for r in records})
     out = []
-    for method, c_val in keys:
-        rows = [r for r in records if r["method"] == method and r["c"] == c_val]
+    for n, gradient_estimator, method, c_val in keys:
+        rows = [
+            r
+            for r in records
+            if r["n"] == n
+            and r["gradient_estimator"] == gradient_estimator
+            and r["method"] == method
+            and r["c"] == c_val
+        ]
         rec = np.array([float(r["recommend"]) for r in rows])
         recommended = [r for r in rows if float(r["recommend"]) > 0]
         pos_given = float("nan")
         if recommended:
             pos_given = float(np.mean([float(r["candidate_linear_improvement"]) > 0 for r in recommended]))
+        coverage_values = np.array([float(r["ellipsoid_hit"]) for r in rows], dtype=float)
+        finite_coverage = coverage_values[np.isfinite(coverage_values)]
         out.append(
             {
+                "n": n,
+                "gradient_estimator": gradient_estimator,
                 "method": method,
                 "c": c_val,
                 "recommend_rate": float(np.mean(rec)),
@@ -261,84 +347,341 @@ def summarise(records: list[dict[str, object]]) -> list[dict[str, object]]:
                 "mean_candidate_linear_improvement": float(np.mean([float(r["candidate_linear_improvement"]) for r in rows])),
                 "mean_applied_value_gain": float(np.mean([float(r["applied_value_gain"]) for r in rows])),
                 "mean_shift_p90": float(np.mean([float(r["shift_p90"]) for r in rows])),
-                "ellipsoid_coverage": float(np.mean([float(r["ellipsoid_hit"]) for r in rows])),
+                "ellipsoid_coverage": (
+                    float(np.mean(finite_coverage)) if finite_coverage.size else float("nan")
+                ),
             }
         )
     return out
 
 
+def summary_row(
+    rows: list[dict[str, object]],
+    *,
+    n: int,
+    gradient_estimator: str,
+    method: str,
+    c_val: float,
+) -> dict[str, object]:
+    matches = [
+        row
+        for row in rows
+        if int(row["n"]) == n
+        and row["gradient_estimator"] == gradient_estimator
+        and row["method"] == method
+        and math.isclose(float(row["c"]), c_val)
+    ]
+    if len(matches) != 1:
+        raise RuntimeError(
+            "Expected one summary row for "
+            f"n={n}, estimator={gradient_estimator}, method={method}, c={c_val}"
+        )
+    return matches[0]
+
+
+def write_tex_table(
+    path: Path,
+    rows: list[dict[str, object]],
+    n_grid: list[int],
+    c_val: float,
+    folds: int,
+) -> None:
+    def probability_text(value: object) -> str:
+        number = float(value)
+        return f"{number:.3f}" if np.isfinite(number) else "--"
+
+    lines = [
+        r"\begin{tabular}{clrrrrrr}",
+        r"\hline",
+        (
+            r"$n$ & Gradient nuisance & Oracle gain & Plug-in gain & "
+            r"Plug-in true lin. $>0$ & LCB gain & LCB recommend & "
+            r"LCB true lin. $>0$ \\"
+        ),
+        r"\hline",
+    ]
+    for n in n_grid:
+        oracle = summary_row(
+            rows,
+            n=n,
+            gradient_estimator="truth",
+            method="oracle",
+            c_val=c_val,
+        )
+        for estimator, label in (
+            ("crossfit_tail", f"Feasible tail ({folds}-fold)"),
+            ("oracle_tail", "Oracle tail"),
+        ):
+            plugin = summary_row(
+                rows,
+                n=n,
+                gradient_estimator=estimator,
+                method="plugin_ng",
+                c_val=c_val,
+            )
+            pess = summary_row(
+                rows,
+                n=n,
+                gradient_estimator=estimator,
+                method="pessimistic_lcb",
+                c_val=c_val,
+            )
+            lines.append(
+                f"{n} & {label} & "
+                f"{1e4 * float(oracle['mean_applied_value_gain']):.3f} & "
+                f"{1e4 * float(plugin['mean_applied_value_gain']):.3f} & "
+                f"{probability_text(plugin['positive_linear_if_recommended'])} & "
+                f"{1e4 * float(pess['mean_applied_value_gain']):.3f} & "
+                f"{probability_text(pess['recommend_rate'])} & "
+                f"{probability_text(pess['positive_linear_if_recommended'])} \\\\"
+            )
+    lines.extend([r"\hline", r"\end{tabular}"])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def write_caption(
+    path: Path,
+    *,
+    r: int,
+    c_val: float,
+    folds: int,
+) -> None:
+    path.write_text(
+        "\\newcommand{\\SectionFourCaption}{Operating characteristics of plug-in "
+        "and pessimistic natural-gradient "
+        f"updates, based on {r} Monte Carlo replicates at $c={c_val:.2f}$. "
+        f"The feasible rows estimate the continuation regressions by {folds}-fold "
+        "individual-level cross-fitting; oracle-tail rows are benchmarks. Value "
+        "gains are multiplied by $10^4$. Columns labeled ``true lin. $>0$'' "
+        "report the probability that the candidate has positive true linearized "
+        "improvement, conditional on recommendation for the LCB rule.}\n",
+        encoding="utf-8",
+    )
+
+
 def main() -> None:
     args = parse_args()
     cfg = baseline_config()
+    n_grid = [int(x) for x in args.n_grid.split(",") if x.strip()]
+    if not n_grid or any(n < args.folds for n in n_grid):
+        raise ValueError("Every sample size must be at least the number of folds")
     c_grid = [float(x) for x in args.c_grid.split(",") if x.strip()]
+    if not c_grid or any(c <= 0 for c in c_grid):
+        raise ValueError("Trust-region radii must be positive")
     chi_sq = chi_square_quantile_wilson_hilferty(1 - args.alpha, 5)
     exact = exact_recursions(cfg)
+    weights = exact["weights"]
     gamma_true, mat_true = exact_gradient_metric(exact, cfg)
     base_value = value_under_eta(np.zeros(5), exact, cfg)
 
     truth_rows = []
-    for c_val in c_grid:
-        eta_oracle = trust_region_update(gamma_true, mat_true, c_val)
-        truth_rows.append(
-            {
-                "config": cfg.name,
-                "n": args.n,
-                "r": args.r,
-                "alpha": args.alpha,
-                "chi_square_approx": chi_sq,
-                "c": c_val,
-                "base_value": base_value,
-                "oracle_linear_improvement": float(eta_oracle @ gamma_true),
-                "oracle_value_gain": value_under_eta(eta_oracle, exact, cfg) - base_value,
-                **{f"gamma_{j}": float(gamma_true[j]) for j in range(gamma_true.size)},
-            }
-        )
+    for n in n_grid:
+        for c_val in c_grid:
+            eta_oracle = trust_region_update(gamma_true, mat_true, c_val)
+            truth_rows.append(
+                {
+                    "config": cfg.name,
+                    "n": n,
+                    "r": args.r,
+                    "folds": args.folds,
+                    "alpha": args.alpha,
+                    "chi_square_approx": chi_sq,
+                    "c": c_val,
+                    "base_value": base_value,
+                    "oracle_linear_improvement": float(eta_oracle @ gamma_true),
+                    "oracle_value_gain": value_under_eta(eta_oracle, exact, cfg) - base_value,
+                    **{f"gamma_{j}": float(gamma_true[j]) for j in range(gamma_true.size)},
+                }
+            )
 
     rng = np.random.default_rng(args.seed)
     records: list[dict[str, object]] = []
-    for rep in range(args.r):
-        rep_rng = np.random.default_rng(rng.integers(1, 2**31 - 1))
-        data = simulate_dataset(args.n, cfg, rep_rng)
-        contrib = gradient_contributions(data, exact, cfg)
-        gamma_hat = np.mean(contrib, axis=0)
-        sigma_hat = np.cov(contrib, rowvar=False, ddof=1)
-        mat_hat = estimate_metric(data, cfg)
-        diff = gamma_true - gamma_hat
-        ellipsoid_hit = float(args.n * diff @ np.linalg.solve(regularize(sigma_hat), diff) <= chi_sq)
-
-        for c_val in c_grid:
-            methods = {
-                "no_update": (np.zeros(5), 0.0, 0.0),
-                "oracle": (trust_region_update(gamma_true, mat_true, c_val), float("nan"), 1.0),
-                "plugin_ng": (trust_region_update(gamma_hat, mat_hat, c_val), float("nan"), 1.0),
+    for n in n_grid:
+        for rep in range(args.r):
+            rep_rng = np.random.default_rng(rng.integers(1, 2**31 - 1))
+            data = simulate_dataset(n, cfg, rep_rng)
+            fold_ids = make_fold_ids(n, args.folds, rep_rng)
+            contribution_sets = {
+                "crossfit_tail": crossfit_gradient_contributions(
+                    data,
+                    cfg,
+                    weights,
+                    fold_ids,
+                ),
+                "oracle_tail": gradient_contributions(data, exact, cfg),
             }
-            eta_pess, lcb_pess = pessimistic_update(gamma_hat, mat_hat, sigma_hat, args.n, chi_sq, c_val, rep_rng)
-            methods["pessimistic_lcb"] = (eta_pess, lcb_pess, float(lcb_pess > 0))
+            mat_hat = estimate_metric(data, cfg)
 
-            for method, (eta_candidate, lcb_val, recommend) in methods.items():
-                if math.isnan(lcb_val):
-                    lcb_val = lcb_linear(eta_candidate, gamma_hat, sigma_hat, args.n, chi_sq)
-                eta_applied = eta_candidate if recommend > 0 else np.zeros(5)
-                shifts = probability_shift_stats(data, cfg, eta_applied)
-                records.append(
-                    {
-                        "replicate": rep + 1,
-                        "method": method,
-                        "c": c_val,
-                        "recommend": recommend,
-                        "lcb": lcb_val,
-                        "candidate_linear_improvement": float(eta_candidate @ gamma_true),
-                        "applied_linear_improvement": float(eta_applied @ gamma_true),
-                        "candidate_value_gain": value_under_eta(eta_candidate, exact, cfg) - base_value,
-                        "applied_value_gain": value_under_eta(eta_applied, exact, cfg) - base_value,
-                        "ellipsoid_hit": ellipsoid_hit,
-                        **shifts,
-                    }
-                )
+            for c_val in c_grid:
+                for method, eta_candidate, recommend in (
+                    ("no_update", np.zeros(5), 0.0),
+                    ("oracle", trust_region_update(gamma_true, mat_true, c_val), 1.0),
+                ):
+                    shifts = probability_shift_stats(data, cfg, eta_candidate)
+                    records.append(
+                        {
+                            "n": n,
+                            "replicate": rep + 1,
+                            "gradient_estimator": "truth",
+                            "method": method,
+                            "c": c_val,
+                            "recommend": recommend,
+                            "lcb": float("nan"),
+                            "candidate_linear_improvement": float(eta_candidate @ gamma_true),
+                            "applied_linear_improvement": float(eta_candidate @ gamma_true),
+                            "candidate_value_gain": value_under_eta(eta_candidate, exact, cfg)
+                            - base_value,
+                            "applied_value_gain": value_under_eta(eta_candidate, exact, cfg)
+                            - base_value,
+                            "ellipsoid_hit": float("nan"),
+                            **shifts,
+                        }
+                    )
 
-    write_csv(args.out / "section74_truth.csv", truth_rows)
-    write_csv(args.out / "section74_replicates.csv", records)
-    write_csv(args.out / "section74_summary.csv", summarise(records))
+                for gradient_estimator, contrib in contribution_sets.items():
+                    gamma_hat = np.mean(contrib, axis=0)
+                    sigma_hat = np.cov(contrib, rowvar=False, ddof=1)
+                    diff = gamma_true - gamma_hat
+                    ellipsoid_hit = float(
+                        n
+                        * diff
+                        @ np.linalg.solve(regularize(sigma_hat), diff)
+                        <= chi_sq
+                    )
+                    eta_plugin = trust_region_update(gamma_hat, mat_hat, c_val)
+                    eta_pess, lcb_pess = pessimistic_update(
+                        gamma_hat,
+                        mat_hat,
+                        sigma_hat,
+                        n,
+                        chi_sq,
+                        c_val,
+                        rep_rng,
+                    )
+                    for method, eta_candidate, lcb_val, recommend in (
+                        (
+                            "plugin_ng",
+                            eta_plugin,
+                            lcb_linear(
+                                eta_plugin,
+                                gamma_hat,
+                                sigma_hat,
+                                n,
+                                chi_sq,
+                            ),
+                            1.0,
+                        ),
+                        (
+                            "pessimistic_lcb",
+                            eta_pess,
+                            lcb_pess,
+                            float(lcb_pess > 0),
+                        ),
+                    ):
+                        eta_applied = (
+                            eta_candidate if recommend > 0 else np.zeros(5)
+                        )
+                        shifts = probability_shift_stats(data, cfg, eta_applied)
+                        records.append(
+                            {
+                                "n": n,
+                                "replicate": rep + 1,
+                                "gradient_estimator": gradient_estimator,
+                                "method": method,
+                                "c": c_val,
+                                "recommend": recommend,
+                                "lcb": lcb_val,
+                                "candidate_linear_improvement": float(
+                                    eta_candidate @ gamma_true
+                                ),
+                                "applied_linear_improvement": float(
+                                    eta_applied @ gamma_true
+                                ),
+                                "candidate_value_gain": value_under_eta(
+                                    eta_candidate,
+                                    exact,
+                                    cfg,
+                                )
+                                - base_value,
+                                "applied_value_gain": value_under_eta(
+                                    eta_applied,
+                                    exact,
+                                    cfg,
+                                )
+                                - base_value,
+                                "ellipsoid_hit": ellipsoid_hit,
+                                **shifts,
+                            }
+                        )
+            if (rep + 1) % 20 == 0 or rep + 1 == args.r:
+                print(f"Completed n={n}, replicate {rep + 1}/{args.r}")
+
+    summary = summarise(records)
+    truth_path = args.out / "section74_truth.csv"
+    replicates_path = args.out / "section74_replicates.csv"
+    summary_path = args.out / "section74_summary.csv"
+    table_path = args.out / "section74_summary.tex"
+    caption_path = args.out / "section74_caption.tex"
+    write_csv(truth_path, truth_rows)
+    write_csv(replicates_path, records)
+    write_csv(summary_path, summary)
+    displayed_c = 0.02
+    if not any(math.isclose(c, displayed_c) for c in c_grid):
+        raise ValueError("The paper-facing c-grid must include c=0.02")
+    write_tex_table(table_path, summary, n_grid, displayed_c, args.folds)
+    write_caption(
+        caption_path,
+        r=args.r,
+        c_val=displayed_c,
+        folds=args.folds,
+    )
+    command = (
+        "python3 simulation_study/"
+        "simulate_section74_pessimistic_policy_improvement.py "
+        f"--r {args.r} --n-grid {args.n_grid} --folds {args.folds} "
+        f"--seed {args.seed} --alpha {args.alpha} --c-grid {args.c_grid} "
+        f"--out {args.out}"
+    )
+    write_run_manifest(
+        args.out / "run_manifest.json",
+        script_path=Path(
+            "simulation_study/simulate_section74_pessimistic_policy_improvement.py"
+        ),
+        command=command,
+        parameters={
+            "sample_sizes": n_grid,
+            "replicates": args.r,
+            "seed": args.seed,
+            "folds": args.folds,
+            "alpha": args.alpha,
+            "trust_region_radii": c_grid,
+            "displayed_radius": displayed_c,
+        },
+        scientific_design={
+            "utility": "uniform average of outcomes over the full horizon",
+            "policy_features": [
+                "intercept",
+                "current binary state",
+                "lagged outcome",
+                "scaled cumulative burden",
+                "scaled decision time",
+            ],
+            "feasible_gradient": (
+                "vector tail pseudo-outcome with the complete continuation "
+                "recursion cross-fitted by individual"
+            ),
+            "oracle_tail_gradient": "benchmark only",
+            "confidence_cutoff": "Wilson-Hilferty approximation to chi-square quantile",
+        },
+        outputs=[
+            truth_path,
+            replicates_path,
+            summary_path,
+            table_path,
+            caption_path,
+        ],
+    )
 
 
 if __name__ == "__main__":

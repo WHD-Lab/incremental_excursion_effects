@@ -15,11 +15,11 @@ The math lives in `main_biometrika.tex`:
 
 The LCB layer should be independent of the data-generating mechanism. Each simulation only needs to provide the observed data, exact recursion hooks, and policy features.
 
-Recommended shared helper functions:
+Implemented helper functions:
 
 ```python
 policy_features(states, time_idx, cfg) -> np.ndarray
-estimate_gradient(data, exact, cfg) -> Gamma_hat, Sigma_hat
+estimate_gradient(data, folds, cfg) -> Gamma_hat, Sigma_hat
 estimate_metric(data, cfg) -> M_hat
 exact_gradient_metric(exact, cfg) -> Gamma_true, M_true
 trust_region_update(Gamma, M, c) -> eta
@@ -30,7 +30,11 @@ probability_shift_stats(eta, data, cfg) -> dict
 summarize_policy_replicates(records) -> rows
 ```
 
-The current first pass is implemented in `simulation_study/simulate_section74_pessimistic_policy_improvement.py`. As we add the Section 7.3 version, common pieces should move into a module such as `simulation_study/pessimistic_policy_common.py`.
+The baseline implementation is in
+`simulation_study/simulate_section74_pessimistic_policy_improvement.py`. Its
+primary gradient estimate uses the complete continuation-regression recursion
+with individual-level cross-fitting; the oracle-tail estimate is retained only
+as a benchmark.
 
 ## Metric Formulas
 
@@ -70,12 +74,15 @@ Probability-shift reporting should include mean, median, 90th percentile, maximu
 
 ### Stage 1: Section 7.2 Baseline DGP
 
-Use `section72_73_common.py` and `baseline_config()` to isolate the policy-improvement machinery in a controlled setting. This stage should compare:
+Use `section72_73_common.py` and `baseline_config()` to isolate the policy-improvement machinery in a controlled setting. This stage compares:
 
 - `no_update`
 - `oracle`
 - `plugin_ng`
 - `pessimistic_lcb`
+
+The plug-in and pessimistic rules are each evaluated with both feasible
+cross-fitted and oracle-tail gradient pseudo-outcomes.
 
 Primary questions:
 
@@ -98,12 +105,15 @@ Primary questions:
 
 ## Output Convention
 
-Use the standard simulation-study output pattern:
+The authoritative run uses:
 
 ```text
-simulation_study/output/section74/section74_truth.csv
-simulation_study/output/section74/section74_replicates.csv
-simulation_study/output/section74/section74_summary.csv
+simulation_study/output/section74_final/section74_truth.csv
+simulation_study/output/section74_final/section74_replicates.csv
+simulation_study/output/section74_final/section74_summary.csv
+simulation_study/output/section74_final/section74_summary.tex
+simulation_study/output/section74_final/section74_caption.tex
+simulation_study/output/section74_final/run_manifest.json
 ```
 
 If Stage 2 becomes a separate run, use either a `scenario` column or a separate folder such as:

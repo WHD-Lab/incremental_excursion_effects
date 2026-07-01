@@ -13,6 +13,7 @@ from section72_73_common import (
     make_fold_ids,
     se_from_contrib,
     write_csv,
+    write_run_manifest,
 )
 
 
@@ -516,7 +517,7 @@ def parse_args() -> argparse.Namespace:
         description="Run the Section 7.3 omitted-moderator simulation."
     )
     parser.add_argument("--n", type=int, default=300, help="Sample size per replicate.")
-    parser.add_argument("--r", type=int, default=200, help="Number of Monte Carlo replicates.")
+    parser.add_argument("--r", type=int, default=1000, help="Number of Monte Carlo replicates.")
     parser.add_argument("--seed", type=int, default=20260511, help="Random seed.")
     parser.add_argument(
         "--folds",
@@ -527,7 +528,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--out",
         type=Path,
-        default=Path("simulation_study") / "output" / "section73",
+        default=Path("simulation_study") / "output" / "section73_final",
         help="Output directory for CSV summaries.",
     )
     return parser.parse_args()
@@ -562,6 +563,18 @@ def write_tex_table(path: Path, rows: list[dict[str, float | str]], n_folds: int
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def write_caption(path: Path, *, n: int, r: int, horizon: int, folds: int) -> None:
+    path.write_text(
+        "\\newcommand{\\SectionThreeCaption}{Signed-direction simulation, based on "
+        f"{r} Monte Carlo replicates with $n={n}$ individuals and "
+        f"$T={horizon}$ decision times. The target $g^{{(2)}}$ indexes a "
+        "genuine omitted moderator and $g^{(3)}$ indexes a null omitted "
+        f"variable; feasible tail regressions use {folds}-fold cross-fitting "
+        "by individual.}\n",
+        encoding="utf-8",
+    )
+
+
 def main() -> None:
     args = parse_args()
     cfg = OmittedModeratorConfig()
@@ -588,10 +601,59 @@ def main() -> None:
         }
         for target, truth in exact["truths"].items()
     ]
-    write_csv(args.out / "section73_truth.csv", truth_rows)
-    write_csv(args.out / "section73_replicates.csv", records)
-    write_csv(args.out / "section73_summary.csv", summary)
-    write_tex_table(args.out / "section73_summary.tex", summary, args.folds)
+    truth_path = args.out / "section73_truth.csv"
+    replicates_path = args.out / "section73_replicates.csv"
+    summary_path = args.out / "section73_summary.csv"
+    table_path = args.out / "section73_summary.tex"
+    caption_path = args.out / "section73_caption.tex"
+    write_csv(truth_path, truth_rows)
+    write_csv(replicates_path, records)
+    write_csv(summary_path, summary)
+    write_tex_table(table_path, summary, args.folds)
+    write_caption(
+        caption_path,
+        n=args.n,
+        r=args.r,
+        horizon=cfg.horizon,
+        folds=args.folds,
+    )
+    command = (
+        "python3 simulation_study/simulate_section73_long_horizon.py "
+        f"--r {args.r} --n {args.n} --folds {args.folds} --seed {args.seed} "
+        f"--out {args.out}"
+    )
+    write_run_manifest(
+        args.out / "run_manifest.json",
+        script_path=Path("simulation_study/simulate_section73_long_horizon.py"),
+        command=command,
+        parameters={
+            "n": args.n,
+            "replicates": args.r,
+            "seed": args.seed,
+            "folds": args.folds,
+            "horizon": cfg.horizon,
+        },
+        scientific_design={
+            "utility": (
+                f"geometrically weighted full-horizon outcome average, gamma={cfg.utility_gamma}"
+            ),
+            "directions": {
+                "g_s2": "signed state-dependent direction 2*S2-1",
+                "g_s3": "signed state-dependent direction 2*S3-1",
+            },
+            "nuisance_estimation": (
+                "individual-level cross-fitting of the complete backward recursion"
+            ),
+            "oracle_role": "benchmark only",
+        },
+        outputs=[
+            truth_path,
+            replicates_path,
+            summary_path,
+            table_path,
+            caption_path,
+        ],
+    )
 
 
 if __name__ == "__main__":

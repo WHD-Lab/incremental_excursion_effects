@@ -1,7 +1,12 @@
 from __future__ import annotations
 
 import csv
+import hashlib
+import json
 import math
+import platform
+import subprocess
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -493,6 +498,51 @@ def write_csv(path: Path, rows: list[dict[str, object]]) -> None:
         )
         writer.writeheader()
         writer.writerows(rows)
+
+
+def file_sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def git_commit() -> str | None:
+    try:
+        return subprocess.check_output(
+            ["git", "rev-parse", "HEAD"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
+def write_run_manifest(
+    path: Path,
+    *,
+    script_path: Path,
+    command: str,
+    parameters: dict[str, object],
+    scientific_design: dict[str, object],
+    outputs: list[Path],
+) -> None:
+    manifest = {
+        "script": str(script_path),
+        "script_sha256": file_sha256(script_path),
+        "command": command,
+        "git_commit_at_generation": git_commit(),
+        "runtime": {
+            "python": sys.version.split()[0],
+            "numpy": np.__version__,
+            "platform": platform.platform(),
+        },
+        "parameters": parameters,
+        "scientific_design": scientific_design,
+        "outputs": {
+            str(output.relative_to(path.parent)): file_sha256(output)
+            for output in outputs
+        },
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
 
 def run_mc(

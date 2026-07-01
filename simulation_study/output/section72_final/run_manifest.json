@@ -1,0 +1,31 @@
+{
+  "script": "simulation_study/simulate_section72_estimators.py",
+  "script_sha256": "cd717a9092d60ec3906ef41e48fc9aaf9c234e31bd9201d4864a199ebc5ac69a",
+  "command": "python3 simulation_study/simulate_section72_estimators.py --r 1000 --n 300 --folds 5 --seed 20260511 --out simulation_study/output/section72_final",
+  "git_commit_at_generation": "638a0df4f082715e5f453a42a46dd3f932fdcdbe",
+  "runtime": {
+    "python": "3.12.13",
+    "numpy": "2.3.5",
+    "platform": "macOS-26.5.1-arm64-arm-64bit"
+  },
+  "parameters": {
+    "n": 300,
+    "replicates": 1000,
+    "seed": 20260511,
+    "folds": 5,
+    "horizon": 100
+  },
+  "scientific_design": {
+    "utility": "uniform average of outcomes over the full horizon",
+    "direction": "common future-path log-odds tilt g_u(H_u)=1",
+    "nuisance_estimation": "individual-level cross-fitting of the complete backward recursion",
+    "oracle_role": "benchmark only"
+  },
+  "outputs": {
+    "section72_truth.csv": "449912d3d604b7d5ef7288b3fd369712d761edb5208feda68708398cc3d70307",
+    "section72_replicates.csv": "5a47054dcaa110928623131c71e2d00571abd3728699e123fbffecb32ce7c08b",
+    "section72_summary.csv": "2cf69a452a909a4ffa92be71dab5068c062c2accea566704b828708a74d111dd",
+    "section72_summary.tex": "37ecb435b6dbbdc7d7b20a284c95cd959ffbc3fb0a01ed5657ab9916c99c7757",
+    "section72_caption.tex": "9c47e2812bc5296aba8df61048680b45e5bf2e80fb7f7fe4b83e82a32870872c"
+  }
+}
