@@ -19,8 +19,9 @@ From the repository root, run:
       --directions common,personalized \
       --out aim1_simulation_example/paper_run/future_path
 
-The script writes the generated TeX and CSV tables, time-series CSV, PDF figure,
-and run_manifest.json under aim1_simulation_example/paper_run/future_path. The manifest records
+The script writes the generated TeX and CSV tables, generated table and figure
+captions, time-series CSV, PDF figure, and run_manifest.json under
+aim1_simulation_example/paper_run/future_path. The manifest records
 the seed, sample size, number of replicates, horizon, utility, directions,
 generation command, Git commit, and output hashes.
 

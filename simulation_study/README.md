@@ -29,7 +29,7 @@ From the project root:
 ```bash
 python3 simulation_study/simulate_section72_estimators.py --r 1000 --n 300 --folds 5 --seed 20260511 --out simulation_study/output/section72_final
 python3 simulation_study/simulate_section73_long_horizon.py --r 1000 --n 300 --folds 5 --seed 20260511 --out simulation_study/output/section73_final
-python3 simulation_study/simulate_section74_pessimistic_policy_improvement.py --r 200 --n 300 --seed 20260601 --out simulation_study/output/section74
+python3 simulation_study/simulate_section74_pessimistic_policy_improvement.py --r 200 --n-grid 300,100,50 --folds 5 --seed 20260601 --c-grid 0.002,0.005,0.01,0.02,0.05 --out simulation_study/output/section74_final
 ```
 
 All three scripts write CSV outputs into subfolders under `simulation_study/output/`.
@@ -43,10 +43,19 @@ The outputs include:
 - `*_summary.csv`
   Monte Carlo summaries by estimator.
 - `*_summary.tex`
-  Generated manuscript table for Sections 7.2 and 7.3.
+  Generated manuscript table.
+- `*_caption.tex`
+  Generated manuscript caption tied to the run settings.
+- `run_manifest.json`
+  Seed, command, run settings, scientific target, runtime versions, script hash,
+  and hashes of every paper-facing output.
 
 The feasible augmented estimators use individual-level cross-fitting. For each
 fold, every continuation regression and every pseudo-response in the backward
 recursion is fitted using the training individuals only; the resulting
 pseudo-outcomes are evaluated on the held-out individuals. The oracle rows are
 benchmarks and do not use estimated nuisance regressions.
+
+Section 7.4 applies the same five-fold continuation-regression recursion to each
+coordinate of the policy gradient. Its oracle-tail rows are nuisance-estimation
+benchmarks; the feasible-tail rows are the primary implementable analysis.

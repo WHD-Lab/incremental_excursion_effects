@@ -84,6 +84,21 @@ def outputs(out,metrics,reps,curves,e,skip):
     lines=["\\begin{tabular}{lrrl}","\\hline","Summary & Mean & MC s.d. & Interpretation \\\\","\\hline"]
     for label,key,note in ROWS: mu,sd=stats(metrics[key]); lines.append(f"{label} & {mu:.4f} & {sd:.4f} & {note} \\\\")
     lines += ["\\hline","\\end{tabular}"]; (td/"sim_summary.tex").write_text("\n".join(lines)+"\n")
+    (td/"sim_table_caption.tex").write_text(
+        "\\newcommand{\\SimMotivationTableCaption}{Monte Carlo summaries for the "
+        "motivating personalized-policy example, "
+        f"based on {len(reps)} Monte Carlo replicates.}}\n"
+    )
+    (td/"sim_figure_caption.tex").write_text(
+        "\\newcommand{\\SimMotivationFigureCaption}{Time-varying derivatives of "
+        "the remaining average utility under common "
+        "and personalized future-path tilts. Solid lines are Monte Carlo means "
+        "of replicate-specific averages, dashed lines are exact population "
+        "derivatives from the finite-state recursion, and shaded regions are "
+        "pointwise means plus or minus $1.96$ Monte Carlo standard deviations "
+        "across replicates. They are variability bands, not standard errors for "
+        "the Monte Carlo mean.}\n"
+    )
     summaries={}; fields=["time"]
     for name,rs in curves.items():
         mat=np.vstack(rs); mu=mat.mean(0); sd=mat.std(0,ddof=1); summaries[name]=dict(mean=mu,sd=sd,lo=mu-1.96*sd,hi=mu+1.96*sd,truth=e["truth"][name]); fields += [f"{name}_{x}" for x in ("mean","mc_sd","lo","hi","truth")]
@@ -101,7 +116,11 @@ def outputs(out,metrics,reps,curves,e,skip):
         pad=.08*(ymax-ymin); ymin-=pad; ymax+=pad
         sx=lambda u:left+(u-1)*(width-left-right)/(len(next(iter(summaries.values()))["mean"])-1)
         sy=lambda y:bottom+(y-ymin)*(height-bottom-top)/(ymax-ymin)
-        cv=Canvas(str(fd/"sim_future_path_effects.pdf"),pagesize=(width,height))
+        cv=Canvas(
+            str(fd/"sim_future_path_effects.pdf"),
+            pagesize=(width,height),
+            invariant=1,
+        )
         cv.setFillColor(HexColor("#FFFFFF")); cv.rect(0,0,width,height,stroke=0,fill=1)
         cv.setFillColor(HexColor("#333333"))
         cv.setFont("Helvetica-Bold",12); cv.drawCentredString(width/2,height-22,"Time-varying future-path incremental effects")
@@ -148,7 +167,7 @@ def main():
         for name in a.directions: curves[name].append(cs[name])
         if (r+1)%100==0: print(f"Completed {r+1}/{a.replicates} replicates")
     outputs(out,metrics,reps,curves,e,a.skip_plots)
-    files=[out/"tables"/name for name in ("sim_summary.csv","sim_summary.tex","sim_replicates.csv","sim_time_series_summary.csv")]
+    files=[out/"tables"/name for name in ("sim_summary.csv","sim_summary.tex","sim_table_caption.tex","sim_figure_caption.tex","sim_replicates.csv","sim_time_series_summary.csv")]
     if not a.skip_plots: files.append(out/"figures"/"sim_future_path_effects.pdf")
     try: commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True,stderr=subprocess.DEVNULL).strip()
     except Exception: commit=None

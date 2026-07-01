@@ -1,8 +1,8 @@
 {
   "script": "aim1_simulation_example/simulate_future_path_motivation.py",
-  "script_sha256": "4aa5e205067eb5ac3b547d91a7302329ecaad0e67dfd59a9347f6a0231a37467",
+  "script_sha256": "0924dd35cf2f9c59b40d35d79155d0b23555210c393c8f629f6e39990864108e",
   "command": "python3 aim1_simulation_example/simulate_future_path_motivation.py --n 300 --t 100 --r 1000 --seed 20260630 --directions common,personalized --out aim1_simulation_example/paper_run/future_path",
-  "git_commit_at_generation": "180bb1772c3f89bbb66f87dd108cad88919f69c3",
+  "git_commit_at_generation": "638a0df4f082715e5f453a42a46dd3f932fdcdbe",
   "config": {
     "n": 300,
     "horizon": 100,
@@ -39,8 +39,10 @@
   "outputs": {
     "tables/sim_summary.csv": "f5a22c65ec1b8dc857642c6f6dac2b0b38d44b7afa042870f494d087e899142c",
     "tables/sim_summary.tex": "566b32a96777eadefeaa55fefd00b1bf5717848e7ddae28043c9aec170e43320",
+    "tables/sim_table_caption.tex": "5bd8ca851a8cdd424198288fd3857274adba5feab2522e055d0fb267460273a8",
+    "tables/sim_figure_caption.tex": "8b0d05d78366a5b57ddcc7763139c33129d4c0772edb26b9336fb08fa7ff360e",
     "tables/sim_replicates.csv": "8976323a1996dd51db45c688ca67796a08b930306f409b496a38165c5d648089",
     "tables/sim_time_series_summary.csv": "b025f43bbfffea31c5777ae94735a3cb373910cd45de65d3c45a641f69ad217a",
-    "figures/sim_future_path_effects.pdf": "95d8c614905aa5163cda2900c7846ed8f6e8ea94d63f5afaa69385e8e7252176"
+    "figures/sim_future_path_effects.pdf": "9220e30d743852bcc5fb88724ef2ba4ca2b702e90d4f1a32c2ffef4876e89590"
   }
 }

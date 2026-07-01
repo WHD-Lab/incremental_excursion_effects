@@ -1,0 +1,50 @@
+{
+  "script": "simulation_study/simulate_section74_pessimistic_policy_improvement.py",
+  "script_sha256": "2df534e1c3968ed6bf72df9d73db3009bc5b45999bc2e4b201fa3e05f92fe215",
+  "command": "python3 simulation_study/simulate_section74_pessimistic_policy_improvement.py --r 200 --n-grid 300,100,50 --folds 5 --seed 20260601 --alpha 0.05 --c-grid 0.002,0.005,0.01,0.02,0.05 --out simulation_study/output/section74_final",
+  "git_commit_at_generation": "638a0df4f082715e5f453a42a46dd3f932fdcdbe",
+  "runtime": {
+    "python": "3.12.13",
+    "numpy": "2.3.5",
+    "platform": "macOS-26.5.1-arm64-arm-64bit"
+  },
+  "parameters": {
+    "sample_sizes": [
+      300,
+      100,
+      50
+    ],
+    "replicates": 200,
+    "seed": 20260601,
+    "folds": 5,
+    "alpha": 0.05,
+    "trust_region_radii": [
+      0.002,
+      0.005,
+      0.01,
+      0.02,
+      0.05
+    ],
+    "displayed_radius": 0.02
+  },
+  "scientific_design": {
+    "utility": "uniform average of outcomes over the full horizon",
+    "policy_features": [
+      "intercept",
+      "current binary state",
+      "lagged outcome",
+      "scaled cumulative burden",
+      "scaled decision time"
+    ],
+    "feasible_gradient": "vector tail pseudo-outcome with the complete continuation recursion cross-fitted by individual",
+    "oracle_tail_gradient": "benchmark only",
+    "confidence_cutoff": "Wilson-Hilferty approximation to chi-square quantile"
+  },
+  "outputs": {
+    "section74_truth.csv": "02804f62fa9f692bcdad95c5063e0ec777c8b36b266ebbf093ed77f79404018a",
+    "section74_replicates.csv": "ebd9991330bae8ca62365aa66b012a9a6c941abf1179b916a2a9110144a396c4",
+    "section74_summary.csv": "1e62de3deb7f6cf9c63c4f3c4cd27178f513b7f96ef56083c73b858883bb9835",
+    "section74_summary.tex": "0fbde197bfa136ce30598de9d9de7598d62b6b5b2de39d94f9654e55ffe851d1",
+    "section74_caption.tex": "ed780382f4e67a6f5325477b81c9002b82d21e10badd7c300416a6e4e1b96e47"
+  }
+}
