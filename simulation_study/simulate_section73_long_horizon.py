@@ -6,7 +6,14 @@ from pathlib import Path
 
 import numpy as np
 
-from section72_73_common import clip_prob, expit, fit_ols, se_from_contrib, write_csv
+from section72_73_common import (
+    clip_prob,
+    expit,
+    fit_ols,
+    make_fold_ids,
+    se_from_contrib,
+    write_csv,
+)
 
 
 @dataclass(frozen=True)
@@ -323,31 +330,77 @@ def estimator_direct(
     return float(np.mean(contrib)), contrib
 
 
-def estimator_aug_tail_working(
+def crossfit_tail_predictions(
     dataset: dict[str, np.ndarray],
     weights: np.ndarray,
     cfg: OmittedModeratorConfig,
-    direction: str,
-) -> tuple[float, np.ndarray]:
+    fold_ids: np.ndarray,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     n = dataset["states"].shape[0]
+    q_obs = np.zeros((n, cfg.horizon), dtype=float)
+    q0 = np.zeros((n, cfg.horizon), dtype=float)
+    q1 = np.zeros((n, cfg.horizon), dtype=float)
+    for fold in np.unique(fold_ids):
+        train = fold_ids != fold
+        valid = fold_ids == fold
+        n_train = int(np.sum(train))
+        n_valid = int(np.sum(valid))
+        v_next_train = np.zeros(n_train, dtype=float)
+        for u in range(cfg.horizon - 1, -1, -1):
+            time_idx = u + 1
+            states_train = dataset["states"][train, u, :]
+            actions_train = dataset["actions"][train, u]
+            probs_train = dataset["probs"][train, u]
+            z_train = weights[u] * dataset["outcomes"][train, u] + v_next_train
+            coef = fit_ols(
+                feature_matrix(states_train, actions_train, time_idx, cfg.horizon),
+                z_train,
+            )
+
+            states_valid = dataset["states"][valid, u, :]
+            actions_valid = dataset["actions"][valid, u]
+            q_obs[valid, u] = predict_ols(
+                states_valid, actions_valid, time_idx, cfg.horizon, coef
+            )
+            q0[valid, u] = predict_ols(
+                states_valid, np.zeros(n_valid, dtype=int), time_idx, cfg.horizon, coef
+            )
+            q1[valid, u] = predict_ols(
+                states_valid, np.ones(n_valid, dtype=int), time_idx, cfg.horizon, coef
+            )
+
+            q0_train = predict_ols(
+                states_train, np.zeros(n_train, dtype=int), time_idx, cfg.horizon, coef
+            )
+            q1_train = predict_ols(
+                states_train, np.ones(n_train, dtype=int), time_idx, cfg.horizon, coef
+            )
+            v_next_train = probs_train * q1_train + (1 - probs_train) * q0_train
+    return q_obs, q0, q1
+
+
+def estimator_aug_tail_crossfit(
+    dataset: dict[str, np.ndarray],
+    weights: np.ndarray,
+    direction: str,
+    predictions: tuple[np.ndarray, np.ndarray, np.ndarray],
+) -> tuple[float, np.ndarray]:
     tails = tail_utilities(dataset["outcomes"], weights)
-    contrib_total = np.zeros(n, dtype=float)
-    v_next = np.zeros(n, dtype=float)
-    for u in range(cfg.horizon - 1, -1, -1):
-        time_idx = u + 1
-        states_u = dataset["states"][:, u, :]
-        a_u = dataset["actions"][:, u]
-        p_u = dataset["probs"][:, u]
-        z_u = weights[u] * dataset["outcomes"][:, u] + v_next
-        coef = fit_ols(feature_matrix(states_u, a_u, time_idx, cfg.horizon), z_u)
-        q_obs = predict_ols(states_u, a_u, time_idx, cfg.horizon, coef)
-        q0 = predict_ols(states_u, np.zeros(n, dtype=int), time_idx, cfg.horizon, coef)
-        q1 = predict_ols(states_u, np.ones(n, dtype=int), time_idx, cfg.horizon, coef)
-        g_u = direction_values(states_u, direction)
-        contrib_total += g_u * (
-            (a_u - p_u) * (tails[:, u] - q_obs) + p_u * (1 - p_u) * (q1 - q0)
-        )
-        v_next = p_u * q1 + (1 - p_u) * q0
+    q_obs, q0, q1 = predictions
+    g = np.column_stack(
+        [
+            direction_values(dataset["states"][:, u, :], direction)
+            for u in range(dataset["states"].shape[1])
+        ]
+    )
+    contrib_total = np.sum(
+        g
+        * (
+            (dataset["actions"] - dataset["probs"]) * (tails - q_obs)
+            + dataset["probs"] * (1 - dataset["probs"]) * (q1 - q0)
+        ),
+        axis=1,
+    )
     return float(np.mean(contrib_total)), contrib_total
 
 
@@ -378,7 +431,7 @@ def summarise_records(
     truths: dict[str, float],
 ) -> list[dict[str, float | str]]:
     targets = ["g_s2", "g_s3"]
-    estimators = ["direct", "aug_tail_working", "aug_tail_oracle"]
+    estimators = ["direct", "aug_tail_crossfit", "aug_tail_oracle"]
     out: list[dict[str, float | str]] = []
     for target in targets:
         target_records = [r for r in records if r["target"] == target]
@@ -425,6 +478,7 @@ def run_mc(
     r: int,
     seed: int,
     cfg: OmittedModeratorConfig,
+    n_folds: int = 5,
 ) -> tuple[dict[str, object], list[dict[str, float | str]]]:
     rng = np.random.default_rng(seed)
     exact = exact_recursions(cfg)
@@ -433,10 +487,13 @@ def run_mc(
     for rep in range(r):
         rep_rng = np.random.default_rng(rng.integers(1, 2**31 - 1))
         data = simulate_dataset(n, cfg, rep_rng)
+        fold_ids = make_fold_ids(n, n_folds, rep_rng)
+        predictions = crossfit_tail_predictions(data, weights, cfg, fold_ids)
         for target in ("g_s2", "g_s3"):
             estimates = [
                 ("direct",) + estimator_direct(data, weights, target),
-                ("aug_tail_working",) + estimator_aug_tail_working(data, weights, cfg, target),
+                ("aug_tail_crossfit",)
+                + estimator_aug_tail_crossfit(data, weights, target, predictions),
                 ("aug_tail_oracle",) + estimator_aug_tail_oracle(data, exact, weights, cfg, target),
             ]
             for estimator, estimate, contrib in estimates:
@@ -462,6 +519,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--r", type=int, default=200, help="Number of Monte Carlo replicates.")
     parser.add_argument("--seed", type=int, default=20260511, help="Random seed.")
     parser.add_argument(
+        "--folds",
+        type=int,
+        default=5,
+        help="Number of individual-level cross-fitting folds.",
+    )
+    parser.add_argument(
         "--out",
         type=Path,
         default=Path("simulation_study") / "output" / "section73",
@@ -470,10 +533,45 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def write_tex_table(path: Path, rows: list[dict[str, float | str]], n_folds: int) -> None:
+    labels = {
+        "direct": "Direct score",
+        "aug_tail_crossfit": f"Augmented, tail ({n_folds}-fold)",
+        "aug_tail_oracle": "Oracle tail regression",
+    }
+    target_labels = {"g_s2": r"$g^{(2)}$", "g_s3": r"$g^{(3)}$"}
+    lines = [
+        r"\begin{tabular}{llcccccc}",
+        r"\hline",
+        r"Target & Estimator & Truth & Bias & MC s.d. & RMSE & Coverage & Rel. eff. \\",
+        r"\hline",
+    ]
+    for row in rows:
+        truth = float(row["truth"])
+        bias = float(row["bias"])
+        truth_text = f"{truth:.4f}"
+        bias_text = f"{bias:.4f}" if bias >= 0 else f"${bias:.4f}$"
+        lines.append(
+            f"{target_labels[str(row['target'])]} & {labels[str(row['estimator'])]} & "
+            f"{truth_text} & {bias_text} & {float(row['mc_sd']):.4f} & "
+            f"{float(row['rmse']):.4f} & {float(row['coverage']):.3f} & "
+            f"{float(row['rel_eff_vs_direct']):.2f} \\\\"
+        )
+    lines.extend([r"\hline", r"\end{tabular}"])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def main() -> None:
     args = parse_args()
     cfg = OmittedModeratorConfig()
-    exact, records = run_mc(n=args.n, r=args.r, seed=args.seed, cfg=cfg)
+    exact, records = run_mc(
+        n=args.n,
+        r=args.r,
+        seed=args.seed,
+        cfg=cfg,
+        n_folds=args.folds,
+    )
     summary = summarise_records(records, exact["truths"])
     truth_rows = [
         {
@@ -481,6 +579,7 @@ def main() -> None:
             "n": args.n,
             "r": args.r,
             "seed": args.seed,
+            "folds": args.folds,
             "target": target,
             "theta_true": truth,
             "horizon": cfg.horizon,
@@ -492,6 +591,7 @@ def main() -> None:
     write_csv(args.out / "section73_truth.csv", truth_rows)
     write_csv(args.out / "section73_replicates.csv", records)
     write_csv(args.out / "section73_summary.csv", summary)
+    write_tex_table(args.out / "section73_summary.tex", summary, args.folds)
 
 
 if __name__ == "__main__":

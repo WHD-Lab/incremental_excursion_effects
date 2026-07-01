@@ -27,8 +27,8 @@ This folder holds the paper-facing simulation code for Sections 7.2, 7.3, and 7.
 From the project root:
 
 ```bash
-python3 simulation_study/simulate_section72_estimators.py --r 1000 --n 300 --seed 20260511 --out simulation_study/output/section72_final
-python3 simulation_study/simulate_section73_long_horizon.py --r 1000 --n 300 --seed 20260511 --out simulation_study/output/section73_final
+python3 simulation_study/simulate_section72_estimators.py --r 1000 --n 300 --folds 5 --seed 20260511 --out simulation_study/output/section72_final
+python3 simulation_study/simulate_section73_long_horizon.py --r 1000 --n 300 --folds 5 --seed 20260511 --out simulation_study/output/section73_final
 python3 simulation_study/simulate_section74_pessimistic_policy_improvement.py --r 200 --n 300 --seed 20260601 --out simulation_study/output/section74
 ```
 
@@ -42,3 +42,11 @@ The outputs include:
   Replicate-level estimates, standard errors, and coverage indicators.
 - `*_summary.csv`
   Monte Carlo summaries by estimator.
+- `*_summary.tex`
+  Generated manuscript table for Sections 7.2 and 7.3.
+
+The feasible augmented estimators use individual-level cross-fitting. For each
+fold, every continuation regression and every pseudo-response in the backward
+recursion is fitted using the training individuals only; the resulting
+pseudo-outcomes are evaluated on the held-out individuals. The oracle rows are
+benchmarks and do not use estimated nuisance regressions.

@@ -669,36 +669,90 @@ The resulting estimates are plugged into \eqref{eq:aug-score-tail-main} to const
 
 In practice, the regressions for $\widehat Q_{t,u}$ may be fit either separately within treatment groups or jointly as functions of $(H_u,A_u)$ and then evaluated at $a=0$ and $a=1$. The recursion does not eliminate the challenge of prediction from rich histories, but it converts a difficult long-horizon regression problem into a sequence of one-step-ahead regressions.
 
+\noindent\textit{Individual-level cross-fitting.}
+Let $\mathcal I_1,\ldots,\mathcal I_K$ be a data-independent partition of the $n$ individuals, where $K$ is fixed, $n_k=|\mathcal I_k|$, and $n_k/n\to\rho_k\in(0,1)$.  For each fold $k$, fit the \emph{entire} backward recursion in Proposition~\ref{prop:backward} using only the training individuals $\mathcal I_k^c$.  In particular, every pseudo-response used at an earlier time must be constructed from continuation regressions fitted within the same training sample.  Denote the resulting regressions by $\widehat Q_t^{(-k)}$ and, for $i\in\mathcal I_k$, set
+\[
+\widehat\phi_{it}^{(-k)}
+=
+\phi_t^{g,\mathrm{tail}}(O_i;\widehat Q_t^{(-k)}).
+\]
+The cross-fitted augmented estimator and its variance estimator are
+\begin{equation}
+\widehat\psi_{t,\mathrm{cf}}^g
+=\frac1n\sum_{k=1}^K\sum_{i\in\mathcal I_k}
+\widehat\phi_{it}^{(-k)},
+\qquad
+\widehat\sigma_{t,\mathrm{cf}}^2
+=\frac1n\sum_{k=1}^K\sum_{i\in\mathcal I_k}
+\{\widehat\phi_{it}^{(-k)}-\widehat\psi_{t,\mathrm{cf}}^g\}^2.
+\label{eq:crossfit-estimator}
+\end{equation}
+The split is by individual, not by decision time, because the repeated observations within a trajectory are dependent.  The same construction applies to the full-regression pseudo-outcome by fitting all $m_{t,u}$ on each training fold.
+
 \subsection{Large-sample theory}
 
-We next establish large-sample theory for both the direct and augmented estimators.
+We work with fixed $T$, fixed starting time $t$, and a fixed prespecified direction.  For a function $Z(O)$, write $\|Z\|_{P,2}^2=\E\{Z(O)^2\}$.
 
-\begin{theorem}[Asymptotic linearity and normality]
+\begin{theorem}[Cross-fitted asymptotic linearity and variance consistency]
 \label{thm:asym}
-Assume the observations are independent across individuals and the relevant second moments are finite. Then the direct estimator satisfies
+Suppose the individual trajectories are independent and identically distributed.  The direct estimator satisfies
 \[
 \sqrt{n}\left(\widehat\psi_{t,\mathrm{dir}}^g-\theta_t^g\right)
 =
 \frac{1}{\sqrt{n}}\sum_{i=1}^{n}
-\left\{U_{it}G_{it}^g-\theta_t^g\right\}
-+o_p(1),
+\left\{U_{it}G_{it}^g-\theta_t^g\right\},
 \]
-and is therefore asymptotically normal with variance $\Var\!\left\{U_tG_t^g\right\}$.
-If, in addition, the working regressions are estimated either in finite-dimensional regular models or by cross-fitting, then
+and is asymptotically normal when $\E\{(U_tG_t^g)^2\}<\infty$.
+
+For the cross-fitted estimator, suppose there are deterministic working regressions $Q_t^\ast=(Q_{t,t}^\ast,\ldots,Q_{t,T}^\ast)$ such that, for every fold,
+\begin{equation}
+\left\|
+\phi_t^{g,\mathrm{tail}}(\,\cdot\,;\widehat Q_t^{(-k)})
+-\phi_t^{g,\mathrm{tail}}(\,\cdot\,;Q_t^\ast)
+\right\|_{P,2}
+=o_p(1),
+\label{eq:crossfit-l2}
+\end{equation}
+and $\E[\{\phi_t^{g,\mathrm{tail}}(O;Q_t^\ast)\}^2]<\infty$.  Then
 \[
-\sqrt{n}\left(\widehat\psi_{t,\mathrm{aug}}^g-\theta_t^g\right)
+\sqrt{n}\left(\widehat\psi_{t,\mathrm{cf}}^g-\theta_t^g\right)
 =
 \frac{1}{\sqrt{n}}\sum_{i=1}^{n}
 \left\{\phi_t^{g,\mathrm{tail}}(O_i;Q_t^\ast)-\theta_t^g\right\}
 +o_p(1)
 \]
-for some limiting working regressions $Q_t^\ast=(Q_{t,t}^\ast,\ldots,Q_{t,T}^\ast)$, and hence
+and hence
 \[
-\sqrt{n}\left(\widehat\psi_{t,\mathrm{aug}}^g-\theta_t^g\right)
+\sqrt{n}\left(\widehat\psi_{t,\mathrm{cf}}^g-\theta_t^g\right)
 \overset{d}{\longrightarrow}
-N\!\left(0,\Var\!\left\{\phi_t^{g,\mathrm{tail}}(O;Q_t^\ast)\right\}\right).
+N(0,\sigma_{t,\ast}^2),
+\qquad
+\sigma_{t,\ast}^2
+=\Var\!\left\{\phi_t^{g,\mathrm{tail}}(O;Q_t^\ast)\right\}.
 \]
+Moreover, $\widehat\sigma_{t,\mathrm{cf}}^2\overset{p}{\to}\sigma_{t,\ast}^2$, so Wald intervals based on $\widehat\sigma_{t,\mathrm{cf}}/\sqrt n$ have asymptotic coverage $1-\alpha$ when $\sigma_{t,\ast}^2>0$.
 \end{theorem}
+
+The theorem and variance conclusion apply verbatim to the full-regression pseudo-outcome in~\eqref{eq:aug-score-full-main} under the analogous fold-specific $L_2(P)$ condition.
+
+Condition~\eqref{eq:crossfit-l2} is a stability condition on the pseudo-outcome actually averaged by the estimator.  A transparent sufficient condition is that $T$ is fixed, the directions are uniformly bounded, and, for every $u$, $a$, and fold,
+\[
+\|\widehat Q_{t,u}^{(-k)}(\,\cdot\,,a)-Q_{t,u}^\ast(\,\cdot\,,a)\|_{P,2}=o_p(1),
+\]
+with a square-integrable envelope for the corresponding pseudo-outcomes.  No product-rate condition is needed here: known randomization and Theorem~\ref{thm:augmented} make the pseudo-outcome difference conditionally mean zero for any training-sample-fixed working regressions.  Cross-fitting is what permits that conditional-centering argument.
+
+\begin{proposition}[Same-sample finite-dimensional fits]
+\label{prop:same-sample-asym}
+Suppose the full backward recursion is indexed by a fixed-dimensional parameter $\beta$, with limiting value $\beta^\ast$, and is fitted on the full sample by a regular stacked M-estimator.  Specifically, assume $\widehat\beta-\beta^\ast=O_p(n^{-1/2})$, the population Jacobian of the stacked estimating equations is nonsingular, and both the estimating equations and $\phi_t^{g,\mathrm{tail}}(O;Q_t(\beta))$ are twice continuously differentiable near $\beta^\ast$ with square-integrable derivative envelopes.  Then
+\[
+\widehat\psi_{t,\mathrm{aug}}^g-\theta_t^g
+=
+\frac1n\sum_{i=1}^n
+\{\phi_t^{g,\mathrm{tail}}(O_i;Q_t(\beta^\ast))-\theta_t^g\}
++o_p(n^{-1/2}).
+\]
+The empirical variance of the fitted pseudo-outcomes is consistent for the variance of the displayed influence function.  Thus same-sample fitting is justified under these explicit regular parametric conditions; it is not a consequence of empirical mean-square consistency alone.
+\end{proposition}
 
 \subsection{Semiparametric efficiency for fixed directions}
 
@@ -795,6 +849,26 @@ and
 p_u(H_{iu})\{1-p_u(H_{iu})\}
 f_{t,u}(H_{iu})f_{t,u}(H_{iu})^\top .
 \]
+Here $\widehat\Phi_{it}^\Gamma$ is evaluated with the fold-specific recursion fitted without individual $i$, exactly as in~\eqref{eq:crossfit-estimator}.
+
+\begin{corollary}[Cross-fitted vector-gradient inference]
+\label{cor:vector-crossfit}
+Let the feature dimension $d$ be fixed.  Suppose there is a deterministic $Q_t^\ast$ such that, for every fold,
+\[
+\|\Phi_t^\Gamma(\,\cdot\,;\widehat Q_t^{(-k)})
+-\Phi_t^\Gamma(\,\cdot\,;Q_t^\ast)\|_{P,2}=o_p(1),
+\]
+where the norm is Euclidean inside the $L_2(P)$ norm, and suppose $\E\|\Phi_t^\Gamma(O;Q_t^\ast)\|_2^2<\infty$.  Then
+\[
+\sqrt n(\widehat\Gamma_t-\Gamma_t)
+=
+\frac1{\sqrt n}\sum_{i=1}^n
+\{\Phi_t^\Gamma(O_i;Q_t^\ast)-\Gamma_t\}+o_p(1)
+\overset d\longrightarrow N_d(0,\Sigma_t),
+\]
+where $\Sigma_t=\Var\{\Phi_t^\Gamma(O;Q_t^\ast)\}$, and $\widehat\Sigma_t\overset p\longrightarrow\Sigma_t$.  The same conclusion holds for a fixed collection of scalar targets by stacking their cross-fitted pseudo-outcomes and using their empirical covariance matrix.
+\end{corollary}
+
 The non-pessimistic plug-in natural-gradient update in the trust region
 $\widehat{\mathcal E}_{t,c}=\{\eta:\eta^\top\widehat M_t\eta\le c\}$ is
 \[
@@ -854,7 +928,7 @@ possibly with prespecified clipping to preserve exploration and operational safe
 
 \begin{theorem}[High-confidence local policy improvement]
 \label{thm:pessimistic-policy}
-Assume $\widehat\Gamma_t$ is asymptotically linear with influence function $\Phi_t^\Gamma(O;Q_t^\ast)-\Gamma_t$, $\widehat\Sigma_t\overset{p}{\to}\Sigma_t$ with $\Sigma_t$ positive definite, and $\widehat M_t\overset{p}{\to}M_t$ with $M_t$ positive definite. If the confidence ellipsoid above has asymptotic coverage $1-\alpha$, then with probability approaching at least $1-\alpha$,
+Assume the conditions of Corollary~\ref{cor:vector-crossfit}, with $\Sigma_t$ positive definite, and $\widehat M_t\overset{p}{\to}M_t$ with $M_t$ positive definite. Then with probability approaching at least $1-\alpha$,
 \[
 \eta^\top\Gamma_t
 \ge
@@ -959,34 +1033,25 @@ We simulate trajectories for $n=300$ individuals over $T=100$ decision times und
 \[
 U_t=\sum_{v=t}^{T}c_{t,v}Y_{v+1},
 \]
-with uniform weights $c_{t,v}$, so the target is a long-run average future-path derivative. Because the state space is discrete and low dimensional, the true value of $\theta_t^g$ can be computed exactly by backward recursion. Throughout this section, results will be based on $1000$ Monte Carlo replicates.
+with uniform weights $c_{t,v}$, so the target is a long-run average future-path derivative. Because the state space is discrete and low dimensional, the true value of $\theta_t^g$ can be computed exactly by backward recursion. Results are based on $1000$ Monte Carlo replicates.
 
 \noindent\textit{Estimators.}
 For each replicate, we computed:
 \begin{enumerate}
 \item the direct score estimator based on Theorem~\ref{thm:score};
-\item the augmented estimator based on the full regression $m_{t,u}(H_u,A_u)$;
-\item the augmented estimator based on the recursive tail regressions $Q_{t,u}(H_u,A_u)$.
+\item the augmented estimator based on the full regression $m_{t,u}(H_u,A_u)$, using five-fold cross-fitting by individual;
+\item the augmented estimator based on the recursive tail regressions $Q_{t,u}(H_u,A_u)$, again using five-fold cross-fitting by individual.
 \end{enumerate}
-To benchmark the recursion itself, we also report an oracle tail-regression estimator that plugs in the exact continuation regressions from the discrete-state recursion. The working full-regression and tail-regression estimators both use simple least-squares outcome models, so the comparison isolates the effect of the recursive representation rather than relying on highly tuned prediction machinery.
+Within each training fold, the complete backward recursion is fitted without using any outcome from the held-out individuals; its fold-specific pseudo-outcomes are then evaluated only on those individuals. To benchmark the recursion itself, we also report an oracle tail-regression estimator that plugs in the exact continuation regressions from the discrete-state recursion. The working full-regression and tail-regression estimators both use simple least-squares outcome models, so the comparison isolates the effect of the recursive representation rather than relying on highly tuned prediction machinery.
 
 \noindent\textit{Performance summaries.}
-The main summaries are bias, Monte Carlo standard deviation, root mean squared error, average estimated standard error, and confidence interval coverage. We also report relative efficiency against the direct score estimator. The results in Table~\ref{tab:sim-estimators} show that all three estimators were essentially unbiased, but their precisions differed sharply. The direct estimator had Monte Carlo standard deviation 0.1088, whereas the full-regression and tail-regression estimators reduced this to 0.0158 and 0.0117, respectively. The recursive tail estimator achieved about 86-fold relative efficiency, nearly matching the oracle benchmark.
+The main summaries are bias, Monte Carlo standard deviation, root mean squared error, average estimated standard error, and confidence interval coverage. We also report relative efficiency against the direct score estimator. The results in Table~\ref{tab:sim-estimators} show that all four estimators were essentially unbiased, but their precisions differed sharply. The cross-fitted recursive estimator nearly matched the oracle benchmark while retaining feasible nuisance estimation and valid out-of-fold standard errors.
 
 \begin{table}[t]
 \centering
-\caption{Finite-sample performance of the proposed estimators in the baseline micro-randomized trial setting, based on $1000$ Monte Carlo replicates with $n=300$ individuals and $T=100$ decision times.}
+\caption{Finite-sample performance of the proposed estimators in the baseline micro-randomized trial setting, based on $1000$ Monte Carlo replicates with $n=300$ individuals and $T=100$ decision times. Non-oracle nuisance regressions use five-fold cross-fitting by individual.}
 \label{tab:sim-estimators}
-\begin{tabular}{lcccccc}
-\hline
-Estimator & Bias & MC s.d. & RMSE & Mean s.e. & Coverage & Rel. eff. \\
-\hline
-Direct score & 0.0003 & 0.1088 & 0.1087 & 0.1123 & 0.960 & 1.00 \\
-Augmented, full regression & $-0.0001$ & 0.0158 & 0.0158 & 0.0161 & 0.951 & 47.40 \\
-Augmented, tail regression & 0.0001 & 0.0117 & 0.0117 & 0.0115 & 0.947 & 85.92 \\
-Oracle tail regression & 0.0001 & 0.0117 & 0.0117 & 0.0116 & 0.949 & 86.31 \\
-\hline
-\end{tabular}
+\resizebox{\columnwidth}{!}{\input{simulation_study/output/section72_final/section72_summary.tex}}
 \end{table}
 
 \subsection{Longer-horizon and richer-history settings}
@@ -999,7 +1064,7 @@ We again simulate $n=300$ individuals over $T=100$ decision times, but now the o
 \[
 S_t=(S_{1t},S_{2t},S_{3t}),
 \]
-where each component is binary. Treatment assignment depends only on $S_{1t}$ through a known logistic randomization probability, so the observed policy ignores $S_{2t}$ and $S_{3t}$. Outcomes depend on the current state, the lagged outcome, cumulative treatment burden, and time in study. The key feature is that $S_{2t}$ is a genuine moderator of the future-path treatment effect, whereas $S_{3t}$ is not. We use a geometrically weighted long-run utility and compute exact target values by recursion. Results will again be based on $1000$ Monte Carlo replicates.
+where each component is binary. Treatment assignment depends only on $S_{1t}$ through a known logistic randomization probability, so the observed policy ignores $S_{2t}$ and $S_{3t}$. Outcomes depend on the current state, the lagged outcome, cumulative treatment burden, and time in study. The key feature is that $S_{2t}$ is a genuine moderator of the future-path treatment effect, whereas $S_{3t}$ is not. We use a geometrically weighted long-run utility and compute exact target values by recursion. Results are based on $1000$ Monte Carlo replicates.
 
 \noindent\textit{Questions.}
 This simulation addresses two questions. First, can the proposed estimand distinguish an omitted variable that truly moderates the future-path effect from one that does not? Second, does recursive augmentation remain effective in this more structured setting, where the scientific target is tied to moderation outside the policy class used for treatment assignment?
@@ -1008,24 +1073,13 @@ This simulation addresses two questions. First, can the proposed estimand distin
 We consider two fixed directions. The first, $g^{(2)}$, points in the direction indexed by $S_{2t}$ and therefore targets a genuine omitted incremental moderator. The second, $g^{(3)}$, points in the direction indexed by $S_{3t}$ and serves as a null comparison. If the proposed method is working as intended, the estimated derivative for $g^{(2)}$ should be detectably nonzero, whereas the derivative for $g^{(3)}$ should be close to zero.
 
 \noindent\textit{Performance summaries.}
-For each target direction, we report truth, bias, Monte Carlo standard deviation, root mean squared error, coverage, and relative efficiency; mean standard errors are retained in the reproducible CSV output. Table~\ref{tab:sim-moderation} complements the estimator comparison in Table~\ref{tab:sim-estimators} with a more scientific demonstration of what the parameter can reveal. For the genuine omitted moderator, the true directional effect was 0.0112, whereas for the null variable it was essentially zero. The augmented tail estimator recovered both targets accurately and was about 179 times as efficient as the direct estimator for $g^{(2)}$ and about 167 times as efficient for $g^{(3)}$.
+For each target direction, we report truth, bias, Monte Carlo standard deviation, root mean squared error, coverage, and relative efficiency; mean standard errors are retained in the reproducible CSV output. The feasible tail regressions use the same five-fold, individual-level backward-recursion procedure as in Section~\ref{sec:sim-estimators}. Table~\ref{tab:sim-moderation} complements the estimator comparison in Table~\ref{tab:sim-estimators} with a more scientific demonstration of what the parameter can reveal. For the genuine omitted moderator, the true directional effect was 0.0112, whereas for the null variable it was essentially zero. The cross-fitted tail estimator recovered both targets accurately and closely matched the oracle estimator.
 
 \begin{table}[t]
 \centering
-\caption{Omitted-moderator simulation, based on $1000$ Monte Carlo replicates with $n=300$ individuals and $T=100$ decision times. The target $g^{(2)}$ indexes a genuine omitted moderator and $g^{(3)}$ indexes a null omitted variable.}
+\caption{Omitted-moderator simulation, based on $1000$ Monte Carlo replicates with $n=300$ individuals and $T=100$ decision times. The target $g^{(2)}$ indexes a genuine omitted moderator and $g^{(3)}$ indexes a null omitted variable; feasible tail regressions use five-fold cross-fitting by individual.}
 \label{tab:sim-moderation}
-\begin{tabular}{llcccccc}
-\hline
-Target & Estimator & Truth & Bias & MC s.d. & RMSE & Coverage & Rel. eff. \\
-\hline
-$g^{(2)}$ & Direct score & 0.0112 & 0.0013 & 0.1176 & 0.1175 & 0.943 & 1.00 \\
-$g^{(2)}$ & Augmented, tail regression & 0.0112 & $-0.0002$ & 0.0088 & 0.0088 & 0.950 & 179.12 \\
-$g^{(2)}$ & Oracle tail regression & 0.0112 & $-0.0002$ & 0.0088 & 0.0088 & 0.951 & 179.03 \\
-$g^{(3)}$ & Direct score & 0.0000 & 0.0045 & 0.1150 & 0.1150 & 0.955 & 1.00 \\
-$g^{(3)}$ & Augmented, tail regression & 0.0000 & 0.0001 & 0.0089 & 0.0089 & 0.951 & 167.47 \\
-$g^{(3)}$ & Oracle tail regression & 0.0000 & 0.0002 & 0.0089 & 0.0089 & 0.947 & 165.48 \\
-\hline
-\end{tabular}
+\resizebox{\columnwidth}{!}{\input{simulation_study/output/section73_final/section73_summary.tex}}
 \end{table}
 
 \subsection{Pessimistic natural-gradient policy improvement}
@@ -1549,40 +1603,59 @@ For the direct estimator, write
 =
 \frac{1}{n}\sum_{i=1}^{n}\{U_{it}G_{it}^g-\theta_t^g\}.
 \]
-Since the summands are independent and identically distributed with mean zero and finite variance, the central limit theorem implies
-\[
-\sqrt{n}\left(\widehat\psi_{t,\mathrm{dir}}^g-\theta_t^g\right)
-\overset{d}{\longrightarrow}
-N\!\left(0,\Var\{U_tG_t^g\}\right).
-\]
+The direct-estimator conclusion follows immediately from the central limit theorem.
 
-For the augmented estimator, suppose either that the nuisance regressions are estimated in a regular finite-dimensional model or, more generally, that the estimated cross-fitted pseudo-outcomes obey the expansion
+For the cross-fitted estimator, let $k(i)$ denote the validation fold containing individual $i$ and define
 \[
-\widehat\phi_{it}^{g,\mathrm{tail}}
+\Delta_{ik}
 =
-\phi_t^{g,\mathrm{tail}}(O_i;Q_t^\ast)+o_p(1)
+\phi_t^{g,\mathrm{tail}}(O_i;\widehat Q_t^{(-k)})
+-\phi_t^{g,\mathrm{tail}}(O_i;Q_t^\ast),
+\qquad i\in\mathcal I_k.
 \]
-in empirical mean-square, for some limiting working regressions $Q_t^\ast$. Then
+Conditional on the training data $\mathcal I_k^c$, both $\widehat Q_t^{(-k)}$ and $Q_t^\ast$ are fixed functions and the observations in $\mathcal I_k$ are independent of the fit.  The unbiasedness identity in Corollary~\ref{cor:tail} therefore gives
+\[
+\E(\Delta_{ik}\mid\mathcal I_k^c)=0.
+\]
+By conditional Chebyshev's inequality and $n_k/n\to\rho_k$,
 \begin{align*}
-\widehat\psi_{t,\mathrm{aug}}^g-\theta_t^g
+\sqrt n\frac{n_k}{n}
+\left\{\frac1{n_k}\sum_{i\in\mathcal I_k}\Delta_{ik}\right\}
 &=
-\frac{1}{n}\sum_{i=1}^{n}
-\left\{\widehat\phi_{it}^{g,\mathrm{tail}}-\theta_t^g\right\} \\
-&=
-\frac{1}{n}\sum_{i=1}^{n}
-\left\{\phi_t^{g,\mathrm{tail}}(O_i;Q_t^\ast)-\theta_t^g\right\}
-+o_p(n^{-1/2}),
+O_p\!\left(
+\|\phi_t^{g,\mathrm{tail}}(\,\cdot\,;\widehat Q_t^{(-k)})
+-\phi_t^{g,\mathrm{tail}}(\,\cdot\,;Q_t^\ast)\|_{P,2}
+\right) \\
+&=o_p(1).
 \end{align*}
-where the second step uses the assumed stability of the estimated pseudo-outcomes. By Corollary \ref{cor:tail},
+There are only finitely many folds, so summing the last display over $k$ yields
 \[
-\E\{\phi_t^{g,\mathrm{tail}}(O;Q_t^\ast)\}=\theta_t^g,
+\widehat\psi_{t,\mathrm{cf}}^g-\theta_t^g
+=
+\frac1n\sum_{i=1}^n
+\{\phi_t^{g,\mathrm{tail}}(O_i;Q_t^\ast)-\theta_t^g\}
++o_p(n^{-1/2}).
 \]
-so the summands again have mean zero. A central limit theorem therefore gives
+The summands have mean zero by Corollary~\ref{cor:tail}; the scalar central limit theorem proves asymptotic normality.
+
+It remains to prove variance consistency.  The same conditioning argument and Markov's inequality give
 \[
-\sqrt{n}\left(\widehat\psi_{t,\mathrm{aug}}^g-\theta_t^g\right)
-\overset{d}{\longrightarrow}
-N\!\left(0,\Var\{\phi_t^{g,\mathrm{tail}}(O;Q_t^\ast)\}\right).
+\frac1n\sum_{k=1}^K\sum_{i\in\mathcal I_k}\Delta_{ik}^2=o_p(1).
 \]
+Consequently, replacing the oracle pseudo-outcomes $\phi_t^{g,\mathrm{tail}}(O_i;Q_t^\ast)$ by their cross-fitted versions changes their empirical first and second moments by $o_p(1)$.  The law of large numbers and centering by $\widehat\psi_{t,\mathrm{cf}}^g$ then imply $\widehat\sigma_{t,\mathrm{cf}}^2\overset p\longrightarrow\sigma_{t,\ast}^2$.
+\end{proof}
+
+\begin{proof}[of Proposition~\ref{prop:same-sample-asym}]
+Write $\phi(O;\beta)=\phi_t^{g,\mathrm{tail}}\{O;Q_t(\beta)\}$.  A Taylor expansion around $\beta^\ast$ gives
+\begin{align*}
+\mathbb P_n\phi(\widehat\beta)
+&=
+\mathbb P_n\phi(\beta^\ast)
++\mathbb P_n\dot\phi(\beta^\ast)^\top
+(\widehat\beta-\beta^\ast)
++O_p(\|\widehat\beta-\beta^\ast\|^2).
+\end{align*}
+For every fixed $\beta$ near $\beta^\ast$, Corollary~\ref{cor:tail} gives $P\phi(\beta)=\theta_t^g$.  Differentiation under the expectation, justified by the derivative envelope, therefore yields $P\dot\phi(\beta^\ast)=0$.  Hence $\mathbb P_n\dot\phi(\beta^\ast)=O_p(n^{-1/2})$.  Since $\widehat\beta-\beta^\ast=O_p(n^{-1/2})$, both the linear nuisance term and the quadratic remainder are $O_p(n^{-1})$.  This proves the stated expansion.  The same Taylor argument gives empirical $L_2$ convergence of the fitted pseudo-outcomes to $\phi(O;\beta^\ast)$; the variance conclusion follows from the law of large numbers.
 \end{proof}
 
 \begin{proof}[of Theorem~\ref{thm:efficiency}]
@@ -1690,7 +1763,7 @@ which is orthogonal to both treatment-score directions.
 \section{Proofs and Details for Section \ref{sec:pessimistic-policy}}
 \label{app:pessimistic-policy}
 
-\begin{proof}[Vector asymptotic expansion for $\widehat\Gamma_t$]
+\begin{proof}[of Corollary~\ref{cor:vector-crossfit}]
 For any fixed $\eta\in\mathbb{R}^d$, substituting $g_{t,u,\eta}(H_u)=f_{t,u}(H_u)^\top\eta$ into Corollary~\ref{cor:tail} gives
 \[
 \eta^\top \E\{\Phi_t^\Gamma(O;Q)\}
@@ -1699,7 +1772,7 @@ For any fixed $\eta\in\mathbb{R}^d$, substituting $g_{t,u,\eta}(H_u)=f_{t,u}(H_u
 =
 \eta^\top\Gamma_t.
 \]
-Since this identity holds for every $\eta$, $\E\{\Phi_t^\Gamma(O;Q)\}=\Gamma_t$. If the fitted nuisance functions are obtained in regular finite-dimensional models or by cross-fitting and satisfy the empirical mean-square stability condition used in Theorem~\ref{thm:asym}, then
+Since this identity holds for every $\eta$, $\E\{\Phi_t^\Gamma(O;Q)\}=\Gamma_t$ for every fixed $Q$.  Apply the foldwise conditional-centering argument in the proof of Theorem~\ref{thm:asym} to each of the finitely many coordinates.  The assumed vector $L_2(P)$ convergence then gives
 \[
 \widehat\Gamma_t-\Gamma_t
 =
@@ -1707,15 +1780,7 @@ Since this identity holds for every $\eta$, $\E\{\Phi_t^\Gamma(O;Q)\}=\Gamma_t$.
 \left\{\Phi_t^\Gamma(O_i;Q_t^\ast)-\Gamma_t\right\}
 +o_p(n^{-1/2}).
 \]
-The multivariate central limit theorem yields
-\[
-\sqrt n(\widehat\Gamma_t-\Gamma_t)
-\overset{d}{\longrightarrow}
-N(0,\Sigma_t),
-\qquad
-\Sigma_t=\Var\{\Phi_t^\Gamma(O;Q_t^\ast)\}.
-\]
-The sample covariance of the estimated vector pseudo-outcomes is consistent under the same stability conditions and finite fourth moments.
+The multivariate central limit theorem yields the stated Gaussian limit.  The vector analogue of the empirical $L_2$ argument in Theorem~\ref{thm:asym} shows that replacing the oracle vector pseudo-outcomes by the cross-fitted versions changes their empirical second-moment matrix by $o_p(1)$.  The law of large numbers therefore gives $\widehat\Sigma_t\overset p\longrightarrow\Sigma_t$.  Stacking a fixed collection of scalar pseudo-outcomes is the same argument with a different finite-dimensional vector.
 \end{proof}
 
 \begin{proof}[of Theorem~\ref{thm:pessimistic-policy}]
@@ -1727,7 +1792,7 @@ On the event $\{\Gamma_t\in\widehat{\mathcal C}_{t,1-\alpha}\}$, for every candi
 =
 \operatorname{LCB}_{t,\mathrm{lin}}(\eta).
 \]
-Because the same confidence set is used for all directions, the inequality holds uniformly over $\eta$. The assumed asymptotic coverage of the ellipsoid therefore implies that the uniform inequality holds with probability approaching at least $1-\alpha$. Evaluating the inequality at the data-selected maximizer $\widehat\eta_{t,c}^{\mathrm{pess}}$ proves that a positive lower confidence bound implies
+Because the same confidence set is used for all directions, the inequality holds uniformly over $\eta$. Corollary~\ref{cor:vector-crossfit}, covariance consistency, and Slutsky's theorem give asymptotic coverage $1-\alpha$ for the ellipsoid, so the uniform inequality holds with probability approaching at least $1-\alpha$. Evaluating the inequality at the data-selected maximizer $\widehat\eta_{t,c}^{\mathrm{pess}}$ proves that a positive lower confidence bound implies
 \[
 (\widehat\eta_{t,c}^{\mathrm{pess}})^\top\Gamma_t
 \ge
