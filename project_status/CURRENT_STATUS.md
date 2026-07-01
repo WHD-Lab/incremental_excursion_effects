@@ -7,6 +7,8 @@
 - PR3 repaired cross-fitted inference and the estimator simulations.
 - PR4 now makes the simulation section reproducible from generated artifacts.
 - PR5 added the utilities-and-tilts appendix.
+- PR6 added formal conditional/projection moderation targets and aligned the
+  signed-direction simulation terminology.
 
 ## Simulation artifacts
 
@@ -24,7 +26,6 @@
 
 ## Remaining ordered work
 
-- PR6: formal moderated targets and signed-direction terminology.
 - PR7: deterministic pessimistic optimization, exact chi-square cutoff, and
   final policy-theory/reporting alignment.
 - PR8: introduction, discussion, and submission-oriented tightening.

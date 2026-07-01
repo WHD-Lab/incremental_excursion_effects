@@ -77,7 +77,7 @@ Our parameter extends this logic to distal or cumulative outcomes. Rather than p
 \[
 O = (X_1, A_1, X_2, A_2, \ldots, X_T, A_T, X_{T+1}),
 \]
-where $A_t \in \{0,1\}$ is the binary treatment assigned at decision time $t$ and $X_t$ denotes information observed between decisions $t-1$ and $t$. Define the pre-treatment history at time $t$ by $H_t = (X_1, A_1, \ldots, X_t)$, or equivalently $H_t=(\bar X_t,\bar A_{t-1})$. We assume the study is a micro-randomized trial, so that the treatment assignment probability $p_t(H_t) = \P(A_t = 1 \given H_t)$ is known by design. We write $p_t$ in place of $p_t(H_t)$ when the dependence on the history is clear. Moderated versions may be indexed by a lower-dimensional summary $S_t$ measurable with respect to $H_t$, but throughout this section we focus on the marginal parameter.
+where $A_t \in \{0,1\}$ is the binary treatment assigned at decision time $t$ and $X_t$ denotes information observed between decisions $t-1$ and $t$. Define the pre-treatment history at time $t$ by $H_t = (X_1, A_1, \ldots, X_t)$, or equivalently $H_t=(\bar X_t,\bar A_{t-1})$. We assume the study is a micro-randomized trial, so that the treatment assignment probability $p_t(H_t) = \P(A_t = 1 \given H_t)$ is known by design. We write $p_t$ in place of $p_t(H_t)$ when the dependence on the history is clear. Moderated versions may be indexed by a lower-dimensional summary $S_t$ measurable with respect to $H_t$; Section~\ref{sec:moderation-targets} defines the corresponding conditional and projection targets.
 
 For clarity, the main development assumes that treatment is available at every decision time. If $I_t$ is a binary availability indicator in an application, it is included in $H_t$, treatment is set to zero when $I_t=0$, and all policy tilts and score terms below are multiplied by $I_t$. Thus the results apply to the usual micro-randomized trial setting after restricting each intervention to available decision times.
 
@@ -197,7 +197,7 @@ u=t,\ldots,T.
 \]
 \end{definition}
 
-Theorem~\ref{thm:score} below shows that the directional derivative equals the sum of its coordinate-wise contributions. The individual coordinates contain more information than their scalar sum and are useful for interpretation and for the connection to covariance-ratio and overlap-weighted effect parameters in Section~\ref{sec:weighted}. Throughout the main development, $\theta_t^g$ is a marginal, time-indexed target. Moderation by a lower-dimensional summary $S_t$ measurable with respect to $H_t$ requires a separately defined conditional or projection target rather than an informal replacement of marginal expectations.
+Theorem~\ref{thm:score} below shows that the directional derivative equals the sum of its coordinate-wise contributions. The individual coordinates contain more information than their scalar sum and are useful for interpretation and for the connection to covariance-ratio and overlap-weighted effect parameters in Section~\ref{sec:weighted}. The scalar $\theta_t^g$ is a marginal, time-indexed target. Moderation by a lower-dimensional summary $S_t$ measurable with respect to $H_t$ is handled through the conditional and projection targets in Section~\ref{sec:moderation-targets}, rather than by informally replacing marginal expectations with conditional expectations.
 
 
 
@@ -533,19 +533,125 @@ M_t^{-1}\Gamma_t
 \]
 when $\Gamma_t\ne 0$. Thus the centered least-squares direction is the natural-gradient direction, while $c$ controls how far the updated stochastic policy is allowed to move from the original randomized policy. Section~\ref{sec:pessimistic-policy} develops an estimator and a pessimistic lower-confidence-bound rule for recommending such updates only when the data provide evidence of local improvement.
 
-% \subsection{Moderated versions}
+\subsection{Moderation by decision-time summaries}
+\label{sec:moderation-targets}
 
-% \begin{corollary}[State-specific extensions]
-% \label{cor:moderated}
-% All representations in Sections~\ref{sec:id} and \ref{sec:weighted} admit moderated versions conditional on a decision-time moderator $S_t=s$, provided positivity holds on the support of the moderator stratum.
-% \end{corollary}
+The marginal derivative $\theta_t^g$ averages over the distribution of histories at the starting time. To ask whether the derivative varies by context, fix a lower-dimensional summary $S_t=s_t(H_t)$ measured before treatment at time $t$. Because the future-path tilt begins at time $t$, the distribution of $S_t$ is not changed by the intervention.
+
+\begin{definition}[Conditional future-path derivative]
+\label{def:conditional-moderation}
+For values $s$ in the support of $S_t$, define
+\[
+\Psi_t^g(\varepsilon;s)=\E_\varepsilon(U_t\given S_t=s),
+\qquad
+\theta_t^g(s)=
+\left.\frac{d}{d\varepsilon}\Psi_t^g(\varepsilon;s)\right|_{\varepsilon=0},
+\]
+whenever the conditional derivative exists. If $S_t$ is discrete, the target is interpreted on cells with $\P(S_t=s)>0$. If $S_t$ is continuous, $\theta_t^g(s)$ is a nonparametric regression function and pointwise estimation requires smoothing and regularity conditions beyond those needed for the marginal target.
+\end{definition}
+
+Let
+\[
+\phi_t^{g,\mathrm{dir}}(O)=U_tG_t^g,
+\qquad
+G_t^g=\sum_{u=t}^{T}g_u(H_u)\{A_u-p_u(H_u)\}.
+\]
+Also let $\phi_t^{g,\mathrm{full}}(O;m)$ and $\phi_t^{g,\mathrm{tail}}(O;Q)$ denote the augmented pseudo-outcomes in \eqref{eq:aug-score-full-main} and \eqref{eq:aug-score-tail-main}.
+
+\begin{proposition}[Conditional identification]
+\label{prop:conditional-moderation}
+Under Assumptions~\ref{ass:core} and~\ref{ass:regularity},
+\[
+\theta_t^g(S_t)=\E\{\phi_t^{g,\mathrm{dir}}(O)\given S_t\}
+\]
+almost surely. The same identity holds with $\phi_t^{g,\mathrm{dir}}$ replaced by $\phi_t^{g,\mathrm{full}}(O;m)$ for any fixed working regressions with finite expectation, and by $\phi_t^{g,\mathrm{tail}}(O;Q)$ whenever the tail form is defined. Equivalently,
+\[
+\theta_t^g(s)
+=
+\sum_{u=t}^{T}
+\E\!\left[
+g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+\{m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\}
+\given S_t=s
+\right].
+\]
+\end{proposition}
+
+For continuous or multi-dimensional summaries, a finite-dimensional projection is often the more stable target. Let $B_t=b_t(S_t)\in\R^d$ be prespecified moderator features and let $w_t(S_t)$ be a bounded, nonnegative weight. Assume
+\[
+M_t^B=\E\{w_t(S_t)B_tB_t^\top\}
+\]
+is nonsingular.
+
+\begin{definition}[Projection moderation target]
+\label{def:projection-moderation}
+The projection moderation coefficient is
+\[
+\beta_t^{g,\star}
+=
+\operatorname*{arg\,min}_{\beta\in\R^d}
+\E\!\left[
+w_t(S_t)\{\theta_t^g(S_t)-B_t^\top\beta\}^2
+\right].
+\]
+Equivalently, for any valid pseudo-outcome $\phi_t^g$ from Proposition~\ref{prop:conditional-moderation},
+\[
+\beta_t^{g,\star}
+=
+(M_t^B)^{-1}\E\{w_t(S_t)B_t\phi_t^g(O)\}.
+\]
+\end{definition}
+
+The finite-cell conditional estimand is a special case: if $S_t$ has finitely many reported strata, $B_t$ is the vector of stratum indicators, and $w_t\equiv1$, then the components of $\beta_t^{g,\star}$ are the cell-specific derivatives $\theta_t^g(s)$ for cells with positive probability. If $S_t$ is continuous, root-$n$ inference below is for the projection coefficient, not for the entire conditional curve. A smoothed estimate of $\theta_t^g(s)$ can be obtained by replacing $B_t^\top\beta$ with a local basis or kernel regression; consistency then requires the usual support, smoothness, bandwidth, and effective-sample-size conditions, such as $h\to0$ and $nh^{\dim(S_t)}\to\infty$ for a kernel estimator.
+
+\begin{theorem}[Projection estimation and inference]
+\label{thm:projection-moderation}
+Let $\widehat\phi_{it}^g$ be either the direct pseudo-outcome or an individual-level cross-fitted augmented pseudo-outcome. Suppose there exists a square-integrable pseudo-outcome $\phi_t^{g,\star}$ satisfying the conditional identification in Proposition~\ref{prop:conditional-moderation} and
+\[
+\|\widehat\phi_t^g-\phi_t^{g,\star}\|_{P,2}=o_p(1)
+\]
+foldwise for the cross-fitted case. Define
+\[
+\widehat M_t^B
+=
+\frac1n\sum_{i=1}^n w_t(S_{it})B_{it}B_{it}^\top,
+\qquad
+\widehat\beta_t^g
+=
+(\widehat M_t^B)^{-1}
+\frac1n\sum_{i=1}^n w_t(S_{it})B_{it}\widehat\phi_{it}^g.
+\]
+If $\E\{w_t(S_t)^2\|B_t\|^2\}<\infty$ and $\E\{w_t(S_t)^2\|B_t\|^2(\phi_t^{g,\star})^2\}<\infty$, then
+\[
+\sqrt n(\widehat\beta_t^g-\beta_t^{g,\star})
+=
+(M_t^B)^{-1}
+\frac1{\sqrt n}\sum_{i=1}^n
+w_t(S_{it})B_{it}
+\{\phi_t^{g,\star}(O_i)-B_{it}^\top\beta_t^{g,\star}\}
++o_p(1).
+\]
+Consequently $\widehat\beta_t^g$ is asymptotically normal. Its asymptotic covariance is consistently estimated by
+\[
+\widehat\Omega_t^B
+=
+(\widehat M_t^B)^{-1}
+\left[
+\frac1n\sum_{i=1}^n
+w_t(S_{it})^2 B_{it}B_{it}^\top
+\{\widehat\phi_{it}^g-B_{it}^\top\widehat\beta_t^g\}^2
+\right]
+(\widehat M_t^B)^{-1},
+\]
+so Wald intervals use $\widehat\Omega_t^B/n$.
+\end{theorem}
 
 \section{Estimation}
 \label{sec:estimation}
 
 We first consider estimation of the marginal parameter $\theta_t^g$. By Theorem~\ref{thm:score},
 the target parameter~$\theta_t^g$ can be interpreted as the expected value of the utility at time $t$ weighted by the centered sum of future-path scores as represented in~\eqref{eq:theta-t-g-main}.
-The estimators in this section target this marginal, fixed-direction parameter. Their pseudo-outcomes may subsequently be used in a separately defined projection analysis for moderation, but a pointwise conditional effect given a continuous or high-dimensional history is not obtained merely by replacing marginal expectations with conditional expectations.
+The estimators in this section target this marginal, fixed-direction parameter. The same pseudo-outcomes can be regressed on moderator features to estimate the projection target in Definition~\ref{def:projection-moderation}, but a pointwise conditional effect given a continuous or high-dimensional history is not obtained merely by replacing marginal expectations with conditional expectations.
 
 \subsection{Direct score estimation}
 We start by building a direct score estimator of $\theta_t^g$ that only uses the known treatment probabilities and the observed utility, with no nuisance regression required.
@@ -1060,23 +1166,29 @@ The main summaries are bias, Monte Carlo standard deviation, root mean squared e
 \subsection{Longer-horizon and richer-history settings}
 \label{sec:sim-moderation}
 
-The third simulation studies a richer moderation setting in which the deployment policy depends on only part of the observed state. The goal is to illustrate how the proposed incremental effect can be used to probe omitted moderators of long-run treatment benefit, even when those moderators are not used by the deployment policy itself.
+The third simulation studies a richer history setting in which the deployment policy depends on only part of the observed state. The goal is to illustrate how signed future-path directions can probe omitted sources of long-run treatment-effect heterogeneity, even when those variables are not used by the deployment policy itself. This is a fixed-direction diagnostic, aligned with Section~\ref{sec:moderation-targets}; it is not an estimate of an unrestricted conditional effect curve.
 
 \noindent\textit{Design.}
 We again simulate $n=300$ individuals over $T=100$ decision times, but now the observed state is
 \[
 S_t=(S_{1t},S_{2t},S_{3t}),
 \]
-where each component is binary. Treatment assignment depends only on $S_{1t}$ through a known logistic randomization probability, so the observed policy ignores $S_{2t}$ and $S_{3t}$. Outcomes depend on the current state, the lagged outcome, cumulative treatment burden, and time in study. The key feature is that $S_{2t}$ is a genuine moderator of the future-path treatment effect, whereas $S_{3t}$ is not. We use a geometrically weighted long-run utility and compute exact target values by recursion. Results are based on $1000$ Monte Carlo replicates.
+where each component is binary. Treatment assignment depends only on $S_{1t}$ through a known logistic randomization probability, so the observed policy ignores $S_{2t}$ and $S_{3t}$. Outcomes depend on the current state, the lagged outcome, cumulative treatment burden, and time in study. The key feature is that $S_{2t}$ indexes genuine future-path effect heterogeneity, whereas $S_{3t}$ is generated as a null state variable. We use a geometrically weighted long-run utility and compute exact target values by recursion. Results are based on $1000$ Monte Carlo replicates.
 
 \noindent\textit{Questions.}
-This simulation addresses two questions. First, can the proposed estimand distinguish an omitted variable that truly moderates the future-path effect from one that does not? Second, does recursive augmentation remain effective in this more structured setting, where the scientific target is tied to moderation outside the policy class used for treatment assignment?
+This simulation addresses two questions. First, can a prespecified signed direction distinguish an omitted state variable that indexes future-path effect heterogeneity from one that does not? Second, does recursive augmentation remain effective in this more structured setting, where the scientific target is tied to state variables outside the policy class used for treatment assignment?
 
 \noindent\textit{Directional targets.}
-We consider two fixed directions. The first, $g^{(2)}$, points in the direction indexed by $S_{2t}$ and therefore targets a genuine omitted incremental moderator. The second, $g^{(3)}$, points in the direction indexed by $S_{3t}$ and serves as a null comparison. If the proposed method is working as intended, the estimated derivative for $g^{(2)}$ should be detectably nonzero, whereas the derivative for $g^{(3)}$ should be close to zero.
+We consider two fixed signed directions,
+\[
+g_u^{(2)}(H_u)=2S_{2u}-1,
+\qquad
+g_u^{(3)}(H_u)=2S_{3u}-1.
+\]
+The first locally increases treatment odds when $S_{2u}=1$ and decreases them when $S_{2u}=0$; because $S_2$ indexes effect heterogeneity in the data-generating mechanism, this signed reallocation should have nonzero derivative. The second applies the same signed reallocation to the null state variable $S_3$ and should therefore be close to zero. Since these directions change sign, their scalar derivatives are unnormalized policy-gradient contrasts rather than overlap-weighted average conditional effects.
 
 \noindent\textit{Performance summaries.}
-For each target direction, we report truth, bias, Monte Carlo standard deviation, root mean squared error, coverage, and relative efficiency; mean standard errors are retained in the reproducible CSV output. The feasible tail regressions use the same five-fold, individual-level backward-recursion procedure as in Section~\ref{sec:sim-estimators}. Table~\ref{tab:sim-moderation} complements the estimator comparison in Table~\ref{tab:sim-estimators} with a more scientific demonstration of what the parameter can reveal. For the genuine omitted moderator, the true directional effect was 0.0112, whereas for the null variable it was essentially zero. The cross-fitted tail estimator recovered both targets accurately and closely matched the oracle estimator.
+For each target direction, we report truth, bias, Monte Carlo standard deviation, root mean squared error, coverage, and relative efficiency; mean standard errors are retained in the reproducible CSV output. The feasible tail regressions use the same five-fold, individual-level backward-recursion procedure as in Section~\ref{sec:sim-estimators}. Table~\ref{tab:sim-moderation} complements the estimator comparison in Table~\ref{tab:sim-estimators} with a demonstration of what signed projection-style targets can reveal. For the $S_2$ reallocation, the true directional effect was 0.0112, whereas for the null $S_3$ reallocation it was essentially zero. The cross-fitted tail estimator recovered both targets accurately and closely matched the oracle estimator.
 
 \begin{table}[t]
 \centering
@@ -1110,7 +1222,7 @@ The primary summaries are the probability of recommending an update, the probabi
 
 These results show the intended tradeoff. The plug-in rule can be effective when the gradient is estimated precisely enough, but it is optimistic because it treats the estimated direction as if it were known. The pessimistic rule does not seek to maximize average movement; it seeks to screen out updates whose local improvement is not well supported by the data. Thus the relevant comparison is not whether the pessimistic rule always has the largest average gain, but whether it reduces the rate of unsupported policy changes in settings where plug-in updates become unreliable. The feasible-versus-oracle comparison also reveals how much of that tradeoff is attributable to continuation-regression estimation rather than gradient sampling variation alone.
 
-These four sections serve different roles in the paper. Section~\ref{sec:sim-motivation} is a motivating illustration that separates the scientific content of proximal causal excursion effects from future-path incremental effects. Section~\ref{sec:sim-estimators} provides the main finite-sample estimator comparison. Section~\ref{sec:sim-moderation} shows how the proposed directional derivative can identify scientifically meaningful incremental moderation beyond the variables used by the deployment policy. Section~\ref{sec:sim-policy} evaluates how the derivative can be converted into a conservative local policy-improvement rule.
+These four sections serve different roles in the paper. Section~\ref{sec:sim-motivation} is a motivating illustration that separates the scientific content of proximal causal excursion effects from future-path incremental effects. Section~\ref{sec:sim-estimators} provides the main finite-sample estimator comparison. Section~\ref{sec:sim-moderation} shows how signed future-path directions can detect scientifically meaningful omitted effect heterogeneity beyond the variables used by the deployment policy. Section~\ref{sec:sim-policy} evaluates how the derivative can be converted into a conservative local policy-improvement rule.
 
 \section{Discussion}
 \label{sec:discussion}
@@ -1350,6 +1462,85 @@ g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
 \right].
 \]
 This is precisely the claimed representation. The nonnegativity of the direction functions ensures that the weights are nonnegative, and the positivity of the denominator ensures that they normalize correctly.
+\end{proof}
+
+\begin{proof}[of Proposition~\ref{prop:conditional-moderation}]
+Since $S_t$ is measurable with respect to $H_t$ and the intervention leaves the law before time $t$ unchanged, the conditional likelihood-ratio representation is
+\[
+\Psi_t^g(\varepsilon;s)
+=
+\E\{U_tW_{t:T}^g(\varepsilon)\given S_t=s\}
+\]
+for values $s$ with positive support, with the analogous regular conditional version for continuous summaries. Differentiating at zero gives
+\[
+\theta_t^g(s)
+=
+\E\!\left[
+U_t\sum_{u=t}^T g_u(H_u)\{A_u-p_u(H_u)\}
+\given S_t=s
+\right],
+\]
+which proves the direct pseudo-outcome identity. For the outcome-regression representation, condition on $H_u$ and use the same calculation as in Proposition~\ref{prop:or}:
+\[
+\E\!\left[g_u(H_u)\{A_u-p_u(H_u)\}U_t\given H_u\right]
+=
+g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+\{m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\}.
+\]
+Iterating this identity conditional on $S_t$ and summing over $u$ gives the displayed representation.
+
+For the full augmented pseudo-outcome, again condition on $H_u$:
+\begin{align*}
+&\E\!\left[
+g_u(H_u)\{A_u-p_u(H_u)\}\{U_t-m_{t,u}^{\mathrm{work}}(H_u,A_u)\}
+\given H_u
+\right] \\
+&\quad =
+g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+\Big[
+\{m_{t,u}^{0}(H_u,1)-m_{t,u}^{\mathrm{work}}(H_u,1)\}
+-
+\{m_{t,u}^{0}(H_u,0)-m_{t,u}^{\mathrm{work}}(H_u,0)\}
+\Big],
+\end{align*}
+where $m_{t,u}^{0}(H_u,a)=\E(U_t\given H_u,A_u=a)$. Adding the augmentation term in \eqref{eq:aug-score-full-main} leaves
+\[
+g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+\{m_{t,u}^{0}(H_u,1)-m_{t,u}^{0}(H_u,0)\}.
+\]
+Iterating conditional on $S_t$ proves the result for any fixed working full regression. The tail form is algebraically identical to the full form under Corollary~\ref{cor:tail}.
+\end{proof}
+
+\begin{proof}[of Theorem~\ref{thm:projection-moderation}]
+Let $B_t=b_t(S_t)$ and $w_t=w_t(S_t)$. By Definition~\ref{def:projection-moderation}, $\beta_t^{g,\star}$ satisfies
+\[
+\E\{w_tB_t(\phi_t^{g,\star}-B_t^\top\beta_t^{g,\star})\}=0.
+\]
+Write
+\[
+\widehat N_t=\frac1n\sum_{i=1}^n w_{it}B_{it}\widehat\phi_{it}^g,
+\qquad
+N_t=\E\{w_tB_t\phi_t^{g,\star}\}.
+\]
+The assumed $L_2(P)$ convergence of $\widehat\phi_t^g$ to $\phi_t^{g,\star}$, together with square-integrability of $w_tB_t$, implies
+\[
+\widehat N_t-\frac1n\sum_{i=1}^n w_{it}B_{it}\phi_t^{g,\star}(O_i)=o_p(n^{-1/2})
+\]
+by the same foldwise conditional-centering and Cauchy--Schwarz argument used in Theorem~\ref{thm:asym}. Also $\widehat M_t^B\to_p M_t^B$. Therefore
+\begin{align*}
+\widehat\beta_t^g-\beta_t^{g,\star}
+&=
+(\widehat M_t^B)^{-1}
+\left[
+\widehat N_t-\widehat M_t^B\beta_t^{g,\star}
+\right] \\
+&=
+(M_t^B)^{-1}
+\frac1n\sum_{i=1}^n
+w_{it}B_{it}\{\phi_t^{g,\star}(O_i)-B_{it}^\top\beta_t^{g,\star}\}
++o_p(n^{-1/2}).
+\end{align*}
+The multivariate central limit theorem gives asymptotic normality. The covariance estimator is the empirical sandwich estimator for the displayed influence function; consistency follows from the law of large numbers and the same $L_2(P)$ replacement argument for the fitted pseudo-outcomes.
 \end{proof}
 
 
