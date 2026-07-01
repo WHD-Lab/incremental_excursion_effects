@@ -131,7 +131,7 @@ U_t
 =
 \frac{1}{T-t+1}\sum_{v=t}^{T}Y_{v+1},
 \]
-The same class includes discounted averages, and $Y_{v+1}$ may encode a net reward that subtracts a prespecified treatment-burden or intervention-cost penalty. The theory also covers terminal or otherwise distal endpoints measurable with respect to $H_{T+1}$; Appendix~\ref{app:distal} gives the corresponding recursion. The immediate proximal utility $U_t=Y_{t+1}$ is a one-decision-time boundary case and is used only for comparison with standard causal excursion effects. If a utility depends only on treatments through time $t+\Delta-1$, then $T$ is replaced by $t+\Delta-1$ in the intervention and score below.
+The same class includes discounted averages, and $Y_{v+1}$ may encode a net reward that subtracts a prespecified treatment-burden or intervention-cost penalty. Appendix~\ref{app:utilities-tilts} records these utilities explicitly and reports finite-tilt checks for several representative directions. The theory also covers terminal or otherwise distal endpoints measurable with respect to $H_{T+1}$; Appendix~\ref{app:distal} gives the corresponding recursion. The immediate proximal utility $U_t=Y_{t+1}$ is a one-decision-time boundary case and is used only for comparison with standard causal excursion effects. If a utility depends only on treatments through time $t+\Delta-1$, then $T$ is replaced by $t+\Delta-1$ in the intervention and score below.
 
 \subsection{Future-path incremental intervention}
 
@@ -149,7 +149,7 @@ For times prior to $t$, the policy is left unchanged:
 q_{u,\varepsilon}^g(1\given H_u)=p_u(H_u),
 \qquad u<t.
 \]
-Thus the perturbation begins at time $t$ and acts on the entire future treatment sequence. The choice $g_u(H_u)\equiv 1$ gives a common log-odds tilt from time $t$ onward, whereas more general direction functions allow the perturbation to vary across decision times and histories.
+Thus the perturbation begins at time $t$ and acts on the entire future treatment sequence. The choice $g_u(H_u)\equiv 1$ gives a common log-odds tilt from time $t$ onward, whereas more general direction functions allow the perturbation to vary across decision times and histories. Appendix~\ref{app:utilities-tilts} gives a concrete catalog, including upward, downward, early-window, delayed, time-decaying, signed, state-aware, burden-aware, deployable, and oracle directions.
 
 The scale and sign of the direction are part of the estimand. Indeed, multiplying every $g_u$ by a constant $a$ multiplies the derivative below by $a$. We therefore require the scale to be fixed before analysis. Unless otherwise stated, simple directions satisfy $|g_u(H_u)|\le1$: nonnegative directions represent local increases in treatment odds, negative directions represent decreases, and sign-changing directions represent history-dependent reallocations. If a direction is learned from data, the scalar-target theory is interpreted conditionally on an independent training sample; joint policy learning is treated separately in Section~\ref{sec:pessimistic-policy}.
 
@@ -1351,6 +1351,110 @@ g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
 \]
 This is precisely the claimed representation. The nonnegativity of the direction functions ensures that the weights are nonnegative, and the positivity of the denominator ensures that they normalize correctly.
 \end{proof}
+
+
+\section{Utilities, Directions, and Finite Tilts}
+\label{app:utilities-tilts}
+
+This appendix makes explicit that the utility in the future-path estimand is not restricted to the immediate proximal outcome. Let $L_t=T-t+1$ and let $B_{t,u}=\sum_{v=t}^{u-1}A_v$ denote the cumulative treatment burden accrued after the starting time and before decision time $u$. Examples covered by the definition include
+\[
+U_t^{\mathrm{avg}}
+=
+\frac{1}{L_t}\sum_{v=t}^{T}Y_{v+1},
+\qquad
+U_t^{\mathrm{disc}}(\gamma)
+=
+\frac{\sum_{v=t}^{T}\gamma^{v-t}Y_{v+1}}
+{\sum_{v=t}^{T}\gamma^{v-t}},
+\]
+\[
+U_t^{\mathrm{term}}=Y_{T+1},
+\qquad
+U_t^{\mathrm{burden}}(\lambda)
+=
+\frac{1}{L_t}\sum_{v=t}^{T}\{Y_{v+1}-\lambda A_v\}.
+\]
+The average and discounted utilities are long-run summaries of the future outcome path. The terminal utility is a purely distal endpoint, handled by the recursion in Appendix~\ref{app:distal}. The burden-penalized utility treats treatment as costly; equivalently, the immediate reward at time $v$ is the observed outcome minus the prespecified action cost $\lambda A_v$. The proximal utility $Y_{t+1}$ is only the special case $L_t=1$ or a deliberately truncated comparison target.
+
+The scale of a direction must be fixed before analysis because the derivative is linear in $g$. In the examples below we use the max-norm convention
+\[
+\|g^t\|_\infty
+:=
+\max_{u=t,\ldots,T}\operatorname*{ess\,sup}_{h}|g_{t,u}(h)|
+\le 1.
+\]
+For nonnegative directions, the normalized derivative in Section~\ref{sec:weighted} can be read as an overlap-weighted average contrast. For signed or negative directions, the unnormalized derivative is the primary object, because the direction represents a local reallocation or decrease in treatment odds rather than a positive weighting scheme.
+
+The following directions illustrate the range of tilts. The common upward and downward directions are
+\[
+g_{t,u}^{\mathrm{up}}(H_u)=1,
+\qquad
+g_{t,u}^{\mathrm{down}}(H_u)=-1.
+\]
+Time-varying choices include
+\[
+g_{t,u}^{\mathrm{early}}(H_u)=\1\{u-t<\lceil L_t/3\rceil\},
+\qquad
+g_{t,u}^{\mathrm{late}}(H_u)=\1\{u-t\ge \lfloor L_t/2\rfloor\},
+\]
+and $g_{t,u}^{\mathrm{decay}}(H_u)=\gamma^{u-t}$ for $0<\gamma\le1$. In the finite-state illustration of Section~\ref{sec:sim-motivation}, with baseline type $X$, current state $Z_u$, and post-start burden $B_{t,u}$, signed and history-dependent examples are
+\[
+g_{t,u}^{\mathrm{type}}(H_u)=X,
+\qquad
+g_{t,u}^{\mathrm{state}}(H_u)=2\1(Z_u=0)-1,
+\]
+\[
+g_{t,u}^{\mathrm{burden}}(H_u)
+=
+2\1\{B_{t,u}\le \lfloor (u-t)/2\rfloor\}-1.
+\]
+Two policy-oriented benchmarks are also useful. A deployable rule may use only an observable immediate contrast,
+\[
+g_{t,u}^{\mathrm{dep}}(H_u)
+=
+\operatorname{sign}\{\Delta_u^{\mathrm{prox}}(H_u)\},
+\]
+where $\Delta_u^{\mathrm{prox}}(H_u)$ is a prespecified or independently estimated contrast for the next proximal reward. An oracle benchmark uses the full remaining-utility contrast
+\[
+g_{t,u}^{\mathrm{oracle}}(H_u)
+=
+\operatorname{sign}\{Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0)\},
+\]
+with $\operatorname{sign}(0)=0$. The oracle direction is not a feasible primary estimand unless it is fixed using external information or an independent training sample, but it is useful for simulation calibration.
+
+For any fixed utility and direction, define the finite-tilt value curve
+\[
+V_{t,U}^{g}(\varepsilon)=\E_\varepsilon(U_t).
+\]
+The derivative in the main text is $dV_{t,U}^{g}(\varepsilon)/d\varepsilon$ at $\varepsilon=0$. The generated appendix calculations also report the symmetric finite difference
+\[
+\Delta_h V_{t,U}^{g}
+=
+\frac{V_{t,U}^{g}(h)-V_{t,U}^{g}(-h)}{2h},
+\qquad h=10^{-5},
+\]
+and finite value changes at $\varepsilon=\pm0.25$. Tables~\ref{tab:app-utilities}--\ref{tab:app-horizons} use the finite-state data-generating mechanism from Section~\ref{sec:sim-motivation}. The generated file \texttt{appendix\_value\_curves.csv} in the appendix output directory contains value curves on the grid $\varepsilon\in\{-0.50,-0.25,0,0.25,0.50\}$ for representative utility-direction pairs.
+
+\begin{table}[!ht]
+\centering
+\caption{Utility choices under the common upward future-path tilt, using the finite-state illustration from Section~\ref{sec:sim-motivation}. The derivative column is the analytic derivative at $\varepsilon=0$ and the finite-difference column uses $h=10^{-5}$.}
+\label{tab:app-utilities}
+\resizebox{\columnwidth}{!}{\input{simulation_study/output/appendix_tilts/appendix_utility_summary.tex}}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\caption{Representative max-normalized directions for the full-horizon average utility. The finite value column reports the change from the behavior policy to an $\varepsilon=0.25$ log-odds tilt.}
+\label{tab:app-directions}
+\resizebox{\columnwidth}{!}{\input{simulation_study/output/appendix_tilts/appendix_direction_summary.tex}}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\caption{Checks across horizons and starting times for the common upward and type-personalized directions. The finite-difference errors compare the analytic derivative with the symmetric finite difference at $h=10^{-5}$.}
+\label{tab:app-horizons}
+\resizebox{\columnwidth}{!}{\input{simulation_study/output/appendix_tilts/appendix_horizon_start_summary.tex}}
+\end{table}
 
 
 \section{Purely Distal Outcomes}

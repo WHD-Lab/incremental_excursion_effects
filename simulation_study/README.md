@@ -12,6 +12,10 @@ This folder holds the paper-facing simulation code for Sections 7.2, 7.3, and 7.
   Omitted-moderator simulation for Section 7.3 with three binary state variables and two directional targets.
 - `simulate_section74_pessimistic_policy_improvement.py`
   Pessimistic natural-gradient policy-improvement simulation for Section 7.4.
+- `simulate_appendix_utilities_tilts.py`
+  Exact finite-state appendix calculations for long-run utilities, representative
+  max-normalized directions, finite tilts, and derivative finite-difference
+  checks.
 
 ## Design goals
 
@@ -30,9 +34,10 @@ From the project root:
 python3 simulation_study/simulate_section72_estimators.py --r 1000 --n 300 --folds 5 --seed 20260511 --out simulation_study/output/section72_final
 python3 simulation_study/simulate_section73_long_horizon.py --r 1000 --n 300 --folds 5 --seed 20260511 --out simulation_study/output/section73_final
 python3 simulation_study/simulate_section74_pessimistic_policy_improvement.py --r 200 --n-grid 300,100,50 --folds 5 --seed 20260601 --c-grid 0.002,0.005,0.01,0.02,0.05 --out simulation_study/output/section74_final
+python3 simulation_study/simulate_appendix_utilities_tilts.py --out simulation_study/output/appendix_tilts
 ```
 
-All three scripts write CSV outputs into subfolders under `simulation_study/output/`.
+All scripts write CSV outputs into subfolders under `simulation_study/output/`.
 
 The outputs include:
 
@@ -49,6 +54,12 @@ The outputs include:
 - `run_manifest.json`
   Seed, command, run settings, scientific target, runtime versions, script hash,
   and hashes of every paper-facing output.
+
+The appendix utility/tilt script is deterministic rather than Monte Carlo. It
+writes utility summaries, direction summaries, horizon/start checks, finite
+value curves, generated manuscript tables, and a run manifest. It raises an
+error if the maximum absolute discrepancy between the analytic derivative and
+the symmetric finite difference exceeds `5e-8`.
 
 The feasible augmented estimators use individual-level cross-fitting. For each
 fold, every continuation regression and every pseudo-response in the backward
