@@ -7,9 +7,9 @@ pull-request plan.
 
 ## Branch
 
-`codex/pr4-simulation-pipeline`
+`codex/pr5-utilities-tilts-appendix`
 
-## Completed in PR4
+## Completed through PR4
 
 - Rebuilt the paper-facing simulation outputs around one authoritative pipeline.
 - Added generated captions and run manifests with output hashes for Sections
@@ -33,9 +33,26 @@ pull-request plan.
 - The 29-page manuscript compiled with no undefined references or citations.
 - Simulation pages 17--20 were rendered and visually checked; all tables and
   captions are readable and unclipped.
+- PR5 appendix script compiles and the deterministic finite-difference guard
+  passes with maximum absolute error below `5e-8`.
+- PR5 generated-output hashes are verified against
+  `simulation_study/output/appendix_tilts/run_manifest.json`.
+- The manuscript compiles with the utilities-and-tilts appendix, and the new
+  appendix pages are rendered for visual table/layout checks.
+
+## Current PR5 scope
+
+- Add an appendix clarifying that the primary utility is long-run or otherwise
+  distal, not merely the immediate proximal outcome.
+- Catalog max-normalized upward, downward, early-window, delayed,
+  time-decaying, signed, state-aware, burden-aware, deployable, and oracle
+  directions.
+- Add deterministic finite-state appendix outputs for utility summaries,
+  direction summaries, horizon/start checks, finite value curves, and
+  derivative finite-difference checks.
 
 ## Next step
 
-After PR4 is reviewed and merged, proceed to PR6: develop the moderated target,
+After PR5 is reviewed and merged, proceed to PR6: develop the moderated target,
 identification, estimator, and inference, and align the signed-direction
 terminology in the current Section 6.3 simulation.

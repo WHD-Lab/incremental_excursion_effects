@@ -17,6 +17,10 @@
 - Section 6.4: 200 replicates at each of `n=300,100,50`, five trust-region
   radii, feasible five-fold and oracle-tail gradients, generated table/caption,
   and one combined manifest.
+- Appendix utilities/tilts: deterministic finite-state summaries for long-run,
+  discounted, terminal, and burden-penalized utilities; representative
+  max-normalized directions; finite value curves; generated tables; and a
+  manifest with derivative finite-difference checks.
 
 ## Remaining ordered work
 

@@ -1,0 +1,72 @@
+{
+  "script": "simulation_study/simulate_appendix_utilities_tilts.py",
+  "script_sha256": "6b667ece1a1f33f94bcbef43ab4082d9e2880271d38ef3556f50dd274b33bf72",
+  "command": "python3 simulation_study/simulate_appendix_utilities_tilts.py --fd-epsilon 1e-05 --value-epsilon 0.25 --out simulation_study/output/appendix_tilts",
+  "git_commit_at_generation": "b19b4bcde4d5ec0007bf8c69a7f5517728885bd7",
+  "runtime": {
+    "python": "3.12.13",
+    "numpy": "2.3.5",
+    "platform": "macOS-26.5.1-arm64-arm-64bit"
+  },
+  "parameters": {
+    "fd_epsilon": 1e-05,
+    "value_epsilon": 0.25,
+    "horizons_and_starts": [
+      [
+        30,
+        1
+      ],
+      [
+        30,
+        15
+      ],
+      [
+        60,
+        1
+      ],
+      [
+        60,
+        30
+      ],
+      [
+        100,
+        1
+      ],
+      [
+        100,
+        50
+      ]
+    ]
+  },
+  "scientific_design": {
+    "normalization": "all listed directions satisfy sup |g_u(H_u)| <= 1",
+    "utilities": {
+      "full_average": "Full-horizon average",
+      "discounted": "Discounted average",
+      "terminal": "Terminal endpoint",
+      "burden_penalized": "Burden-penalized average"
+    },
+    "directions": {
+      "common_up": "Common upward",
+      "common_down": "Common downward",
+      "early_window": "Early window",
+      "delayed": "Delayed",
+      "time_decay": "Time-decaying",
+      "type_personalized": "Type-personalized",
+      "state_aware": "State-aware",
+      "burden_aware": "Burden-aware",
+      "deployable": "Deployable rule",
+      "oracle": "Oracle sign"
+    },
+    "max_abs_derivative_finite_difference_error": 2.6242701241241395e-10
+  },
+  "outputs": {
+    "appendix_utility_summary.csv": "d8a97ea44bf504ffbcda9ba23e1cc44c2a78c0ae353da1ed6efc79722f3381c8",
+    "appendix_direction_summary.csv": "c634e61b1e24dbf4239752b40025d58e4017ad03c316cd7de5e15f160f2732d7",
+    "appendix_horizon_start_summary.csv": "fce09059786c621ac86b10aea941bc5be1648327abe20dcc729371cb45014607",
+    "appendix_value_curves.csv": "29eaa4067feb96035a8bde5c039de9084736f92291cb829b296ba5ea64121ec0",
+    "appendix_utility_summary.tex": "b289155d78e27520d213a4afa39c1159355acc0bc23350e4fc56442b45e2fc34",
+    "appendix_direction_summary.tex": "6b0749e600d3aa51178e80079a65d8fe1383c9e7b0406918d15fe131bb6106ed",
+    "appendix_horizon_start_summary.tex": "2c5a40d8b645100b35f997f8060a2b10e152c208c0d2e6943da97d107d1a1f4a"
+  }
+}
