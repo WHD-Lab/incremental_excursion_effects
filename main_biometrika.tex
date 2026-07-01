@@ -700,45 +700,64 @@ N\!\left(0,\Var\!\left\{\phi_t^{g,\mathrm{tail}}(O;Q_t^\ast)\right\}\right).
 \]
 \end{theorem}
 
-\subsection{Semiparametric efficiency for a fixed direction}
+\subsection{Semiparametric efficiency for fixed directions}
 
-We now restrict attention to the scalar fixed-direction target $\theta_t^g$ in the fixed-horizon regime where the study length $T$ is fixed and the number of individuals $n$ tends to infinity. We treat the treatment randomization probabilities $\{p_u\}_{u=1}^T$ as known by design and consider the nonparametric model in which the joint law of the baseline covariates and the post-treatment transitions is unrestricted, subject to Assumptions~\ref{ass:core} and~\ref{ass:regularity} and square integrability. This formulation parallels the efficient-excursion development for micro-randomized trials in \citet{qian2021estimating} and, more directly, the efficient-score framing in \citet{cheng2023efficient}, but is adapted here to the future-path derivative target. Let
+We now restrict attention to the fixed-horizon regime in which $T$ is fixed and the number of individuals $n$ tends to infinity. The treatment kernels $\{p_k\}_{k=1}^T$ and the direction $g^t$ are known and fixed. The baseline law and every post-treatment transition law are otherwise unrestricted, subject to square integrability and the support conditions in Assumptions~\ref{ass:core} and~\ref{ass:regularity}. For a fixed starting time $t$, write
 \[
-m_{t,u}^0(H_u,a)
+R_t
 :=
-\E\!\left(U_t\given H_u,A_u=a\right)
+U_tG_t^g
+=
+U_t\sum_{u=t}^{T}g_u(H_u)\{A_u-p_u(H_u)\},
+\qquad
+\theta_t^g=\E(R_t).
 \]
-denote the true outcome regression at decision time $u$, and define
-\begin{align}
-\phi_t^{g,\mathrm{eff}}(O)
-&=
-\sum_{u=t}^{T}
-\Big[
-g_u(H_u)\{A_u-p_u(H_u)\}
-\{U_t-m_{t,u}^0(H_u,A_u)\} \nonumber \\
-&\qquad\qquad\qquad+
-g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
-\{m_{t,u}^0(H_u,1)-m_{t,u}^0(H_u,0)\}
-\Big]
--\theta_t^g.
+For $k=1,\ldots,T$, define the coupled longitudinal regressions
+\[
+\mu_{t,k+1}(H_{k+1})
+:=
+\E(R_t\given H_{k+1}),
+\qquad
+\nu_{t,k}(H_k,A_k)
+:=
+\E(R_t\given H_k,A_k),
+\]
+and set $\mu_{t,1}(H_1):=\E(R_t\given H_1)$. Because $R_t$ is measurable with respect to $H_{T+1}$, $\mu_{t,T+1}(H_{T+1})=R_t$. Define
+\begin{equation}
+D_t^*(O)
+=
+\mu_{t,1}(H_1)-\theta_t^g
++
+\sum_{k=1}^{T}
+\{\mu_{t,k+1}(H_{k+1})-\nu_{t,k}(H_k,A_k)\}.
 \label{eq:eif-main}
-\end{align}
-Equivalently, in the additive-utility setting one may replace $m_{t,u}^0$ by the true continuation regressions $R_{t,u-1}+Q_{t,u}^0$ from Subsection~\ref{sec:recursive}.
+\end{equation}
+The regressions in \eqref{eq:eif-main} are conditional expectations of the \emph{whole} raw score $R_t$, rather than separate regressions for each coordinate of $G_t^g$. This coupling is essential because score contributions at different decision times need not be orthogonal.
 
 \begin{theorem}[Efficient influence function for the scalar target]
 \label{thm:efficiency}
-Under the nonparametric micro-randomized trial model with known treatment probabilities, the map $P\mapsto \theta_t^g(P)$ is pathwise differentiable. Its efficient influence function is $\phi_t^{g,\mathrm{eff}}(O)$ in \eqref{eq:eif-main}. Consequently, the semiparametric efficiency bound for regular estimation of $\theta_t^g$ is
+In the fixed-$T$ nonparametric longitudinal model with known treatment kernels, suppose $R_t\in L_2(P)$. For every fixed $t$ and fixed, prespecified direction $g^t$, the map $P\mapsto \theta_t^g(P)$ is pathwise differentiable and its efficient influence function is $D_t^*$ in \eqref{eq:eif-main}. Consequently, the semiparametric efficiency bound for regular estimation of $\theta_t^g$ is
 \[
-\Var\!\left\{\phi_t^{g,\mathrm{eff}}(O)\right\}.
+\Var\{D_t^*(O)\}.
 \]
-If the cross-fitted augmented estimator satisfies the expansion in Theorem~\ref{thm:asym} with limiting regressions equal to the truth, that is, $Q_t^\ast=Q_t^0$, then
-\[
-\sqrt{n}\left(\widehat\psi_{t,\mathrm{aug}}^g-\theta_t^g\right)
-=
-\frac{1}{\sqrt{n}}\sum_{i=1}^{n}\phi_t^{g,\mathrm{eff}}(O_i)+o_p(1),
-\]
-so $\widehat\psi_{t,\mathrm{aug}}^g$ attains the semiparametric efficiency bound and is regular and efficient.
 \end{theorem}
+
+Although the perturbation defining $\theta_t^g$ starts at $t$, the sum in \eqref{eq:eif-main} starts at $k=1$. For $t>1$, the terms with $k<t$ generally remain: pre-$t$ transitions determine the distribution of $H_t$, and hence the distribution of the future-path score and utility. The theorem is pointwise in an arbitrary fixed $t$ and therefore preserves the paper's full time-varying effect curve.
+
+The coordinate-wise augmented pseudo-outcome in \eqref{eq:aug-score-full-main}, evaluated at the true coordinate-wise outcome regressions and centered at $\theta_t^g$, is a valid gradient, but it is not generally the canonical gradient. In particular, same-time residual orthogonality does not eliminate cross-time treatment-score components. Thus Theorem~\ref{thm:augmented} continues to justify that pseudo-outcome as an unbiased variance-reduction device, but not as an efficient influence function. A two-time-point illustration is given in the proof of Theorem~\ref{thm:efficiency}.
+
+For the time-varying curve, let the direction $g^t$ be fixed separately for each $t$ and define
+\[
+\bm\theta=(\theta_1^{g^1},\ldots,\theta_T^{g^T})^\top,
+\qquad
+\bm D^*(O)=\{D_1^*(O),\ldots,D_T^*(O)\}^\top.
+\]
+Because $T$ is fixed, $\bm D^*$ is the efficient influence function for $\bm\theta$, with efficiency-bound matrix
+\begin{equation}
+\Omega^*=\E\{\bm D^*(O)\bm D^*(O)^\top\}.
+\label{eq:eif-curve-covariance}
+\end{equation}
+The matrix $\Omega^*$ is the joint semiparametric efficiency bound. Once an estimator is shown to have the corresponding asymptotic linear expansion, $\Omega^*$ is also the basis for covariance estimation, simultaneous inference, and prespecified contrasts of the time-varying curve. The theorem does not itself construct such an estimator and does not assert a uniform result when $T$ increases with $n$. If the direction, utility, normalization, or treatment kernels depend on the unknown law rather than being fixed, their pathwise derivatives contribute additional terms not displayed in \eqref{eq:eif-main}.
 
 \subsection{Pessimistic natural-gradient policy improvement}
 \label{sec:pessimistic-policy}
@@ -1563,120 +1582,105 @@ N\!\left(0,\Var\{\phi_t^{g,\mathrm{tail}}(O;Q_t^\ast)\}\right).
 \end{proof}
 
 \begin{proof}[of Theorem~\ref{thm:efficiency}]
-Fix a regular parametric submodel $\{P_\varepsilon:\varepsilon\in(-\delta,\delta)\}$ through the true law $P_0$, with score $S(O)$ at $\varepsilon=0$. Because the treatment probabilities are known by design, the perturbation acts only through the baseline distribution and the post-treatment transition laws. For each $\varepsilon$, Theorem~\ref{thm:augmented} implies that
-\[
-\theta_t^g(P_\varepsilon)
-=
-\E_{P_\varepsilon}
-\left[
-\sum_{u=t}^{T}
-\phi_{t,u}^{\mathrm{full}}(O;m_{t,u}^0)
-\right],
-\]
-where the regressions $m_{t,u}^0$ are held fixed at their values under $P_0$. This substitution is valid because Theorem~\ref{thm:augmented} holds for any measurable working regressions with finite expectation; in particular, it holds when the working regressions are chosen to be the true regressions under $P_0$ and are then treated as fixed functions while the surrounding law varies along the submodel. Thus the pathwise derivative may be computed by differentiating an ordinary expectation of a fixed square-integrable function:
-\[
-\left.
-\frac{d}{d\varepsilon}
-\theta_t^g(P_\varepsilon)
-\right|_{\varepsilon=0}
-=
-\E\!\left[
-\left\{
-\sum_{u=t}^{T}\phi_{t,u}^{\mathrm{full}}(O;m_{t,u}^0)-\theta_t^g
-\right\}
-S(O)
-\right]
-=
-\E\!\left\{\phi_t^{g,\mathrm{eff}}(O)S(O)\right\}.
-\]
-This proves pathwise differentiability and shows that $\phi_t^{g,\mathrm{eff}}$ is a gradient for the parameter.
-
-It remains to identify the canonical gradient. Because the treatment mechanism is known, the observed-data law factorizes as
+Because the treatment mechanism is known, the observed-data law factorizes as
 \[
 \mathrm{d}P(o)
 =
 \mathrm{d}P(x_1)
-\prod_{u=1}^{T}
-\mathrm{d}P(x_{u+1}\given h_u,a_u)\,
-\mathrm{d}P^{A}(a_u\given h_u),
+\prod_{k=1}^{T}
+\mathrm{d}P^{A}(a_k\given h_k)\,
+\mathrm{d}P(x_{k+1}\given h_k,a_k),
 \]
-where $P^{A}(a_u\given h_u)$ is fixed by design. Hence the tangent space is generated by mean-zero scores for the baseline law and the transition laws $P(x_{u+1}\given h_u,a_u)$, whereas the orthogonal complement is the closed linear span of treatment-score functions of the form
+where every $P^{A}$ is fixed by design. The longitudinal tangent space is the orthogonal direct sum
 \[
-\sum_{u=t}^{T} b_u(H_u)\{A_u-p_u(H_u)\},
-\]
-with square-integrable $b_u$. Equivalently, any regular score in the tangent space can be written as a sum of mean-zero terms depending on $X_1$ and on $(X_{u+1},H_u,A_u)$, but it contains no free perturbation of the treatment law because the treatment probabilities are fixed by design.
-
-We therefore show that $\phi_t^{g,\mathrm{eff}}$ is orthogonal to every such treatment-score direction. Let
-\[
-Z(O)=\sum_{u=t}^{T} b_u(H_u)\{A_u-p_u(H_u)\}.
-\]
-Write
-\[
-\phi_t^{g,\mathrm{eff}}(O)
+\mathcal T
 =
-\sum_{u=t}^{T}\{R_u(O)+C_u(O)\}-\theta_t^g,
+\mathcal T_0\oplus\mathcal T_1\oplus\cdots\oplus\mathcal T_T,
 \]
 where
 \[
-R_u(O)
-:=
-g_u(H_u)\{A_u-p_u(H_u)\}\{U_t-m_{t,u}^0(H_u,A_u)\}
+\mathcal T_0
+=
+\{s_0(H_1):\E(s_0)=0\}
 \]
-and
+and, for $k=1,\ldots,T$,
 \[
-C_u(O)
-:=
-g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
-\{m_{t,u}^0(H_u,1)-m_{t,u}^0(H_u,0)\}.
+\mathcal T_k
+=
+\left[
+\{s_k(H_{k+1}):\E(s_k\given H_k,A_k)=0\}
+\right],
 \]
-Since $\E\{Z(O)\}=0$, the constant term $-\theta_t^g$ is automatically orthogonal to $Z(O)$. It is therefore enough to show that every inner product between a term from $\sum_u\{R_u(O)+C_u(O)\}$ and a term from $Z(O)$ is zero.
+with brackets denoting closure in $L_2(P)$. Thus the score of any regular parametric submodel can be written
+\[
+S(O)=S_0(H_1)+\sum_{k=1}^{T}S_k(H_{k+1}),
+\]
+where $\E(S_0)=0$ and $\E(S_k\given H_k,A_k)=0$. The treatment kernels, utility map, direction, and horizon are fixed, so $R_t$ is a fixed observed-data function along such a submodel. Therefore
+\begin{equation}
+\left.
+\frac{d}{d\varepsilon}\theta_t^g(P_\varepsilon)
+\right|_{\varepsilon=0}
+=
+\E\{(R_t-\theta_t^g)S(O)\}.
+\label{eq:eif-pathwise-derivative}
+\end{equation}
 
-We begin with the same-time products. Fix $u$ and note that, by definition of $m_{t,u}^0$,
+Set $D_{t,0}=\mu_{t,1}(H_1)-\theta_t^g$ and
 \[
-\E\!\left[
-U_t-m_{t,u}^0(H_u,A_u)\given H_u,A_u
-\right]=0.
+D_{t,k}
+=
+\mu_{t,k+1}(H_{k+1})-\nu_{t,k}(H_k,A_k),
+\qquad k=1,\ldots,T.
 \]
-Therefore
+The tower property gives $D_{t,0}\in\mathcal T_0$ and
+\[
+\E(D_{t,k}\given H_k,A_k)
+=
+\E\{\mu_{t,k+1}(H_{k+1})\given H_k,A_k\}
+-\nu_{t,k}(H_k,A_k)
+=0,
+\]
+so $D_{t,k}\in\mathcal T_k$. Hence $D_t^*=\sum_{k=0}^TD_{t,k}$ belongs to $\mathcal T$.
+
+It remains to verify the gradient equation. For the baseline component,
+\[
+\E(D_t^*S_0)
+=
+\E[D_{t,0}S_0]
+=
+\E\{(R_t-\theta_t^g)S_0\}.
+\]
+Indeed, each $D_{t,k}$ with $k\ge1$ has conditional mean zero given $(H_k,A_k)$, whereas $S_0$ is measurable with respect to every later history. Fix $j\in\{1,\ldots,T\}$. The terms $D_{t,0},\ldots,D_{t,j-1}$ are measurable with respect to $(H_j,A_j)$ and are orthogonal to $S_j$; the terms $D_{t,j+1},\ldots,D_{t,T}$ have conditional mean zero given later histories containing $S_j$ and are likewise orthogonal to it. For the remaining term,
 \begin{align*}
-\E&\Big[
-R_u(O)\,b_u(H_u)\{A_u-p_u(H_u)\}
-\Big] \\
+\E(D_{t,j}S_j)
 &=
-\E\!\Big[
-g_u(H_u)b_u(H_u)\{A_u-p_u(H_u)\}^2
-\E\!\left\{U_t-m_{t,u}^0(H_u,A_u)\given H_u,A_u\right\}
-\Big]
-=0.
-\end{align*}
-Also,
-\begin{align*}
-\E&\Big[
-C_u(O)\,b_u(H_u)\{A_u-p_u(H_u)\}
-\Big] \\
+\E[\{\mu_{t,j+1}(H_{j+1})-\nu_{t,j}(H_j,A_j)\}S_j] \\
 &=
-\E\!\Big[
-g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
-\{m_{t,u}^0(H_u,1)-m_{t,u}^0(H_u,0)\}
-b_u(H_u)
-\E\!\left\{A_u-p_u(H_u)\given H_u\right\}
-\Big]
-=0.
+\E(R_tS_j),
 \end{align*}
-
-For the remaining cross-time products, one applies the same sequential-conditioning idea recursively. When $v<u$, first condition on $(H_v,A_v)$ to remove the residual term in $R_v(O)$ and use $\E\{A_v-p_v(H_v)\given H_v\}=0$ for the contrast term in $C_v(O)$. When $v>u$, one projects the later contribution backward through the filtration until time $u$, at which point the factor $b_u(H_u)\{A_u-p_u(H_u)\}$ is annihilated by the martingale property
+because $S_j$ is $H_{j+1}$-measurable and has conditional mean zero given $(H_j,A_j)$. It follows that
 \[
-\E\!\left\{A_u-p_u(H_u)\given H_u\right\}=0.
+\E\{D_t^*S(O)\}
+=
+\E\{(R_t-\theta_t^g)S(O)\},
 \]
-Thus every cross-time inner product also vanishes. Combining the same-time and cross-time calculations yields
+which equals the pathwise derivative in \eqref{eq:eif-pathwise-derivative}. Thus $D_t^*$ is a gradient. Since it also belongs to $\mathcal T$, it is the canonical gradient.
+
+This argument also makes orthogonality to the fixed-treatment part of the model explicit. The orthogonal complement of $\mathcal T$ is the closed span of
 \[
-\E\{\phi_t^{g,\mathrm{eff}}(O)Z(O)\}=0
+Z_j=b_j(H_j)\{A_j-p_j(H_j)\},
+\qquad j=1,\ldots,T.
 \]
-for every treatment-score direction $Z$ in the orthogonal complement of the tangent space.
+For any $j$, the components of $D_t^*$ before $j$ are annihilated by conditioning on $H_j$, while component $j$ and all later components are annihilated by their conditional-mean-zero properties. Hence $\E(D_t^*Z_j)=0$. Notice that this statement uses treatment-score directions at \emph{all} times, including $j<t$.
 
-Thus $\phi_t^{g,\mathrm{eff}}$ is a gradient for $\theta_t^g$ that is orthogonal to the orthogonal complement of the tangent space, so it must equal the canonical gradient. Hence $\phi_t^{g,\mathrm{eff}}$ is the efficient influence function, and the semiparametric efficiency bound is its variance.
-
-Finally, if the cross-fitted augmented estimator obeys Theorem~\ref{thm:asym} with $Q_t^\ast=Q_t^0$, then its asymptotic linear representation is exactly the empirical average of $\phi_t^{g,\mathrm{eff}}(O_i)$. Any regular estimator must have asymptotic variance at least $\Var\{\phi_t^{g,\mathrm{eff}}(O)\}$, so the augmented estimator attains the bound and is efficient.
+For a concrete cross-time check, take $T=2$, no covariates, $p_1=p_2=1/2$, $g_1=g_2=1$, and $U=A_1A_2$. Then $\theta=1/4$. The coordinate-wise augmented candidate based on $m_1(a_1)=a_1/2$ and $m_2(A_1,a_2)=A_1a_2$ has inner product $1/16$ with the treatment-score direction $A_2-1/2$, so it is not canonical. In contrast, every transition increment in \eqref{eq:eif-main} is zero in this deterministic example, and hence $D_1^*=0$. An interior version takes $U\given(A_1,A_2)$ to be Bernoulli with mean $1/5+(2/5)A_1A_2$. There $\theta=1/10$, the old candidate has inner product $1/40$ with $A_2-1/2$, and the canonical gradient is
+\[
+D_1^*
+=
+\left[U-\left\{\frac15+\frac25A_1A_2\right\}\right]
+\{(A_1-1/2)+(A_2-1/2)\},
+\]
+which is orthogonal to both treatment-score directions.
 \end{proof}
 
 \section{Proofs and Details for Section \ref{sec:pessimistic-policy}}
