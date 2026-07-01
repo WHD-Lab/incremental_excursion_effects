@@ -1,17 +1,17 @@
 # Simulation Study
 
-This folder holds the paper-facing simulation code for Sections 7.2, 7.3, and 7.4.
+This folder holds the paper-facing simulation code for Sections 6.2, 6.3, and 6.4.
 
 ## Files
 
 - `section72_73_common.py`
   Shared simulation engine, exact recursion for the target parameter, and estimator code.
 - `simulate_section72_estimators.py`
-  Finite-sample comparison for the direct and augmented estimators in the baseline Section 7.2 setting.
+  Finite-sample comparison for the direct and augmented estimators in the baseline Section 6.2 setting.
 - `simulate_section73_long_horizon.py`
-  Signed-direction simulation for Section 7.3 with three binary state variables and two state-dependent directional targets.
+  Signed-direction simulation for Section 6.3 with three binary state variables and two state-dependent directional targets.
 - `simulate_section74_pessimistic_policy_improvement.py`
-  Pessimistic natural-gradient policy-improvement simulation for Section 7.4.
+  Pessimistic natural-gradient policy-improvement simulation for Section 6.4.
 - `simulate_appendix_utilities_tilts.py`
   Exact finite-state appendix calculations for long-run utilities, representative
   max-normalized directions, finite tilts, and derivative finite-difference
@@ -19,12 +19,12 @@ This folder holds the paper-facing simulation code for Sections 7.2, 7.3, and 7.
 
 ## Design goals
 
-- Section 7.2:
+- Section 6.2:
   Compare the direct score estimator with augmented estimators under a data-generating mechanism aligned with the paper's target parameter.
-- Section 7.3:
+- Section 6.3:
   Study signed state-dependent reallocations beyond the variables used by the policy. The policy depends only on `S1`; `g_s2=2*S2-1` indexes a genuine omitted heterogeneity state and `g_s3=2*S3-1` indexes a null state.
-- Section 7.4:
-  Compare no update, oracle trust-region, plug-in natural-gradient, and pessimistic lower-confidence-bound policy updates.
+- Section 6.4:
+  Compare no update, oracle trust-region, plug-in natural-gradient, and pessimistic lower-confidence-bound policy updates. The pessimistic update uses the exact chi-square cutoff and a deterministic ellipsoid-projection optimizer.
 
 ## Run
 
@@ -33,7 +33,7 @@ From the project root:
 ```bash
 python3 simulation_study/simulate_section72_estimators.py --r 1000 --n 300 --folds 5 --seed 20260511 --out simulation_study/output/section72_final
 python3 simulation_study/simulate_section73_long_horizon.py --r 1000 --n 300 --folds 5 --seed 20260511 --out simulation_study/output/section73_final
-python3 simulation_study/simulate_section74_pessimistic_policy_improvement.py --r 200 --n-grid 300,100,50 --folds 5 --seed 20260601 --c-grid 0.002,0.005,0.01,0.02,0.05 --out simulation_study/output/section74_final
+python3 simulation_study/simulate_section74_pessimistic_policy_improvement.py --r 200 --n-grid 300,100,50 --folds 5 --seed 20260601 --c-grid 0.002,0.005,0.01,0.02,0.05 --out simulation_study/output/section74_final --optimizer-tol 1e-10
 python3 simulation_study/simulate_appendix_utilities_tilts.py --out simulation_study/output/appendix_tilts
 ```
 
@@ -67,6 +67,9 @@ recursion is fitted using the training individuals only; the resulting
 pseudo-outcomes are evaluated on the held-out individuals. The oracle rows are
 benchmarks and do not use estimated nuisance regressions.
 
-Section 7.4 applies the same five-fold continuation-regression recursion to each
+Section 6.4 applies the same five-fold continuation-regression recursion to each
 coordinate of the policy gradient. Its oracle-tail rows are nuisance-estimation
-benchmarks; the feasible-tail rows are the primary implementable analysis.
+benchmarks in the CSV output; the generated manuscript table reports the full
+trust-region radius grid for the primary feasible-tail analysis, including the
+mean lower confidence bound, confidence-ellipsoid coverage, and treatment-
+probability shifts.

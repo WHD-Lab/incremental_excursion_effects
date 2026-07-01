@@ -7,9 +7,9 @@ pull-request plan.
 
 ## Branch
 
-`codex/pr6-moderated-targets`
+`codex/pr7-pessimistic-policy`
 
-## Completed through PR6
+## Completed through PR7
 
 - Rebuilt the paper-facing simulation outputs around one authoritative pipeline.
 - Added generated captions and run manifests with output hashes for Sections
@@ -23,6 +23,15 @@ pull-request plan.
 - Removed the three stale Section 6.4 output folders.
 - Added numerical checks for cross-fitting and the vectorized finite-value
   recursion.
+- Added conditional and projection moderation targets, identification,
+  projection estimation and inference, support/smoothing guidance, and proofs.
+- Replaced the Section 6.4 pessimistic policy simulation's random directional
+  search with a deterministic ellipsoid-projection optimizer.
+- Switched Section 6.4 to the exact chi-square cutoff and recorded the cutoff
+  and optimizer tolerance in the manifest.
+- Updated the generated Section 6.4 table/caption to report the full
+  trust-region radius grid, lower confidence bounds, confidence-ellipsoid
+  coverage, and treatment-probability shifts for the feasible analysis.
 
 ## Validation
 
@@ -46,18 +55,20 @@ pull-request plan.
   rather than an unrestricted conditional-effect analysis.
 - PR6 manuscript build: 34 pages, no undefined references/citations, LaTeX
   errors, fatal errors, overfull hboxes, or float-spec warnings in the final log.
+- PR7 regenerates the Section 6.4 policy-improvement outputs with exact
+  $\chi^2_{5,0.95}$ cutoff and deterministic optimizer tolerance `1e-10`.
+- PR7 aligns Section 6.4 prose with the regenerated full-radius table and keeps
+  oracle-tail policy rows as CSV benchmarks.
 
-## Current PR6 scope
+## Current PR7 scope
 
-- Define cell-specific conditional future-path derivatives for discrete
-  moderators and finite-dimensional projection targets for richer summaries.
-- Show conditional identification by direct and augmented pseudo-outcomes.
-- Provide root-`n` projection inference with a sandwich covariance estimator.
-- Tighten Section 6.3 language around signed directions
-  `g_s2=2*S2-1` and `g_s3=2*S3-1`.
+- Deterministic pessimistic natural-gradient optimizer with stated tolerance.
+- Exact chi-square confidence cutoff in code, manifest, generated caption, and
+  manuscript methods.
+- Clear distinction between true linearized improvement, finite value gain,
+  lower confidence bounds, and treatment-probability shifts in Section 6.4.
 
 ## Next step
 
-After PR6 is reviewed and merged, proceed to PR7: deterministic pessimistic
-optimization, exact chi-square cutoff, and final policy-theory/reporting
-alignment.
+After PR7 is reviewed and merged, proceed to PR8: introduction, discussion, and
+submission-oriented tightening.

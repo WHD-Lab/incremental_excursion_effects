@@ -1,15 +1,15 @@
 # Pessimistic Policy-Improvement Simulations
 
-This subfolder records the intended structure for the Section 7.4 simulations on pessimistic natural-gradient policy improvement. The goal is to keep the LCB method as a reusable layer that can be applied first to the Section 7.2 baseline simulation and then to the richer Section 7.3 omitted-moderator simulation.
+This subfolder records the intended structure for the Section 6.4 simulations on pessimistic natural-gradient policy improvement. The goal is to keep the LCB method as a reusable layer that can be applied first to the Section 6.2 baseline simulation and then to the richer Section 6.3 omitted-moderator simulation.
 
 ## Manuscript Link
 
 The math lives in `main_biometrika.tex`:
 
-- Section 4.2 defines the linear log-odds policy class, the gradient `Gamma_t`, the local metric `M_t`, and the trust region `eta' M_t eta <= c`.
-- Section 5.5 defines `Gamma_hat`, `M_hat`, `Sigma_hat`, the plug-in natural-gradient update, the pessimistic LCB, and the recommendation rule.
-- Section 7.4 should describe the simulation operating characteristics.
-- Appendix `app:pessimistic-policy` gives the vector asymptotics, LCB derivation, and high-confidence local improvement proof.
+- Section 4.3 defines the linear log-odds policy class, the gradient `Gamma_t`, the local metric `M_t`, and the trust region `eta' M_t eta <= c`.
+- Section 5.4 defines `Gamma_hat`, `M_hat`, `Sigma_hat`, the plug-in natural-gradient update, the pessimistic LCB, the deterministic optimizer, and the recommendation rule.
+- Section 6.4 describes the simulation operating characteristics.
+- The proof of Theorem 5.5 gives the vector asymptotics, LCB derivation, and high-confidence local improvement argument.
 
 ## Shared LCB Layer
 
@@ -24,7 +24,7 @@ estimate_metric(data, cfg) -> M_hat
 exact_gradient_metric(exact, cfg) -> Gamma_true, M_true
 trust_region_update(Gamma, M, c) -> eta
 lcb(eta, Gamma_hat, Sigma_hat, n, alpha) -> float
-pessimistic_update(Gamma_hat, M_hat, Sigma_hat, n, alpha, c) -> eta, lcb
+pessimistic_update(Gamma_hat, M_hat, Sigma_hat, n, alpha, c, optimizer_tol) -> eta, lcb
 value_under_eta(eta, exact, cfg) -> float
 probability_shift_stats(eta, data, cfg) -> dict
 summarize_policy_replicates(records) -> rows
@@ -69,10 +69,15 @@ probability_shift =
 ```
 
 Probability-shift reporting should include mean, median, 90th percentile, maximum, and any clipping fraction if clipping is used.
+The confidence cutoff is the exact chi-square quantile, computed by numerical
+inversion of the chi-square CDF. The pessimistic update is solved
+deterministically by whitening the trust-region metric and projecting the
+whitened gradient onto the covariance-induced ellipsoid; the scalar KKT equation
+is solved to the prespecified optimizer tolerance.
 
 ## Simulation Stages
 
-### Stage 1: Section 7.2 Baseline DGP
+### Stage 1: Section 6.2 Baseline DGP
 
 Use `section72_73_common.py` and `baseline_config()` to isolate the policy-improvement machinery in a controlled setting. This stage compares:
 
@@ -92,9 +97,9 @@ Primary questions:
 - How conservative is the LCB rule compared with the plug-in natural-gradient update?
 - How large are the induced treatment-probability shifts?
 
-### Stage 2: Section 7.3 Richer DGP
+### Stage 2: Section 6.3 Richer DGP
 
-Reuse the same LCB layer, but use the Section 7.3 state process and treatment assignment. This tests the method when the policy-feature class may omit scientifically meaningful moderators.
+Reuse the same LCB layer, but use the Section 6.3 state process and treatment assignment. This tests the method when the policy-feature class may omit scientifically meaningful moderators.
 
 Primary questions:
 
@@ -129,3 +134,4 @@ simulation_study/output/section74_richer/
 - Prefer exact discrete-state recursion for `Gamma_true`, `M_true`, and `V(eta)` whenever the state space is small enough.
 - Use the augmented tail pseudo-outcome for the main estimator, with direct-score estimates as an optional benchmark.
 - Treat `c` as a policy-change budget, not a tuned hyperparameter. Report results over a small prespecified grid.
+- Do not use random directional search for the pessimistic rule; use the deterministic optimizer and record its tolerance.

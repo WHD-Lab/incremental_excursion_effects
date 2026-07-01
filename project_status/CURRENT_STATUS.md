@@ -9,6 +9,9 @@
 - PR5 added the utilities-and-tilts appendix.
 - PR6 added formal conditional/projection moderation targets and aligned the
   signed-direction simulation terminology.
+- PR7 replaced the pessimistic policy simulation's random directional search
+  with a deterministic optimizer, used the exact chi-square cutoff, and aligned
+  Section 6.4 reporting with the full trust-region radius grid.
 
 ## Simulation artifacts
 
@@ -17,8 +20,9 @@
 - Sections 6.2--6.3: 1000-replicate cross-fitted estimator studies with
   generated tables, captions, and manifests.
 - Section 6.4: 200 replicates at each of `n=300,100,50`, five trust-region
-  radii, feasible five-fold and oracle-tail gradients, generated table/caption,
-  and one combined manifest.
+  radii, feasible five-fold and oracle-tail gradients, exact chi-square cutoff,
+  deterministic pessimistic optimizer, full-radius generated table/caption, and
+  one combined manifest.
 - Appendix utilities/tilts: deterministic finite-state summaries for long-run,
   discounted, terminal, and burden-penalized utilities; representative
   max-normalized directions; finite value curves; generated tables; and a
@@ -26,6 +30,4 @@
 
 ## Remaining ordered work
 
-- PR7: deterministic pessimistic optimization, exact chi-square cutoff, and
-  final policy-theory/reporting alignment.
 - PR8: introduction, discussion, and submission-oriented tightening.
