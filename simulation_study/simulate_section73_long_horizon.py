@@ -252,6 +252,8 @@ def tail_utilities(outcomes: np.ndarray, weights: np.ndarray) -> np.ndarray:
 
 
 def direction_values(states: np.ndarray, direction: str) -> np.ndarray:
+    if direction not in {"g_s2", "g_s3"}:
+        raise ValueError("direction must be one of {'g_s2', 'g_s3'}")
     idx = 1 if direction == "g_s2" else 2
     return 2.0 * states[:, idx].astype(float) - 1.0
 

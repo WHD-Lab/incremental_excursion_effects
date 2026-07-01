@@ -903,31 +903,42 @@ The trust-region radius $c$ is a policy-change budget rather than a purely stati
 \label{sec:sim}
 
 \subsection{A motivating personalized-policy example}
+\label{sec:sim-motivation}
 
-We begin with a simple personalized-policy example. This first experiment is not intended as a formal estimator comparison. Its role is instead conceptual: it illustrates the distinction between moderated causal excursion effects estimated under a micro-randomized trial and future-path incremental effects defined relative to a personalized deployment policy. The example isolates the setting that motivates the proposed estimand. Treatment effects are heterogeneous in a manner that matters for individualized decision making, yet that heterogeneity can be largely invisible to a marginal proximal excursion effect.
+This experiment contrasts an immediate proximal excursion effect with the proposed derivative of a long-run utility. It is a conceptual illustration rather than an estimator comparison.
 
 \noindent\textit{Setup.}
 
-We consider a stylized binary-outcome setting with $n=300$ individuals and $T=100$ decision times. Each individual has a latent type $U_i \in \{-1,+1\}$ with equal probability. At each decision time there is a binary state $S_{it}\in\{0,1\}$, generated independently with probability $1/2$ of state~1. The proximal response is Bernoulli with state-specific baseline mean and state-specific treatment effect. In state~0, treatment has a homogeneous beneficial effect of size $\delta_0=0.05$. In state~1, the treatment effect is heterogeneous and equals $\delta_1 U_i$ with $\delta_1=0.20$. Thus treatment is beneficial for half of the individuals in state~1 and harmful for the other half, while the population-average proximal excursion effect in state~1 is close to zero.
+We simulate $n=300$ independent trajectories with $T=100$. The observed baseline type satisfies $X_i\in\{-1,1\}$ with equal probability, and $Z_{i1}\sim\mathrm{Bernoulli}(0.5)$ is an initial binary state. Under the behavior policy,
+\[
+p_u(H_{iu})=0.65\,\1(Z_{iu}=0)+0.35\,\1(Z_{iu}=1).
+\]
+The binary outcome and next state follow
+\begin{align*}
+\Pr(Y_{i,u+1}=1\mid X_i,Z_{iu},A_{iu})
+&=0.30+0.20Z_{iu}
+ +A_{iu}\{0.05(1-Z_{iu})+0.18X_iZ_{iu}\},\\
+\logit\Pr(Z_{i,u+1}=1\mid X_i,Z_{iu},A_{iu})
+&=-1.20+1.60Z_{iu}+0.55A_{iu}+0.20A_{iu}X_i.
+\end{align*}
+Thus treatment has a homogeneous immediate benefit in state~0 and a type-specific immediate effect in state~1. More importantly, treatment changes the distribution of the next state, so its effect can propagate through the remaining trajectory.
 
-The simulation proceeds in two phases. In the first phase, data are generated under a micro-randomized trial with $A_{it}\sim \text{Bernoulli}(0.5)$ independently across decision times given the state. These data are used to compute empirical state-specific causal excursion effects. In the second phase, treatment is delivered under an individualized Thompson sampling policy, with separate Beta-Bernoulli posteriors maintained for each individual, state, and action. The treatment probability at each decision time is clipped to $[0.1,0.9]$ to preserve exploration. We compare the Thompson sampling policy with a reference policy that treats with probability $0.5$ and with an oracle policy that treats if and only if the true treatment effect is positive.
+For every starting time, the utility is the full remaining average
+\[
+U_{it}=\frac{1}{T-t+1}\sum_{v=t}^{T}Y_{i,v+1}.
+\]
+We consider the common direction $g_u(H_{iu})=1$ and the observed-type personalized direction $g_u(H_{iu})=X_i$. The entire policy from $t$ through $T$ is tilted in either direction. Because $(X,Z_u)$ has only four values, we compute the conditional future value and its derivative exactly by backward recursion and then average over the behavior-policy distribution of $(X,Z_t)$. The solid curves in Figure~\ref{fig:sim-motivation} are replicate-specific plug-in averages of these exact conditional derivatives; dashed curves are the corresponding population quantities.
 
-For each Monte Carlo replicate, we summarize four quantities. First, we compute empirical state-specific proximal causal excursion effects under the micro-randomized trial. Second, we compute state-specific incremental effects under the Thompson sampling policy, which in this stylized one-step setting reduce to averages of $p_{it}(1-p_{it})\tau(H_{it})$ over the deployment history. Third, we report policy-value differences relative to the $0.5$ reference policy. Fourth, we summarize how the Thompson sampling probabilities evolve in state~1 for individuals with $U_i=+1$ and $U_i=-1$. The last summary is useful for visualizing whether the deployment policy learns to separate the two latent subgroups.
+For comparison only, we also generate trajectories under a $0.5$ micro-randomized policy and estimate the state-specific immediate contrasts in $Y_{u+1}$. The state~1 proximal contrast averages positive and negative type-specific effects, whereas the personalized future-path direction increases treatment odds for $X=1$ and decreases them for $X=-1$. We additionally report the difference in long-run average outcome between the behavior policy and the $0.5$ reference policy.
 
 \noindent\textit{Results.}
 
-This first experiment delivers three main messages. First, the moderated proximal causal excursion effects from the micro-randomized trial recover the homogeneous benefit in state~0, but the state~1 excursion effect is close to zero on average because positive and negative individual-level effects cancel. Thus, from the perspective of a marginal excursion effect, state~1 appears largely uninformative even though it contains the most important treatment heterogeneity in the data-generating mechanism.
-
-Second, the incremental summaries under the personalized deployment policy reflect the fact that the policy gradually learns to treat the beneficial subgroup more often and the harmful subgroup less often. The average treatment probability in state~1 becomes substantially larger for individuals with $U_i=+1$ than for individuals with $U_i=-1$, and this separation strengthens over follow-up. The corresponding incremental effects under Thompson sampling are positive for the deployable direction and larger for the oracle direction, even though the marginal state~1 proximal excursion effect remains near zero. This is the main phenomenon the proposed estimand is designed to capture.
-
-Third, the policy-value summaries show that the Thompson sampling policy improves upon the $0.5$ reference policy, but still falls short of the oracle benchmark. This is again consistent with the proposed interpretation of the incremental effect. The future-path incremental summary is local to the observed deployment policy, so it quantifies the value of tilting that policy further in a beneficial direction rather than comparing it with an unattainable deterministic optimum.
-
-Taken together, these results suggest that marginal proximal excursion effects and future-path incremental effects answer different scientific questions. The former summarizes short-term treatment contrasts under the micro-randomized trial policy. The latter summarizes how the expected utility would change under an infinitesimal tilt of the future deployment policy. In settings with substantial treatment-effect heterogeneity, the two summaries need not agree, and the incremental effect can remain scientifically meaningful even when the corresponding marginal proximal excursion effect is near zero.
+Table~\ref{tab:sim-motivation} shows the intended distinction. The state~0 proximal contrast recovers the homogeneous immediate benefit, while the state~1 proximal contrast is small because the type-specific effects largely cancel. In contrast, the long-run derivative for $g=X$ is positive: it evaluates a coordinated tilt of every remaining treatment decision and includes both direct outcome changes and treatment-induced state carryover. Figure~\ref{fig:sim-motivation} also shows that changing the starting time changes the length and composition of the path being perturbed. The common and personalized curves therefore need not coincide even though both are local to the same behavior policy.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{aim1_simulation_example/paper_run/figures/sim_two_panel_policy_incremental.pdf}
-\caption{Motivating personalized-policy example. The left panel shows the mean Thompson sampling probability in state~1 for individuals with $U_i=+1$ and $U_i=-1$. The right panel shows the time-varying incremental effect for the deployable direction, with across-replicate variability bands given by the mean plus or minus $1.96$ Monte Carlo standard deviations.}
+\includegraphics[width=0.88\textwidth]{aim1_simulation_example/paper_run/future_path/figures/sim_future_path_effects.pdf}
+\caption{Time-varying derivatives of the remaining average utility under common and personalized future-path tilts. Solid lines are Monte Carlo means of replicate-specific averages, dashed lines are exact population derivatives from the finite-state recursion, and shaded regions are pointwise means plus or minus $1.96$ Monte Carlo standard deviations across replicates. They are variability bands, not standard errors for the Monte Carlo mean.}
 \label{fig:sim-motivation}
 \end{figure}
 
@@ -935,20 +946,11 @@ Taken together, these results suggest that marginal proximal excursion effects a
 \centering
 \caption{Monte Carlo summaries for the motivating personalized-policy example, based on $1000$ Monte Carlo replicates.}
 \label{tab:sim-motivation}
-\begin{tabular}{lccc}
-\hline
-Summary & Mean & Monte Carlo s.d. & Remarks \\
-\hline
-State 0 proximal excursion effect & 0.0497 & 0.0079 & Homogeneous benefit \\
-State 1 proximal excursion effect & $-0.0002$ & 0.0141 & Near cancellation \\
-State 1 incremental effect, deployable direction & 0.0151 & 0.0025 & Positive local gain \\
-State 1 incremental effect, oracle direction & 0.0307 & 0.0019 & Larger benchmark gain \\
-Policy value gain over $0.5$ policy & 0.0228 & 0.0041 & Thompson sampling advantage \\
-\hline
-\end{tabular}
+\resizebox{\columnwidth}{!}{\input{aim1_simulation_example/paper_run/future_path/tables/sim_summary.tex}}
 \end{table}
 
 \subsection{Finite-sample performance of the proposed estimators}
+\label{sec:sim-estimators}
 
 The second simulation evaluates the finite-sample performance of the estimators in Section~\ref{sec:estimation} under a data-generating mechanism aligned with the proposed future-path estimand. The goal is to compare the direct score estimator with the augmented estimators and to assess the benefit of the recursive tail regression.
 
@@ -988,6 +990,7 @@ Oracle tail regression & 0.0001 & 0.0117 & 0.0117 & 0.0116 & 0.949 & 86.31 \\
 \end{table}
 
 \subsection{Longer-horizon and richer-history settings}
+\label{sec:sim-moderation}
 
 The third simulation studies a richer moderation setting in which the deployment policy depends on only part of the observed state. The goal is to illustrate how the proposed incremental effect can be used to probe omitted moderators of long-run treatment benefit, even when those moderators are not used by the deployment policy itself.
 
@@ -1005,7 +1008,7 @@ This simulation addresses two questions. First, can the proposed estimand distin
 We consider two fixed directions. The first, $g^{(2)}$, points in the direction indexed by $S_{2t}$ and therefore targets a genuine omitted incremental moderator. The second, $g^{(3)}$, points in the direction indexed by $S_{3t}$ and serves as a null comparison. If the proposed method is working as intended, the estimated derivative for $g^{(2)}$ should be detectably nonzero, whereas the derivative for $g^{(3)}$ should be close to zero.
 
 \noindent\textit{Performance summaries.}
-For each target direction, we report the same finite-sample summaries as in Section~7.2. Table~\ref{tab:sim-moderation} complements the estimator comparison in Table~\ref{tab:sim-estimators} with a more scientific demonstration of what the parameter can reveal. For the genuine omitted moderator, the true directional effect was 0.0112, whereas for the null variable it was essentially zero. The augmented tail estimator recovered both targets accurately and was about 179 times as efficient as the direct estimator for $g^{(2)}$ and about 167 times as efficient for $g^{(3)}$.
+For each target direction, we report truth, bias, Monte Carlo standard deviation, root mean squared error, coverage, and relative efficiency; mean standard errors are retained in the reproducible CSV output. Table~\ref{tab:sim-moderation} complements the estimator comparison in Table~\ref{tab:sim-estimators} with a more scientific demonstration of what the parameter can reveal. For the genuine omitted moderator, the true directional effect was 0.0112, whereas for the null variable it was essentially zero. The augmented tail estimator recovered both targets accurately and was about 179 times as efficient as the direct estimator for $g^{(2)}$ and about 167 times as efficient for $g^{(3)}$.
 
 \begin{table}[t]
 \centering
@@ -1026,6 +1029,7 @@ $g^{(3)}$ & Oracle tail regression & 0.0000 & 0.0002 & 0.0089 & 0.0089 & 0.947 &
 \end{table}
 
 \subsection{Pessimistic natural-gradient policy improvement}
+\label{sec:sim-policy}
 
 The fourth simulation evaluates the policy-improvement procedure in Section~\ref{sec:pessimistic-policy}. The goal is different from the previous estimator-comparison studies: here we ask whether the estimated natural-gradient direction leads to locally improving policy updates, and whether the pessimistic lower confidence bound appropriately abstains when sampling uncertainty is large.
 
