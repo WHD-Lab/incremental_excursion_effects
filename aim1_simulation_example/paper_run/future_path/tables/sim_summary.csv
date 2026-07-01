@@ -1,0 +1,6 @@
+key,quantity,mean,mc_sd
+cee_state0,State 0 proximal excursion effect,0.05004494,0.00703550
+cee_state1,State 1 proximal excursion effect,0.01336338,0.01356791
+theta_common_t1,"Long-run derivative at $t=1$, common $g=1$",0.01492673,0.00135098
+theta_personalized_t1,"Long-run derivative at $t=1$, personalized $g=X$",0.02318625,0.00086889
+behavior_gain,Long-run value gain over the $0.5$ policy,0.00313270,0.00421256

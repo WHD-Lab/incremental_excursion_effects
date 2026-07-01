@@ -1,51 +1,36 @@
-# Aim 1 Simulation Example
+# Motivating future-path simulation
 
-This folder contains a reproducible Python example for:
+The script simulate_future_path_motivation.py generates the paper-facing table and
+figure for Section 7.1. The finite-state data-generating mechanism has
+treatment-dependent state carryover and the utility averages every outcome from
+the starting time through the end of follow-up. The immediate proximal excursion
+effect is reported only as a comparator.
 
-- moderated CEE (state-specific),
-- personalized-policy incremental effects under individualized Thompson sampling,
-- policy value gain vs a `0.5` reference policy,
-- figure and table generation.
+The script requires Python 3 with NumPy and ReportLab. In Codex, use the scientific
+Python executable reported by the workspace-dependencies helper when the system
+Python does not provide those packages.
 
-## Files
+## Authoritative paper run
 
-- `simulate_cee_vs_incremental.py`: runs simulation end-to-end
-- `make_figure1b_ggplot.R`: builds Figure 1b overlay (ggplot2) from CSVs written by Python
-- `figures/sim_policy_probs_by_type.pdf`: TS probabilities over time in state 1 by latent type
-- `figures/sim_person_specific_cee_state1_ggplot.pdf`: person-level vs run-level state-1 CEE (ggplot2 faceted densities, shared $x$, free $y$)
-- `figures/sim_person_specific_cee_state1_ggplot_overlay_norm.pdf`: optional peak-normalized overlay for shape comparison only
-- `figures/sim_value_gain_boxplot.pdf`: value gain distribution across replicates
-- `tables/cee_state1_person_level.csv`: person-specific state-1 CEE (MRT) for ggplot
-- `tables/cee_state1_mc_aggregate.csv`: one pooled state-1 CEE per Monte Carlo run
-- `tables/sim_summary.csv`: summary means and Monte Carlo SDs
-- `tables/sim_summary.tex`: LaTeX table for manuscript/grant integration
+From the repository root, run:
 
-## Run
+    python3 aim1_simulation_example/simulate_future_path_motivation.py \
+      --n 300 --t 100 --r 1000 --seed 20260630 \
+      --directions common,personalized \
+      --out aim1_simulation_example/paper_run/future_path
 
-From project root:
+The script writes the generated TeX and CSV tables, time-series CSV, PDF figure,
+and run_manifest.json under aim1_simulation_example/paper_run/future_path. The manifest records
+the seed, sample size, number of replicates, horizon, utility, directions,
+generation command, Git commit, and output hashes.
 
-```bash
-python "aim1_simulation_example/simulate_cee_vs_incremental.py" --out "aim1_simulation_example" --r 200
-Rscript "aim1_simulation_example/make_figure1b_ggplot.R" "aim1_simulation_example"
-```
+For a deterministic smoke run:
 
-For a faster smoke test:
+    python3 aim1_simulation_example/simulate_future_path_motivation.py \
+      --n 40 --t 12 --r 3 --seed 20260630 \
+      --directions common,personalized --out /private/tmp/future_path_smoke
 
-```bash
-python "aim1_simulation_example/simulate_cee_vs_incremental.py" --out "aim1_simulation_example" --r 40
-```
-
-## Defaults
-
-- `n = 300`
-- `T = 100`
-- `R = 200` replicates
-- latent type `U_i in {-1,+1}` with equal probability
-- state `S_it ~ Bernoulli(1/2)`
-- baseline rewards `b0 = 0.35`, `b1 = 0.50`
-- treatment lifts: `delta0 = 0.05` (state 0), `delta1 * U_i` with `delta1 = 0.20` (state 1)
-
-## Notes
-
-- Thompson probabilities use the exact finite-sum formula for `P(theta_1 > theta_0)` under Beta posteriors with integer shape parameters.
-- Probabilities are clipped to `[0.1, 0.9]` to preserve exploration and avoid degeneracy.
+Valid direction names are common and personalized; unknown names fail before the
+simulation begins. The older simulate_cee_vs_incremental.py is retained only as a
+historical one-step/Thompson-sampling prototype and does not generate the
+paper-facing Section 7.1 artifacts.
