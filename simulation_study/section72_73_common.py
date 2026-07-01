@@ -277,6 +277,16 @@ def fit_ols(x: np.ndarray, y: np.ndarray) -> np.ndarray:
     return coef
 
 
+def make_fold_ids(n: int, n_folds: int, rng: np.random.Generator) -> np.ndarray:
+    if n_folds < 2:
+        raise ValueError("n_folds must be at least 2")
+    if n_folds > n:
+        raise ValueError("n_folds cannot exceed the number of individuals")
+    fold_ids = np.empty(n, dtype=int)
+    fold_ids[rng.permutation(n)] = np.arange(n, dtype=int) % n_folds
+    return fold_ids
+
+
 def predict_ols(
     states: np.ndarray,
     actions: np.ndarray,
@@ -310,40 +320,109 @@ def estimator_direct(dataset: dict[str, np.ndarray], weights: np.ndarray) -> tup
     return float(np.mean(contrib)), contrib
 
 
-def estimator_aug_full_working(dataset: dict[str, np.ndarray], weights: np.ndarray, cfg: SimConfig) -> tuple[float, np.ndarray]:
+def estimator_aug_full_crossfit(
+    dataset: dict[str, np.ndarray],
+    weights: np.ndarray,
+    cfg: SimConfig,
+    fold_ids: np.ndarray,
+) -> tuple[float, np.ndarray]:
     n = dataset["states"].shape[0]
     utility = full_utility(dataset["outcomes"], weights)
     contrib_total = np.zeros(n, dtype=float)
-    for u in range(cfg.horizon):
-        time_idx = u + 1
-        states_u = dataset["states"][:, u, :]
-        a_u = dataset["actions"][:, u]
-        p_u = dataset["probs"][:, u]
-        coef = fit_ols(feature_matrix(states_u, a_u, time_idx, cfg.horizon), utility)
-        m_obs = predict_ols(states_u, a_u, time_idx, cfg.horizon, coef)
-        m0 = predict_ols(states_u, np.zeros(n, dtype=int), time_idx, cfg.horizon, coef)
-        m1 = predict_ols(states_u, np.ones(n, dtype=int), time_idx, cfg.horizon, coef)
-        contrib_total += (a_u - p_u) * (utility - m_obs) + p_u * (1 - p_u) * (m1 - m0)
+    for fold in np.unique(fold_ids):
+        train = fold_ids != fold
+        valid = fold_ids == fold
+        n_valid = int(np.sum(valid))
+        for u in range(cfg.horizon):
+            time_idx = u + 1
+            coef = fit_ols(
+                feature_matrix(
+                    dataset["states"][train, u, :],
+                    dataset["actions"][train, u],
+                    time_idx,
+                    cfg.horizon,
+                ),
+                utility[train],
+            )
+            states_u = dataset["states"][valid, u, :]
+            a_u = dataset["actions"][valid, u]
+            p_u = dataset["probs"][valid, u]
+            m_obs = predict_ols(states_u, a_u, time_idx, cfg.horizon, coef)
+            m0 = predict_ols(
+                states_u, np.zeros(n_valid, dtype=int), time_idx, cfg.horizon, coef
+            )
+            m1 = predict_ols(
+                states_u, np.ones(n_valid, dtype=int), time_idx, cfg.horizon, coef
+            )
+            contrib_total[valid] += (
+                (a_u - p_u) * (utility[valid] - m_obs)
+                + p_u * (1 - p_u) * (m1 - m0)
+            )
     return float(np.mean(contrib_total)), contrib_total
 
 
-def estimator_aug_tail_working(dataset: dict[str, np.ndarray], weights: np.ndarray, cfg: SimConfig) -> tuple[float, np.ndarray]:
+def crossfit_tail_predictions(
+    dataset: dict[str, np.ndarray],
+    weights: np.ndarray,
+    cfg: SimConfig,
+    fold_ids: np.ndarray,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     n = dataset["states"].shape[0]
+    q_obs = np.zeros((n, cfg.horizon), dtype=float)
+    q0 = np.zeros((n, cfg.horizon), dtype=float)
+    q1 = np.zeros((n, cfg.horizon), dtype=float)
+    for fold in np.unique(fold_ids):
+        train = fold_ids != fold
+        valid = fold_ids == fold
+        n_train = int(np.sum(train))
+        n_valid = int(np.sum(valid))
+        v_next_train = np.zeros(n_train, dtype=float)
+        for u in range(cfg.horizon - 1, -1, -1):
+            time_idx = u + 1
+            states_train = dataset["states"][train, u, :]
+            actions_train = dataset["actions"][train, u]
+            probs_train = dataset["probs"][train, u]
+            z_train = weights[u] * dataset["outcomes"][train, u] + v_next_train
+            coef = fit_ols(
+                feature_matrix(states_train, actions_train, time_idx, cfg.horizon),
+                z_train,
+            )
+
+            states_valid = dataset["states"][valid, u, :]
+            actions_valid = dataset["actions"][valid, u]
+            q_obs[valid, u] = predict_ols(
+                states_valid, actions_valid, time_idx, cfg.horizon, coef
+            )
+            q0[valid, u] = predict_ols(
+                states_valid, np.zeros(n_valid, dtype=int), time_idx, cfg.horizon, coef
+            )
+            q1[valid, u] = predict_ols(
+                states_valid, np.ones(n_valid, dtype=int), time_idx, cfg.horizon, coef
+            )
+
+            q0_train = predict_ols(
+                states_train, np.zeros(n_train, dtype=int), time_idx, cfg.horizon, coef
+            )
+            q1_train = predict_ols(
+                states_train, np.ones(n_train, dtype=int), time_idx, cfg.horizon, coef
+            )
+            v_next_train = probs_train * q1_train + (1 - probs_train) * q0_train
+    return q_obs, q0, q1
+
+
+def estimator_aug_tail_crossfit(
+    dataset: dict[str, np.ndarray],
+    weights: np.ndarray,
+    cfg: SimConfig,
+    fold_ids: np.ndarray,
+) -> tuple[float, np.ndarray]:
     tails = tail_utilities(dataset["outcomes"], weights)
-    contrib_total = np.zeros(n, dtype=float)
-    v_next = np.zeros(n, dtype=float)
-    for u in range(cfg.horizon - 1, -1, -1):
-        time_idx = u + 1
-        states_u = dataset["states"][:, u, :]
-        a_u = dataset["actions"][:, u]
-        p_u = dataset["probs"][:, u]
-        z = weights[u] * dataset["outcomes"][:, u] + v_next
-        coef = fit_ols(feature_matrix(states_u, a_u, time_idx, cfg.horizon), z)
-        q_obs = predict_ols(states_u, a_u, time_idx, cfg.horizon, coef)
-        q0 = predict_ols(states_u, np.zeros(n, dtype=int), time_idx, cfg.horizon, coef)
-        q1 = predict_ols(states_u, np.ones(n, dtype=int), time_idx, cfg.horizon, coef)
-        contrib_total += (a_u - p_u) * (tails[:, u] - q_obs) + p_u * (1 - p_u) * (q1 - q0)
-        v_next = p_u * q1 + (1 - p_u) * q0
+    q_obs, q0, q1 = crossfit_tail_predictions(dataset, weights, cfg, fold_ids)
+    contrib_total = np.sum(
+        (dataset["actions"] - dataset["probs"]) * (tails - q_obs)
+        + dataset["probs"] * (1 - dataset["probs"]) * (q1 - q0),
+        axis=1,
+    )
     return float(np.mean(contrib_total)), contrib_total
 
 
@@ -366,8 +445,8 @@ def se_from_contrib(contrib: np.ndarray) -> float:
 def summarise_replicates(records: list[dict[str, float]], theta_true: float) -> list[dict[str, float | str]]:
     order = [
         "direct",
-        "aug_full_working",
-        "aug_tail_working",
+        "aug_full_crossfit",
+        "aug_tail_crossfit",
         "aug_tail_oracle",
     ]
     present = {record["estimator"] for record in records}
@@ -407,12 +486,22 @@ def write_csv(path: Path, rows: list[dict[str, object]]) -> None:
         return
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        writer = csv.DictWriter(
+            f,
+            fieldnames=list(rows[0].keys()),
+            lineterminator="\n",
+        )
         writer.writeheader()
         writer.writerows(rows)
 
 
-def run_mc(n: int, r: int, seed: int, cfg: SimConfig) -> tuple[dict[str, object], list[dict[str, float]]]:
+def run_mc(
+    n: int,
+    r: int,
+    seed: int,
+    cfg: SimConfig,
+    n_folds: int = 5,
+) -> tuple[dict[str, object], list[dict[str, float]]]:
     rng = np.random.default_rng(seed)
     exact = exact_recursions(cfg)
     weights = exact["weights"]
@@ -420,14 +509,15 @@ def run_mc(n: int, r: int, seed: int, cfg: SimConfig) -> tuple[dict[str, object]
     for rep in range(r):
         rep_rng = np.random.default_rng(rng.integers(1, 2**31 - 1))
         data = simulate_dataset(n, cfg, rep_rng)
+        fold_ids = make_fold_ids(n, n_folds, rep_rng)
         est_direct, contrib_direct = estimator_direct(data, weights)
-        est_full, contrib_full = estimator_aug_full_working(data, weights, cfg)
-        est_tail, contrib_tail = estimator_aug_tail_working(data, weights, cfg)
+        est_full, contrib_full = estimator_aug_full_crossfit(data, weights, cfg, fold_ids)
+        est_tail, contrib_tail = estimator_aug_tail_crossfit(data, weights, cfg, fold_ids)
         est_oracle, contrib_oracle = estimator_aug_tail_oracle(data, exact, weights, cfg)
         for name, estimate, contrib in (
             ("direct", est_direct, contrib_direct),
-            ("aug_full_working", est_full, contrib_full),
-            ("aug_tail_working", est_tail, contrib_tail),
+            ("aug_full_crossfit", est_full, contrib_full),
+            ("aug_tail_crossfit", est_tail, contrib_tail),
             ("aug_tail_oracle", est_oracle, contrib_oracle),
         ):
             se = se_from_contrib(contrib)
