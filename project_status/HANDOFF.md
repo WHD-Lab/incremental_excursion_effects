@@ -7,9 +7,12 @@ pull-request plan.
 
 ## Branch
 
-`codex/pr7-pessimistic-policy`
+`codex/pr8-article-completion`
 
-## Completed through PR7
+This PR8 branch is stacked on `codex/pr7-pessimistic-policy` because GitHub PR
+#8 was still open when PR8 work began.
+
+## Completed through PR8
 
 - Rebuilt the paper-facing simulation outputs around one authoritative pipeline.
 - Added generated captions and run manifests with output hashes for Sections
@@ -32,6 +35,16 @@ pull-request plan.
 - Updated the generated Section 6.4 table/caption to report the full
   trust-region radius grid, lower confidence bounds, confidence-ellipsoid
   coverage, and treatment-probability shifts for the feasible analysis.
+- Added `project_status/WRITING_STYLE_CARD.md`, based on four prior Dempsey
+  writing examples, and used it explicitly to guide PR8.
+- Drafted the Introduction and Discussion in the style-card voice: practical
+  scientific setting, concrete methodological gap, plain-language core idea,
+  compact contributions, and limitations framed as tradeoffs.
+- Tightened the simulation-study narrative by moving the role of the four
+  simulations to the start of the section and removing the redundant closing
+  recap.
+- Removed manuscript placeholders and changed code availability language from a
+  future-tense promise to present-tense repository language.
 
 ## Validation
 
@@ -59,16 +72,18 @@ pull-request plan.
   $\chi^2_{5,0.95}$ cutoff and deterministic optimizer tolerance `1e-10`.
 - PR7 aligns Section 6.4 prose with the regenerated full-radius table and keeps
   oracle-tail policy rows as CSV benchmarks.
+- PR8 style card is tracked in `project_status/WRITING_STYLE_CARD.md` and should
+  be used for any further narrative edits.
 
-## Current PR7 scope
+## Current PR8 scope
 
-- Deterministic pessimistic natural-gradient optimizer with stated tolerance.
-- Exact chi-square confidence cutoff in code, manifest, generated caption, and
-  manuscript methods.
-- Clear distinction between true linearized improvement, finite value gain,
-  lower confidence bounds, and treatment-probability shifts in Section 6.4.
+- Introduction and Discussion.
+- Placeholder and future-tense cleanup.
+- Style-consistent tightening for clarity and concision.
+- No new simulation design or theory changes.
 
 ## Next step
 
-After PR7 is reviewed and merged, proceed to PR8: introduction, discussion, and
-submission-oriented tightening.
+After PR7 and PR8 are reviewed and merged, do a final submission-readiness pass
+for author metadata, acknowledgements, journal formatting, and final PDF visual
+checks.

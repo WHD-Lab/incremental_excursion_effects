@@ -12,6 +12,9 @@
 - PR7 replaced the pessimistic policy simulation's random directional search
   with a deterministic optimizer, used the exact chi-square cutoff, and aligned
   Section 6.4 reporting with the full trust-region radius grid.
+- PR8 used the project writing style card to draft the Introduction and
+  Discussion, remove placeholders/future-tense promises, and tighten the
+  simulation narrative for clarity and concision.
 
 ## Simulation artifacts
 
@@ -30,4 +33,6 @@
 
 ## Remaining ordered work
 
-- PR8: introduction, discussion, and submission-oriented tightening.
+- No ordered PR-plan items remain after PR8. After PR8 merges, do a final
+  submission-readiness pass for metadata, author list, acknowledgements, and
+  journal-specific formatting.
