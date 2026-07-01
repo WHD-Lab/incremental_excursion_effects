@@ -567,9 +567,10 @@ def write_caption(path: Path, *, n: int, r: int, horizon: int, folds: int) -> No
     path.write_text(
         "\\newcommand{\\SectionThreeCaption}{Signed-direction simulation, based on "
         f"{r} Monte Carlo replicates with $n={n}$ individuals and "
-        f"$T={horizon}$ decision times. The target $g^{{(2)}}$ indexes a "
-        "genuine omitted moderator and $g^{(3)}$ indexes a null omitted "
-        f"variable; feasible tail regressions use {folds}-fold cross-fitting "
+        f"$T={horizon}$ decision times. The target $g^{{(2)}}=2S_2-1$ "
+        "indexes a signed reallocation along a genuine omitted heterogeneity "
+        "state, while $g^{(3)}=2S_3-1$ applies the same reallocation to a null "
+        f"state; feasible tail regressions use {folds}-fold cross-fitting "
         "by individual.}\n",
         encoding="utf-8",
     )
@@ -638,8 +639,8 @@ def main() -> None:
                 f"geometrically weighted full-horizon outcome average, gamma={cfg.utility_gamma}"
             ),
             "directions": {
-                "g_s2": "signed state-dependent direction 2*S2-1",
-                "g_s3": "signed state-dependent direction 2*S3-1",
+                "g_s2": "signed state-dependent direction 2*S2-1 for a genuine omitted heterogeneity state",
+                "g_s3": "signed state-dependent direction 2*S3-1 for a null state",
             },
             "nuisance_estimation": (
                 "individual-level cross-fitting of the complete backward recursion"

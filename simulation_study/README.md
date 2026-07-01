@@ -9,7 +9,7 @@ This folder holds the paper-facing simulation code for Sections 7.2, 7.3, and 7.
 - `simulate_section72_estimators.py`
   Finite-sample comparison for the direct and augmented estimators in the baseline Section 7.2 setting.
 - `simulate_section73_long_horizon.py`
-  Omitted-moderator simulation for Section 7.3 with three binary state variables and two directional targets.
+  Signed-direction simulation for Section 7.3 with three binary state variables and two state-dependent directional targets.
 - `simulate_section74_pessimistic_policy_improvement.py`
   Pessimistic natural-gradient policy-improvement simulation for Section 7.4.
 - `simulate_appendix_utilities_tilts.py`
@@ -22,7 +22,7 @@ This folder holds the paper-facing simulation code for Sections 7.2, 7.3, and 7.
 - Section 7.2:
   Compare the direct score estimator with augmented estimators under a data-generating mechanism aligned with the paper's target parameter.
 - Section 7.3:
-  Study omitted incremental moderators beyond the variables used by the policy. The policy depends only on `S1`, while the directional targets depend on `S2` and `S3`.
+  Study signed state-dependent reallocations beyond the variables used by the policy. The policy depends only on `S1`; `g_s2=2*S2-1` indexes a genuine omitted heterogeneity state and `g_s3=2*S3-1` indexes a null state.
 - Section 7.4:
   Compare no update, oracle trust-region, plug-in natural-gradient, and pessimistic lower-confidence-bound policy updates.
 

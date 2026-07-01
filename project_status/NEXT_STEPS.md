@@ -1,14 +1,5 @@
 # Next Steps
 
-## PR6: moderated targets
-
-- Define a conditional or projection moderation estimand.
-- Give identification, estimation, inference, and support or smoothing
-  conditions.
-- Align the current signed state-dependent directions in the Section 6.3
-  simulation with the formal target.
-- Remove or narrow any moderated-effects claim not supported by the theorem.
-
 ## PR7: policy improvement
 
 - Replace the random directional search by a deterministic optimizer with a

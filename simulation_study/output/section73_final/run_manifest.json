@@ -1,8 +1,8 @@
 {
   "script": "simulation_study/simulate_section73_long_horizon.py",
-  "script_sha256": "cffb095585ad74ad84a4aaa364c660313467602bad37973940ff0349f72c9d16",
+  "script_sha256": "ed84c63cd06ebdccd1130d9fb1cd48f1f56a4695cf795b40a3a8ecf4c321932b",
   "command": "python3 simulation_study/simulate_section73_long_horizon.py --r 1000 --n 300 --folds 5 --seed 20260511 --out simulation_study/output/section73_final",
-  "git_commit_at_generation": "638a0df4f082715e5f453a42a46dd3f932fdcdbe",
+  "git_commit_at_generation": "c9b689059108fad55c45cae160af3045d36d5b58",
   "runtime": {
     "python": "3.12.13",
     "numpy": "2.3.5",
@@ -18,8 +18,8 @@
   "scientific_design": {
     "utility": "geometrically weighted full-horizon outcome average, gamma=0.98",
     "directions": {
-      "g_s2": "signed state-dependent direction 2*S2-1",
-      "g_s3": "signed state-dependent direction 2*S3-1"
+      "g_s2": "signed state-dependent direction 2*S2-1 for a genuine omitted heterogeneity state",
+      "g_s3": "signed state-dependent direction 2*S3-1 for a null state"
     },
     "nuisance_estimation": "individual-level cross-fitting of the complete backward recursion",
     "oracle_role": "benchmark only"
@@ -29,6 +29,6 @@
     "section73_replicates.csv": "f149817415e427a59c5ae7a2e1bba783edae320f892a9ba2ff3aea36850e67b0",
     "section73_summary.csv": "9f0403210269f47910c1963346982507c274130aa7d81f7efd7813247b1d298a",
     "section73_summary.tex": "bffaabfc7a85393565b518f29e6425f76406087a7f83de8120f3fe10d5a7bae9",
-    "section73_caption.tex": "bca96d868dc8e45e39ad763ce363b8547d705b73e7878cf1f4d9a38ada133870"
+    "section73_caption.tex": "4279aa1abefe5122d0c96c39d8aad2f218705361ce6e30cb23a77feda9f450cd"
   }
 }
