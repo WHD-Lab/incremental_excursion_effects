@@ -16,8 +16,11 @@
   Discussion, remove placeholders/future-tense promises, and tighten the
   simulation narrative for clarity and concision.
 - The earlier open stacked PR was closed so the manuscript can proceed through
-  a new referee-response sequence. PR1 of that sequence addresses related-work
-  and novelty framing.
+  a new referee-response sequence.
+- Referee-response PR1, covering related-work and novelty framing, has been
+  merged.
+- Referee-response PR2 is drafted on eligibility, eligible-set positivity, and
+  the identification regularity/proof cleanup.
 
 ## Simulation artifacts
 
@@ -36,5 +39,5 @@
 
 ## Remaining ordered work
 
-- Referee-response PRs 1--10 are now tracked in
-  `project_status/REFEREE_RESPONSE_PLAN.md`.
+- Referee-response PRs 1--10 are tracked in
+  `project_status/REFEREE_RESPONSE_PLAN.md`; PR3 is next after PR2.

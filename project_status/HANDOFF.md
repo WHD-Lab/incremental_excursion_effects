@@ -7,11 +7,10 @@ then to a submission-ready state.
 
 ## Branch
 
-`codex/referee-pr1-related-work`
+`codex/referee-pr2-eligibility-regularity`
 
-The previous open stacked PR was closed. This branch starts from the preserved
-current manuscript state on `origin/codex/pr7-pessimistic-policy`, which
-contains the PR7 and PR8 work.
+The previous open stacked PR was closed. Referee-response PR1 has been merged
+into `main`; this branch starts from that merged state.
 
 ## Completed through PR8
 
@@ -80,17 +79,19 @@ contains the PR7 and PR8 work.
 
 The ordered sequence is tracked in `project_status/REFEREE_RESPONSE_PLAN.md`.
 
-## Current PR1 scope
+## Current PR2 scope
 
-- Add missing related-work context for incremental propensity-score
-  interventions, stochastic/modified treatment policies, distal causal
-  excursion effects, policy gradients, natural gradients, trust regions, and
-  high-confidence policy improvement.
-- Reframe novelty as starting from the distal-MRT product-weight problem: the
-  derivative gets out of the long-product situation, and the resulting object is
-  explicitly related to incremental interventions and policy-gradient methods.
-- No new simulation design or theory changes.
+- Replace remaining availability framing with eligibility framing.
+- Make clear that ineligible MRT decision times are not positivity failures:
+  treatment is a design-imposed point mass at no treatment, while incremental
+  tilts operate only on eligible histories.
+- State eligible-set positivity and primitive boundedness/integrability
+  conditions for the identification derivative.
+- Clarify that the scalar, coordinate-wise, and policy-feature tilts inherit the
+  same eligibility convention.
+- Expand the proof of Theorem 1 with the law-factorization/Radon--Nikodym
+  argument and the ineligible-time likelihood-ratio convention.
 
 ## Next step
 
-After PR1, proceed to PR2: eligibility, regularity, and identification cleanup.
+After PR2, proceed to PR3: policy-improvement theory edits.

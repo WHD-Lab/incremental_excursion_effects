@@ -83,7 +83,7 @@ O = (X_1, A_1, X_2, A_2, \ldots, X_T, A_T, X_{T+1}),
 \]
 where $A_t \in \{0,1\}$ is the binary treatment assigned at decision time $t$ and $X_t$ denotes information observed between decisions $t-1$ and $t$. Define the pre-treatment history at time $t$ by $H_t = (X_1, A_1, \ldots, X_t)$, or equivalently $H_t=(\bar X_t,\bar A_{t-1})$. We assume the study is a micro-randomized trial, so that the treatment assignment probability $p_t(H_t) = \P(A_t = 1 \given H_t)$ is known by design. We write $p_t$ in place of $p_t(H_t)$ when the dependence on the history is clear. Moderated versions may be indexed by a lower-dimensional summary $S_t$ measurable with respect to $H_t$; Section~\ref{sec:moderation-targets} defines the corresponding conditional and projection targets.
 
-For clarity, the main development assumes that treatment is available at every decision time. If $I_t$ is a binary availability indicator in an application, it is included in $H_t$, treatment is set to zero when $I_t=0$, and all policy tilts and score terms below are multiplied by $I_t$. Thus the results apply to the usual micro-randomized trial setting after restricting each intervention to available decision times.
+Micro-randomized trials often include an eligibility indicator $I_t\in\{0,1\}$ in the history: when $I_t=0$, treatment cannot be delivered and $A_t=0$ by design. We take $I_t\equiv1$ when there are no eligibility restrictions. All incremental tilts below act only on eligible decision times. Formally, the log-odds tilt is applied on $\{I_t=1\}$, while on $\{I_t=0\}$ the tilted and observed treatment laws are both the point mass at $A_t=0$. Equivalently, the direction function at decision time $u$ is the effective direction $I_u g_u(H_u)$ in all score representations; to avoid extra notation, we write this effective direction simply as $g_u(H_u)$. This convention is important in micro-randomized trials because it avoids imposing positivity at decision times where treatment is not eligible.
 
 \subsection{Potential outcomes and future utility}
 
@@ -108,16 +108,16 @@ A_u \indep
 where $p_u$ is known by design.
 \end{assumption}
 
-\begin{assumption}[Positivity and differentiation]
+\begin{assumption}[Eligibility, positivity, and differentiation]
 \label{ass:regularity}
-There is a constant $\delta>0$ such that
+There is a constant $\delta>0$ such that, on the eligible set $\{I_u=1\}$,
 \[
 \delta\le p_u(H_u)\le 1-\delta
 \]
-almost surely for every decision time. For each starting time $t$, the direction functions are fixed, prespecified measurable functions, and there is a neighborhood of zero on which the likelihood-ratio representation below and its derivative are dominated by integrable random variables. In particular, differentiation may be interchanged with expectation at $\varepsilon=0$.
+almost surely for every decision time. On $\{I_u=0\}$, $A_u=0$ almost surely and both the observed and tilted laws put probability one on no treatment. For each starting time $t$, the direction functions are fixed, prespecified, measurable effective directions that vanish when $I_u=0$. Assume also that $U_t$ is integrable and that the direction functions are bounded, or more generally that there is a neighborhood of zero on which the likelihood-ratio representation below and its derivative are dominated by integrable random variables. In particular, differentiation may be interchanged with expectation at $\varepsilon=0$.
 \end{assumption}
 
-Sequential randomization and the known assignment probabilities follow from correct implementation and recording of the micro-randomized trial design. Consistency and no interference are separate causal assumptions. The domination condition in Assumption~\ref{ass:regularity} is automatic, for example, when $U_t$ and the direction functions are bounded.
+Sequential randomization and the known assignment probabilities follow from correct implementation and recording of the micro-randomized trial design. Consistency and no interference are separate causal assumptions. The domination condition in Assumption~\ref{ass:regularity} is automatic, for example, when $U_t$ and the direction functions are bounded. More generally, under finite $T$, eligible-time positivity, and a bounded direction, the likelihood-ratio product and its local derivative are bounded by constants times $|U_t|$ on a small neighborhood of zero, so integrability of $U_t$ is enough for the identification step.
 
 The primary scientific utility in this paper is a long-run summary of outcomes after decision time $t$. A convenient class is
 \[
@@ -148,6 +148,7 @@ q_{u,\varepsilon}^g(1 \given H_u)
 \right\},
 \qquad u=t,\ldots,T.
 \]
+This display is evaluated on eligible histories. On ineligible histories, $q_{u,\varepsilon}^g(\cdot\given H_u)=p_u(\cdot\given H_u)$ is the point mass at $A_u=0$, so the likelihood-ratio contribution is one and the score contribution is zero.
 For times prior to $t$, the policy is left unchanged:
 \[
 q_{u,\varepsilon}^g(1\given H_u)=p_u(H_u),
@@ -188,6 +189,7 @@ q_{u,\bm\varepsilon}(1\given H_u)
 \right\},
 \qquad u=t,\ldots,T.
 \]
+As above, the coordinate-wise tilt is applied only on eligible histories and leaves ineligible histories unchanged.
 The coordinate-wise derivative at time $u$ is
 \[
 \theta_{t,u}^g
@@ -218,7 +220,7 @@ W_{t:T}^g(\varepsilon)
 \frac{q_{u,\varepsilon}^g(A_u \given H_u)}
 {p_u(A_u \given H_u)}.
 \]
-This is the product of the likelihood ratios for each future treatment decision from time $t$ onward.  Theorem~\ref{thm:score} below shows that the value curve can be expressed as the expectation of the utility multiplied by the future-path likelihood ratio. The future-path incremental excursion derivative replaces the product with a sum over centered future actions. 
+This is the product of the likelihood ratios for each future treatment decision from time $t$ onward, with the ratio defined to be one at ineligible decision times because both laws are the same point mass. Theorem~\ref{thm:score} below shows that the value curve can be expressed as the expectation of the utility multiplied by the future-path likelihood ratio. The future-path incremental excursion derivative replaces the product with a sum over centered future actions.
 
 \begin{theorem}[Likelihood-ratio and score identification]
 \label{thm:score}
@@ -478,6 +480,7 @@ q_{t,u,\eta}(1\given H_u)
 \right\},
 \qquad u=t,\ldots,T.
 \]
+The same eligibility convention applies: this log-odds update is evaluated only on eligible histories, while ineligible histories remain at the point mass on no treatment.
 The future-path derivative in direction $\eta$ is
 \[
 \psi_t(\eta)
@@ -1264,7 +1267,7 @@ Future work should focus on three directions. First, applications should compare
 \label{app:id}
 
 \begin{proof}[of Theorem~\ref{thm:score}]
-The first display is the likelihood-ratio representation. By consistency and sequential randomization, replacing the treatment assignment law from times $t$ through $T$ by $q_{u,\varepsilon}^g$ produces
+The first display is the likelihood-ratio representation. Under Assumption~\ref{ass:core}, the observed law factors into the baseline law, the known treatment kernels, and the post-treatment transition laws. The counterfactual law generated by replacing the treatment assignment law from times $t$ through $T$ by $q_{u,\varepsilon}^g$ has the same baseline and transition laws and differs only in those treatment kernels. Therefore its Radon--Nikodym derivative with respect to the observed law is the product of the future treatment-kernel ratios, with ratio one at ineligible decision times. Consistency then gives
 \[
 \Psi_t^g(\varepsilon)
 =
@@ -1303,7 +1306,7 @@ Since $W_{t:T}^g(0)=1$, it is enough to differentiate a single Bernoulli log-lik
 \[
 \pi_{u,\varepsilon}(H_u)=q_{u,\varepsilon}^g(1\given H_u).
 \]
-Then
+On eligible histories,
 \[
 \log q_{u,\varepsilon}^g(A_u\given H_u)
 =
@@ -1341,6 +1344,7 @@ Evaluating at $\varepsilon=0$ yields
 =
 g_u(H_u)\{A_u-p_u(H_u)\}.
 \]
+On ineligible histories, both the observed and tilted laws are the point mass at no treatment and the effective direction $g_u(H_u)$ is zero, so the same expression holds.
 Summing over $u=t,\ldots,T$ gives
 \[
 \left.

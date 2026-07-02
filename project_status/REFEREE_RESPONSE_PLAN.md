@@ -19,13 +19,12 @@ artifact and is not part of the manuscript source unless deliberately added.
 
 ## Current PR
 
-PR1 adds the missing related-work context and reframes the novelty claim without
-changing the estimand, estimator definitions, proofs, simulations, or generated
-tables. The preferred framing is that the paper starts from the distal-MRT
-problem: moving beyond proximal outcomes creates long product-weight
-representations, and the local derivative gets out of that situation. The
-resulting object is then explicitly positioned as related to incremental
-interventions and policy-gradient methods.
+PR2 addresses eligibility, positivity, and identification regularity. The main
+point is that MRT ineligibility is handled by the estimand itself: incremental
+tilts operate only on eligible decision times, and positivity is required only
+where treatment could actually be delivered. The PR also replaces the abstract
+domination condition with primitive boundedness/integrability language and
+spells out the likelihood-ratio/Radon--Nikodym step in the identification proof.
 
 ## Scoping notes
 
