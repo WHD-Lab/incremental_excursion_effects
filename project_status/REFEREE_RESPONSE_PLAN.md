@@ -19,8 +19,10 @@ artifact and is not part of the manuscript source unless deliberately added.
 
 ## Current PR
 
-PR7 has been merged as PR #16. The next planned item is PR8: appendix-level
-simulation robustness and terminal/burden utility evidence.
+PR8 is drafted on `codex/referee-pr8-distal-appendix-robustness`. It keeps the
+main estimator simulations fixed and adds appendix-level exact finite-state
+checks for a genuinely distal terminal endpoint \(D_{T+1}\) and a
+burden-adjusted distal utility.
 
 ## Most recent completed PR
 
@@ -36,8 +38,9 @@ material from the manuscript source.
   treatment cannot be delivered. PR2 should make clear that incremental tilts
   work naturally with eligibility restrictions: the intervention tilts only
   eligible decision times, so positivity is required only on the eligible set.
-- PR7 should be a structural cleanup, not a new theory or simulation PR.
-  Preserve the technical claims already merged in PR1--PR6.
+- PR8 should remain appendix-level: add evidence that the derivative construction
+  applies to a genuinely distal endpoint and to a burden-adjusted distal utility
+  without launching a new Monte Carlo estimator study.
 - PR5 should avoid promising a fully efficient all-times estimator. The target
   is a time-specific EIF statement, with an explicit caveat that combining times
   creates cross-time issues and stronger assumptions would be needed for a full

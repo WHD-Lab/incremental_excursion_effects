@@ -24,6 +24,11 @@ class AppendixConfig:
     policy1: float = 0.35
     discount_gamma: float = 0.97
     burden_penalty: float = 0.03
+    distal_intercept: float = -0.50
+    distal_type: float = 0.20
+    distal_state: float = 1.30
+    distal_type_state: float = 0.15
+    distal_burden_penalty: float = 0.10
 
 
 DIRECTIONS = [
@@ -68,9 +73,13 @@ DIRECTION_CLASSES = {
 UTILITY_LABELS = {
     "full_average": "Full-horizon average",
     "discounted": "Discounted average",
-    "terminal": "Terminal endpoint",
+    "terminal": "Final proximal outcome",
     "burden_penalized": "Burden-penalized average",
+    "distal_endpoint": "Distal terminal endpoint",
+    "distal_burden_adjusted": "Burden-adjusted distal endpoint",
 }
+
+DISTAL_UTILITIES = {"distal_endpoint", "distal_burden_adjusted"}
 
 
 def expit(x: float) -> float:
@@ -100,6 +109,16 @@ def next_state_prob(x: int, z: int, action: int, cfg: AppendixConfig) -> float:
     )
 
 
+def distal_endpoint_mean(x: int, z: int, burden: int, length: int, cfg: AppendixConfig) -> float:
+    del burden, length
+    return expit(
+        cfg.distal_intercept
+        + cfg.distal_type * x
+        + cfg.distal_state * z
+        + cfg.distal_type_state * x * z
+    )
+
+
 def utility_components(
     horizon: int,
     start: int,
@@ -121,6 +140,9 @@ def utility_components(
     elif utility == "burden_penalized":
         outcome_weights = np.full(length, 1.0 / length, dtype=float)
         action_penalty = np.full(length, cfg.burden_penalty / length, dtype=float)
+    elif utility in DISTAL_UTILITIES:
+        outcome_weights = np.zeros(length, dtype=float)
+        action_penalty = np.zeros(length, dtype=float)
     else:
         raise ValueError(f"unknown utility: {utility}")
     return outcome_weights, action_penalty
@@ -164,6 +186,25 @@ def immediate_utility(
     )
 
 
+def terminal_utility(
+    horizon: int,
+    start: int,
+    x: int,
+    z: int,
+    burden: int,
+    utility: str,
+    cfg: AppendixConfig,
+) -> float:
+    length = horizon - start + 1
+    if utility == "distal_endpoint":
+        return distal_endpoint_mean(x, z, burden, length, cfg)
+    if utility == "distal_burden_adjusted":
+        return distal_endpoint_mean(x, z, burden, length, cfg) - cfg.distal_burden_penalty * (
+            burden / length
+        )
+    return 0.0
+
+
 def q_tables(
     horizon: int,
     start: int,
@@ -172,7 +213,13 @@ def q_tables(
 ) -> dict[tuple[int, tuple[int, int, int]], float]:
     states, mapping = state_space(horizon, start)
     outcome_weights, action_penalty = utility_components(horizon, start, utility, cfg)
-    value_next = np.zeros(len(states), dtype=float)
+    value_next = np.array(
+        [
+            terminal_utility(horizon, start, x, z, burden, utility, cfg)
+            for x, z, burden in states
+        ],
+        dtype=float,
+    )
     contrasts: dict[tuple[int, tuple[int, int, int]], float] = {}
     for time_idx in range(horizon, start - 1, -1):
         value_now = np.zeros(len(states), dtype=float)
@@ -191,11 +238,10 @@ def q_tables(
                     outcome_weights,
                     action_penalty,
                 )
-                if time_idx < horizon:
-                    next_burden = min(horizon - start + 1, burden + action)
-                    p_next = next_state_prob(x, z, action, cfg)
-                    q_val += (1 - p_next) * value_next[mapping[(x, 0, next_burden)]]
-                    q_val += p_next * value_next[mapping[(x, 1, next_burden)]]
+                next_burden = min(horizon - start + 1, burden + action)
+                p_next = next_state_prob(x, z, action, cfg)
+                q_val += (1 - p_next) * value_next[mapping[(x, 0, next_burden)]]
+                q_val += p_next * value_next[mapping[(x, 1, next_burden)]]
                 q_values[action] = q_val
             p = policy_prob(z, cfg)
             value_now[mapping[state]] = (1 - p) * q_values[0] + p * q_values[1]
@@ -305,8 +351,6 @@ def value_and_derivative(
                 )
                 value += mass * p_action * immediate
                 theta += (deriv_mass * p_action + mass * d_action) * immediate
-                if time_idx == horizon:
-                    continue
                 next_burden = min(length, burden + action)
                 p_next = next_state_prob(x, z, action, cfg)
                 for next_z, p_z in ((0, 1 - p_next), (1, p_next)):
@@ -317,6 +361,16 @@ def value_and_derivative(
                     next_deriv[next_idx] += d_flow
         dist = next_dist
         deriv_dist = next_deriv
+    for state in states:
+        idx = mapping[state]
+        mass = dist[idx]
+        deriv_mass = deriv_dist[idx]
+        if mass == 0.0 and deriv_mass == 0.0:
+            continue
+        x, z, burden = state
+        terminal = terminal_utility(horizon, start, x, z, burden, utility, cfg)
+        value += mass * terminal
+        theta += deriv_mass * terminal
     return float(value), float(theta) if derivative else None
 
 
@@ -519,6 +573,8 @@ def main() -> None:
         ("discounted", "common_up"),
         ("terminal", "oracle"),
         ("burden_penalized", "burden_aware"),
+        ("distal_endpoint", "common_up"),
+        ("distal_burden_adjusted", "common_up"),
     ]
     for utility, direction in curve_specs:
         for epsilon in epsilon_grid:
@@ -595,6 +651,17 @@ def main() -> None:
             "normalization": "all listed directions satisfy sup |g_u(H_u)| <= 1",
             "utilities": UTILITY_LABELS,
             "directions": DIRECTION_LABELS,
+            "distal_endpoint": {
+                "mean_model": (
+                    "expit(distal_intercept + distal_type * X + "
+                    "distal_state * Z_{T+1} + distal_type_state * X * Z_{T+1})"
+                ),
+                "distal_intercept": cfg.distal_intercept,
+                "distal_type": cfg.distal_type,
+                "distal_state": cfg.distal_state,
+                "distal_type_state": cfg.distal_type_state,
+                "distal_burden_penalty": cfg.distal_burden_penalty,
+            },
             "max_abs_derivative_finite_difference_error": max_error,
         },
         outputs=[

@@ -25,6 +25,11 @@ was closed so the manuscript can proceed through this ordered sequence.
   merged as PR #16. Projection inference now follows the cross-fitted
   pseudo-outcome construction, and pessimistic natural-gradient policy
   improvement is a standalone section.
+- Referee-response PR8 is drafted on
+  `codex/referee-pr8-distal-appendix-robustness`. It adds a genuinely distal
+  terminal endpoint $D_{T+1}$ and a burden-adjusted distal utility to the
+  appendix finite-state checks, without changing the main estimator simulation
+  design.
 
 ## Simulation artifacts
 
@@ -37,11 +42,12 @@ was closed so the manuscript can proceed through this ordered sequence.
   deterministic pessimistic optimizer, full-radius generated table/caption, and
   one combined manifest.
 - Appendix utilities/tilts: deterministic finite-state summaries for long-run,
-  discounted, terminal, and burden-penalized utilities; representative
-  max-normalized directions; finite value curves; generated tables; and a
-  manifest with derivative finite-difference checks.
+  discounted, final-proximal, burden-penalized, distal-terminal, and
+  burden-adjusted distal utilities; representative max-normalized directions;
+  finite value curves; generated tables; and a manifest with derivative
+  finite-difference checks.
 
 ## Remaining ordered work
 
 - Referee-response PRs 1--10 are tracked in
-  `project_status/REFEREE_RESPONSE_PLAN.md`; PR8 is next.
+  `project_status/REFEREE_RESPONSE_PLAN.md`; PR8 is current.

@@ -5,6 +5,7 @@
 
 \usepackage{amsmath, amssymb, mathtools}
 \usepackage{graphicx}
+\usepackage{placeins}
 \usepackage[shortlabels]{enumitem}
 \usepackage{newtxtext}
 \usepackage[subscriptcorrection]{newtxmath}
@@ -1146,7 +1147,7 @@ The trust-region radius $c$ is a policy-change budget rather than a purely stati
 \section{Simulation Study}
 \label{sec:sim}
 
-The simulations have four roles. Section~\ref{sec:sim-motivation} separates the scientific content of proximal causal excursion effects from future-path incremental effects. Section~\ref{sec:sim-estimators} provides the main finite-sample estimator comparison. Section~\ref{sec:sim-moderation} shows how signed future-path directions can probe scientifically meaningful omitted heterogeneity beyond the variables used by the deployment policy. Section~\ref{sec:sim-policy} evaluates how the derivative can be converted into a conservative local policy-improvement rule. Tables and generated captions contain the numerical details; the text below emphasizes the target and interpretation of each experiment.
+The simulations have four roles. Section~\ref{sec:sim-motivation} separates the scientific content of proximal causal excursion effects from future-path incremental effects. Section~\ref{sec:sim-estimators} provides the main finite-sample estimator comparison. Section~\ref{sec:sim-moderation} shows how signed future-path directions can probe scientifically meaningful omitted heterogeneity beyond the variables used by the deployment policy. Section~\ref{sec:sim-policy} evaluates how the derivative can be converted into a conservative local policy-improvement rule. Appendix~\ref{app:utilities-tilts} reports additional exact finite-state checks for alternative utilities, including a separate terminal distal endpoint and a burden-adjusted distal utility. Tables and generated captions contain the numerical details; the text below emphasizes the target and interpretation of each experiment.
 
 \subsection{A motivating personalized-policy example}
 \label{sec:sim-motivation}
@@ -1644,7 +1645,21 @@ U_t^{\mathrm{burden}}(\lambda)
 =
 \frac{1}{L_t}\sum_{v=t}^{T}\{Y_{v+1}-\lambda A_v\}.
 \]
-The average and discounted utilities are long-run summaries of the future outcome path. The terminal utility is a purely distal endpoint, handled by the recursion in Appendix~\ref{app:distal}. The burden-penalized utility treats treatment as costly; equivalently, the immediate reward at time $v$ is the observed outcome minus the prespecified action cost $\lambda A_v$. The proximal utility $Y_{t+1}$ is only the special case $L_t=1$ or a deliberately truncated comparison target.
+The average and discounted utilities are long-run summaries of the future outcome path. The terminal utility above is the final proximal outcome after the last decision time. To represent a genuinely distal terminal endpoint, let $D_{T+1}$ be measured after follow-up and define
+\[
+U_t^{\mathrm{dist}}=D_{T+1},
+\qquad
+U_t^{\mathrm{dist\text{-}burden}}(\lambda_D)
+=
+D_{T+1}-\lambda_D L_t^{-1}\sum_{v=t}^{T}A_v .
+\]
+In the finite-state calculation below, $D_{T+1}$ is a binary endpoint with
+\[
+\operatorname{logit}\{\E(D_{T+1}\given X,Z_{T+1})\}
+=
+-0.50+0.20X+1.30Z_{T+1}+0.15XZ_{T+1},
+\]
+and the burden-adjusted distal utility uses $\lambda_D=0.10$. These endpoint utilities are handled by the terminal-condition recursion in Appendix~\ref{app:distal}. The burden-penalized average treats treatment as costly at each future decision; equivalently, the immediate reward at time $v$ is the observed outcome minus the prespecified action cost $\lambda A_v$. The proximal utility $Y_{t+1}$ is only the special case $L_t=1$ or a deliberately truncated comparison target.
 
 The scale of a direction must be fixed before analysis because the derivative is linear in $g$. In the examples below we use the max-norm convention
 \[
@@ -1707,7 +1722,7 @@ and finite value changes at $\varepsilon=\pm0.25$. Tables~\ref{tab:app-utilities
 
 \begin{table}[!ht]
 \centering
-\caption{Utility choices under the common upward future-path tilt, using the finite-state illustration from Section~\ref{sec:sim-motivation}. The derivative column is the analytic derivative at $\varepsilon=0$ and the finite-difference column uses $h=10^{-5}$.}
+\caption{Utility choices under the common upward future-path tilt, using the finite-state illustration from Section~\ref{sec:sim-motivation}. The table includes long-run summaries, the final proximal outcome, and a separate terminal distal endpoint $D_{T+1}$ with and without a treatment-burden penalty. The derivative column is the analytic derivative at $\varepsilon=0$ and the finite-difference column uses $h=10^{-5}$.}
 \label{tab:app-utilities}
 \resizebox{\columnwidth}{!}{\input{simulation_study/output/appendix_tilts/appendix_utility_summary.tex}}
 \end{table}
@@ -1725,6 +1740,8 @@ and finite value changes at $\varepsilon=\pm0.25$. Tables~\ref{tab:app-utilities
 \label{tab:app-horizons}
 \resizebox{\columnwidth}{!}{\input{simulation_study/output/appendix_tilts/appendix_horizon_start_summary.tex}}
 \end{table}
+
+\FloatBarrier
 
 \section{Product-Weight Instability Diagnostic}
 \label{app:product-weight-instability}
@@ -1775,7 +1792,7 @@ Thus $E(W_L^2)=1.81^L$ and the theoretical effective sample-size fraction is $1.
 \section{Purely Distal Outcomes}
 \label{app:distal}
 
-This section records the recursive formulation for the special case in which the scientific utility is a purely distal endpoint rather than an additive sum of future proximal outcomes. Fix a starting time $t$ and suppose $U_t$ is measurable with respect to the terminal history $H_{T+1}$, for example $U_t=Y_{T+1}$.
+This section records the recursive formulation for the special case in which the scientific utility is a purely distal endpoint rather than an additive sum of future proximal outcomes. Fix a starting time $t$ and suppose $U_t$ is measurable with respect to the terminal history $H_{T+1}$, for example $U_t=D_{T+1}$.
 
 \begin{proposition}[Continuation recursion for a distal endpoint]
 \label{prop:distal-recursion}

@@ -24,3 +24,13 @@ horizon,start,utility,direction,epsilon,value
 100,1,burden_penalized,burden_aware,0.0,0.39610295823824426
 100,1,burden_penalized,burden_aware,0.25,0.396361360593169
 100,1,burden_penalized,burden_aware,0.5,0.39627755974772183
+100,1,distal_endpoint,common_up,-0.5,0.5138834711237489
+100,1,distal_endpoint,common_up,-0.25,0.5169465816765221
+100,1,distal_endpoint,common_up,0.0,0.5200623295330322
+100,1,distal_endpoint,common_up,0.25,0.5231755426419822
+100,1,distal_endpoint,common_up,0.5,0.526231372563125
+100,1,distal_burden_adjusted,common_up,-0.5,0.47338062938936865
+100,1,distal_burden_adjusted,common_up,-0.25,0.4711140822449216
+100,1,distal_burden_adjusted,common_up,0.0,0.4688338253082685
+100,1,distal_burden_adjusted,common_up,0.25,0.4665854082519205
+100,1,distal_burden_adjusted,common_up,0.5,0.4644111309564117
