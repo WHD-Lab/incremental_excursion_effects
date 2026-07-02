@@ -1,8 +1,8 @@
 {
   "script": "simulation_study/simulate_section74_pessimistic_policy_improvement.py",
-  "script_sha256": "2df534e1c3968ed6bf72df9d73db3009bc5b45999bc2e4b201fa3e05f92fe215",
-  "command": "python3 simulation_study/simulate_section74_pessimistic_policy_improvement.py --r 200 --n-grid 300,100,50 --folds 5 --seed 20260601 --alpha 0.05 --c-grid 0.002,0.005,0.01,0.02,0.05 --out simulation_study/output/section74_final",
-  "git_commit_at_generation": "638a0df4f082715e5f453a42a46dd3f932fdcdbe",
+  "script_sha256": "284b053f1b9a611bf1631bd31941277e5f973de0f5693b5741572d9a0cc54a01",
+  "command": "python3 simulation_study/simulate_section74_pessimistic_policy_improvement.py --r 200 --n-grid 300,100,50 --folds 5 --seed 20260601 --alpha 0.05 --c-grid 0.002,0.005,0.01,0.02,0.05 --out simulation_study/output/section74_final --optimizer-tol 1e-10",
+  "git_commit_at_generation": "b0059d520c30ddbc8b84e3660620a548eca6b676",
   "runtime": {
     "python": "3.12.13",
     "numpy": "2.3.5",
@@ -25,7 +25,8 @@
       0.02,
       0.05
     ],
-    "displayed_radius": 0.02
+    "chi_square_cutoff": 11.070497693513062,
+    "optimizer_tolerance": 1e-10
   },
   "scientific_design": {
     "utility": "uniform average of outcomes over the full horizon",
@@ -37,14 +38,15 @@
       "scaled decision time"
     ],
     "feasible_gradient": "vector tail pseudo-outcome with the complete continuation recursion cross-fitted by individual",
-    "oracle_tail_gradient": "benchmark only",
-    "confidence_cutoff": "Wilson-Hilferty approximation to chi-square quantile"
+    "oracle_tail_gradient": "benchmark only, retained in CSV summaries",
+    "confidence_cutoff": "exact chi-square quantile from numerical CDF inversion",
+    "pessimistic_optimizer": "deterministic ellipsoid-projection solution of the whitened second-order cone problem"
   },
   "outputs": {
-    "section74_truth.csv": "02804f62fa9f692bcdad95c5063e0ec777c8b36b266ebbf093ed77f79404018a",
-    "section74_replicates.csv": "ebd9991330bae8ca62365aa66b012a9a6c941abf1179b916a2a9110144a396c4",
-    "section74_summary.csv": "1e62de3deb7f6cf9c63c4f3c4cd27178f513b7f96ef56083c73b858883bb9835",
-    "section74_summary.tex": "0fbde197bfa136ce30598de9d9de7598d62b6b5b2de39d94f9654e55ffe851d1",
-    "section74_caption.tex": "ed780382f4e67a6f5325477b81c9002b82d21e10badd7c300416a6e4e1b96e47"
+    "section74_truth.csv": "de058a5e2852806782457f8e2a9704524555653902996be82ab0de8f0539b8c5",
+    "section74_replicates.csv": "73faca14a7483586039ae9ab9e7008092fe03de6e7ba91f8603771d3140da661",
+    "section74_summary.csv": "c968272e34d0493d642e6e0cf691f5c2b1c845215e44343dfa27ca70e805a8b4",
+    "section74_summary.tex": "616c8c7f2f0d40bd8cc193920a94828d049f365aa67dd0172cde2f9ef6bb059e",
+    "section74_caption.tex": "1fa14f31f475d3d732e9663fc149e3d0c87ca583b94a87793f7f7d85cb7bc61c"
   }
 }

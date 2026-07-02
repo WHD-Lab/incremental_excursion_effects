@@ -1,16 +1,14 @@
 # Next Steps
 
-## PR7: policy improvement
+## Referee-response sequence
 
-- Replace the random directional search by a deterministic optimizer with a
-  stated tolerance.
-- Use the exact chi-square cutoff.
-- Distinguish linearized and finite gains throughout.
-- Report the full radius grid, lower confidence bounds, coverage, and policy
-  probability shifts.
-
-## PR8: article completion
-
-- Draft the Introduction and Discussion.
-- Remove placeholders and future-tense promises.
-- Tighten section references, terminology, and simulation exposition.
+1. Finish PR1: related-work and novelty reframing.
+2. PR2: eligibility, regularity, and identification cleanup.
+3. PR3: policy-improvement theory edits.
+4. PR4: product-weight and finite-tilt baseline simulation.
+5. PR5: time-specific EIF scope and efficiency framing.
+6. PR6: policy-improvement simulation upgrade.
+7. PR7: structure and exposition cleanup.
+8. PR8: appendix-level simulation robustness and terminal/burden utility evidence.
+9. PR9: application section with concrete example and explicit TODOs.
+10. PR10: final copyedit, metadata, captions, and code-release details.

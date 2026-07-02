@@ -3,7 +3,6 @@ from __future__ import annotations
 import argparse
 import math
 from pathlib import Path
-from statistics import NormalDist
 
 import numpy as np
 
@@ -29,7 +28,7 @@ from section72_73_common import (
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Run Section 7.4 pessimistic natural-gradient policy-improvement simulation."
+        description="Run Section 6.4 pessimistic natural-gradient policy-improvement simulation."
     )
     parser.add_argument(
         "--n-grid",
@@ -58,12 +57,84 @@ def parse_args() -> argparse.Namespace:
         default=Path("simulation_study") / "output" / "section74_final",
         help="Output directory for CSV summaries.",
     )
+    parser.add_argument(
+        "--optimizer-tol",
+        type=float,
+        default=1e-10,
+        help="Absolute tolerance for deterministic pessimistic optimizer.",
+    )
     return parser.parse_args()
 
 
-def chi_square_quantile_wilson_hilferty(prob: float, df: int) -> float:
-    z = NormalDist().inv_cdf(prob)
-    return float(df * (1 - 2 / (9 * df) + z * math.sqrt(2 / (9 * df))) ** 3)
+def regularized_lower_gamma(shape: float, x: float) -> float:
+    """Regularized lower incomplete gamma P(shape, x)."""
+    if shape <= 0:
+        raise ValueError("shape must be positive")
+    if x < 0:
+        raise ValueError("x must be nonnegative")
+    if x == 0:
+        return 0.0
+    eps = 1e-14
+    fpmin = 1e-300
+    log_scale = -x + shape * math.log(x) - math.lgamma(shape)
+    if x < shape + 1:
+        term = 1.0 / shape
+        total = term
+        ap = shape
+        for _ in range(10000):
+            ap += 1.0
+            term *= x / ap
+            total += term
+            if abs(term) <= abs(total) * eps:
+                return float(total * math.exp(log_scale))
+        raise RuntimeError("regularized gamma series did not converge")
+
+    b = x + 1.0 - shape
+    c = 1.0 / fpmin
+    d = 1.0 / max(b, fpmin)
+    h = d
+    for i in range(1, 10000):
+        an = -i * (i - shape)
+        b += 2.0
+        d = an * d + b
+        if abs(d) < fpmin:
+            d = fpmin
+        c = b + an / c
+        if abs(c) < fpmin:
+            c = fpmin
+        d = 1.0 / d
+        delta = d * c
+        h *= delta
+        if abs(delta - 1.0) <= eps:
+            return float(1.0 - math.exp(log_scale) * h)
+    raise RuntimeError("regularized gamma continued fraction did not converge")
+
+
+def chi_square_cdf(x: float, df: int) -> float:
+    if df <= 0:
+        raise ValueError("df must be positive")
+    return regularized_lower_gamma(0.5 * df, 0.5 * x)
+
+
+def chi_square_quantile(prob: float, df: int, tol: float = 1e-12) -> float:
+    """Numerically invert the chi-square CDF without relying on SciPy."""
+    if not 0 < prob < 1:
+        raise ValueError("prob must lie in (0, 1)")
+    if df <= 0:
+        raise ValueError("df must be positive")
+    lo = 0.0
+    hi = float(max(df, 1))
+    while chi_square_cdf(hi, df) < prob:
+        hi *= 2.0
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        if chi_square_cdf(mid, df) < prob:
+            lo = mid
+        else:
+            hi = mid
+        if hi - lo <= tol * max(1.0, hi):
+            break
+    return float(0.5 * (lo + hi))
 
 
 def policy_features(states: np.ndarray, time_idx: int, cfg: SimConfig) -> np.ndarray:
@@ -81,7 +152,7 @@ def tilted_prob(time_idx: int, states: np.ndarray, cfg: SimConfig, eta: np.ndarr
 
 
 def regularize(mat: np.ndarray, ridge: float = 1e-8) -> np.ndarray:
-    return mat + ridge * np.eye(mat.shape[0])
+    return 0.5 * (mat + mat.T) + ridge * np.eye(mat.shape[0])
 
 
 def metric_norm(eta: np.ndarray, mat: np.ndarray) -> float:
@@ -102,15 +173,77 @@ def lcb_linear(eta: np.ndarray, gamma_hat: np.ndarray, sigma_hat: np.ndarray, n:
     return float(eta @ gamma_hat - math.sqrt(chi_sq * var / n))
 
 
-def candidate_directions(gamma_hat: np.ndarray, mat_hat: np.ndarray, rng: np.random.Generator, draws: int = 2000) -> np.ndarray:
-    d = gamma_hat.size
-    dirs = [np.eye(d)[j] for j in range(d)] + [-np.eye(d)[j] for j in range(d)]
-    plug = trust_region_update(gamma_hat, mat_hat, 1.0)
-    if np.linalg.norm(plug) > 0:
-        dirs.append(plug / np.linalg.norm(plug))
-    random_dirs = rng.normal(size=(draws, d))
-    random_dirs /= np.linalg.norm(random_dirs, axis=1, keepdims=True)
-    return np.vstack(dirs + [random_dirs])
+def pessimistic_unit_direction(
+    gamma_hat: np.ndarray,
+    mat_hat: np.ndarray,
+    sigma_hat: np.ndarray,
+    n: int,
+    chi_sq: float,
+    optimizer_tol: float,
+) -> tuple[np.ndarray, float]:
+    """Solve the unit-radius pessimistic update deterministically.
+
+    In whitened coordinates x = M^{1/2} eta, the unit-radius problem is
+        max_{||x|| <= 1} a'x - rho * sqrt(x' B x).
+    By a minimax identity, the optimal value is the Euclidean distance from
+    the whitened gradient a to the ellipsoid {B^{1/2}z: ||z|| <= rho}.  The
+    projection onto that ellipsoid is found by solving one scalar KKT equation.
+    """
+    mat_reg = regularize(mat_hat)
+    sigma_reg = regularize(sigma_hat)
+    try:
+        chol = np.linalg.cholesky(mat_reg)
+    except np.linalg.LinAlgError:
+        mat_reg = regularize(mat_hat, ridge=1e-6)
+        chol = np.linalg.cholesky(mat_reg)
+
+    whitened_gamma = np.linalg.solve(chol, gamma_hat)
+    chol_inv = np.linalg.solve(chol, np.eye(gamma_hat.size))
+    whitened_sigma = regularize(chol_inv @ sigma_reg @ chol_inv.T, ridge=0.0)
+    eigvals, eigvecs = np.linalg.eigh(whitened_sigma)
+    eigvals = np.maximum(eigvals, 0.0)
+    b = eigvecs.T @ whitened_gamma
+    rho = math.sqrt(chi_sq / n)
+
+    if np.linalg.norm(b) <= optimizer_tol:
+        return np.zeros_like(gamma_hat), 0.0
+
+    eig_tol = optimizer_tol * max(1.0, float(np.max(eigvals)))
+    positive = eigvals > eig_tol
+    projected = np.zeros_like(b)
+
+    if rho > 0 and np.any(positive):
+        scaled_sq = float(np.sum((b[positive] ** 2) / eigvals[positive]))
+        zero_residual = float(np.linalg.norm(b[~positive]))
+        if zero_residual <= optimizer_tol and scaled_sq <= rho**2 + optimizer_tol:
+            return np.zeros_like(gamma_hat), 0.0
+
+        def boundary_gap(mu: float) -> float:
+            denom = eigvals[positive] + mu
+            return float(np.sum((b[positive] ** 2) * eigvals[positive] / (denom**2)) - rho**2)
+
+        lo = 0.0
+        hi = max(1.0, float(np.max(eigvals[positive])))
+        while boundary_gap(hi) > 0:
+            hi *= 2.0
+        for _ in range(200):
+            mid = 0.5 * (lo + hi)
+            if boundary_gap(mid) > 0:
+                lo = mid
+            else:
+                hi = mid
+            if hi - lo <= optimizer_tol * max(1.0, hi):
+                break
+        mu = 0.5 * (lo + hi)
+        projected[positive] = b[positive] * eigvals[positive] / (eigvals[positive] + mu)
+
+    residual = b - projected
+    unit_value = float(np.linalg.norm(residual))
+    if unit_value <= optimizer_tol:
+        return np.zeros_like(gamma_hat), 0.0
+    unit_x = eigvecs @ (residual / unit_value)
+    unit_eta = np.linalg.solve(chol.T, unit_x)
+    return unit_eta, unit_value
 
 
 def pessimistic_update(
@@ -120,20 +253,23 @@ def pessimistic_update(
     n: int,
     chi_sq: float,
     c_val: float,
-    rng: np.random.Generator,
+    optimizer_tol: float,
 ) -> tuple[np.ndarray, float]:
-    best_eta = np.zeros_like(gamma_hat)
-    best_lcb = 0.0
-    for direction in candidate_directions(gamma_hat, mat_hat, rng):
-        denom = metric_norm(direction, mat_hat)
-        if denom <= 0 or not np.isfinite(denom):
-            continue
-        eta = math.sqrt(c_val / denom) * direction
-        score = lcb_linear(eta, gamma_hat, sigma_hat, n, chi_sq)
-        if score > best_lcb:
-            best_eta = eta
-            best_lcb = score
-    return best_eta, float(best_lcb)
+    unit_eta, unit_lcb = pessimistic_unit_direction(
+        gamma_hat,
+        mat_hat,
+        sigma_hat,
+        n,
+        chi_sq,
+        optimizer_tol,
+    )
+    if unit_lcb <= optimizer_tol:
+        return np.zeros_like(gamma_hat), 0.0
+    eta = math.sqrt(c_val) * unit_eta
+    lcb = lcb_linear(eta, gamma_hat, sigma_hat, n, chi_sq)
+    if lcb <= optimizer_tol:
+        return np.zeros_like(gamma_hat), 0.0
+    return eta, float(lcb)
 
 
 def exact_gradient_metric(exact: dict[str, object], cfg: SimConfig) -> tuple[np.ndarray, np.ndarray]:
@@ -383,57 +519,56 @@ def write_tex_table(
     path: Path,
     rows: list[dict[str, object]],
     n_grid: list[int],
-    c_val: float,
-    folds: int,
+    c_grid: list[float],
 ) -> None:
     def probability_text(value: object) -> str:
         number = float(value)
         return f"{number:.3f}" if np.isfinite(number) else "--"
 
     lines = [
-        r"\begin{tabular}{clrrrrrr}",
+        r"\begin{tabular}{rrrrrrrrrrr}",
         r"\hline",
         (
-            r"$n$ & Gradient nuisance & Oracle gain & Plug-in gain & "
-            r"Plug-in true lin. $>0$ & LCB gain & LCB recommend & "
-            r"LCB true lin. $>0$ \\"
+            r"$n$ & $c$ & Oracle gain & Plug-in gain & "
+            r"Plug-in lin. $>0$ & LCB gain & Mean LCB & LCB rec. & "
+            r"LCB lin. $>0$ & Cover & Shift p90 \\"
         ),
         r"\hline",
     ]
     for n in n_grid:
-        oracle = summary_row(
-            rows,
-            n=n,
-            gradient_estimator="truth",
-            method="oracle",
-            c_val=c_val,
-        )
-        for estimator, label in (
-            ("crossfit_tail", f"Feasible tail ({folds}-fold)"),
-            ("oracle_tail", "Oracle tail"),
-        ):
+        for c_val in c_grid:
+            oracle = summary_row(
+                rows,
+                n=n,
+                gradient_estimator="truth",
+                method="oracle",
+                c_val=c_val,
+            )
             plugin = summary_row(
                 rows,
                 n=n,
-                gradient_estimator=estimator,
+                gradient_estimator="crossfit_tail",
                 method="plugin_ng",
                 c_val=c_val,
             )
             pess = summary_row(
                 rows,
                 n=n,
-                gradient_estimator=estimator,
+                gradient_estimator="crossfit_tail",
                 method="pessimistic_lcb",
                 c_val=c_val,
             )
             lines.append(
-                f"{n} & {label} & "
+                f"{n} & {c_val:.3f} & "
                 f"{1e4 * float(oracle['mean_applied_value_gain']):.3f} & "
                 f"{1e4 * float(plugin['mean_applied_value_gain']):.3f} & "
                 f"{probability_text(plugin['positive_linear_if_recommended'])} & "
                 f"{1e4 * float(pess['mean_applied_value_gain']):.3f} & "
+                f"{1e4 * float(pess['mean_lcb']):.3f} & "
                 f"{probability_text(pess['recommend_rate'])} & "
-                f"{probability_text(pess['positive_linear_if_recommended'])} \\\\"
+                f"{probability_text(pess['positive_linear_if_recommended'])} & "
+                f"{probability_text(pess['ellipsoid_coverage'])} & "
+                f"{float(pess['mean_shift_p90']):.3f} \\\\"
             )
     lines.extend([r"\hline", r"\end{tabular}"])
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -444,18 +579,26 @@ def write_caption(
     path: Path,
     *,
     r: int,
-    c_val: float,
     folds: int,
+    alpha: float,
+    optimizer_tol: float,
 ) -> None:
+    tol_exp = int(round(math.log10(optimizer_tol))) if optimizer_tol > 0 else 0
+    if optimizer_tol > 0 and math.isclose(optimizer_tol, 10.0**tol_exp):
+        tol_text = f"10^{{{tol_exp}}}"
+    else:
+        tol_text = f"{optimizer_tol:.1e}"
     path.write_text(
-        "\\newcommand{\\SectionFourCaption}{Operating characteristics of plug-in "
-        "and pessimistic natural-gradient "
-        f"updates, based on {r} Monte Carlo replicates at $c={c_val:.2f}$. "
-        f"The feasible rows estimate the continuation regressions by {folds}-fold "
-        "individual-level cross-fitting; oracle-tail rows are benchmarks. Value "
-        "gains are multiplied by $10^4$. Columns labeled ``true lin. $>0$'' "
-        "report the probability that the candidate has positive true linearized "
-        "improvement, conditional on recommendation for the LCB rule.}\n",
+        "\\newcommand{\\SectionFourCaption}{Operating characteristics of the "
+        "primary feasible plug-in and pessimistic natural-gradient updates, "
+        f"based on {r} Monte Carlo replicates. Feasible gradients use {folds}-fold "
+        "individual-level cross-fitting. The pessimistic update uses the exact "
+        f"$\\chi^2_{{5,{1 - alpha:.2f}}}$ cutoff and a deterministic optimizer "
+        f"with tolerance ${tol_text}$. Gains and mean lower confidence "
+        "bounds are multiplied by $10^4$; ``lin. $>0$'' columns report positive "
+        "true linearized improvement, conditional on recommendation for the LCB "
+        "rule; ``Shift p90'' is the mean 90th percentile absolute treatment-"
+        "probability shift.}\n",
         encoding="utf-8",
     )
 
@@ -469,7 +612,7 @@ def main() -> None:
     c_grid = [float(x) for x in args.c_grid.split(",") if x.strip()]
     if not c_grid or any(c <= 0 for c in c_grid):
         raise ValueError("Trust-region radii must be positive")
-    chi_sq = chi_square_quantile_wilson_hilferty(1 - args.alpha, 5)
+    chi_sq = chi_square_quantile(1 - args.alpha, 5)
     exact = exact_recursions(cfg)
     weights = exact["weights"]
     gamma_true, mat_true = exact_gradient_metric(exact, cfg)
@@ -486,7 +629,7 @@ def main() -> None:
                     "r": args.r,
                     "folds": args.folds,
                     "alpha": args.alpha,
-                    "chi_square_approx": chi_sq,
+                    "chi_square_cutoff": chi_sq,
                     "c": c_val,
                     "base_value": base_value,
                     "oracle_linear_improvement": float(eta_oracle @ gamma_true),
@@ -557,7 +700,7 @@ def main() -> None:
                         n,
                         chi_sq,
                         c_val,
-                        rep_rng,
+                        args.optimizer_tol,
                     )
                     for method, eta_candidate, lcb_val, recommend in (
                         (
@@ -626,22 +769,20 @@ def main() -> None:
     write_csv(truth_path, truth_rows)
     write_csv(replicates_path, records)
     write_csv(summary_path, summary)
-    displayed_c = 0.02
-    if not any(math.isclose(c, displayed_c) for c in c_grid):
-        raise ValueError("The paper-facing c-grid must include c=0.02")
-    write_tex_table(table_path, summary, n_grid, displayed_c, args.folds)
+    write_tex_table(table_path, summary, n_grid, c_grid)
     write_caption(
         caption_path,
         r=args.r,
-        c_val=displayed_c,
         folds=args.folds,
+        alpha=args.alpha,
+        optimizer_tol=args.optimizer_tol,
     )
     command = (
         "python3 simulation_study/"
         "simulate_section74_pessimistic_policy_improvement.py "
         f"--r {args.r} --n-grid {args.n_grid} --folds {args.folds} "
         f"--seed {args.seed} --alpha {args.alpha} --c-grid {args.c_grid} "
-        f"--out {args.out}"
+        f"--out {args.out} --optimizer-tol {args.optimizer_tol}"
     )
     write_run_manifest(
         args.out / "run_manifest.json",
@@ -656,7 +797,8 @@ def main() -> None:
             "folds": args.folds,
             "alpha": args.alpha,
             "trust_region_radii": c_grid,
-            "displayed_radius": displayed_c,
+            "chi_square_cutoff": chi_sq,
+            "optimizer_tolerance": args.optimizer_tol,
         },
         scientific_design={
             "utility": "uniform average of outcomes over the full horizon",
@@ -671,8 +813,12 @@ def main() -> None:
                 "vector tail pseudo-outcome with the complete continuation "
                 "recursion cross-fitted by individual"
             ),
-            "oracle_tail_gradient": "benchmark only",
-            "confidence_cutoff": "Wilson-Hilferty approximation to chi-square quantile",
+            "oracle_tail_gradient": "benchmark only, retained in CSV summaries",
+            "confidence_cutoff": "exact chi-square quantile from numerical CDF inversion",
+            "pessimistic_optimizer": (
+                "deterministic ellipsoid-projection solution of the whitened "
+                "second-order cone problem"
+            ),
         },
         outputs=[
             truth_path,

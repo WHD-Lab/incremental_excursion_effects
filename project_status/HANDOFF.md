@@ -2,14 +2,18 @@
 
 ## Goal
 
-Bring the Biometrika manuscript to a submission-ready state through the ordered
-pull-request plan.
+Bring the Biometrika manuscript through the referee-response PR sequence and
+then to a submission-ready state.
 
 ## Branch
 
-`codex/pr6-moderated-targets`
+`codex/referee-pr1-related-work`
 
-## Completed through PR6
+The previous open stacked PR was closed. This branch starts from the preserved
+current manuscript state on `origin/codex/pr7-pessimistic-policy`, which
+contains the PR7 and PR8 work.
+
+## Completed through PR8
 
 - Rebuilt the paper-facing simulation outputs around one authoritative pipeline.
 - Added generated captions and run manifests with output hashes for Sections
@@ -23,6 +27,25 @@ pull-request plan.
 - Removed the three stale Section 6.4 output folders.
 - Added numerical checks for cross-fitting and the vectorized finite-value
   recursion.
+- Added conditional and projection moderation targets, identification,
+  projection estimation and inference, support/smoothing guidance, and proofs.
+- Replaced the Section 6.4 pessimistic policy simulation's random directional
+  search with a deterministic ellipsoid-projection optimizer.
+- Switched Section 6.4 to the exact chi-square cutoff and recorded the cutoff
+  and optimizer tolerance in the manifest.
+- Updated the generated Section 6.4 table/caption to report the full
+  trust-region radius grid, lower confidence bounds, confidence-ellipsoid
+  coverage, and treatment-probability shifts for the feasible analysis.
+- Added `project_status/WRITING_STYLE_CARD.md`, based on four prior Dempsey
+  writing examples, and used it explicitly to guide PR8.
+- Drafted the Introduction and Discussion in the style-card voice: practical
+  scientific setting, concrete methodological gap, plain-language core idea,
+  compact contributions, and limitations framed as tradeoffs.
+- Tightened the simulation-study narrative by moving the role of the four
+  simulations to the start of the section and removing the redundant closing
+  recap.
+- Removed manuscript placeholders and changed code availability language from a
+  future-tense promise to present-tense repository language.
 
 ## Validation
 
@@ -46,18 +69,28 @@ pull-request plan.
   rather than an unrestricted conditional-effect analysis.
 - PR6 manuscript build: 34 pages, no undefined references/citations, LaTeX
   errors, fatal errors, overfull hboxes, or float-spec warnings in the final log.
+- PR7 regenerates the Section 6.4 policy-improvement outputs with exact
+  $\chi^2_{5,0.95}$ cutoff and deterministic optimizer tolerance `1e-10`.
+- PR7 aligns Section 6.4 prose with the regenerated full-radius table and keeps
+  oracle-tail policy rows as CSV benchmarks.
+- PR8 style card is tracked in `project_status/WRITING_STYLE_CARD.md` and should
+  be used for any further narrative edits.
 
-## Current PR6 scope
+## Referee-response plan
 
-- Define cell-specific conditional future-path derivatives for discrete
-  moderators and finite-dimensional projection targets for richer summaries.
-- Show conditional identification by direct and augmented pseudo-outcomes.
-- Provide root-`n` projection inference with a sandwich covariance estimator.
-- Tighten Section 6.3 language around signed directions
-  `g_s2=2*S2-1` and `g_s3=2*S3-1`.
+The ordered sequence is tracked in `project_status/REFEREE_RESPONSE_PLAN.md`.
+
+## Current PR1 scope
+
+- Add missing related-work context for incremental propensity-score
+  interventions, stochastic/modified treatment policies, distal causal
+  excursion effects, policy gradients, natural gradients, trust regions, and
+  high-confidence policy improvement.
+- Reframe novelty as starting from the distal-MRT product-weight problem: the
+  derivative gets out of the long-product situation, and the resulting object is
+  explicitly related to incremental interventions and policy-gradient methods.
+- No new simulation design or theory changes.
 
 ## Next step
 
-After PR6 is reviewed and merged, proceed to PR7: deterministic pessimistic
-optimization, exact chi-square cutoff, and final policy-theory/reporting
-alignment.
+After PR1, proceed to PR2: eligibility, regularity, and identification cleanup.

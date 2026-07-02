@@ -56,15 +56,19 @@ Incremental interventions; Micro-randomized trials; Distal outcomes; Overlap wei
 \section{Introduction}
 \label{sec:intro}
 
-% To be written after Sections 2--6 and the simulation section are stabilized.
+Mobile health interventions increasingly deliver support repeatedly, in context, and over long periods of follow-up. Micro-randomized trials are designed for this setting: each participant is randomized at many decision times, and the resulting data help scientists assess whether, when, and in what contexts intervention components should be delivered \citep{qian2022mrt}. The causal excursion effect formalizes this goal by comparing a local treatment excursion at a decision time while averaging over the remaining treatment schedule under a reference policy \citep{boruvka2018assessing,qian2021estimating}. This has made causal excursion effects a central tool for studying time-varying moderation in just-in-time adaptive interventions \citep{dempsey2020}.
 
-The main difficulty with distal outcomes is that natural deterministic-regime contrasts typically induce products of future inverse-probability weights, and these products become unstable as the horizon grows. The estimand below retains a local causal interpretation while avoiding this bottleneck.
+Many scientific questions in digital intervention studies, however, are not purely proximal. A reminder, prompt, or recommendation may have little immediate effect but still alter later engagement, burden, habituation, or health outcomes through the future sequence of treatment decisions. Conversely, an intervention with a favorable immediate response may be undesirable if repeated delivery increases burden or reduces later responsiveness. In such settings, the target is not only the effect of treatment at one decision time on the next outcome, but the incremental value of changing the future treatment path for a long-run, discounted, terminal, or burden-adjusted utility. Recent distal causal excursion effects address related long-term MRT questions by contrasting distal outcomes under excursion policies \citep{qian2025distal}. Our goal is complementary: to study a local derivative of downstream utility under a smooth perturbation of the remaining stochastic treatment path.
 
-The causal excursion effect was introduced to assess whether a time-varying treatment in a micro-randomized trial affects the proximal outcome it is intended to influence, and whether that effect varies over time or context \citep{boruvka2018assessing,qian2021estimating}. At an intuitive level, the excursion effect compares two treatment choices at a given decision time while averaging over the treatment schedule before and after that time under a reference policy. In the micro-randomized trial literature, the effect is an ``excursion'' from the existing treatment schedule, and moderation analyses are used to understand when, for whom, and in what context treatment is more or less effective \citep{qian2022mrt,dempsey2020}.
+One natural way to define such effects is to compare deterministic future treatment regimes. For long horizons this approach can be difficult to estimate in micro-randomized trials because inverse-probability representations involve products over many future randomizations. The resulting weights may be unstable precisely in the settings where distal outcomes are most scientifically relevant. This motivates a local alternative: remain anchored to the randomized trial policy, but ask how expected downstream utility changes under an infinitesimal perturbation of future treatment probabilities. Because the perturbation is local to the trial policy, eligibility restrictions common in micro-randomized trials can be respected by tilting only eligible decision times rather than assigning treatment where it cannot be delivered.
 
-This perspective has been central to the development of just-in-time adaptive interventions because it aligns the estimand with intervention design: the aim is not only to ask whether treatment works on average, but whether its effect depends on the current state, calendar time, prior burden, or other decision-time features \citep{boruvka2018assessing,qian2022mrt}. In the standard proximal formulation, however, the excursion is local to the current decision time and the outcome is measured over a short window immediately following treatment. This keeps the estimand interpretable, but it restricts attention to short-term effects.
+We propose a future-path incremental excursion effect for this purpose. Starting at decision time $t$, the parameter is the local derivative of expected downstream utility under a log-odds tilt of treatment probabilities from time $t$ through the end of follow-up. The direction of the tilt is prespecified and may depend on future histories, allowing common increases in treatment odds, decreases, delayed or decaying tilts, burden-aware tilts, or signed reallocations across states. The estimand is local to the observed randomized policy, but it is not restricted to an immediate proximal outcome. It evaluates the coordinated effect of perturbing the remaining treatment path on the utility chosen for the scientific question.
 
-Our parameter extends this logic to distal or cumulative outcomes. Rather than perturbing only the treatment decision at time $t$, we infinitesimally tilt the \emph{entire future treatment path} from time $t$ onward. It is therefore natural to view $\theta_t^g$ as a \emph{causal incremental excursion effect}: it remains local to the observed micro-randomized trial policy, but the locality is expressed through an incremental log-odds tilt rather than a deterministic one-time excursion. Indexing the starting time yields a time-varying future-path effect curve, while history-dependent directions encode prespecified ways of reallocating treatment odds along the remaining path. Moderation by a decision-time summary is a separate conditional or projection target. In this sense, the proposed estimand plays for distal outcomes the role that the causal excursion effect plays for proximal outcomes, while replacing a single decision-point contrast by a future-path policy derivative.
+The route taken here starts from this distal-outcome problem in micro-randomized trials: longer downstream utilities lead naturally to long product weights, and the derivative replaces the product-weight contrast by a score representation involving a sum of future centered treatment scores. This places the construction in direct contact with adjacent literatures. Incremental propensity-score interventions perturb the odds of treatment rather than setting treatment deterministically, giving causal effects that remain tied to observed treatment support \citep{kennedy2019incremental,bonvini2021incremental}. Stochastic interventions and longitudinal modified treatment policies provide a broader framework for policy-based causal effects under feasible intervention rules \citep{munoz2012population,diaz2023lmtp}. In reinforcement learning, score-function policy gradients, natural gradients, trust regions, and high-confidence policy improvement give related optimization tools \citep{williams1992simple,sutton2000policy,kakade2001natural,schulman2015trust,thomas2015highconfidence}. The present paper uses these ideas in a different statistical setting: treatment probabilities are known by design in a micro-randomized trial, the target is an excursion-style starting-time derivative of a prespecified downstream utility, the perturbation direction can be fixed for scientific interpretation rather than learned for global control, and inference is based on cross-fitted pseudo-outcomes for the local causal gradient.
+
+This paper makes four contributions. First, we define the future-path incremental excursion effect and derive likelihood-ratio, score, outcome-regression, and recursive continuation-value representations for the MRT setting. The score representation replaces a long product of inverse-probability weights by a sum of centered future treatment scores, which is the main technical advantage of the local derivative. Second, we develop direct and augmented estimators, including a recursive tail-regression estimator that uses backward continuation values to reduce variance while preserving valid cross-fitted inference. Third, we distinguish marginal time-indexed effects from conditional and projection moderation targets, clarifying what can be learned about effect heterogeneity from decision-time summaries. Finally, building on natural-gradient and trust-region ideas, we show how linear future-path directions can be paired with frequentist uncertainty quantification and a pessimistic lower-confidence-bound rule for cautious local policy updates.
+
+The simulations are designed to show how these pieces fit together. A motivating example separates the scientific content of proximal excursion effects from future-path derivatives of long-run utility. Estimator simulations show that recursive augmentation can substantially improve precision. A signed-direction study illustrates how prespecified future-path reallocations can reveal omitted long-run heterogeneity without claiming to estimate an unrestricted conditional effect curve. A final policy-improvement simulation evaluates the conservative behavior of the pessimistic natural-gradient rule.
 
 
 
@@ -346,7 +350,7 @@ The recursive characterization in Theorem~\ref{thm:bellman} is especially useful
 \section{Relation to Causal Excursion Effects and Weighted Effect Parameters}
 \label{sec:weighted}
 
-Before discussing estimation, we relate our work to previous work on conditional covariances, derivative effects, causal excursion effects and weighted effect parameters.
+Before discussing estimation, we relate our work to previous work on conditional covariances, derivative effects, incremental interventions, causal excursion effects and weighted effect parameters.
 
 \subsection{Alternative interpretations}
 
@@ -456,7 +460,7 @@ In particular, the weights are proportional to $g_u(H_u) p_u(H_u)\{1-p_u(H_u)\}$
 so the estimand is a tilted overlap-weighted average of downstream treatment contrasts across future decision times.
 \end{theorem}
 
-Thus, for nonnegative directions, the parameter emphasizes histories and decision times with genuine local treatment uncertainty. This connects the future-path incremental excursion derivative to overlap-weighted outcomes and to the logic of marginal interventional effects under infinitesimal log-odds tilts~\citep{zhou2025marginalinterventionaleffects}. For signed directions, the unnormalized derivative remains the primary policy-gradient object and the overlap-average language is not used.
+Thus, for nonnegative directions, the parameter emphasizes histories and decision times with genuine local treatment uncertainty. This connects the future-path incremental excursion derivative to overlap-weighted outcomes and to the logic of incremental propensity-score interventions and marginal interventional effects under infinitesimal log-odds tilts~\citep{kennedy2019incremental,zhou2025marginalinterventionaleffects}. For signed directions, the unnormalized derivative remains the primary policy-gradient object and the overlap-average language is not used.
 
 \subsection{Linear policy directions and centered least squares}
 
@@ -496,6 +500,7 @@ p_u(H_u)\{1-p_u(H_u)\}
 \right],
 \]
 Thus $\Gamma_t$ is the local gradient of the value of the future treatment path, evaluated at the randomized policy, within the chosen log-odds policy-feature class.
+This is the causal-inference analogue of the score-function policy-gradient identity used in REINFORCE and related policy-gradient methods \citep{williams1992simple,sutton2000policy}. Here the gradient is local to the MRT randomization distribution and is used for estimation and inference about a prespecified causal derivative, rather than for unconstrained online optimization.
 
 We connect this gradient to centered least squares, which is central in effect moderation~\citep{boruvka2018assessing,qian2021estimating}. Let
 \[
@@ -507,7 +512,7 @@ p_u(H_u)\{1-p_u(H_u)\}
 f_{t,u}(H_u)f_{t,u}(H_u)^\top
 \right].
 \]
-The corresponding population centered least-squares coefficient is $\beta^\star=M_t^{-1}\Gamma_t$, when $M_t$ is nonsingular. This gives a natural-gradient interpretation: $M_t$ is the local randomized-design metric, and $\beta^\star$ is the steepest local value-improvement direction under the norm $\|\eta\|_{M_t}^2=\eta^\top M_t\eta$.
+The corresponding population centered least-squares coefficient is $\beta^\star=M_t^{-1}\Gamma_t$, when $M_t$ is nonsingular. This gives a natural-gradient interpretation: $M_t$ is the local randomized-design metric, and $\beta^\star$ is the steepest local value-improvement direction under the norm $\|\eta\|_{M_t}^2=\eta^\top M_t\eta$ \citep{kakade2001natural}.
 
 This metric also has a policy-distance interpretation. For small $\eta$,
 \[
@@ -532,6 +537,7 @@ has the closed-form solution
 M_t^{-1}\Gamma_t
 \]
 when $\Gamma_t\ne 0$. Thus the centered least-squares direction is the natural-gradient direction, while $c$ controls how far the updated stochastic policy is allowed to move from the original randomized policy. Section~\ref{sec:pessimistic-policy} develops an estimator and a pessimistic lower-confidence-bound rule for recommending such updates only when the data provide evidence of local improvement.
+The trust-region interpretation is related to KL-constrained policy optimization \citep{schulman2015trust}, but the role of the trust region here is deliberately local and design-based: it bounds a proposed perturbation of a randomized trial policy rather than defining a general reinforcement-learning algorithm.
 
 \subsection{Moderation by decision-time summaries}
 \label{sec:moderation-targets}
@@ -1010,6 +1016,7 @@ be the asymptotic $(1-\alpha)$ confidence ellipsoid for $\Gamma_t$. For a candid
 -
 \sqrt{\frac{\chi^2_{d,1-\alpha}}{n}\eta^\top\widehat\Sigma_t\eta}.
 \]
+This is in the spirit of high-confidence policy improvement, where a policy change is made only when a lower confidence bound supports improvement \citep{thomas2015highconfidence}. The confidence set here is for the local future-path gradient under the MRT design, not for the full value of an arbitrary target policy.
 The pessimistic natural-gradient update is
 \[
 \widehat\eta_{t,c}^{\mathrm{pess}}
@@ -1021,6 +1028,16 @@ and the policy update is recommended only when
 \[
 \operatorname{LCB}_{t,\mathrm{lin}}(\widehat\eta_{t,c}^{\mathrm{pess}})>0.
 \]
+This optimization is part of the statistical procedure, not a heuristic search
+over random directions. Since
+$-\operatorname{LCB}_{t,\mathrm{lin}}(\eta)$ is the sum of a linear term and a
+seminorm, minimizing $-\operatorname{LCB}_{t,\mathrm{lin}}(\eta)$ over
+$\widehat{\mathcal E}_{t,c}$ is a deterministic second-order cone problem.
+Equivalently, after whitening by $\widehat M_t^{1/2}$, one may project the
+whitened gradient onto the ellipsoid induced by $\widehat\Sigma_t$ and solve the
+resulting one-dimensional KKT equation to a prespecified numerical tolerance. If
+the projected residual is zero, equivalently if no feasible direction has a
+positive lower confidence bound, the optimizer is the zero update.
 When the update is recommended, the revised stochastic policy is
 \[
 \widehat q_{t,u}(1\given H_u)
@@ -1081,6 +1098,8 @@ The trust-region radius $c$ is a policy-change budget rather than a purely stati
 
 \section{Simulation Study}
 \label{sec:sim}
+
+The simulations have four roles. Section~\ref{sec:sim-motivation} separates the scientific content of proximal causal excursion effects from future-path incremental effects. Section~\ref{sec:sim-estimators} provides the main finite-sample estimator comparison. Section~\ref{sec:sim-moderation} shows how signed future-path directions can probe scientifically meaningful omitted heterogeneity beyond the variables used by the deployment policy. Section~\ref{sec:sim-policy} evaluates how the derivative can be converted into a conservative local policy-improvement rule. Tables and generated captions contain the numerical details; the text below emphasizes the target and interpretation of each experiment.
 
 \subsection{A motivating personalized-policy example}
 \label{sec:sim-motivation}
@@ -1208,9 +1227,13 @@ We use the baseline micro-randomized trial data-generating mechanism from Sectio
 
 \noindent\textit{Methods.}
 For each Monte Carlo replicate, we estimate $\Gamma_t$ with the vector tail pseudo-outcome in \eqref{eq:gamma-pseudo}. The primary feasible analysis fits the complete continuation-regression recursion with five-fold cross-fitting by individual; an oracle-tail version is retained only as a nuisance-estimation benchmark. We estimate $M_t$ by the empirical randomized-design moment and $\Sigma_t$ by the sample covariance of the corresponding out-of-fold vector pseudo-outcomes. We compare no update, the oracle trust-region update, the plug-in natural-gradient update, and the pessimistic lower-confidence-bound update over the prespecified radius grid $c\in\{0.002,0.005,0.01,0.02,0.05\}$. The pessimistic update is implemented only when its lower confidence bound for linearized improvement is positive; otherwise the rule abstains and leaves the behavior policy unchanged.
+The confidence cutoff is the exact $\chi^2_{5,0.95}$ quantile. The pessimistic
+optimizer is deterministic: it solves the whitened ellipsoid-projection problem
+described in Section~\ref{sec:pessimistic-policy} to numerical tolerance
+$10^{-10}$.
 
 \noindent\textit{Performance summaries.}
-The primary summaries are the probability of recommending an update, the probability that a recommended update has positive true linearized improvement, finite policy-value gain relative to the behavior policy, the lower confidence bound, and the induced probability shifts. Table~\ref{tab:pessimistic-policy-sim} reports the representative radius $c=0.02$; the reproducible output also reports every radius, confidence-ellipsoid coverage, and the 90th percentile of the induced absolute probability shift. The oracle-tail and feasible rows separate uncertainty in the estimated gradient from error due to fitting the continuation regressions.
+The primary summaries are the probability of recommending an update, the probability that a recommended update has positive true linearized improvement, finite policy-value gain relative to the behavior policy, the lower confidence bound, ellipsoid coverage, and induced probability shifts. Table~\ref{tab:pessimistic-policy-sim} reports the full radius grid for the feasible cross-fitted estimator, together with the oracle trust-region gain as a benchmark. The generated CSV files also retain the oracle-tail nuisance benchmark, which separates uncertainty in the estimated gradient from error due to fitting the continuation regressions.
 
 \begin{table}[t]
 \centering
@@ -1220,14 +1243,20 @@ The primary summaries are the probability of recommending an update, the probabi
 \resizebox{\columnwidth}{!}{\input{simulation_study/output/section74_final/section74_summary.tex}}
 \end{table}
 
-These results show the intended tradeoff. The plug-in rule can be effective when the gradient is estimated precisely enough, but it is optimistic because it treats the estimated direction as if it were known. The pessimistic rule does not seek to maximize average movement; it seeks to screen out updates whose local improvement is not well supported by the data. Thus the relevant comparison is not whether the pessimistic rule always has the largest average gain, but whether it reduces the rate of unsupported policy changes in settings where plug-in updates become unreliable. The feasible-versus-oracle comparison also reveals how much of that tradeoff is attributable to continuation-regression estimation rather than gradient sampling variation alone.
-
-These four sections serve different roles in the paper. Section~\ref{sec:sim-motivation} is a motivating illustration that separates the scientific content of proximal causal excursion effects from future-path incremental effects. Section~\ref{sec:sim-estimators} provides the main finite-sample estimator comparison. Section~\ref{sec:sim-moderation} shows how signed future-path directions can detect scientifically meaningful omitted effect heterogeneity beyond the variables used by the deployment policy. Section~\ref{sec:sim-policy} evaluates how the derivative can be converted into a conservative local policy-improvement rule.
+These results show the intended tradeoff. The plug-in rule can be effective when the gradient is estimated precisely enough, but it is optimistic because it treats the estimated direction as if it were known. The pessimistic rule does not seek to maximize average movement; it screens out updates whose local linearized improvement is not well supported by the confidence ellipsoid. Thus the relevant comparison is not whether the pessimistic rule always has the largest finite value gain, but whether it reduces the rate of unsupported policy changes in settings where plug-in updates become unreliable. Because the same directional evidence is scaled across the prespecified radii, the recommendation rate is stable across $c$, while the finite gains and probability shifts increase with the policy-change budget.
 
 \section{Discussion}
 \label{sec:discussion}
 
-% To be written after the full draft is in place.
+Micro-randomized trials provide repeated opportunities to learn whether an intervention component is useful in context. Standard causal excursion effects answer this question for proximal outcomes after a local treatment excursion. This paper extends that logic to scientific questions whose utility is distal, cumulative, or burden-adjusted. The future-path incremental excursion effect remains local to the randomized policy, but the perturbation begins at a decision time and continues through the remaining treatment path. This makes the target useful when the effect of treatment is mediated through later states, later treatment opportunities, or accumulated intervention burden.
+
+The main statistical benefit of this local formulation is that the derivative admits a sum-of-scores representation rather than a product-weight representation. This avoids the instability that often accompanies deterministic future-regime contrasts over long horizons, while preserving a causal interpretation under the known randomization probabilities of the trial. The recursive continuation-value representation gives a practical route to estimation: predictable variation in the long-run utility can be removed through backward tail regressions, and cross-fitting keeps the resulting inference tied to out-of-fold pseudo-outcomes. The simulations show that this recursion can recover much of the oracle precision gain without changing the estimand.
+
+The estimand also clarifies the role of direction functions. A fixed direction defines a scientific contrast: for example, increasing treatment odds throughout the remaining path, delaying the increase, or reallocating odds across histories. Signed directions are especially useful for policy-relevant diagnostics, but they should be interpreted as unnormalized policy-gradient contrasts rather than overlap-weighted average conditional effects. When the scientific question concerns effect heterogeneity by a decision-time summary, the appropriate target is a conditional derivative for well-supported discrete summaries or a finite-dimensional projection for richer summaries. This distinction keeps moderation analyses interpretable without implying that a full high-dimensional conditional effect curve has been estimated.
+
+Several tradeoffs are important in applications. The proposed parameter is local to the observed randomized policy, so it is best viewed as an incremental effect around the trial design rather than as a comparison of two fully deployed deterministic regimes. The utility and direction must be prespecified to match the scientific question; changing either changes the estimand. The main large-sample theory is for fixed decision time and fixed horizon, with known randomization probabilities and sufficient local overlap. Extensions to increasing horizons, learned directions without sample splitting, and adaptive utilities would require additional empirical process and policy-learning arguments. Similarly, the pessimistic natural-gradient rule is a conservative local improvement device, not a general reinforcement-learning solution.
+
+Future work should focus on three directions. First, applications should compare several scientifically motivated utilities, such as long-run averages, discounted outcomes, terminal endpoints, and burden-penalized rewards, to understand how conclusions depend on the chosen objective. Second, data-adaptive construction of directions and moderator projections could improve scientific discovery if paired with valid sample splitting or selective-inference safeguards. Third, practical deployments should study how local derivative evidence, uncertainty, and operational constraints can be combined when updating treatment policies between trials or across stages of a digital intervention.
 
 \appendix
 
@@ -2137,7 +2166,7 @@ over individuals and decision times, such as the mean, median, 90th percentile, 
 \section{Code Availability}
 \label{app:code}
 
-Replication code for the simulation studies and numerical summaries will be made available at
+Replication code for the simulation studies and numerical summaries is maintained at
 \verb|https://github.com/WHD-Lab/incremental_excursion_effects|.
 \bibliographystyle{DR_WCLS__BmkA_/biometrika}
 \bibliography{main}
