@@ -7,11 +7,10 @@ then to a submission-ready state.
 
 ## Branch
 
-`codex/update-status-after-pr7-merge`
+`codex/referee-pr8-distal-appendix-robustness`
 
-Referee-response PRs 1--7 have been merged into `main`. PR7 was merged as PR
-#16. This branch is a docs-only follow-up to make the local status files match
-that merged state. The next planned item is PR8.
+Referee-response PRs 1--7 have been merged into `main`. PR8 is the current
+branch.
 
 ## Referee-response sequence status
 
@@ -22,37 +21,33 @@ that merged state. The next planned item is PR8.
 5. PR5: time-specific EIF scope and efficiency framing. Done and merged.
 6. PR6: policy-improvement simulation upgrade. Done and merged.
 7. PR7: structure and exposition cleanup. Done and merged as PR #16.
-8. PR8: appendix-level simulation robustness and terminal/burden utility evidence. Next.
+8. PR8: appendix-level distal endpoint and burden-adjusted distal utility evidence. Current.
 9. PR9: application section with concrete example and explicit TODOs.
 10. PR10: final copyedit, metadata, captions, and code-release details.
 
 The ordered sequence is tracked in `project_status/REFEREE_RESPONSE_PLAN.md`.
 
-## Most recent completed PR7 scope
+## Current PR8 scope
 
-- Move projection-moderation estimation and inference out of the moderation
-  target-definition section and into Estimation, after the direct, augmented,
-  recursive, and cross-fitted pseudo-outcomes are defined.
-- Promote pessimistic natural-gradient policy improvement from a subsection of
-  Estimation to its own main section.
-- Remove the leftover commented-out internal remark from the policy-improvement
-  section.
-- Keep the technical claims already merged in PR1--PR6 unchanged; this is a
-  structure/exposition PR, not a new theory or simulation PR.
+- Keep the main estimator simulations fixed.
+- Add a genuinely distal terminal endpoint \(D_{T+1}\) to the appendix
+  finite-state utility checks.
+- Add a burden-adjusted distal utility
+  \(D_{T+1}-0.10(T-t+1)^{-1}\sum_{u=t}^T A_u\).
+- Clarify in the appendix that the existing terminal row is the final proximal
+  outcome \(Y_{T+1}\), while \(D_{T+1}\) is a separate endpoint measured after
+  follow-up.
+- Add only a short main-text pointer to the appendix.
 
-## Validation for PR7
+## PR8 validation so far
 
-- `latexmk -pdf -interaction=nonstopmode -halt-on-error main_biometrika.tex`
-  completes successfully and updates `main_biometrika.pdf`.
-- Final LaTeX log has no unresolved-reference warnings. The remaining warnings
-  are the existing Biometrika class-name warning plus style/line-number vbox
-  warnings that occur throughout the document.
-- Rendered and visually checked pages 12 and 14--18, covering the end of the
-  moderation section, the moved projection-inference subsection, the efficiency
-  subsection, and the promoted policy-improvement section.
+- Regenerated `simulation_study/output/appendix_tilts/` with
+  `simulate_appendix_utilities_tilts.py`.
+- The appendix finite-difference guard passed with maximum absolute error
+  `2.624e-10`.
+- `python -m py_compile simulation_study/simulate_appendix_utilities_tilts.py`
+  passed.
 
-## Next step after PR7
+## Next step after PR8
 
-Proceed to PR8: appendix-level simulation robustness and terminal/burden utility
-evidence. Keep these additions appendix-level unless a result is needed for the
-main narrative.
+Proceed to PR9: application section with a concrete example and explicit TODOs.

@@ -1,8 +1,8 @@
 {
   "script": "simulation_study/simulate_appendix_utilities_tilts.py",
-  "script_sha256": "6b667ece1a1f33f94bcbef43ab4082d9e2880271d38ef3556f50dd274b33bf72",
+  "script_sha256": "b92be8096fe43e2e380988ab4f0f99dabf8ad47e9671c65043b3d9e5c907995c",
   "command": "python3 simulation_study/simulate_appendix_utilities_tilts.py --fd-epsilon 1e-05 --value-epsilon 0.25 --out simulation_study/output/appendix_tilts",
-  "git_commit_at_generation": "b19b4bcde4d5ec0007bf8c69a7f5517728885bd7",
+  "git_commit_at_generation": "b8514fa5b27b8f20ea3ab1e0fb3f2dba620540b9",
   "runtime": {
     "python": "3.12.13",
     "numpy": "2.3.5",
@@ -43,8 +43,10 @@
     "utilities": {
       "full_average": "Full-horizon average",
       "discounted": "Discounted average",
-      "terminal": "Terminal endpoint",
-      "burden_penalized": "Burden-penalized average"
+      "terminal": "Final proximal outcome",
+      "burden_penalized": "Burden-penalized average",
+      "distal_endpoint": "Distal terminal endpoint",
+      "distal_burden_adjusted": "Burden-adjusted distal endpoint"
     },
     "directions": {
       "common_up": "Common upward",
@@ -58,14 +60,22 @@
       "deployable": "Deployable rule",
       "oracle": "Oracle sign"
     },
+    "distal_endpoint": {
+      "mean_model": "expit(distal_intercept + distal_type * X + distal_state * Z_{T+1} + distal_type_state * X * Z_{T+1})",
+      "distal_intercept": -0.5,
+      "distal_type": 0.2,
+      "distal_state": 1.3,
+      "distal_type_state": 0.15,
+      "distal_burden_penalty": 0.1
+    },
     "max_abs_derivative_finite_difference_error": 2.6242701241241395e-10
   },
   "outputs": {
-    "appendix_utility_summary.csv": "d8a97ea44bf504ffbcda9ba23e1cc44c2a78c0ae353da1ed6efc79722f3381c8",
+    "appendix_utility_summary.csv": "dd18fd915a23192505dc17108f9d4c32790363412f66686f8bc06e2e40aed75e",
     "appendix_direction_summary.csv": "c634e61b1e24dbf4239752b40025d58e4017ad03c316cd7de5e15f160f2732d7",
     "appendix_horizon_start_summary.csv": "fce09059786c621ac86b10aea941bc5be1648327abe20dcc729371cb45014607",
-    "appendix_value_curves.csv": "29eaa4067feb96035a8bde5c039de9084736f92291cb829b296ba5ea64121ec0",
-    "appendix_utility_summary.tex": "b289155d78e27520d213a4afa39c1159355acc0bc23350e4fc56442b45e2fc34",
+    "appendix_value_curves.csv": "143663bf20632dd051d0b93069f8ef486e90c8a91f3cfce740432c476bb513d9",
+    "appendix_utility_summary.tex": "435fe9d285e1f9f0a2b02a19261036056fe2487811969d3a55022f1c7831d208",
     "appendix_direction_summary.tex": "6b0749e600d3aa51178e80079a65d8fe1383c9e7b0406918d15fe131bb6106ed",
     "appendix_horizon_start_summary.tex": "2c5a40d8b645100b35f997f8060a2b10e152c208c0d2e6943da97d107d1a1f4a"
   }
