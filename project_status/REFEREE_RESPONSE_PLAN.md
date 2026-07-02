@@ -19,10 +19,15 @@ artifact and is not part of the manuscript source unless deliberately added.
 
 ## Current PR
 
-PR7 addresses the structure and exposition critique. It separates target
+PR7 has been merged as PR #16. The next planned item is PR8: appendix-level
+simulation robustness and terminal/burden utility evidence.
+
+## Most recent completed PR
+
+PR7 addressed the structure and exposition critique. It separated target
 definitions from estimation results by moving projection-moderation inference
-into the Estimation section, promotes pessimistic natural-gradient policy
-improvement to its own main section, and removes leftover internal-comment
+into the Estimation section, promoted pessimistic natural-gradient policy
+improvement to its own main section, and removed leftover internal-comment
 material from the manuscript source.
 
 ## Scoping notes

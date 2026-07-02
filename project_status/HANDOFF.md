@@ -7,10 +7,11 @@ then to a submission-ready state.
 
 ## Branch
 
-`codex/referee-pr7-structure-exposition`
+`codex/update-status-after-pr7-merge`
 
-Referee-response PRs 1--6 have been merged into `main`. This branch starts from
-that merged state and contains the PR7 structure/exposition cleanup.
+Referee-response PRs 1--7 have been merged into `main`. PR7 was merged as PR
+#16. This branch is a docs-only follow-up to make the local status files match
+that merged state. The next planned item is PR8.
 
 ## Referee-response sequence status
 
@@ -20,14 +21,14 @@ that merged state and contains the PR7 structure/exposition cleanup.
 4. PR4: product-weight and finite-tilt baseline simulation. Done and merged.
 5. PR5: time-specific EIF scope and efficiency framing. Done and merged.
 6. PR6: policy-improvement simulation upgrade. Done and merged.
-7. PR7: structure and exposition cleanup. Current branch.
-8. PR8: appendix-level simulation robustness and terminal/burden utility evidence.
+7. PR7: structure and exposition cleanup. Done and merged as PR #16.
+8. PR8: appendix-level simulation robustness and terminal/burden utility evidence. Next.
 9. PR9: application section with concrete example and explicit TODOs.
 10. PR10: final copyedit, metadata, captions, and code-release details.
 
 The ordered sequence is tracked in `project_status/REFEREE_RESPONSE_PLAN.md`.
 
-## Current PR7 scope
+## Most recent completed PR7 scope
 
 - Move projection-moderation estimation and inference out of the moderation
   target-definition section and into Estimation, after the direct, augmented,
