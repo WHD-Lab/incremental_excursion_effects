@@ -15,6 +15,9 @@
 - PR8 used the project writing style card to draft the Introduction and
   Discussion, remove placeholders/future-tense promises, and tighten the
   simulation narrative for clarity and concision.
+- The earlier open stacked PR was closed so the manuscript can proceed through
+  a new referee-response sequence. PR1 of that sequence addresses related-work
+  and novelty framing.
 
 ## Simulation artifacts
 
@@ -33,6 +36,5 @@
 
 ## Remaining ordered work
 
-- No ordered PR-plan items remain after PR8. After PR8 merges, do a final
-  submission-readiness pass for metadata, author list, acknowledgements, and
-  journal-specific formatting.
+- Referee-response PRs 1--10 are now tracked in
+  `project_status/REFEREE_RESPONSE_PLAN.md`.

@@ -1,9 +1,14 @@
 # Next Steps
 
-## After PR8
+## Referee-response sequence
 
-- Merge PR7 before PR8 if PR8 remains stacked on the PR7 branch.
-- Do a final submission-readiness pass for author metadata, acknowledgements,
-  journal-specific formatting, and any required code/data availability language.
-- Rebuild the manuscript PDF after the final metadata pass and visually check
-  the title page, abstract, simulation tables, appendices, and references.
+1. Finish PR1: related-work and novelty reframing.
+2. PR2: eligibility, regularity, and identification cleanup.
+3. PR3: policy-improvement theory edits.
+4. PR4: product-weight and finite-tilt baseline simulation.
+5. PR5: time-specific EIF scope and efficiency framing.
+6. PR6: policy-improvement simulation upgrade.
+7. PR7: structure and exposition cleanup.
+8. PR8: appendix-level simulation robustness and terminal/burden utility evidence.
+9. PR9: application section with concrete example and explicit TODOs.
+10. PR10: final copyedit, metadata, captions, and code-release details.

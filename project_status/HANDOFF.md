@@ -2,15 +2,16 @@
 
 ## Goal
 
-Bring the Biometrika manuscript to a submission-ready state through the ordered
-pull-request plan.
+Bring the Biometrika manuscript through the referee-response PR sequence and
+then to a submission-ready state.
 
 ## Branch
 
-`codex/pr8-article-completion`
+`codex/referee-pr1-related-work`
 
-This PR8 branch is stacked on `codex/pr7-pessimistic-policy` because GitHub PR
-#8 was still open when PR8 work began.
+The previous open stacked PR was closed. This branch starts from the preserved
+current manuscript state on `origin/codex/pr7-pessimistic-policy`, which
+contains the PR7 and PR8 work.
 
 ## Completed through PR8
 
@@ -75,15 +76,21 @@ This PR8 branch is stacked on `codex/pr7-pessimistic-policy` because GitHub PR
 - PR8 style card is tracked in `project_status/WRITING_STYLE_CARD.md` and should
   be used for any further narrative edits.
 
-## Current PR8 scope
+## Referee-response plan
 
-- Introduction and Discussion.
-- Placeholder and future-tense cleanup.
-- Style-consistent tightening for clarity and concision.
+The ordered sequence is tracked in `project_status/REFEREE_RESPONSE_PLAN.md`.
+
+## Current PR1 scope
+
+- Add missing related-work context for incremental propensity-score
+  interventions, stochastic/modified treatment policies, distal causal
+  excursion effects, policy gradients, natural gradients, trust regions, and
+  high-confidence policy improvement.
+- Reframe novelty as starting from the distal-MRT product-weight problem: the
+  derivative gets out of the long-product situation, and the resulting object is
+  explicitly related to incremental interventions and policy-gradient methods.
 - No new simulation design or theory changes.
 
 ## Next step
 
-After PR7 and PR8 are reviewed and merged, do a final submission-readiness pass
-for author metadata, acknowledgements, journal formatting, and final PDF visual
-checks.
+After PR1, proceed to PR2: eligibility, regularity, and identification cleanup.
