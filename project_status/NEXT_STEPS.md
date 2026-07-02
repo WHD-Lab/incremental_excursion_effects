@@ -2,8 +2,8 @@
 
 ## Referee-response sequence
 
-1. Finish PR1: related-work and novelty reframing.
-2. PR2: eligibility, regularity, and identification cleanup.
+1. PR1: related-work and novelty reframing. Done and merged.
+2. Finish PR2: eligibility, regularity, and identification cleanup.
 3. PR3: policy-improvement theory edits.
 4. PR4: product-weight and finite-tilt baseline simulation.
 5. PR5: time-specific EIF scope and efficiency framing.
