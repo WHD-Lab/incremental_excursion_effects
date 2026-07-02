@@ -2,21 +2,14 @@
 
 ## Paper draft
 
-- PR1 clarified the future-path estimand foundations.
-- PR2 corrected the longitudinal efficiency theory.
-- PR3 repaired cross-fitted inference and the estimator simulations.
-- PR4 now makes the simulation section reproducible from generated artifacts.
-- PR5 added the utilities-and-tilts appendix.
-- PR6 added formal conditional/projection moderation targets and aligned the
-  signed-direction simulation terminology.
-- PR7 replaced the pessimistic policy simulation's random directional search
-  with a deterministic optimizer, used the exact chi-square cutoff, and aligned
-  Section 6.4 reporting with the full trust-region radius grid.
-- PR8 used the project writing style card to draft the Introduction and
-  Discussion, remove placeholders/future-tense promises, and tighten the
-  simulation narrative for clarity and concision.
-- The earlier open stacked PR was closed so the manuscript can proceed through
-  a new referee-response sequence.
+The earlier manuscript-development PR sequence is complete. It clarified the
+future-path estimand, corrected the initial longitudinal theory, rebuilt the
+simulation pipeline, added the utilities-and-tilts appendix, added moderation
+targets, upgraded the pessimistic policy simulation, and used the writing style
+card to tighten the Introduction, Discussion, and simulation narrative.
+
+The current work is the referee-response sequence. The earlier open stacked PR
+was closed so the manuscript can proceed through this ordered sequence.
 - Referee-response PR1, covering related-work and novelty framing, has been
   merged.
 - Referee-response PR2, covering eligibility, eligible-set positivity, and the
@@ -28,9 +21,10 @@
   framing, has been merged.
 - Referee-response PR6, covering the policy-improvement simulation upgrade, has
   been merged.
-- Referee-response PR7 is drafted as a structure/exposition cleanup: projection
-  inference now follows the cross-fitted pseudo-outcome construction, and
-  pessimistic natural-gradient policy improvement is a standalone section.
+- Referee-response PR7, covering structure and exposition cleanup, is open and
+  ready for review/merge as PR #16. Projection inference now follows the
+  cross-fitted pseudo-outcome construction, and pessimistic natural-gradient
+  policy improvement is a standalone section.
 
 ## Simulation artifacts
 
@@ -50,4 +44,4 @@
 ## Remaining ordered work
 
 - Referee-response PRs 1--10 are tracked in
-  `project_status/REFEREE_RESPONSE_PLAN.md`; PR8 is next after PR7.
+  `project_status/REFEREE_RESPONSE_PLAN.md`; after PR7 is merged, PR8 is next.

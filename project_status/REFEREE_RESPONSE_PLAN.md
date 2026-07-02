@@ -19,11 +19,12 @@ artifact and is not part of the manuscript source unless deliberately added.
 
 ## Current PR
 
-PR7 addresses the structure and exposition critique. It separates target
-definitions from estimation results by moving projection-moderation inference
-into the Estimation section, promotes pessimistic natural-gradient policy
-improvement to its own main section, and removes leftover internal-comment
-material from the manuscript source.
+PR7 is open as PR #16 and ready for review/merge. It addresses the structure
+and exposition critique by separating target definitions from estimation
+results, moving projection-moderation inference into the Estimation section,
+promoting pessimistic natural-gradient policy improvement to its own main
+section, and removing leftover internal-comment material from the manuscript
+source.
 
 ## Scoping notes
 
