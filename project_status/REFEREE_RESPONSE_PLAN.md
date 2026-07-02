@@ -19,11 +19,11 @@ artifact and is not part of the manuscript source unless deliberately added.
 
 ## Current PR
 
-PR3 addresses the policy-improvement theory critique. It defines the finite
-policy-value map \(V_t(\eta)\), states the pessimistic guarantee as a joint
-false-recommendation event rather than as a conditional probability, adds a
-primitive conservative curvature lemma for bounded utilities, and consolidates
-trust-region reporting guidance in the appendix.
+PR7 addresses the structure and exposition critique. It separates target
+definitions from estimation results by moving projection-moderation inference
+into the Estimation section, promotes pessimistic natural-gradient policy
+improvement to its own main section, and removes leftover internal-comment
+material from the manuscript source.
 
 ## Scoping notes
 
@@ -31,9 +31,8 @@ trust-region reporting guidance in the appendix.
   treatment cannot be delivered. PR2 should make clear that incremental tilts
   work naturally with eligibility restrictions: the intervention tilts only
   eligible decision times, so positivity is required only on the eligible set.
-- PR3 should be a rigor/wording cleanup for policy improvement rather than a
-  wholesale replacement of the section. It should not add the null-case
-  simulation; that belongs in PR6.
+- PR7 should be a structural cleanup, not a new theory or simulation PR.
+  Preserve the technical claims already merged in PR1--PR6.
 - PR5 should avoid promising a fully efficient all-times estimator. The target
   is a time-specific EIF statement, with an explicit caveat that combining times
   creates cross-time issues and stronger assumptions would be needed for a full

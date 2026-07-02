@@ -21,9 +21,16 @@
   merged.
 - Referee-response PR2, covering eligibility, eligible-set positivity, and the
   identification regularity/proof cleanup, has been merged.
-- Referee-response PR3 is drafted on policy-improvement rigor: finite value map,
-  joint-event guarantee, bounded-utility curvature lemma, and trust-region
-  reporting consolidation.
+- Referee-response PR3, covering policy-improvement rigor, has been merged.
+- Referee-response PR4, covering product-weight and finite-tilt baseline
+  simulation, has been merged.
+- Referee-response PR5, covering time-specific EIF scope and efficiency
+  framing, has been merged.
+- Referee-response PR6, covering the policy-improvement simulation upgrade, has
+  been merged.
+- Referee-response PR7 is drafted as a structure/exposition cleanup: projection
+  inference now follows the cross-fitted pseudo-outcome construction, and
+  pessimistic natural-gradient policy improvement is a standalone section.
 
 ## Simulation artifacts
 
@@ -43,4 +50,4 @@
 ## Remaining ordered work
 
 - Referee-response PRs 1--10 are tracked in
-  `project_status/REFEREE_RESPONSE_PLAN.md`; PR4 is next after PR3.
+  `project_status/REFEREE_RESPONSE_PLAN.md`; PR8 is next after PR7.

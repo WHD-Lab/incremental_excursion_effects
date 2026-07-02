@@ -500,7 +500,7 @@ where
 f_{t,u}(H_u)
 p_u(H_u)\{1-p_u(H_u)\}
 \left\{ m_{t,u}(H_u,1)-m_{t,u}(H_u,0) \right\}
-\right],
+\right].
 \]
 Thus $\Gamma_t$ is the local gradient of the value of the future treatment path, evaluated at the randomized policy, within the chosen log-odds policy-feature class.
 This is the causal-inference analogue of the score-function policy-gradient identity used in REINFORCE and related policy-gradient methods \citep{williams1992simple,sutton2000policy}. Here the gradient is local to the MRT randomization distribution and is used for estimation and inference about a prespecified causal derivative, rather than for unconstrained online optimization.
@@ -611,49 +611,7 @@ Equivalently, for any valid pseudo-outcome $\phi_t^g$ from Proposition~\ref{prop
 \]
 \end{definition}
 
-The finite-cell conditional estimand is a special case: if $S_t$ has finitely many reported strata, $B_t$ is the vector of stratum indicators, and $w_t\equiv1$, then the components of $\beta_t^{g,\star}$ are the cell-specific derivatives $\theta_t^g(s)$ for cells with positive probability. If $S_t$ is continuous, root-$n$ inference below is for the projection coefficient, not for the entire conditional curve. A smoothed estimate of $\theta_t^g(s)$ can be obtained by replacing $B_t^\top\beta$ with a local basis or kernel regression; consistency then requires the usual support, smoothness, bandwidth, and effective-sample-size conditions, such as $h\to0$ and $nh^{\dim(S_t)}\to\infty$ for a kernel estimator.
-
-\begin{theorem}[Projection estimation and inference]
-\label{thm:projection-moderation}
-Let $\widehat\phi_{it}^g$ be either the direct pseudo-outcome or an individual-level cross-fitted augmented pseudo-outcome. Suppose there exists a square-integrable pseudo-outcome $\phi_t^{g,\star}$ satisfying the conditional identification in Proposition~\ref{prop:conditional-moderation} and
-\[
-\|\widehat\phi_t^g-\phi_t^{g,\star}\|_{P,2}=o_p(1)
-\]
-foldwise for the cross-fitted case. Define
-\[
-\widehat M_t^B
-=
-\frac1n\sum_{i=1}^n w_t(S_{it})B_{it}B_{it}^\top,
-\qquad
-\widehat\beta_t^g
-=
-(\widehat M_t^B)^{-1}
-\frac1n\sum_{i=1}^n w_t(S_{it})B_{it}\widehat\phi_{it}^g.
-\]
-If $\E\{w_t(S_t)^2\|B_t\|^2\}<\infty$ and $\E\{w_t(S_t)^2\|B_t\|^2(\phi_t^{g,\star})^2\}<\infty$, then
-\[
-\sqrt n(\widehat\beta_t^g-\beta_t^{g,\star})
-=
-(M_t^B)^{-1}
-\frac1{\sqrt n}\sum_{i=1}^n
-w_t(S_{it})B_{it}
-\{\phi_t^{g,\star}(O_i)-B_{it}^\top\beta_t^{g,\star}\}
-+o_p(1).
-\]
-Consequently $\widehat\beta_t^g$ is asymptotically normal. Its asymptotic covariance is consistently estimated by
-\[
-\widehat\Omega_t^B
-=
-(\widehat M_t^B)^{-1}
-\left[
-\frac1n\sum_{i=1}^n
-w_t(S_{it})^2 B_{it}B_{it}^\top
-\{\widehat\phi_{it}^g-B_{it}^\top\widehat\beta_t^g\}^2
-\right]
-(\widehat M_t^B)^{-1},
-\]
-so Wald intervals use $\widehat\Omega_t^B/n$.
-\end{theorem}
+The finite-cell conditional estimand is a special case: if $S_t$ has finitely many reported strata, $B_t$ is the vector of stratum indicators, and $w_t\equiv1$, then the components of $\beta_t^{g,\star}$ are the cell-specific derivatives $\theta_t^g(s)$ for cells with positive probability. If $S_t$ is continuous, root-$n$ inference is for the projection coefficient, not for the entire conditional curve. A smoothed estimate of $\theta_t^g(s)$ can be obtained by replacing $B_t^\top\beta$ with a local basis or kernel regression; consistency then requires the usual support, smoothness, bandwidth, and effective-sample-size conditions, such as $h\to0$ and $nh^{\dim(S_t)}\to\infty$ for a kernel estimator. Section~\ref{sec:projection-inference} gives estimation and inference after the cross-fitted pseudo-outcomes have been defined.
 
 \section{Estimation}
 \label{sec:estimation}
@@ -804,6 +762,53 @@ The cross-fitted augmented estimator and its variance estimator are
 \end{equation}
 The split is by individual, not by decision time, because the repeated observations within a trajectory are dependent.  The same construction applies to the full-regression pseudo-outcome by fitting all $m_{t,u}$ on each training fold.
 
+\subsection{Projection moderation inference}
+\label{sec:projection-inference}
+
+The conditional and projection targets in Section~\ref{sec:moderation-targets} can now be estimated by regressing any valid pseudo-outcome on prespecified moderator features. This is an inference result for the finite-dimensional projection coefficient in Definition~\ref{def:projection-moderation}; it is not an estimator of an unrestricted conditional effect curve.
+
+\begin{theorem}[Projection estimation and inference]
+\label{thm:projection-moderation}
+Let $\widehat\phi_{it}^g$ be either the direct pseudo-outcome or an individual-level cross-fitted augmented pseudo-outcome. Suppose there exists a square-integrable pseudo-outcome $\phi_t^{g,\star}$ satisfying the conditional identification in Proposition~\ref{prop:conditional-moderation} and
+\[
+\|\widehat\phi_t^g-\phi_t^{g,\star}\|_{P,2}=o_p(1)
+\]
+foldwise for the cross-fitted case. Define
+\[
+\widehat M_t^B
+=
+\frac1n\sum_{i=1}^n w_t(S_{it})B_{it}B_{it}^\top,
+\qquad
+\widehat\beta_t^g
+=
+(\widehat M_t^B)^{-1}
+\frac1n\sum_{i=1}^n w_t(S_{it})B_{it}\widehat\phi_{it}^g.
+\]
+If $\E\{w_t(S_t)^2\|B_t\|^2\}<\infty$ and $\E\{w_t(S_t)^2\|B_t\|^2(\phi_t^{g,\star})^2\}<\infty$, then
+\[
+\sqrt n(\widehat\beta_t^g-\beta_t^{g,\star})
+=
+(M_t^B)^{-1}
+\frac1{\sqrt n}\sum_{i=1}^n
+w_t(S_{it})B_{it}
+\{\phi_t^{g,\star}(O_i)-B_{it}^\top\beta_t^{g,\star}\}
++o_p(1).
+\]
+Consequently $\widehat\beta_t^g$ is asymptotically normal. Its asymptotic covariance is consistently estimated by
+\[
+\widehat\Omega_t^B
+=
+(\widehat M_t^B)^{-1}
+\left[
+\frac1n\sum_{i=1}^n
+w_t(S_{it})^2 B_{it}B_{it}^\top
+\{\widehat\phi_{it}^g-B_{it}^\top\widehat\beta_t^g\}^2
+\right]
+(\widehat M_t^B)^{-1},
+\]
+so Wald intervals use $\widehat\Omega_t^B/n$.
+\end{theorem}
+
 \subsection{Large-sample theory}
 
 We work with fixed $T$, fixed starting time $t$, and a fixed prespecified direction.  For a function $Z(O)$, write $\|Z\|_{P,2}^2=\E\{Z(O)^2\}$.
@@ -928,7 +933,7 @@ The corresponding componentwise covariance matrix is
 \end{equation}
 We use $\Omega^*$ only as a natural fixed-collection efficiency benchmark. A full joint efficient estimator for the reported time-varying curve would require a separate construction with a joint asymptotic linear expansion, shared nuisance-estimation conditions across starting times, and cross-time covariance estimation. Theorem~\ref{thm:efficiency} does not provide a uniform result when the number of reported starting times grows with $n$, nor does it cover directions, utilities, normalizations, or treatment kernels that depend on the unknown law; such choices would contribute additional pathwise-derivative terms beyond \eqref{eq:eif-main}.
 
-\subsection{Pessimistic natural-gradient policy improvement}
+\section{Pessimistic Natural-Gradient Policy Improvement}
 \label{sec:pessimistic-policy}
 
 We now return to the linear policy class from Section~\ref{sec:weighted}. For fixed starting time $t$, let $F_{t,u}=f_{t,u}(H_u)$, interpreted as the effective feature $I_u f_{t,u}(H_u)$ when eligibility restrictions are present. For a finite update $\eta$, let $q_{t,\eta}$ denote the policy that leaves treatment laws before $t$ unchanged and uses the log-odds update $q_{t,u,\eta}$ from Section~\ref{sec:weighted} for $u=t,\ldots,T$. Define the finite-update value map
@@ -1137,17 +1142,6 @@ Lemma~\ref{lem:policy-curvature} gives one primitive, conservative choice of $L$
 because $\widehat M_t$ is consistent. The main simulation reports the linearized rule; curvature-adjusted finite-value certification is better viewed as a sensitivity analysis over plausible values of $L$.
 
 The trust-region radius $c$ is a policy-change budget rather than a purely statistical tuning parameter; Appendix~\ref{app:pessimistic-policy} gives reporting recommendations.
-
-% \begin{remark}
-% Depending on presentation, the final paper may separate results for fixed horizon, increasing horizon, and cross-fitted nuisance estimators. It may also be useful to state a projection-version asymptotic result for $\widehat\beta$, obtained by replacing the raw score or augmented pseudo-outcome with the estimating equation
-% \[
-% \frac{1}{n}\sum_{i=1}^{n}
-% f_t(S_{it})
-% \left\{\widehat\phi_{it}^{g,\mathrm{tail}}-f_t(S_{it})^\top\beta\right\}
-% =
-% 0.
-% \]
-% \end{remark}
 
 \section{Simulation Study}
 \label{sec:sim}
