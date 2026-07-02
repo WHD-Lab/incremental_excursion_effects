@@ -1,0 +1,62 @@
+{
+  "script": "simulation_study/simulate_product_weight_variance.py",
+  "script_sha256": "d0a52eda1abc3b4487586106fad98b56cd8ac68f42a7ff16970978993ba934fe",
+  "command": "python3 simulation_study/simulate_product_weight_variance.py --horizons 5,10,25,50,100 --n 300 --r 1000 --folds 5 --seed 20260702 --out simulation_study/output/product_weight_variance",
+  "git_commit_at_generation": "f100ea62822a4920e9e402c6744f7e1eec04027b",
+  "python": "3.12.13 (main, Mar  3 2026, 15:35:03) [Clang 21.1.4 ]",
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "settings": {
+    "dgp": "section72_baseline",
+    "n": 300,
+    "replicates_per_horizon": 1000,
+    "folds": 5,
+    "seed": 20260702,
+    "horizons": [
+      5,
+      10,
+      25,
+      50,
+      100
+    ],
+    "q_high": 0.95,
+    "q_low": 0.05,
+    "ridge": 1e-08
+  },
+  "scientific_note": "Product-weight estimators target E_q(U_L). The derivative-tail estimator targets the local signed-state derivative. Bias is target-specific; variance ratios are reported to compare estimator stability as the long-term outcome horizon grows.",
+  "exact_product_raw_estimator_variance": {
+    "5": 0.012071657915734769,
+    "10": 0.20766674411019173,
+    "25": 1361.4375561793636,
+    "50": 3610734703.686769,
+    "100": 2.7035810710386016e+22
+  },
+  "product_control_variates": {
+    "construction": "C_i=sum_u W_{i,u-1} phi_u(H_iu) {R_iu-1}",
+    "orthogonality": "E{R_u-1|H_u}=0 implies E(C_i)=0 for predictable phi_u.",
+    "features": [
+      "intercept",
+      "z",
+      "lag_y",
+      "burden",
+      "time",
+      "z_x_lag_y",
+      "z_x_burden",
+      "lag_y_x_burden",
+      "z_x_time"
+    ],
+    "fit": "5-fold cross-fitted ridge regression without centering controls"
+  },
+  "boundary_policy": "q_u(1|Z_u=1)=q_high; q_u(1|Z_u=0)=q_low",
+  "derivative_direction": "g_u(Z_u)=+1 if Z_u=1 and -1 if Z_u=0",
+  "utility": "For each horizon L, U_L = L^{-1} sum_{u=1}^L Y_{u+1}; the window ends at the study horizon.",
+  "outputs": {
+    "product_weight_variance_replicates.csv": "7cd9b1511b08953e752f735d7acfe02a2f6a1fbb19644d068da051fc57da8f1d",
+    "product_weight_variance_summary.csv": "bd03ca7b3bf061537939cb2e16a8546abed1222f43e100c13bf8f482f636353a",
+    "product_weight_diagnostics_replicates.csv": "2b5b5cc51e6007b3abcfedd691513c184e83b805bc3e8e58ebdf98d1a50fb51c",
+    "product_weight_diagnostics_summary.csv": "94f071d2347547e8860402b2276d09149548d74ca6916ca172cdf4e43a371440",
+    "product_weight_variance_truths.csv": "b540fe311a489ab79ad7afe50b452e237d737075953a04eb8c8d24e1a31ea1f5",
+    "product_weight_variance_summary.tex": "4f7b41c6931af4b33da45c4c77c88267d146253ebcdd36d359a8cfb8b850b277",
+    "product_weight_instability_summary.tex": "55eec34a36c0024a8173159e1fe11709c002d489095f9d9c481d281becde5ff4",
+    "product_weight_variance_caption.tex": "c5ad2dbf2422a802fd5142b43ff782e8a8ab2296f0461972522396240419c16f"
+  }
+}

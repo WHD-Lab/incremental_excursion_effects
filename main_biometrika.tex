@@ -1235,6 +1235,8 @@ The main summaries are bias, Monte Carlo standard deviation, root mean squared e
 \resizebox{\columnwidth}{!}{\input{simulation_study/output/section72_final/section72_summary.tex}}
 \end{table}
 
+Appendix~\ref{app:product-weight-instability} and Table~\ref{tab:app-product-weight-instability} give a complementary diagnostic for the product-weight alternative. We use a support-respecting stochastic boundary policy that treats with probability $0.95$ when the latent state is $Z_u=1$ and $0.05$ when $Z_u=0$. Although this policy preserves positivity, the future-path weights still accumulate multiplicatively. With $n=300$, the exact effective sample size drops from $15.4$ at horizon $5$ to $0.79$ at horizon $10$ and $1.1\times 10^{-4}$ at horizon $25$. The exact product-weight variance is already about $10^3$ times the variance of the derivative estimator with tail regressions at horizon $10$ and about $10^7$ times larger at horizon $25$. At longer horizons, finite Monte Carlo runs can be misleading because the rare trajectories that dominate the product-weight expectation are almost never sampled. This diagnostic supports our use of local derivative targets and recursive tail regressions for distal outcomes: the issue is not positivity failure, but the practical variance cost of full future-path likelihood-ratio products.
+
 \subsection{Longer-horizon and richer-history settings}
 \label{sec:sim-moderation}
 
@@ -1728,6 +1730,51 @@ and finite value changes at $\varepsilon=\pm0.25$. Tables~\ref{tab:app-utilities
 \caption{Checks across horizons and starting times for the common upward and type-personalized directions. The finite-difference errors compare the analytic derivative with the symmetric finite difference at $h=10^{-5}$.}
 \label{tab:app-horizons}
 \resizebox{\columnwidth}{!}{\input{simulation_study/output/appendix_tilts/appendix_horizon_start_summary.tex}}
+\end{table}
+
+\section{Product-Weight Instability Diagnostic}
+\label{app:product-weight-instability}
+
+This appendix records the product-weight diagnostic referenced in Section~\ref{sec:sim-estimators}. The goal is not to compare two estimators of the same estimand. Product weights target the finite stochastic-policy value $E_q(U_L)$, whereas the derivative estimator with tail regressions targets the local signed derivative at the behavior policy. The comparison is instead a stability diagnostic: it quantifies how quickly long-horizon likelihood-ratio products become practically unusable even when the alternative policy is stochastic and support-respecting.
+
+For a study horizon $L$, let
+\[
+R_u=\frac{q_u(A_u\given H_u)}{p_u(A_u\given H_u)},
+\qquad
+W_L=\prod_{u=1}^L R_u,
+\qquad
+U_L=L^{-1}\sum_{u=1}^L Y_{u+1}.
+\]
+The raw product-weight estimator is the sample mean of $W_LU_L$. We also computed a cross-fitted martingale-control version using controls of the form
+\[
+C_i=\sum_{u=1}^L W_{i,u-1}\phi_u(H_{iu})\{R_{iu}-1\}.
+\]
+These controls have mean zero because $E(R_u-1\given H_u)=0$, so they preserve the stochastic-policy target while allowing history summaries to remove predictable variation. They help at short and moderate horizons but do not remove the rare-trajectory problem created by the product $W_L$.
+
+We summarize instability through the Kish effective sample size,
+\[
+\operatorname{ESS}(W_1,\ldots,W_n)
+=
+\frac{(\sum_{i=1}^n W_i)^2}{\sum_{i=1}^n W_i^2},
+\qquad
+\operatorname{ESS}/n\approx \{E(W_L^2)\}^{-1}.
+\]
+In the randomized baseline design, $p_u(H_u)=0.5$. Under the boundary policy $q_u(1\given Z_u=1)=0.95$ and $q_u(1\given Z_u=0)=0.05$, the one-step second moment is
+\[
+E(R_u^2\given H_u)
+=
+\frac{0.95^2}{0.5}
++
+\frac{0.05^2}{0.5}
+=1.81.
+\]
+Thus $E(W_L^2)=1.81^L$ and the theoretical effective sample-size fraction is $1.81^{-L}$.
+
+\begin{table}[!ht]
+\centering
+\caption{Product-weight instability for estimating a distal stochastic-policy value. The effective sample size is $n/E(W_L^2)$ for $n=300$. The product-weight variance column is the exact finite-state variance of the raw product-weight estimator of $E_q(U_L)$. The tail-score variance is the Monte Carlo variance of the derivative estimator with tail regressions. The final column reports the base-10 logarithm of their variance ratio; it is a stability comparison, not a same-estimand efficiency comparison.}
+\label{tab:app-product-weight-instability}
+\input{simulation_study/output/product_weight_variance/product_weight_instability_summary.tex}
 \end{table}
 
 

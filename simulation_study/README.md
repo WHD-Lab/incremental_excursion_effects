@@ -16,6 +16,11 @@ This folder holds the paper-facing simulation code for Sections 6.2, 6.3, and 6.
   Exact finite-state appendix calculations for long-run utilities, representative
   max-normalized directions, finite tilts, and derivative finite-difference
   checks.
+- `simulate_product_weight_variance.py`
+  Standalone PR4 diagnostic comparing own-target bias and variance for raw and
+  martingale-control product-weight estimators of a stochastic boundary-policy
+  value against the variance of the signed local-derivative estimator with tail
+  regressions as the long-term average horizon increases.
 
 ## Design goals
 
@@ -35,6 +40,7 @@ python3 simulation_study/simulate_section72_estimators.py --r 1000 --n 300 --fol
 python3 simulation_study/simulate_section73_long_horizon.py --r 1000 --n 300 --folds 5 --seed 20260511 --out simulation_study/output/section73_final
 python3 simulation_study/simulate_section74_pessimistic_policy_improvement.py --r 200 --n-grid 300,100,50 --folds 5 --seed 20260601 --c-grid 0.002,0.005,0.01,0.02,0.05 --out simulation_study/output/section74_final --optimizer-tol 1e-10
 python3 simulation_study/simulate_appendix_utilities_tilts.py --out simulation_study/output/appendix_tilts
+python3 simulation_study/simulate_product_weight_variance.py --horizons 5,10,25,50,100 --r 1000 --n 300 --folds 5 --seed 20260702 --out simulation_study/output/product_weight_variance
 ```
 
 All scripts write CSV outputs into subfolders under `simulation_study/output/`.
@@ -60,6 +66,14 @@ writes utility summaries, direction summaries, horizon/start checks, finite
 value curves, generated manuscript tables, and a run manifest. It raises an
 error if the maximum absolute discrepancy between the analytic derivative and
 the symmetric finite difference exceeds `5e-8`.
+
+The product-weight variance diagnostic is intentionally separate from the main
+paper simulations. It uses a support-respecting stochastic boundary policy based
+on the latent state and reports own-target bias, Monte Carlo variance, exact raw
+product-weight variance, product-weight effective sample size, and variance
+ratios relative to the derivative estimator with tail regressions. See
+`simulation_study/product_weight_variance/README.md` for the exact estimands,
+martingale control-variate construction, and diagnostics.
 
 The feasible augmented estimators use individual-level cross-fitting. For each
 fold, every continuation regression and every pseudo-response in the backward
