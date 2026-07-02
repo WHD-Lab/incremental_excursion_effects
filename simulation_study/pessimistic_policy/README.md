@@ -1,6 +1,6 @@
 # Pessimistic Policy-Improvement Simulations
 
-This subfolder records the intended structure for the Section 6.4 simulations on pessimistic natural-gradient policy improvement. The goal is to keep the LCB method as a reusable layer that can be applied first to the Section 6.2 baseline simulation and then to the richer Section 6.3 omitted-moderator simulation.
+This subfolder records the intended structure for the Section 6.4 simulations on pessimistic natural-gradient policy improvement. The goal is to keep the LCB method as a reusable layer while reporting two operating-characteristic scenarios: a non-null baseline policy-gradient scenario and an exact null-gradient stress test.
 
 ## Manuscript Link
 
@@ -56,6 +56,8 @@ recommend = LCB(eta_hat) > 0
 
 positive_linear_improvement = eta_hat' Gamma_true > 0
 
+bad_recommendation = recommend and eta_hat' Gamma_true <= 0
+
 finite_value_gain = V(eta_hat) - V0
 
 oracle_regret = oracle_linear_gain - eta_hat' Gamma_true
@@ -77,7 +79,7 @@ is solved to the prespecified optimizer tolerance.
 
 ## Simulation Stages
 
-### Stage 1: Section 6.2 Baseline DGP
+### Stage 1: Non-null baseline DGP
 
 Use `section72_73_common.py` and `baseline_config()` to isolate the policy-improvement machinery in a controlled setting. This stage compares:
 
@@ -92,12 +94,28 @@ cross-fitted and oracle-tail gradient pseudo-outcomes.
 Primary questions:
 
 - Does the confidence ellipsoid cover the true gradient?
-- When the pessimistic method recommends an update, is true linearized improvement positive?
+- How often does each method recommend an update with nonpositive true linearized improvement?
 - How much finite value gain is achieved relative to the behavior policy?
 - How conservative is the LCB rule compared with the plug-in natural-gradient update?
 - How large are the induced treatment-probability shifts?
 
-### Stage 2: Section 6.3 Richer DGP
+### Stage 2: Exact null-gradient DGP
+
+Use `null_gradient_config()` to keep the same randomized policy and long-run
+utility as the baseline setting while removing action effects from both the
+reward and state-transition mechanisms. The exact recursion should return
+`Gamma_true = 0`. This stage is a direct false-recommendation stress test:
+the plug-in natural-gradient rule always moves on noise, while the pessimistic
+LCB rule should recommend only when the estimated gradient is large enough to
+escape the confidence ellipsoid around zero.
+
+Primary questions:
+
+- Is the exact policy-gradient vector numerically zero?
+- Is the pessimistic bad-recommendation rate far below the plug-in rate?
+- Is the pessimistic rate consistent with the confidence-ellipsoid coverage, up to finite-sample nuisance-estimation error?
+
+### Deferred: Section 6.3 richer DGP
 
 Reuse the same LCB layer, but use the Section 6.3 state process and treatment assignment. This tests the method when the policy-feature class may omit scientifically meaningful moderators.
 
@@ -117,6 +135,7 @@ simulation_study/output/section74_final/section74_truth.csv
 simulation_study/output/section74_final/section74_replicates.csv
 simulation_study/output/section74_final/section74_summary.csv
 simulation_study/output/section74_final/section74_summary.tex
+simulation_study/output/section74_final/section74_full_grid_summary.tex
 simulation_study/output/section74_final/section74_caption.tex
 simulation_study/output/section74_final/run_manifest.json
 ```
