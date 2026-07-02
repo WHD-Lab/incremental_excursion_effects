@@ -19,12 +19,11 @@ artifact and is not part of the manuscript source unless deliberately added.
 
 ## Current PR
 
-PR2 addresses eligibility, positivity, and identification regularity. The main
-point is that MRT ineligibility is handled by the estimand itself: incremental
-tilts operate only on eligible decision times, and positivity is required only
-where treatment could actually be delivered. The PR also replaces the abstract
-domination condition with primitive boundedness/integrability language and
-spells out the likelihood-ratio/Radon--Nikodym step in the identification proof.
+PR3 addresses the policy-improvement theory critique. It defines the finite
+policy-value map \(V_t(\eta)\), states the pessimistic guarantee as a joint
+false-recommendation event rather than as a conditional probability, adds a
+primitive conservative curvature lemma for bounded utilities, and consolidates
+trust-region reporting guidance in the appendix.
 
 ## Scoping notes
 
@@ -33,7 +32,8 @@ spells out the likelihood-ratio/Radon--Nikodym step in the identification proof.
   work naturally with eligibility restrictions: the intervention tilts only
   eligible decision times, so positivity is required only on the eligible set.
 - PR3 should be a rigor/wording cleanup for policy improvement rather than a
-  wholesale replacement of the section.
+  wholesale replacement of the section. It should not add the null-case
+  simulation; that belongs in PR6.
 - PR5 should avoid promising a fully efficient all-times estimator. The target
   is a time-specific EIF statement, with an explicit caveat that combining times
   creates cross-time issues and stronger assumptions would be needed for a full

@@ -19,8 +19,11 @@
   a new referee-response sequence.
 - Referee-response PR1, covering related-work and novelty framing, has been
   merged.
-- Referee-response PR2 is drafted on eligibility, eligible-set positivity, and
-  the identification regularity/proof cleanup.
+- Referee-response PR2, covering eligibility, eligible-set positivity, and the
+  identification regularity/proof cleanup, has been merged.
+- Referee-response PR3 is drafted on policy-improvement rigor: finite value map,
+  joint-event guarantee, bounded-utility curvature lemma, and trust-region
+  reporting consolidation.
 
 ## Simulation artifacts
 
@@ -40,4 +43,4 @@
 ## Remaining ordered work
 
 - Referee-response PRs 1--10 are tracked in
-  `project_status/REFEREE_RESPONSE_PLAN.md`; PR3 is next after PR2.
+  `project_status/REFEREE_RESPONSE_PLAN.md`; PR4 is next after PR3.

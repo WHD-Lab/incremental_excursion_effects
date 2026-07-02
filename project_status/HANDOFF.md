@@ -7,10 +7,10 @@ then to a submission-ready state.
 
 ## Branch
 
-`codex/referee-pr2-eligibility-regularity`
+`codex/referee-pr3-policy-improvement-theory`
 
-The previous open stacked PR was closed. Referee-response PR1 has been merged
-into `main`; this branch starts from that merged state.
+The previous open stacked PR was closed. Referee-response PRs 1--2 have been
+merged into `main`; this branch starts from that merged state.
 
 ## Completed through PR8
 
@@ -79,19 +79,19 @@ into `main`; this branch starts from that merged state.
 
 The ordered sequence is tracked in `project_status/REFEREE_RESPONSE_PLAN.md`.
 
-## Current PR2 scope
+## Current PR3 scope
 
-- Replace remaining availability framing with eligibility framing.
-- Make clear that ineligible MRT decision times are not positivity failures:
-  treatment is a design-imposed point mass at no treatment, while incremental
-  tilts operate only on eligible histories.
-- State eligible-set positivity and primitive boundedness/integrability
-  conditions for the identification derivative.
-- Clarify that the scalar, coordinate-wise, and policy-feature tilts inherit the
-  same eligibility convention.
-- Expand the proof of Theorem 1 with the law-factorization/Radon--Nikodym
-  argument and the ineligible-time likelihood-ratio convention.
+- Define the finite policy-value map \(V_t(\eta)\) for local policy updates and
+  clarify that the main pessimistic rule certifies linearized improvement.
+- Restate the high-confidence guarantee as a joint false-recommendation bound:
+  the rule should not be described as a conditional probability statement.
+- Add a conservative bounded-utility curvature lemma that supplies a primitive
+  sufficient condition for finite-value certification.
+- Consolidate trust-region reporting guidance in the appendix and keep the main
+  text focused on the policy-change budget interpretation.
+- Align the Section 6.4 simulation write-up with the joint-event interpretation
+  without adding the null-case simulation yet.
 
 ## Next step
 
-After PR2, proceed to PR3: policy-improvement theory edits.
+After PR3, proceed to PR4: product-weight and finite-tilt baseline simulation.

@@ -931,7 +931,13 @@ The matrix $\Omega^*$ is the joint semiparametric efficiency bound. Once an esti
 \subsection{Pessimistic natural-gradient policy improvement}
 \label{sec:pessimistic-policy}
 
-We now return to the linear policy class from Section~\ref{sec:weighted}. For fixed starting time $t$, let $F_{t,u}=f_{t,u}(H_u)$ and define the vector tail pseudo-outcome
+We now return to the linear policy class from Section~\ref{sec:weighted}. For fixed starting time $t$, let $F_{t,u}=f_{t,u}(H_u)$, interpreted as the effective feature $I_u f_{t,u}(H_u)$ when eligibility restrictions are present. For a finite update $\eta$, let $q_{t,\eta}$ denote the policy that leaves treatment laws before $t$ unchanged and uses the log-odds update $q_{t,u,\eta}$ from Section~\ref{sec:weighted} for $u=t,\ldots,T$. Define the finite-update value map
+\[
+V_t(\eta):=\E_{q_{t,\eta}}(U_t).
+\]
+Then $V_t(0)=\E(U_t)$ and $\nabla V_t(0)=\Gamma_t$. The procedure below gives high-confidence statements for the linearized improvement $\eta^\top\Gamma_t$. Statements about the finite value difference $V_t(\eta)-V_t(0)$ require an additional local curvature bound.
+
+Define the vector tail pseudo-outcome
 \begin{align}
 \Phi_t^\Gamma(O;Q)
 &:=
@@ -1020,6 +1026,7 @@ be the asymptotic $(1-\alpha)$ confidence ellipsoid for $\Gamma_t$. For a candid
 \sqrt{\frac{\chi^2_{d,1-\alpha}}{n}\eta^\top\widehat\Sigma_t\eta}.
 \]
 This is in the spirit of high-confidence policy improvement, where a policy change is made only when a lower confidence bound supports improvement \citep{thomas2015highconfidence}. The confidence set here is for the local future-path gradient under the MRT design, not for the full value of an arbitrary target policy.
+Because the update direction is selected from the same data, the guarantee below is stated as a bound on the joint event that a recommendation is made but has nonpositive true linearized improvement.
 The pessimistic natural-gradient update is
 \[
 \widehat\eta_{t,c}^{\mathrm{pess}}
@@ -1052,30 +1059,74 @@ When the update is recommended, the revised stochastic policy is
 \]
 possibly with prespecified clipping to preserve exploration and operational safety.
 
+\begin{lemma}[A conservative curvature bound]
+\label{lem:policy-curvature}
+Let $K_t=T-t+1$. Suppose $|U_t|\le B_t$ almost surely and Assumption~\ref{ass:regularity} holds with eligible-time positivity constant $\delta$. Then $V_t$ is twice differentiable and, for every $\eta$ and $v\in\mathbb{R}^d$,
+\[
+\left|v^\top\nabla^2V_t(\eta)v\right|
+\le
+L_t\, v^\top M_t v,
+\qquad
+L_t=
+\frac{B_t\,\delta^{-K_t}(K_t+1/4)}{\delta(1-\delta)} .
+\]
+Consequently,
+\[
+V_t(\eta)-V_t(0)
+\ge
+\eta^\top\Gamma_t-\frac{L_t}{2}\eta^\top M_t\eta .
+\]
+\end{lemma}
+
 \begin{theorem}[High-confidence local policy improvement]
 \label{thm:pessimistic-policy}
-Assume the conditions of Corollary~\ref{cor:vector-crossfit}, with $\Sigma_t$ positive definite, and $\widehat M_t\overset{p}{\to}M_t$ with $M_t$ positive definite. Then with probability approaching at least $1-\alpha$,
+Assume the conditions of Corollary~\ref{cor:vector-crossfit}, with $\Sigma_t$ positive definite, and $\widehat M_t\overset{p}{\to}M_t$ with $M_t$ positive definite. Then
 \[
+\P\!\left\{
 \eta^\top\Gamma_t
 \ge
 \operatorname{LCB}_{t,\mathrm{lin}}(\eta)
-\qquad\text{for all }\eta\in\mathbb{R}^d.
+\text{ for all }\eta\in\mathbb{R}^d
+\right\}
+\ge
+1-\alpha+o(1).
 \]
-Consequently, if
-$\operatorname{LCB}_{t,\mathrm{lin}}(\widehat\eta_{t,c}^{\mathrm{pess}})>0$,
-then
+Consequently,
 \[
-(\widehat\eta_{t,c}^{\mathrm{pess}})^\top\Gamma_t>0
+\P\!\left[
+\operatorname{LCB}_{t,\mathrm{lin}}(\widehat\eta_{t,c}^{\mathrm{pess}})>0,
+(\widehat\eta_{t,c}^{\mathrm{pess}})^\top\Gamma_t\le0
+\right]
+\le
+\alpha+o(1).
 \]
-with probability approaching at least $1-\alpha$.
 
-If, in addition, the value map obeys the local curvature bound
+If, in addition, the value map obeys the curvature bound
 \[
 V_t(\eta)-V_t(0)
 \ge
 \eta^\top\Gamma_t-\frac{L}{2}\eta^\top M_t\eta
 \]
-over the trust region, then the curvature-adjusted lower bound
+over the relevant trust-region neighborhood, then
+\[
+\operatorname{LCB}_{t,\mathrm{val}}^M(\eta)
+:=
+\operatorname{LCB}_{t,\mathrm{lin}}(\eta)
+-
+\frac{L}{2}\eta^\top M_t\eta
+\]
+is an asymptotically conservative lower bound for finite policy-value improvement, uniformly over the trust region. In particular,
+\[
+\P\!\left[
+\operatorname{LCB}_{t,\mathrm{val}}^M(\widehat\eta_{t,c}^{\mathrm{pess}})>0,
+V_t(\widehat\eta_{t,c}^{\mathrm{pess}})\le V_t(0)
+\right]
+\le
+\alpha+o(1).
+\]
+\end{theorem}
+
+Lemma~\ref{lem:policy-curvature} gives one primitive, conservative choice of $L$ when utilities are bounded. In implementation one may use the empirical version
 \[
 \operatorname{LCB}_{t,\mathrm{val}}(\eta)
 :=
@@ -1083,10 +1134,9 @@ over the trust region, then the curvature-adjusted lower bound
 -
 \frac{L}{2}\eta^\top\widehat M_t\eta
 \]
-is asymptotically conservative for finite policy-value improvement. Thus a positive curvature-adjusted lower bound gives a high-confidence sufficient condition for $V_t(\eta)>V_t(0)$.
-\end{theorem}
+because $\widehat M_t$ is consistent. The main simulation reports the linearized rule; curvature-adjusted finite-value certification is better viewed as a sensitivity analysis over plausible values of $L$.
 
-The trust-region radius $c$ is a policy-change budget rather than a purely statistical tuning parameter. In applications it should be prespecified or varied over a small sensitivity grid and reported together with the induced probability changes $|\widehat q_{t,u}(1\given H_{iu})-p_u(H_{iu})|$, the approximate KL budget $\widehat\eta^\top\widehat M_t\widehat\eta/2$, and the fraction of decision points affected by clipping.
+The trust-region radius $c$ is a policy-change budget rather than a purely statistical tuning parameter; Appendix~\ref{app:pessimistic-policy} gives reporting recommendations.
 
 % \begin{remark}
 % Depending on presentation, the final paper may separate results for fixed horizon, increasing horizon, and cross-fitted nuisance estimators. It may also be useful to state a projection-version asymptotic result for $\widehat\beta$, obtained by replacing the raw score or augmented pseudo-outcome with the estimating equation
@@ -1236,7 +1286,7 @@ described in Section~\ref{sec:pessimistic-policy} to numerical tolerance
 $10^{-10}$.
 
 \noindent\textit{Performance summaries.}
-The primary summaries are the probability of recommending an update, the probability that a recommended update has positive true linearized improvement, finite policy-value gain relative to the behavior policy, the lower confidence bound, ellipsoid coverage, and induced probability shifts. Table~\ref{tab:pessimistic-policy-sim} reports the full radius grid for the feasible cross-fitted estimator, together with the oracle trust-region gain as a benchmark. The generated CSV files also retain the oracle-tail nuisance benchmark, which separates uncertainty in the estimated gradient from error due to fitting the continuation regressions.
+The primary summaries are the probability of recommending an update, the probability that a recommended update has positive true linearized improvement, finite policy-value gain relative to the behavior policy, the lower confidence bound, ellipsoid coverage, and induced probability shifts. The theorem controls the joint event that the rule recommends an update with nonpositive true linearized improvement; the conditional positive-improvement rate is therefore interpreted together with the recommendation rate. Table~\ref{tab:pessimistic-policy-sim} reports the full radius grid for the feasible cross-fitted estimator, together with the oracle trust-region gain as a benchmark. The generated CSV files also retain the oracle-tail nuisance benchmark, which separates uncertainty in the estimated gradient from error due to fitting the continuation regressions.
 
 \begin{table}[t]
 \centering
@@ -2107,6 +2157,53 @@ Since this identity holds for every $\eta$, $\E\{\Phi_t^\Gamma(O;Q)\}=\Gamma_t$ 
 The multivariate central limit theorem yields the stated Gaussian limit.  The vector analogue of the empirical $L_2$ argument in Theorem~\ref{thm:asym} shows that replacing the oracle vector pseudo-outcomes by the cross-fitted versions changes their empirical second-moment matrix by $o_p(1)$.  The law of large numbers therefore gives $\widehat\Sigma_t\overset p\longrightarrow\Sigma_t$.  Stacking a fixed collection of scalar pseudo-outcomes is the same argument with a different finite-dimensional vector.
 \end{proof}
 
+\begin{proof}[of Lemma~\ref{lem:policy-curvature}]
+The eligibility convention makes the feature contribution zero at ineligible decision times. Fix $v\in\mathbb{R}^d$ and write $z_u=v^\top F_{t,u}$. Under the finite tilted policy $q_{t,\eta}$, the treatment-score derivative in direction $v$ is
+\[
+S_{\eta,v}
+=
+\sum_{u=t}^{T}z_u\{A_u-q_{t,u,\eta}(1\given H_u)\},
+\]
+and the corresponding negative derivative of the score is
+\[
+J_{\eta,v}
+=
+\sum_{u=t}^{T}q_{t,u,\eta}(1\given H_u)\{1-q_{t,u,\eta}(1\given H_u)\}z_u^2 .
+\]
+Differentiating the likelihood-ratio representation twice gives
+\[
+v^\top\nabla^2V_t(\eta)v
+=
+\E\!\left[
+U_tW_{t:T,\eta}
+\{S_{\eta,v}^2-J_{\eta,v}\}
+\right],
+\]
+where $W_{t:T,\eta}$ is the likelihood ratio for replacing the trial policy by $q_{t,\eta}$ from $t$ onward. On eligible histories,
+\[
+\frac{q_{t,u,\eta}(A_u\given H_u)}{p_u(A_u\given H_u)}
+\le
+\delta^{-1},
+\]
+and the ratio is one on ineligible histories. Hence $W_{t:T,\eta}\le\delta^{-K_t}$. Also $|A_u-q_{t,u,\eta}(1\given H_u)|\le1$ and $q_{t,u,\eta}(1\given H_u)\{1-q_{t,u,\eta}(1\given H_u)\}\le1/4$. Therefore
+\[
+\left|v^\top\nabla^2V_t(\eta)v\right|
+\le
+B_t\delta^{-K_t}
+\E\!\left[
+K_t\sum_{u=t}^{T}z_u^2
++\frac14\sum_{u=t}^{T}z_u^2
+\right],
+\]
+where the factor $K_t$ follows from Cauchy's inequality. Since $p_u(H_u)\{1-p_u(H_u)\}\ge\delta(1-\delta)$ on eligible histories,
+\[
+\E\sum_{u=t}^{T}z_u^2
+\le
+\{\delta(1-\delta)\}^{-1} v^\top M_t v.
+\]
+Combining these inequalities gives the displayed curvature bound. Taylor's theorem with integral remainder and $\nabla V_t(0)=\Gamma_t$ then gives the lower bound for $V_t(\eta)-V_t(0)$.
+\end{proof}
+
 \begin{proof}[of Theorem~\ref{thm:pessimistic-policy}]
 On the event $\{\Gamma_t\in\widehat{\mathcal C}_{t,1-\alpha}\}$, for every candidate direction $\eta$,
 \[
@@ -2116,14 +2213,25 @@ On the event $\{\Gamma_t\in\widehat{\mathcal C}_{t,1-\alpha}\}$, for every candi
 =
 \operatorname{LCB}_{t,\mathrm{lin}}(\eta).
 \]
-Because the same confidence set is used for all directions, the inequality holds uniformly over $\eta$. Corollary~\ref{cor:vector-crossfit}, covariance consistency, and Slutsky's theorem give asymptotic coverage $1-\alpha$ for the ellipsoid, so the uniform inequality holds with probability approaching at least $1-\alpha$. Evaluating the inequality at the data-selected maximizer $\widehat\eta_{t,c}^{\mathrm{pess}}$ proves that a positive lower confidence bound implies
+Because the same confidence set is used for all directions, the inequality holds uniformly over $\eta$. Corollary~\ref{cor:vector-crossfit}, covariance consistency, and Slutsky's theorem give asymptotic coverage $1-\alpha$ for the ellipsoid, so
 \[
-(\widehat\eta_{t,c}^{\mathrm{pess}})^\top\Gamma_t
-\ge
-\operatorname{LCB}_{t,\mathrm{lin}}(\widehat\eta_{t,c}^{\mathrm{pess}})
->0
+\P\!\left\{
+\eta^\top\Gamma_t\ge
+\operatorname{LCB}_{t,\mathrm{lin}}(\eta)
+\text{ for all }\eta\in\mathbb{R}^d
+\right\}
+\ge 1-\alpha+o(1).
 \]
-with probability approaching at least $1-\alpha$.
+The failure event contains any event on which the data-selected maximizer has a positive lower confidence bound but nonpositive true linearized improvement. Hence
+\[
+\P\!\left[
+\operatorname{LCB}_{t,\mathrm{lin}}(\widehat\eta_{t,c}^{\mathrm{pess}})>0,
+(\widehat\eta_{t,c}^{\mathrm{pess}})^\top\Gamma_t\le0
+\right]
+\le
+\alpha+o(1),
+\]
+which proves the linearized-improvement statement.
 
 It remains to justify the closed form for the lower confidence bound. Write $r^2=\chi^2_{d,1-\alpha}/n$. The ellipsoid can be expressed as
 \[
@@ -2145,7 +2253,7 @@ r\{\eta^\top\widehat\Sigma_t\eta\}^{1/2},
 \]
 which is the displayed expression.
 
-For the finite-value statement, assume the curvature bound holds over the relevant trust region. Combining it with the uniform lower bound gives, with probability approaching at least $1-\alpha$,
+For the finite-value statement, assume the curvature bound holds over the relevant trust-region neighborhood. Combining it with the uniform lower bound gives, with probability approaching at least $1-\alpha$,
 \[
 V_t(\eta)-V_t(0)
 \ge
@@ -2154,6 +2262,14 @@ V_t(\eta)-V_t(0)
 \frac{L}{2}\eta^\top M_t\eta
 \]
 uniformly over the trust region. Consistency of $\widehat M_t$ makes the empirical quadratic penalty asymptotically equivalent, or conservative if an upper curvature bound larger than $L$ is used. Therefore a positive curvature-adjusted lower bound is a sufficient high-confidence condition for finite policy-value improvement.
+In particular, the event
+\[
+\left\{
+\operatorname{LCB}_{t,\mathrm{val}}^M(\widehat\eta_{t,c}^{\mathrm{pess}})>0,
+V_t(\widehat\eta_{t,c}^{\mathrm{pess}})\le V_t(0)
+\right\}
+\]
+is contained in the failure of the uniform lower-bound event, and hence has probability at most $\alpha+o(1)$.
 \end{proof}
 
 \subsection*{Choosing and Reporting the Trust-Region Radius}
