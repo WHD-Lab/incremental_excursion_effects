@@ -42,6 +42,18 @@ def baseline_config() -> SimConfig:
     )
 
 
+def null_gradient_config() -> SimConfig:
+    """Section 6.4 null design with no action effect on future utility."""
+    return SimConfig(
+        name="section74_null_gradient",
+        horizon=100,
+        burden_max=2,
+        initial_state_prob=0.5,
+        utility="uniform",
+        utility_gamma=1.0,
+    )
+
+
 def harder_config() -> SimConfig:
     return SimConfig(
         name="section73_long_horizon",
@@ -75,7 +87,7 @@ def utility_weights(cfg: SimConfig) -> np.ndarray:
 def treatment_prob(time_idx: int, states: np.ndarray, cfg: SimConfig) -> np.ndarray:
     s = states[:, 0]
     b = states[:, 2]
-    if cfg.name == "section72_baseline":
+    if cfg.name in {"section72_baseline", "section74_null_gradient"}:
         return np.full(states.shape[0], 0.5, dtype=float)
     time_scaled = (time_idx - 1) / max(cfg.horizon - 1, 1)
     logits = -0.2 + 0.45 * s - 0.35 * (b >= 2) + 0.25 * time_scaled
@@ -86,6 +98,8 @@ def reward_prob(time_idx: int, states: np.ndarray, actions: np.ndarray, cfg: Sim
     s = states[:, 0]
     l = states[:, 1]
     b = states[:, 2]
+    if cfg.name == "section74_null_gradient":
+        return clip_prob(0.25 + 0.14 * s + 0.08 * l)
     if cfg.name == "section72_baseline":
         mu = (
             0.25
@@ -114,6 +128,9 @@ def next_burden(burden: int, action: int, cfg: SimConfig) -> int:
 def next_state_prob_scalar(time_idx: int, state: tuple[int, int, int], action: int, y_next: int, cfg: SimConfig) -> float:
     s, _, burden = state
     new_b = next_burden(burden, action, cfg)
+    if cfg.name == "section74_null_gradient":
+        p = 0.20 + 0.45 * s + 0.18 * y_next
+        return float(clip_prob(p))
     if cfg.name == "section72_baseline":
         p = 0.20 + 0.45 * s + 0.18 * y_next - 0.08 * action + 0.06 * (new_b == 0)
         return float(clip_prob(p))

@@ -29,7 +29,7 @@ This folder holds the paper-facing simulation code for Sections 6.2, 6.3, and 6.
 - Section 6.3:
   Study signed state-dependent reallocations beyond the variables used by the policy. The policy depends only on `S1`; `g_s2=2*S2-1` indexes a genuine omitted heterogeneity state and `g_s3=2*S3-1` indexes a null state.
 - Section 6.4:
-  Compare no update, oracle trust-region, plug-in natural-gradient, and pessimistic lower-confidence-bound policy updates. The pessimistic update uses the exact chi-square cutoff and a deterministic ellipsoid-projection optimizer.
+  Compare no update, oracle trust-region, plug-in natural-gradient, and pessimistic lower-confidence-bound policy updates in both a non-null policy-gradient scenario and an exact null-gradient scenario. The null scenario keeps the same randomized policy and utility but removes action effects from the reward and transition mechanisms. The pessimistic update uses the exact chi-square cutoff and a deterministic ellipsoid-projection optimizer.
 
 ## Run
 
@@ -38,7 +38,7 @@ From the project root:
 ```bash
 python3 simulation_study/simulate_section72_estimators.py --r 1000 --n 300 --folds 5 --seed 20260511 --out simulation_study/output/section72_final
 python3 simulation_study/simulate_section73_long_horizon.py --r 1000 --n 300 --folds 5 --seed 20260511 --out simulation_study/output/section73_final
-python3 simulation_study/simulate_section74_pessimistic_policy_improvement.py --r 200 --n-grid 300,100,50 --folds 5 --seed 20260601 --c-grid 0.002,0.005,0.01,0.02,0.05 --out simulation_study/output/section74_final --optimizer-tol 1e-10
+python3 simulation_study/simulate_section74_pessimistic_policy_improvement.py --r 1000 --n-grid 300,100,50 --folds 5 --scenarios nonnull,null --seed 20260601 --c-grid 0.002,0.005,0.01,0.02,0.05 --main-c 0.01 --out simulation_study/output/section74_final --optimizer-tol 1e-10
 python3 simulation_study/simulate_appendix_utilities_tilts.py --out simulation_study/output/appendix_tilts
 python3 simulation_study/simulate_product_weight_variance.py --horizons 5,10,25,50,100 --r 1000 --n 300 --folds 5 --seed 20260702 --out simulation_study/output/product_weight_variance
 ```
@@ -55,6 +55,8 @@ The outputs include:
   Monte Carlo summaries by estimator.
 - `*_summary.tex`
   Generated manuscript table.
+- `*_full_grid_summary.tex`
+  Generated appendix table when the manuscript reports a compact representative grid point.
 - `*_caption.tex`
   Generated manuscript caption tied to the run settings.
 - `run_manifest.json`
