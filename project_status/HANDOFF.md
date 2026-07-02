@@ -7,91 +7,51 @@ then to a submission-ready state.
 
 ## Branch
 
-`codex/referee-pr3-policy-improvement-theory`
+`codex/referee-pr7-structure-exposition`
 
-The previous open stacked PR was closed. Referee-response PRs 1--2 have been
-merged into `main`; this branch starts from that merged state.
+Referee-response PRs 1--6 have been merged into `main`. This branch starts from
+that merged state and contains the PR7 structure/exposition cleanup.
 
-## Completed through PR8
+## Referee-response sequence status
 
-- Rebuilt the paper-facing simulation outputs around one authoritative pipeline.
-- Added generated captions and run manifests with output hashes for Sections
-  6.1--6.4.
-- Kept the Section 6.1 proposed target as a long-run average utility with
-  treatment-induced carryover.
-- Added five-fold feasible continuation-regression gradients to the Section 6.4
-  policy simulation; oracle-tail rows are benchmarks only.
-- Combined the Section 6.4 sample sizes and radius grid in
-  `simulation_study/output/section74_final/`.
-- Removed the three stale Section 6.4 output folders.
-- Added numerical checks for cross-fitting and the vectorized finite-value
-  recursion.
-- Added conditional and projection moderation targets, identification,
-  projection estimation and inference, support/smoothing guidance, and proofs.
-- Replaced the Section 6.4 pessimistic policy simulation's random directional
-  search with a deterministic ellipsoid-projection optimizer.
-- Switched Section 6.4 to the exact chi-square cutoff and recorded the cutoff
-  and optimizer tolerance in the manifest.
-- Updated the generated Section 6.4 table/caption to report the full
-  trust-region radius grid, lower confidence bounds, confidence-ellipsoid
-  coverage, and treatment-probability shifts for the feasible analysis.
-- Added `project_status/WRITING_STYLE_CARD.md`, based on four prior Dempsey
-  writing examples, and used it explicitly to guide PR8.
-- Drafted the Introduction and Discussion in the style-card voice: practical
-  scientific setting, concrete methodological gap, plain-language core idea,
-  compact contributions, and limitations framed as tradeoffs.
-- Tightened the simulation-study narrative by moving the role of the four
-  simulations to the start of the section and removing the redundant closing
-  recap.
-- Removed manuscript placeholders and changed code availability language from a
-  future-tense promise to present-tense repository language.
-
-## Validation
-
-- Authoritative runs: 1000 replicates for Sections 6.1--6.3 and 200 replicates
-  for each Section 6.4 sample size.
-- All run-manifest hashes verified.
-- Python simulation checks passed.
-- The manuscript compiled with no undefined references or citations.
-- Simulation pages were rendered and visually checked; all tables and captions
-  are readable and unclipped.
-- PR5 appendix script compiles and the deterministic finite-difference guard
-  passes with maximum absolute error below `5e-8`.
-- PR5 generated-output hashes are verified against
-  `simulation_study/output/appendix_tilts/run_manifest.json`.
-- The manuscript compiles with the utilities-and-tilts appendix, and the new
-  appendix pages are rendered for visual table/layout checks.
-- PR6 adds conditional and projection moderation targets, identification,
-  projection estimation and inference, support/smoothing guidance, and proofs.
-- PR6 regenerates the Section 6.3 signed-direction caption/manifest so the
-  simulation is described as a signed state-dependent reallocation diagnostic
-  rather than an unrestricted conditional-effect analysis.
-- PR6 manuscript build: 34 pages, no undefined references/citations, LaTeX
-  errors, fatal errors, overfull hboxes, or float-spec warnings in the final log.
-- PR7 regenerates the Section 6.4 policy-improvement outputs with exact
-  $\chi^2_{5,0.95}$ cutoff and deterministic optimizer tolerance `1e-10`.
-- PR7 aligns Section 6.4 prose with the regenerated full-radius table and keeps
-  oracle-tail policy rows as CSV benchmarks.
-- PR8 style card is tracked in `project_status/WRITING_STYLE_CARD.md` and should
-  be used for any further narrative edits.
-
-## Referee-response plan
+1. PR1: related-work and novelty reframing. Done and merged.
+2. PR2: eligibility, regularity, and identification cleanup. Done and merged.
+3. PR3: policy-improvement theory edits. Done and merged.
+4. PR4: product-weight and finite-tilt baseline simulation. Done and merged.
+5. PR5: time-specific EIF scope and efficiency framing. Done and merged.
+6. PR6: policy-improvement simulation upgrade. Done and merged.
+7. PR7: structure and exposition cleanup. Current branch.
+8. PR8: appendix-level simulation robustness and terminal/burden utility evidence.
+9. PR9: application section with concrete example and explicit TODOs.
+10. PR10: final copyedit, metadata, captions, and code-release details.
 
 The ordered sequence is tracked in `project_status/REFEREE_RESPONSE_PLAN.md`.
 
-## Current PR3 scope
+## Current PR7 scope
 
-- Define the finite policy-value map \(V_t(\eta)\) for local policy updates and
-  clarify that the main pessimistic rule certifies linearized improvement.
-- Restate the high-confidence guarantee as a joint false-recommendation bound:
-  the rule should not be described as a conditional probability statement.
-- Add a conservative bounded-utility curvature lemma that supplies a primitive
-  sufficient condition for finite-value certification.
-- Consolidate trust-region reporting guidance in the appendix and keep the main
-  text focused on the policy-change budget interpretation.
-- Align the Section 6.4 simulation write-up with the joint-event interpretation
-  without adding the null-case simulation yet.
+- Move projection-moderation estimation and inference out of the moderation
+  target-definition section and into Estimation, after the direct, augmented,
+  recursive, and cross-fitted pseudo-outcomes are defined.
+- Promote pessimistic natural-gradient policy improvement from a subsection of
+  Estimation to its own main section.
+- Remove the leftover commented-out internal remark from the policy-improvement
+  section.
+- Keep the technical claims already merged in PR1--PR6 unchanged; this is a
+  structure/exposition PR, not a new theory or simulation PR.
 
-## Next step
+## Validation for PR7
 
-After PR3, proceed to PR4: product-weight and finite-tilt baseline simulation.
+- `latexmk -pdf -interaction=nonstopmode -halt-on-error main_biometrika.tex`
+  completes successfully and updates `main_biometrika.pdf`.
+- Final LaTeX log has no unresolved-reference warnings. The remaining warnings
+  are the existing Biometrika class-name warning plus style/line-number vbox
+  warnings that occur throughout the document.
+- Rendered and visually checked pages 12 and 14--18, covering the end of the
+  moderation section, the moved projection-inference subsection, the efficiency
+  subsection, and the promoted policy-improvement section.
+
+## Next step after PR7
+
+Proceed to PR8: appendix-level simulation robustness and terminal/burden utility
+evidence. Keep these additions appendix-level unless a result is needed for the
+main narrative.
