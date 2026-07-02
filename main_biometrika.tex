@@ -176,7 +176,7 @@ where $\E_\varepsilon$ denotes expectation under the policy sequence that uses $
 \]
 \end{definition}
 
-The parameter $\theta_t^g$ is the local slope, at the observed treatment assignment policy~$\{ p_u \}_{u=t}^T$, of the expected downstream utility under an infinitesimal tilt of the \emph{entire} future treatment path from time $t$ onward. Unlike a proximal causal excursion effect, it allows future treatments to contribute directly to the causal effect on the outcome of interest. The collection $\{\theta_t^{g^t}:t=1,\ldots,T\}$ is the paper's time-varying future-path effect curve: each component changes the starting point of the remaining-path intervention rather than changing the scientific target to a proximal outcome. We continue to suppress the starting-time superscript on $g^t$ when no ambiguity arises. All pointwise results below hold for an arbitrary fixed $t$ under a fixed study horizon. We define a coordinate-wise derivative to highlight the individual contribution of each future treatment decision.
+The parameter $\theta_t^g$ is the local slope, at the observed treatment assignment policy~$\{ p_u \}_{u=t}^T$, of the expected downstream utility under an infinitesimal tilt of the \emph{entire} future treatment path from time $t$ onward. Unlike a proximal causal excursion effect, it allows future treatments to contribute directly to the causal effect on the outcome of interest. The collection $\{\theta_t^{g^t}:t=1,\ldots,T\}$ is the paper's time-varying future-path effect curve: each component changes the starting point of the remaining-path intervention rather than changing the scientific target to a proximal outcome. We continue to suppress the starting-time superscript on $g^t$ when no ambiguity arises. Unless a result explicitly states otherwise, inference is pointwise in an arbitrary fixed $t$ under a fixed study horizon. We define a coordinate-wise derivative to highlight the individual contribution of each future treatment decision.
 
 \begin{definition}[Coordinate-wise derivative]
 \label{def:coordinate}
@@ -869,9 +869,9 @@ Suppose the full backward recursion is indexed by a fixed-dimensional parameter 
 The empirical variance of the fitted pseudo-outcomes is consistent for the variance of the displayed influence function.  Thus same-sample fitting is justified under these explicit regular parametric conditions; it is not a consequence of empirical mean-square consistency alone.
 \end{proposition}
 
-\subsection{Semiparametric efficiency for fixed directions}
+\subsection{Semiparametric efficiency for a fixed starting time}
 
-We now restrict attention to the fixed-horizon regime in which $T$ is fixed and the number of individuals $n$ tends to infinity. The treatment kernels $\{p_k\}_{k=1}^T$ and the direction $g^t$ are known and fixed. The baseline law and every post-treatment transition law are otherwise unrestricted, subject to square integrability and the support conditions in Assumptions~\ref{ass:core} and~\ref{ass:regularity}. For a fixed starting time $t$, write
+This subsection gives a time-specific efficiency benchmark. We restrict attention to the fixed-horizon regime in which $T$ is fixed and the number of individuals $n$ tends to infinity. The treatment kernels $\{p_k\}_{k=1}^T$, the starting time $t$, and the direction $g^t$ are known and fixed. The baseline law and every post-treatment transition law are otherwise unrestricted, subject to square integrability and the support conditions in Assumptions~\ref{ass:core} and~\ref{ass:regularity}. Write
 \[
 R_t
 :=
@@ -903,7 +903,7 @@ D_t^*(O)
 \end{equation}
 The regressions in \eqref{eq:eif-main} are conditional expectations of the \emph{whole} raw score $R_t$, rather than separate regressions for each coordinate of $G_t^g$. This coupling is essential because score contributions at different decision times need not be orthogonal.
 
-\begin{theorem}[Efficient influence function for the scalar target]
+\begin{theorem}[Efficient influence function for a time-specific scalar target]
 \label{thm:efficiency}
 In the fixed-$T$ nonparametric longitudinal model with known treatment kernels, suppose $R_t\in L_2(P)$. For every fixed $t$ and fixed, prespecified direction $g^t$, the map $P\mapsto \theta_t^g(P)$ is pathwise differentiable and its efficient influence function is $D_t^*$ in \eqref{eq:eif-main}. Consequently, the semiparametric efficiency bound for regular estimation of $\theta_t^g$ is
 \[
@@ -911,22 +911,22 @@ In the fixed-$T$ nonparametric longitudinal model with known treatment kernels, 
 \]
 \end{theorem}
 
-Although the perturbation defining $\theta_t^g$ starts at $t$, the sum in \eqref{eq:eif-main} starts at $k=1$. For $t>1$, the terms with $k<t$ generally remain: pre-$t$ transitions determine the distribution of $H_t$, and hence the distribution of the future-path score and utility. The theorem is pointwise in an arbitrary fixed $t$ and therefore preserves the paper's full time-varying effect curve.
+Although the perturbation defining $\theta_t^g$ starts at $t$, the sum in \eqref{eq:eif-main} starts at $k=1$. For $t>1$, the terms with $k<t$ generally remain: pre-$t$ transitions determine the distribution of $H_t$, and hence the distribution of the future-path score and utility. The theorem is pointwise in an arbitrary fixed starting time. It supplies the efficiency bound for that component of the future-path effect curve, not a uniform or automatically efficient procedure for the whole curve.
 
 The coordinate-wise augmented pseudo-outcome in \eqref{eq:aug-score-full-main}, evaluated at the true coordinate-wise outcome regressions and centered at $\theta_t^g$, is a valid gradient, but it is not generally the canonical gradient. In particular, same-time residual orthogonality does not eliminate cross-time treatment-score components. Thus Theorem~\ref{thm:augmented} continues to justify that pseudo-outcome as an unbiased variance-reduction device, but not as an efficient influence function. A two-time-point illustration is given in the proof of Theorem~\ref{thm:efficiency}.
 
-For the time-varying curve, let the direction $g^t$ be fixed separately for each $t$ and define
+For a prespecified finite set of starting times, the componentwise gradients suggest the covariance benchmark
 \[
 \bm\theta=(\theta_1^{g^1},\ldots,\theta_T^{g^T})^\top,
 \qquad
 \bm D^*(O)=\{D_1^*(O),\ldots,D_T^*(O)\}^\top.
 \]
-Because $T$ is fixed, $\bm D^*$ is the efficient influence function for $\bm\theta$, with efficiency-bound matrix
+The corresponding componentwise covariance matrix is
 \begin{equation}
 \Omega^*=\E\{\bm D^*(O)\bm D^*(O)^\top\}.
 \label{eq:eif-curve-covariance}
 \end{equation}
-The matrix $\Omega^*$ is the joint semiparametric efficiency bound. Once an estimator is shown to have the corresponding asymptotic linear expansion, $\Omega^*$ is also the basis for covariance estimation, simultaneous inference, and prespecified contrasts of the time-varying curve. The theorem does not itself construct such an estimator and does not assert a uniform result when $T$ increases with $n$. If the direction, utility, normalization, or treatment kernels depend on the unknown law rather than being fixed, their pathwise derivatives contribute additional terms not displayed in \eqref{eq:eif-main}.
+We use $\Omega^*$ only as a natural fixed-collection efficiency benchmark. A full joint efficient estimator for the reported time-varying curve would require a separate construction with a joint asymptotic linear expansion, shared nuisance-estimation conditions across starting times, and cross-time covariance estimation. Theorem~\ref{thm:efficiency} does not provide a uniform result when the number of reported starting times grows with $n$, nor does it cover directions, utilities, normalizations, or treatment kernels that depend on the unknown law; such choices would contribute additional pathwise-derivative terms beyond \eqref{eq:eif-main}.
 
 \subsection{Pessimistic natural-gradient policy improvement}
 \label{sec:pessimistic-policy}
