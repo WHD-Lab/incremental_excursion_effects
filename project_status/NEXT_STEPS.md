@@ -1,7 +1,9 @@
 # Next Steps
 
-## PR8: article completion
+## After PR8
 
-- Draft the Introduction and Discussion.
-- Remove placeholders and future-tense promises.
-- Tighten section references, terminology, and simulation exposition.
+- Merge PR7 before PR8 if PR8 remains stacked on the PR7 branch.
+- Do a final submission-readiness pass for author metadata, acknowledgements,
+  journal-specific formatting, and any required code/data availability language.
+- Rebuild the manuscript PDF after the final metadata pass and visually check
+  the title page, abstract, simulation tables, appendices, and references.
