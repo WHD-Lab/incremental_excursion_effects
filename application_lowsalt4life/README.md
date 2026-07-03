@@ -10,13 +10,12 @@ LowSalt4Life data.
 
 The analysis expects one row per eligible decision point, where a decision point
 is a detected grocery-store or restaurant context. Distal outcomes are copied to
-each row for ease of use. The required input file is:
+each row for ease of use. By default the script looks for
+`application_lowsalt4life/data/private/engage_distal.csv`, but the preferred
+workflow is to point `--input` at the private file wherever it lives. The
+in-repo private path is ignored by git.
 
-```text
-application_lowsalt4life/data/private/engage_distal.csv
-```
-
-The path above is ignored by git. The core required columns are:
+The core required columns are:
 
 | Role | Column(s) |
 | --- | --- |
@@ -27,11 +26,12 @@ The path above is ignored by git. The core required columns are:
 | Known randomization probability | `prob_sent` |
 | Proximal engagement outcome | `app_open_value` |
 | Current message context/moderator | `message_type` |
-| Distal endpoint levels | `last_sbp`, `last_sodium`, `last_natokratio` |
-| Baseline controls for distal endpoints | `baseline_sbp`, `baseline_sodium`, `baseline_natokratio` |
+| Distal endpoint level | `last_sbp` |
+| Baseline control for distal endpoint | `baseline_sbp` |
 
 Rows are assumed eligible; therefore `prob_sent` should be strictly between 0
 and 1. The expected treatment-arm values are `App + JITAI` and
+`App + Optimized JITAI`, but the paper-facing tables restrict attention to
 `App + Optimized JITAI`. The expected `message_type` values are
 `userArrivedAtGroceryStore` and `userArrivedAtRestaurant`.
 
@@ -44,14 +44,15 @@ future average app opening:
 mean(app_open_value from t through that participant's final observed decision point)
 ```
 
-The distal utilities are endpoint levels:
+The distal paper-facing utility is final systolic blood pressure, transformed
+to a 10-mmHg improvement scale:
 
-- `last_sbp`, using `baseline_sbp` as a precision control;
-- `last_sodium`, using `baseline_sodium` as a precision control;
-- `last_natokratio`, using `baseline_natokratio` as a precision control.
+```text
+-0.1 * baseline-adjusted last_sbp
+```
 
-The distal analyses do not use change scores as the primary target. The
-baseline variables are subtracted as control variates in the score estimator.
+Thus positive distal estimates correspond to lower final SBP. The baseline SBP
+adjustment is used as a precision control rather than as a change score.
 Because treatment is randomized with known probabilities, subtracting a
 baseline-only prediction preserves the derivative target while reducing
 unnecessary variation.
@@ -68,26 +69,23 @@ The generated code estimates:
    below 0.8, earlier decision points receive \(g=-1\); if it equals 0.8 or is
    unavailable, earlier decision points receive \(g=0\). Final-month decision
    points receive \(g=0\) because they define the reference sign.
-3. Message-type reallocation directions, included as appendix diagnostics:
-   locally increase grocery-store notification odds while decreasing restaurant
-   notification odds, and the reverse.
-
-Estimates are reported separately by treatment arm and by starting-time phase:
+Estimates are reported for the `App + Optimized JITAI` arm by starting-time
+phase:
 
 - first 2 months: `days_in_study < 60`;
 - months 3--4: `60 <= days_in_study < 120`;
 - months 5--6: `days_in_study >= 120`.
 
-The code also reports message-type moderation by conditioning on the current
-starting decision-point value of `message_type`.
+The appendix table reports message-type moderation by conditioning on the
+current starting decision-point value of `message_type`.
 
 ## Running the private analysis
 
-After placing the real private CSV at the ignored path above, run:
+Run the script from the repository root and point `--input` at the private CSV:
 
 ```bash
-python application_lowsalt4life/analyze_engage_distal.py \
-  --input application_lowsalt4life/data/private/engage_distal.csv \
+python3 application_lowsalt4life/analyze_engage_distal.py \
+  --input /absolute/path/to/engage_distal.csv \
   --out application_lowsalt4life/output \
   --n-bootstrap 1000 \
   --seed 20260702
@@ -102,20 +100,16 @@ log-odds tilt requires local positivity. To stop instead, add
 
 ## Output tables
 
-The manuscript currently includes placeholder versions of:
+The manuscript uses:
 
-- `lowsalt4life_table_primary.tex`: primary long-run app-opening utility by
-  treatment arm, phase, and direction;
-- `lowsalt4life_table_distal.tex`: distal endpoint utilities by treatment arm,
-  phase, and direction;
-- `lowsalt4life_table_message_type.tex`: message-type moderation of the primary
-  long-run app-opening utility;
-- `lowsalt4life_table_reallocation.tex`: appendix diagnostic for tilts that
-  reallocate notification odds between grocery-store and restaurant decision
-  points.
+- `lowsalt4life_table_main.tex`: optimized-arm estimates by phase for long-run
+  app opening and 10-mmHg SBP improvement;
+- `lowsalt4life_table_message_type.tex`: optimized-arm message-type moderation
+  for the same two utilities.
 
-The placeholders are deliberately marked `TBD`. They should be overwritten by
-the script output after the private data run.
+The script also writes CSV versions of these tables and
+`lowsalt4life_run_manifest.json`. The manifest records the input filename but
+intentionally omits the private absolute input path.
 
 ## Implementation notes for future Codex/Claude sessions
 

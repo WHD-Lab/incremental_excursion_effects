@@ -12,10 +12,11 @@ direction g, the contribution is
 
     U_t * sum_{u >= t} g_u(H_u) {A_u - p_u},
 
-where U_t is either the future average of app_open_value or a distal endpoint.
-Distal endpoints are residualized on their baseline measurement as a precision
-control; this preserves the derivative target because the treatment scores have
-mean zero conditional on baseline variables under the randomized policy.
+where U_t is either the future average of app_open_value or a scaled distal
+endpoint. The paper-facing distal endpoint is final systolic blood pressure,
+reported as a 10-mmHg SBP-improvement utility. The final SBP level is first
+residualized on baseline SBP as a precision control and then multiplied by
+-0.1, so positive derivatives correspond to lower final SBP.
 """
 
 from __future__ import annotations
@@ -24,7 +25,6 @@ import argparse
 import json
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable
 
 import numpy as np
 import pandas as pd
@@ -43,15 +43,12 @@ REQUIRED_COLUMNS = {
     "prob_sent",
     "treatment",
     "baseline_sbp",
-    "baseline_sodium",
-    "baseline_natokratio",
     "last_sbp",
-    "last_sodium",
-    "last_natokratio",
 }
 
 MESSAGE_TYPE_GROCERY = "userArrivedAtGroceryStore"
 MESSAGE_TYPE_RESTAURANT = "userArrivedAtRestaurant"
+FOCUS_TREATMENT = "App + Optimized JITAI"
 
 
 @dataclass(frozen=True)
@@ -72,24 +69,10 @@ UTILITY_SPECS = [
         family="primary",
     ),
     UtilitySpec(
-        name="last_sbp",
-        label="Final SBP",
-        column="utility_last_sbp",
+        name="sbp_improvement_10mmhg",
+        label="Final SBP improvement (10 mmHg)",
+        column="utility_sbp_improvement_10mmhg",
         baseline_column="baseline_sbp",
-        family="distal",
-    ),
-    UtilitySpec(
-        name="last_sodium",
-        label="Final FFQ sodium",
-        column="utility_last_sodium",
-        baseline_column="baseline_sodium",
-        family="distal",
-    ),
-    UtilitySpec(
-        name="last_natokratio",
-        label="Final sodium:potassium ratio",
-        column="utility_last_natokratio",
-        baseline_column="baseline_natokratio",
         family="distal",
     ),
 ]
@@ -98,8 +81,6 @@ UTILITY_SPECS = [
 DIRECTION_LABELS = {
     "dosage": "Dosage tilt",
     "learned_policy": "Toward learned policy",
-    "grocery_reallocation": "Toward grocery messages",
-    "restaurant_reallocation": "Toward restaurant messages",
 }
 
 
@@ -194,11 +175,7 @@ def load_data(path: Path, invalid_prob_action: str) -> pd.DataFrame:
         "app_open_value",
         "prob_sent",
         "baseline_sbp",
-        "baseline_sodium",
-        "baseline_natokratio",
         "last_sbp",
-        "last_sodium",
-        "last_natokratio",
     ]
     for column in numeric_columns:
         df[column] = pd.to_numeric(df[column], errors="coerce")
@@ -263,15 +240,6 @@ def add_learned_policy_direction(
 def add_direction_columns(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
     df["g_dosage"] = 1.0
-    df["g_grocery_reallocation"] = np.select(
-        [
-            df["message_type"] == MESSAGE_TYPE_GROCERY,
-            df["message_type"] == MESSAGE_TYPE_RESTAURANT,
-        ],
-        [1.0, -1.0],
-        default=0.0,
-    )
-    df["g_restaurant_reallocation"] = -df["g_grocery_reallocation"]
     return df
 
 
@@ -317,13 +285,8 @@ def baseline_adjusted_utility(
 
 def add_distal_utilities(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
-    df["utility_last_sbp"] = baseline_adjusted_utility(df, "last_sbp", "baseline_sbp")
-    df["utility_last_sodium"] = baseline_adjusted_utility(
-        df, "last_sodium", "baseline_sodium"
-    )
-    df["utility_last_natokratio"] = baseline_adjusted_utility(
-        df, "last_natokratio", "baseline_natokratio"
-    )
+    adjusted_sbp = baseline_adjusted_utility(df, "last_sbp", "baseline_sbp")
+    df["utility_sbp_improvement_10mmhg"] = -0.1 * adjusted_sbp
     return df
 
 
@@ -425,10 +388,13 @@ def make_all_estimates(
     df: pd.DataFrame, n_bootstrap: int, seed: int
 ) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
-    treatments = [x for x in df["treatment"].dropna().drop_duplicates().sort_values()]
+    if FOCUS_TREATMENT not in set(df["treatment"].dropna()):
+        raise ValueError(
+            f"Expected treatment arm {FOCUS_TREATMENT!r} was not found in the data."
+        )
+    treatments = [FOCUS_TREATMENT]
     phases = ["month_0_2", "month_3_4", "month_5_6"]
     main_directions = ["dosage", "learned_policy"]
-    reallocation_directions = ["grocery_reallocation", "restaurant_reallocation"]
     message_types = [
         MESSAGE_TYPE_GROCERY,
         MESSAGE_TYPE_RESTAURANT,
@@ -451,33 +417,21 @@ def make_all_estimates(
                             rng,
                         )
                     )
-                for direction in reallocation_directions:
-                    rows.append(
-                        summarize_subset(
-                            df,
-                            utility,
-                            direction,
-                            treatment,
-                            phase,
-                            None,
-                            n_bootstrap,
-                            rng,
-                        )
-                    )
             for message_type in message_types:
-                for direction in main_directions:
-                    rows.append(
-                        summarize_subset(
-                            df,
-                            UTILITY_SPECS[0],
-                            direction,
-                            treatment,
-                            phase,
-                            message_type,
-                            n_bootstrap,
-                            rng,
+                for utility in UTILITY_SPECS:
+                    for direction in main_directions:
+                        rows.append(
+                            summarize_subset(
+                                df,
+                                utility,
+                                direction,
+                                treatment,
+                                phase,
+                                message_type,
+                                n_bootstrap,
+                                rng,
+                            )
                         )
-                    )
     return pd.DataFrame(rows)
 
 
@@ -530,30 +484,37 @@ def write_outputs(estimates: pd.DataFrame, out_dir: Path) -> None:
 
     formatted = format_results_for_latex(estimates)
 
-    primary = formatted[
-        (formatted["utility"] == "longrun_app_open")
+    main = formatted[
+        (formatted["treatment"] == FOCUS_TREATMENT)
         & (formatted["message_type"] == "All")
         & (formatted["direction"].isin(["dosage", "learned_policy"]))
     ]
-    primary.to_csv(out_dir / "lowsalt4life_table_primary.csv", index=False)
+    main.to_csv(out_dir / "lowsalt4life_table_main.csv", index=False)
     write_latex_table(
-        out_dir / "lowsalt4life_table_primary.tex",
-        primary,
-        ["Treatment", "Phase", "Direction", "Estimate", "SE", "95% CI", "N", "Participants"],
+        out_dir / "lowsalt4life_table_main.tex",
+        main,
+        ["Phase", "Utility", "Direction", "Estimate", "SE", "95% CI", "N", "Participants"],
     )
 
-    distal = formatted[
-        (formatted["utility_family"] == "distal")
-        & (formatted["message_type"] == "All")
+    message_type = formatted[
+        (formatted["treatment"] == FOCUS_TREATMENT)
+        & (formatted["message_type"].isin([MESSAGE_TYPE_GROCERY, MESSAGE_TYPE_RESTAURANT]))
         & (formatted["direction"].isin(["dosage", "learned_policy"]))
     ]
-    distal.to_csv(out_dir / "lowsalt4life_table_distal.csv", index=False)
+    message_type = message_type.copy()
+    message_type["Utility"] = message_type["utility"].replace(
+        {
+            "longrun_app_open": "App opening",
+            "sbp_improvement_10mmhg": "SBP improvement",
+        }
+    )
+    message_type.to_csv(out_dir / "lowsalt4life_table_message_type.csv", index=False)
     write_latex_table(
-        out_dir / "lowsalt4life_table_distal.tex",
-        distal,
+        out_dir / "lowsalt4life_table_message_type.tex",
+        message_type,
         [
-            "Treatment",
             "Phase",
+            "Message type",
             "Utility",
             "Direction",
             "Estimate",
@@ -564,44 +525,11 @@ def write_outputs(estimates: pd.DataFrame, out_dir: Path) -> None:
         ],
     )
 
-    message_type = formatted[
-        (formatted["utility"] == "longrun_app_open")
-        & (formatted["message_type"].isin([MESSAGE_TYPE_GROCERY, MESSAGE_TYPE_RESTAURANT]))
-        & (formatted["direction"].isin(["dosage", "learned_policy"]))
-    ]
-    message_type.to_csv(out_dir / "lowsalt4life_table_message_type.csv", index=False)
-    write_latex_table(
-        out_dir / "lowsalt4life_table_message_type.tex",
-        message_type,
-        [
-            "Treatment",
-            "Phase",
-            "Message type",
-            "Direction",
-            "Estimate",
-            "SE",
-            "95% CI",
-            "N",
-            "Participants",
-        ],
-    )
-
-    reallocation = formatted[
-        (formatted["utility"] == "longrun_app_open")
-        & (formatted["message_type"] == "All")
-        & (formatted["direction"].isin(["grocery_reallocation", "restaurant_reallocation"]))
-    ]
-    reallocation.to_csv(out_dir / "lowsalt4life_table_reallocation.csv", index=False)
-    write_latex_table(
-        out_dir / "lowsalt4life_table_reallocation.tex",
-        reallocation,
-        ["Treatment", "Phase", "Direction", "Estimate", "SE", "95% CI", "N", "Participants"],
-    )
-
 
 def write_manifest(df: pd.DataFrame, out_dir: Path, args: argparse.Namespace) -> None:
     manifest = {
-        "input": str(args.input),
+        "input_file": args.input.name,
+        "input_path_note": "The private input path is intentionally not recorded.",
         "n_rows": int(len(df)),
         "n_participants": int(df["pid"].nunique()),
         "n_dropped_invalid_prob_rows": int(df.attrs.get("n_dropped_invalid_prob_rows", 0)),
@@ -611,6 +539,11 @@ def write_manifest(df: pd.DataFrame, out_dir: Path, args: argparse.Namespace) ->
         "learned_threshold": float(args.learned_threshold),
         "treatments": sorted(df["treatment"].dropna().unique().tolist()),
         "message_types": sorted(df["message_type"].dropna().unique().tolist()),
+        "focused_treatment_arm": FOCUS_TREATMENT,
+        "distal_endpoint_scaling": (
+            "Final SBP is baseline-residualized and multiplied by -0.1, so "
+            "positive values correspond to lower final SBP in 10-mmHg units."
+        ),
         "directions": DIRECTION_LABELS,
         "utilities": {spec.name: spec.label for spec in UTILITY_SPECS},
     }
