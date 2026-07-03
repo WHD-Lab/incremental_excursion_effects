@@ -29,13 +29,11 @@
 
 \jname{Biometrika}
 \jyear{2026}
-\jvol{000}
-\jnum{00}
+\jvol{}
+\jnum{}
 \cyear{2026}
-\accessdate{Advance Access publication on XX Month 2026}
-
-\received{XX Month 2026}
-\revised{XX Month 2026}
+\accessdate{}
+% Journal production dates are intentionally omitted in the submitted manuscript.
 
 \markboth{W. Dempsey et~al.}{Future-Path Incremental Excursion Effects in Micro-Randomized Trials}
 
@@ -47,7 +45,7 @@
 \maketitle
 
 \begin{abstract}
-Micro-randomized trials are designed to assess time-varying treatment effects for just-in-time adaptive interventions, but standard causal excursion effects primarily target proximal outcomes following a single decision time. Many scientific questions instead concern distal or cumulative outcomes that depend on the entire future treatment path. We propose a future-path incremental excursion effect, defined as the local derivative of expected downstream utility under an infinitesimal log-odds tilt of future treatment probabilities from a given decision time onward. The estimand remains anchored to the observed randomized policy while avoiding unstable products of long-horizon inverse-probability weights. We derive likelihood-ratio, score, outcome-regression, and recursive continuation-value representations, yielding direct and augmented estimators for marginal effects and pseudo-outcomes for subsequent moderation projections. We also connect linear policy directions to centered least squares and natural-gradient policy improvement, and develop a pessimistic lower-confidence-bound rule for recommending conservative local policy updates. Large-sample theory establishes asymptotic normality for the proposed estimators. Simulations illustrate that the estimand captures future-path policy-relevant heterogeneity that may be invisible to proximal excursion effects, that recursive augmentation can substantially improve precision, and that the pessimistic update rule can trade off local value improvement against statistical uncertainty.
+Micro-randomized trials are designed to assess time-varying treatment effects for just-in-time adaptive interventions, but standard causal excursion effects primarily target proximal outcomes following a single decision time. Many scientific questions instead concern distal or cumulative outcomes that depend on the entire future treatment path. We propose a future-path incremental excursion effect, defined as the local derivative of expected downstream utility under an infinitesimal log-odds tilt of future treatment probabilities from a given decision time onward. The estimand remains anchored to the observed randomized policy while avoiding unstable products of long-horizon inverse-probability weights. We derive likelihood-ratio, score, outcome-regression, and recursive continuation-value representations, yielding direct and augmented estimators for marginal effects and pseudo-outcomes for subsequent moderation projections. We also connect linear policy directions to centered least squares and natural-gradient policy improvement, and develop a pessimistic lower-confidence-bound rule for recommending conservative local policy updates. Large-sample theory establishes asymptotic normality for the proposed estimators. Simulations illustrate that the estimand captures future-path policy-relevant heterogeneity that may be invisible to proximal excursion effects, that recursive augmentation can substantially improve precision, and that the pessimistic update rule can trade off local value improvement against statistical uncertainty. An application to the LowSalt4Life 2 study illustrates the estimand for long-run engagement and a distal clinical endpoint.
 \end{abstract}
 
 \begin{keywords}
@@ -1308,7 +1306,7 @@ Table~\ref{tab:lowsalt-primary} summarizes the application estimates. The dosage
 
 \begin{table}[t]
 \centering
-\caption{LowSalt4Life 2 optimized-arm future-path derivative estimates by starting-time phase. The long-run app-opening utility is the future average of app opening from the starting decision time through the participant's final observed decision point. The distal endpoint is final systolic blood pressure, residualized on baseline systolic blood pressure and scaled so positive values correspond to a 10 mmHg improvement.}
+\caption{LowSalt4Life 2 optimized-arm future-path derivative estimates by starting-time phase. The long-run app-opening utility is the future average of app opening from the starting decision time through the participant's final observed decision point. The distal endpoint is final systolic blood pressure, residualized on baseline systolic blood pressure and scaled so that one unit corresponds to 10 mmHg lower final systolic blood pressure.}
 \label{tab:lowsalt-primary}
 \resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/lowsalt4life_table_main.tex}}
 \end{table}
@@ -1337,7 +1335,7 @@ This appendix records secondary summaries for the LowSalt4Life 2 application in 
 
 \begin{table}[!ht]
 \centering
-\caption{LowSalt4Life 2 optimized-arm message-type summaries for long-run app opening and scaled final systolic-blood-pressure improvement.}
+\caption{LowSalt4Life 2 optimized-arm message-type summaries for long-run app opening and final systolic-blood-pressure improvement, reported in 10 mmHg units.}
 \label{tab:lowsalt-message-type}
 \resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/lowsalt4life_table_message_type.tex}}
 \end{table}
@@ -2384,11 +2382,22 @@ over individuals and decision times, such as the mean, median, 90th percentile, 
 
 \clearpage
 
-\section{Code Availability}
+\section{Code and Data Availability}
 \label{app:code}
 
-Replication code for the simulation studies and numerical summaries is maintained at
-\verb|https://github.com/WHD-Lab/incremental_excursion_effects|.
+Replication code for the simulation studies and numerical summaries is
+maintained at
+\verb|https://github.com/WHD-Lab/incremental_excursion_effects|. The repository
+contains the manuscript source, simulation scripts, generated paper-facing CSV
+and \LaTeX{} tables, figures, and run manifests recording seeds and run
+settings for the reproducible numerical results.
+
+The LowSalt4Life 2 participant-level data are not included in the repository
+because they contain protected study information. The application directory
+contains a documented analysis script and aggregate outputs from the private
+run used in Section~\ref{sec:lowsalt-application}; the script accepts a
+user-supplied private \texttt{engage\_distal.csv} file and intentionally omits
+private input paths from its run manifest.
 \bibliographystyle{DR_WCLS__BmkA_/biometrika}
 \bibliography{main}
 

@@ -1,17 +1,17 @@
 # Simulation Study
 
-This folder holds the paper-facing simulation code for Sections 6.2, 6.3, and 6.4.
+This folder holds the paper-facing simulation code for Sections 7.2, 7.3, and 7.4.
 
 ## Files
 
 - `section72_73_common.py`
   Shared simulation engine, exact recursion for the target parameter, and estimator code.
 - `simulate_section72_estimators.py`
-  Finite-sample comparison for the direct and augmented estimators in the baseline Section 6.2 setting.
+  Finite-sample comparison for the direct and augmented estimators in the baseline Section 7.2 setting.
 - `simulate_section73_long_horizon.py`
-  Signed-direction simulation for Section 6.3 with three binary state variables and two state-dependent directional targets.
+  Signed-direction simulation for Section 7.3 with three binary state variables and two state-dependent directional targets.
 - `simulate_section74_pessimistic_policy_improvement.py`
-  Pessimistic natural-gradient policy-improvement simulation for Section 6.4.
+  Pessimistic natural-gradient policy-improvement simulation for Section 7.4.
 - `simulate_appendix_utilities_tilts.py`
   Exact finite-state appendix calculations for long-run utilities, representative
   max-normalized directions, finite tilts, and derivative finite-difference
@@ -24,11 +24,11 @@ This folder holds the paper-facing simulation code for Sections 6.2, 6.3, and 6.
 
 ## Design goals
 
-- Section 6.2:
+- Section 7.2:
   Compare the direct score estimator with augmented estimators under a data-generating mechanism aligned with the paper's target parameter.
-- Section 6.3:
+- Section 7.3:
   Study signed state-dependent reallocations beyond the variables used by the policy. The policy depends only on `S1`; `g_s2=2*S2-1` indexes a genuine omitted heterogeneity state and `g_s3=2*S3-1` indexes a null state.
-- Section 6.4:
+- Section 7.4:
   Compare no update, oracle trust-region, plug-in natural-gradient, and pessimistic lower-confidence-bound policy updates in both a non-null policy-gradient scenario and an exact null-gradient scenario. The null scenario keeps the same randomized policy and utility but removes action effects from the reward and transition mechanisms. The pessimistic update uses the exact chi-square cutoff and a deterministic ellipsoid-projection optimizer.
 
 ## Run
@@ -83,7 +83,7 @@ recursion is fitted using the training individuals only; the resulting
 pseudo-outcomes are evaluated on the held-out individuals. The oracle rows are
 benchmarks and do not use estimated nuisance regressions.
 
-Section 6.4 applies the same five-fold continuation-regression recursion to each
+Section 7.4 applies the same five-fold continuation-regression recursion to each
 coordinate of the policy gradient. Its oracle-tail rows are nuisance-estimation
 benchmarks in the CSV output; the generated manuscript table reports the full
 trust-region radius grid for the primary feasible-tail analysis, including the

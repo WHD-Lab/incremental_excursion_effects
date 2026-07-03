@@ -10,5 +10,8 @@
 6. PR6: policy-improvement simulation upgrade. Done and merged.
 7. PR7: structure and exposition cleanup. Done and merged as PR #16.
 8. PR8: appendix-level distal endpoint and burden-adjusted distal utility evidence. Done and merged as PR #18.
-9. Finish PR9: review, push, and merge the focused LowSalt4Life 2 application section, aggregate optimized-arm tables, and private-data-ready code.
-10. PR10: final copyedit, metadata, captions, and code-release details.
+9. PR9: focused LowSalt4Life 2 application section, aggregate optimized-arm tables, and private-data-ready code. Open as PR #19.
+10. Finish PR10: final copyedit, metadata, captions, and code-release details.
+
+After PR10, the user plans a full manuscript review and edits before adding any
+further PRs.
