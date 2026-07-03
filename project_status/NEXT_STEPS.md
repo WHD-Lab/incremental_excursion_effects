@@ -9,6 +9,6 @@
 5. PR5: time-specific EIF scope and efficiency framing. Done and merged.
 6. PR6: policy-improvement simulation upgrade. Done and merged.
 7. PR7: structure and exposition cleanup. Done and merged as PR #16.
-8. Finish PR8: appendix-level distal endpoint and burden-adjusted distal utility evidence.
-9. PR9: application section with concrete example and explicit TODOs.
+8. PR8: appendix-level distal endpoint and burden-adjusted distal utility evidence. Done and merged as PR #18.
+9. Finish PR9: LowSalt4Life 2 application template, placeholder tables, and private-data-ready code.
 10. PR10: final copyedit, metadata, captions, and code-release details.

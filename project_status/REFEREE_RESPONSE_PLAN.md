@@ -19,18 +19,17 @@ artifact and is not part of the manuscript source unless deliberately added.
 
 ## Current PR
 
-PR8 is drafted on `codex/referee-pr8-distal-appendix-robustness`. It keeps the
-main estimator simulations fixed and adds appendix-level exact finite-state
-checks for a genuinely distal terminal endpoint \(D_{T+1}\) and a
-burden-adjusted distal utility.
+PR9 is drafted on `codex/referee-pr9-lowsalt-application`. It adds a
+LowSalt4Life 2 application template using the merged private schema
+`engage_distal.csv`, placeholder manuscript/appendix tables, and code for the
+user to run later on the private data. The real data are not committed.
 
 ## Most recent completed PR
 
-PR7 addressed the structure and exposition critique. It separated target
-definitions from estimation results by moving projection-moderation inference
-into the Estimation section, promoted pessimistic natural-gradient policy
-improvement to its own main section, and removed leftover internal-comment
-material from the manuscript source.
+PR8 addressed appendix-level robustness for utilities. It added a genuinely
+distal terminal endpoint \(D_{T+1}\), a burden-adjusted distal utility, and
+generated finite-state checks distinguishing final proximal outcomes from
+separate distal endpoints.
 
 ## Scoping notes
 
@@ -38,14 +37,18 @@ material from the manuscript source.
   treatment cannot be delivered. PR2 should make clear that incremental tilts
   work naturally with eligibility restrictions: the intervention tilts only
   eligible decision times, so positivity is required only on the eligible set.
-- PR8 should remain appendix-level: add evidence that the derivative construction
-  applies to a genuinely distal endpoint and to a burden-adjusted distal utility
-  without launching a new Monte Carlo estimator study.
+- PR9 should not commit private LowSalt4Life data. The raw file
+  `engage_distal.csv` belongs under the ignored
+  `application_lowsalt4life/data/private/` directory. Aggregate tables may be
+  committed only after review.
+- PR9's main application target is the future average of `app_open_value`.
+  Distal utilities are `last_sbp`, `last_sodium`, and `last_natokratio`, using
+  corresponding baseline variables as precision controls rather than primary
+  change-score outcomes.
+- PR9 reports dosage tilts, a simple learned-policy-direction tilt, treatment
+  arm splits, phase splits, and message-type moderation/reallocation
+  placeholders.
 - PR5 should avoid promising a fully efficient all-times estimator. The target
   is a time-specific EIF statement, with an explicit caveat that combining times
   creates cross-time issues and stronger assumptions would be needed for a full
   joint efficient estimator.
-- PR8 should keep robustness and terminal/burden utility additions at appendix
-  level unless a result is needed for the main narrative.
-- PR9 will add an application section around a concrete example, with major
-  TODOs left explicit if the example is not yet fully executable.

@@ -7,9 +7,9 @@ then to a submission-ready state.
 
 ## Branch
 
-`codex/referee-pr8-distal-appendix-robustness`
+`codex/referee-pr9-lowsalt-application`
 
-Referee-response PRs 1--7 have been merged into `main`. PR8 is the current
+Referee-response PRs 1--8 have been merged into `main`. PR9 is the current
 branch.
 
 ## Referee-response sequence status
@@ -21,33 +21,52 @@ branch.
 5. PR5: time-specific EIF scope and efficiency framing. Done and merged.
 6. PR6: policy-improvement simulation upgrade. Done and merged.
 7. PR7: structure and exposition cleanup. Done and merged as PR #16.
-8. PR8: appendix-level distal endpoint and burden-adjusted distal utility evidence. Current.
-9. PR9: application section with concrete example and explicit TODOs.
+8. PR8: appendix-level distal endpoint and burden-adjusted distal utility evidence. Done and merged as PR #18.
+9. PR9: LowSalt4Life 2 application section with placeholder tables and private-data-ready code. Current.
 10. PR10: final copyedit, metadata, captions, and code-release details.
 
 The ordered sequence is tracked in `project_status/REFEREE_RESPONSE_PLAN.md`.
 
-## Current PR8 scope
+## Current PR9 scope
 
-- Keep the main estimator simulations fixed.
-- Add a genuinely distal terminal endpoint \(D_{T+1}\) to the appendix
-  finite-state utility checks.
-- Add a burden-adjusted distal utility
-  \(D_{T+1}-0.10(T-t+1)^{-1}\sum_{u=t}^T A_u\).
-- Clarify in the appendix that the existing terminal row is the final proximal
-  outcome \(Y_{T+1}\), while \(D_{T+1}\) is a separate endpoint measured after
-  follow-up.
-- Add only a short main-text pointer to the appendix.
+- Add a main-text LowSalt4Life 2 application template section.
+- Use the private merged schema `engage_distal.csv`, with one row per eligible
+  restaurant/grocery decision point.
+- Keep the real data out of git. The expected private path is
+  `application_lowsalt4life/data/private/engage_distal.csv`.
+- Primary utility: long-run average of `app_open_value` from the starting
+  decision time through the participant's final observed decision point.
+- Distal utilities: `last_sbp`, `last_sodium`, and `last_natokratio`, with
+  `baseline_sbp`, `baseline_sodium`, and `baseline_natokratio` used as precision
+  controls. Do not use change scores as the primary analysis unless the user
+  explicitly changes scope.
+- Main directions: dosage tilt (`g=1`) and the simple learned-policy direction
+  derived from final-month average `prob_sent` relative to 0.8.
+- Report estimates by treatment arm (`App + JITAI`, `App + Optimized JITAI`)
+  and starting-time phase (first 2 months, months 3--4, months 5--6).
+- Include message-type moderation and message-type reallocation as appendix
+  placeholder tables.
 
-## PR8 validation so far
+## PR9 files of interest
 
-- Regenerated `simulation_study/output/appendix_tilts/` with
-  `simulate_appendix_utilities_tilts.py`.
-- The appendix finite-difference guard passed with maximum absolute error
-  `2.624e-10`.
-- `python -m py_compile simulation_study/simulate_appendix_utilities_tilts.py`
-  passed.
+- `application_lowsalt4life/README.md`: reference document for future
+  Codex/Claude sessions and analysts.
+- `application_lowsalt4life/analyze_engage_distal.py`: private-data-ready
+  analysis script. It should be syntax-checked but not run on real data in this
+  repo session.
+- `application_lowsalt4life/output/*.tex`: placeholder tables currently
+  included by the manuscript; these are overwritten by the private-data run.
+- `.gitignore`: ignores the private raw data path.
 
-## Next step after PR8
+## Validation notes
 
-Proceed to PR9: application section with a concrete example and explicit TODOs.
+- It is appropriate to run `python -m py_compile` on the analysis script.
+- It is appropriate to compile `main_biometrika.tex` because the manuscript
+  includes placeholder tables.
+- Do not run the analysis script on real data unless the user explicitly places
+  data in the ignored private path and asks for the run.
+
+## Next step after PR9
+
+Proceed to PR10: final copyedit, submission metadata, captions, and
+code-release details.
