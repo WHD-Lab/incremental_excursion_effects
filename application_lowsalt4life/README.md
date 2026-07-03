@@ -95,6 +95,10 @@ python application_lowsalt4life/analyze_engage_distal.py \
 
 The script writes CSV and LaTeX tables into `application_lowsalt4life/output/`.
 Those aggregate files are the intended artifacts to bring back into the paper.
+By default, rows with `prob_sent` not strictly between 0 and 1 are dropped and
+the number dropped is recorded in `lowsalt4life_run_manifest.json`, because a
+log-odds tilt requires local positivity. To stop instead, add
+`--invalid-prob-action error`.
 
 ## Output tables
 

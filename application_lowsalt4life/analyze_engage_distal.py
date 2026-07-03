@@ -143,6 +143,16 @@ def parse_args() -> argparse.Namespace:
         default=0.8,
         help="Reference probability for the learned-policy direction.",
     )
+    parser.add_argument(
+        "--invalid-prob-action",
+        choices=["drop", "error"],
+        default="drop",
+        help=(
+            "How to handle rows with prob_sent not strictly between 0 and 1. "
+            "Log-odds tilts require local positivity, so the default drops "
+            "those rows and records the count in the manifest."
+        ),
+    )
     return parser.parse_args()
 
 
@@ -165,7 +175,7 @@ def latex_escape(value: object) -> str:
     return text
 
 
-def load_data(path: Path) -> pd.DataFrame:
+def load_data(path: Path, invalid_prob_action: str) -> pd.DataFrame:
     if not path.exists():
         raise FileNotFoundError(
             f"Input file not found: {path}. Place engage_distal.csv at the private "
@@ -193,12 +203,23 @@ def load_data(path: Path) -> pd.DataFrame:
     for column in numeric_columns:
         df[column] = pd.to_numeric(df[column], errors="coerce")
 
-    if not df["prob_sent"].between(0, 1, inclusive="neither").all():
-        bad = df.loc[~df["prob_sent"].between(0, 1, inclusive="neither")]
+    valid_prob = df["prob_sent"].between(0, 1, inclusive="neither")
+    n_invalid_prob = int((~valid_prob).sum())
+    if n_invalid_prob:
+        if invalid_prob_action == "error":
+            bad = df.loc[~valid_prob]
+            raise ValueError(
+                "All decision points are assumed eligible, so prob_sent must be "
+                f"strictly between 0 and 1. Found {len(bad)} invalid rows."
+            )
+        df = df.loc[valid_prob].copy()
+    df.attrs["n_dropped_invalid_prob_rows"] = n_invalid_prob
+
+    if df.empty:
         raise ValueError(
-            "All decision points are assumed eligible, so prob_sent must be "
-            f"strictly between 0 and 1. Found {len(bad)} invalid rows."
+            "No rows remain after enforcing prob_sent strictly between 0 and 1."
         )
+
     if not df["sent_value"].dropna().isin([0, 1]).all():
         raise ValueError("sent_value must be coded 0/1.")
 
@@ -306,8 +327,13 @@ def add_distal_utilities(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def prepare_data(path: Path, last_month_days: float, learned_threshold: float) -> pd.DataFrame:
-    df = load_data(path)
+def prepare_data(
+    path: Path,
+    last_month_days: float,
+    learned_threshold: float,
+    invalid_prob_action: str,
+) -> pd.DataFrame:
+    df = load_data(path, invalid_prob_action)
     df = add_phase(df)
     df = add_learned_policy_direction(df, last_month_days, learned_threshold)
     df = add_direction_columns(df)
@@ -578,6 +604,7 @@ def write_manifest(df: pd.DataFrame, out_dir: Path, args: argparse.Namespace) ->
         "input": str(args.input),
         "n_rows": int(len(df)),
         "n_participants": int(df["pid"].nunique()),
+        "n_dropped_invalid_prob_rows": int(df.attrs.get("n_dropped_invalid_prob_rows", 0)),
         "n_bootstrap": int(args.n_bootstrap),
         "seed": int(args.seed),
         "last_month_days": float(args.last_month_days),
@@ -594,10 +621,22 @@ def write_manifest(df: pd.DataFrame, out_dir: Path, args: argparse.Namespace) ->
 
 def main() -> None:
     args = parse_args()
-    df = prepare_data(args.input, args.last_month_days, args.learned_threshold)
+    df = prepare_data(
+        args.input,
+        args.last_month_days,
+        args.learned_threshold,
+        args.invalid_prob_action,
+    )
     estimates = make_all_estimates(df, args.n_bootstrap, args.seed)
     write_outputs(estimates, args.out)
     write_manifest(df, args.out, args)
+    dropped = int(df.attrs.get("n_dropped_invalid_prob_rows", 0))
+    if dropped:
+        print(
+            "Dropped "
+            f"{dropped} rows with prob_sent not strictly between 0 and 1; "
+            "log-odds tilts require local positivity."
+        )
     print(f"Wrote LowSalt4Life application tables to {args.out}")
 
 
