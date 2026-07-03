@@ -1,0 +1,29 @@
+{
+  "input_file": "engage_distal.csv",
+  "input_path_note": "The private input path is intentionally not recorded.",
+  "n_rows": 9617,
+  "n_participants": 201,
+  "n_dropped_invalid_prob_rows": 4,
+  "n_bootstrap": 1000,
+  "seed": 20260702,
+  "last_month_days": 30.0,
+  "learned_threshold": 0.8,
+  "treatments": [
+    "App + JITAI",
+    "App + Optimized JITAI"
+  ],
+  "message_types": [
+    "userArrivedAtGroceryStore",
+    "userArrivedAtRestaurant"
+  ],
+  "focused_treatment_arm": "App + Optimized JITAI",
+  "distal_endpoint_scaling": "Final SBP is baseline-residualized and multiplied by -0.1, so positive values correspond to lower final SBP in 10-mmHg units.",
+  "directions": {
+    "dosage": "Dosage tilt",
+    "learned_policy": "Toward learned policy"
+  },
+  "utilities": {
+    "longrun_app_open": "Long-run average app opening",
+    "sbp_improvement_10mmhg": "Final SBP improvement (10 mmHg)"
+  }
+}

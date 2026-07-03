@@ -18,3 +18,9 @@ simulation_study/output/*check*/
 aim1_simulation_example/paper_run/tables/cee_state1_*.csv
 
 .DS_Store
+
+# Private LowSalt4Life application data. Aggregate output tables may be
+# intentionally committed after the private analysis is run, but raw decision-
+# point data should stay local.
+application_lowsalt4life/data/private/
+application_lowsalt4life/data/engage_distal.csv

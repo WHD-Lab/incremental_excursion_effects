@@ -25,11 +25,17 @@ was closed so the manuscript can proceed through this ordered sequence.
   merged as PR #16. Projection inference now follows the cross-fitted
   pseudo-outcome construction, and pessimistic natural-gradient policy
   improvement is a standalone section.
-- Referee-response PR8 is drafted on
-  `codex/referee-pr8-distal-appendix-robustness`. It adds a genuinely distal
+- Referee-response PR8, covering appendix-level distal endpoint and
+  burden-adjusted distal utility evidence, has been merged as PR #18. It adds a genuinely distal
   terminal endpoint $D_{T+1}$ and a burden-adjusted distal utility to the
   appendix finite-state checks, without changing the main estimator simulation
   design.
+- Referee-response PR9 is current on
+  `codex/referee-pr9-lowsalt-application`. It adds a focused LowSalt4Life 2
+  application section, private-data-ready code for `engage_distal.csv`, and
+  aggregate manuscript/appendix tables from the user's private run. The raw
+  LowSalt4Life data and participant-level derivative contributions are not
+  committed.
 
 ## Simulation artifacts
 
@@ -50,4 +56,5 @@ was closed so the manuscript can proceed through this ordered sequence.
 ## Remaining ordered work
 
 - Referee-response PRs 1--10 are tracked in
-  `project_status/REFEREE_RESPONSE_PLAN.md`; PR8 is current.
+  `project_status/REFEREE_RESPONSE_PLAN.md`; PR9 is current. The remaining PR9
+  work is review/push/merge of the focused LowSalt4Life application, then PR10.

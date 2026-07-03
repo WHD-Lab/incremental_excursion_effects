@@ -1295,6 +1295,26 @@ The primary summaries are the probability of recommending an update, the probabi
 
 These results show the intended tradeoff. The plug-in rule can be effective when the gradient is estimated precisely enough, but it is optimistic because it treats the estimated direction as if it were known. The pessimistic rule does not seek to maximize average movement; it screens out updates whose local linearized improvement is not well supported by the confidence ellipsoid. Thus the relevant comparison is not whether the pessimistic rule always has the largest finite value gain, but whether it reduces unsupported policy changes. In the non-null scenario at $c=0.01$, the plug-in bad-recommendation rate was $0.104$, $0.255$, and $0.313$ for $n=300$, $100$, and $50$, whereas the pessimistic rule reduced these rates to $0.003$, $0.016$, and $0.023$. The null-gradient scenario is a direct stress test: any nonzero update is driven by estimation noise. There the plug-in rule made a bad recommendation in every replicate, while the pessimistic bad-recommendation rates were $0.049$, $0.066$, and $0.084$. Because the same directional evidence is scaled across the prespecified radii, the recommendation rate is stable across $c$, while the finite gains and probability shifts increase with the policy-change budget.
 
+\section{Application: LowSalt4Life 2}
+\label{sec:lowsalt-application}
+
+LowSalt4Life 2 is a six-month mobile-health study for adults with hypertension, designed to evaluate app-based support for lower-sodium choices at grocery stores and restaurants \citep{dorsch2026lowsalt4life2}. Participants received the LowSalt4Life app, and those in the intervention arm could receive contextual push notifications when the app detected a restaurant or grocery-store opportunity. During the first two months, notification delivery followed a fixed stochastic rule. In the optimized arm, later delivery probabilities were personalized using an online-learning system informed by prior engagement \citep{gonzalez2026practical}. This design creates the application setting motivating the estimand in this paper: the scientific question is not only whether a notification causes an app opening in the next 30 minutes, but whether locally shifting the future notification schedule improves sustained engagement or downstream clinical outcomes.
+
+For this application we restrict attention to the App + Optimized JITAI arm. The analysis uses a merged decision-point file with one row for each eligible restaurant or grocery-store opportunity. The treatment is the binary indicator that a notification was sent, and the randomization probability is known from the study log. The primary utility is the future average of app opening within 30 minutes, computed from a starting decision time through the participant's final observed decision point. The distal utility is final systolic blood pressure, residualized on baseline systolic blood pressure and scaled so that one unit corresponds to a 10 mmHg improvement. Thus positive distal derivatives correspond to lower final systolic blood pressure.
+
+We prespecify two future-path directions. The dosage direction has $g_u(H_u)=1$ and therefore asks whether a local increase in the future odds of sending notifications would improve the selected utility. The learned-policy direction is a simple retrospective approximation to the online-learning rule: for each participant, the final-month average of the logged sending probability is compared with the fixed $0.8$ reference probability. If this average is above $0.8$, earlier decision points receive $g=1$; if it is below $0.8$, earlier decision points receive $g=-1$; if it is equal to $0.8$ or unavailable, they receive $g=0$. This direction is meant to ask whether moving earlier notification probabilities toward the late-study learned tendency would have improved the outcome. We report estimates by starting-time phase: the first two months, months 3--4, and months 5--6.
+
+Table~\ref{tab:lowsalt-primary} summarizes the application estimates. The dosage tilt shows little evidence of improving long-run app opening in the first two months, with estimates remaining close to zero in later phases of the optimized arm. The learned-policy direction is also small for long-run app opening. For the scaled final systolic-blood-pressure endpoint, estimates are imprecise but mostly positive for the learned-policy direction, suggesting the application is best read as a demonstration of how long-run engagement and distal clinical utilities can be evaluated on the same future-path scale rather than as definitive clinical evidence. Appendix~\ref{app:lowsalt-application} records message-type-specific summaries for grocery-store and restaurant decision points. Standard errors are computed by participant-level bootstrap.
+
+\begin{table}[t]
+\centering
+\caption{LowSalt4Life 2 optimized-arm future-path derivative estimates by starting-time phase. The long-run app-opening utility is the future average of app opening from the starting decision time through the participant's final observed decision point. The distal endpoint is final systolic blood pressure, residualized on baseline systolic blood pressure and scaled so positive values correspond to a 10 mmHg improvement.}
+\label{tab:lowsalt-primary}
+\resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/lowsalt4life_table_main.tex}}
+\end{table}
+
+\FloatBarrier
+
 \section{Discussion}
 \label{sec:discussion}
 
@@ -1309,6 +1329,20 @@ Several tradeoffs are important in applications. The proposed parameter is local
 Future work should focus on three directions. First, applications should compare several scientifically motivated utilities, such as long-run averages, discounted outcomes, terminal endpoints, and burden-penalized rewards, to understand how conclusions depend on the chosen objective. Second, data-adaptive construction of directions and moderator projections could improve scientific discovery if paired with valid sample splitting or selective-inference safeguards. Third, practical deployments should study how local derivative evidence, uncertainty, and operational constraints can be combined when updating treatment policies between trials or across stages of a digital intervention.
 
 \appendix
+
+\section{Additional LowSalt4Life Application Tables}
+\label{app:lowsalt-application}
+
+This appendix records secondary summaries for the LowSalt4Life 2 application in Section~\ref{sec:lowsalt-application}. Table~\ref{tab:lowsalt-message-type} conditions the two paper-facing utilities on the current decision-point message type, separating grocery-store and restaurant opportunities. These summaries are intended as diagnostics for whether the same overall future-path derivative hides context-specific heterogeneity.
+
+\begin{table}[!ht]
+\centering
+\caption{LowSalt4Life 2 optimized-arm message-type summaries for long-run app opening and scaled final systolic-blood-pressure improvement.}
+\label{tab:lowsalt-message-type}
+\resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/lowsalt4life_table_message_type.tex}}
+\end{table}
+
+\FloatBarrier
 
 \section{Proofs for Section \ref{sec:id}}
 \label{app:id}
