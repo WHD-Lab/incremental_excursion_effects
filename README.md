@@ -32,6 +32,17 @@ Working repository for the Biometrika paper on future-path incremental excursion
 3. Keep cross-session notes updated in `project_status/CURRENT_STATUS.md`.
 4. Commit both manuscript changes and status-note changes together when they belong to the same work session.
 
+## Reproducibility and data notes
+
+Paper-facing simulation scripts live in `simulation_study/` and
+`aim1_simulation_example/`. Generated outputs include CSV summaries, LaTeX
+tables/captions, figures, and run manifests with seeds and run settings.
+
+The LowSalt4Life 2 participant-level data are private and are not stored in this
+repository. The `application_lowsalt4life/` folder contains a documented script
+that can be run with `--input /absolute/path/to/engage_distal.csv`; only
+aggregate outputs should be committed.
+
 ## LaTeX build artifacts
 
 The repo ignores common LaTeX auxiliary files such as `.aux`, `.log`, and `.synctex.gz`. The manuscript PDF is not ignored.

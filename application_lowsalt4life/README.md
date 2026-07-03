@@ -1,4 +1,4 @@
-# LowSalt4Life application analysis template
+# LowSalt4Life application analysis scaffold
 
 This directory contains the reproducible analysis scaffold for the
 LowSalt4Life 2 application section in `main_biometrika.tex`. It is designed to

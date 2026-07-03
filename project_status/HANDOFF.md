@@ -7,10 +7,10 @@ then to a submission-ready state.
 
 ## Branch
 
-`codex/referee-pr9-lowsalt-application`
+`codex/referee-pr10-final-cleanup`
 
-Referee-response PRs 1--8 have been merged into `main`. PR9 is the current
-branch.
+Referee-response PRs 1--8 have been merged into `main`. PR9 is open as PR #19,
+and PR10 is currently stacked on top of PR9 until PR9 is merged.
 
 ## Referee-response sequence status
 
@@ -22,12 +22,22 @@ branch.
 6. PR6: policy-improvement simulation upgrade. Done and merged.
 7. PR7: structure and exposition cleanup. Done and merged as PR #16.
 8. PR8: appendix-level distal endpoint and burden-adjusted distal utility evidence. Done and merged as PR #18.
-9. PR9: LowSalt4Life 2 application section with focused optimized-arm aggregate tables and private-data-ready code. Current.
-10. PR10: final copyedit, metadata, captions, and code-release details.
+9. PR9: LowSalt4Life 2 application section with focused optimized-arm aggregate tables and private-data-ready code. Open as PR #19.
+10. PR10: final copyedit, metadata, captions, and code-release details. Current.
 
 The ordered sequence is tracked in `project_status/REFEREE_RESPONSE_PLAN.md`.
 
-## Current PR9 scope
+## Current PR10 scope
+
+- Neutralize journal production-date placeholders in the manuscript top matter
+  without inventing dates.
+- Tighten the abstract, application captions, and code/data availability
+  language.
+- Document reproducibility expectations in the root README.
+- Keep the full author list as a user-facing review item; do not invent names.
+- Recompile and visually check the manuscript PDF.
+
+## PR9 scope carried by the stacked branch
 
 - Add a main-text LowSalt4Life 2 application section.
 - Use the private merged schema `engage_distal.csv`, with one row per eligible
@@ -52,8 +62,11 @@ The ordered sequence is tracked in `project_status/REFEREE_RESPONSE_PLAN.md`.
   points in the appendix. Reallocation directions are out of scope for this
   paper PR.
 
-## PR9 files of interest
+## Files of interest
 
+- `main_biometrika.tex` and `main_biometrika.pdf`: PR10 manuscript and compiled
+  PDF updates.
+- `README.md`: repository-level reproducibility and private-data notes.
 - `application_lowsalt4life/README.md`: reference document for future
   Codex/Claude sessions and analysts.
 - `application_lowsalt4life/analyze_engage_distal.py`: private-data-ready
@@ -78,7 +91,7 @@ The ordered sequence is tracked in `project_status/REFEREE_RESPONSE_PLAN.md`.
 - Do not ask for or commit the private data. The user may run the script locally
   with `--input` and return aggregate outputs.
 
-## Next step after PR9
+## Next step after PR10
 
-Proceed to PR10: final copyedit, submission metadata, captions, and
-code-release details.
+The user plans a full manuscript review and edits before adding any further
+PRs.

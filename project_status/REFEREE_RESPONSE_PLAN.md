@@ -14,23 +14,22 @@ artifact and is not part of the manuscript source unless deliberately added.
 6. Policy-improvement simulation upgrade.
 7. Structure and exposition cleanup.
 8. Appendix-level simulation robustness and terminal/burden utility evidence.
-9. Application section with a concrete example and explicit remaining TODOs.
+9. Application section with a concrete example and private-data-ready code.
 10. Final copyedit, submission metadata, captions, and code-release details.
 
 ## Current PR
+
+PR10 is current on `codex/referee-pr10-final-cleanup`, stacked on PR9 until PR9
+is merged. It covers final submission-facing copyedit, metadata cleanup,
+caption polish, and code/data availability details.
+
+## Open prerequisite PR
 
 PR9 is open as GitHub PR #19 on `codex/referee-pr9-lowsalt-application`. It
 adds a focused LowSalt4Life 2 application using the merged private schema
 `engage_distal.csv`, private-data-ready code, and reviewed aggregate
 manuscript/appendix tables from the user's private run. The real data and
 participant-level derivative contributions are not committed.
-
-## Most recent completed PR
-
-PR8 addressed appendix-level robustness for utilities. It added a genuinely
-distal terminal endpoint \(D_{T+1}\), a burden-adjusted distal utility, and
-generated finite-state checks distinguishing final proximal outcomes from
-separate distal endpoints.
 
 ## Scoping notes
 
@@ -51,6 +50,9 @@ separate distal endpoints.
   learned-policy-direction tilts by phase. Message-type moderation for grocery
   and restaurant decision points is reported in the appendix. Reallocation
   directions are out of scope for this paper PR.
+- PR10 should not invent the full author list or journal production dates.
+  Those remain user/journal-facing metadata items. PR10 should remove visible
+  placeholders from the compiled PDF and document code/data availability.
 - PR5 should avoid promising a fully efficient all-times estimator. The target
   is a time-specific EIF statement, with an explicit caveat that combining times
   creates cross-time issues and stronger assumptions would be needed for a full
