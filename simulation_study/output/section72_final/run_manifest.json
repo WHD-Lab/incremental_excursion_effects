@@ -1,11 +1,11 @@
 {
   "script": "simulation_study/simulate_section72_estimators.py",
-  "script_sha256": "cd717a9092d60ec3906ef41e48fc9aaf9c234e31bd9201d4864a199ebc5ac69a",
-  "command": "python3 simulation_study/simulate_section72_estimators.py --r 1000 --n 300 --folds 5 --seed 20260511 --out simulation_study/output/section72_final",
-  "git_commit_at_generation": "638a0df4f082715e5f453a42a46dd3f932fdcdbe",
+  "script_sha256": "5a1c66a37adc2af0d126428beec870e086cb89bd325e7cef47f95cb5f94f5d20",
+  "command": "uv run python simulation_study/simulate_section72_estimators.py --r 1000 --n 300 --folds 5 --seed 20260511 --out simulation_study/output/section72_final",
+  "git_commit_at_generation": "541ca0e8e728909ed8cfc30a8c3d7ba74221b2e1",
   "runtime": {
     "python": "3.12.13",
-    "numpy": "2.3.5",
+    "numpy": "2.5.0",
     "platform": "macOS-26.5.1-arm64-arm-64bit"
   },
   "parameters": {
@@ -19,13 +19,14 @@
     "utility": "uniform average of outcomes over the full horizon",
     "direction": "common future-path log-odds tilt g_u(H_u)=1",
     "nuisance_estimation": "individual-level cross-fitting of the complete backward recursion",
+    "control_variate_refinement": "ridge-stabilized centered treatment-score control variates fit to the cross-fitted tail pseudo-outcome",
     "oracle_role": "benchmark only"
   },
   "outputs": {
-    "section72_truth.csv": "449912d3d604b7d5ef7288b3fd369712d761edb5208feda68708398cc3d70307",
-    "section72_replicates.csv": "5a47054dcaa110928623131c71e2d00571abd3728699e123fbffecb32ce7c08b",
-    "section72_summary.csv": "2cf69a452a909a4ffa92be71dab5068c062c2accea566704b828708a74d111dd",
-    "section72_summary.tex": "37ecb435b6dbbdc7d7b20a284c95cd959ffbc3fb0a01ed5657ab9916c99c7757",
-    "section72_caption.tex": "9c47e2812bc5296aba8df61048680b45e5bf2e80fb7f7fe4b83e82a32870872c"
+    "section72_truth.csv": "d24424e8ebdbc4a97ddde5630a0e09486a0c8c5de74f8538259a22d083a66041",
+    "section72_replicates.csv": "b324a718892643b97d9f225adab4eb2f173f3f3deb064db5ac8a9040a84c4d7e",
+    "section72_summary.csv": "80a36e89cae5aff8887e4a6b6978ccabb777a606ef35115911df1814e470775c",
+    "section72_summary.tex": "655c90f4217786628d5df754be3987a491bafb29fa687ff3153a813620611c02",
+    "section72_caption.tex": "d8dbb0a8807d722d374438a700756009efc01798c6fdf64501a9724189647d5d"
   }
 }

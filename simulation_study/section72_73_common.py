@@ -139,6 +139,24 @@ def next_state_prob_scalar(time_idx: int, state: tuple[int, int, int], action: i
     return float(clip_prob(expit(logits)))
 
 
+def transition_rows(
+    time_idx: int,
+    state: tuple[int, int, int],
+    action: int,
+    cfg: SimConfig,
+) -> list[tuple[float, int, tuple[int, int, int]]]:
+    """Enumerate the one-step law of (Y_{t+1}, H_{t+1}) after a fixed action."""
+    state_arr = np.array([state], dtype=int)
+    py = float(reward_prob(time_idx, state_arr, np.array([action]), cfg)[0])
+    rows: list[tuple[float, int, tuple[int, int, int]]] = []
+    for y_next, p_y in ((1, py), (0, 1 - py)):
+        p_next_s = next_state_prob_scalar(time_idx, state, action, y_next, cfg)
+        new_b = next_burden(state[2], action, cfg)
+        rows.append((p_y * (1 - p_next_s), y_next, (0, y_next, new_b)))
+        rows.append((p_y * p_next_s, y_next, (1, y_next, new_b)))
+    return rows
+
+
 def simulate_dataset(n: int, cfg: SimConfig, rng: np.random.Generator) -> dict[str, np.ndarray]:
     states = np.zeros((n, cfg.horizon, 3), dtype=int)
     actions = np.zeros((n, cfg.horizon), dtype=int)
@@ -193,6 +211,7 @@ def exact_recursions(cfg: SimConfig) -> dict[str, np.ndarray]:
 
     q = np.zeros((cfg.horizon, n_states, 2), dtype=float)
     v = np.zeros((cfg.horizon + 1, n_states), dtype=float)
+    score_value = np.zeros((cfg.horizon + 1, n_states), dtype=float)
     dist = np.zeros((cfg.horizon, n_states), dtype=float)
 
     for state in states:
@@ -207,17 +226,35 @@ def exact_recursions(cfg: SimConfig) -> dict[str, np.ndarray]:
             state_arr = np.array([state], dtype=int)
             p_obs = float(treatment_prob(time_idx, state_arr, cfg)[0])
             for action in (0, 1):
-                py = float(reward_prob(time_idx, state_arr, np.array([action]), cfg)[0])
                 total = 0.0
-                for y_next, p_y in ((1, py), (0, 1 - py)):
-                    p_next_s = next_state_prob_scalar(time_idx, state, action, y_next, cfg)
-                    new_b = next_burden(state[2], action, cfg)
-                    next0 = mapping[(0, y_next, new_b)]
-                    next1 = mapping[(1, y_next, new_b)]
-                    future = (1 - p_next_s) * v[u + 1, next0] + p_next_s * v[u + 1, next1]
-                    total += p_y * (weights[u] * y_next + future)
+                for transition_prob, y_next, next_state in transition_rows(
+                    time_idx, state, action, cfg
+                ):
+                    next_idx = mapping[next_state]
+                    future = v[u + 1, next_idx]
+                    total += transition_prob * (weights[u] * y_next + future)
                 q[u, state_idx, action] = total
             v[u, state_idx] = p_obs * q[u, state_idx, 1] + (1 - p_obs) * q[u, state_idx, 0]
+            score_value[u, state_idx] = (
+                p_obs
+                * sum(
+                    prob
+                    * (
+                        (1 - p_obs) * (weights[u] * y_next + v[u + 1, mapping[next_state]])
+                        + score_value[u + 1, mapping[next_state]]
+                    )
+                    for prob, y_next, next_state in transition_rows(time_idx, state, 1, cfg)
+                )
+                + (1 - p_obs)
+                * sum(
+                    prob
+                    * (
+                        (0 - p_obs) * (weights[u] * y_next + v[u + 1, mapping[next_state]])
+                        + score_value[u + 1, mapping[next_state]]
+                    )
+                    for prob, y_next, next_state in transition_rows(time_idx, state, 0, cfg)
+                )
+            )
 
     for u in range(cfg.horizon - 1):
         time_idx = u + 1
@@ -229,12 +266,10 @@ def exact_recursions(cfg: SimConfig) -> dict[str, np.ndarray]:
             state_arr = np.array([state], dtype=int)
             p_obs = float(treatment_prob(time_idx, state_arr, cfg)[0])
             for action, p_a in ((1, p_obs), (0, 1 - p_obs)):
-                py = float(reward_prob(time_idx, state_arr, np.array([action]), cfg)[0])
-                for y_next, p_y in ((1, py), (0, 1 - py)):
-                    p_next_s = next_state_prob_scalar(time_idx, state, action, y_next, cfg)
-                    new_b = next_burden(state[2], action, cfg)
-                    dist[u + 1, mapping[(0, y_next, new_b)]] += mass * p_a * p_y * (1 - p_next_s)
-                    dist[u + 1, mapping[(1, y_next, new_b)]] += mass * p_a * p_y * p_next_s
+                for transition_prob, _, next_state in transition_rows(
+                    time_idx, state, action, cfg
+                ):
+                    dist[u + 1, mapping[next_state]] += mass * p_a * transition_prob
 
     theta = 0.0
     for u in range(cfg.horizon):
@@ -253,10 +288,92 @@ def exact_recursions(cfg: SimConfig) -> dict[str, np.ndarray]:
         "mapping": mapping,
         "q": q,
         "v": v,
+        "score_value": score_value,
         "dist": dist,
         "theta": float(theta),
         "weights": weights,
     }
+
+
+def efficient_influence_variance(exact: dict[str, np.ndarray], cfg: SimConfig) -> float:
+    """Exact Var(D*) for the common-direction Section 7.2 finite-state design.
+
+    The efficient martingale increments depend on the accumulated treatment
+    score but not on the accumulated reward, so the forward pass only tracks
+    the first two score-prefix moments within each finite state.
+    """
+    states = exact["states"]
+    mapping = exact["mapping"]
+    weights = exact["weights"]
+    v = exact["v"]
+    score_value = exact["score_value"]
+    theta = float(exact["theta"])
+
+    variance = 0.0
+    mass = np.zeros(len(states), dtype=float)
+    score_sum = np.zeros(len(states), dtype=float)
+    score_sq_sum = np.zeros(len(states), dtype=float)
+    for state in states:
+        if state[1] == 0 and state[2] == 0:
+            state_idx = mapping[state]
+            state_mass = cfg.initial_state_prob if state[0] == 1 else 1 - cfg.initial_state_prob
+            mu_initial = score_value[0, state_idx]
+            variance += state_mass * (mu_initial - theta) ** 2
+            mass[state_idx] = state_mass
+
+    for u in range(cfg.horizon):
+        time_idx = u + 1
+        next_mass = np.zeros_like(mass)
+        next_score_sum = np.zeros_like(score_sum)
+        next_score_sq_sum = np.zeros_like(score_sq_sum)
+        for state_idx, state_mass in enumerate(mass):
+            if state_mass == 0:
+                continue
+            state = states[state_idx]
+            p_obs = float(treatment_prob(time_idx, np.array([state], dtype=int), cfg)[0])
+            for action, action_prob in ((1, p_obs), (0, 1 - p_obs)):
+                action_score = action - p_obs
+                b_mean = c_mean = b2_mean = bc_mean = c2_mean = 0.0
+                for transition_prob, y_next, next_state in transition_rows(
+                    time_idx, state, action, cfg
+                ):
+                    next_idx = mapping[next_state]
+                    b_val = float(weights[u]) * y_next + v[u + 1, next_idx]
+                    c_val = score_value[u + 1, next_idx]
+                    b_mean += transition_prob * b_val
+                    c_mean += transition_prob * c_val
+                    b2_mean += transition_prob * b_val**2
+                    bc_mean += transition_prob * b_val * c_val
+                    c2_mean += transition_prob * c_val**2
+
+                    next_mass[next_idx] += state_mass * action_prob * transition_prob
+                    next_score_sum[next_idx] += (
+                        score_sum[state_idx] + action_score * state_mass
+                    ) * action_prob * transition_prob
+                    next_score_sq_sum[next_idx] += (
+                        score_sq_sum[state_idx]
+                        + 2 * action_score * score_sum[state_idx]
+                        + action_score**2 * state_mass
+                    ) * action_prob * transition_prob
+
+                var_b = max(0.0, b2_mean - b_mean**2)
+                cov_bc = bc_mean - b_mean * c_mean
+                var_c = max(0.0, c2_mean - c_mean**2)
+                shifted_score_sum = score_sum[state_idx] + action_score * state_mass
+                shifted_score_sq_sum = (
+                    score_sq_sum[state_idx]
+                    + 2 * action_score * score_sum[state_idx]
+                    + action_score**2 * state_mass
+                )
+                variance += action_prob * (
+                    var_b * shifted_score_sq_sum
+                    + 2 * cov_bc * shifted_score_sum
+                    + var_c * state_mass
+                )
+        mass = next_mass
+        score_sum = next_score_sum
+        score_sq_sum = next_score_sq_sum
+    return float(variance)
 
 
 def full_utility(outcomes: np.ndarray, weights: np.ndarray) -> np.ndarray:
@@ -297,6 +414,13 @@ def feature_matrix(states: np.ndarray, actions: np.ndarray, time_idx: int, horiz
 def fit_ols(x: np.ndarray, y: np.ndarray) -> np.ndarray:
     coef, *_ = np.linalg.lstsq(x, y, rcond=None)
     return coef
+
+
+def fit_ridge(x: np.ndarray, y: np.ndarray, penalty: float) -> np.ndarray:
+    gram = x.T @ x
+    ridge = penalty * np.eye(gram.shape[0], dtype=float)
+    ridge[0, 0] = 0.0
+    return np.linalg.solve(gram + ridge, x.T @ y)
 
 
 def make_fold_ids(n: int, n_folds: int, rng: np.random.Generator) -> np.ndarray:
@@ -448,6 +572,132 @@ def estimator_aug_tail_crossfit(
     return float(np.mean(contrib_total)), contrib_total
 
 
+def _tail_predictions_for_split(
+    dataset: dict[str, np.ndarray],
+    weights: np.ndarray,
+    cfg: SimConfig,
+    train: np.ndarray,
+    valid: np.ndarray,
+) -> tuple[tuple[np.ndarray, np.ndarray, np.ndarray], tuple[np.ndarray, np.ndarray, np.ndarray]]:
+    n_train = int(np.sum(train))
+    n_valid = int(np.sum(valid))
+    q_obs_train = np.zeros((n_train, cfg.horizon), dtype=float)
+    q0_train_store = np.zeros((n_train, cfg.horizon), dtype=float)
+    q1_train_store = np.zeros((n_train, cfg.horizon), dtype=float)
+    q_obs_valid = np.zeros((n_valid, cfg.horizon), dtype=float)
+    q0_valid = np.zeros((n_valid, cfg.horizon), dtype=float)
+    q1_valid = np.zeros((n_valid, cfg.horizon), dtype=float)
+    v_next_train = np.zeros(n_train, dtype=float)
+    for u in range(cfg.horizon - 1, -1, -1):
+        time_idx = u + 1
+        states_train = dataset["states"][train, u, :]
+        actions_train = dataset["actions"][train, u]
+        probs_train = dataset["probs"][train, u]
+        z_train = weights[u] * dataset["outcomes"][train, u] + v_next_train
+        coef = fit_ols(
+            feature_matrix(states_train, actions_train, time_idx, cfg.horizon),
+            z_train,
+        )
+
+        q_obs_train[:, u] = predict_ols(
+            states_train, actions_train, time_idx, cfg.horizon, coef
+        )
+        q0_train_store[:, u] = predict_ols(
+            states_train, np.zeros(n_train, dtype=int), time_idx, cfg.horizon, coef
+        )
+        q1_train_store[:, u] = predict_ols(
+            states_train, np.ones(n_train, dtype=int), time_idx, cfg.horizon, coef
+        )
+
+        states_valid = dataset["states"][valid, u, :]
+        actions_valid = dataset["actions"][valid, u]
+        q_obs_valid[:, u] = predict_ols(
+            states_valid, actions_valid, time_idx, cfg.horizon, coef
+        )
+        q0_valid[:, u] = predict_ols(
+            states_valid, np.zeros(n_valid, dtype=int), time_idx, cfg.horizon, coef
+        )
+        q1_valid[:, u] = predict_ols(
+            states_valid, np.ones(n_valid, dtype=int), time_idx, cfg.horizon, coef
+        )
+
+        v_next_train = probs_train * q1_train_store[:, u] + (1 - probs_train) * q0_train_store[:, u]
+    return (
+        (q_obs_train, q0_train_store, q1_train_store),
+        (q_obs_valid, q0_valid, q1_valid),
+    )
+
+
+def tail_pseudooutcome(
+    dataset: dict[str, np.ndarray],
+    weights: np.ndarray,
+    predictions: tuple[np.ndarray, np.ndarray, np.ndarray],
+) -> np.ndarray:
+    tails = tail_utilities(dataset["outcomes"], weights)
+    q_obs, q0, q1 = predictions
+    return np.sum(
+        (dataset["actions"] - dataset["probs"]) * (tails - q_obs)
+        + dataset["probs"] * (1 - dataset["probs"]) * (q1 - q0),
+        axis=1,
+    )
+
+
+def estimator_tail_control_variate_crossfit(
+    dataset: dict[str, np.ndarray],
+    weights: np.ndarray,
+    cfg: SimConfig,
+    fold_ids: np.ndarray,
+) -> tuple[float, np.ndarray]:
+    contrib_total = np.zeros(dataset["actions"].shape[0], dtype=float)
+    for fold in np.unique(fold_ids):
+        train = fold_ids != fold
+        valid = fold_ids == fold
+        train_predictions, valid_predictions = _tail_predictions_for_split(
+            dataset, weights, cfg, train, valid
+        )
+        train_data = {key: value[train] for key, value in dataset.items()}
+        valid_data = {key: value[valid] for key, value in dataset.items()}
+        phi_train = tail_pseudooutcome(train_data, weights, train_predictions)
+        phi_valid = tail_pseudooutcome(valid_data, weights, valid_predictions)
+
+        cv_adjustment = np.zeros(int(np.sum(valid)), dtype=float)
+        for u in range(cfg.horizon):
+            time_idx = u + 1
+            coef = fit_ridge(
+                feature_matrix(
+                    dataset["states"][train, u, :],
+                    dataset["actions"][train, u],
+                    time_idx,
+                    cfg.horizon,
+                ),
+                phi_train,
+                penalty=25.0,
+            )
+            states_valid = dataset["states"][valid, u, :]
+            n_valid = states_valid.shape[0]
+            contrast_valid = (
+                predict_ols(
+                    states_valid,
+                    np.ones(n_valid, dtype=int),
+                    time_idx,
+                    cfg.horizon,
+                    coef,
+                )
+                - predict_ols(
+                    states_valid,
+                    np.zeros(n_valid, dtype=int),
+                    time_idx,
+                    cfg.horizon,
+                    coef,
+                )
+            )
+            cv_adjustment += contrast_valid * (
+                dataset["actions"][valid, u] - dataset["probs"][valid, u]
+            )
+        contrib_total[valid] = phi_valid - cv_adjustment
+    return float(np.mean(contrib_total)), contrib_total
+
+
 def estimator_aug_tail_oracle(dataset: dict[str, np.ndarray], exact: dict[str, np.ndarray], weights: np.ndarray, cfg: SimConfig) -> tuple[float, np.ndarray]:
     tails = tail_utilities(dataset["outcomes"], weights)
     q_obs, q0, q1 = oracle_q_for_observed_states(dataset, exact, cfg)
@@ -464,11 +714,18 @@ def se_from_contrib(contrib: np.ndarray) -> float:
     return float(np.std(contrib, ddof=1) / math.sqrt(n))
 
 
-def summarise_replicates(records: list[dict[str, float]], theta_true: float) -> list[dict[str, float | str]]:
+def summarise_replicates(
+    records: list[dict[str, float]],
+    theta_true: float,
+    *,
+    efficiency_variance: float | None = None,
+    n: int | None = None,
+) -> list[dict[str, float | str]]:
     order = [
         "direct",
         "aug_full_crossfit",
         "aug_tail_crossfit",
+        "tail_cv_crossfit",
         "aug_tail_oracle",
     ]
     present = {record["estimator"] for record in records}
@@ -487,6 +744,17 @@ def summarise_replicates(records: list[dict[str, float]], theta_true: float) -> 
         variance_ratio = float("nan")
         if np.isfinite(direct_var) and direct_var > 0 and vals.size > 1:
             variance_ratio = direct_var / float(np.var(vals, ddof=1))
+        eff_ratio = float("nan")
+        eff_bound_se = float("nan")
+        if (
+            efficiency_variance is not None
+            and n is not None
+            and efficiency_variance > 0
+            and vals.size > 1
+        ):
+            eff_bound_var = efficiency_variance / n
+            eff_bound_se = math.sqrt(eff_bound_var)
+            eff_ratio = float(np.var(vals, ddof=1) / eff_bound_var)
         out.append(
             {
                 "estimator": est,
@@ -498,6 +766,8 @@ def summarise_replicates(records: list[dict[str, float]], theta_true: float) -> 
                 "mean_se": float(np.mean(ses)),
                 "coverage": float(np.mean(covered)),
                 "rel_eff_vs_direct": variance_ratio,
+                "eff_bound_se": eff_bound_se,
+                "var_ratio_vs_eff_bound": eff_ratio,
             }
         )
     return out
@@ -571,6 +841,7 @@ def run_mc(
 ) -> tuple[dict[str, object], list[dict[str, float]]]:
     rng = np.random.default_rng(seed)
     exact = exact_recursions(cfg)
+    exact["efficiency_variance"] = efficient_influence_variance(exact, cfg)
     weights = exact["weights"]
     records: list[dict[str, float]] = []
     for rep in range(r):
@@ -580,11 +851,15 @@ def run_mc(
         est_direct, contrib_direct = estimator_direct(data, weights)
         est_full, contrib_full = estimator_aug_full_crossfit(data, weights, cfg, fold_ids)
         est_tail, contrib_tail = estimator_aug_tail_crossfit(data, weights, cfg, fold_ids)
+        est_tail_cv, contrib_tail_cv = estimator_tail_control_variate_crossfit(
+            data, weights, cfg, fold_ids
+        )
         est_oracle, contrib_oracle = estimator_aug_tail_oracle(data, exact, weights, cfg)
         for name, estimate, contrib in (
             ("direct", est_direct, contrib_direct),
             ("aug_full_crossfit", est_full, contrib_full),
             ("aug_tail_crossfit", est_tail, contrib_tail),
+            ("tail_cv_crossfit", est_tail_cv, contrib_tail_cv),
             ("aug_tail_oracle", est_oracle, contrib_oracle),
         ):
             se = se_from_contrib(contrib)

@@ -48,12 +48,13 @@ def write_tex_table(path: Path, rows: list[dict[str, float | str]], n_folds: int
         "direct": "Direct score",
         "aug_full_crossfit": f"Augmented, full ({n_folds}-fold)",
         "aug_tail_crossfit": f"Augmented, tail ({n_folds}-fold)",
+        "tail_cv_crossfit": f"Tail + control variates ({n_folds}-fold)",
         "aug_tail_oracle": "Oracle tail regression",
     }
     lines = [
-        r"\begin{tabular}{lcccccc}",
+        r"\begin{tabular}{lccccccc}",
         r"\hline",
-        r"Estimator & Bias & MC s.d. & RMSE & Mean s.e. & Coverage & Rel. eff. \\",
+        r"Estimator & Bias & MC s.d. & RMSE & Mean s.e. & Coverage & Rel. eff. & Eff. ratio \\",
         r"\hline",
     ]
     for row in rows:
@@ -63,7 +64,8 @@ def write_tex_table(path: Path, rows: list[dict[str, float | str]], n_folds: int
             f"{labels[str(row['estimator'])]} & {bias_text} & "
             f"{float(row['mc_sd']):.4f} & {float(row['rmse']):.4f} & "
             f"{float(row['mean_se']):.4f} & {float(row['coverage']):.3f} & "
-            f"{float(row['rel_eff_vs_direct']):.2f} \\\\"
+            f"{float(row['rel_eff_vs_direct']):.2f} & "
+            f"{float(row['var_ratio_vs_eff_bound']):.2f} \\\\"
         )
     lines.extend([r"\hline", r"\end{tabular}"])
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -77,7 +79,9 @@ def write_caption(path: Path, *, n: int, r: int, horizon: int, folds: int) -> No
         f"micro-randomized trial setting, based on {r} Monte Carlo replicates "
         f"with $n={n}$ individuals and $T={horizon}$ decision times. "
         f"Non-oracle nuisance regressions use {folds}-fold cross-fitting by "
-        "individual.}\n",
+        "individual. The efficiency ratio is the Monte Carlo variance divided "
+        "by the exact semiparametric efficiency bound; values near one are "
+        "near the bound.}\n",
         encoding="utf-8",
     )
 
@@ -92,7 +96,12 @@ def main() -> None:
         cfg=cfg,
         n_folds=args.folds,
     )
-    summary = summarise_replicates(records, exact["theta"])
+    summary = summarise_replicates(
+        records,
+        exact["theta"],
+        efficiency_variance=exact["efficiency_variance"],
+        n=args.n,
+    )
 
     truth_rows = [
         {
@@ -102,6 +111,8 @@ def main() -> None:
             "seed": args.seed,
             "folds": args.folds,
             "theta_true": float(exact["theta"]),
+            "efficiency_variance": float(exact["efficiency_variance"]),
+            "efficiency_bound_se": float((exact["efficiency_variance"] / args.n) ** 0.5),
             "horizon": cfg.horizon,
             "burden_max": cfg.burden_max,
             "utility": cfg.utility,
@@ -146,6 +157,10 @@ def main() -> None:
             "direction": "common future-path log-odds tilt g_u(H_u)=1",
             "nuisance_estimation": (
                 "individual-level cross-fitting of the complete backward recursion"
+            ),
+            "control_variate_refinement": (
+                "ridge-stabilized centered treatment-score control variates fit to "
+                "the cross-fitted tail pseudo-outcome"
             ),
             "oracle_role": "benchmark only",
         },

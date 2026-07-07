@@ -1,5 +1,18 @@
+from collections import defaultdict
 from fractions import Fraction as F
 from itertools import product
+
+import numpy as np
+
+from simulation_study.section72_73_common import (
+    SimConfig,
+    efficient_influence_variance,
+    exact_recursions,
+    state_indexer,
+    transition_rows,
+    treatment_prob,
+    utility_weights,
+)
 
 
 HALF = F(1, 2)
@@ -136,3 +149,117 @@ def test_interior_bernoulli_corrected_gradient_matches_closed_form():
 
     assert case["corrected_values"] == case["closed_form_values"]
     assert case["corrected_inner_products"] == [F(0), F(0)]
+
+
+def test_section72_efficient_variance_matches_brute_force_eif():
+    cfg = SimConfig(
+        name="section72_baseline",
+        horizon=3,
+        burden_max=2,
+        initial_state_prob=0.5,
+        utility="uniform",
+        utility_gamma=1.0,
+    )
+    exact = exact_recursions(cfg)
+    fast = efficient_influence_variance(exact, cfg)
+    states, _ = state_indexer(cfg)
+    weights = utility_weights(cfg)
+    rows = []
+
+    def recurse(time_idx, state, probability, actions, outcomes, history_states):
+        if time_idx > cfg.horizon:
+            utility = sum(weight * outcome for weight, outcome in zip(weights, outcomes))
+            score = 0.0
+            for k, (history_state, action) in enumerate(
+                zip(history_states, actions), start=1
+            ):
+                p = float(treatment_prob(k, np.array([history_state], dtype=int), cfg)[0])
+                score += action - p
+            rows.append(
+                (
+                    tuple(history_states),
+                    tuple(actions),
+                    tuple(outcomes),
+                    probability,
+                    utility * score,
+                )
+            )
+            return
+
+        p = float(treatment_prob(time_idx, np.array([state], dtype=int), cfg)[0])
+        for action, action_prob in ((1, p), (0, 1 - p)):
+            for transition_prob, outcome, next_state in transition_rows(
+                time_idx, state, action, cfg
+            ):
+                recurse(
+                    time_idx + 1,
+                    next_state,
+                    probability * action_prob * transition_prob,
+                    actions + [action],
+                    outcomes + [outcome],
+                    history_states + [state],
+                )
+
+    for initial_state in states:
+        if initial_state[1] == 0 and initial_state[2] == 0:
+            mass = (
+                cfg.initial_state_prob
+                if initial_state[0] == 1
+                else 1 - cfg.initial_state_prob
+            )
+            recurse(1, initial_state, mass, [], [], [])
+
+    theta = sum(probability * raw_score for *_, probability, raw_score in rows)
+    mu_1_num = defaultdict(float)
+    mu_1_den = defaultdict(float)
+    nu_num = [defaultdict(float) for _ in range(cfg.horizon)]
+    nu_den = [defaultdict(float) for _ in range(cfg.horizon)]
+    mu_next_num = [defaultdict(float) for _ in range(cfg.horizon)]
+    mu_next_den = [defaultdict(float) for _ in range(cfg.horizon)]
+
+    for history_states, actions, outcomes, probability, raw_score in rows:
+        initial_key = (history_states[0],)
+        mu_1_num[initial_key] += probability * raw_score
+        mu_1_den[initial_key] += probability
+        for k in range(cfg.horizon):
+            history_action_key = (history_states[: k + 1], actions[: k + 1])
+            if k + 1 < cfg.horizon:
+                next_history_key = (
+                    history_states[: k + 2],
+                    actions[: k + 1],
+                    outcomes[: k + 1],
+                )
+            else:
+                next_history_key = (history_states, actions, outcomes)
+            nu_num[k][history_action_key] += probability * raw_score
+            nu_den[k][history_action_key] += probability
+            mu_next_num[k][next_history_key] += probability * raw_score
+            mu_next_den[k][next_history_key] += probability
+
+    mu_1 = {key: mu_1_num[key] / mu_1_den[key] for key in mu_1_num}
+    nu = [
+        {key: nu_num[k][key] / nu_den[k][key] for key in nu_num[k]}
+        for k in range(cfg.horizon)
+    ]
+    mu_next = [
+        {key: mu_next_num[k][key] / mu_next_den[k][key] for key in mu_next_num[k]}
+        for k in range(cfg.horizon)
+    ]
+
+    brute = 0.0
+    for history_states, actions, outcomes, probability, _ in rows:
+        gradient = mu_1[(history_states[0],)] - theta
+        for k in range(cfg.horizon):
+            history_action_key = (history_states[: k + 1], actions[: k + 1])
+            if k + 1 < cfg.horizon:
+                next_history_key = (
+                    history_states[: k + 2],
+                    actions[: k + 1],
+                    outcomes[: k + 1],
+                )
+            else:
+                next_history_key = (history_states, actions, outcomes)
+            gradient += mu_next[k][next_history_key] - nu[k][history_action_key]
+        brute += probability * gradient**2
+
+    np.testing.assert_allclose(fast, brute, atol=1e-12, rtol=1e-12)

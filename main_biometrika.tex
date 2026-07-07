@@ -45,7 +45,7 @@
 \maketitle
 
 \begin{abstract}
-Micro-randomized trials are designed to assess time-varying treatment effects for just-in-time adaptive interventions, but standard causal excursion effects primarily target proximal outcomes following a single decision time. Many scientific questions instead concern distal or cumulative outcomes that depend on the entire future treatment path. We propose a future-path incremental excursion effect, defined as the local derivative of expected downstream utility under an infinitesimal log-odds tilt of future treatment probabilities from a given decision time onward. This is an excursion-style derivative of an incremental stochastic-intervention value curve, anchored to the observed randomized policy. We derive likelihood-ratio, score, outcome-regression, and recursive continuation-value representations, yielding direct and augmented estimators for marginal effects and pseudo-outcomes for subsequent moderation projections. The score representation turns the derivative of a future likelihood-ratio product into a sum of centered treatment scores. We also connect linear policy directions to centered least squares and natural-gradient policy improvement, and develop a pessimistic lower-confidence-bound rule for recommending conservative local policy updates. Large-sample theory establishes asymptotic normality for the proposed estimators. Simulations illustrate that the estimand captures future-path policy-relevant heterogeneity that may be invisible to proximal excursion effects, that recursive augmentation can substantially improve precision, and that the pessimistic update rule can trade off local value improvement against statistical uncertainty. An application to the LowSalt4Life 2 study illustrates the estimand for long-run engagement and a distal clinical endpoint.
+Micro-randomized trials are designed to assess time-varying treatment effects for just-in-time adaptive interventions, but standard causal excursion effects primarily target proximal outcomes following a single decision time. Many scientific questions instead concern distal or cumulative outcomes that depend on the entire future treatment path. We propose a future-path incremental excursion effect, defined as the local derivative of expected downstream utility under an infinitesimal log-odds tilt of future treatment probabilities from a given decision time onward. This is an excursion-style derivative of an incremental stochastic-intervention value curve, anchored to the observed randomized policy. We derive likelihood-ratio, score, outcome-regression, and recursive continuation-value representations, yielding direct and augmented estimators for marginal effects and pseudo-outcomes for subsequent moderation projections. The score representation turns the derivative of a future likelihood-ratio product into a sum of centered treatment scores, and the efficient influence function identifies optimal centered-score control variates. We also connect linear policy directions to centered least squares and natural-gradient policy improvement, and develop a pessimistic lower-confidence-bound rule for recommending conservative local policy updates. Large-sample theory establishes asymptotic normality for the proposed estimators. Simulations illustrate that the estimand captures future-path policy-relevant heterogeneity that may be invisible to proximal excursion effects, that recursive augmentation can substantially improve precision, and that the pessimistic update rule can trade off local value improvement against statistical uncertainty. An application to the LowSalt4Life 2 study illustrates the estimand for long-run engagement and a distal clinical endpoint.
 \end{abstract}
 
 \begin{keywords}
@@ -65,7 +65,7 @@ We propose a future-path incremental excursion effect for this purpose. Starting
 
 The route taken here starts from this distal-outcome problem in micro-randomized trials: longer downstream utilities make full future-policy contrasts statistically delicate, and the local derivative has a score representation involving a sum of future centered treatment scores. This places the construction in direct contact with adjacent literatures. Incremental propensity-score interventions perturb the odds of treatment rather than setting treatment deterministically, giving causal effects that remain tied to observed treatment support \citep{kennedy2019incremental,bonvini2021incremental}. Stochastic interventions and longitudinal modified treatment policies provide a broader framework for policy-based causal effects under feasible intervention rules \citep{munoz2012population,diaz2023lmtp}. In reinforcement learning, score-function policy gradients, natural gradients, trust regions, and high-confidence policy improvement give related optimization tools \citep{williams1992simple,sutton2000policy,kakade2001natural,schulman2015trust,thomas2015highconfidence}. The present paper uses these ideas in a different statistical setting: treatment probabilities are known by design in a micro-randomized trial, the target is an excursion-style starting-time derivative of a prespecified downstream utility, the perturbation direction can be fixed for scientific interpretation rather than learned for global control, and inference is based on cross-fitted pseudo-outcomes for the local causal gradient.
 
-This paper makes four contributions. First, we adapt incremental stochastic-intervention ideas to an MRT excursion target and derive likelihood-ratio, score, outcome-regression, and recursive continuation-value representations for the resulting future-path derivative. The score representation turns the local derivative of a future likelihood-ratio product into a sum of centered future treatment scores, which is the main technical advantage of the local parameter. Second, we develop direct and augmented estimators, including a recursive tail-regression estimator that uses backward continuation values to reduce variance while preserving valid cross-fitted inference. Third, we distinguish marginal time-indexed effects from conditional and projection moderation targets, clarifying what can be learned about effect heterogeneity from decision-time summaries. Finally, building on natural-gradient and trust-region ideas, we show how linear future-path directions can be paired with frequentist uncertainty quantification and a pessimistic lower-confidence-bound rule for cautious local policy updates.
+This paper makes four contributions. First, we adapt incremental stochastic-intervention ideas to an MRT excursion target and derive likelihood-ratio, score, outcome-regression, and recursive continuation-value representations for the resulting future-path derivative. The score representation turns the local derivative of a future likelihood-ratio product into a sum of centered future treatment scores, which is the main technical advantage of the local parameter. Second, we develop direct and augmented estimators, including a recursive tail-regression estimator that uses backward continuation values to reduce variance while preserving valid cross-fitted inference; the efficient influence function then reveals the corresponding optimal centered-score control-variate benchmark and refinement. Third, we distinguish marginal time-indexed effects from conditional and projection moderation targets, clarifying what can be learned about effect heterogeneity from decision-time summaries. Finally, building on natural-gradient and trust-region ideas, we show how linear future-path directions can be paired with frequentist uncertainty quantification and a pessimistic lower-confidence-bound rule for cautious local policy updates.
 
 The simulations are designed to show how these pieces fit together. A motivating example separates the scientific content of proximal excursion effects from future-path derivatives of long-run utility. Estimator simulations show that recursive augmentation can substantially improve precision. A signed-direction study illustrates how prespecified future-path reallocations can reveal omitted long-run heterogeneity without claiming to estimate an unrestricted conditional effect curve. A final policy-improvement simulation evaluates the conservative behavior of the pessimistic natural-gradient rule.
 
@@ -930,6 +930,74 @@ Although the perturbation defining $\theta_t^g$ starts at $t$, the sum in \eqref
 
 The coordinate-wise augmented pseudo-outcome in \eqref{eq:aug-score-full-main}, evaluated at the true coordinate-wise outcome regressions and centered at $\theta_t^g$, is a valid gradient, but it is not generally the canonical gradient. In particular, same-time residual orthogonality does not eliminate cross-time treatment-score components. Thus Theorem~\ref{thm:augmented} continues to justify that pseudo-outcome as an unbiased variance-reduction device, but not as an efficient influence function. A two-time-point illustration is given in the proof of Theorem~\ref{thm:efficiency}.
 
+The efficient influence function also gives a constructive control-variate interpretation. Let
+\[
+\Delta\nu_{t,k}(H_k)
+=
+\nu_{t,k}(H_k,1)-\nu_{t,k}(H_k,0).
+\]
+Because
+\[
+\nu_{t,k}(H_k,A_k)-\E(R_t\given H_k)
+=
+\{A_k-p_k(H_k)\}\Delta\nu_{t,k}(H_k),
+\]
+the telescoping form of \eqref{eq:eif-main} can be written as
+\begin{equation}
+D_t^*(O)
+=
+R_t-\theta_t^g
+-
+\sum_{k=1}^{T}
+\Delta\nu_{t,k}(H_k)\{A_k-p_k(H_k)\}.
+\label{eq:eif-control-variate}
+\end{equation}
+Thus the efficient gradient is the direct score influence function minus optimal centered treatment-score control variates. This is the longitudinal analogue of variance-reduced score-function policy-gradient estimators \citep{greensmith2004variance}: the known randomization probabilities supply centered score directions, and the regressions $\Delta\nu_{t,k}$ give the optimal coefficients.
+
+This identity suggests a companion estimator. Let $\widehat b_{t,k}^{(-\ell)}$ be fold-specific working regressions, fitted without using individuals in fold $\ell$, and define
+\[
+\widehat\psi_{t,\mathrm{cv}}^g
+=
+\frac1n\sum_{i=1}^{n}
+\left[
+R_{it}
+-
+\sum_{k=1}^{T}
+\widehat b_{t,k}^{(-\ell_i)}(H_{ik})
+\{A_{ik}-p_k(H_{ik})\}
+\right],
+\]
+where $\ell_i$ is the fold containing individual $i$. The following proposition records the same design-based centering logic as Theorem~\ref{thm:asym}: nuisance consistency is not needed for validity, but consistency for the optimal control variates buys efficiency.
+
+\begin{proposition}[Cross-fitted centered-score control variates]
+\label{prop:cv-refinement}
+Suppose the individual trajectories are independent and identically distributed, $R_t\in L_2(P)$, and the fold-specific regressions satisfy
+\[
+\left\|
+\sum_{k=1}^{T}
+\{\widehat b_{t,k}^{(-\ell)}-b_{t,k}^\circ\}(H_k)
+\{A_k-p_k(H_k)\}
+\right\|_{P,2}
+=o_p(1)
+\]
+for deterministic square-integrable limits $b_{t,k}^\circ$. Then
+\[
+\widehat\psi_{t,\mathrm{cv}}^g-\theta_t^g
+=
+\frac1n\sum_{i=1}^{n}
+\left[
+R_{it}-\theta_t^g
+-
+\sum_{k=1}^{T}
+b_{t,k}^\circ(H_{ik})\{A_{ik}-p_k(H_{ik})\}
+\right]
++o_p(n^{-1/2}).
+\]
+The empirical variance of the cross-fitted summands is consistent for the variance of the displayed influence function. If $b_{t,k}^\circ=\Delta\nu_{t,k}$ for all $k$, the influence function equals $D_t^*$ and the estimator attains the efficiency bound in Theorem~\ref{thm:efficiency}.
+\end{proposition}
+
+The same refinement can be layered on top of the recursive tail pseudo-outcome. The tail estimator already subtracts a structured set of centered treatment-score control variates from $R_t$, using continuation-value regressions designed for long-horizon utilities. A second-stage control-variate regression can then target any remaining predictable treatment-score variation in $\phi_t^{g,\mathrm{tail}}(O;\widehat Q)$. This preserves design-based validity for any stable cross-fitted working regressions, and it can move the estimator toward the efficient gradient when the residual controls are well learned. In designs where the tail regressions are already close to optimal, however, there may be little residual variance to remove and a noisy second-stage fit need not improve finite-sample precision.
+
 For a prespecified finite set of starting times, the componentwise gradients suggest the covariance benchmark
 \[
 \bm\theta=(\theta_1^{g^1},\ldots,\theta_T^{g^T})^\top,
@@ -1225,11 +1293,12 @@ For each replicate, we computed:
 \item the direct score estimator based on Theorem~\ref{thm:score};
 \item the augmented estimator based on the full regression $m_{t,u}(H_u,A_u)$, using five-fold cross-fitting by individual;
 \item the augmented estimator based on the recursive tail regressions $Q_{t,u}(H_u,A_u)$, again using five-fold cross-fitting by individual.
+\item a layered tail-plus-control-variate estimator, which first constructs the cross-fitted tail pseudo-outcome and then subtracts ridge-stabilized centered treatment-score control variates motivated by \eqref{eq:eif-control-variate}.
 \end{enumerate}
 Within each training fold, the complete backward recursion is fitted without using any outcome from the held-out individuals; its fold-specific pseudo-outcomes are then evaluated only on those individuals. To benchmark the recursion itself, we also report an oracle tail-regression estimator that plugs in the exact continuation regressions from the discrete-state recursion. The working full-regression and tail-regression estimators both use simple least-squares outcome models, so the comparison isolates the effect of the recursive representation rather than relying on highly tuned prediction machinery.
 
 \noindent\textit{Performance summaries.}
-The main summaries are bias, Monte Carlo standard deviation, root mean squared error, average estimated standard error, and confidence interval coverage. We also report relative efficiency against the direct score estimator. The results in Table~\ref{tab:sim-estimators} show that all four estimators were essentially unbiased, but their precisions differed sharply. The cross-fitted recursive estimator nearly matched the oracle benchmark while retaining feasible nuisance estimation and valid out-of-fold standard errors.
+The main summaries are bias, Monte Carlo standard deviation, root mean squared error, average estimated standard error, and confidence interval coverage. We also report relative efficiency against the direct score estimator and the ratio of Monte Carlo variance to the exact semiparametric efficiency bound from Theorem~\ref{thm:efficiency}; a ratio near one indicates performance near the efficiency benchmark. The results in Table~\ref{tab:sim-estimators} show that the estimators were essentially unbiased, but their precisions differed sharply. The cross-fitted recursive estimator nearly matched the oracle benchmark while retaining feasible nuisance estimation and valid out-of-fold standard errors. In this design, the tail regressions are strong enough that the oracle and feasible tail estimators are already close to the efficiency bound, leaving little residual variation for the second-stage control variates to learn. In more nonlinear settings or with weaker tail regressions, the control-variate refinement provides a principled route to use the remaining centered-score structure.
 
 \begin{table}[t]
 \centering
