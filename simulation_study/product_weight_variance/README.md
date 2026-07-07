@@ -3,7 +3,7 @@
 This folder documents the standalone PR4 simulation script:
 
 ```bash
-python3 simulation_study/simulate_product_weight_variance.py \
+uv run python simulation_study/simulate_product_weight_variance.py \
   --horizons 5,10,25,50,100 \
   --n 300 \
   --r 1000 \

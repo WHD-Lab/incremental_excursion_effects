@@ -7,7 +7,10 @@ from pathlib import Path
 
 import numpy as np
 
-from section72_73_common import write_csv, write_run_manifest
+if __package__:
+    from .section72_73_common import write_csv, write_run_manifest
+else:
+    from section72_73_common import write_csv, write_run_manifest
 
 
 @dataclass(frozen=True)
@@ -627,7 +630,7 @@ def main() -> None:
     write_horizon_table(horizon_tex, horizon_rows)
 
     command = (
-        "python3 simulation_study/simulate_appendix_utilities_tilts.py "
+        "uv run python simulation_study/simulate_appendix_utilities_tilts.py "
         f"--fd-epsilon {args.fd_epsilon} --value-epsilon {args.value_epsilon} "
         f"--out {args.out}"
     )

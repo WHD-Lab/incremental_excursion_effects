@@ -30,20 +30,24 @@ was closed so the manuscript can proceed through this ordered sequence.
   terminal endpoint $D_{T+1}$ and a burden-adjusted distal utility to the
   appendix finite-state checks, without changing the main estimator simulation
   design.
-- Referee-response PR9 is current on
+- Referee-response PR9 is open as PR #19 on
   `codex/referee-pr9-lowsalt-application`. It adds a focused LowSalt4Life 2
   application section, private-data-ready code for `engage_distal.csv`, and
   aggregate manuscript/appendix tables from the user's private run. The raw
   LowSalt4Life data and participant-level derivative contributions are not
   committed.
+- Referee-response PR10 is current on
+  `codex/referee-pr10-final-cleanup`, stacked on PR9 until PR9 is merged. It
+  covers final submission-facing copyedit, metadata cleanup, captions, and
+  code/data availability details.
 
 ## Simulation artifacts
 
-- Section 6.1: long-run average utility, treatment carryover, generated figure,
+- Section 7.1: long-run average utility, treatment carryover, generated figure,
   table, captions, and manifest.
-- Sections 6.2--6.3: 1000-replicate cross-fitted estimator studies with
+- Sections 7.2--7.3: 1000-replicate cross-fitted estimator studies with
   generated tables, captions, and manifests.
-- Section 6.4: 200 replicates at each of `n=300,100,50`, five trust-region
+- Section 7.4: 1000 replicates at each of `n=300,100,50`, five trust-region
   radii, feasible five-fold and oracle-tail gradients, exact chi-square cutoff,
   deterministic pessimistic optimizer, full-radius generated table/caption, and
   one combined manifest.
@@ -56,5 +60,5 @@ was closed so the manuscript can proceed through this ordered sequence.
 ## Remaining ordered work
 
 - Referee-response PRs 1--10 are tracked in
-  `project_status/REFEREE_RESPONSE_PLAN.md`; PR9 is current. The remaining PR9
-  work is review/push/merge of the focused LowSalt4Life application, then PR10.
+  `project_status/REFEREE_RESPONSE_PLAN.md`. PR10 is current. After PR10, the
+  user plans a full manuscript review and edits before adding any further PRs.

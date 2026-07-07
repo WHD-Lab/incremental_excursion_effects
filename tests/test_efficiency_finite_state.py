@@ -1,10 +1,3 @@
-#!/usr/bin/env python3
-"""Exact finite-state checks for the longitudinal canonical gradient.
-
-The calculations use fractions, so every assertion is exact rather than a
-Monte Carlo approximation.
-"""
-
 from fractions import Fraction as F
 from itertools import product
 
@@ -35,8 +28,6 @@ def canonical_gradient(rows):
         return outcome * ((a1 - HALF) + (a2 - HALF))
 
     theta = expectation(rows, raw_score)
-    # There are no baseline covariates or time-1-to-time-2 covariates:
-    # H1 is empty, H2=(A1), and H3=(A1,A2,U).
     mu1 = theta
     mu2 = conditional_mean(rows, raw_score, lambda s: (s[0],))
     nu1 = conditional_mean(rows, raw_score, lambda s: (s[0],))
@@ -56,7 +47,7 @@ def canonical_gradient(rows):
     return theta, gradient
 
 
-def deterministic_counterexample():
+def deterministic_case():
     rows = [((a1, a2, a1 * a2), QUARTER) for a1, a2 in product((0, 1), repeat=2)]
     theta, corrected = canonical_gradient(rows)
 
@@ -68,22 +59,21 @@ def deterministic_counterexample():
         coordinate_2 = (a2 - HALF) * (outcome - m2) + QUARTER * a1
         return coordinate_1 + coordinate_2 - theta
 
-    old_inner_product = expectation(
-        rows, lambda state: old_candidate(state) * (state[1] - HALF)
-    )
-    corrected_inner_products = [
-        expectation(rows, lambda state, j=j: corrected(state) * (state[j] - HALF))
-        for j in (0, 1)
-    ]
+    return {
+        "rows": rows,
+        "theta": theta,
+        "old_inner_product": expectation(
+            rows, lambda state: old_candidate(state) * (state[1] - HALF)
+        ),
+        "corrected_values": [corrected(state) for state, _ in rows],
+        "corrected_inner_products": [
+            expectation(rows, lambda state, j=j: corrected(state) * (state[j] - HALF))
+            for j in (0, 1)
+        ],
+    }
 
-    assert theta == F(1, 4)
-    assert old_inner_product == F(1, 16)
-    assert all(corrected(state) == 0 for state, _ in rows)
-    assert corrected_inner_products == [F(0), F(0)]
-    return theta, old_inner_product, corrected_inner_products
 
-
-def interior_bernoulli_check():
+def interior_bernoulli_case():
     rows = []
     for a1, a2 in product((0, 1), repeat=2):
         outcome_mean = F(1, 5) + F(2, 5) * a1 * a2
@@ -100,39 +90,49 @@ def interior_bernoulli_check():
         coordinate_2 = (a2 - HALF) * (outcome - m2) + QUARTER * F(2, 5) * a1
         return coordinate_1 + coordinate_2 - theta
 
-    old_inner_product = expectation(
-        rows, lambda state: old_candidate(state) * (state[1] - HALF)
-    )
-    corrected_inner_products = [
-        expectation(rows, lambda state, j=j: corrected(state) * (state[j] - HALF))
-        for j in (0, 1)
-    ]
-
     def closed_form(state):
         a1, a2, outcome = state
         outcome_mean = F(1, 5) + F(2, 5) * a1 * a2
         return (outcome - outcome_mean) * ((a1 - HALF) + (a2 - HALF))
 
-    assert theta == F(1, 10)
-    assert old_inner_product == F(1, 40)
-    assert all(corrected(state) == closed_form(state) for state, _ in rows)
-    assert corrected_inner_products == [F(0), F(0)]
-    return theta, old_inner_product, corrected_inner_products
+    return {
+        "rows": rows,
+        "theta": theta,
+        "old_inner_product": expectation(
+            rows, lambda state: old_candidate(state) * (state[1] - HALF)
+        ),
+        "corrected_values": [corrected(state) for state, _ in rows],
+        "closed_form_values": [closed_form(state) for state, _ in rows],
+        "corrected_inner_products": [
+            expectation(rows, lambda state, j=j: corrected(state) * (state[j] - HALF))
+            for j in (0, 1)
+        ],
+    }
 
 
-if __name__ == "__main__":
-    deterministic = deterministic_counterexample()
-    interior = interior_bernoulli_check()
-    print(
-        "deterministic:",
-        f"theta={deterministic[0]},",
-        f"old <D,Z2>={deterministic[1]},",
-        f"new <D,(Z1,Z2)>={deterministic[2]}",
-    )
-    print(
-        "interior Bernoulli:",
-        f"theta={interior[0]},",
-        f"old <D,Z2>={interior[1]},",
-        f"new <D,(Z1,Z2)>={interior[2]}",
-    )
-    print("all exact finite-state efficiency checks passed")
+def test_deterministic_counterexample_exposes_old_candidate_bias():
+    case = deterministic_case()
+
+    assert case["theta"] == F(1, 4)
+    assert case["old_inner_product"] == F(1, 16)
+
+
+def test_deterministic_corrected_gradient_is_zero_and_orthogonal():
+    case = deterministic_case()
+
+    assert case["corrected_values"] == [F(0), F(0), F(0), F(0)]
+    assert case["corrected_inner_products"] == [F(0), F(0)]
+
+
+def test_interior_bernoulli_counterexample_exposes_old_candidate_bias():
+    case = interior_bernoulli_case()
+
+    assert case["theta"] == F(1, 10)
+    assert case["old_inner_product"] == F(1, 40)
+
+
+def test_interior_bernoulli_corrected_gradient_matches_closed_form():
+    case = interior_bernoulli_case()
+
+    assert case["corrected_values"] == case["closed_form_values"]
+    assert case["corrected_inner_products"] == [F(0), F(0)]

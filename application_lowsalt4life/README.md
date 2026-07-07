@@ -1,4 +1,4 @@
-# LowSalt4Life application analysis template
+# LowSalt4Life application analysis scaffold
 
 This directory contains the reproducible analysis scaffold for the
 LowSalt4Life 2 application section in `main_biometrika.tex`. It is designed to
@@ -6,7 +6,18 @@ be run by an analyst with access to the private merged decision-point dataset
 `engage_distal.csv`. The repository intentionally does not contain real
 LowSalt4Life data.
 
+The small CSV in `data/synthetic/engage_distal_synthetic.csv` is artificial and
+exists only as a test fixture and executable documentation of the data contract.
+It spans all reported study phases, both expected message contexts, two
+optimized-arm participants, and one invalid-probability row used to exercise
+the positivity handling path.
+
 ## Data contract
+
+The analysis module is `application_lowsalt4life.analysis`. Its main interface
+is `prepare_analysis_frame(...)` or `prepare_data(...)` followed by
+`make_all_estimates(...)`; tests use that seam directly. The
+`analyze_engage_distal.py` script is the CLI and artifact-writing adapter.
 
 The analysis expects one row per eligible decision point, where a decision point
 is a detected grocery-store or restaurant context. Distal outcomes are copied to
@@ -84,7 +95,7 @@ current starting decision-point value of `message_type`.
 Run the script from the repository root and point `--input` at the private CSV:
 
 ```bash
-python3 application_lowsalt4life/analyze_engage_distal.py \
+uv run python application_lowsalt4life/analyze_engage_distal.py \
   --input /absolute/path/to/engage_distal.csv \
   --out application_lowsalt4life/output \
   --n-bootstrap 1000 \
@@ -97,6 +108,16 @@ By default, rows with `prob_sent` not strictly between 0 and 1 are dropped and
 the number dropped is recorded in `lowsalt4life_run_manifest.json`, because a
 log-odds tilt requires local positivity. To stop instead, add
 `--invalid-prob-action error`.
+
+For a private-data-free smoke run, use the synthetic fixture:
+
+```bash
+uv run python application_lowsalt4life/analyze_engage_distal.py \
+  --input application_lowsalt4life/data/synthetic/engage_distal_synthetic.csv \
+  --out application_lowsalt4life/output/synthetic_check \
+  --n-bootstrap 5 \
+  --seed 20260706
+```
 
 ## Output tables
 
