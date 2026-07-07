@@ -1142,7 +1142,7 @@ When the update is recommended, the revised stochastic policy is
 \]
 possibly with prespecified clipping to preserve exploration and operational safety.
 
-\begin{lemma}[A conservative curvature bound]
+\begin{lemma}[A conservative global curvature bound]
 \label{lem:policy-curvature}
 Let $K_t=T-t+1$. Suppose $|U_t|\le B_t$ almost surely and Assumption~\ref{ass:regularity} holds with eligible-time positivity constant $\delta$. Then $V_t$ is twice differentiable and, for every $\eta$ and $v\in\mathbb{R}^d$,
 \[
@@ -1160,6 +1160,8 @@ V_t(\eta)-V_t(0)
 \eta^\top\Gamma_t-\frac{L_t}{2}\eta^\top M_t\eta .
 \]
 \end{lemma}
+
+The constant in Lemma~\ref{lem:policy-curvature} is a worst-case global bound. Because it contains the factor $\delta^{-K_t}$, it can be far too conservative to certify useful finite policy-value changes over long horizons. We therefore use the pessimistic rule primarily as a high-confidence device for \emph{linearized} local improvement. The finite-value statement in Theorem~\ref{thm:pessimistic-policy} is best read as a sensitivity result: if a scientifically credible local curvature bound is available on the chosen trust region, it can be combined with the linearized lower confidence bound to certify finite-value improvement.
 
 \begin{theorem}[High-confidence local policy improvement]
 \label{thm:pessimistic-policy}
@@ -1209,7 +1211,7 @@ V_t(\widehat\eta_{t,c}^{\mathrm{pess}})\le V_t(0)
 \]
 \end{theorem}
 
-Lemma~\ref{lem:policy-curvature} gives one primitive, conservative choice of $L$ when utilities are bounded. In implementation one may use the empirical version
+When a usable local bound $L$ is available, one may use the empirical version
 \[
 \operatorname{LCB}_{t,\mathrm{val}}(\eta)
 :=
@@ -1371,7 +1373,7 @@ The primary summaries are the probability of recommending an update, the probabi
 \resizebox{\columnwidth}{!}{\input{simulation_study/output/section74_final/section74_summary.tex}}
 \end{table}
 
-These results show the intended tradeoff. The plug-in rule can be effective when the gradient is estimated precisely enough, but it is optimistic because it treats the estimated direction as if it were known. The pessimistic rule does not seek to maximize average movement; it screens out updates whose local linearized improvement is not well supported by the confidence ellipsoid. Thus the relevant comparison is not whether the pessimistic rule always has the largest finite value gain, but whether it reduces unsupported policy changes. In the non-null scenario at $c=0.01$, the plug-in bad-recommendation rate was $0.104$, $0.255$, and $0.313$ for $n=300$, $100$, and $50$, whereas the pessimistic rule reduced these rates to $0.003$, $0.016$, and $0.023$. The null-gradient scenario is a direct stress test: any nonzero update is driven by estimation noise. There the plug-in rule made a bad recommendation in every replicate, while the pessimistic bad-recommendation rates were $0.049$, $0.066$, and $0.084$. Because the same directional evidence is scaled across the prespecified radii, the recommendation rate is stable across $c$, while the finite gains and probability shifts increase with the policy-change budget.
+These results show the intended tradeoff. The plug-in rule can be effective when the gradient is estimated precisely enough, but it is optimistic because it treats the estimated direction as if it were known. The pessimistic rule does not seek to maximize average movement; it screens out updates whose local linearized improvement is not well supported by the confidence ellipsoid. Thus the relevant comparison is not whether the pessimistic rule always has the largest finite value gain, but whether it reduces unsupported policy changes. In the non-null scenario at $c=0.01$, the plug-in bad-recommendation rate was $0.104$, $0.255$, and $0.313$ for $n=300$, $100$, and $50$, whereas the pessimistic rule reduced these rates to $0.003$, $0.016$, and $0.023$. The null-gradient scenario is a direct stress test of abstention: because $\Gamma_t=0$, any nonzero update has true linearized improvement equal to zero and is counted as a bad recommendation by this theorem-aligned metric. The plug-in rule recommends a nonzero update in every replicate, while the pessimistic bad-recommendation rates were $0.049$, $0.066$, and $0.084$. The corresponding finite value gains in the null scenario are essentially zero, as expected from the construction; the point of the null design is false recommendation control, not demonstration of finite-value harm. The small-sample null rates above $0.05$ track the undercoverage of the $\chi^2_5$ ellipsoid at $n=100$ and $n=50$. Because the same directional evidence is scaled across the prespecified radii, the recommendation rate is stable across $c$, while the finite gains and probability shifts increase with the policy-change budget.
 
 \section{Application: LowSalt4Life 2}
 \label{sec:lowsalt-application}
