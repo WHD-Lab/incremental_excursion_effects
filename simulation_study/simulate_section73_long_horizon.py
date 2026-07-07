@@ -6,15 +6,26 @@ from pathlib import Path
 
 import numpy as np
 
-from section72_73_common import (
-    clip_prob,
-    expit,
-    fit_ols,
-    make_fold_ids,
-    se_from_contrib,
-    write_csv,
-    write_run_manifest,
-)
+if __package__:
+    from .section72_73_common import (
+        clip_prob,
+        expit,
+        fit_ols,
+        make_fold_ids,
+        se_from_contrib,
+        write_csv,
+        write_run_manifest,
+    )
+else:
+    from section72_73_common import (
+        clip_prob,
+        expit,
+        fit_ols,
+        make_fold_ids,
+        se_from_contrib,
+        write_csv,
+        write_run_manifest,
+    )
 
 
 @dataclass(frozen=True)
@@ -619,7 +630,7 @@ def main() -> None:
         folds=args.folds,
     )
     command = (
-        "python3 simulation_study/simulate_section73_long_horizon.py "
+        "uv run python simulation_study/simulate_section73_long_horizon.py "
         f"--r {args.r} --n {args.n} --folds {args.folds} --seed {args.seed} "
         f"--out {args.out}"
     )

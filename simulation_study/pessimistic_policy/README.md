@@ -1,6 +1,10 @@
 # Pessimistic Policy-Improvement Simulations
 
-This subfolder records the intended structure for the Section 6.4 simulations on pessimistic natural-gradient policy improvement. The goal is to keep the LCB method as a reusable layer while reporting two operating-characteristic scenarios: a non-null baseline policy-gradient scenario and an exact null-gradient stress test.
+This subfolder records the intended structure for the Section 7.4 simulations
+on pessimistic natural-gradient policy improvement. The goal is to keep the LCB
+method as a reusable layer while reporting two operating-characteristic
+scenarios: a non-null baseline policy-gradient scenario and an exact
+null-gradient stress test.
 
 ## Manuscript Link
 
@@ -8,7 +12,7 @@ The math lives in `main_biometrika.tex`:
 
 - Section 4.3 defines the linear log-odds policy class, the gradient `Gamma_t`, the local metric `M_t`, and the trust region `eta' M_t eta <= c`.
 - Section 5.4 defines `Gamma_hat`, `M_hat`, `Sigma_hat`, the plug-in natural-gradient update, the pessimistic LCB, the deterministic optimizer, and the recommendation rule.
-- Section 6.4 describes the simulation operating characteristics.
+- Section 7.4 describes the simulation operating characteristics.
 - The proof of Theorem 5.5 gives the vector asymptotics, LCB derivation, and high-confidence local improvement argument.
 
 ## Shared LCB Layer
@@ -23,15 +27,18 @@ estimate_gradient(data, folds, cfg) -> Gamma_hat, Sigma_hat
 estimate_metric(data, cfg) -> M_hat
 exact_gradient_metric(exact, cfg) -> Gamma_true, M_true
 trust_region_update(Gamma, M, c) -> eta
-lcb(eta, Gamma_hat, Sigma_hat, n, alpha) -> float
-pessimistic_update(Gamma_hat, M_hat, Sigma_hat, n, alpha, c, optimizer_tol) -> eta, lcb
+lcb_linear(eta, Gamma_hat, Sigma_hat, n, chi_sq) -> float
+pessimistic_update(Gamma_hat, M_hat, Sigma_hat, n, chi_sq, c, optimizer_tol) -> eta, lcb
 value_under_eta(eta, exact, cfg) -> float
 probability_shift_stats(eta, data, cfg) -> dict
 summarize_policy_replicates(records) -> rows
 ```
 
-The baseline implementation is in
-`simulation_study/simulate_section74_pessimistic_policy_improvement.py`. Its
+The reusable policy-geometry layer is in `simulation_study/section74_policy.py`.
+Exact value evaluation, gradient pseudo-outcomes, and probability-shift
+summaries live in `simulation_study/section74_evaluation.py`. The Monte Carlo
+experiment and artifact adapter remain in
+`simulation_study/simulate_section74_pessimistic_policy_improvement.py`. The
 primary gradient estimate uses the complete continuation-regression recursion
 with individual-level cross-fitting; the oracle-tail estimate is retained only
 as a benchmark.
@@ -115,9 +122,9 @@ Primary questions:
 - Is the pessimistic bad-recommendation rate far below the plug-in rate?
 - Is the pessimistic rate consistent with the confidence-ellipsoid coverage, up to finite-sample nuisance-estimation error?
 
-### Deferred: Section 6.3 richer DGP
+### Deferred: Section 7.3 richer DGP
 
-Reuse the same LCB layer, but use the Section 6.3 state process and treatment assignment. This tests the method when the policy-feature class may omit scientifically meaningful moderators.
+Reuse the same LCB layer, but use the Section 7.3 state process and treatment assignment. This tests the method when the policy-feature class may omit scientifically meaningful moderators.
 
 Primary questions:
 

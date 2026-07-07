@@ -1,0 +1,14 @@
+pid,rand_id,age,gender,days_in_study,date_created,message_type,sent_value,app_open_value,prob_sent,treatment,baseline_sbp,last_sbp
+P100,1001,45,F,10,2026-01-10,userArrivedAtGroceryStore,1,1,0.40,App + Optimized JITAI,142,134
+P100,1002,45,F,20,2026-01-20,userArrivedAtRestaurant,0,0,0.45,App + Optimized JITAI,142,134
+P100,1003,45,F,70,2026-03-11,userArrivedAtGroceryStore,1,1,0.55,App + Optimized JITAI,142,134
+P100,1004,45,F,90,2026-03-31,userArrivedAtRestaurant,1,1,0.60,App + Optimized JITAI,142,134
+P100,1005,45,F,130,2026-05-10,userArrivedAtGroceryStore,0,0,0.85,App + Optimized JITAI,142,134
+P100,1006,45,F,150,2026-05-30,userArrivedAtRestaurant,1,1,0.90,App + Optimized JITAI,142,134
+P101,2001,52,M,10,2026-01-10,userArrivedAtGroceryStore,0,0,0.70,App + Optimized JITAI,136,130
+P101,2002,52,M,20,2026-01-20,userArrivedAtRestaurant,1,1,0.65,App + Optimized JITAI,136,130
+P101,2003,52,M,70,2026-03-11,userArrivedAtGroceryStore,0,0,0.60,App + Optimized JITAI,136,130
+P101,2004,52,M,90,2026-03-31,userArrivedAtRestaurant,1,1,0.55,App + Optimized JITAI,136,130
+P101,2005,52,M,130,2026-05-10,userArrivedAtGroceryStore,1,1,0.55,App + Optimized JITAI,136,130
+P101,2006,52,M,150,2026-05-30,userArrivedAtRestaurant,0,0,0.60,App + Optimized JITAI,136,130
+P102,3001,49,F,15,2026-01-15,userArrivedAtGroceryStore,1,1,1.00,App + Optimized JITAI,140,135

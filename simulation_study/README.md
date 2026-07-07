@@ -12,6 +12,12 @@ This folder holds the paper-facing simulation code for Sections 7.2, 7.3, and 7.
   Signed-direction simulation for Section 7.3 with three binary state variables and two state-dependent directional targets.
 - `simulate_section74_pessimistic_policy_improvement.py`
   Pessimistic natural-gradient policy-improvement simulation for Section 7.4.
+- `section74_policy.py`
+  Policy features, finite log-odds tilts, chi-square cutoffs, trust-region
+  updates, and deterministic pessimistic update math used by Section 7.4.
+- `section74_evaluation.py`
+  Exact value/gradient recursion, gradient pseudo-outcomes, empirical policy
+  metric, and treatment-probability shift summaries used by Section 7.4.
 - `simulate_appendix_utilities_tilts.py`
   Exact finite-state appendix calculations for long-run utilities, representative
   max-normalized directions, finite tilts, and derivative finite-difference
@@ -36,11 +42,11 @@ This folder holds the paper-facing simulation code for Sections 7.2, 7.3, and 7.
 From the project root:
 
 ```bash
-python3 simulation_study/simulate_section72_estimators.py --r 1000 --n 300 --folds 5 --seed 20260511 --out simulation_study/output/section72_final
-python3 simulation_study/simulate_section73_long_horizon.py --r 1000 --n 300 --folds 5 --seed 20260511 --out simulation_study/output/section73_final
-python3 simulation_study/simulate_section74_pessimistic_policy_improvement.py --r 1000 --n-grid 300,100,50 --folds 5 --scenarios nonnull,null --seed 20260601 --c-grid 0.002,0.005,0.01,0.02,0.05 --main-c 0.01 --out simulation_study/output/section74_final --optimizer-tol 1e-10
-python3 simulation_study/simulate_appendix_utilities_tilts.py --out simulation_study/output/appendix_tilts
-python3 simulation_study/simulate_product_weight_variance.py --horizons 5,10,25,50,100 --r 1000 --n 300 --folds 5 --seed 20260702 --out simulation_study/output/product_weight_variance
+uv run python simulation_study/simulate_section72_estimators.py --r 1000 --n 300 --folds 5 --seed 20260511 --out simulation_study/output/section72_final
+uv run python simulation_study/simulate_section73_long_horizon.py --r 1000 --n 300 --folds 5 --seed 20260511 --out simulation_study/output/section73_final
+uv run python simulation_study/simulate_section74_pessimistic_policy_improvement.py --r 1000 --n-grid 300,100,50 --folds 5 --scenarios nonnull,null --seed 20260601 --c-grid 0.002,0.005,0.01,0.02,0.05 --main-c 0.01 --out simulation_study/output/section74_final --optimizer-tol 1e-10
+uv run python simulation_study/simulate_appendix_utilities_tilts.py --out simulation_study/output/appendix_tilts
+uv run python simulation_study/simulate_product_weight_variance.py --horizons 5,10,25,50,100 --r 1000 --n 300 --folds 5 --seed 20260702 --out simulation_study/output/product_weight_variance
 ```
 
 All scripts write CSV outputs into subfolders under `simulation_study/output/`.

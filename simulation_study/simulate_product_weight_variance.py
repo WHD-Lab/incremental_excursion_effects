@@ -33,7 +33,7 @@ changing the target E_q(U_L).
 
 Run from the repository root, for example:
 
-    python3 simulation_study/simulate_product_weight_variance.py \
+    uv run python simulation_study/simulate_product_weight_variance.py \
         --horizons 5,10,25,50,100 \
         --n 300 \
         --r 1000 \
@@ -57,20 +57,38 @@ from pathlib import Path
 
 import numpy as np
 
-from section72_73_common import (
-    SimConfig,
-    baseline_config,
-    crossfit_tail_predictions,
-    exact_recursions,
-    next_burden,
-    next_state_prob_scalar,
-    reward_prob,
-    simulate_dataset,
-    state_indexer,
-    tail_utilities,
-    treatment_prob,
-    utility_weights,
-)
+if __package__:
+    from .section72_73_common import (
+        SimConfig,
+        baseline_config,
+        crossfit_tail_predictions,
+        exact_recursions,
+        make_fold_ids,
+        next_burden,
+        next_state_prob_scalar,
+        reward_prob,
+        simulate_dataset,
+        state_indexer,
+        tail_utilities,
+        treatment_prob,
+        utility_weights,
+    )
+else:
+    from section72_73_common import (
+        SimConfig,
+        baseline_config,
+        crossfit_tail_predictions,
+        exact_recursions,
+        make_fold_ids,
+        next_burden,
+        next_state_prob_scalar,
+        reward_prob,
+        simulate_dataset,
+        state_indexer,
+        tail_utilities,
+        treatment_prob,
+        utility_weights,
+    )
 
 
 def parse_int_grid(raw: str) -> list[int]:
@@ -114,16 +132,6 @@ def effective_sample_size(weights: np.ndarray) -> float:
     if denom == 0.0:
         return 0.0
     return float(np.sum(weights) ** 2 / denom)
-
-
-def make_fold_ids(n: int, folds: int, rng: np.random.Generator) -> np.ndarray:
-    """Create individual-level cross-fitting folds."""
-    if folds < 2:
-        raise ValueError("folds must be at least 2.")
-    if n < folds:
-        raise ValueError("n must be at least as large as folds.")
-    fold_ids = np.arange(n) % folds
-    return fold_ids[rng.permutation(n)]
 
 
 def exact_boundary_policy_value(cfg: SimConfig, q_high: float, q_low: float) -> float:

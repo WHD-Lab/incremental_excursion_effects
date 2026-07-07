@@ -43,7 +43,7 @@ def baseline_config() -> SimConfig:
 
 
 def null_gradient_config() -> SimConfig:
-    """Section 6.4 null design with no action effect on future utility."""
+    """Section 7.4 null design with no action effect on future utility."""
     return SimConfig(
         name="section74_null_gradient",
         horizon=100,

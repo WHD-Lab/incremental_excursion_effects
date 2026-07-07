@@ -3,13 +3,22 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from section72_73_common import (
-    baseline_config,
-    run_mc,
-    summarise_replicates,
-    write_csv,
-    write_run_manifest,
-)
+if __package__:
+    from .section72_73_common import (
+        baseline_config,
+        run_mc,
+        summarise_replicates,
+        write_csv,
+        write_run_manifest,
+    )
+else:
+    from section72_73_common import (
+        baseline_config,
+        run_mc,
+        summarise_replicates,
+        write_csv,
+        write_run_manifest,
+    )
 
 
 def parse_args() -> argparse.Namespace:
@@ -117,7 +126,7 @@ def main() -> None:
         folds=args.folds,
     )
     command = (
-        "python3 simulation_study/simulate_section72_estimators.py "
+        "uv run python simulation_study/simulate_section72_estimators.py "
         f"--r {args.r} --n {args.n} --folds {args.folds} --seed {args.seed} "
         f"--out {args.out}"
     )

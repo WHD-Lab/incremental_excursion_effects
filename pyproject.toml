@@ -1,0 +1,20 @@
+[project]
+name = "incremental-excursion-effects"
+version = "0.1.0"
+description = "Simulation and manuscript support for incremental excursion effects."
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+addopts = ["-ra"]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+pythonpath = ["."]
