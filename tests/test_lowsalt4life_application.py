@@ -5,8 +5,10 @@ import pandas as pd
 import pytest
 
 from application_lowsalt4life.analysis import (
-    FOCUS_TREATMENT,
+    DIRECTION_ORDER,
+    EXPLORATORY_TREATMENT,
     MESSAGE_TYPE_GROCERY,
+    PRIMARY_TREATMENT,
     make_all_estimates,
     prepare_analysis_frame,
     prepare_data,
@@ -27,41 +29,55 @@ def test_synthetic_lowsalt4life_dataset_prepares_analysis_frame():
 
     df = prepare_analysis_frame(
         raw,
-        last_month_days=30.0,
-        learned_threshold=0.8,
+        policy_reference_probability=0.8,
+        policy_smoothing_width=0.05,
         invalid_prob_action="drop",
     )
 
-    assert len(df) == 12
+    assert len(df) == 24
     assert df.attrs["n_dropped_invalid_prob_rows"] == 1
     assert df["phase"].value_counts().to_dict() == {
-        "month_0_2": 4,
-        "month_3_4": 4,
-        "month_5_6": 4,
+        "month_0_2": 8,
+        "month_3_4": 8,
+        "month_5_6": 8,
     }
-    assert df.groupby("pid")["_learned_policy_sign"].first().to_dict() == {
-        "P100": 1.0,
-        "P101": -1.0,
+    assert set(DIRECTION_ORDER) == {
+        "dosage",
+        "current_policy",
+        "context_reallocation",
+        "prior_engagement",
     }
-    assert df.loc[df["days_in_study"] >= 120, "g_learned_policy"].eq(0.0).all()
 
     first = df[(df["pid"] == "P100") & (df["days_in_study"] == 10)].iloc[0]
     assert first["utility_longrun_app_open"] == pytest.approx(4.0 / 6.0)
     assert first["score_dosage"] == pytest.approx(0.25)
+    assert first["g_current_policy"] == pytest.approx(-1.0)
+    assert first["g_context_reallocation"] == pytest.approx(1.0)
+    assert first["g_prior_engagement"] == pytest.approx(0.0)
+
+    second = df[(df["pid"] == "P100") & (df["days_in_study"] == 20)].iloc[0]
+    assert second["g_context_reallocation"] == pytest.approx(-1.0)
+    assert second["g_prior_engagement"] == pytest.approx(1.0)
+
+    primary = df[df["treatment"] == PRIMARY_TREATMENT]
+    assert primary["g_current_policy"].eq(0.0).all()
 
 
 def test_synthetic_lowsalt4life_dataset_produces_expected_estimate_table_shape():
     df = prepare_data(
         FIXTURE,
-        last_month_days=30.0,
-        learned_threshold=0.8,
+        policy_reference_probability=0.8,
+        policy_smoothing_width=0.05,
         invalid_prob_action="drop",
     )
 
     estimates = make_all_estimates(df, n_bootstrap=5, seed=20260706)
 
-    assert len(estimates) == 36
-    assert estimates["treatment"].unique().tolist() == [FOCUS_TREATMENT]
+    assert len(estimates) == 144
+    assert estimates["treatment"].unique().tolist() == [
+        PRIMARY_TREATMENT,
+        EXPLORATORY_TREATMENT,
+    ]
     assert set(estimates["message_type"]) == {
         "All",
         MESSAGE_TYPE_GROCERY,
@@ -73,10 +89,11 @@ def test_synthetic_lowsalt4life_dataset_produces_expected_estimate_table_shape()
         & (estimates["message_type"] == "All")
         & (estimates["utility"] == "longrun_app_open")
         & (estimates["direction"] == "dosage")
+        & (estimates["treatment"] == PRIMARY_TREATMENT)
     ].iloc[0]
     assert main["n_decision_points"] == 4
     assert main["n_participants"] == 2
-    assert main["mean_prob_sent"] == pytest.approx(0.55)
+    assert main["mean_prob_sent"] == pytest.approx(0.8)
     assert np.isfinite(main["estimate"])
 
 
@@ -86,7 +103,19 @@ def test_lowsalt4life_rejects_unknown_invalid_probability_action():
     with pytest.raises(ValueError, match="invalid_prob_action"):
         prepare_analysis_frame(
             raw,
-            last_month_days=30.0,
-            learned_threshold=0.8,
+            policy_reference_probability=0.8,
+            policy_smoothing_width=0.05,
             invalid_prob_action="keep",
+        )
+
+
+def test_lowsalt4life_rejects_nonpositive_policy_smoothing_width():
+    raw = pd.read_csv(FIXTURE, parse_dates=["date_created"])
+
+    with pytest.raises(ValueError, match="policy_smoothing_width"):
+        prepare_analysis_frame(
+            raw,
+            policy_reference_probability=0.8,
+            policy_smoothing_width=0.0,
+            invalid_prob_action="drop",
         )

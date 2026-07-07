@@ -7,7 +7,7 @@ estimates. It intentionally does not write manuscript artifacts; the CLI
 adapter in ``analyze_engage_distal.py`` handles output files.
 
 The estimator is the direct score estimator for the future-path incremental
-excursion effect. For a starting decision point t and direction g, the
+excursion effect. For a starting decision point t and adapted direction g, the
 contribution is
 
     U_t * sum_{u >= t} g_u(H_u) {A_u - p_u},
@@ -46,7 +46,10 @@ REQUIRED_COLUMNS = {
 
 MESSAGE_TYPE_GROCERY = "userArrivedAtGroceryStore"
 MESSAGE_TYPE_RESTAURANT = "userArrivedAtRestaurant"
-FOCUS_TREATMENT = "App + Optimized JITAI"
+PRIMARY_TREATMENT = "App + JITAI"
+EXPLORATORY_TREATMENT = "App + Optimized JITAI"
+FOCUS_TREATMENT = PRIMARY_TREATMENT
+TREATMENT_ORDER = [PRIMARY_TREATMENT, EXPLORATORY_TREATMENT]
 
 
 @dataclass(frozen=True)
@@ -78,8 +81,12 @@ UTILITY_SPECS = [
 
 DIRECTION_LABELS = {
     "dosage": "Dosage tilt",
-    "learned_policy": "Toward learned policy",
+    "current_policy": "Amplify logged policy",
+    "context_reallocation": "Grocery vs restaurant",
+    "prior_engagement": "Prior engagement",
 }
+
+DIRECTION_ORDER = list(DIRECTION_LABELS)
 
 
 PHASE_LABELS = {
@@ -169,24 +176,46 @@ def add_phase(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def add_learned_policy_direction(
-    df: pd.DataFrame, last_month_days: float, threshold: float
+def add_direction_columns(
+    df: pd.DataFrame,
+    policy_reference_probability: float,
+    policy_smoothing_width: float,
 ) -> pd.DataFrame:
-    df = df.copy()
-    max_day = df.groupby("pid")["days_in_study"].transform("max")
-    in_final_window = df["days_in_study"] >= (max_day - last_month_days)
-    final_mean = df.loc[in_final_window].groupby("pid")["prob_sent"].mean()
-    raw_sign = final_mean.sub(threshold)
-    sign = raw_sign.apply(lambda x: 1.0 if x > 0 else (-1.0 if x < 0 else 0.0))
-    df["_learned_policy_sign"] = df["pid"].map(sign).fillna(0.0)
-    df["_before_final_window"] = (~in_final_window).astype(float)
-    df["g_learned_policy"] = df["_learned_policy_sign"] * df["_before_final_window"]
-    return df
+    """Add prespecified direction functions that are adapted to each row.
 
+    The logged probability, message context, and prior engagement are all
+    available before treatment assignment at the current decision point. The
+    prior-engagement direction intentionally uses the previous eligible
+    decision point's engagement outcome, not the current post-treatment value.
+    """
+    if not 0 < policy_reference_probability < 1:
+        raise ValueError("policy_reference_probability must be strictly between 0 and 1.")
+    if policy_smoothing_width <= 0:
+        raise ValueError("policy_smoothing_width must be positive.")
 
-def add_direction_columns(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
     df["g_dosage"] = 1.0
+    df["g_current_policy"] = np.clip(
+        (df["prob_sent"] - policy_reference_probability) / policy_smoothing_width,
+        -1.0,
+        1.0,
+    )
+    df["g_context_reallocation"] = np.select(
+        [
+            df["message_type"].eq(MESSAGE_TYPE_GROCERY),
+            df["message_type"].eq(MESSAGE_TYPE_RESTAURANT),
+        ],
+        [1.0, -1.0],
+        default=0.0,
+    )
+
+    prior_open = df.groupby("pid", sort=False)["app_open_value"].shift(1)
+    df["_prior_app_open_value"] = prior_open
+    df["g_prior_engagement"] = np.select(
+        [prior_open.eq(1), prior_open.eq(0)],
+        [1.0, -1.0],
+        default=0.0,
+    )
     return df
 
 
@@ -208,7 +237,7 @@ def add_future_utilities_and_scores(df: pd.DataFrame) -> pd.DataFrame:
     df["utility_longrun_app_open"] = df["_future_app_sum"] / df["_future_app_count"]
     df.loc[df["_future_app_count"] == 0, "utility_longrun_app_open"] = np.nan
 
-    for direction in DIRECTION_LABELS:
+    for direction in DIRECTION_ORDER:
         centered_score = (df["sent_value"] - df["prob_sent"]) * df[f"g_{direction}"]
         df[f"score_{direction}"] = centered_score.groupby(
             df["pid"], sort=False
@@ -242,35 +271,48 @@ def add_distal_utilities(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def _add_analysis_columns(
-    df: pd.DataFrame, last_month_days: float, learned_threshold: float
+    df: pd.DataFrame,
+    policy_reference_probability: float,
+    policy_smoothing_width: float,
 ) -> pd.DataFrame:
     df = add_phase(df)
-    df = add_learned_policy_direction(df, last_month_days, learned_threshold)
-    df = add_direction_columns(df)
+    df = add_direction_columns(
+        df,
+        policy_reference_probability,
+        policy_smoothing_width,
+    )
     df = add_future_utilities_and_scores(df)
     return add_distal_utilities(df)
 
 
 def prepare_analysis_frame(
     df: pd.DataFrame,
-    last_month_days: float,
-    learned_threshold: float,
+    policy_reference_probability: float,
+    policy_smoothing_width: float,
     invalid_prob_action: str,
 ) -> pd.DataFrame:
     """Prepare raw in-memory decision points for estimation."""
     normalized = normalize_decision_points(df, invalid_prob_action)
-    return _add_analysis_columns(normalized, last_month_days, learned_threshold)
+    return _add_analysis_columns(
+        normalized,
+        policy_reference_probability,
+        policy_smoothing_width,
+    )
 
 
 def prepare_data(
     path: Path,
-    last_month_days: float,
-    learned_threshold: float,
+    policy_reference_probability: float,
+    policy_smoothing_width: float,
     invalid_prob_action: str,
 ) -> pd.DataFrame:
     """Read a decision-point CSV and prepare it for estimation."""
     df = load_data(path, invalid_prob_action)
-    return _add_analysis_columns(df, last_month_days, learned_threshold)
+    return _add_analysis_columns(
+        df,
+        policy_reference_probability,
+        policy_smoothing_width,
+    )
 
 
 def estimate_from_subset(
@@ -361,13 +403,14 @@ def summarize_subset(
 def make_all_estimates(df: pd.DataFrame, n_bootstrap: int, seed: int) -> pd.DataFrame:
     """Estimate all paper-facing LowSalt4Life rows from a prepared frame."""
     rng = np.random.default_rng(seed)
-    if FOCUS_TREATMENT not in set(df["treatment"].dropna()):
+    observed_treatments = set(df["treatment"].dropna())
+    treatments = [arm for arm in TREATMENT_ORDER if arm in observed_treatments]
+    if not treatments:
         raise ValueError(
-            f"Expected treatment arm {FOCUS_TREATMENT!r} was not found in the data."
+            "Expected at least one paper-facing treatment arm "
+            f"from {TREATMENT_ORDER!r}; observed {sorted(observed_treatments)!r}."
         )
-    treatments = [FOCUS_TREATMENT]
     phases = ["month_0_2", "month_3_4", "month_5_6"]
-    main_directions = ["dosage", "learned_policy"]
     message_types = [
         MESSAGE_TYPE_GROCERY,
         MESSAGE_TYPE_RESTAURANT,
@@ -377,7 +420,7 @@ def make_all_estimates(df: pd.DataFrame, n_bootstrap: int, seed: int) -> pd.Data
     for treatment in treatments:
         for phase in phases:
             for utility in UTILITY_SPECS:
-                for direction in main_directions:
+                for direction in DIRECTION_ORDER:
                     rows.append(
                         summarize_subset(
                             df,
@@ -392,7 +435,7 @@ def make_all_estimates(df: pd.DataFrame, n_bootstrap: int, seed: int) -> pd.Data
                     )
             for message_type in message_types:
                 for utility in UTILITY_SPECS:
-                    for direction in main_directions:
+                    for direction in DIRECTION_ORDER:
                         rows.append(
                             summarize_subset(
                                 df,

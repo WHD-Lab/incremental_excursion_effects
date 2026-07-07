@@ -25,3 +25,4 @@ aim1_simulation_example/paper_run/tables/cee_state1_*.csv
 # point data should stay local.
 application_lowsalt4life/data/private/
 application_lowsalt4life/data/engage_distal.csv
+application_lowsalt4life/output/*check*/

@@ -21,9 +21,11 @@ import pandas as pd
 if __package__:
     from .analysis import (
         DIRECTION_LABELS,
-        FOCUS_TREATMENT,
+        DIRECTION_ORDER,
+        EXPLORATORY_TREATMENT,
         MESSAGE_TYPE_GROCERY,
         MESSAGE_TYPE_RESTAURANT,
+        PRIMARY_TREATMENT,
         UTILITY_SPECS,
         make_all_estimates,
         prepare_data,
@@ -31,9 +33,11 @@ if __package__:
 else:
     from analysis import (
         DIRECTION_LABELS,
-        FOCUS_TREATMENT,
+        DIRECTION_ORDER,
+        EXPLORATORY_TREATMENT,
         MESSAGE_TYPE_GROCERY,
         MESSAGE_TYPE_RESTAURANT,
+        PRIMARY_TREATMENT,
         UTILITY_SPECS,
         make_all_estimates,
         prepare_data,
@@ -62,16 +66,19 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--seed", type=int, default=20260702)
     parser.add_argument(
-        "--last-month-days",
-        type=float,
-        default=30.0,
-        help="Window used to summarize the late learned policy.",
-    )
-    parser.add_argument(
-        "--learned-threshold",
+        "--policy-reference-probability",
         type=float,
         default=0.8,
-        help="Reference probability for the learned-policy direction.",
+        help="Reference probability for the smoothed current-policy direction.",
+    )
+    parser.add_argument(
+        "--policy-smoothing-width",
+        type=float,
+        default=0.05,
+        help=(
+            "Ramp width for the smoothed current-policy direction: "
+            "clip((prob_sent - reference) / width, -1, 1)."
+        ),
     )
     parser.add_argument(
         "--invalid-prob-action",
@@ -156,15 +163,15 @@ def write_outputs(estimates: pd.DataFrame, out_dir: Path) -> None:
 
     formatted = format_results_for_latex(estimates)
 
-    main = formatted[
-        (formatted["treatment"] == FOCUS_TREATMENT)
+    primary_main = formatted[
+        (formatted["treatment"] == PRIMARY_TREATMENT)
         & (formatted["message_type"] == "All")
-        & (formatted["direction"].isin(["dosage", "learned_policy"]))
+        & (formatted["direction"].isin(DIRECTION_ORDER))
     ]
-    main.to_csv(out_dir / "lowsalt4life_table_main.csv", index=False)
+    primary_main.to_csv(out_dir / "lowsalt4life_table_main.csv", index=False)
     write_latex_table(
         out_dir / "lowsalt4life_table_main.tex",
-        main,
+        primary_main,
         [
             "Phase",
             "Utility",
@@ -177,22 +184,81 @@ def write_outputs(estimates: pd.DataFrame, out_dir: Path) -> None:
         ],
     )
 
-    message_type = formatted[
-        (formatted["treatment"] == FOCUS_TREATMENT)
+    primary_message_type = formatted[
+        (formatted["treatment"] == PRIMARY_TREATMENT)
         & (formatted["message_type"].isin([MESSAGE_TYPE_GROCERY, MESSAGE_TYPE_RESTAURANT]))
-        & (formatted["direction"].isin(["dosage", "learned_policy"]))
+        & (formatted["direction"].isin(DIRECTION_ORDER))
     ]
-    message_type = message_type.copy()
-    message_type["Utility"] = message_type["utility"].replace(
+    primary_message_type = primary_message_type.copy()
+    primary_message_type["Utility"] = primary_message_type["utility"].replace(
         {
             "longrun_app_open": "App opening",
             "sbp_improvement_10mmhg": "SBP improvement",
         }
     )
-    message_type.to_csv(out_dir / "lowsalt4life_table_message_type.csv", index=False)
+    primary_message_type.to_csv(
+        out_dir / "lowsalt4life_table_message_type.csv",
+        index=False,
+    )
     write_latex_table(
         out_dir / "lowsalt4life_table_message_type.tex",
-        message_type,
+        primary_message_type,
+        [
+            "Phase",
+            "Message type",
+            "Utility",
+            "Direction",
+            "Estimate",
+            "SE",
+            "95% CI",
+            "N",
+            "Participants",
+        ],
+    )
+
+    exploratory_main = formatted[
+        (formatted["treatment"] == EXPLORATORY_TREATMENT)
+        & (formatted["message_type"] == "All")
+        & (formatted["direction"].isin(DIRECTION_ORDER))
+    ]
+    exploratory_main.to_csv(
+        out_dir / "lowsalt4life_table_optimized_exploratory.csv",
+        index=False,
+    )
+    write_latex_table(
+        out_dir / "lowsalt4life_table_optimized_exploratory.tex",
+        exploratory_main,
+        [
+            "Phase",
+            "Utility",
+            "Direction",
+            "Estimate",
+            "SE",
+            "95% CI",
+            "N",
+            "Participants",
+        ],
+    )
+
+    exploratory_message_type = formatted[
+        (formatted["treatment"] == EXPLORATORY_TREATMENT)
+        & (formatted["message_type"].isin([MESSAGE_TYPE_GROCERY, MESSAGE_TYPE_RESTAURANT]))
+        & (formatted["direction"].isin(DIRECTION_ORDER))
+    ]
+    exploratory_message_type = exploratory_message_type.copy()
+    exploratory_message_type["Utility"] = exploratory_message_type["utility"].replace(
+        {
+            "longrun_app_open": "App opening",
+            "sbp_improvement_10mmhg": "SBP improvement",
+        }
+    )
+    exploratory_message_type.to_csv(
+        out_dir / "lowsalt4life_table_optimized_message_type.csv",
+        index=False,
+    )
+    write_latex_table(
+        out_dir / "lowsalt4life_table_optimized_message_type.tex",
+        exploratory_message_type,
         [
             "Phase",
             "Message type",
@@ -218,11 +284,12 @@ def write_manifest(df: pd.DataFrame, out_dir: Path, args: argparse.Namespace) ->
         ),
         "n_bootstrap": int(args.n_bootstrap),
         "seed": int(args.seed),
-        "last_month_days": float(args.last_month_days),
-        "learned_threshold": float(args.learned_threshold),
+        "policy_reference_probability": float(args.policy_reference_probability),
+        "policy_smoothing_width": float(args.policy_smoothing_width),
         "treatments": sorted(df["treatment"].dropna().unique().tolist()),
         "message_types": sorted(df["message_type"].dropna().unique().tolist()),
-        "focused_treatment_arm": FOCUS_TREATMENT,
+        "primary_treatment_arm": PRIMARY_TREATMENT,
+        "exploratory_treatment_arm": EXPLORATORY_TREATMENT,
         "distal_endpoint_scaling": (
             "Final SBP is baseline-residualized and multiplied by -0.1, so "
             "positive values correspond to lower final SBP in 10-mmHg units."
@@ -239,8 +306,8 @@ def main() -> None:
     args = parse_args()
     df = prepare_data(
         args.input,
-        args.last_month_days,
-        args.learned_threshold,
+        args.policy_reference_probability,
+        args.policy_smoothing_width,
         args.invalid_prob_action,
     )
     estimates = make_all_estimates(df, args.n_bootstrap, args.seed)

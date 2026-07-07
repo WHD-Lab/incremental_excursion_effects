@@ -11,4 +11,16 @@ P101,2003,52,M,70,2026-03-11,userArrivedAtGroceryStore,0,0,0.60,App + Optimized 
 P101,2004,52,M,90,2026-03-31,userArrivedAtRestaurant,1,1,0.55,App + Optimized JITAI,136,130
 P101,2005,52,M,130,2026-05-10,userArrivedAtGroceryStore,1,1,0.55,App + Optimized JITAI,136,130
 P101,2006,52,M,150,2026-05-30,userArrivedAtRestaurant,0,0,0.60,App + Optimized JITAI,136,130
+P200,4001,47,F,10,2026-01-10,userArrivedAtGroceryStore,1,1,0.80,App + JITAI,139,132
+P200,4002,47,F,20,2026-01-20,userArrivedAtRestaurant,0,0,0.80,App + JITAI,139,132
+P200,4003,47,F,70,2026-03-11,userArrivedAtGroceryStore,1,1,0.80,App + JITAI,139,132
+P200,4004,47,F,90,2026-03-31,userArrivedAtRestaurant,1,1,0.80,App + JITAI,139,132
+P200,4005,47,F,130,2026-05-10,userArrivedAtGroceryStore,0,0,0.80,App + JITAI,139,132
+P200,4006,47,F,150,2026-05-30,userArrivedAtRestaurant,1,1,0.80,App + JITAI,139,132
+P201,5001,55,M,10,2026-01-10,userArrivedAtGroceryStore,0,0,0.80,App + JITAI,144,138
+P201,5002,55,M,20,2026-01-20,userArrivedAtRestaurant,1,1,0.80,App + JITAI,144,138
+P201,5003,55,M,70,2026-03-11,userArrivedAtGroceryStore,0,0,0.80,App + JITAI,144,138
+P201,5004,55,M,90,2026-03-31,userArrivedAtRestaurant,1,1,0.80,App + JITAI,144,138
+P201,5005,55,M,130,2026-05-10,userArrivedAtGroceryStore,1,1,0.80,App + JITAI,144,138
+P201,5006,55,M,150,2026-05-30,userArrivedAtRestaurant,0,0,0.80,App + JITAI,144,138
 P102,3001,49,F,15,2026-01-15,userArrivedAtGroceryStore,1,1,1.00,App + Optimized JITAI,140,135
