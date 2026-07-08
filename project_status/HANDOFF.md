@@ -5,93 +5,67 @@
 Bring the Biometrika manuscript through the referee-response PR sequence and
 then to a submission-ready state.
 
-## Branch
+## Current Branch
 
-`codex/referee-pr10-final-cleanup`
+`codex/pr9-final-submission-cleanup`
 
-Referee-response PRs 1--8 have been merged into `main`. PR9 is open as PR #19,
-and PR10 is currently stacked on top of PR9 until PR9 is merged.
+This branch was created from the active manuscript base
+`codex/pr5-proof-regularity-cleanup` at commit `4a99867`, which merges the
+LowSalt prior-engagement curve and analytic-interval cleanup. The local
+`main` branch is a separate older line for this repository, so continue from
+the current branch or the active base rather than assuming `main` contains the
+latest manuscript edits.
 
-## Referee-response sequence status
+## Current PR Scope
 
-1. PR1: related-work and novelty reframing. Done and merged.
-2. PR2: eligibility, regularity, and identification cleanup. Done and merged.
-3. PR3: policy-improvement theory edits. Done and merged.
-4. PR4: product-weight and finite-tilt baseline simulation. Done and merged.
-5. PR5: time-specific EIF scope and efficiency framing. Done and merged.
-6. PR6: policy-improvement simulation upgrade. Done and merged.
-7. PR7: structure and exposition cleanup. Done and merged as PR #16.
-8. PR8: appendix-level distal endpoint and burden-adjusted distal utility evidence. Done and merged as PR #18.
-9. PR9: LowSalt4Life 2 application section with focused optimized-arm aggregate tables and private-data-ready code. Open as PR #19.
-10. PR10: final copyedit, metadata, captions, and code-release details. Current.
+PR9 is the final submission-facing cleanup pass:
 
-The ordered sequence is tracked in `project_status/REFEREE_RESPONSE_PLAN.md`.
+- remove visible placeholder author and production metadata from the compiled
+  manuscript;
+- tighten code/data availability and reproducibility wording;
+- check captions and interval wording for consistency;
+- update repository status notes so future sessions do not follow stale PR
+  references;
+- recompile the PDF and run the test suite before opening the PR.
 
-## Current PR10 scope
+The full author list remains a user-facing item. Do not invent coauthors,
+emails, journal dates, DOI, access-date text, or received/revised dates.
 
-- Neutralize journal production-date placeholders in the manuscript top matter
-  without inventing dates.
-- Tighten the abstract, application captions, and code/data availability
-  language.
-- Document reproducibility expectations in the root README.
-- Keep the full author list as a user-facing review item; do not invent names.
-- Recompile and visually check the manuscript PDF.
+## Recent Completed Work
 
-## PR9 scope carried by the stacked branch
+- Related-work and novelty framing were tightened.
+- Eligibility, regularity, identification, and proof language were cleaned up.
+- Policy-improvement theory and simulations were strengthened.
+- Product-weight instability, direction standardization, and additional
+  utility checks were added.
+- Time-specific EIF and efficiency framing were narrowed and connected to
+  control-variate refinements.
+- The LowSalt4Life 2 application now focuses on the fixed App + JITAI arm,
+  reports four adapted directions, includes a prior-engagement curve, and uses
+  participant-level Wald/delta-method intervals from the asymptotic influence
+  expansion. The optimized arm remains descriptive.
 
-- Add a main-text LowSalt4Life 2 application section.
-- Use the private merged schema `engage_distal.csv`, with one row per eligible
-  restaurant/grocery decision point.
-- Keep the real data out of git. The preferred workflow is to run
-  `application_lowsalt4life/analyze_engage_distal.py --input /absolute/path/to/engage_distal.csv`;
-  the script intentionally omits the private input path from its manifest.
-- Commit only aggregate output tables/manifests after review; do not commit raw
-  data or participant-level derivative contributions.
-- Focus the paper-facing analysis on the `App + Optimized JITAI` arm.
-- Primary utility: long-run average of `app_open_value` from the starting
-  decision time through the participant's final observed decision point.
-- Distal utility: final systolic blood pressure, residualized on
-  `baseline_sbp` and scaled as `-0.1 * baseline-adjusted last_sbp`, so positive
-  values correspond to lower final SBP in 10-mmHg units. Sodium and
-  sodium/potassium-ratio analyses are out of scope for this paper PR.
-- Main directions: dosage tilt (`g=1`) and the simple learned-policy direction
-  derived from final-month average `prob_sent` relative to 0.8.
-- Report estimates by starting-time phase (first 2 months, months 3--4, months
-  5--6).
-- Include message-type moderation for grocery-store and restaurant decision
-  points in the appendix. Reallocation directions are out of scope for this
-  paper PR.
+## Files of Interest
 
-## Files of interest
-
-- `main_biometrika.tex` and `main_biometrika.pdf`: PR10 manuscript and compiled
-  PDF updates.
+- `main_biometrika.tex` and `main_biometrika.pdf`: manuscript source and
+  compiled PDF.
 - `README.md`: repository-level reproducibility and private-data notes.
-- `application_lowsalt4life/README.md`: reference document for future
-  Codex/Claude sessions and analysts.
+- `application_lowsalt4life/README.md`: private-data analysis contract and
+  future analyst notes.
 - `application_lowsalt4life/analyze_engage_distal.py`: private-data-ready
-  analysis script. It should be syntax-checked but not run on real data in this
-  repo session.
-- `application_lowsalt4life/output/lowsalt4life_table_main.*`: focused
-  optimized-arm main table for long-run app opening and scaled final SBP.
-- `application_lowsalt4life/output/lowsalt4life_table_message_type.*`: appendix
-  grocery/restaurant moderation table for the same two utilities.
-- `application_lowsalt4life/output/lowsalt4life_all_estimates.csv` and
-  `lowsalt4life_run_manifest.json`: aggregate run record; the manifest omits
-  private input paths.
-- `.gitignore`: ignores the private raw data path.
+  analysis script.
+- `application_lowsalt4life/output/`: aggregate LowSalt4Life tables and plot
+  data; raw data should never be committed.
+- `project_status/`: cross-session notes.
 
-## Validation notes
+## Validation Notes
 
-- It is appropriate to run `PYTHONPYCACHEPREFIX=.pycache_tmp python3 -m py_compile`
-  on the analysis script, then remove the generated bytecode cache before
-  committing.
-- It is appropriate to compile `main_biometrika.tex` because the manuscript
-  includes generated aggregate tables.
-- Do not ask for or commit the private data. The user may run the script locally
-  with `--input` and return aggregate outputs.
+- Run `uv run pytest`.
+- Run `latexmk -pdf main_biometrika.tex`.
+- If checking layout, render the LowSalt application page and the title page.
+- Do not remove or stage local review notes unless the user explicitly asks.
 
-## Next step after PR10
+## Next Step
 
-The user plans a full manuscript review and edits before adding any further
-PRs.
+Finish PR9, open the pull request, and then let the user review the compiled
+PDF before merging.
