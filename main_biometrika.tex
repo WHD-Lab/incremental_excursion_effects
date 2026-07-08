@@ -33,7 +33,6 @@
 \jnum{}
 \cyear{2026}
 \accessdate{}
-% Journal production dates are intentionally omitted in the submitted manuscript.
 
 \markboth{W. Dempsey et~al.}{Future-Path Incremental Excursion Effects in Micro-Randomized Trials}
 
@@ -363,11 +362,11 @@ The recursive characterization in Theorem~\ref{thm:bellman} is especially useful
 \section{Relation to Causal Excursion Effects and Weighted Effect Parameters}
 \label{sec:weighted}
 
-Before discussing estimation, we relate our work to previous work on conditional covariances, derivative effects, incremental interventions, causal excursion effects and weighted effect parameters.
+This section interprets the future-path derivative as an unnormalized conditional-covariance summary and then connects linear perturbation directions to centered least squares and natural-gradient policy improvement.
 
-\subsection{Alternative interpretations}
+\subsection{Covariance interpretation and reporting scales}
 
-Prior work on average derivative effects has highlighted conditional covariance and ratio-of-covariances summaries as least-squares estimands for treatment-effect parameters. In particular,~\cite{10.1093/biomet/asag012} connect $\psi=\E\{\Cov(A,Y\given X)/\Var(A\given X)\}$ and $\Psi=\E\{\Cov(A,Y\given X)\}/\E\{\Var(A\given X)\}$ to least-squares projections of the outcome regression, building on earlier nonparametric model-projection work~\citep{neugebauer2007nonparametric,chambaz2012estimation}.  Proposition~\ref{prop:cov-un} below shows that the future-path derivative is naturally the sum of unnormalized expected conditional covariances.
+Average derivative effects can be interpreted through conditional covariances and ratio-of-covariances summaries of least-squares projections \citep{10.1093/biomet/asag012,neugebauer2007nonparametric,chambaz2012estimation}. Proposition~\ref{prop:cov-un} gives the future-path analogue: the derivative is a sum of direction-weighted conditional covariances across future decision times.
 
 \begin{proposition}[Unnormalized covariance representation]
 \label{prop:cov-un}
@@ -389,13 +388,13 @@ g_u(H_u)\Cov\!\left\{A_u, m_{t,u}(H_u,A_u) \given H_u\right\}
 \]
 \end{proposition}
 
-This is the longitudinal analogue of using conditional covariance to encode local treatment-response slopes. Proposition~\ref{prop:cov-un} shows that the future-path derivative is naturally an \emph{unnormalized} expected conditional covariance. This is the object most directly tied to the incremental score derivation and is therefore the primary estimand. Because $\theta_t^g$ is linear in $g$, comparisons across differently shaped directions should report the scale of the induced policy perturbation. Appendix~\ref{app:standardization} defines three such reporting scales: net dosage,
+Thus $\theta_t^g$ is most naturally an \emph{unnormalized} expected conditional covariance, which is the object directly tied to the incremental score derivation and our primary estimand. Because $\theta_t^g$ is linear in $g$, comparisons across differently shaped directions should also report the scale of the induced policy perturbation. Appendix~\ref{app:standardization} defines three such scales. The net dosage derivative is
 \[
 D_{\mathrm{net},t}(g)
 =
 \sum_{u=t}^{T}\E\!\left[p_u(H_u)\{1-p_u(H_u)\}g_u(H_u)\right],
 \]
-total treatment-probability movement, obtained by replacing $g_u$ with $|g_u|$, and the local-KL norm
+total treatment-probability movement is obtained by replacing $g_u$ with $|g_u|$, and the local-KL norm is
 \[
 \|g\|_{M,t}
 =
@@ -403,7 +402,7 @@ total treatment-probability movement, obtained by replacing $g_u$ with $|g_u|$, 
 \sum_{u=t}^{T}\E\!\left[p_u(H_u)\{1-p_u(H_u)\}g_u(H_u)^2\right]
 \right\}^{1/2}.
 \]
-Net-dosage standardization is useful for one-sided intensification or reduction directions; movement and KL standardizations are more stable for signed reallocations because positive and negative changes cannot cancel in the denominator. The signed ratio-of-covariances parameter is therefore treated as a secondary standardization rather than as a separate primary estimand. Appendix~\ref{app:standardization} also gives the overlap-weighted representation for nonnegative directions and delta-method inference for ratio standardizations.
+Net-dosage ratios are useful for one-sided intensification or reduction directions. For signed reallocations, positive and negative changes can cancel, so the raw derivative, denominator, and movement or KL standardization are more interpretable. Appendix~\ref{app:standardization} gives the overlap-weighted representation for nonnegative directions and delta-method inference for ratio standardizations.
 
 \subsection{Linear policy directions and centered least squares}
 
@@ -492,85 +491,15 @@ has the closed-form solution
 M_t^{-1}\Gamma_t
 \]
 when $\Gamma_t\ne 0$. Thus the centered least-squares direction is the natural-gradient direction, while $c$ controls how far the updated stochastic policy is allowed to move from the original randomized policy. Section~\ref{sec:pessimistic-policy} develops an estimator and a pessimistic lower-confidence-bound rule for recommending such updates only when the data provide evidence of local improvement.
+
 The trust-region interpretation is related to KL-constrained policy optimization \citep{schulman2015trust}, but the role of the trust region here is deliberately local and design-based: it bounds a proposed perturbation of a randomized trial policy rather than defining a general reinforcement-learning algorithm.
-
-\subsection{Moderation by decision-time summaries}
-\label{sec:moderation-targets}
-
-The marginal derivative $\theta_t^g$ averages over the distribution of histories at the starting time. To ask whether the derivative varies by context, fix a lower-dimensional summary $S_t=s_t(H_t)$ measured before treatment at time $t$. Because the future-path tilt begins at time $t$, the distribution of $S_t$ is not changed by the intervention.
-
-\begin{definition}[Conditional future-path derivative]
-\label{def:conditional-moderation}
-For values $s$ in the support of $S_t$, define
-\[
-\Psi_t^g(\varepsilon;s)=\E_\varepsilon(U_t\given S_t=s),
-\qquad
-\theta_t^g(s)=
-\left.\frac{d}{d\varepsilon}\Psi_t^g(\varepsilon;s)\right|_{\varepsilon=0},
-\]
-whenever the conditional derivative exists. If $S_t$ is discrete, the target is interpreted on cells with $\P(S_t=s)>0$. If $S_t$ is continuous, $\theta_t^g(s)$ is a nonparametric regression function and pointwise estimation requires smoothing and regularity conditions beyond those needed for the marginal target.
-\end{definition}
-
-Let
-\[
-\phi_t^{g,\mathrm{dir}}(O)=U_tG_t^g,
-\qquad
-G_t^g=\sum_{u=t}^{T}g_u(H_u)\{A_u-p_u(H_u)\}.
-\]
-Also let $\phi_t^{g,\mathrm{full}}(O;m)$ and $\phi_t^{g,\mathrm{tail}}(O;Q)$ denote the augmented pseudo-outcomes in \eqref{eq:aug-score-full-main} and \eqref{eq:aug-score-tail-main}.
-
-\begin{proposition}[Conditional identification]
-\label{prop:conditional-moderation}
-Under Assumptions~\ref{ass:core} and~\ref{ass:regularity},
-\[
-\theta_t^g(S_t)=\E\{\phi_t^{g,\mathrm{dir}}(O)\given S_t\}
-\]
-almost surely. The same identity holds with $\phi_t^{g,\mathrm{dir}}$ replaced by $\phi_t^{g,\mathrm{full}}(O;m)$ for any fixed working regressions with finite expectation, and by $\phi_t^{g,\mathrm{tail}}(O;Q)$ whenever the tail form is defined. Equivalently,
-\[
-\theta_t^g(s)
-=
-\sum_{u=t}^{T}
-\E\!\left[
-g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
-\{m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\}
-\given S_t=s
-\right].
-\]
-\end{proposition}
-
-For continuous or multi-dimensional summaries, a finite-dimensional projection is often the more stable target. Let $B_t=b_t(S_t)\in\R^d$ be prespecified moderator features and let $w_t(S_t)$ be a bounded, nonnegative weight. Assume
-\[
-M_t^B=\E\{w_t(S_t)B_tB_t^\top\}
-\]
-is nonsingular.
-
-\begin{definition}[Projection moderation target]
-\label{def:projection-moderation}
-The projection moderation coefficient is
-\[
-\beta_t^{g,\star}
-=
-\operatorname*{arg\,min}_{\beta\in\R^d}
-\E\!\left[
-w_t(S_t)\{\theta_t^g(S_t)-B_t^\top\beta\}^2
-\right].
-\]
-Equivalently, for any valid pseudo-outcome $\phi_t^g$ from Proposition~\ref{prop:conditional-moderation},
-\[
-\beta_t^{g,\star}
-=
-(M_t^B)^{-1}\E\{w_t(S_t)B_t\phi_t^g(O)\}.
-\]
-\end{definition}
-
-The finite-cell conditional estimand is a special case: if $S_t$ has finitely many reported strata, $B_t$ is the vector of stratum indicators, and $w_t\equiv1$, then the components of $\beta_t^{g,\star}$ are the cell-specific derivatives $\theta_t^g(s)$ for cells with positive probability. If $S_t$ is continuous, root-$n$ inference is for the projection coefficient, not for the entire conditional curve. A smoothed estimate of $\theta_t^g(s)$ can be obtained by replacing $B_t^\top\beta$ with a local basis or kernel regression; consistency then requires the usual support, smoothness, bandwidth, and effective-sample-size conditions, such as $h\to0$ and $nh^{\dim(S_t)}\to\infty$ for a kernel estimator. Section~\ref{sec:projection-inference} gives estimation and inference after the cross-fitted pseudo-outcomes have been defined.
 
 \section{Estimation}
 \label{sec:estimation}
 
 We first consider estimation of the marginal parameter $\theta_t^g$. By Theorem~\ref{thm:score},
 the target parameter~$\theta_t^g$ can be interpreted as the expected value of the utility at time $t$ weighted by the centered sum of future-path scores as represented in~\eqref{eq:theta-t-g-main}.
-The estimators in this section target this marginal, fixed-direction parameter. The same pseudo-outcomes can be regressed on moderator features to estimate the projection target in Definition~\ref{def:projection-moderation}, but a pointwise conditional effect given a continuous or high-dimensional history is not obtained merely by replacing marginal expectations with conditional expectations.
+The estimators in this section first target this marginal, fixed-direction parameter. After constructing the pseudo-outcomes, we define conditional and projection moderation targets and estimate the finite-dimensional projection.
 
 \subsection{Direct score estimation}
 We start by building a direct score estimator of $\theta_t^g$ that only uses the known treatment probabilities and the observed utility, with no nuisance regression required.
@@ -580,11 +509,11 @@ We start by building a direct score estimator of $\theta_t^g$ that only uses the
 Define $G_t^g=\sum_{u=t}^{T}g_u(H_u)\{A_u-p_u(H_u)\}$. Then a direct estimator of $\theta_t^g$ is the empirical average $\widehat\psi_{t,\mathrm{dir}}^g = \frac{1}{n}\sum_{i=1}^{n}U_{it}G_{it}^g$. Under the micro-randomized trial design, $\E(\widehat\psi_{t,\mathrm{dir}}^g)=\theta_t^g$.
 \end{proposition}
 
-The main limitation of the above estimator is variance. When $U_t$ is highly variable, directly multiplying it by the centered future-path score can lead to noisy estimation. We next build an augmented estimator that uses a working regression to remove a substantial amount of predictable variation from the long-horizon utility.
+The main limitation of the direct estimator is variance: when $U_t$ is highly variable, multiplying it by the centered future-path score can be noisy.
 
 \subsection{Augmented estimation}
 
-In this section, we leverage the recursive continuation-value representation of the tail utility to build an augmented estimator that uses a working regression to remove a substantial amount of predictable variation from the long-horizon utility.
+The augmented estimator uses working regressions to remove predictable variation from the long-horizon utility while retaining design-based unbiasedness under the known randomization probabilities.
 
 \begin{theorem}[Augmented estimating equation]
 \label{thm:augmented}
@@ -714,10 +643,81 @@ The cross-fitted augmented estimator and its variance estimator are
 \end{equation}
 The split is by individual, not by decision time, because the repeated observations within a trajectory are dependent.  The same construction applies to the full-regression pseudo-outcome by fitting all $m_{t,u}$ on each training fold.
 
+\subsection{Moderation by decision-time summaries}
+\label{sec:moderation-targets}
+
+The marginal derivative $\theta_t^g$ averages over the distribution of histories at the starting time. To ask whether the derivative varies by context, fix a lower-dimensional summary $S_t=s_t(H_t)$ measured before treatment at time $t$. Because the future-path tilt begins at time $t$, the distribution of $S_t$ is not changed by the intervention.
+
+\begin{definition}[Conditional future-path derivative]
+\label{def:conditional-moderation}
+For values $s$ in the support of $S_t$, define
+\[
+\Psi_t^g(\varepsilon;s)=\E_\varepsilon(U_t\given S_t=s),
+\qquad
+\theta_t^g(s)=
+\left.\frac{d}{d\varepsilon}\Psi_t^g(\varepsilon;s)\right|_{\varepsilon=0},
+\]
+whenever the conditional derivative exists. If $S_t$ is discrete, the target is interpreted on cells with $\P(S_t=s)>0$. If $S_t$ is continuous, $\theta_t^g(s)$ is a nonparametric regression function and pointwise estimation requires smoothing and regularity conditions beyond those needed for the marginal target.
+\end{definition}
+
+Let
+\[
+\phi_t^{g,\mathrm{dir}}(O)=U_tG_t^g,
+\qquad
+G_t^g=\sum_{u=t}^{T}g_u(H_u)\{A_u-p_u(H_u)\}.
+\]
+Also let $\phi_t^{g,\mathrm{full}}(O;m)$ and $\phi_t^{g,\mathrm{tail}}(O;Q)$ denote the augmented pseudo-outcomes in \eqref{eq:aug-score-full-main} and \eqref{eq:aug-score-tail-main}.
+
+\begin{proposition}[Conditional identification]
+\label{prop:conditional-moderation}
+Under Assumptions~\ref{ass:core} and~\ref{ass:regularity},
+\[
+\theta_t^g(S_t)=\E\{\phi_t^{g,\mathrm{dir}}(O)\given S_t\}
+\]
+almost surely. The same identity holds with $\phi_t^{g,\mathrm{dir}}$ replaced by $\phi_t^{g,\mathrm{full}}(O;m)$ for any fixed working regressions with finite expectation, and by $\phi_t^{g,\mathrm{tail}}(O;Q)$ whenever the tail form is defined. Equivalently,
+\[
+\theta_t^g(s)
+=
+\sum_{u=t}^{T}
+\E\!\left[
+g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+\{m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\}
+\given S_t=s
+\right].
+\]
+\end{proposition}
+
+For continuous or multi-dimensional summaries, a finite-dimensional projection is often the more stable target. Let $B_t=b_t(S_t)\in\R^d$ be prespecified moderator features and let $w_t(S_t)$ be a bounded, nonnegative weight. Assume
+\[
+M_t^B=\E\{w_t(S_t)B_tB_t^\top\}
+\]
+is nonsingular.
+
+\begin{definition}[Projection moderation target]
+\label{def:projection-moderation}
+The projection moderation coefficient is
+\[
+\beta_t^{g,\star}
+=
+\operatorname*{arg\,min}_{\beta\in\R^d}
+\E\!\left[
+w_t(S_t)\{\theta_t^g(S_t)-B_t^\top\beta\}^2
+\right].
+\]
+Equivalently, for any valid pseudo-outcome $\phi_t^g$ from Proposition~\ref{prop:conditional-moderation},
+\[
+\beta_t^{g,\star}
+=
+(M_t^B)^{-1}\E\{w_t(S_t)B_t\phi_t^g(O)\}.
+\]
+\end{definition}
+
+The finite-cell conditional estimand is a special case: if $S_t$ has finitely many reported strata, $B_t$ is the vector of stratum indicators, and $w_t\equiv1$, then the components of $\beta_t^{g,\star}$ are the cell-specific derivatives $\theta_t^g(s)$ for cells with positive probability. If $S_t$ is continuous, root-$n$ inference is for the projection coefficient, not for the entire conditional curve. A smoothed estimate of $\theta_t^g(s)$ can be obtained by replacing $B_t^\top\beta$ with a local basis or kernel regression; consistency then requires the usual support, smoothness, bandwidth, and effective-sample-size conditions, such as $h\to0$ and $nh^{\dim(S_t)}\to\infty$ for a kernel estimator.
+
 \subsection{Projection moderation inference}
 \label{sec:projection-inference}
 
-The conditional and projection targets in Section~\ref{sec:moderation-targets} can now be estimated by regressing any valid pseudo-outcome on prespecified moderator features. This is an inference result for the finite-dimensional projection coefficient in Definition~\ref{def:projection-moderation}; it is not an estimator of an unrestricted conditional effect curve.
+The conditional and projection targets above can now be estimated by regressing any valid pseudo-outcome on prespecified moderator features. This is an inference result for the finite-dimensional projection coefficient in Definition~\ref{def:projection-moderation}; it is not an estimator of an unrestricted conditional effect curve.
 
 \begin{theorem}[Projection estimation and inference]
 \label{thm:projection-moderation}
@@ -826,9 +826,10 @@ Suppose the full backward recursion is indexed by a fixed-dimensional parameter 
 The empirical variance of the fitted pseudo-outcomes is consistent for the variance of the displayed influence function.  Thus same-sample fitting is justified under these explicit regular parametric conditions; it is not a consequence of empirical mean-square consistency alone.
 \end{proposition}
 
-\subsection{Semiparametric efficiency for a fixed starting time}
+\section{Semiparametric Efficiency for a Fixed Starting Time}
+\label{sec:efficiency}
 
-This subsection gives a time-specific efficiency benchmark. We restrict attention to the fixed-horizon regime in which $T$ is fixed and the number of individuals $n$ tends to infinity. The treatment kernels $\{p_k\}_{k=1}^T$, the starting time $t$, and the direction $g^t$ are known and fixed. The baseline law and every post-treatment transition law are otherwise unrestricted, subject to square integrability and the support conditions in Assumptions~\ref{ass:core} and~\ref{ass:regularity}. Write
+This section gives a time-specific efficiency benchmark. We restrict attention to the fixed-horizon regime in which $T$ is fixed and the number of individuals $n$ tends to infinity. The treatment kernels $\{p_k\}_{k=1}^T$, the starting time $t$, and the direction $g^t$ are known and fixed. The baseline law and every post-treatment transition law are otherwise unrestricted, subject to square integrability and the support conditions in Assumptions~\ref{ass:core} and~\ref{ass:regularity}. Write
 \[
 R_t
 :=
@@ -1203,6 +1204,8 @@ For comparison only, we also generate trajectories under a $0.5$ micro-randomize
 
 Table~\ref{tab:sim-motivation} shows the intended distinction. The state~0 proximal contrast recovers the homogeneous immediate benefit, while the state~1 proximal contrast is small because the type-specific effects largely cancel. In contrast, the long-run derivative for $g=X$ is positive: it evaluates a coordinated tilt of every remaining treatment decision and includes both direct outcome changes and treatment-induced state carryover. Figure~\ref{fig:sim-motivation} also shows that changing the starting time changes the length and composition of the path being perturbed. The common and personalized curves therefore need not coincide even though both are local to the same behavior policy.
 
+Table~\ref{tab:finite-tilt-check} brings one finite-tilt check from Appendix~\ref{app:utilities-tilts} into the main text. For the signed type-personalized direction, the net dosage derivative is zero even though the total treatment-probability movement is substantial. The raw derivative and the finite $\varepsilon=0.25$ value change both point in the same positive direction, while the zero net denominator illustrates why signed reallocations should be reported with the raw derivative and movement or KL scales rather than a net-dosage ratio.
+
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.88\textwidth]{aim1_simulation_example/paper_run/future_path/figures/sim_future_path_effects.pdf}
@@ -1217,6 +1220,19 @@ Table~\ref{tab:sim-motivation} shows the intended distinction. The state~0 proxi
 \caption{\SimMotivationTableCaption}
 \label{tab:sim-motivation}
 \resizebox{\columnwidth}{!}{\input{aim1_simulation_example/paper_run/future_path/tables/sim_summary.tex}}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Finite-tilt check for the type-personalized direction in the finite-state motivating example. The derivative is evaluated at $\varepsilon=0$; the finite value column reports the change from the behavior policy to an $\varepsilon=0.25$ log-odds tilt.}
+\label{tab:finite-tilt-check}
+\begin{tabular}{llrrrrr}
+\hline
+Direction & Class & Deriv. & $D_{\mathrm{net}}$ & $D_{\mathrm{move}}$ & $\|g\|_M$ & $V(0.25)-V(0)$ \\
+\hline
+Type-personalized & signed & 0.0232 & 0.0000 & 22.7500 & 4.7697 & 0.0057 \\
+\hline
+\end{tabular}
 \end{table}
 
 \subsection{Finite-sample performance of the proposed estimators}
@@ -2040,7 +2056,7 @@ and finite value changes at $\varepsilon=\pm0.25$. Tables~\ref{tab:app-utilities
 
 \begin{table}[!ht]
 \centering
-\caption{Representative max-normalized directions for the full-horizon average utility. The columns $D_{\mathrm{net}}$, $D_{\mathrm{move}}$, and $\|g\|_M$ report the net-dosage, movement, and local-KL direction scales from Appendix~\ref{app:standardization}; the finite value column reports the change from the behavior policy to an $\varepsilon=0.25$ log-odds tilt.}
+\caption{Representative max-normalized directions for the full-horizon average utility. The columns $D_{\mathrm{net}}$, $D_{\mathrm{move}}$, and $\|g\|_M$ report the net-dosage, movement, and local-KL direction scales from Appendix~\ref{app:standardization}; the finite value column reports the change from the behavior policy to an $\varepsilon=0.25$ log-odds tilt. The type-personalized row is reproduced in Table~\ref{tab:finite-tilt-check}.}
 \label{tab:app-directions}
 \resizebox{\columnwidth}{!}{\input{simulation_study/output/appendix_tilts/appendix_direction_summary.tex}}
 \end{table}
@@ -2230,7 +2246,7 @@ Summing over $u=t,\ldots,T$ and invoking Theorem~\ref{thm:score} yields
 The backward recursion for $\widehat Q_{t,u}$ is the sample analogue of Proposition~\ref{prop:distal-recursion}: since $V_{t,T+1}(H_{T+1})=U_t$ in the population, the natural terminal pseudo-response is $U_t$, and each earlier regression targets the conditional expectation of the next continuation value.
 \end{proof}
 
-\section{Proofs for Section \ref{sec:estimation}}
+\section{Proofs for Sections \ref{sec:estimation} and \ref{sec:efficiency}}
 \label{app:estimation}
 
 \begin{proof}[of Proposition~\ref{prop:direct}]
