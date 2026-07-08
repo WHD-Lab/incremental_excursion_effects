@@ -22,11 +22,13 @@ if __package__:
     from .analysis import (
         DIRECTION_LABELS,
         DIRECTION_ORDER,
+        DIRECT_ESTIMATOR,
         EXPLORATORY_TREATMENT,
         MESSAGE_TYPE_GROCERY,
         MESSAGE_TYPE_RESTAURANT,
         PRIMARY_TREATMENT,
         PRIOR_ENGAGEMENT_ORDER,
+        TAIL_ESTIMATOR,
         UTILITY_SPECS,
         make_all_estimates,
         make_prior_engagement_curve_estimates,
@@ -36,11 +38,13 @@ else:
     from analysis import (
         DIRECTION_LABELS,
         DIRECTION_ORDER,
+        DIRECT_ESTIMATOR,
         EXPLORATORY_TREATMENT,
         MESSAGE_TYPE_GROCERY,
         MESSAGE_TYPE_RESTAURANT,
         PRIMARY_TREATMENT,
         PRIOR_ENGAGEMENT_ORDER,
+        TAIL_ESTIMATOR,
         UTILITY_SPECS,
         make_all_estimates,
         make_prior_engagement_curve_estimates,
@@ -156,6 +160,7 @@ def format_results_for_latex(df: pd.DataFrame) -> pd.DataFrame:
     )
     out["Treatment"] = out["treatment"]
     out["Phase"] = out["phase_label"]
+    out["Estimator"] = out["estimator_label"]
     out["Prior engagement"] = out["prior_engagement_label"]
     out["Direction"] = out["direction_label"]
     out["Utility"] = out["utility_label"]
@@ -197,6 +202,24 @@ def format_results_for_latex(df: pd.DataFrame) -> pd.DataFrame:
             MESSAGE_TYPE_RESTAURANT: "Restaurant",
         }
     )
+    structural_fixed_policy = (
+        (out["treatment"] == PRIMARY_TREATMENT)
+        & (out["direction"] == "current_policy")
+    )
+    dash_columns = [
+        "Estimate",
+        "SE",
+        "95% CI",
+        "D net",
+        "D+",
+        "D-",
+        "D move",
+        "KL norm",
+        "Net ratio",
+        "Move ratio",
+        "KL ratio",
+    ]
+    out.loc[structural_fixed_policy, dash_columns] = "--"
     return out
 
 
@@ -221,6 +244,8 @@ def write_outputs(estimates: pd.DataFrame, out_dir: Path) -> None:
     primary_main = formatted[
         (formatted["treatment"] == PRIMARY_TREATMENT)
         & (formatted["message_type"] == "All")
+        & (formatted["utility"] == UTILITY_SPECS[0].name)
+        & (formatted["estimator"] == TAIL_ESTIMATOR)
         & (formatted["direction"].isin(DIRECTION_ORDER))
     ]
     primary_main.to_csv(out_dir / "lowsalt4life_table_main.csv", index=False)
@@ -229,7 +254,56 @@ def write_outputs(estimates: pd.DataFrame, out_dir: Path) -> None:
         primary_main,
         [
             "Phase",
-            "Utility",
+            "Direction",
+            "Estimate",
+            "SE",
+            "95% CI",
+            "N",
+            "Participants",
+        ],
+    )
+
+    primary_direct_sensitivity = formatted[
+        (formatted["treatment"] == PRIMARY_TREATMENT)
+        & (formatted["message_type"] == "All")
+        & (formatted["utility"] == UTILITY_SPECS[0].name)
+        & (formatted["estimator"] == DIRECT_ESTIMATOR)
+        & (formatted["direction"].isin(DIRECTION_ORDER))
+    ]
+    primary_direct_sensitivity.to_csv(
+        out_dir / "lowsalt4life_table_direct_score_sensitivity.csv",
+        index=False,
+    )
+    write_latex_table(
+        out_dir / "lowsalt4life_table_direct_score_sensitivity.tex",
+        primary_direct_sensitivity,
+        [
+            "Phase",
+            "Direction",
+            "Estimate",
+            "SE",
+            "95% CI",
+            "N",
+            "Participants",
+        ],
+    )
+
+    primary_sbp_direct = formatted[
+        (formatted["treatment"] == PRIMARY_TREATMENT)
+        & (formatted["message_type"] == "All")
+        & (formatted["utility"] == UTILITY_SPECS[1].name)
+        & (formatted["estimator"] == DIRECT_ESTIMATOR)
+        & (formatted["direction"].isin(DIRECTION_ORDER))
+    ]
+    primary_sbp_direct.to_csv(
+        out_dir / "lowsalt4life_table_sbp_direct.csv",
+        index=False,
+    )
+    write_latex_table(
+        out_dir / "lowsalt4life_table_sbp_direct.tex",
+        primary_sbp_direct,
+        [
+            "Phase",
             "Direction",
             "Estimate",
             "SE",
@@ -244,6 +318,7 @@ def write_outputs(estimates: pd.DataFrame, out_dir: Path) -> None:
             (formatted["treatment"] == PRIMARY_TREATMENT)
             & (formatted["message_type"] == "All")
             & (formatted["utility"] == UTILITY_SPECS[0].name)
+            & (formatted["estimator"] == TAIL_ESTIMATOR)
             & (formatted["direction"].isin(DIRECTION_ORDER))
         ]
         .copy()
@@ -270,6 +345,8 @@ def write_outputs(estimates: pd.DataFrame, out_dir: Path) -> None:
     primary_standardized_estimates = formatted[
         (formatted["treatment"] == PRIMARY_TREATMENT)
         & (formatted["message_type"] == "All")
+        & (formatted["utility"] == UTILITY_SPECS[0].name)
+        & (formatted["estimator"] == TAIL_ESTIMATOR)
         & (formatted["direction"].isin(DIRECTION_ORDER))
     ].copy()
     primary_standardized_estimates.to_csv(
@@ -292,6 +369,8 @@ def write_outputs(estimates: pd.DataFrame, out_dir: Path) -> None:
     primary_message_type = formatted[
         (formatted["treatment"] == PRIMARY_TREATMENT)
         & (formatted["message_type"].isin([MESSAGE_TYPE_GROCERY, MESSAGE_TYPE_RESTAURANT]))
+        & (formatted["utility"] == UTILITY_SPECS[0].name)
+        & (formatted["estimator"] == TAIL_ESTIMATOR)
         & (formatted["direction"].isin(DIRECTION_ORDER))
     ]
     primary_message_type = primary_message_type.copy()
@@ -434,8 +513,9 @@ def plot_number(value: object) -> str:
     return f"{float(value):.8g}"
 
 
-def write_plot_data(path: Path, rows: pd.DataFrame) -> None:
+def write_plot_data(path: Path, rows: pd.DataFrame, x_offset: float = 0.0) -> None:
     columns = [
+        "x_value",
         "phase_index",
         "estimate",
         "ci_low_delta",
@@ -459,6 +539,7 @@ def write_plot_data(path: Path, rows: pd.DataFrame) -> None:
             ci_low_delta = 0.0
             ci_high_delta = 0.0
         values = {
+            "x_value": float(row["phase_index"]) + x_offset,
             "phase_index": int(row["phase_index"]),
             "estimate": estimate,
             "ci_low_delta": ci_low_delta,
@@ -484,27 +565,49 @@ def write_prior_engagement_curve_outputs(
         index=False,
     )
 
-    plot_specs = {
-        "opened": {
+    plot_specs = [
+        {
+            "prior_engagement": "opened",
+            "estimator": TAIL_ESTIMATOR,
             "file": "lowsalt4life_prior_engagement_curve_opened.dat",
-            "label": "Prior app opening",
+            "label": "Prior app opening, tail",
             "style": "black, mark=*, mark options={solid, fill=black, draw=black}, solid",
+            "x_offset": -0.04,
         },
-        "not_opened": {
+        {
+            "prior_engagement": "not_opened",
+            "estimator": TAIL_ESTIMATOR,
             "file": "lowsalt4life_prior_engagement_curve_not_opened.dat",
-            "label": "No prior app opening",
+            "label": "No prior app opening, tail",
             "style": "black!60, mark=square*, mark options={solid, fill=white, draw=black!60}, dashed",
+            "x_offset": 0.04,
         },
-    }
-    for prior_engagement in PRIOR_ENGAGEMENT_ORDER:
+        {
+            "prior_engagement": "opened",
+            "estimator": DIRECT_ESTIMATOR,
+            "file": "lowsalt4life_prior_engagement_curve_direct_opened.dat",
+            "label": "Prior app opening, direct",
+            "style": "black!35, only marks, mark=o, mark options={solid, fill=white, draw=black!35}",
+            "x_offset": -0.12,
+        },
+        {
+            "prior_engagement": "not_opened",
+            "estimator": DIRECT_ESTIMATOR,
+            "file": "lowsalt4life_prior_engagement_curve_direct_not_opened.dat",
+            "label": "No prior app opening, direct",
+            "style": "black!45, only marks, mark=square, mark options={solid, fill=white, draw=black!45}",
+            "x_offset": 0.12,
+        },
+    ]
+    for spec in plot_specs:
         rows = curve_estimates[
-            curve_estimates["prior_engagement"] == prior_engagement
+            (curve_estimates["prior_engagement"] == spec["prior_engagement"])
+            & (curve_estimates["estimator"] == spec["estimator"])
         ].sort_values("phase_index")
-        write_plot_data(out_dir / plot_specs[prior_engagement]["file"], rows)
+        write_plot_data(out_dir / spec["file"], rows, x_offset=spec["x_offset"])
 
     lines: list[str] = []
-    for prior_engagement in PRIOR_ENGAGEMENT_ORDER:
-        spec = plot_specs[prior_engagement]
+    for spec in plot_specs:
         lines.extend(
             [
                 r"\addplot+[",
@@ -514,7 +617,7 @@ def write_prior_engagement_curve_outputs(
                 r"    y dir=both,",
                 r"    y explicit",
                 r"] table[",
-                r"    x=phase_index,",
+                r"    x=x_value,",
                 r"    y=estimate,",
                 r"    y error plus=ci_high_delta,",
                 r"    y error minus=ci_low_delta",
@@ -540,6 +643,16 @@ def write_manifest(df: pd.DataFrame, out_dir: Path, args: argparse.Namespace) ->
         "interval_method": (
             "participant-level Wald intervals using empirical variances of "
             "the asymptotic influence contributions"
+        ),
+        "primary_app_opening_estimator": (
+            "participant-cross-fitted tail-regression augmented estimator"
+        ),
+        "direct_score_sensitivity": (
+            "direct score estimates are retained for compact appendix "
+            "sensitivity tables and figure overlays"
+        ),
+        "secondary_sbp_estimator": (
+            "direct score only; SBP is a secondary distal endpoint display"
         ),
         "seed": int(args.seed),
         "policy_reference_probability": float(args.policy_reference_probability),
@@ -570,7 +683,7 @@ def main() -> None:
     )
     estimates = make_all_estimates(df, args.n_bootstrap, args.seed)
     curve_estimates = make_prior_engagement_curve_estimates(
-        df, args.n_bootstrap, args.seed + 1
+        df, args.n_bootstrap, args.seed
     )
     write_outputs(estimates, args.out)
     write_prior_engagement_curve_outputs(curve_estimates, args.out)

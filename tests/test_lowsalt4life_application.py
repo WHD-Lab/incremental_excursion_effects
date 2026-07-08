@@ -6,9 +6,11 @@ import pytest
 
 from application_lowsalt4life.analysis import (
     DIRECTION_ORDER,
+    DIRECT_ESTIMATOR,
     EXPLORATORY_TREATMENT,
     MESSAGE_TYPE_GROCERY,
     PRIMARY_TREATMENT,
+    TAIL_ESTIMATOR,
     make_all_estimates,
     make_prior_engagement_curve_estimates,
     prepare_analysis_frame,
@@ -77,11 +79,24 @@ def test_synthetic_lowsalt4life_dataset_produces_expected_estimate_table_shape()
 
     estimates = make_all_estimates(df, n_bootstrap=5, seed=20260706)
 
-    assert len(estimates) == 144
+    assert len(estimates) == 180
     assert estimates["treatment"].unique().tolist() == [
         PRIMARY_TREATMENT,
         EXPLORATORY_TREATMENT,
     ]
+    assert set(estimates["estimator"]) == {TAIL_ESTIMATOR, DIRECT_ESTIMATOR}
+    assert (
+        estimates[
+            (estimates["treatment"] == PRIMARY_TREATMENT)
+            & (estimates["utility"] == "longrun_app_open")
+            & (estimates["estimator"] == TAIL_ESTIMATOR)
+        ].shape[0]
+        == 36
+    )
+    assert estimates[
+        (estimates["utility"] == "sbp_improvement_10mmhg")
+        | (estimates["treatment"] == EXPLORATORY_TREATMENT)
+    ]["estimator"].eq(DIRECT_ESTIMATOR).all()
     assert set(estimates["message_type"]) == {
         "All",
         MESSAGE_TYPE_GROCERY,
@@ -94,6 +109,7 @@ def test_synthetic_lowsalt4life_dataset_produces_expected_estimate_table_shape()
         & (estimates["utility"] == "longrun_app_open")
         & (estimates["direction"] == "dosage")
         & (estimates["treatment"] == PRIMARY_TREATMENT)
+        & (estimates["estimator"] == TAIL_ESTIMATOR)
     ].iloc[0]
     assert main["n_decision_points"] == 4
     assert main["n_participants"] == 2
@@ -115,6 +131,7 @@ def test_synthetic_lowsalt4life_dataset_produces_expected_estimate_table_shape()
         & (estimates["utility"] == "longrun_app_open")
         & (estimates["direction"] == "current_policy")
         & (estimates["treatment"] == PRIMARY_TREATMENT)
+        & (estimates["estimator"] == TAIL_ESTIMATOR)
     ].iloc[0]
     assert not fixed_policy["theta_per_net_reportable"]
     assert not fixed_policy["theta_per_move_reportable"]
@@ -133,16 +150,18 @@ def test_synthetic_lowsalt4life_dataset_produces_prior_engagement_curve():
         df, n_bootstrap=5, seed=20260706
     )
 
-    assert len(curve) == 6
+    assert len(curve) == 12
     assert set(curve["prior_engagement"]) == {"opened", "not_opened"}
+    assert set(curve["estimator"]) == {TAIL_ESTIMATOR, DIRECT_ESTIMATOR}
     assert curve["treatment"].unique().tolist() == [PRIMARY_TREATMENT]
     assert curve["utility"].unique().tolist() == ["longrun_app_open"]
     assert curve["direction"].unique().tolist() == ["dosage"]
-    assert curve["phase_index"].tolist() == [1, 1, 2, 2, 3, 3]
+    assert curve["phase_index"].tolist() == [1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3]
 
     opened_first = curve[
         (curve["phase"] == "month_0_2")
         & (curve["prior_engagement"] == "opened")
+        & (curve["estimator"] == TAIL_ESTIMATOR)
     ].iloc[0]
     assert opened_first["prior_engagement_label"] == "Prior app opening"
     assert opened_first["n_decision_points"] == 1

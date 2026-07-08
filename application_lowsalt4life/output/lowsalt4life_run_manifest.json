@@ -5,6 +5,10 @@
   "n_participants": 201,
   "n_dropped_invalid_prob_rows": 4,
   "n_bootstrap": 1000,
+  "interval_method": "participant-level Wald intervals using empirical variances of the asymptotic influence contributions",
+  "primary_app_opening_estimator": "participant-cross-fitted tail-regression augmented estimator",
+  "direct_score_sensitivity": "direct score estimates are retained for compact appendix sensitivity tables and figure overlays",
+  "secondary_sbp_estimator": "direct score only; SBP is a secondary distal endpoint display",
   "seed": 20260702,
   "policy_reference_probability": 0.8,
   "policy_smoothing_width": 0.05,
@@ -28,7 +32,5 @@
   "utilities": {
     "longrun_app_open": "Long-run average app opening",
     "sbp_improvement_10mmhg": "Final SBP improvement (10 mmHg)"
-  },
-  "interval_method": "participant-level Wald intervals using empirical variances of the asymptotic influence contributions",
-  "n_bootstrap_note": "Retained for command compatibility; reported intervals do not use bootstrap resampling."
+  }
 }

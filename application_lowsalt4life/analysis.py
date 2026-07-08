@@ -2,13 +2,12 @@
 
 This module owns the in-memory analysis seam for the private LowSalt4Life
 decision-point data. It validates the expected data contract, constructs the
-future utilities and score columns, and returns aggregate direct-score
-estimates. It intentionally does not write manuscript artifacts; the CLI
-adapter in ``analyze_engage_distal.py`` handles output files.
+future utilities and score columns, and returns aggregate derivative estimates.
+It intentionally does not write manuscript artifacts; the CLI adapter in
+``analyze_engage_distal.py`` handles output files.
 
-The estimator is the direct score estimator for the future-path incremental
-excursion effect. For a starting decision point t and adapted direction g, the
-contribution is
+The direct score estimator for the future-path incremental excursion effect has
+starting-decision contribution
 
     U_t * sum_{u >= t} g_u(H_u) {A_u - p_u},
 
@@ -17,6 +16,12 @@ endpoint. The paper-facing distal endpoint is final systolic blood pressure,
 reported as a 10-mmHg SBP-improvement utility. The final SBP level is first
 residualized on baseline SBP as a precision control and then multiplied by
 -0.1, so positive derivatives correspond to lower final SBP.
+
+For the primary long-run app-opening utility in the fixed App + JITAI arm, the
+module also constructs participant-cross-fitted tail-regression augmented
+pseudo-outcomes. These working regressions are used only for variance
+reduction; identification still comes from the known randomized treatment
+probabilities.
 """
 
 from __future__ import annotations
@@ -87,6 +92,16 @@ DIRECTION_LABELS = {
 }
 
 DIRECTION_ORDER = list(DIRECTION_LABELS)
+
+DIRECT_ESTIMATOR = "direct"
+TAIL_ESTIMATOR = "tail"
+ESTIMATOR_LABELS = {
+    TAIL_ESTIMATOR: "Tail augmented",
+    DIRECT_ESTIMATOR: "Direct score",
+}
+TAIL_AUGMENTED_UTILITY = "longrun_app_open"
+TAIL_REGRESSION_FOLDS = 5
+TAIL_REGRESSION_RIDGE = 1e-6
 
 
 PHASE_LABELS = {
@@ -298,6 +313,195 @@ def add_distal_utilities(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+def _assign_pid_folds(
+    pids: pd.Series | np.ndarray, n_folds: int, seed: int
+) -> dict[object, int]:
+    unique_pids = np.asarray(pd.Series(pids).dropna().unique(), dtype=object)
+    if unique_pids.size == 0:
+        return {}
+    rng = np.random.default_rng(seed)
+    shuffled = unique_pids.copy()
+    rng.shuffle(shuffled)
+    k = max(1, min(int(n_folds), shuffled.size))
+    return {pid: int(i % k) for i, pid in enumerate(shuffled)}
+
+
+def _fit_ridge(x: np.ndarray, y: np.ndarray, penalty: float) -> np.ndarray:
+    mask = np.isfinite(y) & np.all(np.isfinite(x), axis=1)
+    x_fit = x[mask]
+    y_fit = y[mask]
+    if x_fit.size == 0:
+        return np.zeros(x.shape[1], dtype=float)
+
+    ridge = penalty * np.eye(x_fit.shape[1], dtype=float)
+    ridge[0, 0] = 0.0
+    gram = x_fit.T @ x_fit
+    rhs = x_fit.T @ y_fit
+    try:
+        return np.linalg.solve(gram + ridge, rhs)
+    except np.linalg.LinAlgError:
+        coef, *_ = np.linalg.lstsq(gram + ridge, rhs, rcond=None)
+        return coef
+
+
+def _tail_pair_frame(df: pd.DataFrame, pids: set[object]) -> pd.DataFrame:
+    rows: list[pd.DataFrame] = []
+    primary = df[(df["treatment"] == PRIMARY_TREATMENT) & (df["pid"].isin(pids))]
+    for _, group in primary.groupby("pid", sort=False):
+        group = group.reset_index()
+        idx = group["index"].to_numpy(dtype=int)
+        future_sum = group["_future_app_sum"].to_numpy(dtype=float)
+        future_count = group["_future_app_count"].to_numpy(dtype=float)
+        for start_pos, start_idx in enumerate(idx):
+            denom = future_count[start_pos]
+            if not np.isfinite(denom) or denom <= 0:
+                continue
+            future_positions = np.arange(start_pos, len(group), dtype=int)
+            rows.append(
+                pd.DataFrame(
+                    {
+                        "start_idx": start_idx,
+                        "future_idx": idx[future_positions],
+                        "tail_target": future_sum[future_positions] / denom,
+                    }
+                )
+            )
+    if not rows:
+        return pd.DataFrame(columns=["start_idx", "future_idx", "tail_target"])
+    return pd.concat(rows, ignore_index=True)
+
+
+def _indicator(series: pd.Series, value: object) -> np.ndarray:
+    return series.eq(value).astype(float).to_numpy()
+
+
+def _scaled_numeric(series: pd.Series, divisor: float) -> np.ndarray:
+    values = pd.to_numeric(series, errors="coerce").to_numpy(dtype=float) / divisor
+    return np.nan_to_num(values, nan=0.0, posinf=0.0, neginf=0.0)
+
+
+def _tail_feature_matrix(
+    df: pd.DataFrame,
+    pairs: pd.DataFrame,
+    action_override: float | None = None,
+) -> np.ndarray:
+    if pairs.empty:
+        return np.zeros((0, 1), dtype=float)
+
+    start = df.loc[pairs["start_idx"].to_numpy()]
+    future = df.loc[pairs["future_idx"].to_numpy()]
+
+    if action_override is None:
+        action = pd.to_numeric(future["sent_value"], errors="coerce").to_numpy(
+            dtype=float
+        )
+    else:
+        action = np.full(len(pairs), float(action_override), dtype=float)
+    action = np.nan_to_num(action, nan=0.0, posinf=0.0, neginf=0.0)
+
+    prob = _scaled_numeric(future["prob_sent"], 1.0)
+    policy_weight = prob * (1.0 - prob)
+    future_day = _scaled_numeric(future["days_in_study"], 180.0)
+    start_day = _scaled_numeric(start["days_in_study"], 180.0)
+    lag_day = future_day - start_day
+    prior_open = _indicator(future["_prior_app_open_value"], 1.0)
+    prior_closed = _indicator(future["_prior_app_open_value"], 0.0)
+    gender_text = future["gender"].astype(str).str.lower()
+    female = gender_text.str.startswith("f").astype(float).to_numpy()
+
+    base = np.column_stack(
+        [
+            np.ones(len(pairs), dtype=float),
+            prob,
+            policy_weight,
+            future_day,
+            future_day**2,
+            _indicator(future["message_type"], MESSAGE_TYPE_GROCERY),
+            prior_open,
+            prior_closed,
+            _scaled_numeric(future["age"], 100.0),
+            female,
+            start_day,
+            _indicator(start["phase"], "month_3_4"),
+            _indicator(start["phase"], "month_5_6"),
+            lag_day,
+            (lag_day == 0.0).astype(float),
+        ]
+    )
+    base = np.nan_to_num(base, nan=0.0, posinf=0.0, neginf=0.0)
+    interactions = action[:, None] * base[:, 1:]
+    return np.column_stack([base, action, interactions])
+
+
+def add_tail_augmented_app_open_pseudooutcomes(
+    df: pd.DataFrame,
+    seed: int,
+    n_folds: int = TAIL_REGRESSION_FOLDS,
+    ridge: float = TAIL_REGRESSION_RIDGE,
+) -> pd.DataFrame:
+    """Add cross-fitted augmented pseudo-outcomes for primary-arm app opening.
+
+    The working model is a pooled tail regression over pairs of starting and
+    future decision points within a participant. For a start s and future
+    decision u >= s, the regression target is the remaining app-opening tail
+    from u onward divided by the number of observed app-opening outcomes from s
+    onward. The fitted regression is evaluated only on held-out participants.
+    """
+    out = df.copy()
+    for direction in DIRECTION_ORDER:
+        out[f"tail_phi_{direction}"] = np.nan
+    out["tail_fold"] = np.nan
+
+    primary = out[out["treatment"] == PRIMARY_TREATMENT]
+    fold_map = _assign_pid_folds(primary["pid"], n_folds, seed)
+    if len(set(fold_map.values())) < 2:
+        return out
+
+    primary_pids = set(fold_map)
+    for fold in sorted(set(fold_map.values())):
+        valid_pids = {pid for pid, pid_fold in fold_map.items() if pid_fold == fold}
+        train_pids = primary_pids.difference(valid_pids)
+        train_pairs = _tail_pair_frame(out, train_pids)
+        valid_pairs = _tail_pair_frame(out, valid_pids)
+        if train_pairs.empty or valid_pairs.empty:
+            continue
+
+        x_train = _tail_feature_matrix(out, train_pairs)
+        y_train = train_pairs["tail_target"].to_numpy(dtype=float)
+        coef = _fit_ridge(x_train, y_train, ridge)
+
+        x_obs = _tail_feature_matrix(out, valid_pairs)
+        x0 = _tail_feature_matrix(out, valid_pairs, action_override=0.0)
+        x1 = _tail_feature_matrix(out, valid_pairs, action_override=1.0)
+        q_obs = x_obs @ coef
+        q0 = x0 @ coef
+        q1 = x1 @ coef
+
+        future = out.loc[valid_pairs["future_idx"].to_numpy()]
+        prob = pd.to_numeric(future["prob_sent"], errors="coerce").to_numpy(dtype=float)
+        action = pd.to_numeric(future["sent_value"], errors="coerce").to_numpy(
+            dtype=float
+        )
+        tail = valid_pairs["tail_target"].to_numpy(dtype=float)
+        common = (action - prob) * (tail - q_obs) + prob * (1.0 - prob) * (q1 - q0)
+
+        start_idx = valid_pairs["start_idx"].to_numpy(dtype=int)
+        for direction in DIRECTION_ORDER:
+            g_value = pd.to_numeric(
+                future[f"g_{direction}"], errors="coerce"
+            ).to_numpy(dtype=float)
+            contributions = pd.DataFrame(
+                {"start_idx": start_idx, "value": g_value * common}
+            )
+            totals = contributions.groupby("start_idx", sort=False)["value"].sum()
+            out.loc[totals.index, f"tail_phi_{direction}"] = totals.to_numpy()
+
+        valid_start_idx = primary.loc[primary["pid"].isin(valid_pids)].index
+        out.loc[valid_start_idx, "tail_fold"] = fold
+
+    return out
+
+
 def _add_analysis_columns(
     df: pd.DataFrame,
     policy_reference_probability: float,
@@ -343,13 +547,11 @@ def prepare_data(
     )
 
 
-def estimate_from_subset(
-    subset: pd.DataFrame, utility_column: str, score_column: str
-) -> float:
-    usable = subset[[utility_column, score_column]].dropna()
+def estimate_from_subset(subset: pd.DataFrame, pseudo_column: str) -> float:
+    usable = subset[[pseudo_column]].dropna()
     if usable.empty:
         return np.nan
-    return float(np.mean(usable[utility_column] * usable[score_column]))
+    return float(np.mean(usable[pseudo_column]))
 
 
 def normal_ci(estimate: float, se: float) -> tuple[float, float]:
@@ -372,19 +574,17 @@ def net_ratio_reportable(d_net: float, d_move: float) -> bool:
 
 def ratio_delta_summaries(
     subset: pd.DataFrame,
-    utility_column: str,
-    score_column: str,
+    pseudo_column: str,
     direction: str,
 ) -> dict[str, object]:
     columns = [
         "pid",
-        utility_column,
-        score_column,
+        pseudo_column,
         f"denom_net_{direction}",
         f"denom_move_{direction}",
         f"denom_kl_sq_{direction}",
     ]
-    usable = subset[columns].dropna(subset=[utility_column, score_column]).copy()
+    usable = subset[columns].dropna(subset=[pseudo_column]).copy()
 
     empty = {
         "theta_delta_se": np.nan,
@@ -403,7 +603,7 @@ def ratio_delta_summaries(
     if usable.empty:
         return empty
 
-    usable["_x"] = usable[utility_column] * usable[score_column]
+    usable["_x"] = usable[pseudo_column]
     usable["_m"] = 1.0
     totals = usable.groupby("pid", sort=False).agg(
         x=("_x", "sum"),
@@ -497,6 +697,7 @@ def summarize_subset(
     phase: str,
     message_type: str | None,
     prior_engagement: str | None,
+    estimator: str,
 ) -> dict[str, object]:
     subset = df[(df["treatment"] == treatment) & (df["phase"] == phase)]
     if message_type is not None:
@@ -509,14 +710,21 @@ def summarize_subset(
         raise ValueError(f"Unknown prior engagement stratum: {prior_engagement}")
 
     score_column = f"score_{direction}"
-    estimate = estimate_from_subset(subset, utility.column, score_column)
-    usable = subset[[utility.column, score_column]].dropna()
+    if estimator == DIRECT_ESTIMATOR:
+        subset = subset.copy()
+        pseudo_column = "_pseudo_contribution"
+        subset[pseudo_column] = subset[utility.column] * subset[score_column]
+    elif estimator == TAIL_ESTIMATOR:
+        if utility.name != TAIL_AUGMENTED_UTILITY:
+            raise ValueError("Tail augmentation is implemented only for app opening.")
+        pseudo_column = f"tail_phi_{direction}"
+    else:
+        raise ValueError(f"Unknown estimator: {estimator}")
+
+    estimate = estimate_from_subset(subset, pseudo_column)
+    usable = subset[[pseudo_column]].dropna()
     n_decision_points = int(usable.shape[0])
-    n_participants = int(
-        subset.loc[
-            subset[[utility.column, score_column]].notna().all(axis=1), "pid"
-        ].nunique()
-    )
+    n_participants = int(subset.loc[usable.index, "pid"].nunique())
     mean_prob = float(subset["prob_sent"].mean()) if len(subset) else np.nan
     usable_index = usable.index
     d_net = (
@@ -565,6 +773,8 @@ def summarize_subset(
         "utility": utility.name,
         "utility_label": utility.label,
         "utility_family": utility.family,
+        "estimator": estimator,
+        "estimator_label": ESTIMATOR_LABELS[estimator],
         "direction": direction,
         "direction_label": DIRECTION_LABELS[direction],
         "estimate": estimate,
@@ -583,7 +793,7 @@ def summarize_subset(
         "theta_per_move": ratio_or_nan(d_move),
         "theta_per_kl": ratio_or_nan(kl_norm),
     }
-    row.update(ratio_delta_summaries(subset, utility.column, score_column, direction))
+    row.update(ratio_delta_summaries(subset, pseudo_column, direction))
     row["se"] = row["theta_delta_se"]
     row["ci_low"] = row["theta_delta_ci_low"]
     row["ci_high"] = row["theta_delta_ci_high"]
@@ -596,7 +806,8 @@ def make_all_estimates(df: pd.DataFrame, n_bootstrap: int, seed: int) -> pd.Data
     ``n_bootstrap`` and ``seed`` are retained for compatibility with earlier
     commands; the reported intervals use participant-level Wald standard errors.
     """
-    _ = (n_bootstrap, seed)
+    _ = n_bootstrap
+    df = add_tail_augmented_app_open_pseudooutcomes(df, seed=seed)
     observed_treatments = set(df["treatment"].dropna())
     treatments = [arm for arm in TREATMENT_ORDER if arm in observed_treatments]
     if not treatments:
@@ -610,25 +821,17 @@ def make_all_estimates(df: pd.DataFrame, n_bootstrap: int, seed: int) -> pd.Data
         MESSAGE_TYPE_RESTAURANT,
     ]
 
+    def estimators_for(treatment: str, utility: UtilitySpec) -> list[str]:
+        if treatment == PRIMARY_TREATMENT and utility.name == TAIL_AUGMENTED_UTILITY:
+            return [TAIL_ESTIMATOR, DIRECT_ESTIMATOR]
+        return [DIRECT_ESTIMATOR]
+
     rows: list[dict[str, object]] = []
     for treatment in treatments:
         for phase in phases:
             for utility in UTILITY_SPECS:
                 for direction in DIRECTION_ORDER:
-                    rows.append(
-                        summarize_subset(
-                            df,
-                            utility,
-                            direction,
-                            treatment,
-                            phase,
-                            None,
-                            None,
-                        )
-                    )
-            for message_type in message_types:
-                for utility in UTILITY_SPECS:
-                    for direction in DIRECTION_ORDER:
+                    for estimator in estimators_for(treatment, utility):
                         rows.append(
                             summarize_subset(
                                 df,
@@ -636,10 +839,27 @@ def make_all_estimates(df: pd.DataFrame, n_bootstrap: int, seed: int) -> pd.Data
                                 direction,
                                 treatment,
                                 phase,
-                                message_type,
                                 None,
+                                None,
+                                estimator,
                             )
                         )
+            for message_type in message_types:
+                for utility in UTILITY_SPECS:
+                    for direction in DIRECTION_ORDER:
+                        for estimator in estimators_for(treatment, utility):
+                            rows.append(
+                                summarize_subset(
+                                    df,
+                                    utility,
+                                    direction,
+                                    treatment,
+                                    phase,
+                                    message_type,
+                                    None,
+                                    estimator,
+                                )
+                            )
     return pd.DataFrame(rows)
 
 
@@ -655,20 +875,23 @@ def make_prior_engagement_curve_estimates(
     if PRIMARY_TREATMENT not in set(df["treatment"].dropna()):
         return pd.DataFrame()
 
-    _ = (n_bootstrap, seed)
+    _ = n_bootstrap
+    df = add_tail_augmented_app_open_pseudooutcomes(df, seed=seed)
     rows: list[dict[str, object]] = []
     utility = UTILITY_SPECS[0]
     for phase_index, phase in enumerate(PHASE_LABELS, start=1):
         for prior_engagement in PRIOR_ENGAGEMENT_ORDER:
-            row = summarize_subset(
-                df,
-                utility,
-                "dosage",
-                PRIMARY_TREATMENT,
-                phase,
-                None,
-                prior_engagement,
-            )
-            row["phase_index"] = phase_index
-            rows.append(row)
+            for estimator in [TAIL_ESTIMATOR, DIRECT_ESTIMATOR]:
+                row = summarize_subset(
+                    df,
+                    utility,
+                    "dosage",
+                    PRIMARY_TREATMENT,
+                    phase,
+                    None,
+                    prior_engagement,
+                    estimator,
+                )
+                row["phase_index"] = phase_index
+                rows.append(row)
     return pd.DataFrame(rows)
