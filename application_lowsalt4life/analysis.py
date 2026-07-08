@@ -95,6 +95,9 @@ PHASE_LABELS = {
     "month_5_6": "Months 5--6",
 }
 
+DENOMINATOR_TOL = 1e-12
+NET_RATIO_MIN_MOVE_FRACTION = 0.10
+
 
 def normalize_decision_points(
     df: pd.DataFrame, invalid_prob_action: str
@@ -242,6 +245,24 @@ def add_future_utilities_and_scores(df: pd.DataFrame) -> pd.DataFrame:
         df[f"score_{direction}"] = centered_score.groupby(
             df["pid"], sort=False
         ).transform(reverse_cumsum)
+
+        policy_weight = df["prob_sent"] * (1.0 - df["prob_sent"])
+        g_value = df[f"g_{direction}"]
+        df[f"denom_net_{direction}"] = (policy_weight * g_value).groupby(
+            df["pid"], sort=False
+        ).transform(reverse_cumsum)
+        df[f"denom_pos_{direction}"] = (
+            policy_weight * g_value.clip(lower=0.0)
+        ).groupby(df["pid"], sort=False).transform(reverse_cumsum)
+        df[f"denom_neg_{direction}"] = (
+            policy_weight * (-g_value).clip(lower=0.0)
+        ).groupby(df["pid"], sort=False).transform(reverse_cumsum)
+        df[f"denom_move_{direction}"] = (
+            df[f"denom_pos_{direction}"] + df[f"denom_neg_{direction}"]
+        )
+        df[f"denom_kl_sq_{direction}"] = (policy_weight * g_value**2).groupby(
+            df["pid"], sort=False
+        ).transform(reverse_cumsum)
     return df
 
 
@@ -356,6 +377,143 @@ def bootstrap_se(
     ), float(np.nanquantile(boot, 0.975))
 
 
+def normal_ci(estimate: float, se: float) -> tuple[float, float]:
+    if not np.isfinite(estimate) or not np.isfinite(se):
+        return np.nan, np.nan
+    return float(estimate - 1.96 * se), float(estimate + 1.96 * se)
+
+
+def net_ratio_reportable(d_net: float, d_move: float) -> bool:
+    if not np.isfinite(d_net) or abs(d_net) <= DENOMINATOR_TOL:
+        return False
+    if (
+        np.isfinite(d_move)
+        and d_move > DENOMINATOR_TOL
+        and abs(d_net) / d_move < NET_RATIO_MIN_MOVE_FRACTION
+    ):
+        return False
+    return True
+
+
+def ratio_delta_summaries(
+    subset: pd.DataFrame,
+    utility_column: str,
+    score_column: str,
+    direction: str,
+) -> dict[str, object]:
+    columns = [
+        "pid",
+        utility_column,
+        score_column,
+        f"denom_net_{direction}",
+        f"denom_move_{direction}",
+        f"denom_kl_sq_{direction}",
+    ]
+    usable = subset[columns].dropna(subset=[utility_column, score_column]).copy()
+
+    empty = {
+        "theta_delta_se": np.nan,
+        "theta_delta_ci_low": np.nan,
+        "theta_delta_ci_high": np.nan,
+    }
+    for scale in ("net", "move", "kl"):
+        empty.update(
+            {
+                f"theta_per_{scale}_se": np.nan,
+                f"theta_per_{scale}_ci_low": np.nan,
+                f"theta_per_{scale}_ci_high": np.nan,
+                f"theta_per_{scale}_reportable": False,
+            }
+        )
+    if usable.empty:
+        return empty
+
+    usable["_x"] = usable[utility_column] * usable[score_column]
+    usable["_m"] = 1.0
+    totals = usable.groupby("pid", sort=False).agg(
+        x=("_x", "sum"),
+        m=("_m", "sum"),
+        net=(f"denom_net_{direction}", "sum"),
+        move=(f"denom_move_{direction}", "sum"),
+        kl_sq=(f"denom_kl_sq_{direction}", "sum"),
+    )
+    n_participants = totals.shape[0]
+    if n_participants < 2:
+        return empty
+
+    mean_m = float(totals["m"].mean())
+    if mean_m <= 0 or not np.isfinite(mean_m):
+        return empty
+
+    theta = float(totals["x"].mean() / mean_m)
+
+    def se_from_if(values: pd.Series | np.ndarray) -> float:
+        arr = np.asarray(values, dtype=float)
+        if arr.size < 2 or not np.all(np.isfinite(arr)):
+            return np.nan
+        return float(np.std(arr, ddof=1) / np.sqrt(arr.size))
+
+    result = dict(empty)
+    theta_if = (totals["x"] - theta * totals["m"]) / mean_m
+    theta_se = se_from_if(theta_if)
+    theta_low, theta_high = normal_ci(theta, theta_se)
+    result.update(
+        {
+            "theta_delta_se": theta_se,
+            "theta_delta_ci_low": theta_low,
+            "theta_delta_ci_high": theta_high,
+        }
+    )
+
+    for scale in ("net", "move"):
+        mean_c_total = float(totals[scale].mean())
+        c_mean = mean_c_total / mean_m
+        ratio = theta / c_mean if abs(c_mean) > DENOMINATOR_TOL else np.nan
+        if np.isfinite(ratio) and abs(mean_c_total) > DENOMINATOR_TOL:
+            ratio_if = (totals["x"] - ratio * totals[scale]) / mean_c_total
+            ratio_se = se_from_if(ratio_if)
+            ratio_low, ratio_high = normal_ci(ratio, ratio_se)
+        else:
+            ratio_se, ratio_low, ratio_high = np.nan, np.nan, np.nan
+        if scale == "net":
+            d_move = float(totals["move"].mean() / mean_m)
+            reportable = net_ratio_reportable(c_mean, d_move)
+        else:
+            reportable = bool(np.isfinite(c_mean) and c_mean > DENOMINATOR_TOL)
+        result.update(
+            {
+                f"theta_per_{scale}_se": ratio_se,
+                f"theta_per_{scale}_ci_low": ratio_low,
+                f"theta_per_{scale}_ci_high": ratio_high,
+                f"theta_per_{scale}_reportable": reportable,
+            }
+        )
+
+    mean_kl_sq_total = float(totals["kl_sq"].mean())
+    kl_sq_mean = mean_kl_sq_total / mean_m
+    kl_norm = float(np.sqrt(kl_sq_mean)) if kl_sq_mean >= 0 else np.nan
+    ratio_kl = theta / kl_norm if kl_norm > DENOMINATOR_TOL else np.nan
+    if np.isfinite(ratio_kl):
+        kl_if = (totals["kl_sq"] - kl_sq_mean * totals["m"]) / mean_m
+        kl_norm_if = kl_if / (2.0 * kl_norm)
+        ratio_kl_if = (theta_if - ratio_kl * kl_norm_if) / kl_norm
+        ratio_kl_se = se_from_if(ratio_kl_if)
+        ratio_kl_low, ratio_kl_high = normal_ci(ratio_kl, ratio_kl_se)
+    else:
+        ratio_kl_se, ratio_kl_low, ratio_kl_high = np.nan, np.nan, np.nan
+    result.update(
+        {
+            "theta_per_kl_se": ratio_kl_se,
+            "theta_per_kl_ci_low": ratio_kl_low,
+            "theta_per_kl_ci_high": ratio_kl_high,
+            "theta_per_kl_reportable": bool(
+                np.isfinite(kl_norm) and kl_norm > DENOMINATOR_TOL
+            ),
+        }
+    )
+    return result
+
+
 def summarize_subset(
     df: pd.DataFrame,
     utility: UtilitySpec,
@@ -373,14 +531,52 @@ def summarize_subset(
     score_column = f"score_{direction}"
     estimate = estimate_from_subset(subset, utility.column, score_column)
     se, low, high = bootstrap_se(subset, utility.column, score_column, n_bootstrap, rng)
-    n_decision_points = int(subset[[utility.column, score_column]].dropna().shape[0])
+    usable = subset[[utility.column, score_column]].dropna()
+    n_decision_points = int(usable.shape[0])
     n_participants = int(
         subset.loc[
             subset[[utility.column, score_column]].notna().all(axis=1), "pid"
         ].nunique()
     )
     mean_prob = float(subset["prob_sent"].mean()) if len(subset) else np.nan
-    return {
+    usable_index = usable.index
+    d_net = (
+        float(subset.loc[usable_index, f"denom_net_{direction}"].mean())
+        if len(usable_index)
+        else np.nan
+    )
+    d_pos = (
+        float(subset.loc[usable_index, f"denom_pos_{direction}"].mean())
+        if len(usable_index)
+        else np.nan
+    )
+    d_neg = (
+        float(subset.loc[usable_index, f"denom_neg_{direction}"].mean())
+        if len(usable_index)
+        else np.nan
+    )
+    d_move = (
+        float(subset.loc[usable_index, f"denom_move_{direction}"].mean())
+        if len(usable_index)
+        else np.nan
+    )
+    kl_sq = (
+        float(subset.loc[usable_index, f"denom_kl_sq_{direction}"].mean())
+        if len(usable_index)
+        else np.nan
+    )
+    kl_norm = float(np.sqrt(kl_sq)) if np.isfinite(kl_sq) and kl_sq >= 0 else np.nan
+
+    def ratio_or_nan(denominator: float) -> float:
+        if (
+            not np.isfinite(estimate)
+            or not np.isfinite(denominator)
+            or abs(denominator) <= DENOMINATOR_TOL
+        ):
+            return np.nan
+        return float(estimate / denominator)
+
+    row = {
         "treatment": treatment,
         "phase": phase,
         "phase_label": PHASE_LABELS.get(phase, phase),
@@ -397,7 +593,17 @@ def summarize_subset(
         "n_decision_points": n_decision_points,
         "n_participants": n_participants,
         "mean_prob_sent": mean_prob,
+        "d_net": d_net,
+        "d_pos": d_pos,
+        "d_neg": d_neg,
+        "d_move": d_move,
+        "kl_norm": kl_norm,
+        "theta_per_net": ratio_or_nan(d_net),
+        "theta_per_move": ratio_or_nan(d_move),
+        "theta_per_kl": ratio_or_nan(kl_norm),
     }
+    row.update(ratio_delta_summaries(subset, utility.column, score_column, direction))
+    return row
 
 
 def make_all_estimates(df: pd.DataFrame, n_bootstrap: int, seed: int) -> pd.DataFrame:

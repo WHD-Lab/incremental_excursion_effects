@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -34,6 +35,10 @@ class OmittedModeratorConfig:
     horizon: int = 100
     burden_max: int = 3
     utility_gamma: float = 0.98
+
+
+DENOMINATOR_TOL = 1e-12
+NET_RATIO_MIN_MOVE_FRACTION = 0.10
 
 
 def utility_weights(cfg: OmittedModeratorConfig) -> np.ndarray:
@@ -231,8 +236,13 @@ def exact_recursions(cfg: OmittedModeratorConfig) -> dict[str, object]:
         "g_s3": np.array([2 * state[2] - 1 for state in states], dtype=float),
     }
     truths: dict[str, float] = {}
+    standardizations: dict[str, dict[str, float]] = {}
     for label, g_values in directions.items():
         theta = 0.0
+        d_net = 0.0
+        d_pos = 0.0
+        d_neg = 0.0
+        kl_sq = 0.0
         for u in range(cfg.horizon):
             time_idx = u + 1
             for state in states:
@@ -241,10 +251,26 @@ def exact_recursions(cfg: OmittedModeratorConfig) -> dict[str, object]:
                 if mass == 0:
                     continue
                 p_obs = float(treatment_prob(np.array([state], dtype=int))[0])
-                theta += mass * g_values[state_idx] * p_obs * (1 - p_obs) * (
-                    q[u, state_idx, 1] - q[u, state_idx, 0]
-                )
+                g_val = float(g_values[state_idx])
+                weight = p_obs * (1 - p_obs)
+                theta += mass * g_val * weight * (q[u, state_idx, 1] - q[u, state_idx, 0])
+                d_net += mass * weight * g_val
+                d_pos += mass * weight * max(g_val, 0.0)
+                d_neg += mass * weight * max(-g_val, 0.0)
+                kl_sq += mass * weight * g_val**2
         truths[label] = float(theta)
+        d_move = d_pos + d_neg
+        kl_norm = float(np.sqrt(kl_sq))
+        standardizations[label] = {
+            "d_net": float(d_net),
+            "d_pos": float(d_pos),
+            "d_neg": float(d_neg),
+            "d_move": float(d_move),
+            "kl_norm": kl_norm,
+            "theta_per_net": float(theta / d_net) if abs(d_net) > 1e-12 else float("nan"),
+            "theta_per_move": float(theta / d_move) if d_move > 0 else float("nan"),
+            "theta_per_kl": float(theta / kl_norm) if kl_norm > 0 else float("nan"),
+        }
 
     return {
         "states": states,
@@ -253,6 +279,7 @@ def exact_recursions(cfg: OmittedModeratorConfig) -> dict[str, object]:
         "dist": dist,
         "weights": weights,
         "truths": truths,
+        "standardizations": standardizations,
     }
 
 
@@ -485,6 +512,91 @@ def summarise_records(
     return out
 
 
+def scale_is_reportable(scale: str, standardization: dict[str, float]) -> bool:
+    if scale == "net":
+        d_net = float(standardization["d_net"])
+        d_move = float(standardization["d_move"])
+        if abs(d_net) <= DENOMINATOR_TOL:
+            return False
+        if d_move > DENOMINATOR_TOL and abs(d_net) / d_move < NET_RATIO_MIN_MOVE_FRACTION:
+            return False
+        return True
+    key = "d_move" if scale == "move" else "kl_norm"
+    return float(standardization[key]) > DENOMINATOR_TOL
+
+
+def summarise_standardized_records(
+    records: list[dict[str, float | str]],
+    truths: dict[str, float],
+    standardizations: dict[str, dict[str, float]],
+) -> list[dict[str, float | str]]:
+    targets = ["g_s2", "g_s3"]
+    estimators = ["direct", "aug_tail_crossfit", "aug_tail_oracle"]
+    scales = [
+        ("net", "Net dosage", "d_net", "theta_per_net"),
+        ("move", "Movement", "d_move", "theta_per_move"),
+        ("kl", "KL norm", "kl_norm", "theta_per_kl"),
+    ]
+    out: list[dict[str, float | str]] = []
+    for target in targets:
+        target_records = [r for r in records if r["target"] == target]
+        for scale, scale_label, denominator_key, truth_key in scales:
+            standardization = standardizations[target]
+            if not scale_is_reportable(scale, standardization):
+                continue
+            denominator = float(standardization[denominator_key])
+            truth = float(standardization[truth_key])
+            direct_vals = np.array(
+                [
+                    float(r["estimate"]) / denominator
+                    for r in target_records
+                    if r["estimator"] == "direct"
+                ],
+                dtype=float,
+            )
+            direct_var = (
+                float(np.var(direct_vals, ddof=1)) if direct_vals.size > 1 else float("nan")
+            )
+            for estimator in estimators:
+                vals = np.array(
+                    [
+                        float(r["estimate"]) / denominator
+                        for r in target_records
+                        if r["estimator"] == estimator
+                    ],
+                    dtype=float,
+                )
+                ses = np.array(
+                    [
+                        float(r["se"]) / abs(denominator)
+                        for r in target_records
+                        if r["estimator"] == estimator
+                    ],
+                    dtype=float,
+                )
+                covered = np.abs(vals - truth) <= 1.96 * ses
+                rel_eff = float("nan")
+                if np.isfinite(direct_var) and direct_var > 0 and vals.size > 1:
+                    rel_eff = direct_var / float(np.var(vals, ddof=1))
+                out.append(
+                    {
+                        "target": target,
+                        "scale": scale,
+                        "scale_label": scale_label,
+                        "estimator": estimator,
+                        "truth": truth,
+                        "mean_estimate": float(np.mean(vals)),
+                        "bias": float(np.mean(vals) - truth),
+                        "mc_sd": float(np.std(vals, ddof=1)),
+                        "rmse": float(np.sqrt(np.mean((vals - truth) ** 2))),
+                        "mean_se": float(np.mean(ses)),
+                        "coverage": float(np.mean(covered)),
+                        "rel_eff_vs_direct": rel_eff,
+                    }
+                )
+    return out
+
+
 def run_mc(
     n: int,
     r: int,
@@ -523,6 +635,11 @@ def run_mc(
     return exact, records
 
 
+def read_records_csv(path: Path) -> list[dict[str, float | str]]:
+    with path.open("r", encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Run the Section 7.3 omitted-moderator simulation."
@@ -541,6 +658,11 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=Path("simulation_study") / "output" / "section73_final",
         help="Output directory for CSV summaries.",
+    )
+    parser.add_argument(
+        "--standardization-only",
+        action="store_true",
+        help="Write exact direction-scale tables without rerunning Monte Carlo replicates.",
     )
     return parser.parse_args()
 
@@ -587,18 +709,79 @@ def write_caption(path: Path, *, n: int, r: int, horizon: int, folds: int) -> No
     )
 
 
-def main() -> None:
-    args = parse_args()
-    cfg = OmittedModeratorConfig()
-    exact, records = run_mc(
-        n=args.n,
-        r=args.r,
-        seed=args.seed,
-        cfg=cfg,
-        n_folds=args.folds,
+def write_standardization_table(path: Path, rows: list[dict[str, object]]) -> None:
+    target_labels = {"g_s2": r"$g^{(2)}$", "g_s3": r"$g^{(3)}$"}
+    lines = [
+        r"\begin{tabular}{lrrrrrr}",
+        r"\hline",
+        r"Target & Truth & $D_{\mathrm{net}}$ & $D_+$ & $D_-$ & $D_{\mathrm{move}}$ & $\|g\|_M$ \\",
+        r"\hline",
+    ]
+    for row in rows:
+        lines.append(
+            f"{target_labels[str(row['target'])]} & "
+            f"{float(row['theta_true']):.4f} & "
+            f"{float(row['d_net']):.4f} & "
+            f"{float(row['d_pos']):.4f} & "
+            f"{float(row['d_neg']):.4f} & "
+            f"{float(row['d_move']):.4f} & "
+            f"{float(row['kl_norm']):.4f} \\\\"
+        )
+    lines.extend([r"\hline", r"\end{tabular}"])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def write_standardized_tex_table(
+    path: Path,
+    rows: list[dict[str, float | str]],
+    n_folds: int,
+) -> None:
+    labels = {
+        "direct": "Direct score",
+        "aug_tail_crossfit": f"Augmented, tail ({n_folds}-fold)",
+        "aug_tail_oracle": "Oracle tail regression",
+    }
+    target_labels = {"g_s2": r"$g^{(2)}$", "g_s3": r"$g^{(3)}$"}
+    scale_order = {"move": 0, "kl": 1}
+    display_rows = [
+        row
+        for row in rows
+        if str(row["scale"]) in scale_order
+    ]
+    display_rows.sort(
+        key=lambda row: (
+            str(row["target"]),
+            scale_order[str(row["scale"])],
+            ["direct", "aug_tail_crossfit", "aug_tail_oracle"].index(str(row["estimator"])),
+        )
     )
-    summary = summarise_records(records, exact["truths"])
-    truth_rows = [
+    lines = [
+        r"\begin{tabular}{lllcccccc}",
+        r"\hline",
+        r"Target & Scale & Estimator & Truth & Bias & MC s.d. & RMSE & Coverage & Rel. eff. \\",
+        r"\hline",
+    ]
+    for row in display_rows:
+        bias = float(row["bias"])
+        bias_text = f"{bias:.4f}" if bias >= 0 else f"${bias:.4f}$"
+        lines.append(
+            f"{target_labels[str(row['target'])]} & {row['scale_label']} & "
+            f"{labels[str(row['estimator'])]} & {float(row['truth']):.4f} & "
+            f"{bias_text} & {float(row['mc_sd']):.4f} & {float(row['rmse']):.4f} & "
+            f"{float(row['coverage']):.3f} & {float(row['rel_eff_vs_direct']):.2f} \\\\"
+        )
+    lines.extend([r"\hline", r"\end{tabular}"])
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def truth_rows_from_exact(
+    exact: dict[str, object],
+    cfg: OmittedModeratorConfig,
+    args: argparse.Namespace,
+) -> list[dict[str, object]]:
+    return [
         {
             "config": cfg.name,
             "n": args.n,
@@ -610,18 +793,77 @@ def main() -> None:
             "horizon": cfg.horizon,
             "burden_max": cfg.burden_max,
             "utility_gamma": cfg.utility_gamma,
+            **exact["standardizations"][target],
         }
         for target, truth in exact["truths"].items()
     ]
+
+
+def main() -> None:
+    args = parse_args()
+    cfg = OmittedModeratorConfig()
+    if args.standardization_only:
+        exact = exact_recursions(cfg)
+        truth_rows = truth_rows_from_exact(exact, cfg, args)
+        truth_path = args.out / "section73_truth.csv"
+        standardization_path = args.out / "section73_standardization.csv"
+        standardization_tex = args.out / "section73_standardization.tex"
+        standardized_summary_path = args.out / "section73_standardized_summary.csv"
+        standardized_table_path = args.out / "section73_standardized_summary.tex"
+        write_csv(truth_path, truth_rows)
+        write_csv(standardization_path, truth_rows)
+        write_standardization_table(standardization_tex, truth_rows)
+        replicates_path = args.out / "section73_replicates.csv"
+        if replicates_path.exists():
+            records = read_records_csv(replicates_path)
+            standardized_summary = summarise_standardized_records(
+                records,
+                exact["truths"],
+                exact["standardizations"],
+            )
+            write_csv(standardized_summary_path, standardized_summary)
+            write_standardized_tex_table(
+                standardized_table_path,
+                standardized_summary,
+                args.folds,
+            )
+        return
+
+    exact, records = run_mc(
+        n=args.n,
+        r=args.r,
+        seed=args.seed,
+        cfg=cfg,
+        n_folds=args.folds,
+    )
+    summary = summarise_records(records, exact["truths"])
+    standardized_summary = summarise_standardized_records(
+        records,
+        exact["truths"],
+        exact["standardizations"],
+    )
+    truth_rows = truth_rows_from_exact(exact, cfg, args)
     truth_path = args.out / "section73_truth.csv"
+    standardization_path = args.out / "section73_standardization.csv"
     replicates_path = args.out / "section73_replicates.csv"
     summary_path = args.out / "section73_summary.csv"
     table_path = args.out / "section73_summary.tex"
+    standardization_tex = args.out / "section73_standardization.tex"
+    standardized_summary_path = args.out / "section73_standardized_summary.csv"
+    standardized_table_path = args.out / "section73_standardized_summary.tex"
     caption_path = args.out / "section73_caption.tex"
     write_csv(truth_path, truth_rows)
+    write_csv(standardization_path, truth_rows)
     write_csv(replicates_path, records)
     write_csv(summary_path, summary)
+    write_csv(standardized_summary_path, standardized_summary)
     write_tex_table(table_path, summary, args.folds)
+    write_standardization_table(standardization_tex, truth_rows)
+    write_standardized_tex_table(
+        standardized_table_path,
+        standardized_summary,
+        args.folds,
+    )
     write_caption(
         caption_path,
         n=args.n,
@@ -660,9 +902,13 @@ def main() -> None:
         },
         outputs=[
             truth_path,
+            standardization_path,
             replicates_path,
             summary_path,
             table_path,
+            standardization_tex,
+            standardized_summary_path,
+            standardized_table_path,
             caption_path,
         ],
     )

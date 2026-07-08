@@ -118,6 +118,20 @@ def fmt_num(value: object, digits: int = 3) -> str:
     return f"{float(value):.{digits}f}"
 
 
+def fmt_ratio_ci(
+    estimate: object,
+    low: object,
+    high: object,
+    reportable: object,
+    digits: int = 3,
+) -> str:
+    if not bool(reportable):
+        return "NR"
+    if pd.isna(estimate) or pd.isna(low) or pd.isna(high):
+        return "TBD"
+    return f"{float(estimate):.{digits}f} ({float(low):.{digits}f}, {float(high):.{digits}f})"
+
+
 def format_results_for_latex(df: pd.DataFrame) -> pd.DataFrame:
     out = df.copy()
     out["Estimate"] = out["estimate"].map(lambda x: fmt_num(x, 3))
@@ -136,6 +150,38 @@ def format_results_for_latex(df: pd.DataFrame) -> pd.DataFrame:
     out["Phase"] = out["phase_label"]
     out["Direction"] = out["direction_label"]
     out["Utility"] = out["utility_label"]
+    out["D net"] = out["d_net"].map(lambda x: fmt_num(x, 3))
+    out["D+"] = out["d_pos"].map(lambda x: fmt_num(x, 3))
+    out["D-"] = out["d_neg"].map(lambda x: fmt_num(x, 3))
+    out["D move"] = out["d_move"].map(lambda x: fmt_num(x, 3))
+    out["KL norm"] = out["kl_norm"].map(lambda x: fmt_num(x, 3))
+    out["Net ratio"] = [
+        fmt_ratio_ci(est, low, high, reportable)
+        for est, low, high, reportable in zip(
+            out["theta_per_net"],
+            out["theta_per_net_ci_low"],
+            out["theta_per_net_ci_high"],
+            out["theta_per_net_reportable"],
+        )
+    ]
+    out["Move ratio"] = [
+        fmt_ratio_ci(est, low, high, reportable)
+        for est, low, high, reportable in zip(
+            out["theta_per_move"],
+            out["theta_per_move_ci_low"],
+            out["theta_per_move_ci_high"],
+            out["theta_per_move_reportable"],
+        )
+    ]
+    out["KL ratio"] = [
+        fmt_ratio_ci(est, low, high, reportable)
+        for est, low, high, reportable in zip(
+            out["theta_per_kl"],
+            out["theta_per_kl_ci_low"],
+            out["theta_per_kl_ci_high"],
+            out["theta_per_kl_reportable"],
+        )
+    ]
     out["Message type"] = out["message_type"].replace(
         {
             MESSAGE_TYPE_GROCERY: "Grocery store",
@@ -181,6 +227,56 @@ def write_outputs(estimates: pd.DataFrame, out_dir: Path) -> None:
             "95% CI",
             "N",
             "Participants",
+        ],
+    )
+
+    primary_standardization = (
+        formatted[
+            (formatted["treatment"] == PRIMARY_TREATMENT)
+            & (formatted["message_type"] == "All")
+            & (formatted["utility"] == UTILITY_SPECS[0].name)
+            & (formatted["direction"].isin(DIRECTION_ORDER))
+        ]
+        .copy()
+        .drop_duplicates(["phase", "direction"])
+    )
+    primary_standardization.to_csv(
+        out_dir / "lowsalt4life_table_standardization.csv",
+        index=False,
+    )
+    write_latex_table(
+        out_dir / "lowsalt4life_table_standardization.tex",
+        primary_standardization,
+        [
+            "Phase",
+            "Direction",
+            "D net",
+            "D+",
+            "D-",
+            "D move",
+            "KL norm",
+        ],
+    )
+
+    primary_standardized_estimates = formatted[
+        (formatted["treatment"] == PRIMARY_TREATMENT)
+        & (formatted["message_type"] == "All")
+        & (formatted["direction"].isin(DIRECTION_ORDER))
+    ].copy()
+    primary_standardized_estimates.to_csv(
+        out_dir / "lowsalt4life_table_standardized_estimates.csv",
+        index=False,
+    )
+    write_latex_table(
+        out_dir / "lowsalt4life_table_standardized_estimates.tex",
+        primary_standardized_estimates,
+        [
+            "Phase",
+            "Utility",
+            "Direction",
+            "Net ratio",
+            "Move ratio",
+            "KL ratio",
         ],
     )
 
@@ -237,6 +333,56 @@ def write_outputs(estimates: pd.DataFrame, out_dir: Path) -> None:
             "95% CI",
             "N",
             "Participants",
+        ],
+    )
+
+    exploratory_standardization = (
+        formatted[
+            (formatted["treatment"] == EXPLORATORY_TREATMENT)
+            & (formatted["message_type"] == "All")
+            & (formatted["utility"] == UTILITY_SPECS[0].name)
+            & (formatted["direction"].isin(DIRECTION_ORDER))
+        ]
+        .copy()
+        .drop_duplicates(["phase", "direction"])
+    )
+    exploratory_standardization.to_csv(
+        out_dir / "lowsalt4life_table_optimized_standardization.csv",
+        index=False,
+    )
+    write_latex_table(
+        out_dir / "lowsalt4life_table_optimized_standardization.tex",
+        exploratory_standardization,
+        [
+            "Phase",
+            "Direction",
+            "D net",
+            "D+",
+            "D-",
+            "D move",
+            "KL norm",
+        ],
+    )
+
+    exploratory_standardized_estimates = formatted[
+        (formatted["treatment"] == EXPLORATORY_TREATMENT)
+        & (formatted["message_type"] == "All")
+        & (formatted["direction"].isin(DIRECTION_ORDER))
+    ].copy()
+    exploratory_standardized_estimates.to_csv(
+        out_dir / "lowsalt4life_table_optimized_standardized_estimates.csv",
+        index=False,
+    )
+    write_latex_table(
+        out_dir / "lowsalt4life_table_optimized_standardized_estimates.tex",
+        exploratory_standardized_estimates,
+        [
+            "Phase",
+            "Utility",
+            "Direction",
+            "Net ratio",
+            "Move ratio",
+            "KL ratio",
         ],
     )
 

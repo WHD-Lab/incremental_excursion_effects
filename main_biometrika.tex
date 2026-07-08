@@ -389,91 +389,21 @@ g_u(H_u)\Cov\!\left\{A_u, m_{t,u}(H_u,A_u) \given H_u\right\}
 \]
 \end{proposition}
 
-This is the longitudinal analogue of using conditional covariance to encode local treatment-response slopes. Proposition~\ref{prop:cov-un} shows that the future-path derivative is naturally an \emph{unnormalized} expected conditional covariance. This is the object most directly tied to the incremental score derivation and is therefore the primary estimand. It is also useful to consider a ratio obtained by dividing by the corresponding signed expected conditional-variance term. This mirrors the distinction emphasized by Hines, Diaz-Ordaz, and Vansteelandt between covariance-based numerators and ratio-of-covariances summaries in average derivative problems. When $g$ is nonnegative, the ratio is an overlap-weighted average downstream contrast. When $g$ changes sign, it remains a normalized policy derivative but is not a weighted average and may be unstable if positive and negative denominator contributions nearly cancel.
-
-\begin{definition}[Normalized future-path derivative]
-\label{def:normalized}
-Assume the denominator below is nonzero. Define the normalized future-path derivative by
+This is the longitudinal analogue of using conditional covariance to encode local treatment-response slopes. Proposition~\ref{prop:cov-un} shows that the future-path derivative is naturally an \emph{unnormalized} expected conditional covariance. This is the object most directly tied to the incremental score derivation and is therefore the primary estimand. Because $\theta_t^g$ is linear in $g$, comparisons across differently shaped directions should report the scale of the induced policy perturbation. Appendix~\ref{app:standardization} defines three such reporting scales: net dosage,
 \[
-\bar\theta_t^g
+D_{\mathrm{net},t}(g)
 =
-\frac{
-\sum_{u=t}^{T}
-\E\!\left[
-g_u(H_u)\Cov\!\left\{A_u, m_{t,u}(H_u,A_u) \given H_u\right\}
-\right]
-}{
-\sum_{u=t}^{T}
-\E\!\left[
-g_u(H_u)\Var(A_u \given H_u)
-\right]
-}.
+\sum_{u=t}^{T}\E\!\left[p_u(H_u)\{1-p_u(H_u)\}g_u(H_u)\right],
 \]
-\end{definition}
-
-\begin{proposition}[Connection to ratio-of-covariances parameters]
-\label{prop:ratio}
-For binary treatment,
+total treatment-probability movement, obtained by replacing $g_u$ with $|g_u|$, and the local-KL norm
 \[
-\Var(A_u\given H_u)=p_u(H_u)\{1-p_u(H_u)\},
-\]
-so Definition~\ref{def:normalized} implies
-\[
-\bar\theta_t^g
+\|g\|_{M,t}
 =
-\frac{
-\sum_{u=t}^{T}
-\E\!\left[
-g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
-\{m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\}
-\right]
-}{
-\sum_{u=t}^{T}
-\E\!\left[
-g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
-\right]
-}.
+\left\{
+\sum_{u=t}^{T}\E\!\left[p_u(H_u)\{1-p_u(H_u)\}g_u(H_u)^2\right]
+\right\}^{1/2}.
 \]
-Hence the normalized derivative is a directional future-path extension of ratio-of-expected-conditional-covariance parameters such as
-\[
-\frac{\E\{\Cov(A,Y \given X)\}}
-{\E\{\Var(A \given X)\}}.
-\]
-When the horizon reduces to one decision time and the utility reduces to the immediate outcome, the normalized derivative is the corresponding $g_t(H_t)p_t(H_t)\{1-p_t(H_t)\}$-weighted average conditional treatment contrast. It equals an unweighted average treatment effect only under additional conditions, such as constant treatment effects or constant effective weights.
-\end{proposition}
-
-For nonnegative directions, the normalized future-path derivative has a natural interpretation as a weighted average of downstream treatment contrasts. Specifically, Theorem~\ref{thm:overlap} shows that its weights are proportional to the overlap weight $p_u(H_u)\{1-p_u(H_u)\}$ and the direction function $g_u(H_u)$.
-
-\begin{theorem}[Tilted overlap-weighted representation]
-\label{thm:overlap}
-Suppose $g_u(H_u)\ge 0$ almost surely for each $u$ and that
-\[
-\sum_{u=t}^{T}\E\!\left[g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}\right] > 0.
-\]
-Define
-\[
-\omega_{t,u}^g(H_u)
-=
-\frac{
-g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
-}{
-\sum_{v=t}^{T}\E\!\left[g_v(H_v)p_v(H_v)\{1-p_v(H_v)\}\right]
-}.
-\]
-Then the normalized future-path derivative can be written as
-\[
-\bar\theta_t^g
-=
-\sum_{u=t}^{T}
-\E\!\left[
-\omega_{t,u}^g(H_u)\{m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\}
-\right].
-\]
-In particular, the weights are proportional to $g_u(H_u) p_u(H_u)\{1-p_u(H_u)\}$,
-so the estimand is a tilted overlap-weighted average of downstream treatment contrasts across future decision times.
-\end{theorem}
-
-Thus, for nonnegative directions, the parameter emphasizes histories and decision times with genuine local treatment uncertainty. This connects the future-path incremental excursion derivative to overlap-weighted outcomes and to the logic of incremental propensity-score interventions and marginal interventional effects under infinitesimal log-odds tilts~\citep{kennedy2019incremental,zhou2025marginalinterventionaleffects}. For signed directions, the unnormalized derivative remains the primary policy-gradient object and the overlap-average language is not used.
+Net-dosage standardization is useful for one-sided intensification or reduction directions; movement and KL standardizations are more stable for signed reallocations because positive and negative changes cannot cancel in the denominator. The signed ratio-of-covariances parameter is therefore treated as a secondary standardization rather than as a separate primary estimand. Appendix~\ref{app:standardization} also gives the overlap-weighted representation for nonnegative directions and delta-method inference for ratio standardizations.
 
 \subsection{Linear policy directions and centered least squares}
 
@@ -1349,7 +1279,21 @@ g_u^{(3)}(H_u)=2S_{3u}-1.
 The first locally increases treatment odds when $S_{2u}=1$ and decreases them when $S_{2u}=0$; because $S_2$ indexes effect heterogeneity in the data-generating mechanism, this signed reallocation should have nonzero derivative. The second applies the same signed reallocation to the null state variable $S_3$ and should therefore be close to zero. Since these directions change sign, their scalar derivatives are unnormalized policy-gradient contrasts rather than overlap-weighted average conditional effects.
 
 \noindent\textit{Performance summaries.}
-For each target direction, we report truth, bias, Monte Carlo standard deviation, root mean squared error, coverage, and relative efficiency; mean standard errors are retained in the reproducible CSV output. The feasible tail regressions use the same five-fold, individual-level backward-recursion procedure as in Section~\ref{sec:sim-estimators}. Table~\ref{tab:sim-moderation} complements the estimator comparison in Table~\ref{tab:sim-estimators} with a demonstration of what signed projection-style targets can reveal. For the $S_2$ reallocation, the true directional effect was 0.0112, whereas for the null $S_3$ reallocation it was essentially zero. The cross-fitted tail estimator recovered both targets accurately and closely matched the oracle estimator.
+For each target direction, we report truth, bias, Monte Carlo standard deviation, root mean squared error, coverage, and relative efficiency; mean standard errors are retained in the reproducible CSV output. Table~\ref{tab:sim-moderation-standardization} reports the direction-scale quantities from Appendix~\ref{app:standardization}. Because these directions are signed reallocations, the total movement and KL columns are reported alongside net dosage to show how much treatment-probability movement is hidden by cancellation. Table~\ref{tab:sim-moderation-standardized} reports the corresponding movement- and KL-standardized estimates; in this finite-state simulation the standardization constants are evaluated exactly, so the intervals are the raw intervals rescaled by the fixed direction scale. The feasible tail regressions use the same five-fold, individual-level backward-recursion procedure as in Section~\ref{sec:sim-estimators}. Table~\ref{tab:sim-moderation} complements the estimator comparison in Table~\ref{tab:sim-estimators} with a demonstration of what signed projection-style targets can reveal. For the $S_2$ reallocation, the true directional effect was 0.0112, whereas for the null $S_3$ reallocation it was essentially zero. The cross-fitted tail estimator recovered both targets accurately and closely matched the oracle estimator.
+
+\begin{table}[t]
+\centering
+\caption{Direction-scale quantities for the signed-direction simulation. Here $D_{\mathrm{net}}$ is the net dosage derivative, $D_+$ and $D_-$ are the positive and negative dosage components, $D_{\mathrm{move}}=D_++D_-$ is total treatment-probability movement, and $\|g\|_M$ is the local-KL norm.}
+\label{tab:sim-moderation-standardization}
+\resizebox{\columnwidth}{!}{\input{simulation_study/output/section73_final/section73_standardization.tex}}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Movement- and KL-standardized performance for the signed-direction simulation. Net-dosage ratios are omitted from the manuscript table because these targets are signed reallocations; the reproducible CSV output also records net ratios when the net denominator is not cancellation-dominated.}
+\label{tab:sim-moderation-standardized}
+\resizebox{\columnwidth}{!}{\input{simulation_study/output/section73_final/section73_standardized_summary.tex}}
+\end{table}
 
 \begin{table}[t]
 \centering
@@ -1401,7 +1345,7 @@ g_u(H_u)=
 \]
 which locally amplifies the logged policy relative to the fixed $0.8$ reference probability; in the fixed App + JITAI arm this direction is zero by design. The context-reallocation direction is $+1$ at grocery-store opportunities and $-1$ at restaurant opportunities. The prior-engagement direction is $+1$ if the previous eligible decision point had app opening, $-1$ if it did not, and zero when no prior eligible engagement value is available.
 
-Table~\ref{tab:lowsalt-primary} summarizes the primary App + JITAI estimates. The dosage direction for long-run app opening is near zero in the first two months and positive in months 3--4 and 5--6. The context-reallocation and prior-engagement directions are smaller and more variable for engagement, illustrating how signed directions can probe whether future-path value differs across prespecified decision contexts. The systolic-blood-pressure utility is much noisier; the estimates are best read as a demonstration that distal clinical utilities can be placed on the same future-path derivative scale, not as definitive clinical evidence. Appendix~\ref{app:lowsalt-application} records message-type summaries for the primary arm and exploratory optimized-arm summaries.
+Table~\ref{tab:lowsalt-primary} summarizes the primary App + JITAI estimates. The dosage direction for long-run app opening is near zero in the first two months and positive in months 3--4 and 5--6. The context-reallocation and prior-engagement directions are smaller and more variable for engagement, illustrating how signed directions can probe whether future-path value differs across prespecified decision contexts. The systolic-blood-pressure utility is much noisier; the estimates are best read as a demonstration that distal clinical utilities can be placed on the same future-path derivative scale, not as definitive clinical evidence. Appendix~\ref{app:lowsalt-application} records message-type summaries, direction-scale quantities, standardized ratio estimates, and exploratory optimized-arm summaries.
 
 \begin{table}[t]
 \centering
@@ -1430,7 +1374,25 @@ Future work should focus on three directions. First, applications should compare
 \section{Additional LowSalt4Life Application Tables}
 \label{app:lowsalt-application}
 
-This appendix records secondary summaries for the LowSalt4Life 2 application in Section~\ref{sec:lowsalt-application}. Table~\ref{tab:lowsalt-message-type} conditions the two paper-facing utilities on the current decision-point message type in the primary App + JITAI arm, separating grocery-store and restaurant opportunities. Table~\ref{tab:lowsalt-optimized-exploratory} reports exploratory summaries from the optimized arm. Because that arm used a pooled online learner, these optimized-arm summaries are descriptive diagnostics around the realized logged policy rather than direct applications of the independent-trajectory theory.
+This appendix records secondary summaries for the LowSalt4Life 2 application in Section~\ref{sec:lowsalt-application}. Table~\ref{tab:lowsalt-standardization} reports the direction-scale quantities used to interpret standardized estimates, and Table~\ref{tab:lowsalt-standardized} reports the corresponding standardized primary-arm estimates. Table~\ref{tab:lowsalt-message-type} conditions the two paper-facing utilities on the current decision-point message type in the primary App + JITAI arm, separating grocery-store and restaurant opportunities. Tables~\ref{tab:lowsalt-optimized-exploratory}--\ref{tab:lowsalt-optimized-standardized} report exploratory optimized-arm summaries. Because that arm used a pooled online learner, these optimized-arm summaries are descriptive diagnostics around the realized logged policy rather than direct applications of the independent-trajectory theory.
+
+\begin{table}[!ht]
+\centering
+\caption{Direction-scale quantities for the primary LowSalt4Life 2 App + JITAI analysis. The quantities are computed over the same starting decision points used for the application estimates and are not utility-specific.}
+\label{tab:lowsalt-standardization}
+\resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/lowsalt4life_table_standardization.tex}}
+\end{table}
+
+Table~\ref{tab:lowsalt-standardization} clarifies the denominator choice. In the fixed-probability arm, the dosage tilt is a one-sided intensification: $D_{\mathrm{net}}=D_{\mathrm{move}}$ and $D_-=0$. The grocery-versus-restaurant direction has total movement comparable to the dosage tilt but small signed net dosage, so it is best read as a reallocation and standardized, when desired, by movement or KL rather than by signed net dosage. The prior-engagement direction is mostly a de-intensification direction: most of its movement lies in $D_-$, reflecting future opportunities following no prior eligible engagement. The zero values for the smoothed current-policy direction check that, in the fixed App + JITAI arm, the logged probability is the reference value 0.8.
+
+\begin{table}[!ht]
+\centering
+\caption{Standardized LowSalt4Life 2 primary App + JITAI estimates. Entries are ratio estimates with participant-level delta-method 95\% confidence intervals. Net ratios are marked NR when the net denominator is zero or cancellation-dominated.}
+\label{tab:lowsalt-standardized}
+\resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/lowsalt4life_table_standardized_estimates.tex}}
+\end{table}
+
+\FloatBarrier
 
 \begin{table}[!ht]
 \centering
@@ -1445,6 +1407,24 @@ This appendix records secondary summaries for the LowSalt4Life 2 application in 
 \label{tab:lowsalt-optimized-exploratory}
 \resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/lowsalt4life_table_optimized_exploratory.tex}}
 \end{table}
+
+\begin{table}[!ht]
+\centering
+\caption{Direction-scale quantities for the exploratory optimized-arm LowSalt4Life 2 summaries. These are descriptive diagnostics around the realized logged policy.}
+\label{tab:lowsalt-optimized-standardization}
+\resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/lowsalt4life_table_optimized_standardization.tex}}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\caption{Standardized exploratory optimized-arm LowSalt4Life 2 summaries. Entries are descriptive ratio summaries around the realized logged policy; uncertainty does not account for the pooled online learner that generated the optimized probabilities.}
+\label{tab:lowsalt-optimized-standardized}
+\resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/lowsalt4life_table_optimized_standardized_estimates.tex}}
+\end{table}
+
+\FloatBarrier
+
+Table~\ref{tab:lowsalt-optimized-standardization} gives the same direction-scale diagnostics for the optimized arm. Unlike the fixed arm, the smoothed current-policy amplification direction is nonzero and has more negative than positive movement relative to the 0.8 reference. The grocery-versus-restaurant direction is again close to net-neutral but has substantial total movement, reinforcing the use of movement or KL scale for signed reallocations. Table~\ref{tab:lowsalt-optimized-standardized} gives the corresponding descriptive standardized summaries.
 
 \FloatBarrier
 
@@ -1677,6 +1657,162 @@ p_u(H_u)\{1-p_u(H_u)\}
 The representation for $\theta_{t,u}^g$ follows from Proposition \ref{prop:or}; summing over $u$ gives the full future-path derivative.
 \end{proof}
 
+\section{Standardizing Incremental Policy Effects Across Directions}
+\label{app:standardization}
+
+This appendix gives optional reporting scales for comparing prespecified directions $g$ after the raw derivative $\theta_t^g$ has been estimated. These standardizations are not competing estimands; they put the same local utility derivative on different scientific scales.
+
+The first-order derivative of the expected future treatment count is
+\[
+D_{\mathrm{net},t}(g)
+=
+\sum_{u=t}^{T}
+\E\!\left[p_u(H_u)\{1-p_u(H_u)\}g_u(H_u)\right].
+\]
+This net dosage derivative answers how much expected treatment is added, to first order, by the local tilt. It is appropriate for directions that are predominantly treatment intensification. For signed directions, positive and negative probability changes may cancel. We therefore also define
+\[
+D_{+,t}(g)
+=
+\sum_{u=t}^{T}
+\E\!\left[p_u(H_u)\{1-p_u(H_u)\}g_u^+(H_u)\right],
+\quad
+D_{-,t}(g)
+=
+\sum_{u=t}^{T}
+\E\!\left[p_u(H_u)\{1-p_u(H_u)\}g_u^-(H_u)\right],
+\]
+where $g_u^+=\max(g_u,0)$ and $g_u^-=\max(-g_u,0)$. The total movement denominator is
+\[
+D_{\mathrm{move},t}(g)=D_{+,t}(g)+D_{-,t}(g)
+=
+\sum_{u=t}^{T}
+\E\!\left[p_u(H_u)\{1-p_u(H_u)\}|g_u(H_u)|\right].
+\]
+This is the first-order absolute treatment-probability movement induced by the direction. Finally, the local randomized-design, or KL, norm is
+\[
+\|g\|_{M,t}
+=
+\left\{
+\sum_{u=t}^{T}
+\E\!\left[p_u(H_u)\{1-p_u(H_u)\}g_u(H_u)^2\right]
+\right\}^{1/2}.
+\]
+Indeed, for the one-dimensional tilt $q_{u,\varepsilon}^g$,
+\[
+\sum_{u=t}^{T}
+\E\!\left[
+\mathrm{KL}\{q_{u,\varepsilon}^g(\cdot\given H_u),p_u(\cdot\given H_u)\}
+\right]
+=
+\frac{\varepsilon^2}{2}\|g\|_{M,t}^2+o(\varepsilon^2).
+\]
+
+The corresponding standardized derivatives are
+\[
+R_{\mathrm{dose},t}(g)
+=
+\frac{\theta_t^g}{D_{\mathrm{net},t}(g)},\qquad
+R_{\mathrm{move},t}(g)
+=
+\frac{\theta_t^g}{D_{\mathrm{move},t}(g)},\qquad
+R_{\mathrm{KL},t}(g)
+=
+\frac{\theta_t^g}{\|g\|_{M,t}},
+\]
+when the relevant denominator is bounded away from zero. Net dosage standardization gives utility change per additional expected treatment. Movement standardization gives utility change per unit of treatment-probability reallocation and is the default ratio for mixed-sign directions. KL standardization gives utility change per unit local policy movement and is the natural scale for the policy-gradient calculations in Section~\ref{sec:pessimistic-policy}. If a denominator is near zero, the numerator and denominator should be reported separately rather than emphasizing the ratio.
+In the application tables, we mark net-dosage ratios as not reported when $|D_{\mathrm{net},t}(g)|<0.10D_{\mathrm{move},t}(g)$, because the signed denominator is then dominated by cancellation.
+
+\begin{definition}[Signed ratio-of-covariances standardization]
+\label{def:normalized}
+Assume $D_{\mathrm{net},t}(g)\ne0$. The signed ratio standardization is
+\[
+\bar\theta_t^g
+=
+\frac{
+\sum_{u=t}^{T}
+\E\!\left[
+g_u(H_u)\Cov\!\left\{A_u, m_{t,u}(H_u,A_u) \given H_u\right\}
+\right]
+}{
+\sum_{u=t}^{T}
+\E\!\left[
+g_u(H_u)\Var(A_u \given H_u)
+\right]
+}.
+\]
+\end{definition}
+
+\begin{proposition}[Connection to ratio-of-covariances parameters]
+\label{prop:ratio}
+For binary treatment,
+\[
+\bar\theta_t^g
+=
+\frac{
+\sum_{u=t}^{T}
+\E\!\left[
+g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+\{m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\}
+\right]
+}{
+D_{\mathrm{net},t}(g)
+}.
+\]
+Hence the signed ratio standardization is a directional future-path extension of ratio-of-expected-conditional-covariance parameters such as
+\[
+\frac{\E\{\Cov(A,Y \given X)\}}
+{\E\{\Var(A \given X)\}}.
+\]
+When the horizon reduces to one decision time and the utility reduces to the immediate outcome, the ratio is the corresponding $g_t(H_t)p_t(H_t)\{1-p_t(H_t)\}$-weighted average conditional treatment contrast. It equals an unweighted average treatment effect only under additional conditions, such as constant treatment effects or constant effective weights.
+\end{proposition}
+
+\begin{theorem}[Overlap-weighted representation for nonnegative directions]
+\label{thm:overlap}
+Suppose $g_u(H_u)\ge 0$ almost surely for each $u$ and $D_{\mathrm{net},t}(g)>0$. Define
+\[
+\omega_{t,u}^g(H_u)
+=
+\frac{
+g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+}{
+D_{\mathrm{net},t}(g)
+}.
+\]
+Then
+\[
+\bar\theta_t^g
+=
+\sum_{u=t}^{T}
+\E\!\left[
+\omega_{t,u}^g(H_u)\{m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\}
+\right].
+\]
+Thus, for nonnegative directions, the signed ratio standardization is a tilted overlap-weighted average of downstream treatment contrasts. For signed directions this weighted-average interpretation is not used, because the weights may be negative and $D_{\mathrm{net},t}(g)$ can be close to zero even when $D_{\mathrm{move},t}(g)$ is large.
+\end{theorem}
+
+The standardization constants are design-based functionals and can be estimated by empirical averages over independent trajectories. For example,
+\[
+\widehat D_{\mathrm{move},t}(g)
+=
+\mathbb P_n
+\sum_{u=t}^{T}
+p_u(H_{iu})\{1-p_u(H_{iu})\}|g_u(H_{iu})|,
+\]
+and similarly for $D_{\mathrm{net},t}(g)$, $D_{+,t}(g)$, and $D_{-,t}(g)$. The KL norm is estimated by taking the square root of the empirical analogue of $\|g\|_{M,t}^2$.
+
+Let $\widehat\theta_t^g=\mathbb P_n\widehat\phi_{it}^g$ be any asymptotically linear estimator from Section~\ref{sec:estimation}, with influence function $\varphi_\theta$. Let $C_t(g)$ denote one of the denominators above, with influence function $\varphi_C$ and $C_t(g)\ne0$. For the ratio
+\[
+R_t(g)=\theta_t^g/C_t(g),
+\]
+the delta-method influence function is
+\[
+\varphi_R
+=
+\frac{1}{C_t(g)}
+\left\{\varphi_\theta-R_t(g)\varphi_C\right\}.
+\]
+For $C_t(g)=\|g\|_{M,t}$, write $K_t(g)=\|g\|_{M,t}^2$; if $\varphi_K$ is the influence function for $K_t(g)$, then $\varphi_C=\varphi_K/\{2\|g\|_{M,t}\}$. Participant-level bootstrap intervals can also be used, provided the numerator and denominator are recomputed jointly within each resample.
+
 \begin{proof}[of Proposition~\ref{prop:ratio}]
 The identity
 \[
@@ -1702,6 +1838,9 @@ g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
 \]
 This is precisely the claimed representation. The nonnegativity of the direction functions ensures that the weights are nonnegative, and the positivity of the denominator ensures that they normalize correctly.
 \end{proof}
+
+\section{Proofs for Section \ref{sec:moderation-targets}}
+\label{app:moderation-proofs}
 
 \begin{proof}[of Proposition~\ref{prop:conditional-moderation}]
 Since $S_t$ is measurable with respect to $H_t$ and the intervention leaves the law before time $t$ unchanged, the conditional likelihood-ratio representation is
@@ -1840,7 +1979,7 @@ The scale of a direction must be fixed before analysis because the derivative is
 \max_{u=t,\ldots,T}\operatorname*{ess\,sup}_{h}|g_{t,u}(h)|
 \le 1.
 \]
-For nonnegative directions, the normalized derivative in Section~\ref{sec:weighted} can be read as an overlap-weighted average contrast. For signed or negative directions, the unnormalized derivative is the primary object, because the direction represents a local reallocation or decrease in treatment odds rather than a positive weighting scheme.
+For nonnegative directions, Appendix~\ref{app:standardization} gives an overlap-weighted ratio standardization. For signed or negative directions, the unnormalized derivative is the primary object, because the direction represents a local reallocation or decrease in treatment odds rather than a positive weighting scheme.
 
 The following directions illustrate the range of tilts. The common upward and downward directions are
 \[
@@ -1901,7 +2040,7 @@ and finite value changes at $\varepsilon=\pm0.25$. Tables~\ref{tab:app-utilities
 
 \begin{table}[!ht]
 \centering
-\caption{Representative max-normalized directions for the full-horizon average utility. The finite value column reports the change from the behavior policy to an $\varepsilon=0.25$ log-odds tilt.}
+\caption{Representative max-normalized directions for the full-horizon average utility. The columns $D_{\mathrm{net}}$, $D_{\mathrm{move}}$, and $\|g\|_M$ report the net-dosage, movement, and local-KL direction scales from Appendix~\ref{app:standardization}; the finite value column reports the change from the behavior policy to an $\varepsilon=0.25$ log-odds tilt.}
 \label{tab:app-directions}
 \resizebox{\columnwidth}{!}{\input{simulation_study/output/appendix_tilts/appendix_direction_summary.tex}}
 \end{table}
