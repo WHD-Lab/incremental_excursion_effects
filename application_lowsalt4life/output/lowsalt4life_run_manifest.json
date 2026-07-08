@@ -28,5 +28,7 @@
   "utilities": {
     "longrun_app_open": "Long-run average app opening",
     "sbp_improvement_10mmhg": "Final SBP improvement (10 mmHg)"
-  }
+  },
+  "interval_method": "participant-level Wald intervals using empirical variances of the asymptotic influence contributions",
+  "n_bootstrap_note": "Retained for command compatibility; reported intervals do not use bootstrap resampling."
 }
