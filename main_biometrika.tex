@@ -6,6 +6,7 @@
 \usepackage{amsmath, amssymb, mathtools}
 \usepackage{graphicx}
 \usepackage{placeins}
+\usepackage{pgfplots}
 \usepackage[shortlabels]{enumitem}
 \usepackage{newtxtext}
 \usepackage[subscriptcorrection]{newtxmath}
@@ -24,6 +25,7 @@
 \newcommand{\indep}{\perp \!\!\! \perp}
 \newcommand{\1}{\mathbbm{1}}
 \newcommand{\R}{\mathbb{R}}
+\pgfplotsset{compat=1.18}
 
 \begin{document}
 
@@ -1361,7 +1363,35 @@ g_u(H_u)=
 \]
 which locally amplifies the logged policy relative to the fixed $0.8$ reference probability; in the fixed App + JITAI arm this direction is zero by design. The context-reallocation direction is $+1$ at grocery-store opportunities and $-1$ at restaurant opportunities. The prior-engagement direction is $+1$ if the previous eligible decision point had app opening, $-1$ if it did not, and zero when no prior eligible engagement value is available.
 
-Table~\ref{tab:lowsalt-primary} summarizes the primary App + JITAI estimates. The dosage direction for long-run app opening is near zero in the first two months and positive in months 3--4 and 5--6. The context-reallocation and prior-engagement directions are smaller and more variable for engagement, illustrating how signed directions can probe whether future-path value differs across prespecified decision contexts. The systolic-blood-pressure utility is much noisier; the estimates are best read as a demonstration that distal clinical utilities can be placed on the same future-path derivative scale, not as definitive clinical evidence. Appendix~\ref{app:lowsalt-application} records message-type summaries, direction-scale quantities, standardized ratio estimates, and exploratory optimized-arm summaries.
+Figure~\ref{fig:lowsalt-prior-engagement} displays the dosage-direction curve for the long-run app-opening utility, stratified by whether the previous eligible decision point had an app opening. This is a simple discrete-summary moderation analysis: within each phase, the pseudo-outcome is averaged separately over decision points with and without prior engagement. The curve suggests larger positive future-path derivatives after recent app opening, especially in months 3--4, although the early-phase interval is wide because the prior-engaged stratum is small.
+
+Table~\ref{tab:lowsalt-primary} summarizes the primary App + JITAI estimates. The dosage direction for long-run app opening is near zero in the first two months and positive in months 3--4 and 5--6. The context-reallocation and prior-engagement directions are smaller and more variable for engagement, illustrating how signed directions can probe whether future-path value differs across prespecified decision contexts. The systolic-blood-pressure utility is much noisier; the estimates are best read as a demonstration that distal clinical utilities can be placed on the same future-path derivative scale, not as definitive clinical evidence. Appendix~\ref{app:lowsalt-application} records message-type summaries, direction-scale quantities, standardized ratio estimates, prior-engagement curve details, and exploratory optimized-arm summaries.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.76\textwidth,
+    height=0.44\textwidth,
+    xlabel={Starting-time phase},
+    ylabel={Derivative estimate},
+    xmin=0.75,
+    xmax=3.25,
+    xtick={1,2,3},
+    xticklabels={First 2 months, Months 3--4, Months 5--6},
+    x tick label style={font=\small, align=center, text width=2.2cm},
+    ymajorgrids=true,
+    grid style={black!12},
+    legend style={draw=none, fill=none, at={(0.02,0.98)}, anchor=north west, font=\small},
+    tick label style={font=\small},
+    label style={font=\small},
+]
+\input{application_lowsalt4life/output/lowsalt4life_prior_engagement_curve_pgfplots.tex}
+\end{axis}
+\end{tikzpicture}
+\caption{LowSalt4Life 2 primary App + JITAI dosage-direction estimates for the long-run app-opening utility, stratified by prior engagement. Prior app opening means that the previous eligible decision point for the participant had app opening within 30 minutes. Points are phase-wise direct-score estimates and vertical bars are participant-bootstrap 95\% intervals.}
+\label{fig:lowsalt-prior-engagement}
+\end{figure}
 
 \begin{table}[t]
 \centering
@@ -1390,7 +1420,7 @@ Future work should focus on three directions. First, applications should compare
 \section{Additional LowSalt4Life Application Tables}
 \label{app:lowsalt-application}
 
-This appendix records secondary summaries for the LowSalt4Life 2 application in Section~\ref{sec:lowsalt-application}. Table~\ref{tab:lowsalt-standardization} reports the direction-scale quantities used to interpret standardized estimates, and Table~\ref{tab:lowsalt-standardized} reports the corresponding standardized primary-arm estimates. Table~\ref{tab:lowsalt-message-type} conditions the two paper-facing utilities on the current decision-point message type in the primary App + JITAI arm, separating grocery-store and restaurant opportunities. Tables~\ref{tab:lowsalt-optimized-exploratory}--\ref{tab:lowsalt-optimized-standardized} report exploratory optimized-arm summaries. Because that arm used a pooled online learner, these optimized-arm summaries are descriptive diagnostics around the realized logged policy rather than direct applications of the independent-trajectory theory.
+This appendix records secondary summaries for the LowSalt4Life 2 application in Section~\ref{sec:lowsalt-application}. Table~\ref{tab:lowsalt-standardization} reports the direction-scale quantities used to interpret standardized estimates, and Table~\ref{tab:lowsalt-standardized} reports the corresponding standardized primary-arm estimates. Table~\ref{tab:lowsalt-message-type} conditions the two paper-facing utilities on the current decision-point message type in the primary App + JITAI arm, separating grocery-store and restaurant opportunities. The generated file \texttt{lowsalt4life\_prior\_engagement\_curve.csv} records the numeric values plotted in Figure~\ref{fig:lowsalt-prior-engagement}. Tables~\ref{tab:lowsalt-optimized-exploratory}--\ref{tab:lowsalt-optimized-standardized} report exploratory optimized-arm summaries. Because that arm used a pooled online learner, these optimized-arm summaries are descriptive diagnostics around the realized logged policy rather than direct applications of the independent-trajectory theory.
 
 \begin{table}[!ht]
 \centering

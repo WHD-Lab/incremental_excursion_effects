@@ -10,6 +10,7 @@ from application_lowsalt4life.analysis import (
     MESSAGE_TYPE_GROCERY,
     PRIMARY_TREATMENT,
     make_all_estimates,
+    make_prior_engagement_curve_estimates,
     prepare_analysis_frame,
     prepare_data,
 )
@@ -118,6 +119,34 @@ def test_synthetic_lowsalt4life_dataset_produces_expected_estimate_table_shape()
     assert not fixed_policy["theta_per_net_reportable"]
     assert not fixed_policy["theta_per_move_reportable"]
     assert not fixed_policy["theta_per_kl_reportable"]
+
+
+def test_synthetic_lowsalt4life_dataset_produces_prior_engagement_curve():
+    df = prepare_data(
+        FIXTURE,
+        policy_reference_probability=0.8,
+        policy_smoothing_width=0.05,
+        invalid_prob_action="drop",
+    )
+
+    curve = make_prior_engagement_curve_estimates(
+        df, n_bootstrap=5, seed=20260706
+    )
+
+    assert len(curve) == 6
+    assert set(curve["prior_engagement"]) == {"opened", "not_opened"}
+    assert curve["treatment"].unique().tolist() == [PRIMARY_TREATMENT]
+    assert curve["utility"].unique().tolist() == ["longrun_app_open"]
+    assert curve["direction"].unique().tolist() == ["dosage"]
+    assert curve["phase_index"].tolist() == [1, 1, 2, 2, 3, 3]
+
+    opened_first = curve[
+        (curve["phase"] == "month_0_2")
+        & (curve["prior_engagement"] == "opened")
+    ].iloc[0]
+    assert opened_first["prior_engagement_label"] == "Prior app opening"
+    assert opened_first["n_decision_points"] == 1
+    assert np.isfinite(opened_first["estimate"])
 
 
 def test_lowsalt4life_rejects_unknown_invalid_probability_action():

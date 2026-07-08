@@ -26,8 +26,10 @@ if __package__:
         MESSAGE_TYPE_GROCERY,
         MESSAGE_TYPE_RESTAURANT,
         PRIMARY_TREATMENT,
+        PRIOR_ENGAGEMENT_ORDER,
         UTILITY_SPECS,
         make_all_estimates,
+        make_prior_engagement_curve_estimates,
         prepare_data,
     )
 else:
@@ -38,8 +40,10 @@ else:
         MESSAGE_TYPE_GROCERY,
         MESSAGE_TYPE_RESTAURANT,
         PRIMARY_TREATMENT,
+        PRIOR_ENGAGEMENT_ORDER,
         UTILITY_SPECS,
         make_all_estimates,
+        make_prior_engagement_curve_estimates,
         prepare_data,
     )
 
@@ -148,6 +152,7 @@ def format_results_for_latex(df: pd.DataFrame) -> pd.DataFrame:
     )
     out["Treatment"] = out["treatment"]
     out["Phase"] = out["phase_label"]
+    out["Prior engagement"] = out["prior_engagement_label"]
     out["Direction"] = out["direction_label"]
     out["Utility"] = out["utility_label"]
     out["D net"] = out["d_net"].map(lambda x: fmt_num(x, 3))
@@ -419,6 +424,105 @@ def write_outputs(estimates: pd.DataFrame, out_dir: Path) -> None:
     )
 
 
+def plot_number(value: object) -> str:
+    if pd.isna(value):
+        return "nan"
+    return f"{float(value):.8g}"
+
+
+def write_plot_data(path: Path, rows: pd.DataFrame) -> None:
+    columns = [
+        "phase_index",
+        "estimate",
+        "ci_low_delta",
+        "ci_high_delta",
+        "n_decision_points",
+        "n_participants",
+    ]
+    lines = [" ".join(columns)]
+    for _, row in rows.iterrows():
+        estimate = float(row["estimate"])
+        ci_low = float(row["ci_low"]) if pd.notna(row["ci_low"]) else float("nan")
+        ci_high = float(row["ci_high"]) if pd.notna(row["ci_high"]) else float("nan")
+        se = float(row["se"]) if pd.notna(row["se"]) else float("nan")
+        if pd.notna(ci_low) and pd.notna(ci_high):
+            ci_low_delta = max(0.0, estimate - ci_low)
+            ci_high_delta = max(0.0, ci_high - estimate)
+        elif pd.notna(se):
+            ci_low_delta = 1.96 * se
+            ci_high_delta = 1.96 * se
+        else:
+            ci_low_delta = 0.0
+            ci_high_delta = 0.0
+        values = {
+            "phase_index": int(row["phase_index"]),
+            "estimate": estimate,
+            "ci_low_delta": ci_low_delta,
+            "ci_high_delta": ci_high_delta,
+            "n_decision_points": int(row["n_decision_points"]),
+            "n_participants": int(row["n_participants"]),
+        }
+        lines.append(" ".join(plot_number(values[column]) for column in columns))
+    path.write_text("\n".join(lines) + "\n")
+
+
+def write_prior_engagement_curve_outputs(
+    curve_estimates: pd.DataFrame, out_dir: Path
+) -> None:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    curve_estimates.to_csv(
+        out_dir / "lowsalt4life_prior_engagement_curve.csv",
+        index=False,
+    )
+    formatted = format_results_for_latex(curve_estimates)
+    formatted.to_csv(
+        out_dir / "lowsalt4life_prior_engagement_curve_formatted.csv",
+        index=False,
+    )
+
+    plot_specs = {
+        "opened": {
+            "file": "lowsalt4life_prior_engagement_curve_opened.dat",
+            "label": "Prior app opening",
+            "style": "black, mark=*, mark options={solid, fill=black, draw=black}, solid",
+        },
+        "not_opened": {
+            "file": "lowsalt4life_prior_engagement_curve_not_opened.dat",
+            "label": "No prior app opening",
+            "style": "black!60, mark=square*, mark options={solid, fill=white, draw=black!60}, dashed",
+        },
+    }
+    for prior_engagement in PRIOR_ENGAGEMENT_ORDER:
+        rows = curve_estimates[
+            curve_estimates["prior_engagement"] == prior_engagement
+        ].sort_values("phase_index")
+        write_plot_data(out_dir / plot_specs[prior_engagement]["file"], rows)
+
+    lines: list[str] = []
+    for prior_engagement in PRIOR_ENGAGEMENT_ORDER:
+        spec = plot_specs[prior_engagement]
+        lines.extend(
+            [
+                r"\addplot+[",
+                f"    {spec['style']},",
+                r"    thick,",
+                r"    error bars/.cd,",
+                r"    y dir=both,",
+                r"    y explicit",
+                r"] table[",
+                r"    x=phase_index,",
+                r"    y=estimate,",
+                r"    y error plus=ci_high_delta,",
+                r"    y error minus=ci_low_delta",
+                rf"] {{application_lowsalt4life/output/{spec['file']}}};",
+                rf"\addlegendentry{{{spec['label']}}}",
+            ]
+        )
+    (out_dir / "lowsalt4life_prior_engagement_curve_pgfplots.tex").write_text(
+        "\n".join(lines) + "\n"
+    )
+
+
 def write_manifest(df: pd.DataFrame, out_dir: Path, args: argparse.Namespace) -> None:
     manifest = {
         "input_file": args.input.name,
@@ -457,7 +561,11 @@ def main() -> None:
         args.invalid_prob_action,
     )
     estimates = make_all_estimates(df, args.n_bootstrap, args.seed)
+    curve_estimates = make_prior_engagement_curve_estimates(
+        df, args.n_bootstrap, args.seed + 1
+    )
     write_outputs(estimates, args.out)
+    write_prior_engagement_curve_outputs(curve_estimates, args.out)
     write_manifest(df, args.out, args)
     dropped = int(df.attrs.get("n_dropped_invalid_prob_rows", 0))
     if dropped:

@@ -95,6 +95,13 @@ PHASE_LABELS = {
     "month_5_6": "Months 5--6",
 }
 
+PRIOR_ENGAGEMENT_ORDER = ["opened", "not_opened"]
+PRIOR_ENGAGEMENT_LABELS = {
+    "All": "All",
+    "opened": "Prior app opening",
+    "not_opened": "No prior app opening",
+}
+
 DENOMINATOR_TOL = 1e-12
 NET_RATIO_MIN_MOVE_FRACTION = 0.10
 
@@ -521,12 +528,19 @@ def summarize_subset(
     treatment: str,
     phase: str,
     message_type: str | None,
+    prior_engagement: str | None,
     n_bootstrap: int,
     rng: np.random.Generator,
 ) -> dict[str, object]:
     subset = df[(df["treatment"] == treatment) & (df["phase"] == phase)]
     if message_type is not None:
         subset = subset[subset["message_type"] == message_type]
+    if prior_engagement == "opened":
+        subset = subset[subset["_prior_app_open_value"].eq(1)]
+    elif prior_engagement == "not_opened":
+        subset = subset[subset["_prior_app_open_value"].eq(0)]
+    elif prior_engagement is not None:
+        raise ValueError(f"Unknown prior engagement stratum: {prior_engagement}")
 
     score_column = f"score_{direction}"
     estimate = estimate_from_subset(subset, utility.column, score_column)
@@ -581,6 +595,8 @@ def summarize_subset(
         "phase": phase,
         "phase_label": PHASE_LABELS.get(phase, phase),
         "message_type": message_type or "All",
+        "prior_engagement": prior_engagement or "All",
+        "prior_engagement_label": PRIOR_ENGAGEMENT_LABELS[prior_engagement or "All"],
         "utility": utility.name,
         "utility_label": utility.label,
         "utility_family": utility.family,
@@ -635,6 +651,7 @@ def make_all_estimates(df: pd.DataFrame, n_bootstrap: int, seed: int) -> pd.Data
                             treatment,
                             phase,
                             None,
+                            None,
                             n_bootstrap,
                             rng,
                         )
@@ -650,8 +667,42 @@ def make_all_estimates(df: pd.DataFrame, n_bootstrap: int, seed: int) -> pd.Data
                                 treatment,
                                 phase,
                                 message_type,
+                                None,
                                 n_bootstrap,
                                 rng,
                             )
                         )
+    return pd.DataFrame(rows)
+
+
+def make_prior_engagement_curve_estimates(
+    df: pd.DataFrame, n_bootstrap: int, seed: int
+) -> pd.DataFrame:
+    """Estimate dosage-effect curves stratified by previous app opening.
+
+    This is a compact application display of the conditional moderation target
+    with a discrete decision-time summary. It uses the primary fixed-probability
+    arm, the long-run app-opening utility, and the common dosage direction.
+    """
+    if PRIMARY_TREATMENT not in set(df["treatment"].dropna()):
+        return pd.DataFrame()
+
+    rng = np.random.default_rng(seed)
+    rows: list[dict[str, object]] = []
+    utility = UTILITY_SPECS[0]
+    for phase_index, phase in enumerate(PHASE_LABELS, start=1):
+        for prior_engagement in PRIOR_ENGAGEMENT_ORDER:
+            row = summarize_subset(
+                df,
+                utility,
+                "dosage",
+                PRIMARY_TREATMENT,
+                phase,
+                None,
+                prior_engagement,
+                n_bootstrap,
+                rng,
+            )
+            row["phase_index"] = phase_index
+            rows.append(row)
     return pd.DataFrame(rows)
