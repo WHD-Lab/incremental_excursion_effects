@@ -1,11 +1,11 @@
 {
   "script": "simulation_study/simulate_appendix_utilities_tilts.py",
-  "script_sha256": "b92be8096fe43e2e380988ab4f0f99dabf8ad47e9671c65043b3d9e5c907995c",
-  "command": "python3 simulation_study/simulate_appendix_utilities_tilts.py --fd-epsilon 1e-05 --value-epsilon 0.25 --out simulation_study/output/appendix_tilts",
-  "git_commit_at_generation": "b8514fa5b27b8f20ea3ab1e0fb3f2dba620540b9",
+  "script_sha256": "7f8e1388d141ee64e2f0949c1b2b7a8637afa4016958e6d75a3293a2f2427fd1",
+  "command": "uv run python simulation_study/simulate_appendix_utilities_tilts.py --fd-epsilon 1e-05 --value-epsilon 0.25 --out simulation_study/output/appendix_tilts",
+  "git_commit_at_generation": "2ebafa6faaf88f22e71db1a396e9e0bae81b478f",
   "runtime": {
     "python": "3.12.13",
-    "numpy": "2.3.5",
+    "numpy": "2.5.0",
     "platform": "macOS-26.5.1-arm64-arm-64bit"
   },
   "parameters": {
@@ -71,12 +71,12 @@
     "max_abs_derivative_finite_difference_error": 2.6242701241241395e-10
   },
   "outputs": {
-    "appendix_utility_summary.csv": "dd18fd915a23192505dc17108f9d4c32790363412f66686f8bc06e2e40aed75e",
-    "appendix_direction_summary.csv": "c634e61b1e24dbf4239752b40025d58e4017ad03c316cd7de5e15f160f2732d7",
+    "appendix_utility_summary.csv": "f739989b49f6bd8a9e92b3c07db55600e6bee202758c8c607bbc6004c6f7ceac",
+    "appendix_direction_summary.csv": "7f4df9d4cc332abf49e46a12abbfed33108f05455b4b4f9ed5c1649341c1751d",
     "appendix_horizon_start_summary.csv": "fce09059786c621ac86b10aea941bc5be1648327abe20dcc729371cb45014607",
     "appendix_value_curves.csv": "143663bf20632dd051d0b93069f8ef486e90c8a91f3cfce740432c476bb513d9",
     "appendix_utility_summary.tex": "435fe9d285e1f9f0a2b02a19261036056fe2487811969d3a55022f1c7831d208",
-    "appendix_direction_summary.tex": "6b0749e600d3aa51178e80079a65d8fe1383c9e7b0406918d15fe131bb6106ed",
+    "appendix_direction_summary.tex": "82879a02529c5eacda0707d0ba8640f8a87d32c68decd2aefc028eae83e2ffd5",
     "appendix_horizon_start_summary.tex": "2c5a40d8b645100b35f997f8060a2b10e152c208c0d2e6943da97d107d1a1f4a"
   }
 }

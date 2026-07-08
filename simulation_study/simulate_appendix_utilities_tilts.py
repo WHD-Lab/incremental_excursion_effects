@@ -377,6 +377,68 @@ def value_and_derivative(
     return float(value), float(theta) if derivative else None
 
 
+def direction_standardization(
+    horizon: int,
+    start: int,
+    utility: str,
+    direction: str,
+    cfg: AppendixConfig,
+) -> dict[str, float]:
+    states, mapping = state_space(horizon, start)
+    oracle_contrasts = q_tables(horizon, start, utility, cfg)
+    dist = np.zeros(len(states), dtype=float)
+    for (x, z), mass in xz_distribution_at_start(start, cfg).items():
+        dist[mapping[(x, z, 0)]] = mass
+
+    length = horizon - start + 1
+    d_net = 0.0
+    d_pos = 0.0
+    d_neg = 0.0
+    kl_sq = 0.0
+    for time_idx in range(start, horizon + 1):
+        next_dist = np.zeros_like(dist)
+        for state in states:
+            idx = mapping[state]
+            mass = dist[idx]
+            if mass == 0.0:
+                continue
+            x, z, burden = state
+            p = policy_prob(z, cfg)
+            g_val = direction_value(
+                direction,
+                time_idx=time_idx,
+                start=start,
+                horizon=horizon,
+                x=x,
+                z=z,
+                burden=burden,
+                oracle_contrasts=oracle_contrasts,
+                cfg=cfg,
+            )
+            weight = p * (1 - p)
+            d_net += mass * weight * g_val
+            d_pos += mass * weight * max(g_val, 0.0)
+            d_neg += mass * weight * max(-g_val, 0.0)
+            kl_sq += mass * weight * g_val**2
+
+            for action, p_action in ((0, 1 - p), (1, p)):
+                next_burden = min(length, burden + action)
+                p_next = next_state_prob(x, z, action, cfg)
+                next_dist[mapping[(x, 0, next_burden)]] += mass * p_action * (1 - p_next)
+                next_dist[mapping[(x, 1, next_burden)]] += mass * p_action * p_next
+        dist = next_dist
+
+    d_move = d_pos + d_neg
+    kl_norm = math.sqrt(kl_sq)
+    return {
+        "d_net": float(d_net),
+        "d_pos": float(d_pos),
+        "d_neg": float(d_neg),
+        "d_move": float(d_move),
+        "kl_norm": float(kl_norm),
+    }
+
+
 def evaluate_row(
     horizon: int,
     start: int,
@@ -428,6 +490,10 @@ def evaluate_row(
         value_epsilon,
         cfg,
     )
+    standardization = direction_standardization(horizon, start, utility, direction, cfg)
+    d_net = standardization["d_net"]
+    d_move = standardization["d_move"]
+    kl_norm = standardization["kl_norm"]
     return {
         "horizon": horizon,
         "start": start,
@@ -439,6 +505,10 @@ def evaluate_row(
         "derivative": theta,
         "finite_difference": finite_difference,
         "abs_fd_error": abs(float(theta) - finite_difference),
+        **standardization,
+        "theta_per_net": float(theta / d_net) if abs(d_net) > 1e-12 else float("nan"),
+        "theta_per_move": float(theta / d_move) if d_move > 0 else float("nan"),
+        "theta_per_kl": float(theta / kl_norm) if kl_norm > 0 else float("nan"),
     }
 
 
@@ -474,9 +544,9 @@ def write_utility_table(path: Path, rows: list[dict[str, object]], value_epsilon
 
 def write_direction_table(path: Path, rows: list[dict[str, object]], value_epsilon: float) -> None:
     lines = [
-        r"\begin{tabular}{llrrr}",
+        r"\begin{tabular}{llrrrrr}",
         r"\hline",
-        rf"Direction & Class & Deriv. & FD check & $V({value_epsilon:.2f})-V(0)$ \\",
+        rf"Direction & Class & Deriv. & $D_{{\mathrm{{net}}}}$ & $D_{{\mathrm{{move}}}}$ & $\|g\|_M$ & $V({value_epsilon:.2f})-V(0)$ \\",
         r"\hline",
     ]
     for row in rows:
@@ -484,7 +554,8 @@ def write_direction_table(path: Path, rows: list[dict[str, object]], value_epsil
         lines.append(
             f"{DIRECTION_LABELS[str(row['direction'])]} & "
             f"{DIRECTION_CLASSES[str(row['direction'])]} & "
-            f"{fmt(row['derivative'])} & {fmt(row['finite_difference'])} & "
+            f"{fmt(row['derivative'])} & {fmt(row['d_net'])} & "
+            f"{fmt(row['d_move'])} & {fmt(row['kl_norm'])} & "
             f"{fmt(gain)} \\\\"
         )
     lines.extend([r"\hline", r"\end{tabular}"])

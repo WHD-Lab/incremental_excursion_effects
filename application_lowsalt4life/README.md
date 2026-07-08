@@ -131,10 +131,19 @@ The manuscript uses:
 
 - `lowsalt4life_table_main.tex`: primary-arm estimates by phase for long-run
   app opening and 10-mmHg SBP improvement;
+- `lowsalt4life_table_standardization.tex`: primary-arm direction-scale
+  quantities by phase, including net dosage, positive and negative dosage,
+  total movement, and local-KL norm;
+- `lowsalt4life_table_standardized_estimates.tex`: primary-arm standardized
+  ratio estimates with participant-level delta-method confidence intervals;
 - `lowsalt4life_table_message_type.tex`: primary-arm message-type summaries
   for the same two utilities;
 - `lowsalt4life_table_optimized_exploratory.tex`: optimized-arm exploratory
   estimates by phase;
+- `lowsalt4life_table_optimized_standardization.tex`: optimized-arm
+  direction-scale quantities by phase;
+- `lowsalt4life_table_optimized_standardized_estimates.tex`: optimized-arm
+  descriptive standardized ratio summaries;
 - `lowsalt4life_table_optimized_message_type.tex`: optimized-arm exploratory
   message-type summaries.
 

@@ -51,6 +51,9 @@ def test_synthetic_lowsalt4life_dataset_prepares_analysis_frame():
     first = df[(df["pid"] == "P100") & (df["days_in_study"] == 10)].iloc[0]
     assert first["utility_longrun_app_open"] == pytest.approx(4.0 / 6.0)
     assert first["score_dosage"] == pytest.approx(0.25)
+    assert first["denom_net_dosage"] == pytest.approx(1.1925)
+    assert first["denom_move_dosage"] == pytest.approx(1.1925)
+    assert first["denom_kl_sq_dosage"] == pytest.approx(1.1925)
     assert first["g_current_policy"] == pytest.approx(-1.0)
     assert first["g_context_reallocation"] == pytest.approx(1.0)
     assert first["g_prior_engagement"] == pytest.approx(0.0)
@@ -94,7 +97,27 @@ def test_synthetic_lowsalt4life_dataset_produces_expected_estimate_table_shape()
     assert main["n_decision_points"] == 4
     assert main["n_participants"] == 2
     assert main["mean_prob_sent"] == pytest.approx(0.8)
+    assert main["d_net"] == pytest.approx(0.88)
+    assert main["d_move"] == pytest.approx(0.88)
+    assert main["kl_norm"] == pytest.approx(np.sqrt(0.88))
+    assert main["theta_per_net_reportable"]
+    assert main["theta_per_move_reportable"]
+    assert main["theta_per_kl_reportable"]
+    assert np.isfinite(main["theta_per_move_se"])
+    assert np.isfinite(main["theta_per_move_ci_low"])
+    assert np.isfinite(main["theta_per_move_ci_high"])
     assert np.isfinite(main["estimate"])
+
+    fixed_policy = estimates[
+        (estimates["phase"] == "month_0_2")
+        & (estimates["message_type"] == "All")
+        & (estimates["utility"] == "longrun_app_open")
+        & (estimates["direction"] == "current_policy")
+        & (estimates["treatment"] == PRIMARY_TREATMENT)
+    ].iloc[0]
+    assert not fixed_policy["theta_per_net_reportable"]
+    assert not fixed_policy["theta_per_move_reportable"]
+    assert not fixed_policy["theta_per_kl_reportable"]
 
 
 def test_lowsalt4life_rejects_unknown_invalid_probability_action():
