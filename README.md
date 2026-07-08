@@ -15,12 +15,18 @@ Working repository for the paper on future-path incremental excursion effects in
 
 ## Key folders
 
-- `DR_WCLS__BmkA_/`
-  Archived reference Biometrika paper and style example from the earlier draft format.
 - `relevant_literature/`
   PDFs and background papers directly relevant to the manuscript.
 - `aim1_simulation_example/`
-  Initial simulation code and figures. This is a starting point for the paper simulation section, not the final simulation suite.
+  Motivating future-path simulation code, figures, and generated manuscript inputs.
+- `simulation_study/`
+  Main simulation scripts, generated paper-facing summaries, and run manifests.
+- `application_lowsalt4life/`
+  LowSalt4Life 2 analysis code, synthetic test fixture, and aggregate paper-facing outputs.
+- `figures/`
+  Current manuscript figure assets.
+- `tests/`
+  Pytest checks for the simulation, efficiency, policy, and application code.
 - `project_status/`
   Lightweight handoff notes for current status, next steps, and repo conventions. This is the best place to leave context for work across computers or future Codex sessions.
   Start new Codex sessions by reading `project_status/HANDOFF.md` and verifying it is the most recent handoff for the current conversation.

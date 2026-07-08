@@ -9,8 +9,13 @@
 ## Reference material
 
 - Current formatting target: JASA-style article template
-- Archived formatting reference: `DR_WCLS__BmkA_/main.tex`
 - Literature PDFs: `relevant_literature/`
+
+## Tracking policy
+
+Track the current manuscript, reproducible analysis code, synthetic fixtures,
+paper-facing aggregate outputs, tests, and handoff notes. Do not track obsolete
+journal-template bundles or private LowSalt4Life participant-level data.
 
 ## Git notes
 
