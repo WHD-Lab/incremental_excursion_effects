@@ -45,11 +45,18 @@ The pytest suite exercises deterministic finite-state checks, cross-fitting
 leakage checks, Section 7.4 policy-value recursion checks, product-weight
 diagnostic seams, and a synthetic LowSalt4Life application dataset.
 
+The manuscript can be rebuilt with:
+
+```bash
+latexmk -pdf main_biometrika.tex
+```
+
 ## Reproducibility and data notes
 
 Paper-facing simulation scripts live in `simulation_study/` and
 `aim1_simulation_example/`. Generated outputs include CSV summaries, LaTeX
-tables/captions, figures, and run manifests with seeds and run settings.
+tables/captions, figures, and run manifests with seeds and run settings. The
+Python dependencies are recorded in `pyproject.toml` and `uv.lock`.
 
 The LowSalt4Life 2 participant-level data are private and are not stored in this
 repository. The `application_lowsalt4life/` folder contains a documented script

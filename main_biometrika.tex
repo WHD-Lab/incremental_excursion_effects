@@ -30,17 +30,20 @@
 \begin{document}
 
 \jname{Biometrika}
-\jyear{2026}
+% Journal volume, issue, copyright year, access date, DOI, and
+% received/revised dates are production metadata and are intentionally left
+% blank in the submission draft.
+\jyear{}
 \jvol{}
 \jnum{}
-\cyear{2026}
+\cyear{}
 \accessdate{}
 
-\markboth{W. Dempsey et~al.}{Future-Path Incremental Excursion Effects in Micro-Randomized Trials}
+\markboth{W. Dempsey}{Future-Path Incremental Excursion Effects in Micro-Randomized Trials}
 
 \title{Future-Path Incremental Excursion Effects in Micro-Randomized Trials}
 
-\author{W. Dempsey \and Collaborators}
+\author{W. DEMPSEY}
 \affil{Department of Biostatistics, University of Michigan, Ann Arbor, U.S.A.}
 
 \maketitle
@@ -368,7 +371,7 @@ This section interprets the future-path derivative as an unnormalized conditiona
 
 \subsection{Covariance interpretation and reporting scales}
 
-Average derivative effects can be interpreted through conditional covariances and ratio-of-covariances summaries of least-squares projections \citep{10.1093/biomet/asag012,neugebauer2007nonparametric,chambaz2012estimation}. Proposition~\ref{prop:cov-un} gives the future-path analogue: the derivative is a sum of direction-weighted conditional covariances across future decision times.
+Average derivative effects can be interpreted through conditional covariances and ratio-of-covariances summaries of least-squares projections \citep{hines2026average,neugebauer2007nonparametric,chambaz2012estimation}. Proposition~\ref{prop:cov-un} gives the future-path analogue: the derivative is a sum of direction-weighted conditional covariances across future decision times.
 
 \begin{proposition}[Unnormalized covariance representation]
 \label{prop:cov-un}
@@ -2710,19 +2713,22 @@ over individuals and decision times, such as the mean, median, 90th percentile, 
 \section{Code and Data Availability}
 \label{app:code}
 
-Replication code for the simulation studies and numerical summaries is
-maintained at
+Replication code for the simulation studies, generated numerical summaries,
+and manuscript tables is maintained at
 \verb|https://github.com/WHD-Lab/incremental_excursion_effects|. The repository
-contains the manuscript source, simulation scripts, generated paper-facing CSV
-and \LaTeX{} tables, figures, and run manifests recording seeds and run
-settings for the reproducible numerical results.
+contains the manuscript source, simulation scripts, paper-facing CSV and
+\LaTeX{} tables, figures, and run manifests recording seeds and run settings
+for the reproducible numerical results. The Python environment is specified by
+\texttt{pyproject.toml} and \texttt{uv.lock}.
 
 The LowSalt4Life 2 participant-level data are not included in the repository
 because they contain protected study information. The application directory
-contains a documented analysis script and aggregate outputs from the private
-run used in Section~\ref{sec:lowsalt-application}; the script accepts a
-user-supplied private \texttt{engage\_distal.csv} file and intentionally omits
-private input paths from its run manifest.
+contains a documented analysis script, a synthetic smoke-test fixture, and
+aggregate outputs from the private run used in
+Section~\ref{sec:lowsalt-application}. The script accepts a user-supplied
+private \texttt{engage\_distal.csv} file and intentionally omits private input
+paths from its run manifest. No raw LowSalt4Life data or participant-level
+derivative contributions are committed.
 \bibliographystyle{DR_WCLS__BmkA_/biometrika}
 \bibliography{main}
 
