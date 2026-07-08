@@ -8,7 +8,7 @@ null-gradient stress test.
 
 ## Manuscript Link
 
-The math lives in `main_biometrika.tex`:
+The math lives in `main.tex`:
 
 - Section 4.3 defines the linear log-odds policy class, the gradient `Gamma_t`, the local metric `M_t`, and the trust region `eta' M_t eta <= c`.
 - Section 5.4 defines `Gamma_hat`, `M_hat`, `Sigma_hat`, the plug-in natural-gradient update, the pessimistic LCB, the deterministic optimizer, and the recommendation rule.

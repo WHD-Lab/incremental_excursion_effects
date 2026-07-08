@@ -1,22 +1,22 @@
 # Incremental Excursion Effects
 
-Working repository for the Biometrika paper on future-path incremental excursion effects in micro-randomized trials.
+Working repository for the paper on future-path incremental excursion effects in micro-randomized trials.
 
 ## What is where
 
-- `main_biometrika.tex`
-  Current manuscript draft in Biometrika style. This is the main file to edit.
+- `main.tex`
+  Current manuscript draft in JASA-style article format. This is the main file to edit.
 - `main_note.tex`
   Longer working note with derivations and earlier development of the ideas.
 - `main.bib`
   Shared bibliography for the manuscript.
-- `main_biometrika.pdf`
+- `main.pdf`
   Current compiled manuscript output, when available.
 
 ## Key folders
 
 - `DR_WCLS__BmkA_/`
-  Reference Biometrika paper and style example. Use this for tone, structure, and journal formatting conventions.
+  Archived reference Biometrika paper and style example from the earlier draft format.
 - `relevant_literature/`
   PDFs and background papers directly relevant to the manuscript.
 - `aim1_simulation_example/`
@@ -27,7 +27,7 @@ Working repository for the Biometrika paper on future-path incremental excursion
 
 ## Suggested workflow
 
-1. Edit `main_biometrika.tex` for the paper draft.
+1. Edit `main.tex` for the paper draft.
 2. Use `main_note.tex` when you want the longer derivations or older math details.
 3. Keep cross-session notes updated in `project_status/CURRENT_STATUS.md`.
 4. Commit both manuscript changes and status-note changes together when they belong to the same work session.
@@ -48,7 +48,7 @@ diagnostic seams, and a synthetic LowSalt4Life application dataset.
 The manuscript can be rebuilt with:
 
 ```bash
-latexmk -pdf main_biometrika.tex
+latexmk -pdf main.tex
 ```
 
 ## Reproducibility and data notes

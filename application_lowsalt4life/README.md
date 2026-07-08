@@ -1,7 +1,7 @@
 # LowSalt4Life application analysis scaffold
 
 This directory contains the reproducible analysis scaffold for the
-LowSalt4Life 2 application section in `main_biometrika.tex`. It is designed to
+LowSalt4Life 2 application section in `main.tex`. It is designed to
 be run by an analyst with access to the private merged decision-point dataset
 `engage_distal.csv`. The repository intentionally does not contain real
 LowSalt4Life data.

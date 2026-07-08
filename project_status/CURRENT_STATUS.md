@@ -2,10 +2,13 @@
 
 ## Paper Draft
 
-The manuscript has gone through the main referee-response sequence. The current
-active branch is `codex/pr9-final-submission-cleanup`, created from the active
-manuscript base after the LowSalt prior-engagement curve and analytic
-LowSalt-interval corrections were merged.
+The manuscript has gone through the two Claude reviewer-style passes and the
+remaining reviewer issues have been addressed. The current active branch is
+`codex/pr10-round2-tail-application`.
+
+The manuscript source has now been renamed from `main_biometrika.tex` to
+`main.tex` and converted from the Biometrika class to a JASA-style article
+template. The compiled output target is `main.pdf`.
 
 Recent completed work includes:
 
@@ -15,35 +18,22 @@ Recent completed work includes:
 - product-weight instability diagnostics and finite-tilt checks;
 - time-specific EIF and efficiency-scope clarification;
 - direction standardization and ratio/delta-method inference;
-- structure/exposition cleanup for moderation and efficiency sections;
-- LowSalt4Life 2 application tables, prior-engagement curve, and
-  participant-level Wald/delta-method intervals.
+- LowSalt4Life 2 tail-augmented primary application, direct-score sensitivity
+  appendix, and SBP appendix-only secondary analysis;
+- phase-pooled application estimand and informative-follow-up limitation.
 
-## Current PR9
+## Current Task
 
-PR9 is the final submission-facing cleanup pass. It removes visible manuscript
-placeholders, avoids invented journal production metadata, tightens
-code/data-availability wording, checks caption/interval consistency, and
-refreshes repository handoff notes.
+Prepare for Overleaf integration. After Overleaf is working, the user plans a
+full main-author read-through and will return with final author-side comments.
 
-The full author list, author emails, journal production dates, DOI, and
-received/revised dates remain user- or journal-facing items and should not be
-invented by Codex.
+## Validation
 
-## Simulation And Application Artifacts
+Run:
 
-- Section 7.1: motivating long-run utility example with generated figure,
-  table, captions, and manifest.
-- Sections 7.2--7.3: estimator and signed-direction simulations with generated
-  tables and manifests.
-- Section 7.4: pessimistic policy-improvement simulation with the full radius
-  grid retained in output files.
-- Appendix utilities/tilts: long-run, discounted, final-proximal,
-  burden-penalized, distal-terminal, and burden-adjusted distal utility checks.
-- LowSalt4Life 2: private-data-ready analysis code plus aggregate tables and
-  plot data only; no raw participant-level data are committed.
+```bash
+uv run pytest
+latexmk -pdf main.tex
+```
 
-## Remaining Work
-
-Finish PR9, open it for review, and then perform a final manuscript read once
-the user has reviewed the compiled PDF.
+Do not remove or stage local review notes unless the user explicitly asks.

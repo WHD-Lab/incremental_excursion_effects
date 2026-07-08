@@ -1,18 +1,15 @@
 # Next Steps
 
-## Current PR9
+## Template And Overleaf
 
-Finalize the submission-facing cleanup branch
-`codex/pr9-final-submission-cleanup`:
+1. Prepare an Overleaf-ready file set now that the manuscript has been renamed
+   to `main.tex` and compiles locally under the JASA-style article template.
+2. Confirm whether Overleaf should be connected by Git remote, GitHub sync, or
+   a one-time project upload.
+3. After Overleaf compiles, pause for the user's full main-author read-through.
 
-1. Remove visible manuscript placeholders without inventing author or journal
-   production metadata.
-2. Tighten code/data availability and repository reproducibility wording.
-3. Check captions and interval descriptions for consistency.
-4. Recompile `main_biometrika.pdf` and run `uv run pytest`.
-5. Push the branch and open the PR for user review.
+## Author Review
 
-## After PR9
-
-The user plans a full manuscript review and PDF read-through before deciding
-whether any additional targeted PRs are needed.
+After Overleaf integration, pause for the user's full main-author read-through.
+Future edits should be treated as authorial polish and final judgment calls,
+not as another external reviewer-response pass unless the user says otherwise.

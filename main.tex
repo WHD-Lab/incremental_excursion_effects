@@ -1,20 +1,37 @@
-\makeatletter
-\def\input@path{{DR_WCLS__BmkA_/}}
-\makeatother
-\documentclass[lineno]{DR_WCLS__BmkA_/biometrika}
+\documentclass[12pt]{article}
 
 \usepackage{amsmath, amssymb, mathtools}
+\usepackage{amsthm}
+\usepackage[toc,page]{appendix}
 \usepackage{graphicx}
 \usepackage{placeins}
 \usepackage{pgfplots}
 \usepackage[shortlabels]{enumitem}
+\usepackage{xcolor}
+\usepackage{natbib}
+\usepackage{float}
+\usepackage[parfill]{parskip}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{booktabs}
 \usepackage{newtxtext}
 \usepackage[subscriptcorrection]{newtxmath}
 \usepackage{bbm, bm}
 \usepackage{amsfonts}
-\usepackage{xcolor}
 
-\def\Bka{{\it Biometrika}}
+% DON'T change margins - should be 1 inch all around.
+\addtolength{\oddsidemargin}{-.5in}%
+\addtolength{\evensidemargin}{-.5in}%
+\addtolength{\textwidth}{1in}%
+\addtolength{\textheight}{-.3in}%
+\addtolength{\topmargin}{-.8in}%
+
+% NOTE: To produce blinded version, replace "0" with "1" below.
+\newcommand{\blind}{0}
+
+\def\spacingset#1{\renewcommand{\baselinestretch}{#1}\small\normalsize}
+\spacingset{1}
+
 \def\E{\mathbb{E}}
 \def\P{\mathbb{P}}
 \def\Var{\operatorname{Var}}
@@ -27,34 +44,57 @@
 \newcommand{\R}{\mathbb{R}}
 \pgfplotsset{compat=1.18}
 
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
 \begin{document}
 
-\jname{Biometrika}
-% Journal volume, issue, copyright year, access date, DOI, and
-% received/revised dates are production metadata and are intentionally left
-% blank in the submission draft.
-\jyear{}
-\jvol{}
-\jnum{}
-\cyear{}
-\accessdate{}
+\if1\blind
+{
+  \title{\bf Future-Path Incremental Excursion Effects\\
+    in Micro-Randomized Trials}
+  \author{Author 1\thanks{The authors gratefully acknowledge relevant funding sources in the unblinded version.}\\
+    Department of Statistics}
+  \maketitle
+} \fi
 
-\markboth{W. Dempsey}{Future-Path Incremental Excursion Effects in Micro-Randomized Trials}
+\if0\blind
+{
+  \bigskip
+  \bigskip
+  \bigskip
+  \begin{center}
+    {\LARGE\bf Future-Path Incremental Excursion Effects\\[0.15em]
+      in Micro-Randomized Trials}
 
-\title{Future-Path Incremental Excursion Effects in Micro-Randomized Trials}
+    \medskip
+    W. Dempsey
 
-\author{W. DEMPSEY}
-\affil{Department of Biostatistics, University of Michigan, Ann Arbor, U.S.A.}
-
-\maketitle
+    Department of Biostatistics, University of Michigan, Ann Arbor, U.S.A.
+  \end{center}
+  \medskip
+} \fi
 
 \begin{abstract}
 Micro-randomized trials assess time-varying intervention effects, but standard causal excursion effects primarily target proximal outcomes after a single decision. We propose a future-path incremental excursion effect: the local derivative of expected downstream utility under an infinitesimal log-odds tilt of future treatment probabilities from a decision time onward. The parameter is anchored to the randomized trial policy while allowing distal, cumulative, discounted, or burden-adjusted utilities. We derive likelihood-ratio, score, outcome-regression, and recursive continuation-value representations, yielding direct and cross-fitted augmented estimators. The score representation replaces long products of future treatment weights by sums of centered treatment scores, and the efficient gradient identifies optimal centered-score control variates. We also develop moderation projections and conservative local policy-improvement rules. Large-sample theory establishes asymptotic normality. Simulations show that the estimand captures future-path heterogeneity and that recursive augmentation can substantially improve precision. A LowSalt4Life 2 application illustrates long-run engagement and a secondary clinical endpoint.
 \end{abstract}
 
-\begin{keywords}
-Incremental interventions; Micro-randomized trials; Distal outcomes; Overlap weighting; Policy gradients; Time-varying treatment effects.
-\end{keywords}
+\noindent%
+{\it Keywords:} Incremental interventions; micro-randomized trials; distal outcomes; overlap weighting; policy gradients; time-varying treatment effects.
+\vfill
+
+\newpage
+\spacingset{1.45} % DON'T change the spacing!
 
 \section{Introduction}
 \label{sec:intro}
@@ -2754,7 +2794,7 @@ Section~\ref{sec:lowsalt-application}. The script accepts a user-supplied
 private \texttt{engage\_distal.csv} file and intentionally omits private input
 paths from its run manifest. No raw LowSalt4Life data or participant-level
 derivative contributions are committed.
-\bibliographystyle{DR_WCLS__BmkA_/biometrika}
+\bibliographystyle{agsm}
 \bibliography{main}
 
 \end{document}

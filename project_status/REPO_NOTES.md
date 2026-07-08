@@ -2,13 +2,14 @@
 
 ## Main editing targets
 
-- Primary manuscript: `main_biometrika.tex`
+- Primary manuscript: `main.tex`
 - Derivation note: `main_note.tex`
 - References: `main.bib`
 
 ## Reference material
 
-- Formatting and writing-style reference: `DR_WCLS__BmkA_/main.tex`
+- Current formatting target: JASA-style article template
+- Archived formatting reference: `DR_WCLS__BmkA_/main.tex`
 - Literature PDFs: `relevant_literature/`
 
 ## Git notes
