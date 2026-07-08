@@ -66,7 +66,11 @@ def parse_args() -> argparse.Namespace:
         "--n-bootstrap",
         type=int,
         default=1000,
-        help="Participant-level bootstrap replicates for standard errors.",
+        help=(
+            "Deprecated compatibility option. Reported intervals use "
+            "participant-level Wald standard errors from the asymptotic "
+            "linear expansion."
+        ),
     )
     parser.add_argument("--seed", type=int, default=20260702)
     parser.add_argument(
@@ -533,6 +537,10 @@ def write_manifest(df: pd.DataFrame, out_dir: Path, args: argparse.Namespace) ->
             df.attrs.get("n_dropped_invalid_prob_rows", 0)
         ),
         "n_bootstrap": int(args.n_bootstrap),
+        "interval_method": (
+            "participant-level Wald intervals using empirical variances of "
+            "the asymptotic influence contributions"
+        ),
         "seed": int(args.seed),
         "policy_reference_probability": float(args.policy_reference_probability),
         "policy_smoothing_width": float(args.policy_smoothing_width),

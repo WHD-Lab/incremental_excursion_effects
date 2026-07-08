@@ -1354,7 +1354,7 @@ These results show the intended tradeoff. The plug-in rule can be effective when
 
 LowSalt4Life 2 is a six-month mobile-health study for adults with hypertension, designed to evaluate app-based support for lower-sodium choices at grocery stores and restaurants \citep{dorsch2026lowsalt4life2}. Participants received the LowSalt4Life app, and those in the intervention arms could receive contextual push notifications when the app detected a restaurant or grocery-store opportunity. One intervention arm used a fixed stochastic notification rule, while the optimized arm later personalized delivery probabilities with an online-learning system that pooled information across participants \citep{gonzalez2026practical}. Because the main theory in this paper treats participant trajectories as independent under known treatment kernels, we use the fixed stochastic App + JITAI arm as the primary application. The optimized arm is reported only as an exploratory diagnostic in Appendix~\ref{app:lowsalt-application}; formal inference for pooled adaptive sampling would require additional martingale or adaptive-sampling arguments, as in \citet{zhang2022statistical}, and is beyond the scope of this paper.
 
-The analysis uses a merged decision-point file with one row for each eligible restaurant or grocery-store opportunity. The treatment is the binary indicator that a notification was sent, and the randomization probability is known from the study log. The primary utility is the future average of app opening within 30 minutes, computed from a starting decision time through the participant's final observed eligible decision point. The distal utility is final systolic blood pressure, residualized on baseline systolic blood pressure and scaled so that one unit corresponds to a 10 mmHg improvement. Thus positive distal derivatives correspond to lower final systolic blood pressure. We report phase-pooled summaries: within each starting-time phase, the direct-score pseudo-outcome is averaged over eligible decision points in that phase. These summaries are used as an application display of the estimand; standard errors are computed by participant-level bootstrap.
+The analysis uses a merged decision-point file with one row for each eligible restaurant or grocery-store opportunity. The treatment is the binary indicator that a notification was sent, and the randomization probability is known from the study log. The primary utility is the future average of app opening within 30 minutes, computed from a starting decision time through the participant's final observed eligible decision point. The distal utility is final systolic blood pressure, residualized on baseline systolic blood pressure and scaled so that one unit corresponds to a 10 mmHg improvement. Thus positive distal derivatives correspond to lower final systolic blood pressure. We report phase-pooled summaries: within each starting-time phase, the direct-score pseudo-outcome is averaged over eligible decision points in that phase. These summaries are used as an application display of the estimand; standard errors use empirical variances of the participant-level influence contributions, with Wald intervals from the fixed-time asymptotic linear expansion.
 
 We prespecify four future-path directions, all measurable with respect to information available before treatment assignment at the current decision point. The dosage direction has $g_u(H_u)=1$ and asks whether a local increase in future notification odds would improve the selected utility. The smoothed current-policy direction is
 \[
@@ -1389,7 +1389,7 @@ Table~\ref{tab:lowsalt-primary} summarizes the primary App + JITAI estimates. Th
 \input{application_lowsalt4life/output/lowsalt4life_prior_engagement_curve_pgfplots.tex}
 \end{axis}
 \end{tikzpicture}
-\caption{LowSalt4Life 2 primary App + JITAI dosage-direction estimates for the long-run app-opening utility, stratified by prior engagement. Prior app opening means that the previous eligible decision point for the participant had app opening within 30 minutes. Points are phase-wise direct-score estimates and vertical bars are participant-bootstrap 95\% intervals.}
+\caption{LowSalt4Life 2 primary App + JITAI dosage-direction estimates for the long-run app-opening utility, stratified by prior engagement. Prior app opening means that the previous eligible decision point for the participant had app opening within 30 minutes. Points are phase-wise direct-score estimates and vertical bars are participant-level Wald 95\% intervals.}
 \label{fig:lowsalt-prior-engagement}
 \end{figure}
 
@@ -1857,7 +1857,7 @@ the delta-method influence function is
 \frac{1}{C_t(g)}
 \left\{\varphi_\theta-R_t(g)\varphi_C\right\}.
 \]
-For $C_t(g)=\|g\|_{M,t}$, write $K_t(g)=\|g\|_{M,t}^2$; if $\varphi_K$ is the influence function for $K_t(g)$, then $\varphi_C=\varphi_K/\{2\|g\|_{M,t}\}$. Participant-level bootstrap intervals can also be used, provided the numerator and denominator are recomputed jointly within each resample.
+For $C_t(g)=\|g\|_{M,t}$, write $K_t(g)=\|g\|_{M,t}^2$; if $\varphi_K$ is the influence function for $K_t(g)$, then $\varphi_C=\varphi_K/\{2\|g\|_{M,t}\}$. The reported ratio intervals use empirical variances of these participant-level influence contributions.
 
 \begin{proof}[of Proposition~\ref{prop:ratio}]
 The identity

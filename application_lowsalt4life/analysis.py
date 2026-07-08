@@ -352,38 +352,6 @@ def estimate_from_subset(
     return float(np.mean(usable[utility_column] * usable[score_column]))
 
 
-def bootstrap_se(
-    subset: pd.DataFrame,
-    utility_column: str,
-    score_column: str,
-    n_bootstrap: int,
-    rng: np.random.Generator,
-) -> tuple[float, float, float]:
-    usable = subset[["pid", utility_column, score_column]].dropna()
-    if usable.empty or n_bootstrap <= 0:
-        return np.nan, np.nan, np.nan
-
-    pids = usable["pid"].drop_duplicates().to_numpy()
-    if len(pids) < 2:
-        return np.nan, np.nan, np.nan
-
-    by_pid = {
-        pid: frame[[utility_column, score_column]].to_numpy(dtype=float)
-        for pid, frame in usable.groupby("pid", sort=False)
-    }
-    boot = np.empty(n_bootstrap, dtype=float)
-    for b in range(n_bootstrap):
-        sampled = rng.choice(pids, size=len(pids), replace=True)
-        products = []
-        for pid in sampled:
-            values = by_pid[pid]
-            products.append(values[:, 0] * values[:, 1])
-        boot[b] = np.mean(np.concatenate(products)) if products else np.nan
-    return float(np.nanstd(boot, ddof=1)), float(
-        np.nanquantile(boot, 0.025)
-    ), float(np.nanquantile(boot, 0.975))
-
-
 def normal_ci(estimate: float, se: float) -> tuple[float, float]:
     if not np.isfinite(estimate) or not np.isfinite(se):
         return np.nan, np.nan
@@ -529,8 +497,6 @@ def summarize_subset(
     phase: str,
     message_type: str | None,
     prior_engagement: str | None,
-    n_bootstrap: int,
-    rng: np.random.Generator,
 ) -> dict[str, object]:
     subset = df[(df["treatment"] == treatment) & (df["phase"] == phase)]
     if message_type is not None:
@@ -544,7 +510,6 @@ def summarize_subset(
 
     score_column = f"score_{direction}"
     estimate = estimate_from_subset(subset, utility.column, score_column)
-    se, low, high = bootstrap_se(subset, utility.column, score_column, n_bootstrap, rng)
     usable = subset[[utility.column, score_column]].dropna()
     n_decision_points = int(usable.shape[0])
     n_participants = int(
@@ -603,9 +568,9 @@ def summarize_subset(
         "direction": direction,
         "direction_label": DIRECTION_LABELS[direction],
         "estimate": estimate,
-        "se": se,
-        "ci_low": low,
-        "ci_high": high,
+        "se": np.nan,
+        "ci_low": np.nan,
+        "ci_high": np.nan,
         "n_decision_points": n_decision_points,
         "n_participants": n_participants,
         "mean_prob_sent": mean_prob,
@@ -619,12 +584,19 @@ def summarize_subset(
         "theta_per_kl": ratio_or_nan(kl_norm),
     }
     row.update(ratio_delta_summaries(subset, utility.column, score_column, direction))
+    row["se"] = row["theta_delta_se"]
+    row["ci_low"] = row["theta_delta_ci_low"]
+    row["ci_high"] = row["theta_delta_ci_high"]
     return row
 
 
 def make_all_estimates(df: pd.DataFrame, n_bootstrap: int, seed: int) -> pd.DataFrame:
-    """Estimate all paper-facing LowSalt4Life rows from a prepared frame."""
-    rng = np.random.default_rng(seed)
+    """Estimate all paper-facing LowSalt4Life rows from a prepared frame.
+
+    ``n_bootstrap`` and ``seed`` are retained for compatibility with earlier
+    commands; the reported intervals use participant-level Wald standard errors.
+    """
+    _ = (n_bootstrap, seed)
     observed_treatments = set(df["treatment"].dropna())
     treatments = [arm for arm in TREATMENT_ORDER if arm in observed_treatments]
     if not treatments:
@@ -652,8 +624,6 @@ def make_all_estimates(df: pd.DataFrame, n_bootstrap: int, seed: int) -> pd.Data
                             phase,
                             None,
                             None,
-                            n_bootstrap,
-                            rng,
                         )
                     )
             for message_type in message_types:
@@ -668,8 +638,6 @@ def make_all_estimates(df: pd.DataFrame, n_bootstrap: int, seed: int) -> pd.Data
                                 phase,
                                 message_type,
                                 None,
-                                n_bootstrap,
-                                rng,
                             )
                         )
     return pd.DataFrame(rows)
@@ -687,7 +655,7 @@ def make_prior_engagement_curve_estimates(
     if PRIMARY_TREATMENT not in set(df["treatment"].dropna()):
         return pd.DataFrame()
 
-    rng = np.random.default_rng(seed)
+    _ = (n_bootstrap, seed)
     rows: list[dict[str, object]] = []
     utility = UTILITY_SPECS[0]
     for phase_index, phase in enumerate(PHASE_LABELS, start=1):
@@ -700,8 +668,6 @@ def make_prior_engagement_curve_estimates(
                 phase,
                 None,
                 prior_engagement,
-                n_bootstrap,
-                rng,
             )
             row["phase_index"] = phase_index
             rows.append(row)
