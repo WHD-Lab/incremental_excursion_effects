@@ -671,47 +671,18 @@ The finite-cell conditional estimand is a special case: if $S_t$ has finitely ma
 
 The conditional and projection targets above can now be estimated by regressing any valid pseudo-outcome on prespecified moderator features. This is an inference result for the finite-dimensional projection coefficient in Definition~\ref{def:projection-moderation}; it is not an estimator of an unrestricted conditional effect curve.
 
-\begin{theorem}[Projection estimation and inference]
-\label{thm:projection-moderation}
-Let $\widehat\phi_{it}^g$ be either the direct pseudo-outcome or an individual-level cross-fitted augmented pseudo-outcome. Suppose there exists a square-integrable pseudo-outcome $\phi_t^{g,\star}$ satisfying the conditional identification in Proposition~\ref{prop:conditional-moderation} and
+The projection coefficient is estimated by weighted least squares of any valid pseudo-outcome on the moderator features,
 \[
-\|\widehat\phi_t^g-\phi_t^{g,\star}\|_{P,2}=o_p(1)
-\]
-foldwise for the cross-fitted case. For cross-fitted augmented pseudo-outcomes, assume the fitted and limiting pseudo-outcomes both satisfy the conditional identification in Proposition~\ref{prop:conditional-moderation} given the training fold; this holds when the held-out observations are not used to fit the working regressions. Define
-\[
-\widehat M_t^B
-=
-\frac1n\sum_{i=1}^n w_t(S_{it})B_{it}B_{it}^\top,
-\qquad
 \widehat\beta_t^g
 =
 (\widehat M_t^B)^{-1}
-\frac1n\sum_{i=1}^n w_t(S_{it})B_{it}\widehat\phi_{it}^g.
-\]
-If $\E\{w_t(S_t)^2\|B_t\|^2\}<\infty$ and $\E\{w_t(S_t)^2\|B_t\|^2(\phi_t^{g,\star})^2\}<\infty$, then
-\[
-\sqrt n(\widehat\beta_t^g-\beta_t^{g,\star})
+\frac1n\sum_{i=1}^n w_t(S_{it})B_{it}\widehat\phi_{it}^g,
+\qquad
+\widehat M_t^B
 =
-(M_t^B)^{-1}
-\frac1{\sqrt n}\sum_{i=1}^n
-w_t(S_{it})B_{it}
-\{\phi_t^{g,\star}(O_i)-B_{it}^\top\beta_t^{g,\star}\}
-+o_p(1).
+\frac1n\sum_{i=1}^n w_t(S_{it})B_{it}B_{it}^\top.
 \]
-Consequently $\widehat\beta_t^g$ is asymptotically normal. Its asymptotic covariance is consistently estimated by
-\[
-\widehat\Omega_t^B
-=
-(\widehat M_t^B)^{-1}
-\left[
-\frac1n\sum_{i=1}^n
-w_t(S_{it})^2 B_{it}B_{it}^\top
-\{\widehat\phi_{it}^g-B_{it}^\top\widehat\beta_t^g\}^2
-\right]
-(\widehat M_t^B)^{-1},
-\]
-so Wald intervals use $\widehat\Omega_t^B/n$.
-\end{theorem}
+Under foldwise $L_2$ convergence of the cross-fitted pseudo-outcomes and standard moment conditions, $\widehat\beta_t^g$ is asymptotically normal, and its asymptotic covariance is consistently estimated by a weighted sandwich estimator; the formal statement (Theorem~\ref{thm:projection-moderation}) and proof are given in Supplement~\ref{app:projection-inference}.
 
 \subsection{Large-sample theory}
 

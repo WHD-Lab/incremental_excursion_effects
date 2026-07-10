@@ -568,6 +568,53 @@ g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
 This is precisely the claimed representation. The nonnegativity of the direction functions ensures that the weights are nonnegative, and the positivity of the denominator ensures that they normalize correctly.
 \end{proof}
 
+\section{Projection Moderation Inference}
+\label{app:projection-inference}
+
+This section states the projection estimation and inference result summarized in Section~\ref{sec:projection-inference} of the main text; notation is as defined there.
+
+\begin{theorem}[Projection estimation and inference]
+\label{thm:projection-moderation}
+Let $\widehat\phi_{it}^g$ be either the direct pseudo-outcome or an individual-level cross-fitted augmented pseudo-outcome. Suppose there exists a square-integrable pseudo-outcome $\phi_t^{g,\star}$ satisfying the conditional identification in Proposition~\ref{prop:conditional-moderation} and
+\[
+\|\widehat\phi_t^g-\phi_t^{g,\star}\|_{P,2}=o_p(1)
+\]
+foldwise for the cross-fitted case. For cross-fitted augmented pseudo-outcomes, assume the fitted and limiting pseudo-outcomes both satisfy the conditional identification in Proposition~\ref{prop:conditional-moderation} given the training fold; this holds when the held-out observations are not used to fit the working regressions. Define
+\[
+\widehat M_t^B
+=
+\frac1n\sum_{i=1}^n w_t(S_{it})B_{it}B_{it}^\top,
+\qquad
+\widehat\beta_t^g
+=
+(\widehat M_t^B)^{-1}
+\frac1n\sum_{i=1}^n w_t(S_{it})B_{it}\widehat\phi_{it}^g.
+\]
+If $\E\{w_t(S_t)^2\|B_t\|^2\}<\infty$ and $\E\{w_t(S_t)^2\|B_t\|^2(\phi_t^{g,\star})^2\}<\infty$, then
+\[
+\sqrt n(\widehat\beta_t^g-\beta_t^{g,\star})
+=
+(M_t^B)^{-1}
+\frac1{\sqrt n}\sum_{i=1}^n
+w_t(S_{it})B_{it}
+\{\phi_t^{g,\star}(O_i)-B_{it}^\top\beta_t^{g,\star}\}
++o_p(1).
+\]
+Consequently $\widehat\beta_t^g$ is asymptotically normal. Its asymptotic covariance is consistently estimated by
+\[
+\widehat\Omega_t^B
+=
+(\widehat M_t^B)^{-1}
+\left[
+\frac1n\sum_{i=1}^n
+w_t(S_{it})^2 B_{it}B_{it}^\top
+\{\widehat\phi_{it}^g-B_{it}^\top\widehat\beta_t^g\}^2
+\right]
+(\widehat M_t^B)^{-1},
+\]
+so Wald intervals use $\widehat\Omega_t^B/n$.
+\end{theorem}
+
 \section{Proofs for Section \ref{sec:moderation-targets}}
 \label{app:moderation-proofs}
 
