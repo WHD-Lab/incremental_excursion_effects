@@ -124,7 +124,7 @@ O = (X_1, A_1, X_2, A_2, \ldots, X_T, A_T, X_{T+1}),
 where $A_t \in \{0,1\}$ is the binary treatment assigned at decision time $t$ and $X_t$ denotes information observed between decisions $t-1$ and $t$. Define the pre-treatment history at time $t$ by $H_t = (X_1, A_1, \ldots, X_t)$, or equivalently $H_t=(\bar X_t,\bar A_{t-1})$. We assume the study is sequentially randomized, so that the treatment assignment probability $p_t(H_t) = \P(A_t = 1 \given H_t)$ is known by design, as in a micro-randomized trial. We write $p_t$ in place of $p_t(H_t)$ when the dependence on the history is clear. Moderated versions may be indexed by a lower-dimensional summary $S_t$ measurable with respect to $H_t$; Section~\ref{sec:moderation-targets} defines the corresponding conditional and projection targets.
 For estimation and inference, unless explicitly stated otherwise, we observe independent and identically distributed trajectories $O_1,\ldots,O_n$ generated from this single-individual law.
 
-Micro-randomized trials often include an eligibility indicator $I_t\in\{0,1\}$ in the history: when $I_t=0$, treatment cannot be delivered and $A_t=0$ by design. We take $I_t\equiv1$ when there are no eligibility restrictions. All incremental tilts below act only on eligible decision times. Formally, the log-odds tilt is applied on $\{I_t=1\}$, while on $\{I_t=0\}$ the tilted and observed treatment laws are both the point mass at $A_t=0$. Equivalently, the direction function at decision time $u$ is the effective direction $I_u g_u(H_u)$ in all score representations; to avoid extra notation, we write this effective direction simply as $g_u(H_u)$. This convention is important in micro-randomized trials because it avoids imposing positivity at decision times where treatment is not eligible.
+Micro-randomized trials often include an eligibility indicator $I_t\in\{0,1\}$ in the history: when $I_t=0$, treatment cannot be delivered and $A_t=0$ by design; we take $I_t\equiv1$ when there are no eligibility restrictions. All incremental tilts below act only on eligible decision times: on $\{I_u=0\}$ the tilted and observed laws are the same point mass at no treatment, so likelihood-ratio contributions equal one and score contributions equal zero, and we absorb the indicator into the effective direction $I_ug_u(H_u)$, written simply $g_u(H_u)$. This convention avoids imposing positivity at decision times where treatment cannot be delivered.
 
 \subsection{Potential outcomes and future utility}
 
@@ -158,7 +158,7 @@ There is a constant $\delta>0$ such that, on the eligible set $\{I_u=1\}$,
 almost surely for every decision time. On $\{I_u=0\}$, $A_u=0$ almost surely and both the observed and tilted laws put probability one on no treatment. For each starting time $t$, the direction functions are fixed, prespecified, measurable effective directions that vanish when $I_u=0$ and are uniformly bounded over $u=t,\ldots,T$. The utility $U_t$ is integrable.
 \end{assumption}
 
-Sequential randomization and the known assignment probabilities follow from correct implementation and recording of the sequentially randomized design. Consistency and no interference are separate causal assumptions. Under finite $T$, the primitive boundedness in Assumption~\ref{ass:regularity} justifies the differentiation step used below: if $|g_u(H_u)|\le G_t$ for $u=t,\ldots,T$, then on any compact neighborhood $|\varepsilon|\le r$ each Bernoulli likelihood-ratio contribution is bounded by $\exp(rG_t)$, so $W_{t:T}^g(\varepsilon)$ and $dW_{t:T}^g(\varepsilon)/d\varepsilon$ are bounded by constants, and hence $|U_t|W_{t:T}^g(\varepsilon)$ and $|U_t|dW_{t:T}^g(\varepsilon)/d\varepsilon$ are dominated by constants times $|U_t|$. The same envelope argument applies to the finite coordinate-wise tilt in Definition~\ref{def:coordinate}.
+Sequential randomization and the known assignment probabilities follow from correct implementation and recording of the sequentially randomized design; consistency and no interference are separate causal assumptions. Under finite $T$, the boundedness in Assumption~\ref{ass:regularity} justifies differentiation under the expectation by a standard dominated-convergence envelope argument, which applies equally to the coordinate-wise tilt in Definition~\ref{def:coordinate}; details are given in Supplement~\ref{app:id}.
 
 The primary scientific utility in this paper is a long-run summary of outcomes after decision time $t$. A convenient class is
 \[
@@ -401,12 +401,8 @@ g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
 \end{theorem}
 The recursive characterization in Theorem~\ref{thm:bellman} is especially useful for estimation as we can express the future-path derivative as a sum of local treatment contrasts at each future decision time, weighted by the observed-data probabilities and the direction function. This decomposition allows the local derivative to be computed through a manageable recursion rather than by directly estimating the full value of a distant alternative regime. As a result, the approach remains computationally tractable even for distal outcomes, without requiring restrictive Markov or time-homogeneity assumptions on the underlying data-generating process.
 
-\section{Relation to Causal Excursion Effects and Weighted Effect Parameters}
-\label{sec:weighted}
-
-This section interprets the future-path derivative as an unnormalized conditional-covariance summary.
-
 \subsection{Covariance interpretation and reporting scales}
+\label{sec:weighted}
 
 Average derivative effects can be interpreted through conditional covariances and ratio-of-covariances summaries of least-squares projections \citep{hines2026average,neugebauer2007nonparametric,chambaz2012estimation}. Proposition~\ref{prop:cov-un} gives the future-path analogue: the derivative is a sum of direction-weighted conditional covariances across future decision times.
 
@@ -430,21 +426,7 @@ g_u(H_u)\Cov\!\left\{A_u, m_{t,u}(H_u,A_u) \given H_u\right\}
 \]
 \end{proposition}
 
-Thus $\theta_t^g$ is most naturally an \emph{unnormalized} expected conditional covariance, which is the object directly tied to the incremental score derivation and our primary estimand. Because $\theta_t^g$ is linear in $g$, comparisons across differently shaped directions should also report the scale of the induced policy perturbation. Supplement~\ref{app:standardization} defines three such scales. The net dosage derivative is
-\[
-D_{\mathrm{net},t}(g)
-=
-\sum_{u=t}^{T}\E\!\left[p_u(H_u)\{1-p_u(H_u)\}g_u(H_u)\right],
-\]
-total treatment-probability movement is obtained by replacing $g_u$ with $|g_u|$, and the local-KL norm is
-\[
-\|g\|_{M,t}
-=
-\left\{
-\sum_{u=t}^{T}\E\!\left[p_u(H_u)\{1-p_u(H_u)\}g_u(H_u)^2\right]
-\right\}^{1/2}.
-\]
-Net-dosage ratios are useful for one-sided intensification or reduction directions. For signed reallocations, positive and negative changes can cancel, so the raw derivative, denominator, and movement or KL standardization are more interpretable. Supplement~\ref{app:standardization} gives the overlap-weighted representation for nonnegative directions and delta-method inference for ratio standardizations.
+Thus $\theta_t^g$ is most naturally an \emph{unnormalized} expected conditional covariance, which is the object directly tied to the incremental score derivation and our primary estimand. Because $\theta_t^g$ is linear in $g$, comparisons across differently shaped directions should also report the scale of the induced policy perturbation: Supplement~\ref{app:standardization} defines three such scales (a net dosage derivative, total treatment-probability movement, and a local-KL norm), gives the overlap-weighted representation for nonnegative directions, and provides delta-method inference for ratio standardizations. Net-dosage ratios suit one-sided intensification or reduction directions; for signed reallocations, positive and negative changes can cancel, so movement or KL standardization is more interpretable.
 
 \section{Estimation}
 \label{sec:estimation}
