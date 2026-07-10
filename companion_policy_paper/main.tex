@@ -1,0 +1,577 @@
+\documentclass[12pt]{article}
+
+\usepackage{amsmath, amssymb, mathtools}
+\usepackage{amsthm}
+\usepackage[toc,page]{appendix}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{pgfplots}
+\usepackage[shortlabels]{enumitem}
+\usepackage{xcolor}
+\usepackage{natbib}
+\usepackage{float}
+\usepackage[parfill]{parskip}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{newtxtext}
+\usepackage[subscriptcorrection]{newtxmath}
+\usepackage{bbm, bm}
+\usepackage{amsfonts}
+
+% JRSS-B submission format: A4 paper, 1 inch margins all around.
+\usepackage[a4paper,margin=1in]{geometry}
+
+% NOTE: To produce blinded version, replace "0" with "1" below.
+\newcommand{\blind}{0}
+
+\def\spacingset#1{\renewcommand{\baselinestretch}{#1}\small\normalsize}
+\spacingset{1}
+
+\def\E{\mathbb{E}}
+\def\P{\mathbb{P}}
+\def\Var{\operatorname{Var}}
+\def\Cov{\operatorname{Cov}}
+\def\logit{\operatorname{logit}}
+\def\expit{\operatorname{expit}}
+\def\given{\,|\,}
+\newcommand{\indep}{\perp \!\!\! \perp}
+\newcommand{\1}{\mathbbm{1}}
+\newcommand{\R}{\mathbb{R}}
+\pgfplotsset{compat=1.18}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\begin{document}
+
+% =====================================================================
+% COMPANION PAPER DRAFT -- assembled from material removed from
+% ``Future-Path Incremental Excursion Effects in Sequentially
+% Randomized Trials'' for its JRSS-B revision (policy-improvement
+% contribution split out per revision plan).
+% NOTE: cross-references to objects in the main paper (equations,
+% sections, tables) are dangling here and need to be restated or
+% re-derived. The bibliography uses ../main.bib.
+% =====================================================================
+
+\begin{center}
+{\LARGE\bf Pessimistic Natural-Gradient Policy Improvement\\[0.15em]
+ in Sequentially Randomized Trials}
+
+\medskip
+W. Dempsey
+
+Department of Biostatistics, University of Michigan, Ann Arbor, U.S.A.
+\end{center}
+
+\spacingset{1.45}
+
+\section{Linear policy directions and centered least squares}
+
+The choice of the perturbation direction $g$ plays two distinct roles. First, one may fix $g$ in advance and study the time-indexed sequence $\{\theta_t^g:t=1,\ldots,T\}$, with each component describing a tilt of the remaining treatment path from its own starting time. Second, one may place a low-dimensional model on $g$ itself and use the derivative to learn cautious local policy-improvement directions. Moderation by a decision-time summary is a separate projection problem and does not alter the definition of the fixed direction. We consider the linear class
+\[
+g_{t,u,\eta}(H_u)=f_{t,u}(H_u)^\top \eta,
+\qquad u=t,\ldots,T,
+\]
+where $f_{t,u}(H_u)\in\mathbb{R}^d$ is a vector of policy features and $\eta\in\mathbb{R}^d$ indexes an allowable future-path log-odds perturbation. Equivalently, for a finite update $\eta$ one may view the locally tilted policy as
+\[
+q_{t,u,\eta}(1\given H_u)
+:=
+\expit\!\left\{
+\logit p_u(H_u)+f_{t,u}(H_u)^\top\eta
+\right\},
+\qquad u=t,\ldots,T.
+\]
+The same eligibility convention applies: this log-odds update is evaluated only on eligible histories, while ineligible histories remain at the point mass on no treatment.
+The future-path derivative in direction $\eta$ is
+\[
+\psi_t(\eta)
+=
+\left.
+\frac{d}{d\varepsilon}\E_\varepsilon(U_t)
+\right|_{\varepsilon=0}
+=
+\eta^\top \Gamma_t,
+\]
+where
+\[
+\Gamma_t
+=
+\sum_{u=t}^T
+\E\!\left[
+f_{t,u}(H_u)
+p_u(H_u)\{1-p_u(H_u)\}
+\left\{ m_{t,u}(H_u,1)-m_{t,u}(H_u,0) \right\}
+\right].
+\]
+Thus $\Gamma_t$ is the local gradient of the value of the future treatment path, evaluated at the randomized policy, within the chosen log-odds policy-feature class.
+This is the causal-inference analogue of the score-function policy-gradient identity used in REINFORCE and related policy-gradient methods \citep{williams1992simple,sutton2000policy}. Here the gradient is local to the trial randomization distribution and is used for estimation and inference about a prespecified causal derivative, rather than for unconstrained online optimization.
+
+We connect this gradient to centered least squares, which is central in effect moderation~\citep{boruvka2018assessing,qian2021estimating}. Let
+\[
+M_t
+=
+\sum_{u=t}^T
+\E\!\left[
+p_u(H_u)\{1-p_u(H_u)\}
+f_{t,u}(H_u)f_{t,u}(H_u)^\top
+\right].
+\]
+To see the least-squares claim, define the summed centered feature
+\[
+Z_t=\sum_{u=t}^T f_{t,u}(H_u)\{A_u-p_u(H_u)\}.
+\]
+For $u<v$,
+\[
+\E\!\left[
+f_{t,u}(H_u)\{A_u-p_u(H_u)\}
+f_{t,v}(H_v)^\top\{A_v-p_v(H_v)\}
+\right]=0,
+\]
+because the first three factors are $H_v$-measurable and $\E\{A_v-p_v(H_v)\given H_v\}=0$; the case $v<u$ is symmetric. Hence $\E(Z_tZ_t^\top)=M_t$, while the outcome-regression identity gives $\E(Z_tU_t)=\Gamma_t$. The corresponding population centered least-squares coefficient for regressing $U_t$ on $Z_t$ is therefore $\beta^\star=M_t^{-1}\Gamma_t$, when $M_t$ is nonsingular. This gives a natural-gradient interpretation: $M_t$ is the local randomized-design metric, and $\beta^\star$ is the steepest local value-improvement direction under the norm $\|\eta\|_{M_t}^2=\eta^\top M_t\eta$ \citep{kakade2001natural}.
+
+This metric also has a policy-distance interpretation. For small $\eta$,
+\[
+\sum_{u=t}^{T}
+\E\!\left[
+\mathrm{KL}\{q_{t,u,\eta}(\cdot\given H_u),p_u(\cdot\given H_u)\}
+\right]
+=
+\frac{1}{2}\eta^\top M_t\eta+o(\|\eta\|^2).
+\]
+Hence the trust region $\mathcal E_{t,c}=\{\eta:\eta^\top M_t\eta\le c\}$ is an approximate average-KL neighborhood of the observed randomized policy from time $t$ onward. The population local policy-improvement problem
+\[
+\eta_{t,c}^\star
+:=
+\arg\max_{\eta^\top M_t\eta\le c}\eta^\top\Gamma_t
+\]
+has the closed-form solution
+\[
+\eta_{t,c}^\star
+=
+\sqrt{\frac{c}{\Gamma_t^\top M_t^{-1}\Gamma_t}}\,
+M_t^{-1}\Gamma_t
+\]
+when $\Gamma_t\ne 0$. Thus the centered least-squares direction is the natural-gradient direction, while $c$ controls how far the updated stochastic policy is allowed to move from the original randomized policy. Section~\ref{sec:pessimistic-policy} develops an estimator and a pessimistic lower-confidence-bound rule for recommending such updates only when the data provide evidence of local improvement.
+
+The trust-region interpretation is related to KL-constrained policy optimization \citep{schulman2015trust}, but the role of the trust region here is deliberately local and design-based: it bounds a proposed perturbation of a randomized trial policy rather than defining a general reinforcement-learning algorithm.
+
+
+\section{Pessimistic Natural-Gradient Policy Improvement}
+\label{sec:pessimistic-policy}
+
+We now return to the linear policy class from Section~\ref{sec:weighted}. For fixed starting time $t$, let $F_{t,u}=f_{t,u}(H_u)$, interpreted as the effective feature $I_u f_{t,u}(H_u)$ when eligibility restrictions are present. For a finite update $\eta$, let $q_{t,\eta}$ denote the policy that leaves treatment laws before $t$ unchanged and uses the log-odds update $q_{t,u,\eta}$ from Section~\ref{sec:weighted} for $u=t,\ldots,T$. Define the finite-update value map
+\[
+V_t(\eta):=\E_{q_{t,\eta}}(U_t).
+\]
+Then $V_t(0)=\E(U_t)$ and $\nabla V_t(0)=\Gamma_t$. The procedure below gives high-confidence statements for the linearized improvement $\eta^\top\Gamma_t$. Statements about the finite value difference $V_t(\eta)-V_t(0)$ require an additional local curvature bound.
+
+Define the vector tail pseudo-outcome
+\begin{align}
+\Phi_t^\Gamma(O;Q)
+&:=
+\sum_{u=t}^{T}
+F_{t,u}\{A_u-p_u(H_u)\}
+\{U_{t,u}^{\mathrm{tail}}-Q_{t,u}(H_u,A_u)\} \nonumber\\
+&\quad+
+\sum_{u=t}^{T}
+F_{t,u}p_u(H_u)\{1-p_u(H_u)\}
+\{Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0)\}.
+\label{eq:gamma-pseudo}
+\end{align}
+This is simply the augmented tail pseudo-outcome \eqref{eq:aug-score-tail-main} stacked over the coordinates of the policy-feature vector. By Corollary~\ref{cor:tail}, $\E\{\Phi_t^\Gamma(O;Q)\}=\Gamma_t$ for any fixed working tail regressions with finite expectation. We estimate
+\[
+\widehat\Gamma_t
+:=
+\frac{1}{n}\sum_{i=1}^{n}\widehat\Phi_{it}^\Gamma,
+\qquad
+\widehat\Sigma_t
+:=
+\frac{1}{n-1}\sum_{i=1}^{n}
+(\widehat\Phi_{it}^\Gamma-\widehat\Gamma_t)
+(\widehat\Phi_{it}^\Gamma-\widehat\Gamma_t)^\top,
+\]
+and
+\[
+\widehat M_t
+:=
+\frac{1}{n}\sum_{i=1}^{n}\sum_{u=t}^{T}
+p_u(H_{iu})\{1-p_u(H_{iu})\}
+f_{t,u}(H_{iu})f_{t,u}(H_{iu})^\top .
+\]
+Here $\widehat\Phi_{it}^\Gamma$ is evaluated with the fold-specific recursion fitted without individual $i$, exactly as in~\eqref{eq:crossfit-estimator}.
+
+\begin{corollary}[Cross-fitted vector-gradient inference]
+\label{cor:vector-crossfit}
+Let the feature dimension $d$ be fixed.  Suppose there is a deterministic $Q_t^\ast$ such that, for every fold,
+\[
+\|\Phi_t^\Gamma(\,\cdot\,;\widehat Q_t^{(-k)})
+-\Phi_t^\Gamma(\,\cdot\,;Q_t^\ast)\|_{P,2}=o_p(1),
+\]
+where the norm is Euclidean inside the $L_2(P)$ norm, and suppose $\E\|\Phi_t^\Gamma(O;Q_t^\ast)\|_2^2<\infty$.  Then
+\[
+\sqrt n(\widehat\Gamma_t-\Gamma_t)
+=
+\frac1{\sqrt n}\sum_{i=1}^n
+\{\Phi_t^\Gamma(O_i;Q_t^\ast)-\Gamma_t\}+o_p(1)
+\overset d\longrightarrow N_d(0,\Sigma_t),
+\]
+where $\Sigma_t=\Var\{\Phi_t^\Gamma(O;Q_t^\ast)\}$, and $\widehat\Sigma_t\overset p\longrightarrow\Sigma_t$.  The same conclusion holds for a fixed collection of scalar targets by stacking their cross-fitted pseudo-outcomes and using their empirical covariance matrix.
+\end{corollary}
+
+The non-pessimistic plug-in natural-gradient update in the trust region
+$\widehat{\mathcal E}_{t,c}=\{\eta:\eta^\top\widehat M_t\eta\le c\}$ is
+\[
+\widehat\eta_{t,c}^{\mathrm{plug}}
+=
+\sqrt{
+\frac{c}{\widehat\Gamma_t^\top\widehat M_t^{-1}\widehat\Gamma_t}
+}
+\widehat M_t^{-1}\widehat\Gamma_t,
+\]
+when $\widehat\Gamma_t\ne 0$.
+
+The plug-in update can be unstable when some gradient components are imprecisely estimated. To obtain a cautious policy-improvement rule, let
+\[
+\widehat{\mathcal C}_{t,1-\alpha}
+:=
+\left\{
+\gamma\in\mathbb{R}^d:
+n(\gamma-\widehat\Gamma_t)^\top
+\widehat\Sigma_t^{-1}
+(\gamma-\widehat\Gamma_t)
+\le
+\chi^2_{d,1-\alpha}
+\right\}
+\]
+be the asymptotic $(1-\alpha)$ confidence ellipsoid for $\Gamma_t$. For a candidate update $\eta$, define the pessimistic lower confidence bound for linearized improvement by
+\[
+\operatorname{LCB}_{t,\mathrm{lin}}(\eta)
+:=
+\inf_{\gamma\in\widehat{\mathcal C}_{t,1-\alpha}}\eta^\top\gamma
+=
+\eta^\top\widehat\Gamma_t
+-
+\sqrt{\frac{\chi^2_{d,1-\alpha}}{n}\eta^\top\widehat\Sigma_t\eta}.
+\]
+This is in the spirit of high-confidence policy improvement, where a policy change is made only when a lower confidence bound supports improvement \citep{thomas2015highconfidence}. The confidence set here is for the local future-path gradient under the sequentially randomized design, not for the full value of an arbitrary target policy.
+Because the update direction is selected from the same data, the guarantee below is stated as a bound on the joint event that a recommendation is made but has nonpositive true linearized improvement.
+The pessimistic natural-gradient update is
+\[
+\widehat\eta_{t,c}^{\mathrm{pess}}
+:=
+\arg\max_{\eta\in\widehat{\mathcal E}_{t,c}}
+\operatorname{LCB}_{t,\mathrm{lin}}(\eta),
+\]
+and the policy update is recommended only when
+\[
+\operatorname{LCB}_{t,\mathrm{lin}}(\widehat\eta_{t,c}^{\mathrm{pess}})>0.
+\]
+This optimization is part of the statistical procedure, not a heuristic search
+over random directions. Since
+$-\operatorname{LCB}_{t,\mathrm{lin}}(\eta)$ is the sum of a linear term and a
+seminorm, minimizing $-\operatorname{LCB}_{t,\mathrm{lin}}(\eta)$ over
+$\widehat{\mathcal E}_{t,c}$ is a deterministic second-order cone problem.
+Equivalently, after whitening by $\widehat M_t^{1/2}$, one may project the
+whitened gradient onto the ellipsoid induced by $\widehat\Sigma_t$ and solve the
+resulting one-dimensional KKT equation to a prespecified numerical tolerance. If
+the projected residual is zero, equivalently if no feasible direction has a
+positive lower confidence bound, the optimizer is the zero update.
+When the update is recommended, the revised stochastic policy is
+\[
+\widehat q_{t,u}(1\given H_u)
+=
+\expit\!\left\{
+\logit p_u(H_u)+f_{t,u}(H_u)^\top\widehat\eta_{t,c}^{\mathrm{pess}}
+\right\},
+\qquad u=t,\ldots,T,
+\]
+possibly with prespecified clipping to preserve exploration and operational safety.
+
+\begin{lemma}[A conservative global curvature bound]
+\label{lem:policy-curvature}
+Let $K_t=T-t+1$. Suppose $|U_t|\le B_t$ almost surely and Assumption~\ref{ass:regularity} holds with eligible-time positivity constant $\delta$. Then $V_t$ is twice differentiable and, for every $\eta$ and $v\in\mathbb{R}^d$,
+\[
+\left|v^\top\nabla^2V_t(\eta)v\right|
+\le
+L_t\, v^\top M_t v,
+\qquad
+L_t=
+\frac{B_t\,\delta^{-K_t}(K_t+1/4)}{\delta(1-\delta)} .
+\]
+Consequently,
+\[
+V_t(\eta)-V_t(0)
+\ge
+\eta^\top\Gamma_t-\frac{L_t}{2}\eta^\top M_t\eta .
+\]
+\end{lemma}
+
+The constant in Lemma~\ref{lem:policy-curvature} is a worst-case global bound. Because it contains the factor $\delta^{-K_t}$, it can be far too conservative to certify useful finite policy-value changes over long horizons. We therefore use the pessimistic rule primarily as a high-confidence device for \emph{linearized} local improvement. The finite-value statement in Theorem~\ref{thm:pessimistic-policy} is best read as a sensitivity result: if a scientifically credible local curvature bound is available on the chosen trust region, it can be combined with the linearized lower confidence bound to certify finite-value improvement.
+
+\begin{theorem}[High-confidence local policy improvement]
+\label{thm:pessimistic-policy}
+Assume the conditions of Corollary~\ref{cor:vector-crossfit}, with $\Sigma_t$ positive definite, and $\widehat M_t\overset{p}{\to}M_t$ with $M_t$ positive definite. Then
+\[
+\P\!\left\{
+\eta^\top\Gamma_t
+\ge
+\operatorname{LCB}_{t,\mathrm{lin}}(\eta)
+\text{ for all }\eta\in\mathbb{R}^d
+\right\}
+\ge
+1-\alpha+o(1).
+\]
+Consequently,
+\[
+\P\!\left[
+\operatorname{LCB}_{t,\mathrm{lin}}(\widehat\eta_{t,c}^{\mathrm{pess}})>0,
+(\widehat\eta_{t,c}^{\mathrm{pess}})^\top\Gamma_t\le0
+\right]
+\le
+\alpha+o(1).
+\]
+
+If, in addition, the value map obeys the curvature bound
+\[
+V_t(\eta)-V_t(0)
+\ge
+\eta^\top\Gamma_t-\frac{L}{2}\eta^\top M_t\eta
+\]
+over the relevant trust-region neighborhood, then
+\[
+\operatorname{LCB}_{t,\mathrm{val}}^M(\eta)
+:=
+\operatorname{LCB}_{t,\mathrm{lin}}(\eta)
+-
+\frac{L}{2}\eta^\top M_t\eta
+\]
+is an asymptotically conservative lower bound for finite policy-value improvement, uniformly over the trust region. In particular,
+\[
+\P\!\left[
+\operatorname{LCB}_{t,\mathrm{val}}^M(\widehat\eta_{t,c}^{\mathrm{pess}})>0,
+V_t(\widehat\eta_{t,c}^{\mathrm{pess}})\le V_t(0)
+\right]
+\le
+\alpha+o(1).
+\]
+\end{theorem}
+
+When a usable local bound $L$ is available, one may use the empirical version
+\[
+\operatorname{LCB}_{t,\mathrm{val}}(\eta)
+:=
+\operatorname{LCB}_{t,\mathrm{lin}}(\eta)
+-
+\frac{L}{2}\eta^\top\widehat M_t\eta
+\]
+because $\widehat M_t$ is consistent. The main simulation reports the linearized rule; curvature-adjusted finite-value certification is better viewed as a sensitivity analysis over plausible values of $L$.
+
+The trust-region radius $c$ is a policy-change budget rather than a purely statistical tuning parameter; Appendix~\ref{app:pessimistic-policy} gives reporting recommendations.
+
+
+\section{Simulation: pessimistic natural-gradient policy improvement}
+\label{sec:sim-policy}
+
+The fourth simulation evaluates the policy-improvement procedure in Section~\ref{sec:pessimistic-policy}. The goal is different from the previous estimator-comparison studies: here we ask whether the estimated natural-gradient direction leads to locally improving policy updates, and whether the pessimistic lower confidence bound appropriately abstains when sampling uncertainty is large.
+
+\noindent\textit{Design.}
+We use two data-generating scenarios with $T=100$ decision times and sample sizes $n\in\{50,100,300\}$. The non-null scenario is the baseline micro-randomized trial mechanism from Section~\ref{sec:sim-estimators}. The null-gradient scenario keeps the same randomized policy and long-run utility but removes action effects from both the reward and state-transition mechanisms, so the true policy-gradient vector is exactly zero. The policy-feature vector contains an intercept, the current binary state, the lagged outcome, the cumulative burden summary, and scaled decision time. Thus the candidate update tilts the future treatment log-odds by $f_{t,u}(H_u)^\top\eta$. The true gradient $\Gamma_t$, metric $M_t$, oracle trust-region update, and finite policy values under tilted policies are computed by the same discrete-state recursion used to compute the target parameter in Sections~\ref{sec:sim-estimators} and~\ref{sec:sim-moderation}.
+
+\noindent\textit{Methods.}
+For each Monte Carlo replicate, we estimate $\Gamma_t$ with the vector tail pseudo-outcome in \eqref{eq:gamma-pseudo}. The primary feasible analysis fits the complete continuation-regression recursion with five-fold cross-fitting by individual; an oracle-tail version is retained only as a nuisance-estimation benchmark. We estimate $M_t$ by the empirical randomized-design moment and $\Sigma_t$ by the sample covariance of the corresponding out-of-fold vector pseudo-outcomes. We compare no update, the oracle trust-region update, the plug-in natural-gradient update, and the pessimistic lower-confidence-bound update over the prespecified radius grid $c\in\{0.002,0.005,0.01,0.02,0.05\}$. The pessimistic update is implemented only when its lower confidence bound for linearized improvement is positive; otherwise the rule abstains and leaves the behavior policy unchanged.
+The confidence cutoff is the exact $\chi^2_{5,0.95}$ quantile. The pessimistic
+optimizer is deterministic: it solves the whitened ellipsoid-projection problem
+described in Section~\ref{sec:pessimistic-policy} to numerical tolerance
+$10^{-10}$.
+
+\noindent\textit{Performance summaries.}
+The primary summaries are the probability of recommending an update, the probability of a bad recommendation, finite policy-value gain relative to the behavior policy, ellipsoid coverage, and induced probability shifts. A bad recommendation is the theorem-aligned event that the rule recommends an update whose true linearized improvement is nonpositive. Table~\ref{tab:pessimistic-policy-sim} reports the feasible cross-fitted estimator at the representative radius $c=0.01$, together with the oracle trust-region gain as a benchmark. Appendix~\ref{app:pessimistic-policy} and Table~\ref{tab:app-pessimistic-policy-grid} report the full prespecified radius grid. The generated CSV files also retain the oracle-tail nuisance benchmark, which separates uncertainty in the estimated gradient from error due to fitting the continuation regressions.
+
+\begin{table}[t]
+\centering
+\input{simulation_study/output/section74_final/section74_caption.tex}
+\caption{\SectionFourCaption}
+\label{tab:pessimistic-policy-sim}
+\resizebox{\columnwidth}{!}{\input{simulation_study/output/section74_final/section74_summary.tex}}
+\end{table}
+
+These results show the intended tradeoff. The plug-in rule can be effective when the gradient is estimated precisely enough, but it is optimistic because it treats the estimated direction as if it were known. The pessimistic rule does not seek to maximize average movement; it screens out updates whose local linearized improvement is not well supported by the confidence ellipsoid. Thus the relevant comparison is not whether the pessimistic rule always has the largest finite value gain, but whether it reduces unsupported policy changes. In the non-null scenario at $c=0.01$, the plug-in bad-recommendation rate was $0.104$, $0.255$, and $0.313$ for $n=300$, $100$, and $50$, whereas the pessimistic rule reduced these rates to $0.003$, $0.016$, and $0.023$. The null-gradient scenario is a direct stress test of abstention: because $\Gamma_t=0$, any nonzero update has true linearized improvement equal to zero and is counted as a bad recommendation by this theorem-aligned metric. The plug-in rule recommends a nonzero update in every replicate, while the pessimistic bad-recommendation rates were $0.049$, $0.066$, and $0.084$. The corresponding finite value gains in the null scenario are essentially zero, as expected from the construction; the point of the null design is false recommendation control, not demonstration of finite-value harm. The small-sample null rates above $0.05$ track the undercoverage of the $\chi^2_5$ ellipsoid at $n=100$ and $n=50$. Because the same directional evidence is scaled across the prespecified radii, the recommendation rate is stable across $c$, while the finite gains and probability shifts increase with the policy-change budget.
+
+
+\appendix
+
+\section{Proofs and Details for Section \ref{sec:pessimistic-policy}}
+\label{app:pessimistic-policy}
+
+\begin{proof}[of Corollary~\ref{cor:vector-crossfit}]
+For any fixed $\eta\in\mathbb{R}^d$, substituting $g_{t,u,\eta}(H_u)=f_{t,u}(H_u)^\top\eta$ into Corollary~\ref{cor:tail} gives
+\[
+\eta^\top \E\{\Phi_t^\Gamma(O;Q)\}
+=
+\theta_t^{g_{t,\eta}}
+=
+\eta^\top\Gamma_t.
+\]
+Since this identity holds for every $\eta$, $\E\{\Phi_t^\Gamma(O;Q)\}=\Gamma_t$ for every fixed $Q$.  Apply the foldwise conditional-centering argument in the proof of Theorem~\ref{thm:asym} to each of the finitely many coordinates.  The assumed vector $L_2(P)$ convergence then gives
+\[
+\widehat\Gamma_t-\Gamma_t
+=
+\frac{1}{n}\sum_{i=1}^{n}
+\left\{\Phi_t^\Gamma(O_i;Q_t^\ast)-\Gamma_t\right\}
++o_p(n^{-1/2}).
+\]
+The multivariate central limit theorem yields the stated Gaussian limit.  The vector analogue of the empirical $L_2$ argument in Theorem~\ref{thm:asym} shows that replacing the oracle vector pseudo-outcomes by the cross-fitted versions changes their empirical second-moment matrix by $o_p(1)$.  The law of large numbers therefore gives $\widehat\Sigma_t\overset p\longrightarrow\Sigma_t$.  Stacking a fixed collection of scalar pseudo-outcomes is the same argument with a different finite-dimensional vector.
+\end{proof}
+
+\begin{proof}[of Lemma~\ref{lem:policy-curvature}]
+The eligibility convention makes the feature contribution zero at ineligible decision times. Fix $v\in\mathbb{R}^d$ and write $z_u=v^\top F_{t,u}$. Under the finite tilted policy $q_{t,\eta}$, the treatment-score derivative in direction $v$ is
+\[
+S_{\eta,v}
+=
+\sum_{u=t}^{T}z_u\{A_u-q_{t,u,\eta}(1\given H_u)\},
+\]
+and the corresponding negative derivative of the score is
+\[
+J_{\eta,v}
+=
+\sum_{u=t}^{T}q_{t,u,\eta}(1\given H_u)\{1-q_{t,u,\eta}(1\given H_u)\}z_u^2 .
+\]
+Differentiating the likelihood-ratio representation twice gives
+\[
+v^\top\nabla^2V_t(\eta)v
+=
+\E\!\left[
+U_tW_{t:T,\eta}
+\{S_{\eta,v}^2-J_{\eta,v}\}
+\right],
+\]
+where $W_{t:T,\eta}$ is the likelihood ratio for replacing the trial policy by $q_{t,\eta}$ from $t$ onward. On eligible histories,
+\[
+\frac{q_{t,u,\eta}(A_u\given H_u)}{p_u(A_u\given H_u)}
+\le
+\delta^{-1},
+\]
+and the ratio is one on ineligible histories. Hence $W_{t:T,\eta}\le\delta^{-K_t}$. Also $|A_u-q_{t,u,\eta}(1\given H_u)|\le1$ and $q_{t,u,\eta}(1\given H_u)\{1-q_{t,u,\eta}(1\given H_u)\}\le1/4$. Therefore
+\[
+\left|v^\top\nabla^2V_t(\eta)v\right|
+\le
+B_t\delta^{-K_t}
+\E\!\left[
+K_t\sum_{u=t}^{T}z_u^2
++\frac14\sum_{u=t}^{T}z_u^2
+\right],
+\]
+where the factor $K_t$ follows from Cauchy's inequality. Since $p_u(H_u)\{1-p_u(H_u)\}\ge\delta(1-\delta)$ on eligible histories,
+\[
+\E\sum_{u=t}^{T}z_u^2
+\le
+\{\delta(1-\delta)\}^{-1} v^\top M_t v.
+\]
+Combining these inequalities gives the displayed curvature bound. Taylor's theorem with integral remainder and $\nabla V_t(0)=\Gamma_t$ then gives the lower bound for $V_t(\eta)-V_t(0)$.
+\end{proof}
+
+\begin{proof}[of Theorem~\ref{thm:pessimistic-policy}]
+On the event $\{\Gamma_t\in\widehat{\mathcal C}_{t,1-\alpha}\}$, for every candidate direction $\eta$,
+\[
+\eta^\top\Gamma_t
+\ge
+\inf_{\gamma\in\widehat{\mathcal C}_{t,1-\alpha}}\eta^\top\gamma
+=
+\operatorname{LCB}_{t,\mathrm{lin}}(\eta).
+\]
+Because the same confidence set is used for all directions, the inequality holds uniformly over $\eta$. Corollary~\ref{cor:vector-crossfit}, covariance consistency, and Slutsky's theorem give asymptotic coverage $1-\alpha$ for the ellipsoid, so
+\[
+\P\!\left\{
+\eta^\top\Gamma_t\ge
+\operatorname{LCB}_{t,\mathrm{lin}}(\eta)
+\text{ for all }\eta\in\mathbb{R}^d
+\right\}
+\ge 1-\alpha+o(1).
+\]
+The failure event contains any event on which the data-selected maximizer has a positive lower confidence bound but nonpositive true linearized improvement. Hence
+\[
+\P\!\left[
+\operatorname{LCB}_{t,\mathrm{lin}}(\widehat\eta_{t,c}^{\mathrm{pess}})>0,
+(\widehat\eta_{t,c}^{\mathrm{pess}})^\top\Gamma_t\le0
+\right]
+\le
+\alpha+o(1),
+\]
+which proves the linearized-improvement statement.
+
+It remains to justify the closed form for the lower confidence bound. Write $r^2=\chi^2_{d,1-\alpha}/n$. The ellipsoid can be expressed as
+\[
+\gamma=\widehat\Gamma_t+\widehat\Sigma_t^{1/2}z,
+\qquad
+\|z\|_2\le r.
+\]
+Thus
+\[
+\inf_{\gamma\in\widehat{\mathcal C}_{t,1-\alpha}}\eta^\top\gamma
+=
+\eta^\top\widehat\Gamma_t
++
+\inf_{\|z\|_2\le r} z^\top\widehat\Sigma_t^{1/2}\eta
+=
+\eta^\top\widehat\Gamma_t
+-
+r\{\eta^\top\widehat\Sigma_t\eta\}^{1/2},
+\]
+which is the displayed expression.
+
+For the finite-value statement, assume the curvature bound holds over the relevant trust-region neighborhood. Combining it with the uniform lower bound gives, with probability approaching at least $1-\alpha$,
+\[
+V_t(\eta)-V_t(0)
+\ge
+\operatorname{LCB}_{t,\mathrm{lin}}(\eta)
+-
+\frac{L}{2}\eta^\top M_t\eta
+\]
+uniformly over the trust region. Consistency of $\widehat M_t$ makes the empirical quadratic penalty asymptotically equivalent, or conservative if an upper curvature bound larger than $L$ is used. Therefore a positive curvature-adjusted lower bound is a sufficient high-confidence condition for finite policy-value improvement.
+In particular, the event
+\[
+\left\{
+\operatorname{LCB}_{t,\mathrm{val}}^M(\widehat\eta_{t,c}^{\mathrm{pess}})>0,
+V_t(\widehat\eta_{t,c}^{\mathrm{pess}})\le V_t(0)
+\right\}
+\]
+is contained in the failure of the uniform lower-bound event, and hence has probability at most $\alpha+o(1)$.
+\end{proof}
+
+\subsection*{Choosing and Reporting the Trust-Region Radius}
+
+The radius $c$ should be treated as a prespecified policy-change budget. Since $\eta^\top M_t\eta/2$ is the second-order approximation to the average KL distance between the updated stochastic policy and the randomized behavior policy, reporting should include the empirical quantity $\widehat\eta^\top\widehat M_t\widehat\eta/2$. It should also include summaries of the induced probability shifts
+\[
+\left|
+\expit\{\logit p_u(H_{iu})+f_{t,u}(H_{iu})^\top\widehat\eta\}
+-p_u(H_{iu})
+\right|
+\]
+over individuals and decision times, such as the mean, median, 90th percentile, maximum, and the proportion of decision points affected by any prespecified clipping bounds. In simulations and applications, a small grid of radii is preferable to data-adaptive global search, because the interpretation is cautious local refinement rather than unrestricted policy optimization.
+
+\begin{table}[!ht]
+\centering
+\caption{Full trust-region radius grid for the policy-improvement simulation. Results use the feasible cross-fitted gradient estimator. Gains are multiplied by $10^4$; ``bad rec.'' is the Monte Carlo probability of recommending an update with nonpositive true linearized improvement; ``Shift p90'' is the mean 90th percentile absolute treatment-probability shift.}
+\label{tab:app-pessimistic-policy-grid}
+\resizebox{\columnwidth}{!}{\input{simulation_study/output/section74_final/section74_full_grid_summary.tex}}
+\end{table}
+
+\clearpage
+
+
+\bibliographystyle{agsm}
+\bibliography{../main}
+
+\end{document}
