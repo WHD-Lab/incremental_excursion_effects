@@ -1,0 +1,1238 @@
+\documentclass[12pt]{article}
+
+\usepackage{amsmath, amssymb, mathtools}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{pgfplots}
+\usepackage[shortlabels]{enumitem}
+\usepackage{xcolor}
+\usepackage{natbib}
+\usepackage{float}
+\usepackage[parfill]{parskip}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{xr}
+\externaldocument{main}
+\usepackage{booktabs}
+\usepackage{newtxtext}
+\usepackage[subscriptcorrection]{newtxmath}
+\usepackage{bbm, bm}
+\usepackage{amsfonts}
+
+% JRSS-B submission format: A4 paper, 1 inch margins all around.
+\usepackage[a4paper,margin=1in]{geometry}
+
+% NOTE: To produce blinded version, replace "0" with "1" below.
+\newcommand{\blind}{0}
+
+\def\spacingset#1{\renewcommand{\baselinestretch}{#1}\small\normalsize}
+\spacingset{1}
+
+\def\E{\mathbb{E}}
+\def\P{\mathbb{P}}
+\def\Var{\operatorname{Var}}
+\def\Cov{\operatorname{Cov}}
+\def\logit{\operatorname{logit}}
+\def\expit{\operatorname{expit}}
+\def\given{\,|\,}
+\newcommand{\indep}{\perp \!\!\! \perp}
+\newcommand{\1}{\mathbbm{1}}
+\newcommand{\R}{\mathbb{R}}
+\pgfplotsset{compat=1.18}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+% S-prefixed numbering for the supplement
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+\renewcommand{\thelemma}{S\arabic{lemma}}
+\renewcommand{\theproposition}{S\arabic{proposition}}
+\renewcommand{\thecorollary}{S\arabic{corollary}}
+\renewcommand{\thedefinition}{S\arabic{definition}}
+\renewcommand{\theassumption}{S\arabic{assumption}}
+\renewcommand{\theremark}{S\arabic{remark}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bf Supplementary Material for\\[0.3em]
+``Future-Path Incremental Excursion Effects\\[0.15em]
+in Sequentially Randomized Trials''}
+
+\medskip
+W. Dempsey
+
+Department of Biostatistics, University of Michigan, Ann Arbor, U.S.A.
+\end{center}
+\medskip
+
+\spacingset{1.72}
+
+\section{Additional LowSalt4Life Application Tables}
+\label{app:lowsalt-application}
+
+This appendix records secondary summaries for the LowSalt4Life 2 application in Section~\ref{sec:lowsalt-application}. Table~\ref{tab:lowsalt-direct-score-sensitivity} gives compact direct-score sensitivity estimates for the primary long-run app-opening marginal effects, and Table~\ref{tab:lowsalt-sbp-direct} reports the secondary direct-score summaries for final systolic blood pressure. Table~\ref{tab:lowsalt-standardization} reports the direction-scale quantities used to interpret standardized estimates, and Table~\ref{tab:lowsalt-standardized} reports the corresponding standardized tail-augmented app-opening estimates. Table~\ref{tab:lowsalt-message-type} conditions the primary app-opening utility on the current decision-point message type in the primary App + JITAI arm, separating grocery-store and restaurant opportunities. The generated file \texttt{lowsalt4life\_prior\_engagement\_curve.csv} records the numeric values plotted in Figure~\ref{fig:lowsalt-prior-engagement}. Tables~\ref{tab:lowsalt-optimized-exploratory}--\ref{tab:lowsalt-optimized-standardized} report exploratory optimized-arm summaries. Because that arm used a pooled online learner, these optimized-arm summaries are descriptive diagnostics around the realized logged policy rather than direct applications of the independent-trajectory theory.
+
+\begin{table}[!ht]
+\centering
+\caption{Direct-score sensitivity estimates for the primary LowSalt4Life 2 App + JITAI long-run app-opening analysis. These rows target the same phase-pooled marginal effects as Table~\ref{tab:lowsalt-primary}, but use the unaugmented direct-score pseudo-outcome.}
+\label{tab:lowsalt-direct-score-sensitivity}
+\resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/lowsalt4life_table_direct_score_sensitivity.tex}}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\caption{Secondary LowSalt4Life 2 App + JITAI direct-score estimates for final systolic-blood-pressure improvement, reported in 10 mmHg units. Positive values correspond to lower final systolic blood pressure. These summaries are exploratory and pointwise; they are not adjusted for multiplicity across phases, utilities, and directions.}
+\label{tab:lowsalt-sbp-direct}
+\resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/lowsalt4life_table_sbp_direct.tex}}
+\end{table}
+
+The SBP summaries are included to show how a distal clinical utility can be put on the same derivative scale, not as confirmatory clinical evidence. In the late phase, the direct-score dosage estimate is negative, approximately $-9.68$ in 10-mmHg improvement units per unit log-odds, with a pointwise interval excluding zero. Thus a small tilt of $\varepsilon=0.1$ corresponds to about $-0.97$ units on the 10-mmHg improvement scale, or roughly 9.7 mmHg in the unfavorable direction under the linear approximation. Because this is one cell among many phases, utilities, and directions, we treat it as hypothesis-generating and multiplicity-sensitive.
+
+\begin{table}[!ht]
+\centering
+\caption{Direction-scale quantities for the primary LowSalt4Life 2 App + JITAI tail-augmented app-opening analysis. The quantities are computed over the same starting decision points used for the application estimates and are not utility-specific.}
+\label{tab:lowsalt-standardization}
+\resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/lowsalt4life_table_standardization.tex}}
+\end{table}
+
+Table~\ref{tab:lowsalt-standardization} clarifies the denominator choice. In the fixed-probability arm, the dosage tilt is a one-sided intensification: $D_{\mathrm{net}}=D_{\mathrm{move}}$ and $D_-=0$. The grocery-versus-restaurant direction has total movement comparable to the dosage tilt but small signed net dosage, so it is best read as a reallocation and standardized, when desired, by movement or KL rather than by signed net dosage. The prior-engagement direction is mostly a de-intensification direction: most of its movement lies in $D_-$, reflecting future opportunities following no prior eligible engagement. The smoothed current-policy direction is structurally not applicable in the fixed App + JITAI arm because the logged probability is the reference value 0.8.
+
+\begin{table}[!ht]
+\centering
+\caption{Standardized LowSalt4Life 2 primary App + JITAI tail-augmented app-opening estimates. Entries are ratio estimates with participant-level delta-method 95\% confidence intervals. Net ratios are marked NR when the net denominator is zero or cancellation-dominated.}
+\label{tab:lowsalt-standardized}
+\resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/lowsalt4life_table_standardized_estimates.tex}}
+\end{table}
+
+\FloatBarrier
+
+\begin{table}[!ht]
+\centering
+\caption{LowSalt4Life 2 primary App + JITAI tail-augmented message-type summaries for long-run app opening.}
+\label{tab:lowsalt-message-type}
+\resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/lowsalt4life_table_message_type.tex}}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\caption{LowSalt4Life 2 optimized-arm exploratory future-path derivative summaries by starting-time phase. The optimized probabilities were generated by a pooled online learner; the table is therefore a descriptive diagnostic around the realized logged policy rather than an independent-trajectory inferential analysis.}
+\label{tab:lowsalt-optimized-exploratory}
+\resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/lowsalt4life_table_optimized_exploratory.tex}}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\caption{Direction-scale quantities for the exploratory optimized-arm LowSalt4Life 2 summaries. These are descriptive diagnostics around the realized logged policy.}
+\label{tab:lowsalt-optimized-standardization}
+\resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/lowsalt4life_table_optimized_standardization.tex}}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\caption{Standardized exploratory optimized-arm LowSalt4Life 2 summaries. Entries are descriptive ratio summaries around the realized logged policy; uncertainty does not account for the pooled online learner that generated the optimized probabilities.}
+\label{tab:lowsalt-optimized-standardized}
+\resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/lowsalt4life_table_optimized_standardized_estimates.tex}}
+\end{table}
+
+\FloatBarrier
+
+Table~\ref{tab:lowsalt-optimized-standardization} gives the same direction-scale diagnostics for the optimized arm. Unlike the fixed arm, the smoothed current-policy amplification direction is nonzero and has more negative than positive movement relative to the 0.8 reference. The grocery-versus-restaurant direction is again close to net-neutral but has substantial total movement, reinforcing the use of movement or KL scale for signed reallocations. Table~\ref{tab:lowsalt-optimized-standardized} gives the corresponding descriptive standardized summaries.
+
+\FloatBarrier
+
+\section{Proofs for Section \ref{sec:id}}
+\label{app:id}
+
+\begin{proof}[of Theorem~\ref{thm:score}]
+The first display is the likelihood-ratio representation. Under Assumption~\ref{ass:core}, the observed law admits the sequential factorization
+\[
+dP(o)
+=
+dP_1(x_1)
+\prod_{u=1}^T
+p_u(a_u\given h_u)\,
+dK_{u+1}(x_{u+1}\given h_u,a_u),
+\]
+where $p_u(\cdot\given h_u)$ is the randomized treatment kernel and $K_{u+1}$ is the post-treatment transition law. The g-formula counterfactual law that replaces the treatment kernels from $t$ through $T$ by the tilted kernels has factorization
+\[
+dP_{t,\varepsilon}^g(o)
+=
+dP_1(x_1)
+\left\{\prod_{u=1}^{t-1}
+p_u(a_u\given h_u)\,
+dK_{u+1}(x_{u+1}\given h_u,a_u)\right\}
+\left\{\prod_{u=t}^{T}
+q_{u,\varepsilon}^g(a_u\given h_u)\,
+dK_{u+1}(x_{u+1}\given h_u,a_u)\right\}.
+\]
+This factorization follows by the usual longitudinal g-formula: consistency identifies the observed utility with the trial-policy potential utility, sequential randomization supplies the treatment kernels, and iterated conditioning over the post-treatment transitions leaves the $K_{u+1}$ laws unchanged.
+The baseline and transition laws are unchanged by the stochastic intervention; only the future treatment kernels differ. Therefore the Radon--Nikodym derivative of $P_{t,\varepsilon}^g$ with respect to the observed law is the product of the future treatment-kernel ratios, with ratio one at ineligible decision times. Consistency then gives
+\[
+\Psi_t^g(\varepsilon)
+=
+\E\!\left\{U_t\prod_{u=t}^{T}
+\frac{q_{u,\varepsilon}^g(A_u\given H_u)}{p_u(A_u\given H_u)}
+\right\}
+=
+\E\!\left\{U_tW_{t:T}^g(\varepsilon)\right\}.
+\]
+
+For the second display, differentiate this representation at $\varepsilon=0$:
+\[
+\theta_t^g
+=
+\left.
+\frac{d}{d\varepsilon}
+\E\!\left\{U_tW_{t:T}^g(\varepsilon)\right\}
+\right|_{\varepsilon=0}
+=
+\E\!\left[
+U_t\left.
+\frac{d}{d\varepsilon}W_{t:T}^g(\varepsilon)
+\right|_{\varepsilon=0}
+\right],
+\]
+where the second equality uses the bounded-direction envelope in Assumption~\ref{ass:regularity}. By the product rule,
+\[
+\frac{d}{d\varepsilon}W_{t:T}^g(\varepsilon)
+=
+W_{t:T}^g(\varepsilon)
+\sum_{u=t}^{T}
+\frac{d}{d\varepsilon}
+\log q_{u,\varepsilon}^g(A_u\given H_u).
+\]
+Since $W_{t:T}^g(0)=1$, it is enough to differentiate a single Bernoulli log-likelihood contribution. Let
+\[
+\pi_{u,\varepsilon}(H_u)=q_{u,\varepsilon}^g(1\given H_u).
+\]
+On eligible histories,
+\[
+\log q_{u,\varepsilon}^g(A_u\given H_u)
+=
+A_u\log\pi_{u,\varepsilon}(H_u)
++
+(1-A_u)\log\{1-\pi_{u,\varepsilon}(H_u)\},
+\]
+and therefore
+\[
+\frac{d}{d\varepsilon}
+\log q_{u,\varepsilon}^g(A_u\given H_u)
+=
+\frac{\pi_{u,\varepsilon}'(H_u)}
+{\pi_{u,\varepsilon}(H_u)\{1-\pi_{u,\varepsilon}(H_u)\}}
+\{A_u-\pi_{u,\varepsilon}(H_u)\}.
+\]
+Because
+\[
+\pi_{u,\varepsilon}(H_u)
+=
+\expit\!\{\logit p_u(H_u)+\varepsilon g_u(H_u)\},
+\]
+we have
+\[
+\pi_{u,\varepsilon}'(H_u)
+=
+\pi_{u,\varepsilon}(H_u)\{1-\pi_{u,\varepsilon}(H_u)\}g_u(H_u).
+\]
+Evaluating at $\varepsilon=0$ yields
+\[
+\left.
+\frac{d}{d\varepsilon}
+\log q_{u,\varepsilon}^g(A_u\given H_u)
+\right|_{\varepsilon=0}
+=
+g_u(H_u)\{A_u-p_u(H_u)\}.
+\]
+On ineligible histories, both the observed and tilted laws are the point mass at no treatment and the effective direction $g_u(H_u)$ is zero, so the same expression holds.
+Summing over $u=t,\ldots,T$ gives
+\[
+\left.
+\frac{d}{d\varepsilon}W_{t:T}^g(\varepsilon)
+\right|_{\varepsilon=0}
+=
+\sum_{u=t}^{T}g_u(H_u)\{A_u-p_u(H_u)\},
+\]
+which proves the result.
+\end{proof}
+
+\begin{proof}[of Corollary~\ref{cor:coordinate}]
+Repeat the proof of Theorem \ref{thm:score}, but vary only the coordinate $\varepsilon_u$ while holding the remaining future treatment laws fixed at the observed trial policy. The same bounded-direction envelope applies to the finite vector of coordinates in a neighborhood of $\bm 0$, so the partial derivative can be interchanged with expectation. The resulting derivative is
+\[
+\theta_{t,u}^g
+=
+\E\!\left[U_tg_u(H_u)\{A_u-p_u(H_u)\}\right].
+\]
+Summing the coordinate-wise derivatives over $u=t,\ldots,T$ recovers $\theta_t^g$.
+\end{proof}
+
+\begin{proof}[of Proposition~\ref{prop:or}]
+For each $u\ge t$, let
+\[
+m_{t,u}(h,a)=\E(U_t\given H_u=h,A_u=a).
+\]
+Then, by iterated expectation,
+\begin{align*}
+\E\!\left[\{A_u-p_u(H_u)\}U_t\given H_u\right]
+&=
+\E\!\left[
+\E\!\left\{\{A_u-p_u(H_u)\}U_t \given H_u,A_u\right\}
+\given H_u
+\right] \\
+&=
+\E\!\left[
+\{A_u-p_u(H_u)\}m_{t,u}(H_u,A_u)
+\given H_u
+\right].
+\end{align*}
+Because $A_u\in\{0,1\}$,
+\begin{align*}
+&\E\!\left[
+\{A_u-p_u(H_u)\}m_{t,u}(H_u,A_u)
+\given H_u
+\right] \\
+&\quad=
+p_u(H_u)\{1-p_u(H_u)\}m_{t,u}(H_u,1)
+-
+p_u(H_u)\{1-p_u(H_u)\}m_{t,u}(H_u,0) \\
+&\quad=
+p_u(H_u)\{1-p_u(H_u)\}
+\{m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\}.
+\end{align*}
+Substituting this identity into Theorem \ref{thm:score} and applying iterated expectation proves the stated representation.
+\end{proof}
+
+\begin{proof}[of Theorem~\ref{thm:bellman}]
+We proceed by backward induction. For $u=T$,
+\[
+Q_{t,T}(H_T,a)
+=
+\E(c_{t,T}Y_{T+1}\given H_T,A_T=a)
+=
+\E(U_{t,T}^{\mathrm{tail}}\given H_T,A_T=a).
+\]
+Assume for some $u+1\le T$ that
+\[
+V_{t,u+1}(H_{u+1})
+=
+\E(U_{t,u+1}^{\mathrm{tail}}\given H_{u+1}).
+\]
+Then
+\begin{align*}
+Q_{t,u}(H_u,a)
+&=
+\E\!\left[
+c_{t,u}Y_{u+1}+V_{t,u+1}(H_{u+1})
+\given H_u,A_u=a
+\right] \\
+&=
+\E\!\left[
+c_{t,u}Y_{u+1}+U_{t,u+1}^{\mathrm{tail}}
+\given H_u,A_u=a
+\right] \\
+&=
+\E(U_{t,u}^{\mathrm{tail}}\given H_u,A_u=a),
+\end{align*}
+which proves the recursion. Since $R_{t,u-1}$ is $H_u$-measurable,
+\[
+\E\!\left[\{A_u-p_u(H_u)\}R_{t,u-1}\given H_u\right]=0,
+\]
+and therefore
+\[
+\E\!\left[\{A_u-p_u(H_u)\}U_t\given H_u\right]
+=
+\E\!\left[\{A_u-p_u(H_u)\}U_{t,u}^{\mathrm{tail}}\given H_u\right].
+\]
+Applying the binary-treatment calculation from Proposition \ref{prop:or} to the tail regression $Q_{t,u}(H_u,a)$ gives
+\[
+\E\!\left[\{A_u-p_u(H_u)\}U_t\given H_u\right]
+=
+p_u(H_u)\{1-p_u(H_u)\}
+\{Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0)\}.
+\]
+Substituting this identity into Theorem \ref{thm:score} and summing over $u=t,\ldots,T$ proves the stated expression for $\theta_t^g$.
+\end{proof}
+
+\section{Proofs for Section \ref{sec:weighted}}
+\label{app:weighted}
+
+\begin{proof}[of Proposition~\ref{prop:cov-un}]
+For binary treatment,
+\begin{align*}
+\Cov\!\left\{A_u,m_{t,u}(H_u,A_u)\given H_u\right\}
+&=
+\E\!\left[A_um_{t,u}(H_u,A_u)\given H_u\right]
+-
+\E(A_u\given H_u)\E\!\left[m_{t,u}(H_u,A_u)\given H_u\right] \\
+&=
+p_u(H_u)\{1-p_u(H_u)\}
+\{m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\}.
+\end{align*}
+The representation for $\theta_{t,u}^g$ follows from Proposition \ref{prop:or}; summing over $u$ gives the full future-path derivative.
+\end{proof}
+
+\section{Standardizing Incremental Policy Effects Across Directions}
+\label{app:standardization}
+
+This appendix gives optional reporting scales for comparing prespecified directions $g$ after the raw derivative $\theta_t^g$ has been estimated. These standardizations are not competing estimands; they put the same local utility derivative on different scientific scales.
+
+The first-order derivative of the expected future treatment count is
+\[
+D_{\mathrm{net},t}(g)
+=
+\sum_{u=t}^{T}
+\E\!\left[p_u(H_u)\{1-p_u(H_u)\}g_u(H_u)\right].
+\]
+This net dosage derivative answers how much expected treatment is added, to first order, by the local tilt. It is appropriate for directions that are predominantly treatment intensification. For signed directions, positive and negative probability changes may cancel. We therefore also define
+\[
+D_{+,t}(g)
+=
+\sum_{u=t}^{T}
+\E\!\left[p_u(H_u)\{1-p_u(H_u)\}g_u^+(H_u)\right],
+\quad
+D_{-,t}(g)
+=
+\sum_{u=t}^{T}
+\E\!\left[p_u(H_u)\{1-p_u(H_u)\}g_u^-(H_u)\right],
+\]
+where $g_u^+=\max(g_u,0)$ and $g_u^-=\max(-g_u,0)$. The total movement denominator is
+\[
+D_{\mathrm{move},t}(g)=D_{+,t}(g)+D_{-,t}(g)
+=
+\sum_{u=t}^{T}
+\E\!\left[p_u(H_u)\{1-p_u(H_u)\}|g_u(H_u)|\right].
+\]
+This is the first-order absolute treatment-probability movement induced by the direction. Finally, the local randomized-design, or KL, norm is
+\[
+\|g\|_{M,t}
+=
+\left\{
+\sum_{u=t}^{T}
+\E\!\left[p_u(H_u)\{1-p_u(H_u)\}g_u(H_u)^2\right]
+\right\}^{1/2}.
+\]
+Indeed, for the one-dimensional tilt $q_{u,\varepsilon}^g$,
+\[
+\sum_{u=t}^{T}
+\E\!\left[
+\mathrm{KL}\{q_{u,\varepsilon}^g(\cdot\given H_u),p_u(\cdot\given H_u)\}
+\right]
+=
+\frac{\varepsilon^2}{2}\|g\|_{M,t}^2+o(\varepsilon^2).
+\]
+
+The corresponding standardized derivatives are
+\[
+R_{\mathrm{dose},t}(g)
+=
+\frac{\theta_t^g}{D_{\mathrm{net},t}(g)},\qquad
+R_{\mathrm{move},t}(g)
+=
+\frac{\theta_t^g}{D_{\mathrm{move},t}(g)},\qquad
+R_{\mathrm{KL},t}(g)
+=
+\frac{\theta_t^g}{\|g\|_{M,t}},
+\]
+when the relevant denominator is bounded away from zero. Net dosage standardization gives utility change per additional expected treatment. Movement standardization gives utility change per unit of treatment-probability reallocation and is the default ratio for mixed-sign directions. KL standardization gives utility change per unit local policy movement and is the natural scale for local policy-gradient calculations. If a denominator is near zero, the numerator and denominator should be reported separately rather than emphasizing the ratio.
+In the application tables, we mark net-dosage ratios as not reported when $|D_{\mathrm{net},t}(g)|<0.10D_{\mathrm{move},t}(g)$, because the signed denominator is then dominated by cancellation.
+
+\begin{definition}[Signed ratio-of-covariances standardization]
+\label{def:normalized}
+Assume $D_{\mathrm{net},t}(g)\ne0$. The signed ratio standardization is
+\[
+\bar\theta_t^g
+=
+\frac{
+\sum_{u=t}^{T}
+\E\!\left[
+g_u(H_u)\Cov\!\left\{A_u, m_{t,u}(H_u,A_u) \given H_u\right\}
+\right]
+}{
+\sum_{u=t}^{T}
+\E\!\left[
+g_u(H_u)\Var(A_u \given H_u)
+\right]
+}.
+\]
+\end{definition}
+
+\begin{proposition}[Connection to ratio-of-covariances parameters]
+\label{prop:ratio}
+For binary treatment,
+\[
+\bar\theta_t^g
+=
+\frac{
+\sum_{u=t}^{T}
+\E\!\left[
+g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+\{m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\}
+\right]
+}{
+D_{\mathrm{net},t}(g)
+}.
+\]
+Hence the signed ratio standardization is a directional future-path extension of ratio-of-expected-conditional-covariance parameters such as
+\[
+\frac{\E\{\Cov(A,Y \given X)\}}
+{\E\{\Var(A \given X)\}}.
+\]
+When the horizon reduces to one decision time and the utility reduces to the immediate outcome, the ratio is the corresponding $g_t(H_t)p_t(H_t)\{1-p_t(H_t)\}$-weighted average conditional treatment contrast. It equals an unweighted average treatment effect only under additional conditions, such as constant treatment effects or constant effective weights.
+\end{proposition}
+
+\begin{theorem}[Overlap-weighted representation for nonnegative directions]
+\label{thm:overlap}
+Suppose $g_u(H_u)\ge 0$ almost surely for each $u$ and $D_{\mathrm{net},t}(g)>0$. Define
+\[
+\omega_{t,u}^g(H_u)
+=
+\frac{
+g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+}{
+D_{\mathrm{net},t}(g)
+}.
+\]
+Then
+\[
+\bar\theta_t^g
+=
+\sum_{u=t}^{T}
+\E\!\left[
+\omega_{t,u}^g(H_u)\{m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\}
+\right].
+\]
+Thus, for nonnegative directions, the signed ratio standardization is a tilted overlap-weighted average of downstream treatment contrasts. For signed directions this weighted-average interpretation is not used, because the weights may be negative and $D_{\mathrm{net},t}(g)$ can be close to zero even when $D_{\mathrm{move},t}(g)$ is large.
+\end{theorem}
+
+The standardization constants are design-based functionals and can be estimated by empirical averages over independent trajectories. For example,
+\[
+\widehat D_{\mathrm{move},t}(g)
+=
+\mathbb P_n
+\sum_{u=t}^{T}
+p_u(H_{iu})\{1-p_u(H_{iu})\}|g_u(H_{iu})|,
+\]
+and similarly for $D_{\mathrm{net},t}(g)$, $D_{+,t}(g)$, and $D_{-,t}(g)$. The KL norm is estimated by taking the square root of the empirical analogue of $\|g\|_{M,t}^2$.
+
+Let $\widehat\theta_t^g=\mathbb P_n\widehat\phi_{it}^g$ be any asymptotically linear estimator from Section~\ref{sec:estimation}, with influence function $\varphi_\theta$. Let $C_t(g)$ denote one of the denominators above, with influence function $\varphi_C$ and $C_t(g)\ne0$. For the ratio
+\[
+R_t(g)=\theta_t^g/C_t(g),
+\]
+the delta-method influence function is
+\[
+\varphi_R
+=
+\frac{1}{C_t(g)}
+\left\{\varphi_\theta-R_t(g)\varphi_C\right\}.
+\]
+For $C_t(g)=\|g\|_{M,t}$, write $K_t(g)=\|g\|_{M,t}^2$; if $\varphi_K$ is the influence function for $K_t(g)$, then $\varphi_C=\varphi_K/\{2\|g\|_{M,t}\}$. The reported ratio intervals use empirical variances of these participant-level influence contributions.
+
+\begin{proof}[of Proposition~\ref{prop:ratio}]
+The identity
+\[
+\Var(A_u\given H_u)=p_u(H_u)\{1-p_u(H_u)\}
+\]
+holds because $A_u$ is Bernoulli with success probability $p_u(H_u)$. Substituting this identity and the covariance representation from Proposition \ref{prop:cov-un} into Definition \ref{def:normalized} yields the displayed formula. When the horizon consists of a single decision time and $U_t=Y_{t+1}$, the continuation contrast reduces to the one-step conditional treatment contrast. The ratio therefore averages that contrast with weights proportional to $g_t(H_t)p_t(H_t)\{1-p_t(H_t)\}$; it is not generally an unweighted average treatment effect.
+\end{proof}
+
+\begin{proof}[of Theorem~\ref{thm:overlap}]
+The expression in Proposition \ref{prop:ratio} can be rewritten as
+\[
+\bar\theta_t^g
+=
+\sum_{u=t}^{T}
+\E\!\left[
+\frac{
+g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+}{
+\sum_{v=t}^{T}\E[g_v(H_v)p_v(H_v)\{1-p_v(H_v)\}]
+}
+\{m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\}
+\right].
+\]
+This is precisely the claimed representation. The nonnegativity of the direction functions ensures that the weights are nonnegative, and the positivity of the denominator ensures that they normalize correctly.
+\end{proof}
+
+\section{Proofs for Section \ref{sec:moderation-targets}}
+\label{app:moderation-proofs}
+
+\begin{proof}[of Proposition~\ref{prop:conditional-moderation}]
+Since $S_t$ is measurable with respect to $H_t$ and the intervention leaves the law before time $t$ unchanged, the conditional likelihood-ratio representation is
+\[
+\Psi_t^g(\varepsilon;s)
+=
+\E\{U_tW_{t:T}^g(\varepsilon)\given S_t=s\}
+\]
+for values $s$ with positive support, with the analogous regular conditional version for continuous summaries. Differentiating at zero gives
+\[
+\theta_t^g(s)
+=
+\E\!\left[
+U_t\sum_{u=t}^T g_u(H_u)\{A_u-p_u(H_u)\}
+\given S_t=s
+\right],
+\]
+which proves the direct pseudo-outcome identity. For the outcome-regression representation, condition on $H_u$ and use the same calculation as in Proposition~\ref{prop:or}:
+\[
+\E\!\left[g_u(H_u)\{A_u-p_u(H_u)\}U_t\given H_u\right]
+=
+g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+\{m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\}.
+\]
+Iterating this identity conditional on $S_t$ and summing over $u$ gives the displayed representation.
+
+For the full augmented pseudo-outcome, again condition on $H_u$:
+\begin{align*}
+&\E\!\left[
+g_u(H_u)\{A_u-p_u(H_u)\}\{U_t-m_{t,u}^{\mathrm{work}}(H_u,A_u)\}
+\given H_u
+\right] \\
+&\quad =
+g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+\Big[
+\{m_{t,u}^{0}(H_u,1)-m_{t,u}^{\mathrm{work}}(H_u,1)\}
+-
+\{m_{t,u}^{0}(H_u,0)-m_{t,u}^{\mathrm{work}}(H_u,0)\}
+\Big],
+\end{align*}
+where $m_{t,u}^{0}(H_u,a)=\E(U_t\given H_u,A_u=a)$. Adding the augmentation term in \eqref{eq:aug-score-full-main} leaves
+\[
+g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+\{m_{t,u}^{0}(H_u,1)-m_{t,u}^{0}(H_u,0)\}.
+\]
+Iterating conditional on $S_t$ proves the result for any fixed working full regression. The tail form is algebraically identical to the full form under Corollary~\ref{cor:tail}.
+\end{proof}
+
+\begin{proof}[of Theorem~\ref{thm:projection-moderation}]
+Let $B_t=b_t(S_t)$ and $w_t=w_t(S_t)$. By Definition~\ref{def:projection-moderation}, $\beta_t^{g,\star}$ satisfies
+\[
+\E\{w_tB_t(\phi_t^{g,\star}-B_t^\top\beta_t^{g,\star})\}=0.
+\]
+Write
+\[
+\widehat N_t=\frac1n\sum_{i=1}^n w_{it}B_{it}\widehat\phi_{it}^g,
+\qquad
+N_t=\E\{w_tB_t\phi_t^{g,\star}\}.
+\]
+The assumed $L_2(P)$ convergence of $\widehat\phi_t^g$ to $\phi_t^{g,\star}$, together with square-integrability of $w_tB_t$, implies
+\[
+\widehat N_t-\frac1n\sum_{i=1}^n w_{it}B_{it}\phi_t^{g,\star}(O_i)=o_p(n^{-1/2})
+\]
+as follows. The direct case is immediate. For a held-out fold of size $n_k$ in the cross-fitted augmented case, condition on the training sample. Proposition~\ref{prop:conditional-moderation} gives
+\[
+\E\{\widehat\phi_t^g-\phi_t^{g,\star}\given S_t,\text{ training fold}\}=0,
+\]
+because both the fitted and limiting working regressions define valid conditional pseudo-outcomes. Therefore the fold contribution has conditional mean zero and conditional second moment bounded by
+\[
+\frac{1}{n_k}
+\E\!\left[
+w_t(S_t)^2\|B_t\|^2
+\{\widehat\phi_t^g-\phi_t^{g,\star}\}^2
+\given \text{ training fold}
+\right],
+\]
+which is $o_p(n_k^{-1})$ by the foldwise $L_2(P)$ convergence and Cauchy--Schwarz with the stated square-integrability conditions. Summing the fixed number of folds gives the displayed $o_p(n^{-1/2})$ remainder. Also $\widehat M_t^B\to_p M_t^B$. Therefore
+\begin{align*}
+\widehat\beta_t^g-\beta_t^{g,\star}
+&=
+(\widehat M_t^B)^{-1}
+\left[
+\widehat N_t-\widehat M_t^B\beta_t^{g,\star}
+\right] \\
+&=
+(M_t^B)^{-1}
+\frac1n\sum_{i=1}^n
+w_{it}B_{it}\{\phi_t^{g,\star}(O_i)-B_{it}^\top\beta_t^{g,\star}\}
++o_p(n^{-1/2}).
+\end{align*}
+The multivariate central limit theorem gives asymptotic normality. The covariance estimator is the empirical sandwich estimator for the displayed influence function; consistency follows from the law of large numbers and the same $L_2(P)$ replacement argument for the fitted pseudo-outcomes.
+\end{proof}
+
+
+\section{Utilities, Directions, and Finite Tilts}
+\label{app:utilities-tilts}
+
+This appendix makes explicit that the utility in the future-path estimand is not restricted to the immediate proximal outcome. Let $L_t=T-t+1$ and let $B_{t,u}=\sum_{v=t}^{u-1}A_v$ denote the cumulative treatment burden accrued after the starting time and before decision time $u$. Examples covered by the definition include
+\[
+U_t^{\mathrm{avg}}
+=
+\frac{1}{L_t}\sum_{v=t}^{T}Y_{v+1},
+\qquad
+U_t^{\mathrm{disc}}(\gamma)
+=
+\frac{\sum_{v=t}^{T}\gamma^{v-t}Y_{v+1}}
+{\sum_{v=t}^{T}\gamma^{v-t}},
+\]
+\[
+U_t^{\mathrm{term}}=Y_{T+1},
+\qquad
+U_t^{\mathrm{burden}}(\lambda)
+=
+\frac{1}{L_t}\sum_{v=t}^{T}\{Y_{v+1}-\lambda A_v\}.
+\]
+The average and discounted utilities are long-run summaries of the future outcome path. The terminal utility above is the final proximal outcome after the last decision time. To represent a genuinely distal terminal endpoint, let $D_{T+1}$ be measured after follow-up and define
+\[
+U_t^{\mathrm{dist}}=D_{T+1},
+\qquad
+U_t^{\mathrm{dist\text{-}burden}}(\lambda_D)
+=
+D_{T+1}-\lambda_D L_t^{-1}\sum_{v=t}^{T}A_v .
+\]
+In the finite-state calculation below, $D_{T+1}$ is a binary endpoint with
+\[
+\operatorname{logit}\{\E(D_{T+1}\given X,Z_{T+1})\}
+=
+-0.50+0.20X+1.30Z_{T+1}+0.15XZ_{T+1},
+\]
+and the burden-adjusted distal utility uses $\lambda_D=0.10$. These endpoint utilities are handled by the terminal-condition recursion in Appendix~\ref{app:distal}. The burden-penalized average treats treatment as costly at each future decision; equivalently, the immediate reward at time $v$ is the observed outcome minus the prespecified action cost $\lambda A_v$. The proximal utility $Y_{t+1}$ is only the special case $L_t=1$ or a deliberately truncated comparison target.
+
+The scale of a direction must be fixed before analysis because the derivative is linear in $g$. In the examples below we use the max-norm convention
+\[
+\|g^t\|_\infty
+:=
+\max_{u=t,\ldots,T}\operatorname*{ess\,sup}_{h}|g_{t,u}(h)|
+\le 1.
+\]
+For nonnegative directions, Appendix~\ref{app:standardization} gives an overlap-weighted ratio standardization. For signed or negative directions, the unnormalized derivative is the primary object, because the direction represents a local reallocation or decrease in treatment odds rather than a positive weighting scheme.
+
+The following directions illustrate the range of tilts. The common upward and downward directions are
+\[
+g_{t,u}^{\mathrm{up}}(H_u)=1,
+\qquad
+g_{t,u}^{\mathrm{down}}(H_u)=-1.
+\]
+Time-varying choices include
+\[
+g_{t,u}^{\mathrm{early}}(H_u)=\1\{u-t<\lceil L_t/3\rceil\},
+\qquad
+g_{t,u}^{\mathrm{late}}(H_u)=\1\{u-t\ge \lfloor L_t/2\rfloor\},
+\]
+and $g_{t,u}^{\mathrm{decay}}(H_u)=\gamma^{u-t}$ for $0<\gamma\le1$. In the finite-state illustration of Section~\ref{sec:sim-motivation}, with baseline type $X$, current state $Z_u$, and post-start burden $B_{t,u}$, signed and history-dependent examples are
+\[
+g_{t,u}^{\mathrm{type}}(H_u)=X,
+\qquad
+g_{t,u}^{\mathrm{state}}(H_u)=2\1(Z_u=0)-1,
+\]
+\[
+g_{t,u}^{\mathrm{burden}}(H_u)
+=
+2\1\{B_{t,u}\le \lfloor (u-t)/2\rfloor\}-1.
+\]
+Two policy-oriented benchmarks are also useful. A deployable rule may use only an observable immediate contrast,
+\[
+g_{t,u}^{\mathrm{dep}}(H_u)
+=
+\operatorname{sign}\{\Delta_u^{\mathrm{prox}}(H_u)\},
+\]
+where $\Delta_u^{\mathrm{prox}}(H_u)$ is a prespecified or independently estimated contrast for the next proximal reward. An oracle benchmark uses the full remaining-utility contrast
+\[
+g_{t,u}^{\mathrm{oracle}}(H_u)
+=
+\operatorname{sign}\{Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0)\},
+\]
+with $\operatorname{sign}(0)=0$. The oracle direction is not a feasible primary estimand unless it is fixed using external information or an independent training sample, but it is useful for simulation calibration.
+
+For any fixed utility and direction, define the finite-tilt value curve
+\[
+V_{t,U}^{g}(\varepsilon)=\E_\varepsilon(U_t).
+\]
+The derivative in the main text is $dV_{t,U}^{g}(\varepsilon)/d\varepsilon$ at $\varepsilon=0$. The generated appendix calculations also report the symmetric finite difference
+\[
+\Delta_h V_{t,U}^{g}
+=
+\frac{V_{t,U}^{g}(h)-V_{t,U}^{g}(-h)}{2h},
+\qquad h=10^{-5},
+\]
+and finite value changes at $\varepsilon=\pm0.25$. Tables~\ref{tab:app-utilities}--\ref{tab:app-horizons} use the finite-state data-generating mechanism from Section~\ref{sec:sim-motivation}. The generated file \texttt{appendix\_value\_curves.csv} in the appendix output directory contains value curves on the grid $\varepsilon\in\{-0.50,-0.25,0,0.25,0.50\}$ for representative utility-direction pairs.
+
+\begin{table}[!ht]
+\centering
+\caption{Utility choices under the common upward future-path tilt, using the finite-state illustration from Section~\ref{sec:sim-motivation}. The table includes long-run summaries, the final proximal outcome, and a separate terminal distal endpoint $D_{T+1}$ with and without a treatment-burden penalty. The derivative column is the analytic derivative at $\varepsilon=0$ and the finite-difference column uses $h=10^{-5}$.}
+\label{tab:app-utilities}
+\resizebox{\columnwidth}{!}{\input{simulation_study/output/appendix_tilts/appendix_utility_summary.tex}}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\caption{Representative max-normalized directions for the full-horizon average utility. The columns $D_{\mathrm{net}}$, $D_{\mathrm{move}}$, and $\|g\|_M$ report the net-dosage, movement, and local-KL direction scales from Appendix~\ref{app:standardization}; the finite value column reports the change from the behavior policy to an $\varepsilon=0.25$ log-odds tilt. The type-personalized row is reproduced in Table~\ref{tab:finite-tilt-check}.}
+\label{tab:app-directions}
+\resizebox{\columnwidth}{!}{\input{simulation_study/output/appendix_tilts/appendix_direction_summary.tex}}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\caption{Checks across horizons and starting times for the common upward and type-personalized directions. The finite-difference errors compare the analytic derivative with the symmetric finite difference at $h=10^{-5}$.}
+\label{tab:app-horizons}
+\resizebox{\columnwidth}{!}{\input{simulation_study/output/appendix_tilts/appendix_horizon_start_summary.tex}}
+\end{table}
+
+\FloatBarrier
+
+\section{Product-Weight Instability Diagnostic}
+\label{app:product-weight-instability}
+
+This appendix records the product-weight diagnostic referenced in Section~\ref{sec:sim-estimators}. The goal is not to compare two estimators of the same estimand. Product weights target the finite stochastic-policy value $E_q(U_L)$, whereas the derivative estimator with tail regressions targets the local signed derivative at the behavior policy. The comparison is instead a stability diagnostic: it quantifies how quickly long-horizon likelihood-ratio products become practically unusable even when the alternative policy is stochastic and support-respecting. Fixed-policy value estimation can also be approached with value-function, density-ratio, or marginalized importance-sampling methods. These are important alternatives for a different estimand, but their stability comes from additional structure, such as Markovian or stationary dynamics and accurate value or density-ratio models, rather than from the randomized design alone.
+
+For a study horizon $L$, let
+\[
+R_u=\frac{q_u(A_u\given H_u)}{p_u(A_u\given H_u)},
+\qquad
+W_L=\prod_{u=1}^L R_u,
+\qquad
+U_L=L^{-1}\sum_{u=1}^L Y_{u+1}.
+\]
+The raw product-weight estimator is the sample mean of $W_LU_L$. We also computed a cross-fitted martingale-control version using controls of the form
+\[
+C_i=\sum_{u=1}^L W_{i,u-1}\phi_u(H_{iu})\{R_{iu}-1\}.
+\]
+These controls have mean zero because $E(R_u-1\given H_u)=0$, so they preserve the stochastic-policy target while allowing history summaries to remove predictable variation. They help at short and moderate horizons but do not remove the rare-trajectory problem created by the product $W_L$.
+
+We summarize instability through the Kish effective sample size,
+\[
+\operatorname{ESS}(W_1,\ldots,W_n)
+=
+\frac{(\sum_{i=1}^n W_i)^2}{\sum_{i=1}^n W_i^2},
+\qquad
+\operatorname{ESS}/n\approx \{E(W_L^2)\}^{-1}.
+\]
+In the randomized baseline design, $p_u(H_u)=0.5$. Under the boundary policy $q_u(1\given Z_u=1)=0.95$ and $q_u(1\given Z_u=0)=0.05$, the one-step second moment is
+\[
+E(R_u^2\given H_u)
+=
+\frac{0.95^2}{0.5}
++
+\frac{0.05^2}{0.5}
+=1.81.
+\]
+Thus $E(W_L^2)=1.81^L$ and the theoretical effective sample-size fraction is $1.81^{-L}$.
+
+\begin{table}[!ht]
+\centering
+\caption{Product-weight instability for estimating a distal stochastic-policy value. The effective sample size is $n/E(W_L^2)$ for $n=300$. The product-weight variance column is the exact finite-state variance of the raw product-weight estimator of $E_q(U_L)$. The tail-score variance is the Monte Carlo variance of the derivative estimator with tail regressions. The final column reports the base-10 logarithm of their variance ratio; it is a stability comparison, not a same-estimand efficiency comparison.}
+\label{tab:app-product-weight-instability}
+\input{simulation_study/output/product_weight_variance/product_weight_instability_summary.tex}
+\end{table}
+
+
+\section{Purely Distal Outcomes}
+\label{app:distal}
+
+This section records the recursive formulation for the special case in which the scientific utility is a purely distal endpoint rather than an additive sum of future proximal outcomes. Fix a starting time $t$ and suppose $U_t$ is measurable with respect to the terminal history $H_{T+1}$, for example $U_t=D_{T+1}$.
+
+\begin{proposition}[Continuation recursion for a distal endpoint]
+\label{prop:distal-recursion}
+Define
+\[
+V_{t,T+1}(H_{T+1}) := U_t.
+\]
+For $u=T,T-1,\ldots,t$, define
+\[
+Q_{t,u}(H_u,a)
+:=
+\E\!\left\{V_{t,u+1}(H_{u+1})\given H_u,A_u=a\right\},
+\]
+\[
+V_{t,u}(H_u)
+:=
+p_u(H_u)Q_{t,u}(H_u,1)+\{1-p_u(H_u)\}Q_{t,u}(H_u,0).
+\]
+Then, for every $u\in\{t,\ldots,T\}$ and $a\in\{0,1\}$,
+\[
+Q_{t,u}(H_u,a)=\E(U_t\given H_u,A_u=a)=m_{t,u}(H_u,a).
+\]
+Consequently,
+\[
+\theta_t^g
+=
+\sum_{u=t}^{T}
+\E\!\left[
+g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+\{Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0)\}
+\right].
+\]
+\end{proposition}
+
+\begin{proof}
+We prove by backward induction that
+\[
+V_{t,u}(H_u)=\E(U_t\given H_u)
+\]
+for $u=T+1,T,\ldots,t$. The claim is immediate at $u=T+1$ from the definition $V_{t,T+1}(H_{T+1})=U_t$. Suppose it holds at time $u+1$. Then
+\begin{align*}
+Q_{t,u}(H_u,a)
+&=
+\E\!\left\{V_{t,u+1}(H_{u+1})\given H_u,A_u=a\right\} \\
+&=
+\E\!\left[\E(U_t\given H_{u+1})\given H_u,A_u=a\right] \\
+&=
+\E(U_t\given H_u,A_u=a),
+\end{align*}
+which proves the stated identity for $Q_{t,u}$. Averaging over $A_u$ under the observed policy gives
+\begin{align*}
+V_{t,u}(H_u)
+&=
+p_u(H_u)Q_{t,u}(H_u,1)+\{1-p_u(H_u)\}Q_{t,u}(H_u,0) \\
+&=
+\E\!\left\{\E(U_t\given H_u,A_u)\given H_u\right\} \\
+&=
+\E(U_t\given H_u),
+\end{align*}
+closing the induction. The displayed representation for $\theta_t^g$ then follows immediately from Proposition~\ref{prop:or} after substituting $m_{t,u}(H_u,a)=Q_{t,u}(H_u,a)$.
+\end{proof}
+
+\begin{corollary}[Estimators for a distal endpoint]
+\label{cor:distal-estimation}
+In the purely distal setting, the direct estimator remains
+\[
+\widehat\psi_{t,\mathrm{dir}}^g
+=
+\frac{1}{n}\sum_{i=1}^{n}U_{it}G_{it}^g,
+\qquad
+G_{it}^g=\sum_{u=t}^{T}g_u(H_{iu})\{A_{iu}-p_u(H_{iu})\}.
+\]
+For any measurable working regressions $Q_{t,u}$ with finite expectation, define
+\begin{align}
+\phi_{t,u}^{g,\mathrm{distal}}(O;Q_{t,u})
+&=
+g_u(H_u)\{A_u-p_u(H_u)\}
+\{U_t-Q_{t,u}(H_u,A_u)\} \nonumber \\
+&\quad+
+g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+\{Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0)\},
+\label{eq:aug-score-distal}
+\end{align}
+and let
+\[
+\phi_t^{g,\mathrm{distal}}(O;Q)=\sum_{u=t}^{T}\phi_{t,u}^{g,\mathrm{distal}}(O;Q_{t,u}).
+\]
+Then
+\[
+\E\!\left\{\phi_t^{g,\mathrm{distal}}(O;Q)\right\}=\theta_t^g.
+\]
+If $\widehat Q_{t,u}$ are fitted by the backward recursion
+\[
+\widehat V_{t,T+1}(H_{T+1}) := U_t,
+\]
+\[
+Z_{t,u}=\widehat V_{t,u+1}(H_{u+1}),
+\qquad
+\widehat Q_{t,u}(h,a)\approx \E(Z_{t,u}\given H_u=h,A_u=a),
+\]
+\[
+\widehat V_{t,u}(h)
+=
+p_u(h)\widehat Q_{t,u}(h,1)+\{1-p_u(h)\}\widehat Q_{t,u}(h,0),
+\]
+then the sample average of \eqref{eq:aug-score-distal} gives a recursive augmented estimator for $\theta_t^g$.
+\end{corollary}
+
+\begin{proof}
+The direct estimator is unchanged because Theorem~\ref{thm:score} holds for any utility $U_t$. For the augmented form, take expectations in \eqref{eq:aug-score-distal}. The first term contributes
+\[
+\E\!\left[g_u(H_u)\{A_u-p_u(H_u)\}U_t\right].
+\]
+By Proposition~\ref{prop:or}, applied with $U_t$ replaced by the working regression $Q_{t,u}(H_u,A_u)$, the remaining two terms cancel exactly. Hence
+\[
+\E\!\left\{\phi_{t,u}^{g,\mathrm{distal}}(O;Q_{t,u})\right\}
+=
+\E\!\left[g_u(H_u)\{A_u-p_u(H_u)\}U_t\right].
+\]
+Summing over $u=t,\ldots,T$ and invoking Theorem~\ref{thm:score} yields
+\[
+\E\!\left\{\phi_t^{g,\mathrm{distal}}(O;Q)\right\}=\theta_t^g.
+\]
+The backward recursion for $\widehat Q_{t,u}$ is the sample analogue of Proposition~\ref{prop:distal-recursion}: since $V_{t,T+1}(H_{T+1})=U_t$ in the population, the natural terminal pseudo-response is $U_t$, and each earlier regression targets the conditional expectation of the next continuation value.
+\end{proof}
+
+\section{Proofs for Sections \ref{sec:estimation} and \ref{sec:efficiency}}
+\label{app:estimation}
+
+\begin{proof}[of Proposition~\ref{prop:direct}]
+By Theorem \ref{thm:score},
+\[
+\theta_t^g
+=
+\E\!\left(U_tG_t^g\right).
+\]
+Therefore
+\[
+\E\!\left(\widehat\psi_{t,\mathrm{dir}}^g\right)
+=
+\E\!\left\{
+\frac{1}{n}\sum_{i=1}^{n}U_{it}G_{it}^g
+\right\}
+=
+\frac{1}{n}\sum_{i=1}^{n}\E(U_{it}G_{it}^g)
+=
+\theta_t^g,
+\]
+using independence and identical distribution across individuals.
+\end{proof}
+
+\begin{proof}[of Theorem~\ref{thm:augmented}]
+Fix $u\ge t$. Taking expectations in \eqref{eq:aug-score-full-main} gives
+\begin{align*}
+\E\{\phi_{t,u}^{\mathrm{full}}(O;m_{t,u})\}
+&=
+\E\!\left[
+g_u(H_u)\{A_u-p_u(H_u)\}U_t
+\right] \\
+&\quad-
+\E\!\left[
+g_u(H_u)\{A_u-p_u(H_u)\}m_{t,u}(H_u,A_u)
+\right] \\
+&\quad+
+\E\!\left[
+g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+\{m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\}
+\right].
+\end{align*}
+Applying Proposition \ref{prop:or} with $U_t$ replaced by the working regression $m_{t,u}(H_u,A_u)$ shows that the final two terms cancel exactly. Hence
+\[
+\E\{\phi_{t,u}^{\mathrm{full}}(O;m_{t,u})\}
+=
+\E\!\left[
+g_u(H_u)\{A_u-p_u(H_u)\}U_t
+\right].
+\]
+Summing over $u=t,\ldots,T$ yields
+\[
+\E\{\phi_t^{g,\mathrm{full}}(O;m)\}
+=
+\E\!\left[
+U_t\sum_{u=t}^{T}g_u(H_u)\{A_u-p_u(H_u)\}
+\right]
+=
+\theta_t^g,
+\]
+which proves the claim.
+\end{proof}
+
+\begin{proof}[of Corollary~\ref{cor:tail}]
+Because
+\[
+U_t=R_{t,u-1}+U_{t,u}^{\mathrm{tail}}
+\qquad\text{and}\qquad
+m_{t,u}(H_u,A_u)=R_{t,u-1}+Q_{t,u}(H_u,A_u),
+\]
+we have
+\[
+U_t-m_{t,u}(H_u,A_u)
+=
+U_{t,u}^{\mathrm{tail}}-Q_{t,u}(H_u,A_u).
+\]
+Also,
+\[
+m_{t,u}(H_u,1)-m_{t,u}(H_u,0)
+=
+Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0),
+\]
+since the prefix $R_{t,u-1}$ does not depend on treatment at time $u$. Substituting these identities into \eqref{eq:aug-score-full-main} yields \eqref{eq:aug-score-tail-main}. Summing over $u=t,\ldots,T$ proves the first display. The unbiasedness statement follows immediately from Theorem \ref{thm:augmented}.
+\end{proof}
+
+\begin{proof}[of Proposition~\ref{prop:backward}]
+The recursion is a direct sample analogue of Theorem \ref{thm:bellman}. For a fixed starting time $t$, the terminal condition is $V_{t,T+1}(H_{T+1})=0$, so its empirical analogue is set to zero. At each earlier time $u$, Theorem \ref{thm:bellman} shows that
+\[
+Q_{t,u}(H_u,A_u)
+=
+\E\!\left[
+c_{t,u}Y_{u+1}+V_{t,u+1}(H_{u+1})
+\given H_u,A_u
+\right].
+\]
+Thus the natural pseudo-response for estimating $Q_{t,u}$ is
+\[
+Z_{t,u}=c_{t,u}Y_{u+1}+\widehat V_{t,u+1}(H_{u+1}),
+\]
+followed by regression on $(H_u,A_u)$. The policy-averaging step
+\[
+\widehat V_{t,u}(h)
+=
+p_u(h)\widehat Q_{t,u}(h,1)+\{1-p_u(h)\}\widehat Q_{t,u}(h,0)
+\]
+is the empirical counterpart of the recursion defining $V_{t,u}(H_u)$. Plugging the resulting fitted values into the tail-form pseudo-outcome from Corollary \ref{cor:tail} yields the stated estimator.
+\end{proof}
+
+\begin{proof}[of Theorem~\ref{thm:asym}]
+For the direct estimator, write
+\[
+\widehat\psi_{t,\mathrm{dir}}^g-\theta_t^g
+=
+\frac{1}{n}\sum_{i=1}^{n}\{U_{it}G_{it}^g-\theta_t^g\}.
+\]
+The direct-estimator conclusion follows immediately from the central limit theorem.
+
+For the cross-fitted estimator, let $k(i)$ denote the validation fold containing individual $i$ and define
+\[
+\Delta_{ik}
+=
+\phi_t^{g,\mathrm{tail}}(O_i;\widehat Q_t^{(-k)})
+-\phi_t^{g,\mathrm{tail}}(O_i;Q_t^\ast),
+\qquad i\in\mathcal I_k.
+\]
+Conditional on the training data $\mathcal I_k^c$, both $\widehat Q_t^{(-k)}$ and $Q_t^\ast$ are fixed functions and the observations in $\mathcal I_k$ are independent of the fit.  The unbiasedness identity in Corollary~\ref{cor:tail} therefore gives
+\[
+\E(\Delta_{ik}\mid\mathcal I_k^c)=0.
+\]
+By conditional Chebyshev's inequality and $n_k/n\to\rho_k$,
+\begin{align*}
+\sqrt n\frac{n_k}{n}
+\left\{\frac1{n_k}\sum_{i\in\mathcal I_k}\Delta_{ik}\right\}
+&=
+O_p\!\left(
+\|\phi_t^{g,\mathrm{tail}}(\,\cdot\,;\widehat Q_t^{(-k)})
+-\phi_t^{g,\mathrm{tail}}(\,\cdot\,;Q_t^\ast)\|_{P,2}
+\right) \\
+&=o_p(1).
+\end{align*}
+There are only finitely many folds, so summing the last display over $k$ yields
+\[
+\widehat\psi_{t,\mathrm{cf}}^g-\theta_t^g
+=
+\frac1n\sum_{i=1}^n
+\{\phi_t^{g,\mathrm{tail}}(O_i;Q_t^\ast)-\theta_t^g\}
++o_p(n^{-1/2}).
+\]
+The summands have mean zero by Corollary~\ref{cor:tail}; the scalar central limit theorem proves asymptotic normality.
+
+It remains to prove variance consistency.  The same conditioning argument and Markov's inequality give
+\[
+\frac1n\sum_{k=1}^K\sum_{i\in\mathcal I_k}\Delta_{ik}^2=o_p(1).
+\]
+Consequently, replacing the oracle pseudo-outcomes $\phi_t^{g,\mathrm{tail}}(O_i;Q_t^\ast)$ by their cross-fitted versions changes their empirical first and second moments by $o_p(1)$.  The law of large numbers and centering by $\widehat\psi_{t,\mathrm{cf}}^g$ then imply $\widehat\sigma_{t,\mathrm{cf}}^2\overset p\longrightarrow\sigma_{t,\ast}^2$.
+\end{proof}
+
+\begin{proof}[of Proposition~\ref{prop:same-sample-asym}]
+Write $\phi(O;\beta)=\phi_t^{g,\mathrm{tail}}\{O;Q_t(\beta)\}$.  A Taylor expansion around $\beta^\ast$ gives
+\begin{align*}
+\mathbb P_n\phi(\widehat\beta)
+&=
+\mathbb P_n\phi(\beta^\ast)
++\mathbb P_n\dot\phi(\beta^\ast)^\top
+(\widehat\beta-\beta^\ast)
++O_p(\|\widehat\beta-\beta^\ast\|^2).
+\end{align*}
+For every fixed $\beta$ near $\beta^\ast$, Corollary~\ref{cor:tail} gives $P\phi(\beta)=\theta_t^g$.  Differentiation under the expectation, justified by the derivative envelope, therefore yields $P\dot\phi(\beta^\ast)=0$.  Hence $\mathbb P_n\dot\phi(\beta^\ast)=O_p(n^{-1/2})$.  Since $\widehat\beta-\beta^\ast=O_p(n^{-1/2})$, both the linear nuisance term and the quadratic remainder are $O_p(n^{-1})$.  This proves the stated expansion.  The same Taylor argument gives empirical $L_2$ convergence of the fitted pseudo-outcomes to $\phi(O;\beta^\ast)$; the variance conclusion follows from the law of large numbers.
+\end{proof}
+
+\begin{proof}[of Theorem~\ref{thm:efficiency}]
+Because the treatment mechanism is known, the observed-data law factorizes as
+\[
+\mathrm{d}P(o)
+=
+\mathrm{d}P(x_1)
+\prod_{k=1}^{T}
+\mathrm{d}P^{A}(a_k\given h_k)\,
+\mathrm{d}P(x_{k+1}\given h_k,a_k),
+\]
+where every $P^{A}$ is fixed by design. The longitudinal tangent space is the orthogonal direct sum
+\[
+\mathcal T
+=
+\mathcal T_0\oplus\mathcal T_1\oplus\cdots\oplus\mathcal T_T,
+\]
+where
+\[
+\mathcal T_0
+=
+\{s_0(H_1):\E(s_0)=0\}
+\]
+and, for $k=1,\ldots,T$,
+\[
+\mathcal T_k
+=
+\left[
+\{s_k(H_{k+1}):\E(s_k\given H_k,A_k)=0\}
+\right],
+\]
+with brackets denoting closure in $L_2(P)$. Thus the score of any regular parametric submodel can be written
+\[
+S(O)=S_0(H_1)+\sum_{k=1}^{T}S_k(H_{k+1}),
+\]
+where $\E(S_0)=0$ and $\E(S_k\given H_k,A_k)=0$. The treatment kernels, utility map, direction, and horizon are fixed, so $R_t$ is a fixed observed-data function along such a submodel. Therefore
+\begin{equation}
+\left.
+\frac{d}{d\varepsilon}\theta_t^g(P_\varepsilon)
+\right|_{\varepsilon=0}
+=
+\E\{(R_t-\theta_t^g)S(O)\}.
+\label{eq:eif-pathwise-derivative}
+\end{equation}
+
+Set $D_{t,0}=\mu_{t,1}(H_1)-\theta_t^g$ and
+\[
+D_{t,k}
+=
+\mu_{t,k+1}(H_{k+1})-\nu_{t,k}(H_k,A_k),
+\qquad k=1,\ldots,T.
+\]
+The tower property gives $D_{t,0}\in\mathcal T_0$ and
+\[
+\E(D_{t,k}\given H_k,A_k)
+=
+\E\{\mu_{t,k+1}(H_{k+1})\given H_k,A_k\}
+-\nu_{t,k}(H_k,A_k)
+=0,
+\]
+so $D_{t,k}\in\mathcal T_k$. Hence $D_t^*=\sum_{k=0}^TD_{t,k}$ belongs to $\mathcal T$.
+
+It remains to verify the gradient equation. For the baseline component,
+\[
+\E(D_t^*S_0)
+=
+\E[D_{t,0}S_0]
+=
+\E\{(R_t-\theta_t^g)S_0\}.
+\]
+Indeed, each $D_{t,k}$ with $k\ge1$ has conditional mean zero given $(H_k,A_k)$, whereas $S_0$ is measurable with respect to every later history. Fix $j\in\{1,\ldots,T\}$. The terms $D_{t,0},\ldots,D_{t,j-1}$ are measurable with respect to $(H_j,A_j)$ and are orthogonal to $S_j$; the terms $D_{t,j+1},\ldots,D_{t,T}$ have conditional mean zero given later histories containing $S_j$ and are likewise orthogonal to it. For the remaining term,
+\begin{align*}
+\E(D_{t,j}S_j)
+&=
+\E[\{\mu_{t,j+1}(H_{j+1})-\nu_{t,j}(H_j,A_j)\}S_j] \\
+&=
+\E(R_tS_j),
+\end{align*}
+because $S_j$ is $H_{j+1}$-measurable and has conditional mean zero given $(H_j,A_j)$. It follows that
+\[
+\E\{D_t^*S(O)\}
+=
+\E\{(R_t-\theta_t^g)S(O)\},
+\]
+which equals the pathwise derivative in \eqref{eq:eif-pathwise-derivative}. Thus $D_t^*$ is a gradient. Since it also belongs to $\mathcal T$, it is the canonical gradient.
+
+This argument also makes orthogonality to the fixed-treatment part of the model explicit. The orthogonal complement of $\mathcal T$ is the closed span of
+\[
+Z_j=b_j(H_j)\{A_j-p_j(H_j)\},
+\qquad j=1,\ldots,T.
+\]
+For any $j$, the components of $D_t^*$ before $j$ are annihilated by conditioning on $H_j$, while component $j$ and all later components are annihilated by their conditional-mean-zero properties. Hence $\E(D_t^*Z_j)=0$. Notice that this statement uses treatment-score directions at \emph{all} times, including $j<t$.
+
+For a concrete cross-time check, take $T=2$, no covariates, $p_1=p_2=1/2$, $g_1=g_2=1$, and $U=A_1A_2$. Then $\theta=1/4$. The coordinate-wise augmented candidate based on $m_1(a_1)=a_1/2$ and $m_2(A_1,a_2)=A_1a_2$ has inner product $1/16$ with the treatment-score direction $A_2-1/2$, so it is not canonical. In contrast, every transition increment in \eqref{eq:eif-main} is zero in this deterministic example, and hence $D_1^*=0$. An interior version takes $U\given(A_1,A_2)$ to be Bernoulli with mean $1/5+(2/5)A_1A_2$. There $\theta=1/10$, the old candidate has inner product $1/40$ with $A_2-1/2$, and the canonical gradient is
+\[
+D_1^*
+=
+\left[U-\left\{\frac15+\frac25A_1A_2\right\}\right]
+\{(A_1-1/2)+(A_2-1/2)\},
+\]
+which is orthogonal to both treatment-score directions.
+\end{proof}
+
+\bibliographystyle{agsm}
+\bibliography{main}
+
+\end{document}
