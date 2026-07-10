@@ -12,7 +12,7 @@
 \usepackage[parfill]{parskip}
 \usepackage{url}
 \usepackage{hyperref}
-\usepackage{xr}
+\usepackage{xr-hyper}
 \externaldocument{main}
 \usepackage{booktabs}
 \usepackage{newtxtext}
@@ -88,38 +88,12 @@ Department of Biostatistics, University of Michigan, Ann Arbor, U.S.A.
 
 This appendix records the phase-pooled estimand and secondary summaries for the LowSalt4Life 2 application in Section~\ref{sec:lowsalt-application}.
 
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-    width=0.66\textwidth,
-    height=0.38\textwidth,
-    xlabel={Starting-time phase},
-    ylabel={Derivative estimate},
-    xmin=0.75,
-    xmax=3.25,
-    xtick={1,2,3},
-    xticklabels={First 2 months, Months 3--4, Months 5--6},
-    x tick label style={font=\small, align=center, text width=2.2cm},
-    ymajorgrids=true,
-    grid style={black!12},
-    legend style={draw=none, fill=none, at={(0.02,0.98)}, anchor=north west, font=\small},
-    tick label style={font=\small},
-    label style={font=\small},
-]
-\input{application_lowsalt4life/output/lowsalt4life_prior_engagement_curve_pgfplots.tex}
-\end{axis}
-\end{tikzpicture}
-\caption{LowSalt4Life 2 primary App + JITAI dosage-direction estimates for the long-run app-opening utility, stratified by prior engagement. Prior app opening means that the previous eligible decision point for the participant had app opening within 30 minutes. Solid curves are participant-cross-fitted tail-regression augmented estimates; lighter jittered points are direct-score sensitivity estimates. Vertical bars are participant-level Wald 95\% intervals.}
-\label{fig:lowsalt-prior-engagement}
-\end{figure}
-
 The application reports phase-pooled summaries over eligible starting decision points. For a phase set $\mathcal T_a$, let $\widehat\phi_{it}^g$ denote either the cross-fitted tail pseudo-outcome or the direct-score pseudo-outcome for participant $i$ at eligible start $t$, and define $M_i(a)=\sum_{t\in\mathcal T_a}1\{t\text{ observed and eligible for }i\}$ and $X_i^g(a)=\sum_{t\in\mathcal T_a}\widehat\phi_{it}^g$. The displayed phase-pooled estimand is the ratio
 \[
 \Theta_a^g=\frac{\E\{X_i^g(a)\}}{\E\{M_i(a)\}},
 \]
 with empirical analogue $\widehat\Theta_a^g=\sum_iX_i^g(a)/\sum_iM_i(a)$. Its participant-level influence contribution is estimated by $\{\widehat X_i^g(a)-\widehat\Theta_a^g\widehat M_i(a)\}/\mathbb P_n\{\widehat M_i(a)\}$, yielding the Wald intervals in the tables and figure. These summaries weight participants by their observed eligible starting points and are an application display of the time-varying estimand rather than a new fixed-time theorem.
- Table~\ref{tab:lowsalt-direct-score-sensitivity} gives compact direct-score sensitivity estimates for the primary long-run app-opening marginal effects, and Table~\ref{tab:lowsalt-sbp-direct} reports the secondary direct-score summaries for final systolic blood pressure. Table~\ref{tab:lowsalt-standardization} reports the direction-scale quantities used to interpret standardized estimates, and Table~\ref{tab:lowsalt-standardized} reports the corresponding standardized tail-augmented app-opening estimates. Table~\ref{tab:lowsalt-message-type} conditions the primary app-opening utility on the current decision-point message type in the primary App + JITAI arm, separating grocery-store and restaurant opportunities. The generated file \texttt{lowsalt4life\_prior\_engagement\_curve.csv} records the numeric values plotted in Figure~\ref{fig:lowsalt-prior-engagement}. Tables~\ref{tab:lowsalt-optimized-exploratory}--\ref{tab:lowsalt-optimized-standardized} report exploratory optimized-arm summaries. Because that arm used a pooled online learner, these optimized-arm summaries are descriptive diagnostics around the realized logged policy rather than direct applications of the independent-trajectory theory.
+ Table~\ref{tab:lowsalt-direct-score-sensitivity} gives compact direct-score sensitivity estimates for the primary long-run app-opening marginal effects, and Table~\ref{tab:lowsalt-sbp-direct} reports the secondary direct-score summaries for final systolic blood pressure. Table~\ref{tab:lowsalt-standardization} reports the direction-scale quantities used to interpret standardized estimates, and Table~\ref{tab:lowsalt-standardized} reports the corresponding standardized tail-augmented app-opening estimates. Table~\ref{tab:lowsalt-message-type} conditions the primary app-opening utility on the current decision-point message type in the primary App + JITAI arm, separating grocery-store and restaurant opportunities. The generated file \texttt{lowsalt4life\_prior\_engagement\_curve.csv} records the numeric values plotted in main-text Figure~\ref{fig:lowsalt-prior-engagement}. Tables~\ref{tab:lowsalt-optimized-exploratory}--\ref{tab:lowsalt-optimized-standardized} report exploratory optimized-arm summaries. Because that arm used a pooled online learner, these optimized-arm summaries are descriptive diagnostics around the realized logged policy rather than direct applications of the independent-trajectory theory.
 
 \begin{table}[!ht]
 \centering
@@ -753,7 +727,7 @@ where $m_{t,u}^{0}(H_u,a)=\E(U_t\given H_u,A_u=a)$. Adding the augmentation term
 g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
 \{m_{t,u}^{0}(H_u,1)-m_{t,u}^{0}(H_u,0)\}.
 \]
-Iterating conditional on $S_t$ proves the result for any fixed working full regression. The tail form is algebraically identical to the full form under Corollary~\ref{cor:tail}.
+Iterating conditional on $S_t$ proves the result for any fixed working full regression. The tail form is algebraically identical to the full form under Theorem~\ref{thm:augmented}.
 \end{proof}
 
 \begin{proof}[of Theorem~\ref{thm:projection-moderation}]
@@ -1148,6 +1122,35 @@ The empirical variance of the fitted pseudo-outcomes is consistent for the varia
 \section{Proofs for Sections \ref{sec:estimation} and \ref{sec:efficiency}}
 \label{app:estimation}
 
+The main text focuses on the recursive tail pseudo-outcome. For completeness, the nonrecursive full-regression augmentation is as follows.
+
+\begin{proposition}[Full-regression augmented estimating equation]
+\label{prop:full-augmented}
+For each $u\ge t$, let $m_{t,u}(H_u,A_u)$ be any measurable working regression for
+\[
+\E(U_t\given H_u,A_u).
+\]
+Define
+\begin{align}
+\phi_{t,u}^{\mathrm{full}}(O;m_{t,u})
+&=
+g_u(H_u)\{A_u-p_u(H_u)\}
+\{U_t-m_{t,u}(H_u,A_u)\} \nonumber \\
+&\quad+
+g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+\{m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\},
+\label{eq:aug-score-full-main}
+\end{align}
+and let
+\[
+\phi_t^{g,\mathrm{full}}(O;m)=\sum_{u=t}^{T}\phi_{t,u}^{\mathrm{full}}(O;m_{t,u}).
+\]
+Then, for any collection of working regressions with finite expectation,
+\[
+\E\{\phi_t^{g,\mathrm{full}}(O;m)\}=\theta_t^g.
+\]
+\end{proposition}
+
 \begin{proof}[of Proposition~\ref{prop:direct}]
 By Theorem \ref{thm:score},
 \[
@@ -1170,7 +1173,7 @@ Therefore
 using independence and identical distribution across individuals.
 \end{proof}
 
-\begin{proof}[of Theorem~\ref{thm:augmented}]
+\begin{proof}[of Proposition~\ref{prop:full-augmented}]
 Fix $u\ge t$. Taking expectations in \eqref{eq:aug-score-full-main} gives
 \begin{align*}
 \E\{\phi_{t,u}^{\mathrm{full}}(O;m_{t,u})\}
@@ -1209,7 +1212,7 @@ U_t\sum_{u=t}^{T}g_u(H_u)\{A_u-p_u(H_u)\}
 which proves the claim.
 \end{proof}
 
-\begin{proof}[of Corollary~\ref{cor:tail}]
+\begin{proof}[of Theorem~\ref{thm:augmented}]
 Because
 \[
 U_t=R_{t,u-1}+U_{t,u}^{\mathrm{tail}}
@@ -1228,7 +1231,7 @@ m_{t,u}(H_u,1)-m_{t,u}(H_u,0)
 =
 Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0),
 \]
-since the prefix $R_{t,u-1}$ does not depend on treatment at time $u$. Substituting these identities into \eqref{eq:aug-score-full-main} yields \eqref{eq:aug-score-tail-main}. Summing over $u=t,\ldots,T$ proves the first display. The unbiasedness statement follows immediately from Theorem \ref{thm:augmented}.
+since the prefix $R_{t,u-1}$ does not depend on treatment at time $u$. Substituting these identities into \eqref{eq:aug-score-full-main} yields \eqref{eq:aug-score-tail-main}. Summing over $u=t,\ldots,T$ and applying Proposition~\ref{prop:full-augmented} proves the result.
 \end{proof}
 
 \begin{proof}[of Proposition~\ref{prop:backward}]
@@ -1251,7 +1254,7 @@ followed by regression on $(H_u,A_u)$. The policy-averaging step
 =
 p_u(h)\widehat Q_{t,u}(h,1)+\{1-p_u(h)\}\widehat Q_{t,u}(h,0)
 \]
-is the empirical counterpart of the recursion defining $V_{t,u}(H_u)$. Plugging the resulting fitted values into the tail-form pseudo-outcome from Corollary \ref{cor:tail} yields the stated estimator.
+is the empirical counterpart of the recursion defining $V_{t,u}(H_u)$. Plugging the resulting fitted values into the tail-form pseudo-outcome from Theorem~\ref{thm:augmented} yields the stated estimator.
 \end{proof}
 
 \begin{proof}[of Theorem~\ref{thm:asym}]
@@ -1271,7 +1274,7 @@ For the cross-fitted estimator, let $k(i)$ denote the validation fold containing
 -\phi_t^{g,\mathrm{tail}}(O_i;Q_t^\ast),
 \qquad i\in\mathcal I_k.
 \]
-Conditional on the training data $\mathcal I_k^c$, both $\widehat Q_t^{(-k)}$ and $Q_t^\ast$ are fixed functions and the observations in $\mathcal I_k$ are independent of the fit.  The unbiasedness identity in Corollary~\ref{cor:tail} therefore gives
+Conditional on the training data $\mathcal I_k^c$, both $\widehat Q_t^{(-k)}$ and $Q_t^\ast$ are fixed functions and the observations in $\mathcal I_k$ are independent of the fit.  The unbiasedness identity in Theorem~\ref{thm:augmented} therefore gives
 \[
 \E(\Delta_{ik}\mid\mathcal I_k^c)=0.
 \]
@@ -1294,7 +1297,7 @@ There are only finitely many folds, so summing the last display over $k$ yields
 \{\phi_t^{g,\mathrm{tail}}(O_i;Q_t^\ast)-\theta_t^g\}
 +o_p(n^{-1/2}).
 \]
-The summands have mean zero by Corollary~\ref{cor:tail}; the scalar central limit theorem proves asymptotic normality.
+The summands have mean zero by Theorem~\ref{thm:augmented}; the scalar central limit theorem proves asymptotic normality.
 
 It remains to prove variance consistency.  The same conditioning argument and Markov's inequality give
 \[
@@ -1313,7 +1316,7 @@ Write $\phi(O;\beta)=\phi_t^{g,\mathrm{tail}}\{O;Q_t(\beta)\}$.  A Taylor expans
 (\widehat\beta-\beta^\ast)
 +O_p(\|\widehat\beta-\beta^\ast\|^2).
 \end{align*}
-For every fixed $\beta$ near $\beta^\ast$, Corollary~\ref{cor:tail} gives $P\phi(\beta)=\theta_t^g$.  Differentiation under the expectation, justified by the derivative envelope, therefore yields $P\dot\phi(\beta^\ast)=0$.  Hence $\mathbb P_n\dot\phi(\beta^\ast)=O_p(n^{-1/2})$.  Since $\widehat\beta-\beta^\ast=O_p(n^{-1/2})$, both the linear nuisance term and the quadratic remainder are $O_p(n^{-1})$.  This proves the stated expansion.  The same Taylor argument gives empirical $L_2$ convergence of the fitted pseudo-outcomes to $\phi(O;\beta^\ast)$; the variance conclusion follows from the law of large numbers.
+For every fixed $\beta$ near $\beta^\ast$, Theorem~\ref{thm:augmented} gives $P\phi(\beta)=\theta_t^g$.  Differentiation under the expectation, justified by the derivative envelope, therefore yields $P\dot\phi(\beta^\ast)=0$.  Hence $\mathbb P_n\dot\phi(\beta^\ast)=O_p(n^{-1/2})$.  Since $\widehat\beta-\beta^\ast=O_p(n^{-1/2})$, both the linear nuisance term and the quadratic remainder are $O_p(n^{-1})$.  This proves the stated expansion.  The same Taylor argument gives empirical $L_2$ convergence of the fitted pseudo-outcomes to $\phi(O;\beta^\ast)$; the variance conclusion follows from the law of large numbers.
 \end{proof}
 
 \begin{proof}[of Theorem~\ref{thm:efficiency}]
@@ -1480,6 +1483,140 @@ The corresponding componentwise covariance matrix is
 \label{eq:eif-curve-covariance}
 \end{equation}
 We use $\Omega^*$ only as a natural fixed-collection efficiency benchmark. A full joint efficient estimator for the reported time-varying curve would require a separate construction with a joint asymptotic linear expansion, shared nuisance-estimation conditions across starting times, and cross-time covariance estimation. Theorem~\ref{thm:efficiency} does not provide a uniform result when the number of reported starting times grows with $n$, nor does it cover directions, utilities, normalizations, or treatment kernels that depend on the unknown law; such choices would contribute additional pathwise-derivative terms beyond \eqref{eq:eif-main}.
+
+\section{Pessimistic KL-Calibrated Local Policy Updates}
+\label{app:policy-update}
+
+This section records the formal details behind Section~\ref{sec:policy-update}. Fix a starting time $t$ and a prespecified vector of policy features $F_u(H_u)\in\mathbb R^d$, $u=t,\ldots,T$, with components that vanish on ineligible histories. The local policy class is
+\[
+q_{u,\eta}(1\given H_u)
+=
+\expit\{\logit p_u(H_u)+F_u(H_u)^\top\eta\},
+\qquad \eta\in\mathbb R^d.
+\]
+Let $V_t(\eta)=\E_\eta(U_t)$ and write
+\[
+\Gamma_t=\nabla_\eta V_t(0)
+=
+\E\!\left[
+U_t\sum_{u=t}^{T}F_u(H_u)\{A_u-p_u(H_u)\}
+\right].
+\]
+The $j$th component is the scalar derivative $\theta_t^{f_j}$, so any valid scalar pseudo-outcome from the main text can be applied componentwise to estimate $\Gamma_t$. In applications we use the recursive tail pseudo-outcome from Theorem~\ref{thm:augmented}. Let $\widehat\Gamma_t$ be the resulting vector estimate and suppose
+\[
+\sqrt n(\widehat\Gamma_t-\Gamma_t)\rightsquigarrow N(0,\Sigma_t),
+\qquad
+\widehat\Sigma_t\overset p\to\Sigma_t,
+\]
+where $\Sigma_t$ is positive definite. For cross-fitted recursive estimates, $\widehat\Sigma_t$ is the empirical covariance matrix of the participant-level vector pseudo-outcomes.
+
+The local randomized-design metric is
+\[
+M_t
+=
+\E\!\left[
+\sum_{u=t}^{T}
+p_u(H_u)\{1-p_u(H_u)\}F_u(H_u)F_u(H_u)^\top
+\right],
+\qquad
+\widehat M_t=\mathbb P_n\!\left[
+\sum_{u=t}^{T}
+p_u(H_u)\{1-p_u(H_u)\}F_u(H_u)F_u(H_u)^\top
+\right].
+\]
+A second-order expansion of the Bernoulli log-odds tilt gives
+\[
+\sum_{u=t}^{T}
+\E\!\left[
+\mathrm{KL}\{q_{u,\eta}(\cdot\given H_u),p_u(\cdot\given H_u)\}
+\right]
+=
+\frac12\eta^\top M_t\eta+o(\|\eta\|^2).
+\]
+Thus $\eta^\top M_t\eta\le c$ is a local average-KL trust region, with approximate KL budget $c/2$.
+
+Define the asymptotic $(1-\alpha)$ confidence ellipsoid
+\[
+\mathcal C_{1-\alpha}
+=
+\left\{
+\gamma:
+n(\gamma-\widehat\Gamma_t)^\top\widehat\Sigma_t^{-1}
+(\gamma-\widehat\Gamma_t)
+\le
+\chi^2_{d,1-\alpha}
+\right\}.
+\]
+For a candidate update $\eta$, the worst-case linearized improvement over this ellipsoid is
+\[
+\operatorname{LCB}_{\mathrm{lin}}(\eta)
+=
+\inf_{\gamma\in\mathcal C_{1-\alpha}}\eta^\top\gamma
+=
+\eta^\top\widehat\Gamma_t
+-
+\sqrt{
+\frac{\chi^2_{d,1-\alpha}}{n}
+\eta^\top\widehat\Sigma_t\eta
+}.
+\]
+For a fixed trust-region radius $c$, the pessimistic update is
+\[
+\widehat\eta_c
+=
+\operatorname*{arg\,max}_{\eta^\top\widehat M_t\eta\le c}
+\operatorname{LCB}_{\mathrm{lin}}(\eta),
+\]
+and the rule recommends updating only when $\operatorname{LCB}_{\mathrm{lin}}(\widehat\eta_c)>0$.
+
+\begin{theorem}[High-confidence local policy improvement]
+\label{thm:pessimistic-update}
+Suppose $\sqrt n(\widehat\Gamma_t-\Gamma_t)\rightsquigarrow N(0,\Sigma_t)$, $\widehat\Sigma_t\overset p\to\Sigma_t$ with $\Sigma_t$ positive definite, and $\widehat M_t\overset p\to M_t$ with $M_t$ positive definite. If the confidence ellipsoid satisfies $\P\{\Gamma_t\in\mathcal C_{1-\alpha}\}\to1-\alpha$, then with probability approaching at least $1-\alpha$,
+\[
+\eta^\top\Gamma_t
+\ge
+\operatorname{LCB}_{\mathrm{lin}}(\eta)
+\]
+simultaneously for all $\eta\in\mathbb R^d$. Consequently, if $\operatorname{LCB}_{\mathrm{lin}}(\widehat\eta_c)>0$, then $\widehat\eta_c^\top\Gamma_t>0$ with probability approaching at least $1-\alpha$.
+\end{theorem}
+
+\begin{proof}
+On the event $\Gamma_t\in\mathcal C_{1-\alpha}$, write
+\[
+r_n^2=\chi^2_{d,1-\alpha}/n.
+\]
+Then $(\Gamma_t-\widehat\Gamma_t)^\top\widehat\Sigma_t^{-1}(\Gamma_t-\widehat\Gamma_t)\le r_n^2$. By Cauchy's inequality in the $\widehat\Sigma_t$ inner product, for every $\eta$,
+\[
+\eta^\top(\widehat\Gamma_t-\Gamma_t)
+\le
+r_n(\eta^\top\widehat\Sigma_t\eta)^{1/2}.
+\]
+Rearranging gives the simultaneous lower bound. If the maximizer has positive lower bound, the same event implies $\widehat\eta_c^\top\Gamma_t>0$.
+\end{proof}
+
+The theorem is a first-order guarantee. To connect it to finite policy-value improvement, impose a local curvature condition: for all $\eta$ in the relevant trust region,
+\[
+V_t(\eta)-V_t(0)
+\ge
+\eta^\top\Gamma_t-\frac{L}{2}\eta^\top M_t\eta.
+\]
+If $\widehat L\ge L$ with probability approaching one, define
+\[
+\operatorname{LCB}_{\mathrm{val}}(\eta)
+=
+\operatorname{LCB}_{\mathrm{lin}}(\eta)
+-
+\frac{\widehat L}{2}\eta^\top\widehat M_t\eta.
+\]
+Then the same ellipsoid argument implies that a selected update with positive $\operatorname{LCB}_{\mathrm{val}}$ has positive finite value improvement with probability approaching at least $1-\alpha$, up to the accuracy of the curvature bound. In practice, this condition should be interpreted conservatively: if no credible curvature bound is available, the primary output is the first-order update-or-abstain decision, paired with sensitivity over small KL budgets or independent validation of a finite shift.
+
+The radius $c$ is a policy-change budget, not a tuning parameter to optimize after seeing the estimated gradient. A transparent analysis prespecifies a small grid of approximate average-KL budgets, reports $\widehat\eta_c^\top\widehat M_t\widehat\eta_c/2$, and summarizes the empirical distribution of the induced probability shifts
+\[
+\Delta q_{u,\widehat\eta_c}(H_u)
+=
+q_{u,\widehat\eta_c}(1\given H_u)-p_u(H_u)
+\]
+over observed eligible decision points. Useful summaries include the mean, median, 90th percentile, maximum absolute shift, and the proportion of probabilities that would be clipped by operational bounds. A final recommendation should state whether the lower bound is positive and whether the induced shifts are scientifically and operationally plausible. If policy features are chosen adaptively, they should be learned on an independent sample or through a prespecified sample-splitting rule; otherwise their selection contributes additional uncertainty not covered by Theorem~\ref{thm:pessimistic-update}.
 
 \section{Motivating Example: Design and Additional Results}
 \label{app:sim-motivation}
