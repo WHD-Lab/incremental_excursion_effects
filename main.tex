@@ -124,7 +124,7 @@ The simulations are designed to show how these pieces fit together. A motivating
 \[
 O = (X_1, A_1, X_2, A_2, \ldots, X_T, A_T, X_{T+1}),
 \]
-where $A_t \in \{0,1\}$ is the binary treatment assigned at decision time $t$ and $X_t$ denotes information observed between decisions $t-1$ and $t$. Define the pre-treatment history at time $t$ by $H_t = (X_1, A_1, \ldots, X_t)$, or equivalently $H_t=(\bar X_t,\bar A_{t-1})$. We assume the study is a micro-randomized trial, so that the treatment assignment probability $p_t(H_t) = \P(A_t = 1 \given H_t)$ is known by design. We write $p_t$ in place of $p_t(H_t)$ when the dependence on the history is clear. Moderated versions may be indexed by a lower-dimensional summary $S_t$ measurable with respect to $H_t$; Section~\ref{sec:moderation-targets} defines the corresponding conditional and projection targets.
+where $A_t \in \{0,1\}$ is the binary treatment assigned at decision time $t$ and $X_t$ denotes information observed between decisions $t-1$ and $t$. Define the pre-treatment history at time $t$ by $H_t = (X_1, A_1, \ldots, X_t)$, or equivalently $H_t=(\bar X_t,\bar A_{t-1})$. We assume the study is sequentially randomized, so that the treatment assignment probability $p_t(H_t) = \P(A_t = 1 \given H_t)$ is known by design, as in a micro-randomized trial. We write $p_t$ in place of $p_t(H_t)$ when the dependence on the history is clear. Moderated versions may be indexed by a lower-dimensional summary $S_t$ measurable with respect to $H_t$; Section~\ref{sec:moderation-targets} defines the corresponding conditional and projection targets.
 For estimation and inference, unless explicitly stated otherwise, we observe independent and identically distributed trajectories $O_1,\ldots,O_n$ generated from this single-individual law.
 
 Micro-randomized trials often include an eligibility indicator $I_t\in\{0,1\}$ in the history: when $I_t=0$, treatment cannot be delivered and $A_t=0$ by design. We take $I_t\equiv1$ when there are no eligibility restrictions. All incremental tilts below act only on eligible decision times. Formally, the log-odds tilt is applied on $\{I_t=1\}$, while on $\{I_t=0\}$ the tilted and observed treatment laws are both the point mass at $A_t=0$. Equivalently, the direction function at decision time $u$ is the effective direction $I_u g_u(H_u)$ in all score representations; to avoid extra notation, we write this effective direction simply as $g_u(H_u)$. This convention is important in micro-randomized trials because it avoids imposing positivity at decision times where treatment is not eligible.
@@ -161,7 +161,7 @@ There is a constant $\delta>0$ such that, on the eligible set $\{I_u=1\}$,
 almost surely for every decision time. On $\{I_u=0\}$, $A_u=0$ almost surely and both the observed and tilted laws put probability one on no treatment. For each starting time $t$, the direction functions are fixed, prespecified, measurable effective directions that vanish when $I_u=0$ and are uniformly bounded over $u=t,\ldots,T$. The utility $U_t$ is integrable.
 \end{assumption}
 
-Sequential randomization and the known assignment probabilities follow from correct implementation and recording of the micro-randomized trial design. Consistency and no interference are separate causal assumptions. Under finite $T$, the primitive boundedness in Assumption~\ref{ass:regularity} justifies the differentiation step used below: if $|g_u(H_u)|\le G_t$ for $u=t,\ldots,T$, then on any compact neighborhood $|\varepsilon|\le r$ each Bernoulli likelihood-ratio contribution is bounded by $\exp(rG_t)$, so $W_{t:T}^g(\varepsilon)$ and $dW_{t:T}^g(\varepsilon)/d\varepsilon$ are bounded by constants, and hence $|U_t|W_{t:T}^g(\varepsilon)$ and $|U_t|dW_{t:T}^g(\varepsilon)/d\varepsilon$ are dominated by constants times $|U_t|$. The same envelope argument applies to the finite coordinate-wise tilt in Definition~\ref{def:coordinate}.
+Sequential randomization and the known assignment probabilities follow from correct implementation and recording of the sequentially randomized design. Consistency and no interference are separate causal assumptions. Under finite $T$, the primitive boundedness in Assumption~\ref{ass:regularity} justifies the differentiation step used below: if $|g_u(H_u)|\le G_t$ for $u=t,\ldots,T$, then on any compact neighborhood $|\varepsilon|\le r$ each Bernoulli likelihood-ratio contribution is bounded by $\exp(rG_t)$, so $W_{t:T}^g(\varepsilon)$ and $dW_{t:T}^g(\varepsilon)/d\varepsilon$ are bounded by constants, and hence $|U_t|W_{t:T}^g(\varepsilon)$ and $|U_t|dW_{t:T}^g(\varepsilon)/d\varepsilon$ are dominated by constants times $|U_t|$. The same envelope argument applies to the finite coordinate-wise tilt in Definition~\ref{def:coordinate}.
 
 The primary scientific utility in this paper is a long-run summary of outcomes after decision time $t$. A convenient class is
 \[
@@ -231,7 +231,7 @@ For the common direction $g_u(H_u)\equiv1$, this value curve is exactly the from
 \Psi_t(\delta)
 \right|_{\delta=1}.
 \]
-The present formulation keeps this incremental-intervention anchoring but adds excursion-style starting-time indexing, prespecified history-dependent and signed directions, and MRT-specific estimation using known randomization probabilities.
+The present formulation keeps this incremental-intervention anchoring but adds excursion-style starting-time indexing, prespecified history-dependent and signed directions, and estimation tailored to sequentially randomized designs with known randomization probabilities.
 
 \begin{definition}[Coordinate-wise derivative]
 \label{def:coordinate}
@@ -312,7 +312,7 @@ The future-path derivative decomposes as
 Each coordinate-specific derivative admits a one-step score representation.
 \end{corollary}
 
-The key technical advantage over raw inverse-probability representations of long-horizon regime contrasts is that the derivative yields a \emph{sum} of centered actions rather than a \emph{product} of future treatment weights. This does not preclude regression-based estimators for fixed-policy values; rather, it shows that the local derivative itself has a simple unbiased score representation under the randomized MRT design.
+The key technical advantage over raw inverse-probability representations of long-horizon regime contrasts is that the derivative yields a \emph{sum} of centered actions rather than a \emph{product} of future treatment weights. This does not preclude regression-based estimators for fixed-policy values; rather, it shows that the local derivative itself has a simple unbiased score representation under the sequentially randomized design.
 
 We next establish an equivalent outcome-regression representation that shows that each future decision time contributes a local treatment contrast in the utility $U_t$ weighted by the overlap factor $p_u(H_u)\{1-p_u(H_u)\}$ and the direction $g_u(H_u)$. We then refine this representation and build a recursive continuation-value representation that is useful for estimation.
 
@@ -488,7 +488,7 @@ p_u(H_u)\{1-p_u(H_u)\}
 \right].
 \]
 Thus $\Gamma_t$ is the local gradient of the value of the future treatment path, evaluated at the randomized policy, within the chosen log-odds policy-feature class.
-This is the causal-inference analogue of the score-function policy-gradient identity used in REINFORCE and related policy-gradient methods \citep{williams1992simple,sutton2000policy}. Here the gradient is local to the MRT randomization distribution and is used for estimation and inference about a prespecified causal derivative, rather than for unconstrained online optimization.
+This is the causal-inference analogue of the score-function policy-gradient identity used in REINFORCE and related policy-gradient methods \citep{williams1992simple,sutton2000policy}. Here the gradient is local to the trial randomization distribution and is used for estimation and inference about a prespecified causal derivative, rather than for unconstrained online optimization.
 
 We connect this gradient to centered least squares, which is central in effect moderation~\citep{boruvka2018assessing,qian2021estimating}. Let
 \[
@@ -549,9 +549,9 @@ The estimators in this section first target this marginal, fixed-direction param
 \subsection{Direct score estimation}
 We start by building a direct score estimator of $\theta_t^g$ that only uses the known treatment probabilities and the observed utility, with no nuisance regression required.
 
-\begin{proposition}[Unbiased score estimator in a micro-randomized trial]
+\begin{proposition}[Unbiased score estimator under sequential randomization]
 \label{prop:direct}
-Define $G_t^g=\sum_{u=t}^{T}g_u(H_u)\{A_u-p_u(H_u)\}$. Then a direct estimator of $\theta_t^g$ is the empirical average $\widehat\psi_{t,\mathrm{dir}}^g = \frac{1}{n}\sum_{i=1}^{n}U_{it}G_{it}^g$. Under the micro-randomized trial design, $\E(\widehat\psi_{t,\mathrm{dir}}^g)=\theta_t^g$.
+Define $G_t^g=\sum_{u=t}^{T}g_u(H_u)\{A_u-p_u(H_u)\}$. Then a direct estimator of $\theta_t^g$ is the empirical average $\widehat\psi_{t,\mathrm{dir}}^g = \frac{1}{n}\sum_{i=1}^{n}U_{it}G_{it}^g$. Under the sequentially randomized design, $\E(\widehat\psi_{t,\mathrm{dir}}^g)=\theta_t^g$.
 \end{proposition}
 
 The main limitation of the direct estimator is variance: when $U_t$ is highly variable, multiplying it by the centered future-path score can be noisy.
@@ -594,7 +594,7 @@ Accordingly, an augmented estimator is
 \end{equation}
 \end{theorem}
 
-The augmentation is unbiased for \emph{any} working regression. In the micro-randomized trial setting with known assignment probabilities, \eqref{eq:aug-estimator} is best viewed as a variance-reduction device rather than as a doubly robust correction for confounding. Well chosen working regressions remove a substantial amount of predictable variation from the long-horizon utility.
+The augmentation is unbiased for \emph{any} working regression. In the sequentially randomized setting with known assignment probabilities, \eqref{eq:aug-estimator} is best viewed as a variance-reduction device rather than as a doubly robust correction for confounding. Well chosen working regressions remove a substantial amount of predictable variation from the long-horizon utility.
 
 \begin{corollary}[Tail-regression form]
 \label{cor:tail}
@@ -1096,7 +1096,7 @@ be the asymptotic $(1-\alpha)$ confidence ellipsoid for $\Gamma_t$. For a candid
 -
 \sqrt{\frac{\chi^2_{d,1-\alpha}}{n}\eta^\top\widehat\Sigma_t\eta}.
 \]
-This is in the spirit of high-confidence policy improvement, where a policy change is made only when a lower confidence bound supports improvement \citep{thomas2015highconfidence}. The confidence set here is for the local future-path gradient under the MRT design, not for the full value of an arbitrary target policy.
+This is in the spirit of high-confidence policy improvement, where a policy change is made only when a lower confidence bound supports improvement \citep{thomas2015highconfidence}. The confidence set here is for the local future-path gradient under the sequentially randomized design, not for the full value of an arbitrary target policy.
 Because the update direction is selected from the same data, the guarantee below is stated as a bound on the joint event that a recommendation is made but has nonpositive true linearized improvement.
 The pessimistic natural-gradient update is
 \[
@@ -1313,7 +1313,7 @@ The main summaries are bias, Monte Carlo standard deviation, root mean squared e
 \resizebox{\columnwidth}{!}{\input{simulation_study/output/section72_final/section72_summary.tex}}
 \end{table}
 
-Appendix~\ref{app:product-weight-instability} and Table~\ref{tab:app-product-weight-instability} give a complementary diagnostic for raw likelihood-ratio estimation of a fixed stochastic-policy value. We use a support-respecting stochastic boundary policy that treats with probability $0.95$ when the latent state is $Z_u=1$ and $0.05$ when $Z_u=0$. Although this policy preserves positivity, the future-path weights still accumulate multiplicatively. With $n=300$, the exact effective sample size drops from $15.4$ at horizon $5$ to $0.79$ at horizon $10$ and $1.1\times 10^{-4}$ at horizon $25$. The exact product-weight variance is already about $10^3$ times the variance of the derivative estimator with tail regressions at horizon $10$ and about $10^7$ times larger at horizon $25$. At longer horizons, finite Monte Carlo runs can be misleading because the rare trajectories that dominate the product-weight expectation are almost never sampled. This diagnostic supports our focus on local derivative targets and recursive tail regressions for distal MRT questions. It is not a same-estimand comparison with value-function, density-ratio, or marginalized importance-sampling methods for evaluating a prespecified alternative policy. Those methods can be effective, but they trade raw weight instability for assumptions such as Markovian state compression, stationarity, or sufficiently accurate value and density-ratio models.
+Appendix~\ref{app:product-weight-instability} and Table~\ref{tab:app-product-weight-instability} give a complementary diagnostic for raw likelihood-ratio estimation of a fixed stochastic-policy value. We use a support-respecting stochastic boundary policy that treats with probability $0.95$ when the latent state is $Z_u=1$ and $0.05$ when $Z_u=0$. Although this policy preserves positivity, the future-path weights still accumulate multiplicatively. With $n=300$, the exact effective sample size drops from $15.4$ at horizon $5$ to $0.79$ at horizon $10$ and $1.1\times 10^{-4}$ at horizon $25$. The exact product-weight variance is already about $10^3$ times the variance of the derivative estimator with tail regressions at horizon $10$ and about $10^7$ times larger at horizon $25$. At longer horizons, finite Monte Carlo runs can be misleading because the rare trajectories that dominate the product-weight expectation are almost never sampled. This diagnostic supports our focus on local derivative targets and recursive tail regressions for distal questions in sequentially randomized trials. It is not a same-estimand comparison with value-function, density-ratio, or marginalized importance-sampling methods for evaluating a prespecified alternative policy. Those methods can be effective, but they trade raw weight instability for assumptions such as Markovian state compression, stationarity, or sufficiently accurate value and density-ratio models.
 
 \subsection{Longer-horizon and richer-history settings}
 \label{sec:sim-moderation}
