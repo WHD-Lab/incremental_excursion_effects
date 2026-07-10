@@ -1232,6 +1232,115 @@ D_1^*
 which is orthogonal to both treatment-score directions.
 \end{proof}
 
+
+\section{Motivating Example: Design and Additional Results}
+\label{app:sim-motivation}
+
+This section records the full design and tabular results for the motivating personalized-policy example of the main text.
+
+This experiment contrasts an immediate proximal excursion effect with the proposed derivative of a long-run utility. It is a conceptual illustration rather than an estimator comparison.
+
+\noindent\textit{Setup.}
+
+We simulate $n=300$ independent trajectories with $T=100$. The observed baseline type satisfies $X_i\in\{-1,1\}$ with equal probability, and $Z_{i1}\sim\mathrm{Bernoulli}(0.5)$ is an initial binary state. Under the behavior policy,
+\[
+p_u(H_{iu})=0.65\,\1(Z_{iu}=0)+0.35\,\1(Z_{iu}=1).
+\]
+The binary outcome and next state follow
+\begin{align*}
+\Pr(Y_{i,u+1}=1\mid X_i,Z_{iu},A_{iu})
+&=0.30+0.20Z_{iu}
+ +A_{iu}\{0.05(1-Z_{iu})+0.18X_iZ_{iu}\},\\
+\logit\Pr(Z_{i,u+1}=1\mid X_i,Z_{iu},A_{iu})
+&=-1.20+1.60Z_{iu}+0.55A_{iu}+0.20A_{iu}X_i.
+\end{align*}
+Thus treatment has a homogeneous immediate benefit in state~0 and a type-specific immediate effect in state~1. More importantly, treatment changes the distribution of the next state, so its effect can propagate through the remaining trajectory.
+
+For every starting time, the utility is the full remaining average
+\[
+U_{it}=\frac{1}{T-t+1}\sum_{v=t}^{T}Y_{i,v+1}.
+\]
+We consider the common direction $g_u(H_{iu})=1$ and the observed-type personalized direction $g_u(H_{iu})=X_i$. The entire policy from $t$ through $T$ is tilted in either direction. Because $(X,Z_u)$ has only four values, we compute the conditional future value and its derivative exactly by backward recursion and then average over the behavior-policy distribution of $(X,Z_t)$. The solid curves in Figure~\ref{fig:sim-motivation} are replicate-specific plug-in averages of these exact conditional derivatives; dashed curves are the corresponding population quantities.
+
+For comparison only, we also generate trajectories under a $0.5$ micro-randomized policy and estimate the state-specific immediate contrasts in $Y_{u+1}$. The state~1 proximal contrast averages positive and negative type-specific effects, whereas the personalized future-path direction increases treatment odds for $X=1$ and decreases them for $X=-1$. We additionally report the difference in long-run average outcome between the behavior policy and the $0.5$ reference policy.
+
+\noindent\textit{Results.}
+
+Table~\ref{tab:sim-motivation} shows the intended distinction. The state~0 proximal contrast recovers the homogeneous immediate benefit, while the state~1 proximal contrast is small because the type-specific effects largely cancel. In contrast, the long-run derivative for $g=X$ is positive: it evaluates a coordinated tilt of every remaining treatment decision and includes both direct outcome changes and treatment-induced state carryover. Figure~\ref{fig:sim-motivation} also shows that changing the starting time changes the length and composition of the path being perturbed. The common and personalized curves therefore need not coincide even though both are local to the same behavior policy.
+
+Table~\ref{tab:finite-tilt-check} records one finite-tilt check from Section~\ref{app:utilities-tilts}. For the signed type-personalized direction, the net dosage derivative is zero even though the total treatment-probability movement is substantial. The raw derivative and the finite $\varepsilon=0.25$ value change both point in the same positive direction, while the zero net denominator illustrates why signed reallocations should be reported with the raw derivative and movement or KL scales rather than a net-dosage ratio.
+
+
+\begin{table}[t]
+\centering
+\input{aim1_simulation_example/paper_run/future_path/tables/sim_table_caption.tex}
+\caption{\SimMotivationTableCaption}
+\label{tab:sim-motivation}
+\resizebox{\columnwidth}{!}{\input{aim1_simulation_example/paper_run/future_path/tables/sim_summary.tex}}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Finite-tilt check for the type-personalized direction in the finite-state motivating example. The derivative is evaluated at $\varepsilon=0$; the finite value column reports the change from the behavior policy to an $\varepsilon=0.25$ log-odds tilt.}
+\label{tab:finite-tilt-check}
+\begin{tabular}{llrrrrr}
+\hline
+Direction & Class & Deriv. & $D_{\mathrm{net}}$ & $D_{\mathrm{move}}$ & $\|g\|_M$ & $V(0.25)-V(0)$ \\
+\hline
+Type-personalized & signed & 0.0232 & 0.0000 & 22.7500 & 4.7697 & 0.0057 \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Signed-Direction Simulation: Design and Results}
+\label{app:sim-longer}
+
+The third simulation studies a richer history setting in which the deployment policy depends on only part of the observed state. The goal is to illustrate how signed future-path directions can probe omitted sources of long-run treatment-effect heterogeneity, even when those variables are not used by the deployment policy itself. This is a fixed-direction diagnostic, aligned with Section~\ref{sec:moderation-targets}; it is not an estimate of an unrestricted conditional effect curve.
+
+\noindent\textit{Design.}
+We again simulate $n=300$ individuals over $T=100$ decision times, but now the observed state is
+\[
+S_t=(S_{1t},S_{2t},S_{3t}),
+\]
+where each component is binary. Treatment assignment depends only on $S_{1t}$ through a known logistic randomization probability, so the observed policy ignores $S_{2t}$ and $S_{3t}$. Outcomes depend on the current state, the lagged outcome, cumulative treatment burden, and time in study. The key feature is that $S_{2t}$ indexes genuine future-path effect heterogeneity, whereas $S_{3t}$ is generated as a null state variable. We use a geometrically weighted long-run utility and compute exact target values by recursion. Results are based on $1000$ Monte Carlo replicates.
+
+\noindent\textit{Questions.}
+This simulation addresses two questions. First, can a prespecified signed direction distinguish an omitted state variable that indexes future-path effect heterogeneity from one that does not? Second, does recursive augmentation remain effective in this more structured setting, where the scientific target is tied to state variables outside the policy class used for treatment assignment?
+
+\noindent\textit{Directional targets.}
+We consider two fixed signed directions,
+\[
+g_u^{(2)}(H_u)=2S_{2u}-1,
+\qquad
+g_u^{(3)}(H_u)=2S_{3u}-1.
+\]
+The first locally increases treatment odds when $S_{2u}=1$ and decreases them when $S_{2u}=0$; because $S_2$ indexes effect heterogeneity in the data-generating mechanism, this signed reallocation should have nonzero derivative. The second applies the same signed reallocation to the null state variable $S_3$ and should therefore be close to zero. Since these directions change sign, their scalar derivatives are unnormalized policy-gradient contrasts rather than overlap-weighted average conditional effects.
+
+\noindent\textit{Performance summaries.}
+For each target direction, we report truth, bias, Monte Carlo standard deviation, root mean squared error, coverage, and relative efficiency; mean standard errors are retained in the reproducible CSV output. Table~\ref{tab:sim-moderation-standardization} reports the direction-scale quantities from Section~\ref{app:standardization}. Because these directions are signed reallocations, the total movement and KL columns are reported alongside net dosage to show how much treatment-probability movement is hidden by cancellation. Table~\ref{tab:sim-moderation-standardized} reports the corresponding movement- and KL-standardized estimates; in this finite-state simulation the standardization constants are evaluated exactly, so the intervals are the raw intervals rescaled by the fixed direction scale. The feasible tail regressions use the same five-fold, individual-level backward-recursion procedure as in Section~\ref{sec:sim-estimators}. Table~\ref{tab:sim-moderation} complements the estimator comparison in Table~\ref{tab:sim-estimators} with a demonstration of what signed projection-style targets can reveal. For the $S_2$ reallocation, the true directional effect was 0.0112, whereas for the null $S_3$ reallocation it was essentially zero. The cross-fitted tail estimator recovered both targets accurately and closely matched the oracle estimator.
+
+\begin{table}[t]
+\centering
+\caption{Direction-scale quantities for the signed-direction simulation. Here $D_{\mathrm{net}}$ is the net dosage derivative, $D_+$ and $D_-$ are the positive and negative dosage components, $D_{\mathrm{move}}=D_++D_-$ is total treatment-probability movement, and $\|g\|_M$ is the local-KL norm.}
+\label{tab:sim-moderation-standardization}
+\resizebox{\columnwidth}{!}{\input{simulation_study/output/section73_final/section73_standardization.tex}}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Movement- and KL-standardized performance for the signed-direction simulation. Net-dosage ratios are omitted from the manuscript table because these targets are signed reallocations; the reproducible CSV output also records net ratios when the net denominator is not cancellation-dominated.}
+\label{tab:sim-moderation-standardized}
+\resizebox{\columnwidth}{!}{\input{simulation_study/output/section73_final/section73_standardized_summary.tex}}
+\end{table}
+
+\begin{table}[t]
+\centering
+\input{simulation_study/output/section73_final/section73_caption.tex}
+\caption{\SectionThreeCaption}
+\label{tab:sim-moderation}
+\resizebox{\columnwidth}{!}{\input{simulation_study/output/section73_final/section73_summary.tex}}
+\end{table}
+
 \bibliographystyle{agsm}
 \bibliography{main}
 
