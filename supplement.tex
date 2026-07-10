@@ -86,7 +86,40 @@ Department of Biostatistics, University of Michigan, Ann Arbor, U.S.A.
 \section{Additional LowSalt4Life Application Tables}
 \label{app:lowsalt-application}
 
-This appendix records secondary summaries for the LowSalt4Life 2 application in Section~\ref{sec:lowsalt-application}. Table~\ref{tab:lowsalt-direct-score-sensitivity} gives compact direct-score sensitivity estimates for the primary long-run app-opening marginal effects, and Table~\ref{tab:lowsalt-sbp-direct} reports the secondary direct-score summaries for final systolic blood pressure. Table~\ref{tab:lowsalt-standardization} reports the direction-scale quantities used to interpret standardized estimates, and Table~\ref{tab:lowsalt-standardized} reports the corresponding standardized tail-augmented app-opening estimates. Table~\ref{tab:lowsalt-message-type} conditions the primary app-opening utility on the current decision-point message type in the primary App + JITAI arm, separating grocery-store and restaurant opportunities. The generated file \texttt{lowsalt4life\_prior\_engagement\_curve.csv} records the numeric values plotted in Figure~\ref{fig:lowsalt-prior-engagement}. Tables~\ref{tab:lowsalt-optimized-exploratory}--\ref{tab:lowsalt-optimized-standardized} report exploratory optimized-arm summaries. Because that arm used a pooled online learner, these optimized-arm summaries are descriptive diagnostics around the realized logged policy rather than direct applications of the independent-trajectory theory.
+This appendix records the phase-pooled estimand and secondary summaries for the LowSalt4Life 2 application in Section~\ref{sec:lowsalt-application}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.66\textwidth,
+    height=0.38\textwidth,
+    xlabel={Starting-time phase},
+    ylabel={Derivative estimate},
+    xmin=0.75,
+    xmax=3.25,
+    xtick={1,2,3},
+    xticklabels={First 2 months, Months 3--4, Months 5--6},
+    x tick label style={font=\small, align=center, text width=2.2cm},
+    ymajorgrids=true,
+    grid style={black!12},
+    legend style={draw=none, fill=none, at={(0.02,0.98)}, anchor=north west, font=\small},
+    tick label style={font=\small},
+    label style={font=\small},
+]
+\input{application_lowsalt4life/output/lowsalt4life_prior_engagement_curve_pgfplots.tex}
+\end{axis}
+\end{tikzpicture}
+\caption{LowSalt4Life 2 primary App + JITAI dosage-direction estimates for the long-run app-opening utility, stratified by prior engagement. Prior app opening means that the previous eligible decision point for the participant had app opening within 30 minutes. Solid curves are participant-cross-fitted tail-regression augmented estimates; lighter jittered points are direct-score sensitivity estimates. Vertical bars are participant-level Wald 95\% intervals.}
+\label{fig:lowsalt-prior-engagement}
+\end{figure}
+
+The application reports phase-pooled summaries over eligible starting decision points. For a phase set $\mathcal T_a$, let $\widehat\phi_{it}^g$ denote either the cross-fitted tail pseudo-outcome or the direct-score pseudo-outcome for participant $i$ at eligible start $t$, and define $M_i(a)=\sum_{t\in\mathcal T_a}1\{t\text{ observed and eligible for }i\}$ and $X_i^g(a)=\sum_{t\in\mathcal T_a}\widehat\phi_{it}^g$. The displayed phase-pooled estimand is the ratio
+\[
+\Theta_a^g=\frac{\E\{X_i^g(a)\}}{\E\{M_i(a)\}},
+\]
+with empirical analogue $\widehat\Theta_a^g=\sum_iX_i^g(a)/\sum_iM_i(a)$. Its participant-level influence contribution is estimated by $\{\widehat X_i^g(a)-\widehat\Theta_a^g\widehat M_i(a)\}/\mathbb P_n\{\widehat M_i(a)\}$, yielding the Wald intervals in the tables and figure. These summaries weight participants by their observed eligible starting points and are an application display of the time-varying estimand rather than a new fixed-time theorem.
+ Table~\ref{tab:lowsalt-direct-score-sensitivity} gives compact direct-score sensitivity estimates for the primary long-run app-opening marginal effects, and Table~\ref{tab:lowsalt-sbp-direct} reports the secondary direct-score summaries for final systolic blood pressure. Table~\ref{tab:lowsalt-standardization} reports the direction-scale quantities used to interpret standardized estimates, and Table~\ref{tab:lowsalt-standardized} reports the corresponding standardized tail-augmented app-opening estimates. Table~\ref{tab:lowsalt-message-type} conditions the primary app-opening utility on the current decision-point message type in the primary App + JITAI arm, separating grocery-store and restaurant opportunities. The generated file \texttt{lowsalt4life\_prior\_engagement\_curve.csv} records the numeric values plotted in Figure~\ref{fig:lowsalt-prior-engagement}. Tables~\ref{tab:lowsalt-optimized-exploratory}--\ref{tab:lowsalt-optimized-standardized} report exploratory optimized-arm summaries. Because that arm used a pooled online learner, these optimized-arm summaries are descriptive diagnostics around the realized logged policy rather than direct applications of the independent-trajectory theory.
 
 \begin{table}[!ht]
 \centering
@@ -158,6 +191,33 @@ Table~\ref{tab:lowsalt-optimized-standardization} gives the same direction-scale
 
 \section{Proofs for Section \ref{sec:id}}
 \label{app:id}
+
+The following definition records the formal coordinate-wise tilt summarized in the main text.
+
+\begin{definition}[Coordinate-wise derivative]
+\label{def:coordinate}
+Let $\bm\varepsilon=(\varepsilon_t,\ldots,\varepsilon_T)$ and define
+\[
+q_{u,\bm\varepsilon}(1\given H_u)
+=
+\expit\!\left\{
+\logit p_u(H_u)+\varepsilon_u g_u(H_u)
+\right\},
+\qquad u=t,\ldots,T.
+\]
+As above, the coordinate-wise tilt is applied only on eligible histories and leaves ineligible histories unchanged.
+The coordinate-wise derivative at time $u$ is
+\[
+\theta_{t,u}^g
+=
+\left.
+\frac{\partial}{\partial \varepsilon_u}
+\E_{\bm\varepsilon}(U_t)
+\right|_{\bm\varepsilon=\bm 0},
+\qquad
+u=t,\ldots,T.
+\]
+\end{definition}
 
 \paragraph{Envelope argument for differentiation.}
 Under finite $T$, the primitive boundedness in Assumption~\ref{ass:regularity} justifies the differentiation steps below: if $|g_u(H_u)|\le G_t$ for $u=t,\ldots,T$, then on any compact neighborhood $|\varepsilon|\le r$ each Bernoulli likelihood-ratio contribution is bounded by $\exp(rG_t)$, so $W_{t:T}^g(\varepsilon)$ and $dW_{t:T}^g(\varepsilon)/d\varepsilon$ are bounded by constants, and hence $|U_t|W_{t:T}^g(\varepsilon)$ and $|U_t|dW_{t:T}^g(\varepsilon)/d\varepsilon$ are dominated by constants times $|U_t|$. The same envelope argument applies to the finite coordinate-wise tilt in Definition~\ref{def:coordinate}.
@@ -1040,7 +1100,31 @@ The backward recursion for $\widehat Q_{t,u}$ is the sample analogue of Proposit
 \section{Stability Conditions and Same-Sample Fitting}
 \label{app:same-sample}
 
-This section records the sufficient condition for the cross-fitted stability requirement of the main text and the same-sample fitting result. Notation follows the Estimation section of the main text.
+This section records the backward-fitting algorithm, the sufficient condition for the cross-fitted stability requirement of the main text, and the same-sample fitting result. Notation follows the Estimation section of the main text.
+
+\begin{proposition}[Backward fitting of continuation regressions]
+\label{prop:backward}
+For each fixed starting time $t$, the working tail regressions can be estimated backwards in $u$ as follows.
+First, set $\widehat V_{t,T+1}(H_{T+1})=0$. For $u=T,T-1,\ldots,t$, form the pseudo-response $Z_{t,u}=c_{t,u}Y_{u+1}+\widehat V_{t,u+1}(H_{u+1})$ and then
+fit a regression of $Z_{t,u}$ on $(H_u,A_u)$ to obtain $\widehat Q_{t,u}(h,a)$.  Then update
+\[
+\widehat V_{t,u}(h)
+=
+p_u(h)\widehat Q_{t,u}(h,1)
++
+\{1-p_u(h)\}\widehat Q_{t,u}(h,0).
+\]
+The resulting estimates are plugged into \eqref{eq:aug-score-tail-main} to construct
+\[
+\widehat\phi_t^{g,\mathrm{tail}}
+=
+\sum_{u=t}^{T}\widehat\phi_{t,u}^{\mathrm{tail}},
+\qquad
+\widehat\psi_{t,\mathrm{aug}}^g
+=
+\frac{1}{n}\sum_{i=1}^{n}\widehat\phi_{it}^{g,\mathrm{tail}}.
+\]
+\end{proposition}
 
 Condition~\eqref{eq:crossfit-l2} is a stability condition on the pseudo-outcome actually averaged by the estimator.  A transparent sufficient condition is that $T$ is fixed, the directions are uniformly bounded, and, for every $u$, $a$, and fold,
 \[
@@ -1400,7 +1484,15 @@ We use $\Omega^*$ only as a natural fixed-collection efficiency benchmark. A ful
 \section{Motivating Example: Design and Additional Results}
 \label{app:sim-motivation}
 
-This section records the full design and tabular results for the motivating personalized-policy example of the main text.
+This section records the full design, the figure, and the tabular results for the motivating personalized-policy example of the main text.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{aim1_simulation_example/paper_run/future_path/figures/sim_future_path_effects.pdf}
+\input{aim1_simulation_example/paper_run/future_path/tables/sim_figure_caption.tex}
+\caption{\SimMotivationFigureCaption}
+\label{fig:sim-motivation}
+\end{figure}
 
 This experiment contrasts an immediate proximal excursion effect with the proposed derivative of a long-run utility. It is a conceptual illustration rather than an estimator comparison.
 
