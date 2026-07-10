@@ -849,62 +849,7 @@ R_t-\theta_t^g
 \end{equation}
 Thus the efficient gradient is the direct score influence function minus optimal centered treatment-score control variates. This is the longitudinal analogue of variance-reduced score-function policy-gradient estimators \citep{greensmith2004variance}: the known randomization probabilities supply centered score directions, and the regressions $\Delta\nu_{t,k}$ give the optimal coefficients.
 
-This identity suggests a companion estimator. Let $\widehat b_{t,k}^{(-\ell)}$ be fold-specific working regressions, fitted without using individuals in fold $\ell$, and define
-\[
-\widehat\psi_{t,\mathrm{cv}}^g
-=
-\frac1n\sum_{i=1}^{n}
-\left[
-R_{it}
--
-\sum_{k=1}^{T}
-\widehat b_{t,k}^{(-\ell_i)}(H_{ik})
-\{A_{ik}-p_k(H_{ik})\}
-\right],
-\]
-where $\ell_i$ is the fold containing individual $i$. The following proposition records the same design-based centering logic as Theorem~\ref{thm:asym}: nuisance consistency is not needed for validity, but consistency for the optimal control variates buys efficiency.
-
-\begin{proposition}[Cross-fitted centered-score control variates]
-\label{prop:cv-refinement}
-Suppose the individual trajectories are independent and identically distributed, $R_t\in L_2(P)$, and the fold-specific regressions satisfy
-\[
-\left\|
-\sum_{k=1}^{T}
-\{\widehat b_{t,k}^{(-\ell)}-b_{t,k}^\circ\}(H_k)
-\{A_k-p_k(H_k)\}
-\right\|_{P,2}
-=o_p(1)
-\]
-for deterministic square-integrable limits $b_{t,k}^\circ$. Then
-\[
-\widehat\psi_{t,\mathrm{cv}}^g-\theta_t^g
-=
-\frac1n\sum_{i=1}^{n}
-\left[
-R_{it}-\theta_t^g
--
-\sum_{k=1}^{T}
-b_{t,k}^\circ(H_{ik})\{A_{ik}-p_k(H_{ik})\}
-\right]
-+o_p(n^{-1/2}).
-\]
-The empirical variance of the cross-fitted summands is consistent for the variance of the displayed influence function. If $b_{t,k}^\circ=\Delta\nu_{t,k}$ for all $k$, the influence function equals $D_t^*$ and the estimator attains the efficiency bound in Theorem~\ref{thm:efficiency}.
-\end{proposition}
-
-The same refinement can be layered on top of the recursive tail pseudo-outcome. The tail estimator already subtracts a structured set of centered treatment-score control variates from $R_t$, using continuation-value regressions designed for long-horizon utilities. A second-stage control-variate regression can then target any remaining predictable treatment-score variation in $\phi_t^{g,\mathrm{tail}}(O;\widehat Q)$. This preserves design-based validity for any stable cross-fitted working regressions, and it can move the estimator toward the efficient gradient when the residual controls are well learned. In designs where the tail regressions are already close to optimal, however, there may be little residual variance to remove and a noisy second-stage fit need not improve finite-sample precision.
-
-For a prespecified finite set of starting times, the componentwise gradients suggest the covariance benchmark
-\[
-\bm\theta=(\theta_1^{g^1},\ldots,\theta_T^{g^T})^\top,
-\qquad
-\bm D^*(O)=\{D_1^*(O),\ldots,D_T^*(O)\}^\top.
-\]
-The corresponding componentwise covariance matrix is
-\begin{equation}
-\Omega^*=\E\{\bm D^*(O)\bm D^*(O)^\top\}.
-\label{eq:eif-curve-covariance}
-\end{equation}
-We use $\Omega^*$ only as a natural fixed-collection efficiency benchmark. A full joint efficient estimator for the reported time-varying curve would require a separate construction with a joint asymptotic linear expansion, shared nuisance-estimation conditions across starting times, and cross-time covariance estimation. Theorem~\ref{thm:efficiency} does not provide a uniform result when the number of reported starting times grows with $n$, nor does it cover directions, utilities, normalizations, or treatment kernels that depend on the unknown law; such choices would contribute additional pathwise-derivative terms beyond \eqref{eq:eif-main}.
+This identity suggests a cross-fitted companion estimator that subtracts fold-specific centered-score control-variate regressions from $R_{it}$. No nuisance consistency is needed for its validity, and it attains the bound in Theorem~\ref{thm:efficiency} when the regressions consistently estimate the optimal coefficients $\Delta\nu_{t,k}$. The construction and its asymptotic linearity, a second-stage refinement layered on the recursive tail estimator, and a fixed-collection covariance benchmark across starting times are given in Supplement~\ref{app:efficiency-details}.
 
 \section{Simulation Study}
 \label{sec:sim}
