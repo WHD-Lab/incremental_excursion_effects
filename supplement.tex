@@ -371,6 +371,34 @@ p_u(H_u)\{1-p_u(H_u)\}
 Substituting this identity into Theorem \ref{thm:score} and summing over $u=t,\ldots,T$ proves the stated expression for $\theta_t^g$.
 \end{proof}
 
+\section{Covariance Interpretation and Reporting Scales}
+\label{app:covariance-scales}
+\label{sec:weighted}
+
+Average derivative effects can be interpreted through conditional covariances and ratio-of-covariances summaries of least-squares projections \citep{hines2026average,neugebauer2007nonparametric,chambaz2012estimation}. Proposition~\ref{prop:cov-un} gives the future-path analogue: the derivative is a sum of direction-weighted conditional covariances across future decision times.
+
+\begin{proposition}[Unnormalized covariance representation]
+\label{prop:cov-un}
+For binary treatment, each coordinate-wise derivative can be written as
+\[
+\theta_{t,u}^g
+=
+\E\!\left[
+g_u(H_u)\Cov\!\left\{A_u, m_{t,u}(H_u,A_u) \given H_u\right\}
+\right].
+\]
+and therefore
+\[
+\theta_t^g
+=
+\sum_{u=t}^{T} \E\!\left[
+g_u(H_u)\Cov\!\left\{A_u, m_{t,u}(H_u,A_u) \given H_u\right\}
+\right].
+\]
+\end{proposition}
+
+Thus $\theta_t^g$ is most naturally an \emph{unnormalized} expected conditional covariance, which is the object directly tied to the incremental score derivation and our primary estimand. Because $\theta_t^g$ is linear in $g$, comparisons across differently shaped directions should also report the scale of the induced policy perturbation: Section~\ref{app:standardization} defines three such scales (a net dosage derivative, total treatment-probability movement, and a local-KL norm), gives the overlap-weighted representation for nonnegative directions, and provides delta-method inference for ratio standardizations. Net-dosage ratios suit one-sided intensification or reduction directions; for signed reallocations, positive and negative changes can cancel, so movement or KL standardization is more interpretable.
+
 \section{Proofs for Section \ref{sec:weighted}}
 \label{app:weighted}
 
@@ -1008,6 +1036,30 @@ Summing over $u=t,\ldots,T$ and invoking Theorem~\ref{thm:score} yields
 \]
 The backward recursion for $\widehat Q_{t,u}$ is the sample analogue of Proposition~\ref{prop:distal-recursion}: since $V_{t,T+1}(H_{T+1})=U_t$ in the population, the natural terminal pseudo-response is $U_t$, and each earlier regression targets the conditional expectation of the next continuation value.
 \end{proof}
+
+\section{Stability Conditions and Same-Sample Fitting}
+\label{app:same-sample}
+
+This section records the sufficient condition for the cross-fitted stability requirement of the main text and the same-sample fitting result. Notation follows the Estimation section of the main text.
+
+Condition~\eqref{eq:crossfit-l2} is a stability condition on the pseudo-outcome actually averaged by the estimator.  A transparent sufficient condition is that $T$ is fixed, the directions are uniformly bounded, and, for every $u$, $a$, and fold,
+\[
+\|\widehat Q_{t,u}^{(-k)}(\,\cdot\,,a)-Q_{t,u}^\ast(\,\cdot\,,a)\|_{P,2}=o_p(1),
+\]
+with a square-integrable envelope for the corresponding pseudo-outcomes.  No product-rate condition is needed here: known randomization and Theorem~\ref{thm:augmented} make the pseudo-outcome difference conditionally mean zero for any training-sample-fixed working regressions.  Cross-fitting is what permits that conditional-centering argument.
+
+\begin{proposition}[Same-sample finite-dimensional fits]
+\label{prop:same-sample-asym}
+Suppose the full backward recursion is indexed by a fixed-dimensional parameter $\beta$, with limiting value $\beta^\ast$, and is fitted on the full sample by a regular stacked M-estimator.  Specifically, assume $\widehat\beta-\beta^\ast=O_p(n^{-1/2})$, the population Jacobian of the stacked estimating equations is nonsingular, and both the estimating equations and $\phi_t^{g,\mathrm{tail}}(O;Q_t(\beta))$ are twice continuously differentiable near $\beta^\ast$ with square-integrable derivative envelopes.  Then
+\[
+\widehat\psi_{t,\mathrm{aug}}^g-\theta_t^g
+=
+\frac1n\sum_{i=1}^n
+\{\phi_t^{g,\mathrm{tail}}(O_i;Q_t(\beta^\ast))-\theta_t^g\}
++o_p(n^{-1/2}).
+\]
+The empirical variance of the fitted pseudo-outcomes is consistent for the variance of the displayed influence function.  Thus same-sample fitting is justified under these explicit regular parametric conditions; it is not a consequence of empirical mean-square consistency alone.
+\end{proposition}
 
 \section{Proofs for Sections \ref{sec:estimation} and \ref{sec:efficiency}}
 \label{app:estimation}
