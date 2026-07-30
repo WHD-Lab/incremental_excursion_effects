@@ -75,7 +75,7 @@
 in Sequentially Randomized Trials''}
 
 \medskip
-W. Dempsey
+W. Dempsey and Collaborators
 
 Department of Biostatistics, University of Michigan, Ann Arbor, U.S.A.
 \end{center}
@@ -1451,12 +1451,15 @@ Membership of $D_t^*$ in $\mathcal T$ is equivalent to orthogonality to the fixe
 Z_j=b_j(H_j)\{A_j-p_j(H_j)\},
 \qquad j=1,\ldots,T,
 \]
-where $b_j$ ranges over square-integrable functions for which $Z_j\in L_2(P)$. For any $j$, the components of $D_t^*$ before $j$ are annihilated by conditioning on $H_j$, while component $j$ and all later components are annihilated by their conditional-mean-zero properties. Hence $\E(D_t^*Z_j)=0$. This uses treatment-score directions at \emph{all} times, including $j<t$.
+where $b_j$ ranges over square-integrable functions for which $Z_j\in L_2(P)$. For any $j$, the components of $D_t^*$ before $j$ are zero after conditioning on $H_j$, while component $j$ and all later components are zero by their conditional-mean-zero properties. Hence $\E(D_t^*Z_j)=0$. This uses treatment-score directions at \emph{all} times, including $j<t$.
 
-\paragraph{\textbf{Counterexample: difference between the EIF and recursive augmentation.}}
-The coordinate-wise augmented pseudo-outcomes of Theorems~\ref{thm:augmented} and~\ref{thm:asym} are valid gradients for $\theta_t^g$, but they need not lie in $\mathcal T$ and therefore need not equal the EIF $D_t^*$. The following $T=2$ calculations make that distinction concrete.
+\paragraph{\textbf{Counterexample: EIF versus recursive augmentation.}}
+The coordinate-wise augmented pseudo-outcomes in
+Theorems~\ref{thm:augmented} and~\ref{thm:asym} are valid gradients for
+$\theta_t^g$. They need not lie in $\mathcal T$, and so need not equal the
+EIF $D_t^*$. The $T=2$ calculations below make this distinction concrete.
 
-For a boundary warm-up, take no covariates, $p_1=p_2=1/2$, $g_1=g_2=1$, and $U=A_1A_2$. Then $\theta=1/4$. The coordinate-wise augmented candidate based on $m_1(a_1)=a_1/2$ and $m_2(A_1,a_2)=A_1a_2$ has inner product $1/16$ with the treatment-score direction $A_2-1/2$. The transition laws are point masses, so $\mathcal T=\{0\}$, every transition increment in \eqref{eq:eif-main} is zero, and $D_1^*=0$; the example is deliberately degenerate.
+Take no covariates, $p_1=p_2=1/2$, $g_1=g_2=1$, and $U=A_1A_2$. Then $\theta=1/4$. The coordinate-wise augmented candidate based on $m_1(a_1)=a_1/2$ and $m_2(A_1,a_2)=A_1a_2$ has inner product $1/16$ with the treatment-score direction $A_2-1/2$. The transition laws are point masses, so $\mathcal T=\{0\}$, every transition increment in \eqref{eq:eif-main} is zero, and $D_1^*=0$; the example is deliberately degenerate.
 
 The operative interior counterexample instead takes $U\given(A_1,A_2)$ to be Bernoulli with mean $1/5+(2/5)A_1A_2$. There $\theta=1/10$. Evaluated at the true regressions, the coordinate-wise augmented candidate is the influence function of the regular asymptotically linear estimator in Theorem~\ref{thm:asym}, and hence is a gradient, but its inner product with $A_2-1/2$ is $1/40$. It therefore does not belong to $\mathcal T$ and is not canonical. In contrast, the EIF is
 \[
@@ -1556,20 +1559,21 @@ The $j$th component is the scalar derivative $\theta_t^{f_j}$, so any valid scal
 \]
 where $\Sigma_t$ is positive definite. For cross-fitted recursive estimates, $\widehat\Sigma_t$ is the empirical covariance matrix of the participant-level vector pseudo-outcomes.
 
-The local randomized-design metric is
-\[
+The local randomized-design metric and its empirical analogue are
+\begin{align*}
 M_t
-=
+&=
 \E\!\left[
 \sum_{u=t}^{T}
 p_u(H_u)\{1-p_u(H_u)\}F_u(H_u)F_u(H_u)^\top
-\right],
-\qquad
-\widehat M_t=\mathbb P_n\!\left[
+\right], \\
+\widehat M_t
+&=
+\mathbb P_n\!\left[
 \sum_{u=t}^{T}
 p_u(H_u)\{1-p_u(H_u)\}F_u(H_u)F_u(H_u)^\top
 \right].
-\]
+\end{align*}
 A second-order expansion of the Bernoulli log-odds tilt gives
 \[
 \sum_{u=t}^{T}
@@ -1579,9 +1583,45 @@ A second-order expansion of the Bernoulli log-odds tilt gives
 =
 \frac12\eta^\top M_t\eta+o(\|\eta\|^2).
 \]
-Thus $\eta^\top M_t\eta\le c$ is a local average-KL trust region, with approximate KL budget $c/2$.
+Thus the trust region $\mathcal E_{t,c}=\{\eta:\eta^\top M_t\eta\le c\}$ is a local average-KL neighborhood of the observed randomized policy, with approximate KL budget $c/2$.
 
-Define the asymptotic $(1-\alpha)$ confidence ellipsoid
+\paragraph{Population and plug-in natural-gradient updates.}
+The linearized local improvement of a candidate $\eta$ is $\eta^\top\Gamma_t$. The population trust-region problem
+\[
+\eta_c^\star
+=
+\operatorname*{arg\,max}_{\eta^\top M_t\eta\le c}\eta^\top\Gamma_t
+\]
+has the closed-form solution
+\[
+\eta_c^\star
+=
+\sqrt{\frac{c}{\Gamma_t^\top M_t^{-1}\Gamma_t}}\,
+M_t^{-1}\Gamma_t,
+\qquad
+(\eta_c^\star)^\top\Gamma_t
+=
+\sqrt{c\,\Gamma_t^\top M_t^{-1}\Gamma_t},
+\]
+whenever $M_t$ is nonsingular and $\Gamma_t\ne0$. Indeed, Cauchy--Schwarz in the $M_t$ inner product gives
+\[
+\eta^\top\Gamma_t
+=
+(M_t^{1/2}\eta)^\top(M_t^{-1/2}\Gamma_t)
+\le
+(\eta^\top M_t\eta)^{1/2}\,(\Gamma_t^\top M_t^{-1}\Gamma_t)^{1/2},
+\]
+with equality when $M_t^{1/2}\eta$ is a nonnegative multiple of $M_t^{-1/2}\Gamma_t$; imposing $\eta^\top M_t\eta=c$ yields the displayed update. The plug-in natural-gradient update replaces $(\Gamma_t,M_t)$ by $(\widehat\Gamma_t,\widehat M_t)$:
+\[
+\widehat\eta_c^{\mathrm{plug}}
+=
+\sqrt{\frac{c}{\widehat\Gamma_t^\top\widehat M_t^{-1}\widehat\Gamma_t}}\,
+\widehat M_t^{-1}\widehat\Gamma_t
+\]
+when $\widehat\Gamma_t\ne0$. This update always moves when $\widehat\Gamma_t\ne0$, even if the estimated direction is noisy.
+
+\paragraph{Lower confidence bound for linearized improvement.}
+Define the asymptotic $(1-\alpha)$ Wald ellipsoid
 \[
 \mathcal C_{1-\alpha}
 =
@@ -1597,7 +1637,24 @@ For a candidate update $\eta$, the worst-case linearized improvement over this e
 \[
 \operatorname{LCB}_{\mathrm{lin}}(\eta)
 =
-\inf_{\gamma\in\mathcal C_{1-\alpha}}\eta^\top\gamma
+\inf_{\gamma\in\mathcal C_{1-\alpha}}\eta^\top\gamma.
+\]
+Writing $r_n^2=\chi^2_{d,1-\alpha}/n$ and $\delta=\gamma-\widehat\Gamma_t$, the constraint is $\delta^\top\widehat\Sigma_t^{-1}\delta\le r_n^2$, and
+\[
+\eta^\top\gamma
+=
+\eta^\top\widehat\Gamma_t+\eta^\top\delta.
+\]
+Cauchy--Schwarz in the $\widehat\Sigma_t$ inner product gives
+\[
+\eta^\top\delta
+\ge
+-
+r_n(\eta^\top\widehat\Sigma_t\eta)^{1/2},
+\]
+with equality when $\delta=-r_n\widehat\Sigma_t\eta/(\eta^\top\widehat\Sigma_t\eta)^{1/2}$ (for $\eta\ne0$). Therefore
+\begin{equation}
+\operatorname{LCB}_{\mathrm{lin}}(\eta)
 =
 \eta^\top\widehat\Gamma_t
 -
@@ -1605,32 +1662,82 @@ For a candidate update $\eta$, the worst-case linearized improvement over this e
 \frac{\chi^2_{d,1-\alpha}}{n}
 \eta^\top\widehat\Sigma_t\eta
 }.
-\]
-For a fixed trust-region radius $c$, the pessimistic update is
+\label{eq:lcb-lin-closed}
+\end{equation}
+The map $\eta\mapsto\operatorname{LCB}_{\mathrm{lin}}(\eta)$ is positively homogeneous of degree one: $\operatorname{LCB}_{\mathrm{lin}}(\lambda\eta)=\lambda\operatorname{LCB}_{\mathrm{lin}}(\eta)$ for every $\lambda\ge0$.
+
+\paragraph{Pessimistic update.}
+Let $\widehat{\mathcal E}_{t,c}=\{\eta:\eta^\top\widehat M_t\eta\le c\}$ be the estimated trust region. The pessimistic update is
 \[
 \widehat\eta_c
 =
-\operatorname*{arg\,max}_{\eta^\top\widehat M_t\eta\le c}
+\operatorname*{arg\,max}_{\eta\in\widehat{\mathcal E}_{t,c}}
 \operatorname{LCB}_{\mathrm{lin}}(\eta),
 \]
-and the rule recommends updating only when $\operatorname{LCB}_{\mathrm{lin}}(\widehat\eta_c)>0$.
+and the rule recommends updating only when $\operatorname{LCB}_{\mathrm{lin}}(\widehat\eta_c)>0$. Homogeneity implies that either the maximum is zero (no improving direction survives the ellipsoid penalty), or it is attained on the boundary $\eta^\top\widehat M_t\eta=c$. Equivalently, one may solve the unit-radius problem
+\[
+\widehat x
+=
+\operatorname*{arg\,max}_{\|x\|_2\le1}
+a^\top x-\rho\sqrt{x^\top Bx},
+\qquad
+a=\widehat M_t^{-1/2}\widehat\Gamma_t,
+\quad
+B=\widehat M_t^{-1/2}\widehat\Sigma_t\widehat M_t^{-\top/2},
+\quad
+\rho=\sqrt{\chi^2_{d,1-\alpha}/n},
+\]
+and then set $\widehat\eta_c=\sqrt{c}\,\widehat M_t^{-1/2}\widehat x$ when the unit-radius value is positive. Geometrically, the unit-radius optimum is the residual after projecting the whitened gradient $a$ onto the ellipsoid $\{B^{1/2}z:\|z\|_2\le\rho\}$; the projection is characterized by a one-dimensional KKT equation and is unique when $\widehat\Sigma_t$ (hence $B$) is positive definite. If the projected residual is zero, no feasible direction has a positive lower confidence bound and the optimizer returns the zero update. When $\operatorname{LCB}_{\mathrm{lin}}(\widehat\eta_c)>0$, the recommended revised policy is
+\[
+q_{u,\widehat\eta_c}(1\given H_u)
+=
+\frac{e^{F_u(H_u)^\top\widehat\eta_c}\,p_u(H_u)}{e^{F_u(H_u)^\top\widehat\eta_c}\,p_u(H_u)+\{1-p_u(H_u)\}},
+\qquad u=t,\ldots,T,
+\]
+optionally clipped to preserve exploration.
 
 \begin{proof}[Proof of Theorem~\ref{thm:pessimistic-update}]
-Asymptotic normality of $\widehat\Gamma_t$ and consistency of $\widehat\Sigma_t$ imply $\P\{\Gamma_t\in\mathcal C_{1-\alpha}\}\to1-\alpha$. On the event $\Gamma_t\in\mathcal C_{1-\alpha}$, write
+Asymptotic normality of $\widehat\Gamma_t$ and consistency of $\widehat\Sigma_t$ imply
+$\P\{\Gamma_t\in\mathcal C_{1-\alpha}\}\to1-\alpha$. On the event
+$\Gamma_t\in\mathcal C_{1-\alpha}$, write $r_n^2=\chi^2_{d,1-\alpha}/n$.
+Then
+$(\Gamma_t-\widehat\Gamma_t)^\top\widehat\Sigma_t^{-1}
+(\Gamma_t-\widehat\Gamma_t)\le r_n^2$.
+Let $\Delta=\widehat\Gamma_t-\Gamma_t$. Since the quadratic form is unchanged
+by multiplying the vector by $-1$,
 \[
-r_n^2=\chi^2_{d,1-\alpha}/n.
+\Delta^\top\widehat\Sigma_t^{-1}\Delta\le r_n^2.
 \]
-Then $(\Gamma_t-\widehat\Gamma_t)^\top\widehat\Sigma_t^{-1}(\Gamma_t-\widehat\Gamma_t)\le r_n^2$. By Cauchy's inequality in the $\widehat\Sigma_t$ inner product, for every $\eta$,
+For any fixed $\eta$,
+\[
+\eta^\top(\widehat\Gamma_t-\Gamma_t)
+=
+\eta^\top\Delta
+=
+(\widehat\Sigma_t\eta)^\top\widehat\Sigma_t^{-1}\Delta.
+\]
+Cauchy--Schwarz for the inner product
+$\langle a,b\rangle_{\widehat\Sigma_t^{-1}}=a^\top\widehat\Sigma_t^{-1}b$
+gives
+\[
+\eta^\top\Delta
+\le
+\left\{(\widehat\Sigma_t\eta)^\top\widehat\Sigma_t^{-1}(\widehat\Sigma_t\eta)\right\}^{1/2}
+\left(\Delta^\top\widehat\Sigma_t^{-1}\Delta\right)^{1/2}.
+\]
+The first factor simplifies to $(\eta^\top\widehat\Sigma_t\eta)^{1/2}$
+because $\widehat\Sigma_t$ is symmetric, and the second factor is at most $r_n$
+on the event $\Gamma_t\in\mathcal C_{1-\alpha}$. Hence, for every $\eta$,
 \[
 \eta^\top(\widehat\Gamma_t-\Gamma_t)
 \le
 r_n(\eta^\top\widehat\Sigma_t\eta)^{1/2}.
 \]
-Rearranging gives the simultaneous lower bound $\eta^\top\Gamma_t\ge\operatorname{LCB}_{\mathrm{lin}}(\eta)$. The joint bad-recommendation bound follows because the event
+Rearranging and using \eqref{eq:lcb-lin-closed} gives the simultaneous lower bound $\eta^\top\Gamma_t\ge\operatorname{LCB}_{\mathrm{lin}}(\eta)$. The joint bad-recommendation bound follows because the event
 \[
 \{\operatorname{LCB}_{\mathrm{lin}}(\widehat\eta_c)>0,\ \widehat\eta_c^\top\Gamma_t\le0\}
 \]
-is contained in the complement of $\{\Gamma_t\in\mathcal C_{1-\alpha}\}$.
+is contained in the complement of $\{\Gamma_t\in\mathcal C_{1-\alpha}\}$: on $\Gamma_t\in\mathcal C_{1-\alpha}$, a positive lower confidence bound forces $\widehat\eta_c^\top\Gamma_t\ge\operatorname{LCB}_{\mathrm{lin}}(\widehat\eta_c)>0$.
 \end{proof}
 
 The theorem is a first-order guarantee. To connect it to finite policy-value improvement, impose a local curvature condition: for all $\eta$ in the relevant trust region,
