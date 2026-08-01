@@ -1,0 +1,582 @@
+/*-- scss:defaults --*/
+// =============================================================
+// print-tech — a warm-paper editorial theme for Quarto revealjs
+//
+// Lineage: Appleton (one claim per slide, air, illustration)
+//          Impeccable / print-tech (eyebrows, hairlines, numbered sections)
+//          pi.dev (monospace accents, restraint)
+//
+// UNITS: everything is em, relative to a 40px root on a 1280x720 stage.
+// Never vw/vh — those resolve against the browser viewport, not the slide,
+// which breaks both the PDF export and the static preview.
+// =============================================================
+
+// ---- Palette -------------------------------------------------
+$paper:        #F5F4F2;   // ground
+$paper-sunk:   #EDEBE7;   // recessed panels, code wells
+$ink:          #1A1917;   // primary type
+$ink-soft:     #56534D;   // secondary type, captions
+$ink-faint:    #8C877E;   // eyebrows, slide numbers
+$rule:         #D6D2CA;   // hairlines
+
+$accent:       #B4471F;   // burnt orange — the single saturated voice
+$accent-soft:  #E8D5C9;   // accent tint for fills/highlights
+$accent-2:     #2E5C4D;   // deep green — second series only, never decoration
+
+$body-bg:            $paper;
+$body-color:         $ink;
+$link-color:         $accent;
+$link-color-hover:   darken($accent, 10%);
+$selection-bg:       $accent-soft;
+$selection-color:    $ink;
+
+// ---- Type ----------------------------------------------------
+// Fraunces is a variable serif with an optical-size axis (9-144), so it
+// covers both display and text roles the way Canela Display / Canela Text
+// do on Appleton's site. WONK swaps in the quirkier alternates; we use it
+// at display size only.
+$font-display: "Fraunces", "Canela Display", "Iowan Old Style", Charter, Georgia, serif;
+$font-body:    "Fraunces", "Canela Text", Charter, Georgia, serif;
+$font-ui:      "Inter", "Lato", -apple-system, "Segoe UI", Helvetica, sans-serif;
+$font-mono:    "JetBrains Mono", "IBM Plex Mono", "SF Mono", Consolas, monospace;
+
+$font-family-sans-serif: $font-body;
+$font-family-monospace:  $font-mono;
+
+$presentation-font-size-root: 40px;
+$presentation-line-height: 1.4;
+
+$presentation-heading-font: $font-display;
+$presentation-heading-color: $ink;
+$presentation-heading-line-height: 1.08;
+$presentation-heading-font-weight: 600;
+
+$presentation-h1-font-size: 2.05em;
+$presentation-h2-font-size: 1.52em;
+$presentation-h3-font-size: 1.26em;   // was 1.05 — read as body on a projector
+$presentation-h4-font-size: 0.98em;
+
+$code-block-bg: $paper-sunk;
+$code-block-border-color: $rule;
+$code-color: $ink;
+
+// ---- Variable-font axis presets ------------------------------
+// Fraunces at its defaults is dull. These settings are what give it the
+// flared, high-contrast presence the references have. `opsz` is the optical
+// size axis: 144 for display, 14 for running text. WONK swaps in the
+// quirkier alternates — display only.
+$vf-display:  "opsz" 144, "SOFT" 0,  "WONK" 1;
+$vf-display-plain: "opsz" 144, "SOFT" 0, "WONK" 0;
+$vf-text:     "opsz" 14,  "SOFT" 25, "WONK" 0;
+
+// ---- Rhythm (em, not viewport units) -------------------------
+$pad-x: 2.4em;    //  96px at root — 7.5% of a 1280 stage
+$pad-y: 1.5em;    //  60px
+
+/*-- scss:rules --*/
+
+// =============================================================
+// 1. GROUND
+// =============================================================
+.reveal-viewport { background: $paper; }
+
+.reveal {
+  font-family: $font-body;
+  font-variation-settings: $vf-text;
+  font-weight: 400;
+  letter-spacing: -0.002em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.reveal .slides { text-align: left; }
+
+// Vertical centring is reveal's job (`center: true` in _quarto.yml). The
+// theme only sets the frame. Slides that must anchor to the top get `.top`.
+.reveal .slides > section,
+.reveal .slides > section > section {
+  padding: $pad-y $pad-x;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+// =============================================================
+// 2. TYPE
+// =============================================================
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: $font-display;
+  text-transform: none;          // never uppercase headlines
+  letter-spacing: -0.016em;
+  text-wrap: balance;
+  margin: 0 0 0.45em 0;
+  color: $ink;
+}
+
+.reveal h1 { font-variation-settings: $vf-display; font-weight: 600; }
+.reveal h2 { font-variation-settings: $vf-display; font-weight: 600; max-width: 21ch; }
+.reveal h3 { font-variation-settings: $vf-display-plain; font-weight: 600; max-width: 26ch; }
+
+.reveal h4 {
+  font-family: $font-ui;
+  font-weight: 600;
+  font-variation-settings: normal;
+  letter-spacing: 0.005em;
+  color: $ink-soft;
+}
+
+.reveal p {
+  max-width: 46ch;               // enforced measure — the single biggest win
+  color: $ink-soft;
+  margin: 0 0 0.6em 0;
+}
+
+.reveal strong { font-variation-settings: $vf-text; font-weight: 650; color: $ink; }
+.reveal em { font-style: italic; }
+
+// Emphasis that reads as a pen mark, not a highlighter
+.reveal .mark {
+  background: linear-gradient(to top, $accent-soft 0.42em, transparent 0.42em);
+  padding: 0 0.08em;
+}
+
+.reveal a { text-decoration: none; border-bottom: 1px solid rgba($accent, 0.35); }
+
+// ---- Eyebrow: small letterspaced caps above a headline
+.reveal .eyebrow {
+  font-family: $font-ui;
+  font-size: 0.5em;
+  font-weight: 600;
+  font-variation-settings: normal;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: $ink-faint;
+  margin: 0 0 1.3em 0;
+  max-width: none;
+  display: block;
+}
+.reveal .eyebrow .num { color: $accent; }
+
+// ---- Lede: larger secondary paragraph under a headline
+.reveal .lede {
+  font-size: 0.86em;
+  color: $ink-soft;
+  max-width: 40ch;
+  line-height: 1.48;
+}
+
+// ---- Kicker: small caption for attribution / study detail
+.reveal .kicker {
+  font-family: $font-ui;
+  font-size: 0.48em;
+  font-variation-settings: normal;
+  letter-spacing: 0.035em;
+  color: $ink-faint;
+  max-width: none;
+}
+
+// =============================================================
+// 3. LISTS — restrained. Bullets are a fallback, not a default.
+// =============================================================
+.reveal ul, .reveal ol { max-width: 46ch; margin-left: 0; }
+.reveal ul { list-style: none; padding-left: 0; }
+
+.reveal ul > li {
+  position: relative;
+  padding-left: 1.05em;
+  margin-bottom: 0.45em;
+  color: $ink-soft;
+}
+.reveal ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 0.42em;
+  height: 1px;
+  background: $accent;
+}
+
+.reveal ol { padding-left: 1.3em; }
+.reveal ol > li { margin-bottom: 0.45em; color: $ink-soft; }
+.reveal ol > li::marker {
+  font-family: $font-ui;
+  font-size: 0.7em;
+  color: $ink-faint;
+}
+
+// =============================================================
+// 4. SLIDE PATTERNS
+// =============================================================
+
+// ---- .top — opt out of vertical centring, anchor to the top edge
+.reveal section.top { position: absolute !important; top: 0 !important; }
+
+// ---- 4a. .statement — one sentence, nothing else. The workhorse.
+.reveal section.statement h2 {
+  font-size: 1.86em;
+  max-width: 19ch;
+  line-height: 1.1;
+  margin-bottom: 0;
+}
+.reveal section.statement .lede { font-size: 0.82em; margin-top: 0.95em; }
+.reveal section.statement .kicker { margin-top: 1.5em; }
+
+// ---- 4b. .divider — numbered section break, short accent rule
+.reveal section.divider::before {
+  content: "";
+  display: block;
+  height: 3px;
+  background: $accent;
+  width: 5.5em;
+  margin-bottom: 0.7em;
+}
+.reveal section.divider h2 {
+  font-size: 2.0em;
+  max-width: 17ch;
+  margin-bottom: 0.22em;
+}
+.reveal section.divider .eyebrow { margin-bottom: 0.5em; }
+.reveal section.divider .lede { margin-top: 0.55em; }
+
+// ---- 4c. .title-slide
+.reveal .title-slide h1 {
+  font-size: 2.0em;
+  max-width: 18ch;
+  line-height: 1.05;
+  letter-spacing: -0.022em;
+}
+.reveal .title-slide .subtitle {
+  font-family: $font-body;
+  font-variation-settings: $vf-text;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 0.8em;
+  color: $ink-soft;
+  max-width: 34ch;
+  margin-top: 0.35em;
+}
+.reveal .title-slide .author,
+.reveal .title-slide .quarto-title-authors,
+.reveal .title-slide .date {
+  font-family: $font-ui;
+  font-size: 0.5em;
+  font-variation-settings: normal;
+  letter-spacing: 0.03em;
+  color: $ink-faint;
+  text-align: left;
+}
+.reveal .title-slide .quarto-title-authors { margin-top: 2.0em; }
+
+// ---- 4d. .cols — column grids with hairline gutters
+.reveal .cols {
+  display: grid;
+  gap: 2.2em;
+  align-items: start;
+  width: 100%;
+}
+.reveal .cols.two   { grid-template-columns: 1fr 1fr; }
+.reveal .cols.three { grid-template-columns: repeat(3, 1fr); }
+.reveal .cols.wide-left  { grid-template-columns: 1.55fr 1fr; }
+.reveal .cols.wide-right { grid-template-columns: 1fr 1.55fr; }
+.reveal .cols > * > p:first-child,
+.reveal .cols > * > h4:first-child { margin-top: 0; }
+.reveal .cols p, .reveal .cols ul { max-width: 34ch; font-size: 0.78em; }
+.reveal .cols h4 { font-size: 0.86em; margin-bottom: 0.5em; }
+.reveal .cols .t {
+  display: block;
+  font-family: $font-ui;
+  font-weight: 600;
+  font-variation-settings: normal;
+  font-size: 1.12em;
+  letter-spacing: 0.005em;
+  color: $ink-soft;
+  margin-bottom: 0.55em;
+}
+
+.reveal .cols.ruled > * + * {
+  border-left: 1px solid $rule;
+  padding-left: 2.2em;
+}
+
+// ---- 4e. .steps — numbered phase cards (01 · 02 · 03 · 04)
+.reveal .steps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0;
+  width: 100%;
+  border-top: 1px solid $rule;
+}
+.reveal .steps > .step {
+  padding: 1.0em 1.2em 0 0;
+  border-right: 1px solid $rule;
+}
+.reveal .steps > .step:last-child { border-right: 0; padding-right: 0; }
+// Card parts are spans inside paragraphs, not headings. A `####` heading
+// inside a div makes Pandoc emit a <section>, which turns the card into a
+// vertical sub-slide instead of a column. Never use headings inside a card.
+.reveal .steps .step p {
+  margin: 0 0 0.55em 0;
+  max-width: none;
+  font-size: 0.6em;
+  line-height: 1.42;
+  color: $ink-soft;
+}
+.reveal .steps .step p:first-child { margin-bottom: 1.15em; }
+.reveal .steps .step p:last-child { margin-bottom: 0; }
+
+.reveal .steps .step .n {
+  display: block;
+  font-family: $font-ui;
+  font-size: 0.8em;
+  font-weight: 600;
+  font-variation-settings: normal;
+  letter-spacing: 0.12em;
+  color: $accent;
+}
+.reveal .steps .step .t {
+  display: block;
+  font-family: $font-display;
+  font-variation-settings: $vf-display-plain;
+  font-weight: 600;
+  font-size: 1.34em;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: $ink;
+}
+
+// ---- 4f. .note — recessed aside, for assumptions/caveats
+.reveal .note {
+  background: $paper-sunk;
+  border-left: 2px solid $accent;
+  padding: 0.8em 1.0em;
+  font-size: 0.72em;
+  color: $ink-soft;
+  max-width: 48ch;
+}
+.reveal .note p { font-size: 1em; max-width: none; margin-bottom: 0; }
+.reveal .note .label {
+  display: block;
+  font-family: $font-ui;
+  font-size: 0.68em;
+  font-weight: 600;
+  font-variation-settings: normal;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: $ink-faint;
+  margin-bottom: 0.35em;
+}
+
+// ---- 4g. .theorem / .defn — formal blocks that stay editorial
+.reveal .theorem, .reveal .defn {
+  border-top: 1px solid $ink;
+  padding-top: 0.65em;
+  max-width: 50ch;
+}
+.reveal .theorem > .label, .reveal .defn > .label {
+  font-family: $font-ui;
+  font-size: 0.48em;
+  font-weight: 600;
+  font-variation-settings: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $accent;
+  display: block;
+  margin-bottom: 0.65em;
+}
+.reveal .theorem p, .reveal .defn p {
+  font-size: 0.78em;
+  color: $ink;
+  max-width: none;
+  line-height: 1.46;
+}
+.reveal .defn > .label { color: $ink-faint; }
+
+// =============================================================
+// 5. MATH — the reason this deck isn't PowerPoint
+// =============================================================
+.reveal .katex { color: $ink; }
+
+.reveal .katex-display {
+  margin: 0.7em 0;
+  text-align: left;
+  font-size: 0.94em;
+}
+.reveal .katex-display > .katex { text-align: left; }
+.reveal p .katex { font-size: 0.98em; }
+
+// .mathframe — a hero equation between hairlines
+.reveal .mathframe {
+  border-top: 1px solid $rule;
+  border-bottom: 1px solid $rule;
+  padding: 0.95em 0;
+  margin: 0.5em 0 0.9em;
+}
+.reveal .mathframe .katex-display { margin: 0; font-size: 1.06em; }
+.reveal .mathframe > .gloss {
+  font-family: $font-ui;
+  font-size: 0.46em;
+  font-variation-settings: normal;
+  letter-spacing: 0.015em;
+  line-height: 1.5;
+  color: $ink-faint;
+  margin: 0.95em 0 0;
+  max-width: 74ch;
+}
+
+// Colour classes, for markup that isn't math
+.reveal .t-accent { color: $accent; }
+.reveal .t-second { color: $accent-2; }
+.reveal .t-faint  { color: $ink-faint; }
+
+// Legend pairing equation colours to plain-English names
+.reveal .mathkey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em 2.0em;
+  font-family: $font-ui;
+  font-size: 0.46em;
+  font-variation-settings: normal;
+  letter-spacing: 0.025em;
+  color: $ink-faint;
+  margin: 0 0 1.5em 0;
+}
+.reveal .mathkey > span::before {
+  content: "";
+  display: inline-block;
+  width: 0.8em;
+  height: 2px;
+  margin-right: 0.5em;
+  vertical-align: 0.25em;
+  background: currentColor;
+}
+.reveal .mathkey .k-accent { color: $accent; }
+.reveal .mathkey .k-second { color: $accent-2; }
+
+// =============================================================
+// 6. FIGURES
+// =============================================================
+.reveal figure { margin: 0; }
+.reveal img, .reveal svg.figure { max-height: 15em; width: auto; }
+
+.reveal figcaption,
+.reveal .figure-caption {
+  font-family: $font-ui;
+  font-size: 0.46em;
+  font-variation-settings: normal;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  color: $ink-faint;
+  margin-top: 0.7em;
+  text-align: left;
+  max-width: 74ch;
+}
+
+// Hand-drawn schematics: no frame, let the sketch sit on the paper
+.reveal .sketch { width: 100%; }
+.reveal .sketch img, .reveal .sketch svg {
+  background: transparent;
+  width: 100%;
+  height: auto;
+  max-height: 11.5em;
+}
+
+// Matplotlib panels: hairline frame so they read as plates, not screenshots
+.reveal .plate img {
+  border: 1px solid $rule;
+  background: #fff;
+  padding: 0.4em;
+  max-height: 12em;
+}
+
+// =============================================================
+// 7. TABLES
+// =============================================================
+.reveal table {
+  font-family: $font-ui;
+  font-size: 0.56em;
+  font-variation-settings: normal;
+  border-collapse: collapse;
+  width: auto;
+}
+.reveal table th {
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.82em;
+  color: $ink-faint;
+  border-bottom: 1px solid $ink;
+  padding: 0.5em 1.2em 0.5em 0;
+  text-align: left;
+}
+.reveal table td {
+  border-bottom: 1px solid $rule;
+  padding: 0.5em 1.2em 0.5em 0;
+  color: $ink;
+  font-variant-numeric: tabular-nums;
+}
+.reveal table tr:last-child td { border-bottom: 1px solid $ink; }
+
+// =============================================================
+// 8. CODE
+// =============================================================
+.reveal pre {
+  box-shadow: none;
+  width: 100%;
+  font-size: 0.5em;
+  background: $paper-sunk;
+  border: 1px solid $rule;
+}
+.reveal pre code {
+  padding: 1em 1.2em;
+  font-family: $font-mono;
+  font-variation-settings: normal;
+  line-height: 1.55;
+  max-height: 13em;
+}
+.reveal code {
+  font-family: $font-mono;
+  font-size: 0.9em;
+  font-variation-settings: normal;
+}
+.reveal p code, .reveal li code {
+  background: $paper-sunk;
+  padding: 0.08em 0.3em;
+  border-radius: 2px;
+}
+
+// =============================================================
+// 9. CHROME — slide numbers, progress, footer. Nearly invisible.
+// =============================================================
+.reveal .slide-number {
+  font-family: $font-ui;
+  font-size: 0.42rem;
+  letter-spacing: 0.1em;
+  color: $ink-faint;
+  background: transparent;
+  right: 1.2em;
+  bottom: 0.8em;
+}
+.reveal .progress { color: $accent; height: 2px; }
+.reveal .controls { color: $ink-faint; }
+
+.reveal .footer {
+  font-family: $font-ui;
+  font-size: 0.42rem !important;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: $ink-faint;
+  left: 1.2em;
+  bottom: 0.8em;
+  text-align: left;
+}
+
+.reveal .slides section.quarto-title-block { text-align: left; }
+
+// =============================================================
+// 10. PRINT / PDF EXPORT
+// =============================================================
+@media print {
+  .reveal .slide-number, .reveal .footer { color: $ink-faint; }
+  .reveal section { background: $paper !important; }
+}

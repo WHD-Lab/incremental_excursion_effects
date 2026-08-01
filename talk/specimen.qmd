@@ -1,0 +1,330 @@
+---
+title: "Future-Path Incremental Excursion Effects"
+subtitle: "What happens when you nudge the whole rest of the treatment path?"
+author: "Walter Dempsey · Department of Biostatistics, University of Michigan"
+date: last-modified
+date-format: "MMMM YYYY"
+format:
+  revealjs:
+    theme: [default, theme/print-tech.scss]
+    footer: "Future-path incremental excursion effects"
+
+# =====================================================================
+#   SPECIMEN DECK — not a talk. Every slide here exists to show one
+#   layout pattern in the print-tech system. Content is drawn from the
+#   real paper so the typography is being tested against real material
+#   (long variable names, display math, a 40-decision horizon) rather
+#   than lorem ipsum.
+#
+#   Read the class name in each heading; that is the pattern's name.
+# =====================================================================
+---
+## {#opening .statement}
+
+::: {.eyebrow}
+[00]{.num} · where this came from
+:::
+
+## Most of what I do is build estimands for trials that never sit still. {.statement}
+
+::: {.lede}
+Mobile health studies randomize people hundreds of times. The methods we
+inherited were built for trials that randomize them twice.
+:::
+
+
+## For the last two years I have been asking one question in four different ways. {.statement}
+
+::: {.lede}
+This talk is the fourth way, and I think it is the right one.
+:::
+
+
+<!-- ---------------------------------------------------------------
+  PATTERN: .statement — one sentence, nothing else.
+  This is the workhorse. Roughly half of a good 40-minute deck should
+  be these. The headline IS a sentence you will say out loud.
+---------------------------------------------------------------- -->
+
+## A prompt to skip the salt might do nothing today and everything by March. {.statement}
+
+::: {.kicker}
+LowSalt4Life 2 · 180 days · ~540 decision points per participant
+:::
+
+
+## But our estimands stop at tomorrow. {.statement}
+
+::: {.lede}
+The causal excursion effect asks what one nudge does to the next outcome. It is
+the right question, asked over the wrong horizon.
+:::
+
+
+<!-- ---------------------------------------------------------------
+  PATTERN: .sketch figure — hand-drawn schematic on bare paper.
+  Use for anything conceptual. The imperfect line is doing work: it
+  tells the room "this is a diagram of an idea, not a measurement."
+---------------------------------------------------------------- -->
+
+## So here is the object I actually want.
+
+::: {.sketch}
+![](figures/mrt-timeline.svg){width="100%" fig-alt="A participant timeline with eight decision points. Points before time t are hollow; time t and everything after is filled in accent colour, with a bracket labelled 'log-odds tilt applied to every remaining randomization' spanning them. An arrow leads to a box labelled Y, the downstream utility."}
+:::
+
+::: {.figure-caption}
+Fix a decision time. Leave the past exactly as observed. Tilt the odds of every
+randomization from there to the end, and ask what that does to the distal outcome.
+:::
+
+
+<!-- ---------------------------------------------------------------
+  PATTERN: .divider — numbered section break.
+  Three or four of these in a 40-minute talk, no more. They are the
+  chapter headings the audience uses to re-enter if they drift.
+---------------------------------------------------------------- -->
+
+## Identification {.divider}
+
+::: {.eyebrow}
+[01]{.num} · the technical half starts here
+:::
+
+::: {.lede}
+Three representations of the same derivative. Only one of them is estimable.
+:::
+
+
+<!-- ---------------------------------------------------------------
+  PATTERN: .mathframe — a single hero equation between hairlines,
+  with terms coloured and a legend beneath. If a slide has math on
+  it, it should usually have only this.
+---------------------------------------------------------------- -->
+
+## The estimand is a derivative, not a contrast.
+
+::: {.mathframe}
+$$
+\psi_t(\delta) \;=\; \left.\frac{\partial}{\partial \epsilon}\,
+\mathbb{E}\!\left[\, Y \;\middle|\; H_t \,\right]_{\pi_\epsilon}
+\right|_{\epsilon = 0}
+$$
+
+::: {.gloss}
+The local derivative of expected downstream utility under an infinitesimal
+log-odds tilt of future treatment probabilities from time $t$ onward.
+:::
+:::
+
+::: {.lede}
+Because it is local to the observed randomization, positivity is free. We never
+ask the data about a path it was never going to take.
+:::
+
+
+## Two ways to write it. One of them survives a long horizon.
+
+::: {.mathframe}
+$$
+\psi_t(\delta) \;=\; \mathbb{E}\!\left[\, Y \cdot
+\textcolor{#B4471F}{\sum_{s \ge t} \delta_s \bigl(A_s - \pi_s(H_s)\bigr)}
+\;\middle|\; H_t \right]
+\quad\text{not}\quad
+\mathbb{E}\!\left[\, Y \cdot \textcolor{#2E5C4D}{\textstyle\prod_{s \ge t} w_s} \,\middle|\, H_t \right]
+$$
+:::
+
+::: {.mathkey}
+[a sum of centered treatment scores]{.k-accent}
+[a product of future weights]{.k-second}
+:::
+
+::: {.lede}
+The likelihood-ratio form carries a product over every remaining randomization.
+Differentiating at $\epsilon = 0$ collapses that product into a sum. That single
+step is the whole technical contribution.
+:::
+
+
+<!-- ---------------------------------------------------------------
+  PATTERN: .theorem / .defn — formal statement, rule above, small
+  caps label. Keeps rigour without importing Beamer's grey boxes.
+---------------------------------------------------------------- -->
+
+## What the collapse buys you.
+
+::: {.theorem}
+[Proposition 1 · score representation]{.label}
+
+Under sequential randomization and bounded utility, the future-path incremental
+excursion effect admits the representation above, with variance growing
+**linearly** rather than **geometrically** in the number of remaining decision
+points.
+:::
+
+::: {.note}
+[assumption]{.label}
+Randomization probabilities are known and bounded away from $0$ and $1$ — which,
+in a micro-randomized trial, they are by design. This is the assumption the
+observational literature has to earn and we get for free.
+:::
+
+
+<!-- ---------------------------------------------------------------
+  PATTERN: .cols.two.ruled — comparison with a hairline gutter.
+  Use when the point IS the contrast. Never for "here are two things".
+---------------------------------------------------------------- -->
+
+## The difference, drawn.
+
+::: {.sketch}
+![](figures/tilt-vs-regime.svg){width="100%" fig-alt="Two panels. Left: a deterministic regime pins every future treatment probability to one, drawn as tall spikes. Right: an incremental tilt nudges each probability slightly above baseline, drawn as short accent caps on grey stems."}
+:::
+
+
+## Two framings, two failure modes.
+
+:::: {.cols .two .ruled}
+
+::: {.c}
+[Deterministic regime]{.t}
+
+Compare "always treat" to "never treat" over the remaining horizon.
+
+Interpretable. Familiar. Requires positivity at every path, which no
+180-day trial has.
+:::
+
+::: {.c}
+[Incremental tilt]{.t}
+
+Perturb the odds and read the derivative.
+
+Anchored to the policy the trial actually ran. Costs you a limit
+interpretation instead of a regime interpretation.
+:::
+
+::::
+
+
+<!-- ---------------------------------------------------------------
+  PATTERN: .plate — a matplotlib figure inside a hairline frame.
+  The frame is what makes it read as a plate set in the same book,
+  rather than a screenshot dropped on the slide.
+---------------------------------------------------------------- -->
+
+## And this is why it matters at 180 days.
+
+::: {.plate}
+![](figures/horizon-curse.png){width="82%" fig-alt="Log-scale plot. Variance of the product of future weights rises to ten-to-the-sixteenth by forty decisions; variance of the sum of centered scores stays below one hundred."}
+:::
+
+::: {.figure-caption}
+Illustrative, $p = 0.4$. At the horizons LowSalt4Life actually runs, the product
+form is not merely inefficient — it is arithmetic that no sample size repairs.
+:::
+
+
+<!-- ---------------------------------------------------------------
+  PATTERN: .steps — numbered phase cards. Borrowed from the roadmap
+  pattern. Perfect for an estimation pipeline, a study timeline, or
+  a proof strategy. Four cards maximum; five will not fit.
+---------------------------------------------------------------- -->
+
+## Estimation, in four passes.
+
+:::: {.steps}
+
+::: {.step}
+[01]{.n}
+
+[Fit the tail]{.t}
+
+Backward continuation values $V_s$, one regression per decision time, on the
+first fold.
+:::
+
+::: {.step}
+[02]{.n}
+
+[Build the pseudo-outcome]{.t}
+
+Combine the centered score with the fitted tail to form the augmented signal.
+:::
+
+::: {.step}
+[03]{.n}
+
+[Cross-fit]{.t}
+
+Swap folds. Average. This is what keeps the nuisance error out of the
+influence function.
+:::
+
+::: {.step}
+[04]{.n}
+
+[Project]{.t}
+
+Regress the pseudo-outcome on decision-time summaries to read off moderation.
+:::
+
+::::
+
+
+<!-- ---------------------------------------------------------------
+  PATTERN: table — ruled top and bottom, uppercase heads, tabular
+  numerals. Six rows is the ceiling. Anything more is a handout.
+---------------------------------------------------------------- -->
+
+## What the simulation says.
+
+| Estimator | Horizon 10 | Horizon 25 | Horizon 40 |
+|:---|---:|---:|---:|
+| Direct score | 1.00 | 1.00 | 1.00 |
+| Augmented, non-recursive | 0.71 | 0.68 | 0.66 |
+| **Recursive tail regression** | **0.44** | **0.39** | **0.37** |
+| Product-weight IPW | 3.9 | 61 | 2 400 |
+
+::: {.figure-caption}
+Relative MSE, 2 000 replicates, $n = 300$. Lower is better; direct score
+normalised to 1.
+:::
+
+
+<!-- ---------------------------------------------------------------
+  PATTERN: code — only when the API is the point. Twelve lines max.
+---------------------------------------------------------------- -->
+
+## And it is four lines to use.
+
+```python
+from incremental import FuturePathEffect
+
+fx = FuturePathEffect(tilt="constant", utility="cumulative_engagement")
+psi = fx.fit(trial, start=t).crossfit(folds=5)
+psi.summary()          # estimate, cross-fitted SE, KL-calibrated bound
+```
+
+
+<!-- ---------------------------------------------------------------
+  PATTERN: the close. A .statement that lands the "therefore".
+---------------------------------------------------------------- -->
+
+## Therefore: you can ask a six-month question of a six-month trial without pretending the world is Markov. {.statement}
+
+::: {.lede}
+That is the whole talk.
+:::
+
+
+## {#thanks .statement}
+
+::: {.eyebrow}
+[thank you]{.num}
+:::
+
+::: {.kicker}
+wdem@umich.edu · paper and code at github.com/wdempsey/Incremental_Excursion_Effects
+:::

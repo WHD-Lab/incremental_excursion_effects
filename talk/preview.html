@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>print-tech · specimen board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<style>
+.reveal-viewport { background: #F5F4F2; }
+.reveal {
+  font-family: "Fraunces", "Canela Text", Charter, Georgia, serif;
+  font-variation-settings: "opsz" 14,  "SOFT" 25, "WONK" 0;
+  font-weight: 400;
+  letter-spacing: -0.002em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.reveal .slides { text-align: left; }
+.reveal .slides > section,
+.reveal .slides > section > section {
+  padding: 1.5em 2.4em;
+  text-align: left;
+  box-sizing: border-box;
+}
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: "Fraunces", "Canela Display", "Iowan Old Style", Charter, Georgia, serif;
+  text-transform: none;
+  letter-spacing: -0.016em;
+  text-wrap: balance;
+  margin: 0 0 0.45em 0;
+  color: #1A1917;
+}
+.reveal h1 { font-variation-settings: "opsz" 144, "SOFT" 0,  "WONK" 1; font-weight: 600; }
+.reveal h2 { font-variation-settings: "opsz" 144, "SOFT" 0,  "WONK" 1; font-weight: 600; max-width: 21ch; }
+.reveal h3 { font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0; font-weight: 600; max-width: 26ch; }
+.reveal h4 {
+  font-family: "Inter", "Lato", -apple-system, "Segoe UI", Helvetica, sans-serif;
+  font-weight: 600;
+  font-variation-settings: normal;
+  letter-spacing: 0.005em;
+  color: #56534D;
+}
+.reveal p {
+  max-width: 46ch;
+  color: #56534D;
+  margin: 0 0 0.6em 0;
+}
+.reveal strong { font-variation-settings: "opsz" 14,  "SOFT" 25, "WONK" 0; font-weight: 650; color: #1A1917; }
+.reveal em { font-style: italic; }
+.reveal .mark {
+  background: linear-gradient(to top, #E8D5C9 0.42em, transparent 0.42em);
+  padding: 0 0.08em;
+}
+.reveal a { text-decoration: none; border-bottom: 1px solid rgba(180, 71, 31, 0.35); }
+.reveal .eyebrow {
+  font-family: "Inter", "Lato", -apple-system, "Segoe UI", Helvetica, sans-serif;
+  font-size: 0.5em;
+  font-weight: 600;
+  font-variation-settings: normal;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #8C877E;
+  margin: 0 0 1.3em 0;
+  max-width: none;
+  display: block;
+}
+.reveal .eyebrow .num { color: #B4471F; }
+.reveal .lede {
+  font-size: 0.86em;
+  color: #56534D;
+  max-width: 40ch;
+  line-height: 1.48;
+}
+.reveal .kicker {
+  font-family: "Inter", "Lato", -apple-system, "Segoe UI", Helvetica, sans-serif;
+  font-size: 0.48em;
+  font-variation-settings: normal;
+  letter-spacing: 0.035em;
+  color: #8C877E;
+  max-width: none;
+}
+.reveal ul, .reveal ol { max-width: 46ch; margin-left: 0; }
+.reveal ul { list-style: none; padding-left: 0; }
+.reveal ul > li {
+  position: relative;
+  padding-left: 1.05em;
+  margin-bottom: 0.45em;
+  color: #56534D;
+}
+.reveal ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 0.42em;
+  height: 1px;
+  background: #B4471F;
+}
+.reveal ol { padding-left: 1.3em; }
+.reveal ol > li { margin-bottom: 0.45em; color: #56534D; }
+.reveal ol > li::marker {
+  font-family: "Inter", "Lato", -apple-system, "Segoe UI", Helvetica, sans-serif;
+  font-size: 0.7em;
+  color: #8C877E;
+}
+.reveal section.top { position: absolute !important; top: 0 !important; }
+.reveal section.statement h2 {
+  font-size: 1.86em;
+  max-width: 19ch;
+  line-height: 1.1;
+  margin-bottom: 0;
+}
+.reveal section.statement .lede { font-size: 0.82em; margin-top: 0.95em; }
+.reveal section.statement .kicker { margin-top: 1.5em; }
+.reveal section.divider::before {
+  content: "";
+  display: block;
+  height: 3px;
+  background: #B4471F;
+  width: 5.5em;
+  margin-bottom: 0.7em;
+}
+.reveal section.divider h2 {
+  font-size: 2.0em;
+  max-width: 17ch;
+  margin-bottom: 0.22em;
+}
+.reveal section.divider .eyebrow { margin-bottom: 0.5em; }
+.reveal section.divider .lede { margin-top: 0.55em; }
+.reveal .title-slide h1 {
+  font-size: 2.0em;
+  max-width: 18ch;
+  line-height: 1.05;
+  letter-spacing: -0.022em;
+}
+.reveal .title-slide .subtitle {
+  font-family: "Fraunces", "Canela Text", Charter, Georgia, serif;
+  font-variation-settings: "opsz" 14,  "SOFT" 25, "WONK" 0;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 0.8em;
+  color: #56534D;
+  max-width: 34ch;
+  margin-top: 0.35em;
+}
+.reveal .title-slide .author,
+.reveal .title-slide .quarto-title-authors,
+.reveal .title-slide .date {
+  font-family: "Inter", "Lato", -apple-system, "Segoe UI", Helvetica, sans-serif;
+  font-size: 0.5em;
+  font-variation-settings: normal;
+  letter-spacing: 0.03em;
+  color: #8C877E;
+  text-align: left;
+}
+.reveal .title-slide .quarto-title-authors { margin-top: 2.0em; }
+.reveal .cols {
+  display: grid;
+  gap: 2.2em;
+  align-items: start;
+  width: 100%;
+}
+.reveal .cols.two   { grid-template-columns: 1fr 1fr; }
+.reveal .cols.three { grid-template-columns: repeat(3, 1fr); }
+.reveal .cols.wide-left  { grid-template-columns: 1.55fr 1fr; }
+.reveal .cols.wide-right { grid-template-columns: 1fr 1.55fr; }
+.reveal .cols > * > p:first-child,
+.reveal .cols > * > h4:first-child { margin-top: 0; }
+.reveal .cols p, .reveal .cols ul { max-width: 34ch; font-size: 0.78em; }
+.reveal .cols h4 { font-size: 0.86em; margin-bottom: 0.5em; }
+.reveal .cols .t {
+  display: block;
+  font-family: "Inter", "Lato", -apple-system, "Segoe UI", Helvetica, sans-serif;
+  font-weight: 600;
+  font-variation-settings: normal;
+  font-size: 1.12em;
+  letter-spacing: 0.005em;
+  color: #56534D;
+  margin-bottom: 0.55em;
+}
+.reveal .cols.ruled > * + * {
+  border-left: 1px solid #D6D2CA;
+  padding-left: 2.2em;
+}
+.reveal .steps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0;
+  width: 100%;
+  border-top: 1px solid #D6D2CA;
+}
+.reveal .steps > .step {
+  padding: 1.0em 1.2em 0 0;
+  border-right: 1px solid #D6D2CA;
+}
+.reveal .steps > .step:last-child { border-right: 0; padding-right: 0; }
+.reveal .steps .step p {
+  margin: 0 0 0.55em 0;
+  max-width: none;
+  font-size: 0.6em;
+  line-height: 1.42;
+  color: #56534D;
+}
+.reveal .steps .step p:first-child { margin-bottom: 1.15em; }
+.reveal .steps .step p:last-child { margin-bottom: 0; }
+.reveal .steps .step .n {
+  display: block;
+  font-family: "Inter", "Lato", -apple-system, "Segoe UI", Helvetica, sans-serif;
+  font-size: 0.8em;
+  font-weight: 600;
+  font-variation-settings: normal;
+  letter-spacing: 0.12em;
+  color: #B4471F;
+}
+.reveal .steps .step .t {
+  display: block;
+  font-family: "Fraunces", "Canela Display", "Iowan Old Style", Charter, Georgia, serif;
+  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
+  font-weight: 600;
+  font-size: 1.34em;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: #1A1917;
+}
+.reveal .note {
+  background: #EDEBE7;
+  border-left: 2px solid #B4471F;
+  padding: 0.8em 1.0em;
+  font-size: 0.72em;
+  color: #56534D;
+  max-width: 48ch;
+}
+.reveal .note p { font-size: 1em; max-width: none; margin-bottom: 0; }
+.reveal .note .label {
+  display: block;
+  font-family: "Inter", "Lato", -apple-system, "Segoe UI", Helvetica, sans-serif;
+  font-size: 0.68em;
+  font-weight: 600;
+  font-variation-settings: normal;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #8C877E;
+  margin-bottom: 0.35em;
+}
+.reveal .theorem, .reveal .defn {
+  border-top: 1px solid #1A1917;
+  padding-top: 0.65em;
+  max-width: 50ch;
+}
+.reveal .theorem > .label, .reveal .defn > .label {
+  font-family: "Inter", "Lato", -apple-system, "Segoe UI", Helvetica, sans-serif;
+  font-size: 0.48em;
+  font-weight: 600;
+  font-variation-settings: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #B4471F;
+  display: block;
+  margin-bottom: 0.65em;
+}
+.reveal .theorem p, .reveal .defn p {
+  font-size: 0.78em;
+  color: #1A1917;
+  max-width: none;
+  line-height: 1.46;
+}
+.reveal .defn > .label { color: #8C877E; }
+.reveal .katex { color: #1A1917; }
+.reveal .katex-display {
+  margin: 0.7em 0;
+  text-align: left;
+  font-size: 0.94em;
+}
+.reveal .katex-display > .katex { text-align: left; }
+.reveal p .katex { font-size: 0.98em; }
+.reveal .mathframe {
+  border-top: 1px solid #D6D2CA;
+  border-bottom: 1px solid #D6D2CA;
+  padding: 0.95em 0;
+  margin: 0.5em 0 0.9em;
+}
+.reveal .mathframe .katex-display { margin: 0; font-size: 1.06em; }
+.reveal .mathframe > .gloss {
+  font-family: "Inter", "Lato", -apple-system, "Segoe UI", Helvetica, sans-serif;
+  font-size: 0.46em;
+  font-variation-settings: normal;
+  letter-spacing: 0.015em;
+  line-height: 1.5;
+  color: #8C877E;
+  margin: 0.95em 0 0;
+  max-width: 74ch;
+}
+.reveal .t-accent { color: #B4471F; }
+.reveal .t-second { color: #2E5C4D; }
+.reveal .t-faint  { color: #8C877E; }
+.reveal .mathkey {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em 2.0em;
+  font-family: "Inter", "Lato", -apple-system, "Segoe UI", Helvetica, sans-serif;
+  font-size: 0.46em;
+  font-variation-settings: normal;
+  letter-spacing: 0.025em;
+  color: #8C877E;
+  margin: 0 0 1.5em 0;
+}
+.reveal .mathkey > span::before {
+  content: "";
+  display: inline-block;
+  width: 0.8em;
+  height: 2px;
+  margin-right: 0.5em;
+  vertical-align: 0.25em;
+  background: currentColor;
+}
+.reveal .mathkey .k-accent { color: #B4471F; }
+.reveal .mathkey .k-second { color: #2E5C4D; }
+.reveal figure { margin: 0; }
+.reveal img, .reveal svg.figure { max-height: 15em; width: auto; }
+.reveal figcaption,
+.reveal .figure-caption {
+  font-family: "Inter", "Lato", -apple-system, "Segoe UI", Helvetica, sans-serif;
+  font-size: 0.46em;
+  font-variation-settings: normal;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  color: #8C877E;
+  margin-top: 0.7em;
+  text-align: left;
+  max-width: 74ch;
+}
+.reveal .sketch { width: 100%; }
+.reveal .sketch img, .reveal .sketch svg {
+  background: transparent;
+  width: 100%;
+  height: auto;
+  max-height: 11.5em;
+}
+.reveal .plate img {
+  border: 1px solid #D6D2CA;
+  background: #fff;
+  padding: 0.4em;
+  max-height: 12em;
+}
+.reveal table {
+  font-family: "Inter", "Lato", -apple-system, "Segoe UI", Helvetica, sans-serif;
+  font-size: 0.56em;
+  font-variation-settings: normal;
+  border-collapse: collapse;
+  width: auto;
+}
+.reveal table th {
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.82em;
+  color: #8C877E;
+  border-bottom: 1px solid #1A1917;
+  padding: 0.5em 1.2em 0.5em 0;
+  text-align: left;
+}
+.reveal table td {
+  border-bottom: 1px solid #D6D2CA;
+  padding: 0.5em 1.2em 0.5em 0;
+  color: #1A1917;
+  font-variant-numeric: tabular-nums;
+}
+.reveal table tr:last-child td { border-bottom: 1px solid #1A1917; }
+.reveal pre {
+  box-shadow: none;
+  width: 100%;
+  font-size: 0.5em;
+  background: #EDEBE7;
+  border: 1px solid #D6D2CA;
+}
+.reveal pre code {
+  padding: 1em 1.2em;
+  font-family: "JetBrains Mono", "IBM Plex Mono", "SF Mono", Consolas, monospace;
+  font-variation-settings: normal;
+  line-height: 1.55;
+  max-height: 13em;
+}
+.reveal code {
+  font-family: "JetBrains Mono", "IBM Plex Mono", "SF Mono", Consolas, monospace;
+  font-size: 0.9em;
+  font-variation-settings: normal;
+}
+.reveal p code, .reveal li code {
+  background: #EDEBE7;
+  padding: 0.08em 0.3em;
+  border-radius: 2px;
+}
+.reveal .slide-number {
+  font-family: "Inter", "Lato", -apple-system, "Segoe UI", Helvetica, sans-serif;
+  font-size: 0.42rem;
+  letter-spacing: 0.1em;
+  color: #8C877E;
+  background: transparent;
+  right: 1.2em;
+  bottom: 0.8em;
+}
+.reveal .progress { color: #B4471F; height: 2px; }
+.reveal .controls { color: #8C877E; }
+.reveal .footer {
+  font-family: "Inter", "Lato", -apple-system, "Segoe UI", Helvetica, sans-serif;
+  font-size: 0.42rem !important;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #8C877E;
+  left: 1.2em;
+  bottom: 0.8em;
+  text-align: left;
+}
+.reveal .slides section.quarto-title-block { text-align: left; }
+@media print {
+  .reveal .slide-number, .reveal .footer { color: #8C877E; }
+  .reveal section { background: #F5F4F2 !important; }
+}
+
+/* ---- contact-sheet chrome (not part of the deck theme) ---- */
+html, body { margin:0; padding:0; background:#E4E1DB; }
+body { font-family: Inter, system-ui, sans-serif; }
+.board { padding: 40px 40px 80px; max-width: 1400px; margin: 0 auto; }
+.board > header { margin: 24px 0 40px; }
+.board > header h1 {
+  font-family: Fraunces, Georgia, serif; font-size: 34px; font-weight: 600;
+  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 1;
+  color:#1A1917; margin:0 0 8px; letter-spacing:-0.02em; }
+.board > header p { color:#56534D; font-size:14px; max-width:62ch; margin:0; }
+.spec { margin-bottom: 46px; }
+.spec > .cap {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color:#8C877E; margin-bottom: 10px;
+  display:flex; gap:10px; align-items:baseline; }
+.spec > .cap b { color:#B4471F; font-weight:600; }
+
+/* The frame emulates reveal's stage. reveal.js renders a 1280x720 box with a
+   40px root font and then scales the whole thing; without that root, every
+   em in the theme resolves against the browser's 16px default and the deck
+   renders at 40% size with a huge void under each headline. */
+.frame {
+  width: 1280px; height: 720px; font-size: 40px; transform-origin: top left;
+  background:#F5F4F2; box-shadow: 0 2px 26px rgba(0,0,0,0.13);
+  overflow: hidden; position: relative; }
+.shrink { height: 0; overflow: visible; }
+.reveal { width:100%; height:100%; font-size: inherit; }
+.reveal > .slides { width:100%; height:100%; }
+/* `center: true` in _quarto.yml — reveal centres the content block. */
+.reveal > .slides > section {
+  width:100%; height:100%; box-sizing:border-box;
+  display:flex; flex-direction:column; justify-content:center; }
+.reveal > .slides > section.top { justify-content:flex-start; }
+.reveal > .slides > section.divider { justify-content:flex-end; }
+.reveal img { max-width:100%; }
+</style>
+</head><body>
+<div class="board">
+<header>
+<h1>print-tech — specimen board</h1>
+<p>Every layout pattern in the system, at true 1280×720, scaled to fit. This is
+the same CSS the Quarto deck uses; the slide chrome around it is not. Content is
+real material from the paper so the type is being tested against long variable
+names and display math rather than placeholder text.</p>
+</header>
+<div class="spec">
+  <div class="cap"><b>01</b><span>title-slide</span></div>
+  <div class="shrink"><div class="frame">
+    <div class="reveal"><div class="slides">
+      <section class="title-slide">
+        <h1>Future-Path Incremental Excursion Effects</h1>
+        <p class="subtitle">What happens when you nudge the whole rest of the
+        treatment path?</p>
+        <div class="quarto-title-authors">Walter Dempsey · Department of
+        Biostatistics, University of Michigan · July 2026</div>
+        </section>
+    </div></div>
+  </div></div>
+</div>
+<div class="spec">
+  <div class="cap"><b>02</b><span>statement — the narrative workhorse</span></div>
+  <div class="shrink"><div class="frame">
+    <div class="reveal"><div class="slides">
+      <section class="statement">
+        <h2>A prompt to skip the salt might do nothing today and everything
+        by March.</h2>
+        <p class="kicker">LowSalt4Life 2 · 180 days · ~540 decision points
+        per participant</p>
+        </section>
+    </div></div>
+  </div></div>
+</div>
+<div class="spec">
+  <div class="cap"><b>03</b><span>statement — the ABT turn</span></div>
+  <div class="shrink"><div class="frame">
+    <div class="reveal"><div class="slides">
+      <section class="statement">
+        <h2>But our estimands stop at tomorrow.</h2>
+        <p class="lede">The causal excursion effect asks what one nudge does to
+        the next outcome. It is the right question, asked over the wrong
+        horizon.</p>
+        </section>
+    </div></div>
+  </div></div>
+</div>
+<div class="spec">
+  <div class="cap"><b>04</b><span>sketch — hand-drawn schematic</span></div>
+  <div class="shrink"><div class="frame">
+    <div class="reveal"><div class="slides">
+      <section class="">
+        <p class="eyebrow"><span class="num">01</span> · the estimand</p>
+        <h3>So here is the object I actually want.</h3>
+        <div class="sketch"><img src="figures/mrt-timeline.svg" alt=""></div>
+        <p class="figure-caption">Fix a decision time. Leave the past exactly as
+        observed. Tilt the odds of every randomization from there to the end.</p>
+        </section>
+    </div></div>
+  </div></div>
+</div>
+<div class="spec">
+  <div class="cap"><b>05</b><span>divider — numbered section break</span></div>
+  <div class="shrink"><div class="frame">
+    <div class="reveal"><div class="slides">
+      <section class="divider">
+        <p class="eyebrow"><span class="num">01</span> · the technical half
+        starts here</p>
+        <h2>Identification</h2>
+        <p class="lede">Three representations of the same derivative. Only one of
+        them is estimable.</p>
+        </section>
+    </div></div>
+  </div></div>
+</div>
+<div class="spec">
+  <div class="cap"><b>06</b><span>mathframe — hero equation</span></div>
+  <div class="shrink"><div class="frame">
+    <div class="reveal"><div class="slides">
+      <section class="">
+        <h3>The estimand is a derivative, not a contrast.</h3>
+        <div class="mathframe">
+          <div class="katex-display" data-tex="\psi_t(\delta) \;=\; \left.\frac{\partial}{\partial \epsilon}\, \mathbb{E}\!\left[\, Y \;\middle|\; H_t \,\right]_{\pi_\epsilon} \right|_{\epsilon = 0}"></div>
+          <p class="gloss">The local derivative of expected downstream utility
+          under an infinitesimal log-odds tilt of future treatment
+          probabilities from time t onward.</p>
+        </div>
+        <p class="lede">Because it is local to the observed randomization,
+        positivity is free. We never ask the data about a path it was never
+        going to take.</p>
+        </section>
+    </div></div>
+  </div></div>
+</div>
+<div class="spec">
+  <div class="cap"><b>07</b><span>mathframe — coloured terms + legend</span></div>
+  <div class="shrink"><div class="frame">
+    <div class="reveal"><div class="slides">
+      <section class="">
+        <h3>Two ways to write it. One survives a long horizon.</h3>
+        <div class="mathframe">
+          <div class="katex-display" data-tex="\psi_t(\delta) = \mathbb{E}\!\left[\, Y \cdot \textcolor{#B4471F}{\sum_{s \ge t} \delta_s (A_s - \pi_s(H_s))} \,\middle|\, H_t \right] \quad\text{not}\quad \mathbb{E}\!\left[\, Y \cdot \textcolor{#2E5C4D}{\textstyle\prod_{s \ge t} w_s} \,\middle|\, H_t \right]"></div>
+        </div>
+        <div class="mathkey">
+          <span class="k-accent">a sum of centered treatment scores</span>
+          <span class="k-second">a product of future weights</span>
+        </div>
+        <p class="lede">Differentiating at zero collapses the product into a sum.
+        That single step is the whole technical contribution.</p>
+        </section>
+    </div></div>
+  </div></div>
+</div>
+<div class="spec">
+  <div class="cap"><b>08</b><span>theorem + note</span></div>
+  <div class="shrink"><div class="frame">
+    <div class="reveal"><div class="slides">
+      <section class="">
+        <h3>What the collapse buys you.</h3>
+        <div class="theorem">
+          <span class="label">Proposition 1 · score representation</span>
+          <p>Under sequential randomization and bounded utility, the
+          future-path incremental excursion effect admits the representation
+          above, with variance growing <strong>linearly</strong> rather than
+          <strong>geometrically</strong> in the number of remaining decision
+          points.</p>
+        </div>
+        <div class="note" style="margin-top:1.1em">
+          <span class="label">assumption</span>
+          <p>Randomization probabilities are known and bounded away from 0 and
+          1 — which, in a micro-randomized trial, they are by design.</p>
+        </div>
+        </section>
+    </div></div>
+  </div></div>
+</div>
+<div class="spec">
+  <div class="cap"><b>09</b><span>cols.two.ruled — comparison</span></div>
+  <div class="shrink"><div class="frame">
+    <div class="reveal"><div class="slides">
+      <section class="">
+        <h3>Two framings, two failure modes.</h3>
+        <div class="cols two ruled">
+          <div>
+            <span class="t">Deterministic regime</span>
+            <p>Compare “always treat” to “never treat” over the remaining
+            horizon.</p>
+            <p>Interpretable. Familiar. Requires positivity at every path,
+            which no 180-day trial has.</p>
+          </div>
+          <div>
+            <span class="t">Incremental tilt</span>
+            <p>Perturb the odds and read the derivative.</p>
+            <p>Anchored to the policy the trial actually ran. Costs you a limit
+            interpretation instead of a regime interpretation.</p>
+          </div>
+        </div>
+        </section>
+    </div></div>
+  </div></div>
+</div>
+<div class="spec">
+  <div class="cap"><b>10</b><span>sketch — conceptual contrast</span></div>
+  <div class="shrink"><div class="frame">
+    <div class="reveal"><div class="slides">
+      <section class="">
+        <h3>The difference, drawn.</h3>
+        <div class="sketch"><img src="figures/tilt-vs-regime.svg" alt=""></div>
+        </section>
+    </div></div>
+  </div></div>
+</div>
+<div class="spec">
+  <div class="cap"><b>11</b><span>plate — matplotlib figure</span></div>
+  <div class="shrink"><div class="frame">
+    <div class="reveal"><div class="slides">
+      <section class="">
+        <h3>And this is why it matters at 180 days.</h3>
+        <div class="plate"><img src="figures/horizon-curse.png"
+             style="max-height:52vh" alt=""></div>
+        <p class="figure-caption">Illustrative, p = 0.4. At the horizons
+        LowSalt4Life actually runs, the product form is arithmetic that no
+        sample size repairs.</p>
+        </section>
+    </div></div>
+  </div></div>
+</div>
+<div class="spec">
+  <div class="cap"><b>12</b><span>steps — numbered phase cards</span></div>
+  <div class="shrink"><div class="frame">
+    <div class="reveal"><div class="slides">
+      <section class="">
+        <h3>Estimation, in four passes.</h3>
+        <div class="steps">
+          <div class="step"><p><span class="n">01</span></p><p><span class="t">Fit the tail</span></p>
+            <p>Backward continuation values, one regression per decision time,
+            on the first fold.</p></div>
+          <div class="step"><p><span class="n">02</span></p><p><span class="t">Build the
+            pseudo-outcome</span></p>
+            <p>Combine the centered score with the fitted tail to form the
+            augmented signal.</p></div>
+          <div class="step"><p><span class="n">03</span></p><p><span class="t">Cross-fit</span></p>
+            <p>Swap folds. Average. This keeps nuisance error out of the
+            influence function.</p></div>
+          <div class="step"><p><span class="n">04</span></p><p><span class="t">Project</span></p>
+            <p>Regress the pseudo-outcome on decision-time summaries to read
+            off moderation.</p></div>
+        </div>
+        </section>
+    </div></div>
+  </div></div>
+</div>
+<div class="spec">
+  <div class="cap"><b>13</b><span>table</span></div>
+  <div class="shrink"><div class="frame">
+    <div class="reveal"><div class="slides">
+      <section class="">
+        <h3>What the simulation says.</h3>
+        <table>
+          <thead><tr><th>Estimator</th><th>Horizon 10</th><th>Horizon 25</th>
+            <th>Horizon 40</th></tr></thead>
+          <tbody>
+            <tr><td>Direct score</td><td>1.00</td><td>1.00</td><td>1.00</td></tr>
+            <tr><td>Augmented, non-recursive</td><td>0.71</td><td>0.68</td>
+              <td>0.66</td></tr>
+            <tr><td><strong>Recursive tail regression</strong></td>
+              <td><strong>0.44</strong></td><td><strong>0.39</strong></td>
+              <td><strong>0.37</strong></td></tr>
+            <tr><td>Product-weight IPW</td><td>3.9</td><td>61</td>
+              <td>2 400</td></tr>
+          </tbody>
+        </table>
+        <p class="figure-caption">Relative MSE, 2 000 replicates, n = 300.</p>
+        </section>
+    </div></div>
+  </div></div>
+</div>
+<div class="spec">
+  <div class="cap"><b>14</b><span>statement — the close</span></div>
+  <div class="shrink"><div class="frame">
+    <div class="reveal"><div class="slides">
+      <section class="statement">
+        <h2>Therefore: you can ask a six-month question of a six-month trial
+        without pretending the world is Markov.</h2>
+        <p class="lede">That is the whole talk.</p>
+        </section>
+    </div></div>
+  </div></div>
+</div>
+</div>
+<script>
+window.addEventListener('load', function () {
+  document.querySelectorAll('.katex-display[data-tex]').forEach(function (el) {
+    try { katex.render(el.dataset.tex, el, {displayMode:true, throwOnError:false}); }
+    catch (e) { el.textContent = el.dataset.tex; }
+  });
+  function fit() {
+    var w = Math.min(document.querySelector('.board').clientWidth - 80, 1280);
+    var s = w / 1280;
+    document.querySelectorAll('.frame').forEach(function (f) {
+      f.style.transform = 'scale(' + s + ')';
+      f.parentElement.style.height = (720 * s) + 'px';
+    });
+  }
+  fit(); window.addEventListener('resize', fit);
+});
+</script>
+</body></html>

@@ -1,0 +1,603 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{lmodern}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{DeepBlue}{HTML}{17365D}
+\definecolor{MutedBlue}{HTML}{DCE6F1}
+\definecolor{MutedGray}{HTML}{F2F2F2}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=DeepBlue,
+  citecolor=DeepBlue,
+  urlcolor=DeepBlue,
+  pdftitle={Paper Integration Plan for Pooled Adaptive Joint Asymptotics},
+  pdfauthor={WHD Lab working theory note}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Pooled adaptive joint asymptotics}
+\fancyhead[R]{Paper-integration v3 note}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\I}{\mathbb I}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\C}{\mathcal C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\newcommand{\op}{o_{\Pp}}
+\newcommand{\given}{\,\middle|\,}
+\newcommand{\se}{\operatorname{se}}
+\newcommand{\expit}{\operatorname{expit}}
+\newcommand{\logit}{\operatorname{logit}}
+
+\title{\textbf{Paper Integration Plan for Pooled Adaptive Joint Asymptotics}\\
+\large Intermediate Outcomes in the Main Text, Long-Run and Population Results in the Supplement}
+\author{Standalone v3 note for the \texttt{incremental\_excursion\_effects} project}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This v3 note translates the standalone pooled-adaptive theory into the current
+paper's notation and proposes an integration plan.  The paper's identification
+and estimating-equation algebra already uses the key centered Bernoulli score
+\(g_u(H_u)\{A_u-p_u(H_u)\}\).  The new material is the large-sample theory:
+instead of relying only on \(n\to\infty\) with independent participant
+trajectories, we add a joint user--time martingale argument for pooled adaptive
+randomization.
+
+The recommended main-text addition focuses on an intermediate or finite-window
+utility, because this is the clean regime in which growing \(T\) can supply
+meaningful replication without claiming that a single distal endpoint has more
+than one terminal residual and without imposing the stronger long-run
+forgetting conditions needed for full average-reward inference.  The long-run
+average reward and deterministic population target should appear as supplement
+extensions, with explicit references to adaptive-weighting, adaptive-sandwich,
+and replicable-bandit literature.
+\end{abstract}
+
+\begin{center}
+\fcolorbox{DeepBlue}{MutedBlue}{%
+\begin{minipage}{0.92\textwidth}
+\textbf{Scope of v3.}
+This is not an edit to the current paper.  It is a paper-facing integration
+blueprint: notation mapping, proposed main-text section, proposed supplement
+sections, and the citation remarks needed before inclusion.
+\end{minipage}}
+\end{center}
+
+\tableofcontents
+
+\section{Notation mapping}
+
+The current paper is written first for one participant:
+\[
+O=(X_1,A_1,X_2,A_2,\ldots,X_T,A_T,X_{T+1}),
+\qquad
+H_t=(X_1,A_1,\ldots,X_t),
+\]
+with known randomization probability
+\[
+p_t(H_t)=\Pp(A_t=1\mid H_t).
+\]
+The future-path intervention uses
+\[
+\logit p_{u,\epsilon}^{g}(H_u)
+=
+\logit p_u(H_u)+\epsilon g_u(H_u),
+\qquad u\geq t,
+\]
+and the paper's centered future-path score is
+\[
+G_t^g
+=
+\sum_{u=t}^{T}g_u(H_u)\{A_u-p_u(H_u)\}.
+\]
+This score algebra does not change under pooled adaptation.
+
+For the pooled-adaptive extension, keep the paper notation for
+participant-specific histories and add only the global predictable history:
+\[
+\G_{n,u}^{-}
+=
+\text{all information immediately before the time-}u\text{ assignment batch},
+\]
+including the pooled learner's state.  The recorded probability becomes
+\[
+p_{iu}
+=
+p_{iu}(H_{iu},\G_{n,u}^{-})
+=
+\Gamma_{iu}^{(n)}(\G_{n,u}^{-}),
+\]
+and the centered score contribution is
+\[
+Z_{iu}^{g}
+=
+g_u(H_{iu})\{A_{iu}-p_{iu}\}.
+\]
+When \(p_{iu}\) is written without arguments, it should mean the recorded
+probability evaluated at the observed global history.
+
+\begin{remark}[What changes and what does not]
+The identification section can remain close to the current paper.  The
+likelihood-ratio derivative still replaces a future product by a sum of
+centered action scores.  What changes is not the score identity but the
+probability space used for inference: observed participant trajectories are no
+longer independent after a pooled learner uses one participant's data to update
+future probabilities for other participants.
+\end{remark}
+
+\section{Recommended paper architecture}
+
+\subsection{Main text}
+
+The main text should add one section after the current fixed-\(T\) asymptotic
+theory, tentatively titled:
+
+\begin{quote}
+\textbf{Joint User--Time Inference Under Pooled Adaptive Randomization}
+\end{quote}
+
+This section should do four things.
+
+\begin{enumerate}
+\item Replace the blanket iid-trajectory framing with a two-track statement:
+the earlier theorem covers fixed \(T\) with independent participant
+trajectories, while pooled adaptive randomization requires a chronological
+martingale expansion.
+\item State the pooled Bernoulli design and no-spillover assumptions in
+reader-facing language.
+\item Focus on the finite-window/intermediate utility
+\[
+U_{i,t}^{(\Delta)}
+=
+\frac1{\Delta}\sum_{\ell=0}^{\Delta-1}Y_{i,t+\ell+1},
+\qquad
+t\leq T-\Delta+1,
+\]
+or, equivalently, the current paper's utility class with
+\[
+c_{t,v}=1/\Delta
+\quad\text{for }v=t,\ldots,t+\Delta-1,
+\qquad
+c_{t,v}=0\text{ otherwise}.
+\]
+\item Define the realized-design time-average target and state, in a short
+remark, that the supplement proves the joint-asymptotic result through a
+chronological martingale expansion.
+\item Explain when the superscript \(R\) can be removed.  The target becomes a
+population-level statement only after adding representative sampling or
+transportability and a Zhang-style policy-learning or replicability condition
+for the pooled algorithm.
+\end{enumerate}
+
+\subsection{Supplement}
+
+The supplement should contain:
+\begin{enumerate}
+\item the finite-array pooled-adaptive identification details;
+\item the chronological martingale CLT, including a clear definition of the
+complete reveal innovations;
+\item the finite-\(\Delta\) window theorem and proof;
+\item brief appendix-only statements for the single-distal and long-run
+average-reward regimes;
+\item deterministic population generalization as a corollary under
+Zhang-style policy-learning or replicability assumptions.
+\end{enumerate}
+
+\section{Main-text draft}
+\label{sec:main-draft}
+
+The following is drafted in the style and notation of the current paper.  It is
+not intended to be pasted blindly, but it is close to a candidate section.
+
+\subsection{Pooled adaptive randomization}
+
+The fixed-\(T\) theorem in Section~5 treats
+\(O_1,\ldots,O_n\) as independent participant trajectories generated under a
+known randomized design.  Many mobile-health trials now use optimized arms in
+which a common learning algorithm pools data across participants when choosing
+future treatment probabilities.  In that case, a participant's biological
+response system may still be unaffected by other participants' treatments, but
+the observed trajectories are statistically dependent because one
+participant's response can change future probabilities for many participants.
+
+Let \(\G_{n,u}^{-}\) denote the global information immediately before the
+time-\(u\) assignment batch, including the state of the pooled learner.  We
+assume the recorded assignment probabilities are predictable:
+\[
+p_{iu}
+=
+\Pp(A_{iu}=1\mid \G_{n,u}^{-})
+=
+\Gamma_{iu}^{(n)}(\G_{n,u}^{-}),
+\]
+and that, conditional on \(\G_{n,u}^{-}\), the batch assignments are
+independent Bernoulli draws.  The update rule \(\Gamma^{(n)}\) may depend on
+all previous participant histories.  The intervention remains the same local
+log-odds tilt:
+\[
+\logit p_{iu,\epsilon}^{g}
+=
+\logit p_{iu}+\epsilon g_u(H_{iu}),
+\]
+and the one-step score is
+\[
+Z_{iu}^{g}=g_u(H_{iu})\{A_{iu}-p_{iu}\}.
+\]
+Under the focal intervention, the same update map \(\Gamma^{(n)}\) is rerun on
+the counterfactual history rather than freezing the realized probability
+sequence.
+
+\begin{assumption}[Pooled adaptive design and no spillovers]
+\label{as:paper-pooled}
+The probabilities \(p_{iu}\), directions \(g_u(H_{iu})\), and update rule
+\(\Gamma^{(n)}\) are recorded and \(\G_{n,u}^{-}\)-measurable.  Conditional on
+\(\G_{n,u}^{-}\), \(A_{1u},\ldots,A_{nu}\) are independent Bernoulli variables
+with success probabilities \(p_{1u},\ldots,p_{nu}\).  Participant \(i\)'s
+potential response system may have arbitrary temporal dependence, but depends
+only on participant \(i\)'s treatment path.  Cross-participant dependence in
+the observed data is induced only through the pooled update rule.
+\end{assumption}
+
+\subsection{Intermediate finite-window target}
+
+For joint user--time inference, the most transparent extension is not a single
+distal endpoint.  A single terminal endpoint supplies only one terminal
+residual per participant, so increasing the number of treatment decisions does
+not by itself create additional distal-outcome replication.  Instead, consider
+an intermediate utility over a fixed scientific window:
+\[
+U_{i,t}^{(\Delta)}
+=
+\frac1{\Delta}\sum_{\ell=0}^{\Delta-1}Y_{i,t+\ell+1},
+\qquad
+t\leq T-\Delta+1.
+\]
+This is a scientific truncation of the utility, not an assertion that causal
+effects vanish after the window.  Its realized-design time-average target is
+\[
+\bar\theta_{n,T,\Delta}^{g,R}
+=
+\frac{1}{n(T-\Delta+1)}
+\sum_{i=1}^{n}\sum_{t=1}^{T-\Delta+1}
+p_{it}(1-p_{it})g_t(H_{it})
+\{Q_{it}^{(\Delta)}(1)-Q_{it}^{(\Delta)}(0)\},
+\]
+where
+\[
+Q_{it}^{(\Delta)}(a)
+=
+\E\{U_{i,t}^{(\Delta)}\mid \G_{n,t}^{-},A_{it}=a\}.
+\]
+The target is random because it is evaluated at the global histories actually
+generated by the pooled adaptive trial.
+
+\begin{remark}[Joint asymptotics for the realized-design target]
+\label{rem:paper-joint-realized}
+Inference for \(\bar\theta_{n,T,\Delta}^{g,R}\) is developed in the
+supplement.  The proof orders all participant and learner updates
+chronologically and applies a martingale central limit theorem to the complete
+reveal innovations \(\zeta_{m,k}\).  Here \(\zeta_{m,k}\) denotes the centered
+first-order contribution of the \(k\)th chronological data reveal to
+\(\widehat\theta-\theta^R\), including any downstream effect of that reveal on
+later continuation-regression fits or pooled assignment probabilities.  With
+fixed \(n\), the target is an enrolled-participant or enrolled-cohort time
+average under the realized adaptive design.  When \(n=1\), it is a
+person-specific conditional finite-window effect.  It does not by itself
+generalize to new participants.
+\end{remark}
+
+\begin{remark}[Adaptive weighting versus martingale studentization]
+Several adaptive-inference papers construct adaptive weights to stabilize
+estimating equations or off-policy estimators under adaptive data collection
+\cite{HadadHirshbergZhanWagerAthey2021,ZhanHadadHirshbergAthey2021,LinKhamaruWainwright2025}.
+Our realized-design score is different.  Because the trial logs the Bernoulli
+probabilities, \(g_u(H_{iu})\{A_{iu}-p_{iu}\}\) is conditionally centered by
+design, and the augmented pseudo-outcome remains centered for any predictable
+working regression.  The martingale argument therefore addresses dependence
+and random variance, not a first-order bias created by adaptivity.  If the
+variance cannot be consistently estimated, or if a small number of chronological
+reveals carry too much of the information, the supplement theorem does not
+apply; adaptive weighting, truncation, or a different normalized target may then
+be needed.
+\end{remark}
+
+\subsection{From realized-design to population statements}
+
+The superscript \(R\) is removed only after adding assumptions that are not
+needed for the realized-design interval.  A deterministic target population
+version is
+\[
+\theta_{n,T,\Delta}^{g,P}
+=
+\E_{P_0,\Gamma^{(n)}}\{\bar\theta_{n,T,\Delta}^{g,R}\},
+\]
+where the expectation averages over drawing participants from the target
+population, their response trajectories, treatment randomization, and the
+history induced by the pooled learner.  This target is appropriate for
+generalizability claims.  It requires representative sampling or an explicit
+transport model, a standardized adaptive algorithm across repeated trials, and
+control of the trial-to-trial variation of the learned policy.
+
+\begin{remark}[Population generalization]
+The preferred population route is not to assume that
+\(\bar\theta_{n,T,\Delta}^{g,R}-\theta_{n,T,\Delta}^{g,P}\) is negligible.
+Instead, the supplement should use an explicit policy-learning expansion, as
+in adaptive-sandwich or replicable-bandit analyses
+\cite{ZhangJansonMurphy2023,ZhangClosserTrellaMurphy2025}.  This is the point
+at which smoothness, replicability, or other algorithmic regularity assumptions
+enter.  The realized-design theorem is therefore not a uniformly stronger
+version of Zhang--Janson--Murphy; it answers a conditional trial-level question
+first and then adds population generalization as a corollary.
+\end{remark}
+
+\begin{remark}[Other outcome regimes]
+The supplement should record the two boundary cases.  For a single distal
+endpoint, growing the number of treatment decisions does not replace
+\(n\to\infty\) because there is only one terminal residual per participant in
+the nonparametric model.  For a full long-run average reward, growing-\(T\)
+inference requires a bounded long-range influence condition, such as a
+geometric-forgetting or Poisson-equation route; exploration or clipping alone
+does not create temporal forgetting.
+\end{remark}
+
+\section{Supplement draft}
+
+\subsection{Chronological martingale theorem}
+
+The supplement should prove the following common engine, then specialize it to
+the finite-window target.  The notation should be introduced explicitly:
+\(\zeta_{m,k}\) is the complete contribution of reveal \(k\) after ordering
+the trial chronologically.  For the finite-window estimator it includes the
+direct pseudo-outcome change caused by that reveal, its first-order effect on
+later continuation-regression fits if those are not cross-fitted away, and its
+first-order effect on later pooled assignment probabilities whenever the
+learner uses that reveal.  In a fixed nonadaptive randomized arm, the policy
+feedback part is zero.
+
+The predictable variation is the martingale analogue of the variance:
+\[
+V_m=\sum_{k=1}^{K_m}
+\E(\zeta_{m,k}^2\mid\F_{m,k-1}).
+\]
+The Lindeberg/no-dominance condition says that no single chronological reveal
+contributes a nonnegligible share of this variance.  This is the formal
+replacement for an iid-participant sandwich when pooled adaptation induces
+cross-participant dependence.
+
+\begin{theorem}[Chronological martingale engine]
+Let
+\[
+\widehat\theta_m-\theta_m^R
+=
+\sum_{k=1}^{K_m}\zeta_{m,k}+r_m,
+\qquad
+\E(\zeta_{m,k}\mid\F_{m,k-1})=0.
+\]
+If for some deterministic or initial-history-measurable \(v_m>0\),
+\[
+V_m/v_m^2\to_{\Pp}1,\qquad
+v_m^{-2}\sum_k
+\E\{\zeta_{m,k}^2\I(|\zeta_{m,k}|>\epsilon v_m)\mid\F_{m,k-1}\}
+\to_{\Pp}0,
+\]
+for every \(\epsilon>0\), \(r_m/v_m\to_{\Pp}0\), and
+\(\widehat V_m/V_m\to_{\Pp}1\), then
+\[
+\frac{\widehat\theta_m-\theta_m^R}{\sqrt{\widehat V_m}}
+\rightsquigarrow N(0,1).
+\]
+\end{theorem}
+
+\subsection{Primitive finite-window condition}
+
+A useful primitive subclass for the supplement is a bounded complete-influence
+range.  Suppose a reveal can affect at most \(C(\Delta+b_T)\) neighboring
+window origins after accounting for pooled learner memory, and suppose the
+long-run variance of the normalized contrast is bounded above and below.  If
+\[
+\frac{nT c_{n,T}}{\Delta+b_T}\to\infty,
+\qquad
+c_{n,T}
+=
+\inf_{i,t}\min\{p_{it},1-p_{it}\}
+\]
+over informative cells, then the maximal variance share vanishes for
+normalized contrasts.  For raw log-odds derivatives, the target and variance
+may shrink with \(c_{n,T}\), so the paper must distinguish raw derivatives
+from information-normalized contrasts.
+
+\subsection{Appendix-only outcome regimes}
+
+The supplement can briefly state the two additional regimes without making
+them part of the main-text path.  A single terminal distal endpoint requires
+\(n\to\infty\) in the nonparametric model because there are only \(n\)
+terminal residuals.  A full long-run average reward can use growing \(T\) only
+under a bounded long-range influence condition for the augmented
+response-and-learning process; geometric forgetting and a bounded
+Poisson-equation representation are two sufficient routes.
+
+\subsection{Deterministic population target}
+
+The finite-window martingale theorem covers the realized-design target
+\(\bar\theta_{n,T,\Delta}^{g,R}\).  A deterministic population target requires
+additional assumptions.  Let
+\[
+\theta_{n,T,\Delta}^{g,P}
+=
+\E_{P_0,\Gamma^{(n)}}\{\bar\theta_{n,T,\Delta}^{g,R}\},
+\]
+where the expectation averages over participants drawn from the target
+population, response trajectories, treatment randomization, and the pooled
+learner's history.  This target is appropriate for generalizability claims,
+but it is not required for conditional inference about the enrolled trial.
+
+The preferred route is not to assume negligible target instability.  Instead,
+state an explicit policy-learning expansion:
+\[
+\bar\theta_{m,\Delta}^{g,R}-\theta_{m,\Delta}^{g,P}
+=
+\sum_{k=1}^{K_m}\lambda_{m,k}+r_m^\pi,
+\qquad
+\E(\lambda_{m,k}\mid\F_{m,k-1})=0.
+\]
+Then studentize using the combined meat
+\[
+\widehat V_m^P=\sum_k(\widehat\zeta_{m,k}+\widehat\lambda_{m,k})^2.
+\]
+This is the point at which Zhang-style adaptive-sandwich and replicable-bandit
+conditions enter \cite{ZhangJansonMurphy2023,ZhangClosserTrellaMurphy2025}.
+
+\begin{remark}[No claim of being uniformly weaker]
+The realized-design theorem avoids deterministic policy convergence because it
+targets the adaptive design actually realized.  Once the paper asks for a
+population target, it needs stability, replicability, or a policy-learning
+linearization.  Thus the extension should not claim to dominate
+Zhang--Janson--Murphy for deterministic population inference.  It answers a
+different first-stage question and then adds a corollary under comparable
+algorithmic regularity.
+\end{remark}
+
+\section{Literature to add before inclusion}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}P{0.26\textwidth}Y@{}}
+\toprule
+\textbf{Citation} & \textbf{Role in paper}\\
+\midrule
+Zhang, Janson, and Murphy &
+Closest reference for pooled longitudinal adaptive sampling and adaptive
+sandwich variance.  Use for deterministic population corollary and optimized
+arm caveats.\\
+\addlinespace
+Zhang, Closser, Trella, and Murphy &
+Replicability of bandit algorithms.  Use to caution against treating standard
+Thompson sampling or \(\epsilon\)-greedy as automatically regular for
+population inference.\\
+\addlinespace
+Hadad, Hirshberg, Zhan, Wager, and Athey &
+Adaptive confidence intervals for policy evaluation; adaptive reweighting to
+control variance contributions under adaptive experiments.\\
+\addlinespace
+Zhan, Hadad, Hirshberg, and Athey &
+Off-policy evaluation via adaptive weighting with contextual-bandit data.  Use
+as supporting context for adaptive weighting, not as the main estimand.\\
+\addlinespace
+Lin, Khamaru, and Wainwright &
+Semiparametric inference with suitably weighted estimating equations under
+adaptive data collection.  Use in the remark distinguishing their weighting
+role from our conditionally centered design score.\\
+\addlinespace
+Zhang, Janson, and Murphy M-estimator paper &
+Useful background for adaptively weighted M-estimation; supports the statement
+that generic estimating equations often require weights under adaptive
+collection.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Concrete integration checklist}
+
+\begin{enumerate}
+\item In the Introduction, add one related-work paragraph on inference after
+adaptive sampling, distinguishing adaptive weighting/sandwich/replicability
+from our realized-design derivative.
+\item In the setup, replace the unconditional iid sentence with a sentence that
+the initial theory assumes iid participant trajectories, and that Section~X
+extends inference to pooled adaptive randomization.
+\item Add the main-text Section~\ref{sec:main-draft}, shortened to fit the
+paper.
+\item Move the purely distal endpoint material out of the main asymptotic path.
+Keep it as a supplement remark: a single terminal endpoint requires
+\(n\to\infty\) in the nonparametric model.
+\item Keep the long-run average-reward growing-\(T\) result in the supplement
+under bounded long-range influence.  Main text gets only a remark.
+\item State population generalization only as a corollary.  Use the
+Zhang-style policy-learning expansion or replicable-bandit assumptions; do not
+use negligible target instability as the main route.
+\item If the optimized LowSalt4Life arm remains exploratory, cite this section
+as the reason.  If it becomes a formal analysis, implement the fine
+chronological meat or prove a coarsening argument.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{HadadHirshbergZhanWagerAthey2021}
+V.~Hadad, D.~A. Hirshberg, R.~Zhan, S.~Wager, and S.~Athey.
+\newblock Confidence intervals for policy evaluation in adaptive experiments.
+\newblock \emph{Proceedings of the National Academy of Sciences},
+118(15):e2014602118, 2021.
+\newblock doi:10.1073/pnas.2014602118.
+
+\bibitem{LinKhamaruWainwright2025}
+L.~Lin, K.~Khamaru, and M.~J. Wainwright.
+\newblock Semiparametric inference based on adaptively collected data.
+\newblock \emph{The Annals of Statistics}, 53(3), 2025.
+\newblock doi:10.1214/24-AOS2485.
+
+\bibitem{ZhanHadadHirshbergAthey2021}
+R.~Zhan, V.~Hadad, D.~A. Hirshberg, and S.~Athey.
+\newblock Off-policy evaluation via adaptive weighting with data from
+contextual bandits.
+\newblock arXiv:2106.02029, 2021.
+\newblock \url{https://arxiv.org/abs/2106.02029}.
+
+\bibitem{ZhangJansonMurphy2020}
+K.~W. Zhang, L.~Janson, and S.~A. Murphy.
+\newblock Inference for batched bandits.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+volume 33, pages 9818--9829, 2020.
+
+\bibitem{ZhangJansonMurphy2021}
+K.~W. Zhang, L.~Janson, and S.~A. Murphy.
+\newblock Statistical inference with M-estimators on adaptively collected data.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+volume 34, 2021.
+
+\bibitem{ZhangJansonMurphy2023}
+K.~W. Zhang, L.~Janson, and S.~A. Murphy.
+\newblock Statistical inference after adaptive sampling for longitudinal data.
+\newblock arXiv:2202.07098, version 5, 2023.
+\newblock \url{https://arxiv.org/abs/2202.07098}.
+
+\bibitem{ZhangClosserTrellaMurphy2025}
+K.~W. Zhang, N.~Closser, A.~L. Trella, and S.~A. Murphy.
+\newblock Replicable bandits for digital health interventions.
+\newblock \emph{Statistical Science}, 40(4):671--691, 2025.
+\newblock doi:10.1214/25-STS1017.
+
+\end{thebibliography}
+
+\end{document}

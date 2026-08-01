@@ -1,0 +1,90 @@
+# print-tech — matplotlib style matched to the reveal.js deck.
+# Usage:  plt.style.use("talk/theme/print-tech.mplstyle")
+#
+# Design intent: figures should look like plates set in the same book as the
+# slides, not screenshots pasted in. That means the deck's paper white, the
+# deck's ink, hairline spines, tabular numerals, and no gratuitous colour.
+
+# ---- Ground -------------------------------------------------------------
+figure.facecolor:      FFFFFF
+axes.facecolor:        FFFFFF
+savefig.facecolor:     FFFFFF
+savefig.transparent:   False
+savefig.bbox:          tight
+savefig.pad_inches:    0.06
+savefig.dpi:           200
+figure.dpi:            110
+figure.figsize:        7.2, 4.2
+
+# ---- Type ---------------------------------------------------------------
+# Sans for chart furniture (matches the deck's UI face), so labels read as
+# annotation rather than as prose.
+font.family:           sans-serif
+font.sans-serif:       Inter, Söhne, Helvetica Neue, Helvetica, Arial, DejaVu Sans
+font.size:             9.0
+axes.titlesize:        10.5
+axes.labelsize:        9.0
+xtick.labelsize:       8.0
+ytick.labelsize:       8.0
+legend.fontsize:       8.0
+
+text.color:            1A1917
+axes.labelcolor:       56534D
+xtick.color:           8C877E
+ytick.color:           8C877E
+
+axes.titleweight:      600
+axes.titlelocation:    left
+axes.titlepad:         10.0
+axes.labelpad:         5.0
+
+# ---- Spines: two, hairline, warm grey ----------------------------------
+axes.edgecolor:        D6D2CA
+axes.linewidth:        0.8
+axes.spines.top:       False
+axes.spines.right:     False
+
+xtick.direction:       out
+ytick.direction:       out
+xtick.major.size:      3.0
+ytick.major.size:      3.0
+xtick.major.width:     0.8
+ytick.major.width:     0.8
+xtick.minor.visible:   False
+ytick.minor.visible:   False
+
+# ---- Grid: horizontal only, barely there -------------------------------
+axes.grid:             True
+axes.grid.axis:        y
+grid.color:            E5E2DC
+grid.linewidth:        0.7
+grid.alpha:            1.0
+axes.axisbelow:        True
+
+# ---- Colour cycle ------------------------------------------------------
+# Accent first: the single most important series. Then the deep green
+# contrast. Everything after is neutral by design — if you need a sixth
+# colour, you probably need a second figure.
+axes.prop_cycle: cycler('color', ['B4471F', '2E5C4D', '1A1917', '8C877E', 'D08B5E', '6E8F84'])
+
+lines.linewidth:       1.8
+lines.markersize:      4.5
+lines.solid_capstyle:  round
+patch.linewidth:       0.8
+patch.edgecolor:       FFFFFF
+
+errorbar.capsize:      2.5
+boxplot.flierprops.markersize: 3
+
+# ---- Legend: no box ----------------------------------------------------
+legend.frameon:        False
+legend.borderpad:      0.3
+legend.handlelength:   1.6
+legend.handletextpad:  0.6
+legend.columnspacing:  1.6
+legend.labelcolor:     56534D
+
+# ---- Fonts embed properly in PDF/SVG ----------------------------------
+pdf.fonttype:          42
+ps.fonttype:           42
+svg.fonttype:          none

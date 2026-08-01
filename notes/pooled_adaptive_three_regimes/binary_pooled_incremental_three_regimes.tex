@@ -1,0 +1,1503 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{lmodern}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{DeepBlue}{HTML}{17365D}
+\definecolor{MutedBlue}{HTML}{DCE6F1}
+\definecolor{MutedGray}{HTML}{F2F2F2}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=DeepBlue,
+  citecolor=DeepBlue,
+  urlcolor=DeepBlue,
+  pdftitle={Binary Incremental Excursion Effects Under Pooled Adaptive Randomization},
+  pdfauthor={WHD Lab working theory note}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Binary incremental effects under pooled adaptation}
+\fancyhead[R]{Standalone theory note}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\I}{\mathbb I}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\C}{\mathcal C}
+\newcommand{\A}{\mathcal A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\newcommand{\op}{o_{\Pp}}
+\newcommand{\Op}{O_{\Pp}}
+\newcommand{\given}{\,\middle|\,}
+\newcommand{\se}{\operatorname{se}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\expit}{\operatorname{expit}}
+\newcommand{\logit}{\operatorname{logit}}
+
+\title{\textbf{Binary Incremental Excursion Effects Under Pooled Adaptive Randomization}\\
+\large Three Outcome Regimes, Joint User--Time Inference, and Population Generalization}
+\author{Standalone technical note for the \texttt{incremental\_excursion\_effects} project}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We develop a binary-treatment theory module for longitudinal experiments in
+which one adaptive algorithm pools data across users when selecting future
+treatments.  Users have independent biological response systems, but their
+observed trajectories are statistically dependent because each user's data can
+alter later assignment probabilities for every user.  The primary estimand is
+an algorithm-relative incremental derivative obtained by perturbing the
+recorded Bernoulli odds while rerunning the same pooled update rule on the
+counterfactual history.
+
+The note separates three outcome regimes that require genuinely different
+asymptotic arguments: a single distal endpoint, for which cross-user
+replication and hence \(n\to\infty\) is indispensable; a time average of
+fixed-\(\Delta\) cumulative-window effects, for which growing \(T\) supplies
+bounded-memory replication; and a full long-term average reward, for which
+growing-\(T\) inference requires forgetting, mixing, or a uniformly bounded
+Poisson-equation representation.  A common chronological martingale theorem
+covers fixed \(T\), fixed \(n\), and arbitrary joint growth whenever predictable
+variation stabilizes and no reveal dominates.
+
+Conditional realized-design inference does not require the learned policy to
+converge.  Population generalization is deliberately separated into a
+corollary that requires representative sampling plus either inferential-scale
+stability of the learned design or an explicit first-order policy-learning
+expansion.  This is the precise sense in which the primary result is more
+permissive than deterministic-target results such as Zhang, Janson, and Murphy:
+the target is different, and deterministic population inference still has a
+real stability cost.
+\end{abstract}
+
+\begin{center}
+\fcolorbox{DeepBlue}{MutedBlue}{%
+\begin{minipage}{0.92\textwidth}
+\textbf{Scope.}
+Treatment is binary.  The pooled learner is an assignment mechanism, not an
+object whose regret is optimized.  There is no biological interference.
+General action spaces, finite nonlocal tilts, direction optimization, selective
+inference, and policy regret are outside this note.
+\end{minipage}}
+\end{center}
+
+\tableofcontents
+
+\section{Scientific question and the three-regime strategy}
+
+At decision time \(t\), the experiment has observed a global history containing
+data from all users.  A pooled algorithm uses this history to compute each
+user's treatment probability.  We ask a local causal question:
+
+\begin{quote}
+How would an outcome change if the odds of treating a focal user were
+infinitesimally tilted in a prespecified direction, while the same pooled
+algorithm continued to update on the resulting counterfactual history?
+\end{quote}
+
+The answer depends on the outcome horizon.  The following table is the
+organizing device for the note.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}P{0.20\textwidth}P{0.27\textwidth}P{0.22\textwidth}Y@{}}
+\toprule
+\textbf{Outcome regime} & \textbf{Reported target} &
+\textbf{Source of replication} & \textbf{Additional structure}\\
+\midrule
+Single distal endpoint &
+Trajectory derivative for one \(Y_i^D\) per user &
+Users &
+\(n\to\infty\); control of the accumulating trajectory score\\
+\addlinespace
+Finite \(\Delta\)-window &
+Time average of local effects on
+\(\Delta^{-1}\sum_{\ell<\Delta}R_{i,t+\ell}\) &
+Users and decision times &
+Bounded or no-dominant complete influence range; overlap retained in the
+chronological variance\\
+\addlinespace
+Long-term average reward &
+Derivative of \(T^{-1}\sum_{u\leq T}R_{iu}\), optionally followed by
+\(T\to\infty\) &
+Users and time &
+Uniform forgetting, mixing, or a bounded Poisson-equation solution\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The three cases are not merely examples of one theorem.  They explain why the
+quantity \(nT\) is not automatically the inferential sample size.  What matters
+is the predictable variation of the complete chronological innovations after
+including pooled-policy feedback.
+
+\section{Observed data law and causal assumptions}
+
+\subsection{Global filtration and pooled assignment}
+
+Let \(i=1,\ldots,n\) index users and \(t=1,\ldots,T=T_n\) index
+decision times.  Let
+\[
+  \G_{n,t}^{-}
+\]
+denote the global information immediately before the time-\(t\) treatment
+batch.  It includes all previously observed states, actions, responses, and
+the complete state of the pooled learning algorithm.  The algorithmic state is
+a measurable function of the global history and need not be introduced as an
+independent random variable.
+
+Treatment is binary:
+\[
+  A_{it}\in\{0,1\},\qquad
+  \pi_{it}
+  =
+  \Pp(A_{it}=1\mid \G_{n,t}^{-})
+  =
+  \Gamma_{it}^{(n)}(\G_{n,t}^{-}).
+\]
+The map \(\Gamma^{(n)}\) may be nonlinear, nonstationary, personalized,
+and nonsmooth.  It may use every user's past data.
+
+\begin{assumption}[Predictability and recording]\label{as:predictability}
+For every \((i,t)\), the realized probability \(\pi_{it}\), the update
+rule \(\Gamma^{(n)}\), and the direction \(g_{it}\) are known or recorded
+and are \(\G_{n,t}^{-}\)-measurable.  No convergence of
+\(\Gamma^{(n)}\) or \(\pi_{it}\) to a deterministic policy is assumed.
+\end{assumption}
+
+\begin{assumption}[Fresh randomization]\label{as:fresh}
+Conditional on \(\G_{n,t}^{-}\), the batch actions are independent:
+\[
+ \Pp(A_{1t}=a_1,\ldots,A_{nt}=a_n\mid\G_{n,t}^{-})
+ =
+ \prod_{i=1}^{n}
+ \pi_{it}^{a_i}(1-\pi_{it})^{1-a_i}.
+\]
+Asynchronous assignment is covered by ordering actions as singleton batches.
+A genuinely joint within-batch randomization law requires a joint score and is
+not covered by the displayed product formula.
+\end{assumption}
+
+\subsection{Response systems and the meaning of no spillovers}
+
+Let \(\C_n\) be prespecified common initial information, such as an external
+training sample, a fixed initialization, or trial-level baseline variables.
+For each user, let \(\mathcal D_i\) denote the user's full potential-response
+array.
+
+\begin{assumption}[Independent response systems]\label{as:responses}
+Conditional on \(\C_n\),
+\[
+  \mathcal D_1,\ldots,\mathcal D_n
+  \quad\text{are independent.}
+\]
+User \(i\)'s biological states and outcomes depend on user \(i\)'s treatment
+history, not directly on another user's treatment.  The pooled algorithm can
+nevertheless induce dependence among the observed trajectories because one
+user's response may change future \(\pi_{jt}\) for many \(j\).
+\end{assumption}
+
+\begin{assumption}[Consistency and sequential randomization]\label{as:causal}
+Observed responses equal the potential responses under the realized treatment
+history.  Conditional on \(\G_{n,t}^{-}\), the fresh randomization variables in
+Assumption~\ref{as:fresh} are independent of future potential responses.
+\end{assumption}
+
+Assumptions~\ref{as:responses}--\ref{as:causal} provide the causal
+interpretation.  The likelihood and score identities below require only the
+observed-data kernel factorization.
+
+\subsection{Feedback-on focal intervention}
+
+\begin{assumption}[Modular pooled feedback]\label{as:modularity}
+Under a focal-user intervention, baseline and biological response kernels are
+unchanged.  The same map \(\Gamma^{(n)}\) is rerun on the counterfactual
+history.  Nonfocal kernels are not directly tilted, although their future
+numerical probabilities may change because the counterfactual pooled history
+changes.
+\end{assumption}
+
+This intervention treats the algorithm as a fixed rule but does not freeze the
+realized sequence of probabilities.  It therefore includes learning-mediated
+feedback without introducing biological interference.
+
+\section{Binary incremental intervention and target hierarchy}
+
+\subsection{Odds tilt and score}
+
+For a predictable scalar direction \(g_{it}\), define
+\[
+ q_{it,\epsilon}(a\mid\G_{n,t}^{-})
+ =
+ \frac{
+   \exp(\epsilon g_{it}a)
+   \pi_{it}^{a}(1-\pi_{it})^{1-a}
+ }{
+   1-\pi_{it}+\pi_{it}\exp(\epsilon g_{it})
+ },
+ \qquad a\in\{0,1\}.
+ \tag{3.1}
+\]
+At informative cells \(0<\pi_{it}<1\), this is equivalently
+\[
+  \logit(\pi_{it,\epsilon})
+  =
+  \logit(\pi_{it})+\epsilon g_{it}.
+\]
+The path preserves support even when \(\pi_{it}\) is zero or one.
+Its score at \(\epsilon=0\) is
+\[
+ Z_{it}
+ =
+ \left.
+ \partial_\epsilon
+ \log q_{it,\epsilon}(A_{it}\mid\G_{n,t}^{-})
+ \right|_{\epsilon=0}
+ =
+ g_{it}(A_{it}-\pi_{it}).
+ \tag{3.2}
+\]
+
+\begin{assumption}[Differentiability and moments]\label{as:differentiability}
+There is a neighborhood of zero on which the likelihood ratios generated by
+(3.1) are integrable and differentiation may be exchanged with expectation.
+For finite \((n,T)\), bounded directions and an outcome with an integrable
+envelope are sufficient.  For triangular arrays, the regime-specific moment
+conditions stated below apply uniformly.
+\end{assumption}
+
+\subsection{Focal path and single-decision interventions}
+
+For a distal endpoint or average reward, the focal path intervention tilts
+user \(i\)'s kernel at every prespecified decision time and reruns the pooled
+algorithm throughout the trajectory.  For a \(\Delta\)-window effect indexed
+by \(t\), only the focal kernel at time \(t\) is directly tilted; the pooled
+algorithm is then rerun through the end of the window.
+
+\begin{proposition}[Sequential likelihood ratio]\label{prop:likelihood}
+Under Assumptions~\ref{as:predictability}, \ref{as:fresh},
+\ref{as:modularity}, and \ref{as:differentiability}, the focal path
+intervention for user \(i\) has likelihood ratio
+\[
+ L_{i,\epsilon}
+ =
+ \prod_{t\in\mathcal T_{i,T}}
+ \frac{q_{it,\epsilon}(A_{it}\mid\G_{n,t}^{-})}
+ {\pi_{it}^{A_{it}}(1-\pi_{it})^{1-A_{it}}},
+\qquad
+ \left.\partial_\epsilon\log L_{i,\epsilon}\right|_0
+ =
+ \sum_{t\in\mathcal T_{i,T}} Z_{it},
+ \tag{3.3}
+\]
+where \(\mathcal T_{i,T}\) is the prespecified set of directly tilted
+decisions.
+\end{proposition}
+
+\begin{proof}
+Factor the observed and intervened laws into their sequential baseline,
+assignment, and response kernels.  By Assumption~\ref{as:modularity}, the
+baseline and response kernels are identical under the two laws.  On a common
+history, both laws evaluate the same pooled update map; only the focal
+assignment kernel is replaced by (3.1).  All other factors cancel.  Taking a
+logarithm and differentiating gives the sum of the one-step scores in (3.2).
+\end{proof}
+
+\subsection{Algorithm-conditional, realized-design, and population targets}
+
+Let \(Y_i\) be a generic outcome functional.  For a path tilt, define
+\[
+ \Psi_{n,T}^{\C}(\epsilon)
+ =
+ \frac1n\sum_{i=1}^n
+ \E_{\epsilon}^{(i)}(Y_i\mid\C_n),
+\qquad
+ \dot\Psi_{n,T}^{\C}
+ =
+ \left.\partial_\epsilon\Psi_{n,T}^{\C}(\epsilon)\right|_0.
+ \tag{3.4}
+\]
+
+\begin{theorem}[Finite-array identification]\label{thm:identification}
+Under the assumptions of Proposition~\ref{prop:likelihood},
+\[
+ \dot\Psi_{n,T}^{\C}
+ =
+ \frac1n\sum_{i=1}^{n}
+ \sum_{t\in\mathcal T_{i,T}}
+ \E(Y_iZ_{it}\mid\C_n).
+ \tag{3.5}
+\]
+Under Assumptions~\ref{as:responses}--\ref{as:causal}, (3.5) is the
+causal derivative of the feedback-on focal intervention.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:likelihood},
+\[
+ \E_\epsilon^{(i)}(Y_i\mid\C_n)
+ =
+ \E(Y_iL_{i,\epsilon}\mid\C_n).
+\]
+Differentiate at zero, apply Assumption~\ref{as:differentiability}, and
+use \(\partial_\epsilon L_{i,\epsilon}|_0
+=\sum_{t\in\mathcal T_{i,T}}Z_{it}\).  Average over users.
+\end{proof}
+
+For a local term, let
+\[
+ Q_{it}^{Y}(a)
+ =
+ \E(Y_i\mid\G_{n,t}^{-},A_{it}=a).
+\]
+The realized-design target is
+\[
+ \Theta_{n,T}^{R}(Y,g)
+ =
+ \frac1n\sum_{i=1}^{n}
+ \sum_{t\in\mathcal T_{i,T}}
+ \pi_{it}(1-\pi_{it})g_{it}
+ \{Q_{it}^{Y}(1)-Q_{it}^{Y}(0)\}.
+ \tag{3.6}
+\]
+It is random because it evaluates the local contrast at the global histories
+actually reached by the pooled trial.
+
+\begin{corollary}[Target bridge]\label{cor:bridge}
+Under Theorem~\ref{thm:identification},
+\[
+ \E\{\Theta_{n,T}^{R}(Y,g)\mid\C_n\}
+ =
+ \dot\Psi_{n,T}^{\C}.
+ \tag{3.7}
+\]
+\end{corollary}
+
+\begin{proof}
+Condition each \(Y_iZ_{it}\) in (3.5) first on
+\((\G_{n,t}^{-},A_{it})\).  Integrating over the Bernoulli action gives
+\[
+ \E(Y_iZ_{it}\mid\G_{n,t}^{-})
+ =
+ \pi_{it}(1-\pi_{it})g_{it}
+ \{Q_{it}^{Y}(1)-Q_{it}^{Y}(0)\}.
+\]
+Sum and apply the tower property.
+\end{proof}
+
+Later we define a deterministic target-population version
+\(\theta_{n,T}^{P}\).  The distinction is essential:
+\[
+\text{realized adaptive history}
+\quad\longrightarrow\quad
+\Theta_{n,T}^{R}
+\quad\neq\quad
+\theta_{n,T}^{P}
+\quad\longleftarrow\quad
+\text{repeated target-population trials}.
+\]
+
+\section{Estimation and the common joint-asymptotic engine}
+
+\subsection{Known-design augmentation}
+
+For any predictable working regression \(\bar Q_{it}(a)\), define
+\[
+ U_{it}(\bar Q)
+ =
+ Z_{it}\{Y_i-\bar Q_{it}(A_{it})\}
+ +
+ \pi_{it}(1-\pi_{it})g_{it}
+ \{\bar Q_{it}(1)-\bar Q_{it}(0)\}.
+ \tag{4.1}
+\]
+
+\begin{proposition}[Exact conditional centering]\label{prop:centering}
+For every predictable \(\bar Q_{it}\),
+\[
+ \E\{U_{it}(\bar Q)\mid\G_{n,t}^{-}\}
+ =
+ \pi_{it}(1-\pi_{it})g_{it}
+ \{Q_{it}^{Y}(1)-Q_{it}^{Y}(0)\}.
+ \tag{4.2}
+\]
+Thus correct outcome regression is an efficiency device, not a requirement
+for centering under the known adaptive randomization law.
+\end{proposition}
+
+\begin{proof}
+Conditional on \(\G_{n,t}^{-}\), integrate the first term in (4.1) over
+\(A_{it}\).  The contribution involving \(\bar Q_{it}\) equals the
+negative of the second term except for the true conditional contrast,
+which yields (4.2).
+\end{proof}
+
+When \(Y_i\) is distal, (4.1) reuses the same future outcome at many decision
+times.  It is therefore not itself a sequence of martingale differences.
+A backward Bellman or Doob decomposition converts its estimation error into
+chronological innovations.  Crucially, the complete innovation associated
+with a response reveal includes its effect on all future learned
+randomization probabilities.
+
+\subsection{Chronological expansion}
+
+Let \(m\to\infty\) index an arbitrary sequence
+\((n_m,T_m)\).  Refine the experiment into a chronological filtration
+\[
+ \F_{m,0}\subset\F_{m,1}\subset\cdots\subset\F_{m,K_m},
+\]
+revealing baseline blocks, actions, responses, policy updates, and terminal
+outcomes in their actual order.  Let \(\theta_m^R\) denote the relevant
+realized-design target from one of the three regimes.
+
+\begin{assumption}[Complete asymptotic linearity]\label{as:linear}
+The estimator has an expansion
+\[
+ \widehat\theta_m-\theta_m^R
+ =
+ \sum_{k=1}^{K_m}\xi_{m,k}+r_m,
+\qquad
+ \E(\xi_{m,k}\mid\F_{m,k-1})=0,
+ \tag{4.3}
+\]
+where \(\xi_{m,k}\) is the complete Bellman/Doob innovation for reveal \(k\),
+including first-order pooled-policy feedback.  The remainder satisfies the
+rate condition in Theorem~\ref{thm:joint}.
+\end{assumption}
+
+Define predictable variation and its fine chronological estimate:
+\[
+ V_m
+ =
+ \sum_{k=1}^{K_m}
+ \E(\xi_{m,k}^2\mid\F_{m,k-1}),
+\qquad
+ \widehat V_m
+ =
+ \sum_{k=1}^{K_m}\widehat\xi_{m,k}^{\,2}.
+ \tag{4.4}
+\]
+The inferential sample size is determined by \(V_m\), not declared in
+advance to be \(n\), \(T\), or \(nT\).
+
+\begin{theorem}[Joint user--time conditional coverage]\label{thm:joint}
+Suppose there is a positive \(\F_{m,0}\)-measurable scale \(v_m\) such that
+\begin{align}
+ V_m/v_m^2&\to_{\Pp}1, \tag{4.5}\\
+ v_m^{-2}\sum_{k=1}^{K_m}
+ \E\!\left[
+ \xi_{m,k}^{2}\I\{|\xi_{m,k}|>\varepsilon v_m\}
+ \mid\F_{m,k-1}
+ \right]&\to_{\Pp}0
+ \quad\text{for every }\varepsilon>0, \tag{4.6}\\
+ r_m/v_m&\to_{\Pp}0, \tag{4.7}\\
+ \widehat V_m/V_m&\to_{\Pp}1. \tag{4.8}
+\end{align}
+Then, conditionally on \(\F_{m,0}\) in probability,
+\[
+ \frac{\widehat\theta_m-\theta_m^R}{\sqrt{\widehat V_m}}
+ \rightsquigarrow N(0,1).
+ \tag{4.9}
+\]
+The theorem applies to fixed \(T\) with \(n\to\infty\), fixed \(n\) with
+\(T\to\infty\), or arbitrary joint growth.  No limit for \(n_m/T_m\) is
+required.
+\end{theorem}
+
+\begin{proof}
+Apply the conditional martingale triangular-array central limit theorem to
+\(\xi_{m,k}/v_m\).  Equations (4.5)--(4.6) are conditional variance
+stabilization and conditional Lindeberg, so
+\[
+ v_m^{-1}\sum_k\xi_{m,k}
+ \rightsquigarrow N(0,1)
+\]
+conditionally on \(\F_{m,0}\).  Equation (4.7) removes the asymptotic
+linearization remainder.  Equations (4.5) and (4.8) give
+\(\widehat V_m/v_m^2\to_{\Pp}1\).  Conditional Slutsky yields (4.9).
+\end{proof}
+
+\begin{lemma}[Two useful verification conditions]\label{lem:verification}
+Suppose (4.5) holds.
+\begin{enumerate}[label=(\roman*)]
+\item If, for some \(\delta>0\),
+\[
+ \E(|\xi_{m,k}|^{2+\delta}\mid\F_{m,k-1})
+ \leq Cq_{m,k}^{1+\delta/2},
+\qquad
+ q_{m,k}=\E(\xi_{m,k}^2\mid\F_{m,k-1}),
+\]
+uniformly, and
+\[
+ \max_kq_{m,k}/V_m\to_{\Pp}0,
+ \tag{4.10}
+\]
+then conditional Lindeberg (4.6) holds.
+\item If
+\[
+ v_m^{-4}\sum_k
+ \E\!\left[
+ \{\xi_{m,k}^2-q_{m,k}\}^2\mid\F_{m,k-1}
+ \right]\to_{\Pp}0
+ \tag{4.11}
+\]
+and
+\[
+ \sum_k(\widehat\xi_{m,k}-\xi_{m,k})^2=\op(v_m^2),
+ \tag{4.12}
+\]
+then \(\widehat V_m/V_m\to_{\Pp}1\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), conditional Markov inequality bounds the Lindeberg expression by
+a constant times
+\[
+ \frac{\sum_kq_{m,k}^{1+\delta/2}}{V_m^{1+\delta/2}}
+ \leq
+ \left(\frac{\max_kq_{m,k}}{V_m}\right)^{\delta/2},
+\]
+up to the variance-stabilization factor.  This converges to zero.
+
+For (ii), the variables \(\xi_{m,k}^2-q_{m,k}\) form a
+martingale-difference array.  Conditional Chebyshev and (4.11) imply
+\(\sum_k\xi_{m,k}^2-V_m=\op(v_m^2)\).  Expand
+\(\widehat\xi_{m,k}^2-\xi_{m,k}^2\) and use Cauchy--Schwarz with
+(4.12) and \(\sum_k\xi_{m,k}^2=\Op(v_m^2)\).  Division by \(V_m\)
+completes the proof.
+\end{proof}
+
+\begin{remark}[Exploration and raw versus normalized effects]
+For the log-odds derivative, the local design information is proportional to
+\[
+ \iota_{it}
+ =
+ \pi_{it}(1-\pi_{it})g_{it}^{2}.
+ \tag{4.13}
+\]
+The primitive requirement is divergence and no dominance of the relevant
+Bellman information, not a fixed positive clipping constant.  A raw derivative
+can collapse toward zero as exploration vanishes.  A normalized treatment
+contrast divides by a design factor of order \(\pi_{it}(1-\pi_{it})\) and
+therefore requires effective information such as
+\(\sum_{i,t}\iota_{it}\to\infty\).  These two scales should not be conflated.
+\end{remark}
+
+\section{Regime I: a single distal endpoint}
+
+\subsection{Target and estimator}
+
+Let \(Y_i^D\) be observed once after the \(T\) decision times.  Let
+\(h_{t,T}\) be prespecified temporal weights and replace \(g_{it}\) by
+\(h_{t,T}g_{it}\) in the path tilt.  The realized target is
+\[
+ \Theta_{n,T}^{D,R}
+ =
+ \frac1n\sum_{i=1}^{n}\sum_{t=1}^{T}
+ h_{t,T}\pi_{it}(1-\pi_{it})g_{it}
+ \{Q_{it}^{D}(1)-Q_{it}^{D}(0)\},
+ \tag{5.1}
+\]
+where
+\[
+ Q_{it}^{D}(a)
+ =
+ \E(Y_i^D\mid\G_{n,t}^{-},A_{it}=a).
+\]
+The weights determine whether (5.1) is a total trajectory derivative, a time
+average, or a scientifically weighted summary.  They must be chosen before
+seeing the outcome data.
+
+Define the weighted trajectory score
+\[
+ S_{i,T}
+ =
+ \sum_{t=1}^{T}h_{t,T}g_{it}(A_{it}-\pi_{it}).
+ \tag{5.2}
+\]
+The unaugmented identification statistic is
+\[
+ F_{n,T}^{D}
+ =
+ \frac1n\sum_{i=1}^{n}Y_i^D S_{i,T}.
+\]
+A feasible estimator should use the Bellman-augmented version of
+Proposition~\ref{prop:centering}; its chronological expansion must include
+the effect of each response on later pooled assignments.
+
+\subsection{Distal assumptions}
+
+\begin{assumption}[D1: cross-user growth]\label{as:D1}
+\(n=n_m\to\infty\).  The horizon \(T=T_m\) may be fixed or may grow jointly
+with \(n\).
+\end{assumption}
+
+\begin{assumption}[D2: terminal moments and nondegeneracy]\label{as:D2}
+For some \(\delta>0\), terminal residuals and weighted trajectory scores have
+uniform conditional \(2+\delta\) moments after scaling.  The aggregate
+terminal predictable variation is nondegenerate, and no user's terminal
+reveal contributes a nonvanishing fraction of total variation:
+\[
+ \frac{\max_{i\leq n}
+   \E\{(\xi_{i,Y}^{D})^2\mid\F_{i,Y}^{-}\}}
+ {V_{n,T}^{D}}
+ \to_{\Pp}0.
+ \tag{5.3}
+\]
+\end{assumption}
+
+\begin{assumption}[D3: trajectory-score control]\label{as:D3}
+The weights \(h_{t,T}\), directions, and adaptive Bellman continuation terms
+are scaled so that the predictable variation stabilizes.  A transparent
+sufficient condition is a uniform \(2+\delta\) bound on the normalized
+\(S_{i,T}\) and on the corresponding Bellman multipliers.  More generally,
+the actual fine increments must satisfy (4.5), (4.10), and (4.11).
+\end{assumption}
+
+\begin{assumption}[D4: policy feedback and nuisance estimation]\label{as:D4}
+Every first-order effect of a response on future pooled-policy states is either
+included in \(\xi_{m,k}^{D}\) or shown negligible relative to
+\(\sqrt{V_{n,T}^{D}}\).  Fitted Bellman innovations satisfy (4.12), and the
+remaining estimator remainder satisfies (4.7).
+\end{assumption}
+
+\begin{theorem}[Distal-outcome coverage]\label{thm:distal}
+Under Assumptions~\ref{as:predictability}--\ref{as:differentiability},
+\ref{as:linear}, and D1--D4,
+\[
+ \frac{
+   \widehat\Theta_{n,T}^{D}-\Theta_{n,T}^{D,R}
+ }{
+   \sqrt{\widehat V_{n,T}^{D}}
+ }
+ \rightsquigarrow N(0,1)
+ \tag{5.4}
+\]
+along every allowed joint sequence \((n,T)\).
+\end{theorem}
+
+\begin{proof}
+Assumption D4 gives the complete expansion (4.3) and the negligible
+remainder.  D2--D3 provide variance stabilization, the conditional moment
+bound, and maximal no dominance.  Lemma~\ref{lem:verification}(i) supplies
+conditional Lindeberg; D4 and Lemma~\ref{lem:verification}(ii) supply
+consistent studentization.  Theorem~\ref{thm:joint} gives (5.4).
+\end{proof}
+
+\begin{proposition}[Why \(T\) cannot generally replace \(n\)]\label{prop:distal-necessity}
+In the nonparametric distal model, fixed \(n\) and \(T\to\infty\) do not
+provide a general Gaussian approximation for a nondegenerate distal target.
+In particular, there is a regular submodel in which the maximum terminal
+block contributes at least \(1/n\) of total terminal variation for every
+\(T\).
+\end{proposition}
+
+\begin{proof}
+Consider the submodel in which all preterminal states and rewards are known
+once the treatment path is observed, and
+\[
+ Y_i^D=\mu_i(A_{i,1:T})+\varepsilon_i,
+\]
+where, conditional on the preterminal filtration, the
+\(\varepsilon_i\) are independent with variances bounded above and below.
+The terminal part of any regular influence representation contains
+\[
+ \xi_{i,Y}^{D}
+ =
+ n^{-1}S_{i,T}\varepsilon_i
+\]
+up to projection and normalization.  There are only \(n\) independent
+terminal reveals.  Since the nonnegative terminal variance shares sum to
+one, their maximum is at least \(1/n\).  If \(n\) is fixed, the maximal
+share does not vanish, so a general Lindeberg argument based on increasing
+\(T\) is impossible.  Special parametric structure or degenerating terminal
+noise could yield a different conclusion, but neither is available in the
+nonparametric distal model.
+\end{proof}
+
+\begin{remark}
+The proposition does not say that \(T\) is irrelevant.  Growing \(T\) changes
+the target, the trajectory score, and the policy-feedback burden.  It says
+that repeated treatment decisions attached to one distal residual do not
+create repeated distal-outcome replication.
+\end{remark}
+
+\section{\texorpdfstring{Regime II: time-averaged finite-\(\Delta\) cumulative utility}
+{Regime II: time-averaged finite-Delta cumulative utility}}
+
+\subsection{Window target}
+
+Let \(R_{it}\) be a time-local reward.  Let
+\(\Delta=\Delta_T\leq T\) be prespecified in scientific time units and define
+\[
+ U_{i,t}^{(\Delta)}
+ =
+ \frac1{\Delta}
+ \sum_{\ell=0}^{\Delta-1}R_{i,t+\ell},
+\qquad
+ t\leq T-\Delta+1.
+ \tag{6.1}
+\]
+The division by \(\Delta\) keeps the same units as \(R\).  Omitting it defines
+accumulated-window utility and produces a different scale when the decision
+grid changes.
+
+For the effect indexed by \(t\), directly tilt only \(A_{it}\), then rerun
+the same adaptive update map through \(t+\Delta-1\).  Let
+\[
+ Q_{it}^{(\Delta)}(a)
+ =
+ \E\{U_{i,t}^{(\Delta)}
+ \mid\G_{n,t}^{-},A_{it}=a\}.
+\]
+The time-averaged realized target is
+\[
+ \overline\Theta_{n,T,\Delta}^{R}
+ =
+ \frac{1}{n(T-\Delta+1)}
+ \sum_{i=1}^{n}\sum_{t=1}^{T-\Delta+1}
+ \pi_{it}(1-\pi_{it})g_{it}
+ \{Q_{it}^{(\Delta)}(1)-Q_{it}^{(\Delta)}(0)\}.
+ \tag{6.2}
+\]
+
+\begin{proposition}[Finite-window identification]\label{prop:window-id}
+Under the finite-array assumptions,
+\[
+ \overline\Theta_{n,T,\Delta}^{R}
+ \]
+is the average of the local derivatives of
+\(\E\{U_{i,t}^{(\Delta)}\}\) with respect to the focal time-\(t\) log-odds
+tilt.  Its Bellman recursion stops after \(t+\Delta-1\).  No assumption
+about causal effects on rewards after the window is required.
+\end{proposition}
+
+\begin{proof}
+Apply Theorem~\ref{thm:identification} separately to the single-decision
+tilt at each \(t\), using \(U_{i,t}^{(\Delta)}\) as the outcome.  The
+binary conditional calculation in Corollary~\ref{cor:bridge} gives each
+summand of (6.2).  Backward conditioning has zero continuation value after
+\(t+\Delta-1\) because rewards after that time are absent from (6.1).
+Average the finite set of derivatives.
+\end{proof}
+
+\subsection{Window assumptions}
+
+\begin{assumption}[W1: prespecified window and moments]\label{as:W1}
+\(\Delta_T\) and the normalization in (6.1) are prespecified.  Rewards,
+directions, and complete local innovations have uniform conditional
+\(2+\delta\) moments for some \(\delta>0\).
+\end{assumption}
+
+\begin{assumption}[W2: complete influence range or high-level no dominance]\label{as:W2}
+One of the following holds.
+\begin{enumerate}[label=(\alph*)]
+\item There is an algorithmic memory length \(b=b_T\) such that a reveal can
+affect the complete score for at most \(C(\Delta+b)\) neighboring window
+origins.
+\item Without finite memory, the complete chronological increments,
+including all pooled-policy feedback, directly satisfy (4.5), (4.10),
+and (4.11).
+\end{enumerate}
+Permanent learner memory is allowed only through (b); it is not made harmless
+by fixing the scientific outcome window.
+\end{assumption}
+
+\begin{assumption}[W3: exploration and long-run variance]\label{as:W3}
+Let
+\[
+ c_{n,T}
+ =
+ \inf_{i,t}
+ \min\{\pi_{it},1-\pi_{it}\}
+\]
+over informative window cells.  In the bounded-range subclass, the normalized
+contrast has long-run variance bounded above and below after accounting for
+window overlap, and
+\[
+ \frac{nTc_{n,T}}{\Delta+b}\to\infty.
+ \tag{6.3}
+\]
+For raw log-odds derivatives, the variance can shrink with \(c_{n,T}\);
+condition (6.3) is the effective-replication condition needed for a
+nondegenerate normalized contrast and for no dominance.
+\end{assumption}
+
+\begin{assumption}[W4: nuisance and boundary control]\label{as:W4}
+Fitted window-Bellman innovations satisfy (4.12), the averaged remainder is
+negligible at the standard-error scale, and boundary windows contribute
+negligibly.  If \(\Delta_T\) grows because the grid is refined, then
+\[
+ \Delta_T=o(T).
+ \tag{6.4}
+\]
+\end{assumption}
+
+\begin{theorem}[Finite-window joint coverage]\label{thm:window}
+Under the finite-array assumptions, Assumption~\ref{as:linear}, and
+W1--W4,
+\[
+ \frac{
+   \widehat{\overline\Theta}_{n,T,\Delta}
+   -
+   \overline\Theta_{n,T,\Delta}^{R}
+ }{
+   \sqrt{\widehat V_{n,T,\Delta}}
+ }
+ \rightsquigarrow N(0,1).
+ \tag{6.5}
+\]
+This includes fixed \(n\) with \(T\to\infty\) when (6.3) holds.
+\end{theorem}
+
+\begin{proof}
+For each \(t\), write the complete chronological expansion
+\[
+ \widehat\Theta_{t,\Delta}-\Theta_{t,\Delta}^{R}
+ =
+ \sum_{k}\xi_{k,t,\Delta}+r_{t,\Delta}.
+\]
+Average over \(t\) and interchange finite sums:
+\[
+ \widehat{\overline\Theta}_{T,\Delta}
+ -
+ \overline\Theta_{T,\Delta}^{R}
+ =
+ \sum_k
+ \underbrace{
+ \frac1{T-\Delta+1}
+ \sum_t\xi_{k,t,\Delta}
+ }_{\overline\xi_{k,\Delta}}
+ +
+ \overline r_{\Delta}.
+ \]
+Deterministic averaging preserves the martingale-difference property.
+Under W2(a), each local reveal appears in at most \(O(\Delta+b)\)
+overlapping complete scores.  Counting covariance pairs and using the
+two-sided long-run variance bound shows that the normalized-contrast
+variance is of order
+\[
+ \frac{\Delta+b}{nTc_{n,T}},
+\]
+while the maximal variance share is
+\[
+ O_{\Pp}\!\left\{\frac{\Delta+b}{nTc_{n,T}}\right\}.
+\]
+Thus (6.3) gives no dominance.  W1 supplies the conditional moment bound,
+so Lemma~\ref{lem:verification}(i) gives Lindeberg.  W4 and
+Lemma~\ref{lem:verification}(ii) give negligible remainder and consistent
+studentization.  Under W2(b), these conclusions are assumed directly for
+the complete array.  Theorem~\ref{thm:joint} proves (6.5).
+\end{proof}
+
+\begin{remark}[What fixed \(\Delta\) does and does not buy]
+Fixing \(\Delta\) removes the need to claim that causal effects after the
+window decay; those effects are outside the estimand.  It does not remove
+dependence created by overlapping windows or permanent pooled-policy memory.
+Those dependencies remain in the chronological meat.
+\end{remark}
+
+\begin{remark}[Interpretation with fixed \(n\)]
+When \(n\) is fixed and \(T\to\infty\), Theorem~\ref{thm:window} estimates a
+time-average target for the enrolled users or response systems.  It does not
+by itself generalize to a superpopulation of new users.  Population
+generalization in Section~\ref{sec:population} requires \(n\to\infty\) or
+additional, explicitly parametric homogeneity assumptions.
+\end{remark}
+
+\section{Regime III: full cumulative long-term average reward}
+
+\subsection{Finite-horizon average-reward target}
+
+Define
+\[
+ \overline R_{i,T}
+ =
+ \frac1T\sum_{u=1}^{T}R_{iu}.
+ \tag{7.1}
+\]
+Tilt the focal user's kernel at every prespecified decision time and rerun the
+pooled algorithm through the full horizon.  Define reward-to-go quantities
+\begin{align}
+ V_{i,T+1}^{R}&=0, \notag\\
+ Q_{it}^{R}
+ &=
+ \E(R_{it}+V_{i,t+1}^{R}\mid\G_{n,t}), \notag\\
+ V_{it}^{R}
+ &=
+ \E(Q_{it}^{R}\mid\G_{n,t}^{-}), \notag\\
+ Q_{it}^{R,\mathrm{loc}}(a)
+ &=
+ \E(Q_{it}^{R}\mid\G_{n,t}^{-},A_{it}=a).
+ \tag{7.2}
+\end{align}
+
+\begin{proposition}[Average-reward Bellman reduction]\label{prop:average-id}
+The realized finite-horizon derivative is
+\[
+ \Theta_{n,T}^{A,R}
+ =
+ \frac1{nT}\sum_{i=1}^{n}\sum_{t=1}^{T}
+ \pi_{it}(1-\pi_{it})g_{it}
+ \{Q_{it}^{R,\mathrm{loc}}(1)
+   -Q_{it}^{R,\mathrm{loc}}(0)\}.
+ \tag{7.3}
+\]
+\end{proposition}
+
+\begin{proof}
+Let \(R_{i,<t}=\sum_{u<t}R_{iu}\), which is
+\(\G_{n,t}^{-}\)-measurable.  Backward induction in (7.2) gives
+\[
+ \E(\overline R_{i,T}\mid\G_{n,t}^{-},A_{it}=a)
+ =
+ T^{-1}\{R_{i,<t}+Q_{it}^{R,\mathrm{loc}}(a)\}.
+\]
+When this expression is multiplied by the centered score \(Z_{it}\), the
+past-reward term vanishes.  Apply Corollary~\ref{cor:bridge}, sum over
+times and users, and retain the factor \(1/T\).
+\end{proof}
+
+The finite-\(T\) target (7.3) is identified without stationarity.  Growing-\(T\)
+inference and an infinite-horizon interpretation are separate questions.
+
+\subsection{Forgetting and Poisson assumptions}
+
+\begin{assumption}[A1: bounded moments]\label{as:A1}
+Rewards, directions, and centered one-step innovations have uniform
+conditional \(2+\delta\) moments.  Bounded rewards and directions are a
+simple sufficient condition.
+\end{assumption}
+
+\begin{assumption}[A2: uniform forgetting or Poisson control]\label{as:A2}
+One of the following holds uniformly in \(n\), \(T\), and the realized
+predictable assignment sequence.
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Geometric forgetting.}  For the augmented user--policy
+transition operators \(\mathcal P_{t:t+k}\),
+\[
+ \osc\{\mathcal P_{t:t+k}f\}
+ \leq C\rho^k\osc(f),
+ \qquad 0<\rho<1,
+ \tag{7.4}
+\]
+for centered bounded response functionals relevant to the target.
+\item \textbf{Uniform Poisson equation.}  The centered reward admits a
+differential-value representation with solution \(h_{n,t}\) satisfying
+\[
+ \sup_{n,t}\osc(h_{n,t})<\infty,
+ \tag{7.5}
+\]
+and the associated martingale remainder is uniformly negligible after
+the \(1/T\) normalization.
+\end{enumerate}
+This is a forgetting condition on the observable augmented process; it does
+not require the analyst to posit a correctly specified finite-state MDP.
+\end{assumption}
+
+\begin{assumption}[A3: long-run information and no dominance]\label{as:A3}
+Let \(I_{n,T}^{B}\) be the unnormalized predictable information carried by
+the complete average-reward Bellman innovations, before applying the
+\(1/(nT)\) target normalization.  Let \(\widetilde q_{n,T,k}^{A}\) be the
+corresponding unnormalized contribution of reveal \(k\).  Then
+\[
+ I_{n,T}^{B}\to_{\Pp}\infty,
+\qquad
+ \frac{\max_k \widetilde q_{n,T,k}^{A}}
+ {\sum_k\widetilde q_{n,T,k}^{A}}
+ \to_{\Pp}0,
+ \tag{7.6}
+\]
+with the conditional moment and variance-stabilization conditions of
+Theorem~\ref{thm:joint}.  In a bounded Bellman subclass with a
+nonvanishing fraction of informative cells, the screening condition
+\[
+ nTc_{n,T}\to\infty
+ \tag{7.7}
+\]
+is sufficient for normalized contrasts.
+\end{assumption}
+
+\begin{assumption}[A4: nuisance and target-limit control]\label{as:A4}
+Fitted differential values and complete innovations satisfy (4.12), and
+the estimator remainder satisfies (4.7).  If inference is reported for an
+infinite-horizon target \(\theta_{\infty}^{A}\), rather than the
+finite-\(T\) target, then a deterministic target sequence exists and
+\[
+ \theta_{T}^{A,P}\to\theta_{\infty}^{A},
+\qquad
+ \frac{\theta_{T}^{A,P}-\theta_{\infty}^{A}}
+ {\se(\widehat\theta_{n,T}^{A})}
+ \to 0.
+ \tag{7.8}
+\]
+\end{assumption}
+
+\begin{lemma}[Uniform Bellman memory]\label{lem:bellman-memory}
+Under geometric forgetting (7.4), the oscillation of every centered
+finite-horizon differential value relevant to (7.3) is bounded by
+\[
+ \frac{C'}{1-\rho}
+ \tag{7.9}
+\]
+uniformly in \(T\).
+\end{lemma}
+
+\begin{proof}
+Write a differential value as the sum of future centered reward
+contributions.  The oscillation of the \(k\)-step contribution is bounded by
+\(C'\rho^k\).  Sum the geometric series:
+\[
+ \sum_{k=0}^{T-t}C'\rho^k
+ \leq
+ \frac{C'}{1-\rho}.
+\]
+\end{proof}
+
+\begin{theorem}[Long-term average-reward coverage]\label{thm:average}
+Under the finite-array assumptions, Assumption~\ref{as:linear}, and
+A1--A4,
+\[
+ \frac{
+ \widehat\Theta_{n,T}^{A}
+ -
+ \Theta_{n,T}^{A,R}
+ }{
+ \sqrt{\widehat V_{n,T}^{A}}
+ }
+ \rightsquigarrow N(0,1)
+ \tag{7.10}
+\]
+along every joint sequence satisfying (7.6).  If (7.8) and the population
+conditions in Section~\ref{sec:population} also hold, the same interval can
+be centered on \(\theta_{\infty}^{A}\).
+\end{theorem}
+
+\begin{proof}
+Under A2(a), Lemma~\ref{lem:bellman-memory} prevents an early reveal from
+acquiring an \(O(T)\) continuation multiplier.  Under A2(b), the same
+uniform control is assumed through the Poisson representation.  A1 and A3
+therefore imply the conditional moment, variance-stabilization, and
+no-dominance conditions of Theorem~\ref{thm:joint}.  A4 and
+Lemma~\ref{lem:verification}(ii) give the negligible remainder and
+consistent meat.  This proves (7.10).
+
+For an infinite-horizon population target, add and subtract
+\(\theta_T^{A,P}\).  Equation (7.8) makes the finite-\(T\) approximation
+error negligible at the standard-error scale.  The population transfer
+itself follows from Theorem~\ref{thm:population} below.
+\end{proof}
+
+\begin{remark}[Why exploration is not enough]
+Without A2, a response early in the study may affect rewards and pooled
+assignment probabilities throughout the entire remaining horizon.  Its
+chronological variance share can then remain nonnegligible even when
+\(nTc_{n,T}\to\infty\).  A clipping rule guarantees action support after a
+state is reached; it does not create temporal forgetting.
+\end{remark}
+
+\section{Deterministic population generalization}\label{sec:population}
+
+\subsection{Target population}
+
+Let \(P_0\) denote the target distribution of full user response systems.
+For a specified sample size, horizon, algorithm, intervention direction, and
+outcome regime, define
+\[
+ \theta_{n,T}^{P}
+ =
+ \E_{P_0,\Gamma^{(n)}}(\Theta_{n,T}^{R}).
+ \tag{8.1}
+\]
+The expectation averages over drawing users from \(P_0\), biological
+responses, treatment randomization, and the pooled learner's induced history.
+The algorithm remains part of the intervention specification.
+
+\begin{assumption}[G1: sampling or transportability]\label{as:G1}
+The enrolled response systems are independent draws from \(P_0\), conditional
+on prespecified common information.  If recruitment is not representative,
+selection variables and a stated sampling/transport model identify the
+\(P_0\) expectation, and the corresponding weights or nuisance functions are
+included in the estimator.
+\end{assumption}
+
+\begin{assumption}[G2: standardized trial mechanism]\label{as:G2}
+The eligibility rules, measurement process, outcome definition, direction,
+and pooled update-and-randomize map \(\Gamma^{(n)}\) are fixed across
+hypothetical repetitions used to define (8.1).  Assumptions
+\ref{as:responses}--\ref{as:causal} hold under \(P_0\).
+\end{assumption}
+
+\begin{assumption}[G3: growth for population generalization]\label{as:G3}
+\(n\to\infty\).  Growing \(T\) with fixed \(n\) may identify a time average
+for the enrolled users, but does not nonparametrically average over \(P_0\).
+\end{assumption}
+
+\subsection{Two routes from the realized target to the population target}
+
+Let \(s_m=\sqrt{V_m}\) denote the first-order standard-error scale for
+\(\widehat\theta_m-\Theta_m^R\).
+
+\begin{assumption}[G4-S: negligible target instability]\label{as:G4S}
+\[
+ \frac{\Theta_m^R-\theta_m^P}{s_m}
+ \to_{\Pp}0.
+ \tag{8.2}
+\]
+\end{assumption}
+
+This route is simple but strong: trial-to-trial variation of the learned
+design must be smaller than estimation error.
+
+\begin{assumption}[G4-L: explicit policy-learning expansion]\label{as:G4L}
+Alternatively,
+\[
+ \Theta_m^R-\theta_m^P
+ =
+ \sum_{k=1}^{K_m}\lambda_{m,k}
+ +
+ r_m^{\pi},
+\qquad
+ \E(\lambda_{m,k}\mid\F_{m,k-1})=0,
+ \tag{8.3}
+\]
+where \(r_m^{\pi}\) is negligible relative to the standard deviation of
+\(\sum_k(\xi_{m,k}+\lambda_{m,k})\).  The combined increments satisfy
+the variance-stabilization, Lindeberg, no-dominance, and meat-consistency
+conditions of Theorem~\ref{thm:joint}.  Their covariance is retained by
+forming the meat from \(\xi_{m,k}+\lambda_{m,k}\), not by adding two
+variance estimates as if they were independent.
+\end{assumption}
+
+\begin{theorem}[Population-target coverage]\label{thm:population}
+Suppose G1--G3 and the appropriate outcome-regime assumptions hold.
+\begin{enumerate}[label=(\roman*)]
+\item Under G4-S,
+\[
+ \frac{\widehat\theta_m-\theta_m^P}{\sqrt{\widehat V_m}}
+ \rightsquigarrow N(0,1).
+ \tag{8.4}
+\]
+\item Under G4-L, let
+\[
+ \widehat V_m^{P}
+ =
+ \sum_k(\widehat\xi_{m,k}+\widehat\lambda_{m,k})^2.
+\]
+If this meat is ratio-consistent for the combined predictable variation,
+\[
+ \frac{\widehat\theta_m-\theta_m^P}{\sqrt{\widehat V_m^{P}}}
+ \rightsquigarrow N(0,1).
+ \tag{8.5}
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), decompose
+\[
+ \widehat\theta_m-\theta_m^P
+ =
+ (\widehat\theta_m-\Theta_m^R)
+ +
+ (\Theta_m^R-\theta_m^P).
+\]
+The first term satisfies Theorem~\ref{thm:joint}; the second is negligible
+after studentization by G4-S.  Slutsky proves (8.4).
+
+For (ii), combine (4.3) and (8.3):
+\[
+ \widehat\theta_m-\theta_m^P
+ =
+ \sum_k(\xi_{m,k}+\lambda_{m,k})
+ +
+ r_m+r_m^\pi.
+\]
+Apply Theorem~\ref{thm:joint} to the combined martingale array and use the
+assumed ratio consistency of \(\widehat V_m^P\).
+\end{proof}
+
+\subsection{A Zhang-style primitive route}
+
+The next result translates G4-L into a familiar finite-dimensional
+policy-learning condition.  It is stated as a sufficient route, not as a
+necessary description of every stable adaptive algorithm.
+
+\begin{assumption}[G5: smooth finite-dimensional learner]\label{as:G5}
+For each \(t\),
+\[
+ \pi_{it}
+ =
+ \pi_t(X_{it};\widehat\beta_{t-1}),
+\qquad
+ \widehat\beta_{t-1}-\beta_{t-1}^{\star}
+ =
+ \sum_{k<t}\operatorname{IF}_{t-1,k}
+ +
+ r_{t-1}^{\beta},
+ \tag{8.6}
+\]
+where \(\beta_{t-1}^{\star}\) is deterministic under \(P_0\).  The map
+\(\beta\mapsto\pi_t(x;\beta)\) and the corresponding target map are
+differentiable near \(\beta_{t-1}^{\star}\).  For growing \(T\), the
+expansion, derivative envelopes, and remainders are controlled uniformly
+after applying the target's time weights.
+\end{assumption}
+
+\begin{proposition}[Primitive policy-learning expansion]\label{prop:zhang-route}
+Under G5, suppose the population target has the uniform Taylor expansion
+\[
+ \Theta_m^R-\theta_m^P
+ =
+ \sum_{t=1}^{T_m}
+ \dot\theta_{m,t}^{\top}
+ (\widehat\beta_{t-1}-\beta_{t-1}^{\star})
+ +
+ R_m^\pi,
+ \qquad
+ R_m^\pi=o_{\Pp}(s_m^P),
+ \tag{8.7}
+\]
+where \(s_m^P\) is the combined standard-deviation scale.  Define
+\[
+ \lambda_{m,k}
+ =
+ \sum_{t:k<t}
+ \dot\theta_{m,t}^{\top}
+ \operatorname{IF}_{t-1,k}.
+ \tag{8.8}
+\]
+If the aggregate remainders generated by \(r_{t-1}^{\beta}\) are
+\(o_{\Pp}(s_m^P)\), and the array \(\lambda_{m,k}\) satisfies the combined
+no-dominance and moment conditions, then G4-L holds.
+\end{proposition}
+
+\begin{proof}
+Substitute (8.6) into (8.7), interchange the finite sums, and collect the
+coefficient of each reveal \(k\).  This gives
+\[
+ \Theta_m^R-\theta_m^P
+ =
+ \sum_k\lambda_{m,k}
+ +
+ R_m^\pi
+ +
+ \sum_t\dot\theta_{m,t}^{\top}r_{t-1}^{\beta}.
+\]
+The two remainder assumptions make the last two terms
+\(o_{\Pp}(s_m^P)\).  The influence functions in (8.6) may be replaced by
+their Doob innovations with respect to the chronological filtration,
+yielding the martingale centering in G4-L.
+\end{proof}
+
+\begin{remark}[Relationship to Zhang, Janson, and Murphy]
+Their pooled longitudinal theory supplies a direct fixed-\(T\),
+\(n\to\infty\) implementation of the smooth finite-dimensional route,
+including the policy-learning contribution to the adaptive sandwich.
+Our primary realized-design theorem is more permissive because it does not
+require a deterministic policy limit.  The population corollary restores a
+stability or linearization requirement; it is therefore not uniformly
+stronger than their deterministic-target result.
+\end{remark}
+
+\subsection{Regime-specific deterministic limits}
+
+\begin{corollary}[Population limits for the three regimes]\label{cor:three-pop}
+Suppose Theorem~\ref{thm:population} applies.
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Distal endpoint.}  With fixed \(T\), (8.4) or (8.5) directly
+targets \(\theta_{T}^{D,P}\).  With growing \(T\), the weighted trajectory
+target must converge or remain explicitly indexed by \(T\).
+\item \textbf{Finite window.}  For a fixed scientific \(\Delta\), if
+\[
+ \theta_{T,\Delta}^{P}
+ =
+ \frac1{T-\Delta+1}\sum_{t=1}^{T-\Delta+1}\theta_{t,\Delta}^{P}
+ \to\theta_{\Delta}^{P}
+ \]
+and
+\[
+ \frac{\theta_{T,\Delta}^{P}-\theta_{\Delta}^{P}}
+ {\se(\widehat\theta_{n,T,\Delta})}\to0,
+ \tag{8.9}
+\]
+the same interval covers \(\theta_{\Delta}^{P}\).
+\item \textbf{Long-term average.}  If the average-reward target satisfies
+(7.8), the population interval covers \(\theta_{\infty}^{A}\).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Each statement follows by adding and subtracting the deterministic
+finite-\(T\) population target.  The displayed approximation errors are
+negligible at the relevant standard-error scales, so Slutsky applies.
+\end{proof}
+
+\section{Assumption map and recommended paper architecture}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}P{0.21\textwidth}P{0.25\textwidth}Y@{}}
+\toprule
+\textbf{Result} & \textbf{Core assumptions} & \textbf{Interpretation}\\
+\midrule
+Finite-array identification &
+Predictability, fresh randomization, modular feedback, support and
+differentiability; causal consistency for causal language &
+No policy convergence, fixed clip, or asymptotics required\\
+\addlinespace
+Realized-design joint CLT &
+Complete chronological expansion, predictable-variation stabilization,
+Lindeberg/no dominance, negligible remainder, consistent fine meat &
+Works along any \((n,T)\) sequence that actually supplies replication\\
+\addlinespace
+Distal outcome &
+Joint CLT plus \(n\to\infty\), terminal moments, trajectory-score control &
+\(T\) changes the path target but cannot replace independent distal outcomes\\
+\addlinespace
+Finite \(\Delta\)-window &
+Joint CLT plus bounded/no-dominant complete influence range, overlap-aware
+meat, \(nTc/(\Delta+b)\to\infty\) in a primitive subclass &
+Fixed \(n\), growing \(T\) is allowed for a finite-user time-average target\\
+\addlinespace
+Long-term average &
+Joint CLT plus uniform forgetting or Poisson control, long-run information,
+target-limit approximation &
+Avoids a full parametric MDP but still pays for long memory\\
+\addlinespace
+Fixed population &
+Representative sampling or transport, \(n\to\infty\), standardized
+algorithm, plus negligible target instability or policy-learning expansion &
+Provides generalization beyond the realized trial\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+For the first paper, the recommended order is:
+\begin{enumerate}
+\item binary pooled-adaptive data law and focal log-odds intervention;
+\item finite-array identification and target bridge;
+\item common chronological martingale theorem and feasible variance;
+\item the three outcome regimes as substantive corollaries;
+\item deterministic population generalization;
+\item simulations and an application comparing naive user sandwiches with the
+fine chronological sandwich.
+\end{enumerate}
+
+\section{Proof obligations for integration into the main paper}
+
+The results above are complete under the displayed high-level
+chronological-expansion assumptions.  Before journal submission, the following
+model-specific interfaces should be proved for the estimator and algorithm
+actually used in the paper.
+
+\begin{enumerate}
+\item \textbf{Feasible Bellman estimator.}  Give the exact recursion and
+estimating equations for the distal, window, and average-reward estimators.
+\item \textbf{Policy-feedback increment.}  Derive the continuation effect of
+one response reveal on later pooled assignments.  State precisely when it is
+included in the meat and when it is negligible.
+\item \textbf{Nuisance rates.}  Verify (4.12) for the chosen predictable,
+cross-fitted, or stacked nuisance strategy.
+\item \textbf{Population route.}  Decide whether the application can defend
+G4-S.  If not, implement G4-L and estimate the policy-learning contribution.
+\item \textbf{Long-run primitive condition.}  Choose geometric forgetting or
+a Poisson-equation assumption and verify it for a transparent algorithmic
+subclass.  Do not present clipping as a substitute.
+\item \textbf{Window covariance.}  Retain overlap and algorithmic memory in
+the chronological variance; do not use independent-window standard errors.
+\item \textbf{Distal necessity.}  Keep \(n\to\infty\) in the distal theorem,
+even when the general joint-array theorem also permits fixed-\(n\) sequences
+for other targets.
+\end{enumerate}
+
+\section{Discussion}
+
+The main conceptual move is to condition on the adaptive design that actually
+occurred before asking for a stronger population statement.  This makes valid
+inference compatible with pooled, history-dependent randomization without
+pretending that users' observed trajectories are independent.  It does not
+make generalization free.  Population inference requires representative users
+and control of trial-to-trial learner variation.
+
+The three outcome regimes make the assumption tradeoff visible.  A distal
+outcome is scientifically broad but supplies only cross-user replication.  A
+fixed window deliberately truncates the scientific horizon and can use time
+replication without assuming causal decay after the window.  A long-term
+average retains the full horizon but must control the memory of the augmented
+response-and-learning process.  This graded structure is the substantive
+reason to keep all three cases in one paper.
+
+\begin{thebibliography}{99}
+
+\bibitem{Boruvka2018}
+A.~Boruvka, D.~Almirall, K.~Witkiewitz, and S.~A.~Murphy.
+\newblock Assessing time-varying causal effect moderation in mobile health.
+\newblock \emph{Journal of the American Statistical Association},
+113(523):1112--1121, 2018.
+
+\bibitem{HallHeyde1980}
+P.~Hall and C.~C.~Heyde.
+\newblock \emph{Martingale Limit Theory and Its Application}.
+\newblock Academic Press, 1980.
+
+\bibitem{Kennedy2019}
+E.~H.~Kennedy.
+\newblock Nonparametric causal effects based on incremental propensity score
+interventions.
+\newblock \emph{Journal of the American Statistical Association},
+114(526):645--656, 2019.
+
+\bibitem{KontoyiannisMeyn2003}
+I.~Kontoyiannis and S.~P.~Meyn.
+\newblock Spectral theory and limit theorems for geometrically ergodic Markov
+processes.
+\newblock \emph{The Annals of Applied Probability}, 13(1):304--362, 2003.
+
+\bibitem{Qian2021}
+T.~Qian, H.~Yoo, P.~Klasnja, D.~Almirall, and S.~A.~Murphy.
+\newblock Estimating time-varying causal excursion effects in mobile health
+with binary outcomes.
+\newblock \emph{Biometrika}, 108(3):507--527, 2021.
+
+\bibitem{ZhangJansonMurphy2023}
+K.~W.~Zhang, L.~Janson, and S.~A.~Murphy.
+\newblock Statistical inference after adaptive sampling for longitudinal
+data.
+\newblock arXiv:2202.07098, version 5, 2023.
+\newblock \url{https://arxiv.org/abs/2202.07098}.
+
+\end{thebibliography}
+
+\end{document}
