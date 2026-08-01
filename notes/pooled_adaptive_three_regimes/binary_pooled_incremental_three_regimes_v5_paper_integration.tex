@@ -261,7 +261,7 @@ k(i,t)=(t-1)n+i,
 \qquad
 i=1,\ldots,n,\quad t=1,\ldots,T-\Delta+1,
 \]
-so stage \(k\) adds participant \(i\)'s time-\(t\) observation after all earlier decision times and after participants \(1,\ldots,i-1\) at time \(t\).  A coarser batch ordering instead lets one stage add all \(n\) time-\(t\) observations at once.  A third is the ROME-style staged arrival pattern of Dempsey and Huch: one new participant enters at each stage while already enrolled participants advance one decision time, so stage \(k\) contains the in-horizon cells \((1,k),(2,k-1),\ldots,(k,1)\).  Any ordering is acceptable provided the filtration records exactly what was available before each treatment assignment, regression update, and learner update.
+so stage \(k\) adds participant \(i\)'s time-\(t\) observation after all earlier decision times and after participants \(1,\ldots,i-1\) at time \(t\).  It matters what ``observation'' means here, and we take a stage to add the whole block \((X_{it},A_{it},Y_{i,t+1})\), so that \(\F_{m,k(i,t)}\) reveals both the assignment and the proximal outcome.  A coarser batch ordering instead lets one stage add all \(n\) time-\(t\) blocks at once.  A third is the ROME-style staged arrival pattern of Dempsey and Huch: one new participant enters at each stage while already enrolled participants advance one decision time, so stage \(k\) contains the in-horizon cells \((1,k),(2,k-1),\ldots,(k,1)\).  Any ordering is acceptable provided the filtration records exactly what was available before each treatment assignment, regression update, and learner update.
 
 \subsection{Martingale inference for the intermediate outcome}
 \label{sec:paper-intermediate-theorem}
@@ -301,7 +301,7 @@ Three fitting schemes are worth distinguishing, because they differ in whether \
 \item \emph{Cross-fitting by participant.} The regression used for participant \(i\) is fit on a fold excluding participant \(i\)'s trajectory.  The cancellation removes the bias from a cell's own outcome, but the fitted values are not \(\F_{m,k(i,t)-1}\)-measurable, because a fold contains later observations from other participants.  Stage \(k\) therefore still perturbs the fits used at cells in other folds.
 \item \emph{Same-sample fitting.} Every observation influences every fitted value, so this feedback is present at all cells rather than only across folds.
 \end{enumerate}
-Only the first scheme makes the stage innovation defined below coincide with the explicit pseudo-outcome residual.  Under the other two it retains additional downstream terms, which is what makes the variance estimator in Assumption~\ref{as:paper-meat} the binding requirement.
+Only the first scheme makes the conditional centering \eqref{eq:paper-stage-unbiased} exact at the stage level, which is what permits the explicit stage innovation derived below.  Under the other two the innovation retains additional downstream terms, which is what makes the variance estimator in Assumption~\ref{as:paper-meat} the binding requirement.
 
 \paragraph{Stage innovations.}
 The inferential problem is to control
@@ -318,7 +318,30 @@ whose summands are dependent because of the pooled learner.  Define the complete
 \E(S_m\mid\F_{m,k})-\E(S_m\mid\F_{m,k-1}),
 \qquad k=1,\ldots,K_m.
 \]
-This is the Doob decomposition of \(S_m\) along the stage filtration, so \(\E(\zeta_{m,k}\mid\F_{m,k-1})=0\) by construction and \(\sum_{k}\zeta_{m,k}=S_m-\E(S_m\mid\F_{m,0})\).  Each \(\zeta_{m,k}\) is the centered contribution of stage \(k\): it collects both the direct pseudo-outcome information in the newly available observations and any downstream effect of those observations on later regression fits or later pooled assignment probabilities.  When the design is nonadaptive, the probabilities are fixed, the fits are predictable, and stage \(k\) adds the single cell \((i,t)\), it reduces to
+This is the Doob decomposition of \(S_m\) along the stage filtration, so \(\E(\zeta_{m,k}\mid\F_{m,k-1})=0\) by construction and \(\sum_{k}\zeta_{m,k}=S_m-\E(S_m\mid\F_{m,0})\).  Each \(\zeta_{m,k}\) is the centered contribution of stage \(k\): it collects both the direct pseudo-outcome information in the newly available observations and any downstream effect of those observations on later regression fits or later pooled assignment probabilities.
+
+It is useful to know when \(\zeta_{m,k}\) collapses to a single explicit residual.  Write the centered per-cell contribution
+\[
+D_{it}
+=
+\widehat\phi_{it}^{(\Delta)}
+-p_{it}(1-p_{it})g_t(H_{it})
+\{Q_{it}^{(\Delta)}(1)-Q_{it}^{(\Delta)}(0)\},
+\qquad
+S_m=\frac1{N_m}\sum_{i=1}^{n}\sum_{t=1}^{T-\Delta+1}D_{it},
+\]
+so that \eqref{eq:paper-stage-unbiased} reads \(\E(D_{it}\mid\F_{m,k(i,t)-1})=0\) under predictable fits.  Two conditions then govern the reduction, and neither is a restriction on how adaptive the design is.  The first is that the working regression be correct.  Writing \(R_{it}(a)=\widehat Q_{it}^{(\Delta)}(a)-Q_{it}^{(\Delta)}(a)\) for its error, substituting \(\widehat Q_{it}^{(\Delta)}=Q_{it}^{(\Delta)}+R_{it}\) gives the algebraic identity
+\begin{align*}
+D_{it}
+&=
+g_t(H_{it})(A_{it}-p_{it})
+\{U_{i,t}^{(\Delta)}-Q_{it}^{(\Delta)}(A_{it})\}
+\\
+&\quad
++p_{it}(1-p_{it})g_t(H_{it})\{R_{it}(1)-R_{it}(0)\}
+-g_t(H_{it})(A_{it}-p_{it})R_{it}(A_{it}),
+\end{align*}
+which splits the contribution into the oracle residual and a nuisance-error term.  The nuisance term is itself conditionally centered given \(\F_{m,k(i,t)-1}\), so it biases nothing, but it vanishes only when \(\widehat Q_{it}^{(\Delta)}=Q_{it}^{(\Delta)}\).  The second is that the utility window not straddle stages: \(U_{i,t}^{(\Delta)}\) averages \(Y_{i,t+1},\ldots,Y_{i,t+\Delta}\), so for \(\Delta>1\) the quantity \(D_{it}\) is not \(\F_{m,k(i,t)}\)-measurable and each stage instead aggregates martingale increments of the running forecasts \(\E(U_{is}^{(\Delta)}\mid\F_{m,k})\) over the at most \(\Delta\) window origins \(s\) still open at that stage.  Consequently, when the fits are predictable and correct, \(\Delta=1\), and stage \(k\) adds the single cell \((i,t)\) together with its proximal outcome, the innovation reduces to
 \[
 \zeta_{m,k}
 =
@@ -326,6 +349,11 @@ This is the Doob decomposition of \(S_m\) along the stage filtration, so \(\E(\z
 g_t(H_{it})(A_{it}-p_{it})
 \{U_{i,t}^{(\Delta)}-Q_{it}^{(\Delta)}(A_{it})\}.
 \]
+
+\begin{remark}[Why design adaptation does not generate downstream terms]
+\label{rem:paper-adaptivity-innocuous}
+The reduction above allows a fully adaptive design; the recorded probability \(p_{it}\) simply enters as a random \(\F_{m,k(i,t)-1}\)-measurable weight.  Stage \(k\) does alter the probabilities used at later cells \((j,s)\), but \eqref{eq:paper-stage-unbiased} holds whatever value \(p_{js}\) takes, so \(\E(D_{js}\mid\F_{m,k})=\E(D_{js}\mid\F_{m,k-1})=0\) for every \(k<k(j,s)\) and no downstream contribution survives.  This is the payoff of the superscript \(R\): because \(\bar\theta_{n,T,\Delta}^{g,R}\) is evaluated at the probabilities the trial actually generated, a stage's effect on future randomization enters the estimator and the target identically and cancels within each later cell.  Against the population target \(\theta_{n,T,\Delta}^{g,P}\) it does not cancel, and that non-cancellation is exactly what the innovations \(\lambda_{m,k}\) of Assumption~\ref{as:paper-policy-linear} account for.  Nuisance fitting is different: a non-predictable \(\widehat Q\) breaks the conditional centering itself, which is why fit feedback, unlike design feedback, must be carried inside \(\zeta_{m,k}\).
+\end{remark}
 
 \begin{assumption}[Recorded ordering]
 \label{as:paper-filtration}
