@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[authoryear]{natbib}
+
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\given}{\,|\,}
+
+\title{\textbf{Is the Randomization Probability Ancillary for a\
+Fixed-Time Causal Excursion Effect?}\\[0.4em]
+\large A Hahn-style comparison and a distinction between local and global ancillarity}
+\author{Technical note for the \texttt{incremental\_excursion\_effects} project}
+\date{August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+At a single fixed decision time, the marginal mean causal excursion contrast
+is an average treatment effect with the current treatment set to one versus
+zero.  The current randomization probability is therefore ancillary in the
+same sense as in \citet{hahn1998role}: the efficient influence function and
+efficiency bound are unchanged when that probability is known.  This local
+statement does not automatically extend to the entire randomization schedule.
+If a multi-time or distal excursion averages later treatments under the
+implemented policy, those later kernels are part of the target and are not
+generally ancillary in a model that treats them as unknown.  Likewise,
+pre-excursion randomization can affect the natural distribution of the history
+over which a marginal excursion effect is averaged.  Thus the safe conclusion
+is that the randomization probability at the excursion decision is ancillary
+for the ordinary fixed-time mean contrast; the full longitudinal mechanism is
+ancillary only when the history distribution and all post-excursion reference
+kernels are fixed independently of the observed treatment law.
+\end{abstract}
+
+\section{Question and terminology}
+
+Standard causal excursion effects are temporally local: treatment is changed
+at a decision time, or over a short prespecified window, and subsequent
+assignments are averaged under a reference policy
+\citep{boruvka2018assessing,qian2021estimating}.  This averaging distinguishes
+the marginal excursion target from a fully history-conditional blip-function
+interpretation.  The question here is whether knowing the MRT randomization
+probabilities lowers the semiparametric efficiency bound for such an excursion
+effect.
+
+There are two different questions hidden in the word ``randomization.''
+First, is the probability of the treatment that is actively set by the
+excursion ancillary?  Second, is the entire longitudinal treatment mechanism,
+including assignments before the excursion and the reference assignments
+after it, ancillary?  The first answer is yes for the ordinary mean contrast.
+The second answer depends on how the target defines its history distribution
+and post-excursion reference policy.
+
+\section{One-decision-time calculation}
+
+Let the observed data for the local calculation be $O=(H,A,Y)$, where
+$A\in\{0,1\}$ and
+\[
+p(H)=\Pp(A=1\given H),
+\qquad
+m_a(H)=\E(Y\given H,A=a).
+\]
+Assume overlap on the histories used by the target.  The marginal mean
+excursion contrast is
+\begin{equation}
+\psi=\E\{m_1(H)-m_0(H)\}.
+\label{eq:cee}
+\end{equation}
+For this calculation the distribution of $H$ is treated as the baseline law.
+We compare a nonparametric model in which $p$ is unrestricted with a model in
+which $p$ is known.
+
+\begin{proposition}[Ancillarity of the current randomization probability]
+\label{prop:point}
+Under square integrability, the efficient influence function for
+\eqref{eq:cee} in both models is
+\begin{align}
+D_{\mathrm{CEE}}(O)
+={}&m_1(H)-m_0(H)-\psi \\
+&+\frac{A}{p(H)}\{Y-m_1(H)\}
+-\frac{1-A}{1-p(H)}\{Y-m_0(H)\}.
+\label{eq:eif}
+\end{align}
+Consequently, knowing $p(H)$ does not lower the efficiency bound for the
+fixed-time mean excursion contrast.
+\end{proposition}
+
+\begin{proof}
+Equation~\eqref{eq:eif} is the usual nonparametric gradient for an average
+treatment effect.  Its conditional mean given $(H,A)$ is
+$m_1(H)-m_0(H)-\psi$, which does not depend on $A$.  Hence its projection onto
+the Bernoulli treatment-mechanism tangent space is zero.  Removing that
+tangent space when $p$ is known therefore leaves the canonical gradient and
+its variance unchanged.
+\end{proof}
+
+The conclusion concerns the efficiency bound, not identification.  The known
+randomization probability remains useful for constructing the estimator, but
+estimating an otherwise unrestricted $p$ cannot improve the first-order bound
+for this target.  The same calculation applies within a well-supported
+discrete stratum or to a prespecified weighted marginal contrast, provided the
+weight does not itself depend on $p$.
+
+\section{A short-window excursion under a fixed reference policy}
+
+Now take $H_t$ as the baseline history for a local window.  Set $A_t=a$, and
+let later treatments in the window be generated from prespecified reference
+kernels $q_{t+1},\ldots,q_{t+\Delta-1}$.  Write
+\[
+\mu_a^q(H_t)
+=
+\E^q(Y_{t,\Delta}\given H_t,\operatorname{do}(A_t=a)),
+\qquad
+\psi_t^q=\E\{\mu_1^q(H_t)-\mu_0^q(H_t)\}.
+\]
+
+\begin{proposition}[Fixed-reference longitudinal ancillarity]
+\label{prop:fixed-q}
+If the distribution of $H_t$ and the reference kernels $q$ are held fixed
+when the observed treatment mechanism is varied, then
+$\psi_t^q$ has zero pathwise derivative along every treatment-mechanism score
+from $t$ through $t+\Delta-1$.  Therefore knowing the observed assignment
+kernels over that window does not lower the nonparametric efficiency bound.
+\end{proposition}
+
+\begin{proof}
+The target is a functional of the baseline-history law, the post-treatment
+transition laws, and the fixed intervention $q$; it is not a functional of the
+observed assignment kernels.  Its derivative along every treatment-mechanism
+submodel is therefore zero.  The unrestricted canonical gradient is
+orthogonal to the treatment-mechanism tangent spaces, so deleting those spaces
+in the known-design model does not change the gradient.
+\end{proof}
+
+This is the longitudinal analogue of the Hahn result for a fixed stochastic
+intervention.  Observed treatment probabilities appear in identifying weights
+and estimators, but not in the target itself.
+
+\section{When the implemented future policy is part of the target}
+
+Many excursion effects set treatment at time $t$ and then average later
+assignments under the implemented MRT policy.  Denote those later kernels by
+$p_{t+1},\ldots,p_{t+\Delta-1}$ and write the target as $\psi_t^{p}$.  In the
+actual randomized trial these kernels are known constants.  To ask a Hahn
+question, however, one embeds the known-design model in a larger model in
+which the kernels may vary.
+
+If $\psi_t^p$ is defined in that larger model using each law's own future
+kernels, the target changes when a future kernel changes.  For a Bernoulli
+submodel with score $s_u(H_u)\{A_u-p_u(H_u)\}$, its derivative contains a term
+of the schematic form
+\[
+\E^{A_t=1,p}\!\left[
+p_u(H_u)\{1-p_u(H_u)\}s_u(H_u)\Delta Q_u(H_u)
+\right]
+-
+\E^{A_t=0,p}\!\left[
+p_u(H_u)\{1-p_u(H_u)\}s_u(H_u)\Delta Q_u(H_u)
+\right],
+\]
+where $\Delta Q_u(H_u)$ is the downstream continuation-value contrast at
+time $u$.  This is generically nonzero.  Thus:
+
+\begin{itemize}
+\item $p_t$ is ancillary because the excursion sets $A_t$ rather than drawing
+it from $p_t$;
+\item future implemented-policy kernels need not be ancillary because the
+target explicitly averages with respect to them;
+\item randomization before $t$ need not be ancillary if the marginal target
+averages over the natural distribution of $H_t$, since earlier assignments
+can alter that distribution.
+\end{itemize}
+
+The distal causal excursion effect makes this distinction especially
+important: setting treatment only at $t$ is temporally local, but averaging a
+distal outcome over the remaining implemented treatment path can make the
+target sensitive to later treatment kernels \citep{qian2025distal}.
+
+\section{Contrast with the incremental derivative}
+
+At one decision time, the unnormalized incremental derivative in direction
+$g(H)$ is
+\[
+\theta_g
+=
+\E\!\left[g(H)p(H)\{1-p(H)\}\{m_1(H)-m_0(H)\}\right].
+\]
+Unlike $\psi$, this target contains $p$ through the overlap factor.  The
+current randomization probability is therefore not generally ancillary.  The
+known- and unknown-$p$ bounds differ by
+\[
+\E\!\left[
+g(H)^2p(H)\{1-p(H)\}\{1-2p(H)\}^2
+\{m_1(H)-m_0(H)\}^2
+\right],
+\]
+as derived in the project's future-path Hahn note.  At balanced randomization,
+$p(H)=1/2$, this point-treatment gap vanishes, although longitudinal
+composition terms prevent the same conclusion for a full future-path
+derivative.
+
+\section{Working conclusion for the main paper}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.31\textwidth}XX}
+\toprule
+Target & Which kernel is ancillary? & Qualification \\
+\midrule
+One-time mean CEE
+& Current $p_t$
+& Exact Hahn/ATE result when $H_t$ is treated as the baseline law \\
+Short-window CEE, fixed reference $q$
+& All within-window observed kernels
+& The intervention kernels must remain fixed as the observed law varies \\
+Short-window or distal CEE, future reference equals implemented $p$
+& Current $p_t$, but not generally future $p_u$
+& Earlier $p_u$ may also matter through the natural law of $H_t$ \\
+Unnormalized incremental derivative
+& Not generally $p_t$
+& Point-treatment ancillarity is recovered under balanced randomization \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The clean citation-sized claim is therefore narrow: for a fixed-time mean
+causal excursion contrast, the randomization probability of the treatment
+being contrasted is ancillary just as it is for the point-treatment ATE.  It
+would be too broad to say that the entire MRT randomization schedule is
+ancillary for every windowed or distal excursion effect.  Before adding more
+than a sentence to the main paper, the precise reference policy used by the
+comparison target should be stated.
+
+\bibliographystyle{agsm}
+\bibliography{../../main}
+
+\end{document}
