@@ -223,8 +223,16 @@ def format_results_for_latex(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
-def write_latex_table(path: Path, df: pd.DataFrame, columns: list[str]) -> None:
-    alignment = "l" * (len(columns) - 4) + "rrrr"
+def write_latex_table(
+    path: Path,
+    df: pd.DataFrame,
+    columns: list[str],
+    alignment: str | None = None,
+) -> None:
+    if alignment is None:
+        alignment = "l" * (len(columns) - 4) + "rrrr"
+    if len(alignment) != len(columns):
+        raise ValueError("alignment must have one entry per table column")
     lines = [rf"\begin{{tabular}}{{{alignment}}}", r"\hline"]
     lines.append(" & ".join(latex_escape(col) for col in columns) + r" \\")
     lines.append(r"\hline")
@@ -240,6 +248,168 @@ def write_outputs(estimates: pd.DataFrame, out_dir: Path) -> None:
     estimates.to_csv(out_dir / "lowsalt4life_all_estimates.csv", index=False)
 
     formatted = format_results_for_latex(estimates)
+    formatted["Estimate (95% CI)"] = (
+        formatted["Estimate"] + " " + formatted["95% CI"]
+    )
+
+    # Stable, manuscript-facing tables. The broader tables below remain useful
+    # as aggregate analysis artifacts, but the paper includes only these focused
+    # summaries. The pJITAI table is deliberately kept to a fixed shape so that
+    # uncertainty-aware estimates can replace the current descriptive intervals
+    # without expanding the application section.
+    primary_dosage = formatted[
+        (formatted["treatment"] == PRIMARY_TREATMENT)
+        & (formatted["message_type"] == "All")
+        & (formatted["utility"] == UTILITY_SPECS[0].name)
+        & (formatted["direction"] == "dosage")
+    ]
+    primary_tail = primary_dosage[
+        primary_dosage["estimator"] == TAIL_ESTIMATOR
+    ][
+        ["phase", "Phase", "Estimate (95% CI)", "N", "Participants"]
+    ].rename(columns={"Estimate (95% CI)": "Tail estimate (95% CI)"})
+    primary_direct = primary_dosage[
+        primary_dosage["estimator"] == DIRECT_ESTIMATOR
+    ][["phase", "Estimate (95% CI)"]].rename(
+        columns={"Estimate (95% CI)": "Direct estimate (95% CI)"}
+    )
+    primary_compact = primary_tail.merge(
+        primary_direct,
+        on="phase",
+        validate="one_to_one",
+    )
+    primary_compact.to_csv(
+        out_dir / "lowsalt4life_table_primary_compact.csv",
+        index=False,
+    )
+    write_latex_table(
+        out_dir / "lowsalt4life_table_primary_compact.tex",
+        primary_compact,
+        [
+            "Phase",
+            "Tail estimate (95% CI)",
+            "Direct estimate (95% CI)",
+            "N",
+            "Participants",
+        ],
+        alignment="lrrrr",
+    )
+
+    alternative_directions = formatted[
+        (formatted["treatment"] == PRIMARY_TREATMENT)
+        & (formatted["message_type"] == "All")
+        & (formatted["utility"] == UTILITY_SPECS[0].name)
+        & (formatted["estimator"] == TAIL_ESTIMATOR)
+        & (formatted["direction"].isin(["context_reallocation", "prior_engagement"]))
+    ].copy()
+    alternative_directions = alternative_directions.rename(
+        columns={
+            "Estimate (95% CI)": "Raw estimate (95% CI)",
+            "Move ratio": "Movement ratio (95% CI)",
+            "KL ratio": "KL ratio (95% CI)",
+        }
+    )
+    alternative_table = alternative_directions[
+        [
+            "phase",
+            "direction",
+            "Phase",
+            "Direction",
+            "Raw estimate (95% CI)",
+            "Movement ratio (95% CI)",
+            "KL ratio (95% CI)",
+        ]
+    ]
+    alternative_table.to_csv(
+        out_dir / "lowsalt4life_table_alternative_directions.csv",
+        index=False,
+    )
+    write_latex_table(
+        out_dir / "lowsalt4life_table_alternative_directions.tex",
+        alternative_table,
+        [
+            "Phase",
+            "Direction",
+            "Raw estimate (95% CI)",
+            "Movement ratio (95% CI)",
+            "KL ratio (95% CI)",
+        ],
+        alignment="llrrr",
+    )
+
+    sbp_dosage = formatted[
+        (formatted["treatment"] == PRIMARY_TREATMENT)
+        & (formatted["message_type"] == "All")
+        & (formatted["utility"] == UTILITY_SPECS[1].name)
+        & (formatted["estimator"] == DIRECT_ESTIMATOR)
+        & (formatted["direction"] == "dosage")
+    ].copy()
+    sbp_table = sbp_dosage[
+        [
+            "phase",
+            "direction",
+            "Phase",
+            "Estimate (95% CI)",
+            "N",
+            "Participants",
+        ]
+    ]
+    sbp_table.to_csv(
+        out_dir / "lowsalt4life_table_sbp_dosage.csv",
+        index=False,
+    )
+    write_latex_table(
+        out_dir / "lowsalt4life_table_sbp_dosage.tex",
+        sbp_table,
+        ["Phase", "Estimate (95% CI)", "N", "Participants"],
+        alignment="lrrr",
+    )
+
+    pjitai_focus = formatted[
+        (formatted["treatment"] == EXPLORATORY_TREATMENT)
+        & (formatted["message_type"] == "All")
+        & (formatted["direction"].isin(["dosage", "current_policy"]))
+    ]
+    pjitai_app = pjitai_focus[
+        pjitai_focus["utility"] == UTILITY_SPECS[0].name
+    ][
+        [
+            "phase",
+            "direction",
+            "Phase",
+            "Direction",
+            "Estimate (95% CI)",
+            "N",
+            "Participants",
+        ]
+    ].rename(columns={"Estimate (95% CI)": "App opening (95% CI)"})
+    pjitai_sbp = pjitai_focus[
+        pjitai_focus["utility"] == UTILITY_SPECS[1].name
+    ][["phase", "direction", "Estimate (95% CI)"]].rename(
+        columns={"Estimate (95% CI)": "SBP improvement (95% CI)"}
+    )
+    pjitai_secondary = pjitai_app.merge(
+        pjitai_sbp,
+        on=["phase", "direction"],
+        validate="one_to_one",
+    )
+    pjitai_secondary.to_csv(
+        out_dir / "lowsalt4life_table_pjitai_secondary.csv",
+        index=False,
+    )
+    write_latex_table(
+        out_dir / "lowsalt4life_table_pjitai_secondary.tex",
+        pjitai_secondary,
+        [
+            "Phase",
+            "Direction",
+            "App opening (95% CI)",
+            "SBP improvement (95% CI)",
+            "N",
+            "Participants",
+        ],
+        alignment="llrrrr",
+    )
 
     primary_main = formatted[
         (formatted["treatment"] == PRIMARY_TREATMENT)

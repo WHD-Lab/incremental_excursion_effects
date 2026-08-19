@@ -1,0 +1,937 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,tabularx,array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[authoryear]{natbib}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Tspace}{\mathcal T}
+\newcommand{\V}{\mathcal V}
+\newcommand{\M}{\mathcal M}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\given}{\,|\,}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\expit}{\operatorname{expit}}
+
+\title{\textbf{Hahn-Style Efficiency Comparisons for\\
+Future-Path Incremental Excursion Effects}\\[0.4em]
+\large Standalone note in the notation of the main paper}
+\author{Technical note for the \texttt{incremental\_excursion\_effects} project}
+\date{August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This note studies the role of the sequential assignment mechanism in efficient
+estimation of a future-path incremental excursion effect.  The target is the
+derivative of a fixed downstream utility under a prespecified log-odds tilt of
+the treatment kernels from an arbitrary starting time $t$ through the end of
+follow-up.  We compare three models: unrestricted sequential assignment,
+known assignment probabilities as in a sequentially randomized trial, and a
+finite-dimensional but unknown randomization family.  The unrestricted
+canonical gradient decomposes into mutually orthogonal non-treatment and
+treatment-mechanism components.  Projecting away the latter gives the
+known-design efficient influence function and exactly recovers the coupled
+raw-score gradient already used in the main paper.  The efficiency gain from
+knowing the design is a sum of time-specific projection norms.  Unlike the
+point-treatment case, balanced randomization does not generally eliminate
+this gain because pre-start composition, past-score, and future-composition
+terms remain.  We also give efficient influence functions and efficiency-gap
+formulas for signed-movement, absolute-movement, and square-root-KL
+normalizations.  Eligibility histories with deterministic treatment are
+handled by a fixed-support convention.
+\end{abstract}
+
+\tableofcontents
+
+\section{Purpose and relation to the main paper}
+
+\citet{Hahn1998} compares efficiency bounds for treatment-effect parameters
+when the propensity score is unrestricted, known, or restricted to a
+finite-dimensional family.  The key operation is orthogonal projection: the
+gain from knowing the treatment mechanism is the squared norm of the
+unrestricted canonical gradient's component in the treatment-mechanism
+tangent space.
+
+The future-path incremental excursion effect is especially well suited to a
+Hahn-style analysis because its intervention is anchored to the observed
+assignment law.  Even though it is not defined by conditioning on treated
+individuals, the target generally changes when the assignment mechanism
+changes.  Consequently, the mechanism is not automatically ancillary.
+
+The main paper works in the scientifically operative model for a
+sequentially randomized trial: all treatment probabilities are known by
+design, while the baseline and post-treatment transition laws are otherwise
+unrestricted.  It derives the canonical gradient in that model by projecting
+the raw score onto the longitudinal tangent space.  This note starts one
+level above that calculation.  It derives the canonical gradient when the
+treatment kernels are also unrestricted, removes their tangent components,
+and proves that the result is exactly the main paper's known-design gradient.
+Thus the calculations below extend rather than replace the existing
+efficiency theory.
+
+\section{Observed data, target, and comparison models}
+
+\subsection{Observed longitudinal law}
+
+For one individual, let
+\[
+O=(X_1,A_1,X_2,A_2,\ldots,X_T,A_T,X_{T+1}),
+\qquad
+H_k=(X_1,A_1,\ldots,X_k),
+\]
+where $A_k\in\{0,1\}$ is assigned immediately after $H_k$ is observed.  Write
+\[
+p_k(H_k)=\Pp(A_k=1\given H_k),
+\qquad
+Z_k=A_k-p_k(H_k),
+\qquad
+v_k(H_k)=p_k(H_k)\{1-p_k(H_k)\}.
+\]
+The symbol $Z_k$ is reserved for the centered treatment residual so that
+$U_t$ can retain its meaning as the paper's downstream utility.
+
+Fix a starting time $t$, a horizon $T$, a utility map $U_t=\mathcal U_t(O)$,
+and prespecified direction functions
+$g^t=\{g_{t,u}:u=t,\ldots,T\}$.  When $t$ is fixed, write $g_u$ for
+$g_{t,u}$ and extend the direction to all decision times by
+\[
+\widetilde g_{t,k}(H_k)=\ind(k\ge t)g_k(H_k),
+\qquad k=1,\ldots,T.
+\]
+This zero-extension is the only change needed to move from a perturbation
+starting at decision 1 to the paper's arbitrary fixed starting time.
+
+For $u\ge t$, define the support-preserving odds tilt
+\[
+q_{u,\epsilon}^g(1\given H_u)
+=
+\frac{\exp\{\epsilon g_u(H_u)\}p_u(H_u)}
+{\exp\{\epsilon g_u(H_u)\}p_u(H_u)+1-p_u(H_u)}.
+\]
+For $u<t$, set $q_{u,\epsilon}^g=p_u$.  This definition remains meaningful
+when $p_u\in\{0,1\}$ and leaves deterministic assignments unchanged.  The
+future-path score, raw score, and target are
+\begin{align}
+G_t^g
+&=
+\sum_{u=t}^T g_u(H_u)Z_u,
+\label{eq:G}\\
+R_t
+&=U_tG_t^g,
+\label{eq:R}\\
+\theta_t^g
+&=
+\left.\frac{d}{d\epsilon}
+\E_{q_\epsilon^g}(U_t)\right|_{\epsilon=0}
+=\E(R_t).
+\label{eq:theta}
+\end{align}
+The final equality is the likelihood-ratio identification result in the main
+paper.
+
+\subsection{Eligibility and fixed support}
+
+Let
+\[
+\mathcal I_k=\{h_k:0<p_k(h_k)<1\}
+\]
+denote the randomized histories at time $k$.  On histories outside
+$\mathcal I_k$, treatment is deterministic, $Z_k=0$ and $v_k=0$, and neither
+the tilted policy nor a regular fixed-support submodel changes that
+assignment.  Conditional treatment contrasts that require both action levels
+are set to zero outside $\mathcal I_k$.  This fixes an otherwise arbitrary
+version on null treatment arms and agrees with the convention used in the
+main paper's efficient influence function.
+
+All projection formulas involving division by $v_k$ are understood on
+$\mathcal I_k$ and set to zero elsewhere.  The results require the displayed
+gradients and projection components to be square-integrable.  Bounded
+directions and $R_t\in L_2(P)$ are convenient sufficient conditions for the
+known-design result; the unrestricted comparison additionally requires the
+corresponding utility-residual terms to lie in $L_2(P)$.
+
+\subsection{Three statistical models}
+
+At a fixed law $P$, compare the following nested models.
+
+\begin{enumerate}
+\item[$\M_U$:] The baseline law, post-treatment transition laws, and treatment
+  kernels on randomized histories are unrestricted.  Structural
+  deterministic assignments remain fixed.
+\item[$\M_K$:] The treatment kernels $p=(p_1,\ldots,p_T)$ are fixed and known,
+  while the baseline and post-treatment transition laws are unrestricted.
+  This is the main paper's model.
+\item[$\M_\eta$:] The treatment kernels belong to a regular
+  finite-dimensional family $p_\eta$, with unknown $\eta\in\mathbb R^d$;
+  the other parts of the law remain unrestricted.
+\end{enumerate}
+
+Let $\Tspace_K$ be the tangent space generated by the baseline and
+post-treatment transition laws.  At decision $k$, define the treatment
+tangent space
+\[
+\Tspace_{A,k}
+=
+\left[
+\{a_k(H_k)Z_k:
+a_k(H_k)=0\text{ off }\mathcal I_k\}
+\right],
+\]
+where brackets denote closure in $L_2(P)$.  The treatment spaces are mutually
+orthogonal because, for $j<k$,
+\[
+\E\{a_j(H_j)Z_j a_k(H_k)Z_k\}
+=
+\E\{a_jZ_j a_k\E(Z_k\given H_k)\}=0.
+\]
+The unrestricted tangent space therefore decomposes as
+\begin{equation}
+\Tspace_U
+=
+\Tspace_K\oplus\bigoplus_{k=1}^T\Tspace_{A,k}.
+\label{eq:tangent-decomp}
+\end{equation}
+
+For any square-integrable $F$, define the binary conditional-contrast
+operator
+\begin{equation}
+\Delta_kF(H_k)
+=
+\begin{cases}
+\E(F\given H_k,A_k=1)-\E(F\given H_k,A_k=0),
+&H_k\in\mathcal I_k,\\
+0,&H_k\notin\mathcal I_k.
+\end{cases}
+\label{eq:contrast-operator}
+\end{equation}
+For mean-zero $F$, its projection onto $\Tspace_{A,k}$ is
+\begin{equation}
+\Pi_{\Tspace_{A,k}}F
+=\Delta_kF(H_k)Z_k.
+\label{eq:binary-projection}
+\end{equation}
+
+\section{Point-treatment checkpoint}
+
+Before turning to the full longitudinal target, consider the boundary case
+with one randomized decision, history $H$, treatment $A$, utility $U$, known
+direction $g(H)$, and assignment probability $p(H)$.  Set
+\[
+Z=A-p(H),\qquad v(H)=p(H)\{1-p(H)\},
+\]
+\[
+m_a(H)=\E(U\given H,A=a),\qquad
+\Delta m(H)=m_1(H)-m_0(H),
+\]
+and $m(H)=\E(U\given H)$.  The incremental derivative is
+\begin{equation}
+\theta_g=\E\{g(H)v(H)\Delta m(H)\}.
+\label{eq:point-theta}
+\end{equation}
+
+\begin{theorem}[Point-treatment Hahn comparison]
+\label{thm:point}
+On randomized histories and under suitable square-integrability, the
+unrestricted canonical gradient is
+\begin{align}
+D_g^U
+={}&gZ\{U-m_A(H)\}
++g\{1-2p(H)\}\Delta m(H)Z
+\nonumber\\
+&+g v\Delta m(H)-\theta_g
+\label{eq:point-unrestricted-decomp}\\
+={}&gZ\{U-m(H)\}-\theta_g.
+\label{eq:point-unrestricted-compact}
+\end{align}
+If the assignment probability is known, the canonical gradient is
+\begin{equation}
+D_g^K
+=
+gZ\{U-m_A(H)\}+gv\Delta m(H)-\theta_g.
+\label{eq:point-known}
+\end{equation}
+Consequently,
+\begin{equation}
+\V_U(\theta_g)-\V_K(\theta_g)
+=
+\E\!\left[g(H)^2v(H)\{1-2p(H)\}^2\Delta m(H)^2\right].
+\label{eq:point-gap}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The three lines in \eqref{eq:point-unrestricted-decomp} are respectively the
+outcome, treatment-mechanism, and history-law tangent components.  The
+Bernoulli identity
+\[
+Z^2=v+(1-2p)Z
+\]
+and $m_A-m=Z\Delta m$ give the compact form.  When $p$ is known, the
+treatment-mechanism tangent component is removed.  Orthogonality gives
+\eqref{eq:point-gap}.
+\end{proof}
+
+\begin{corollary}[Point-treatment balance]
+The bounds in \eqref{eq:point-gap} agree if and only if
+\[
+g(H)\{1-2p(H)\}\Delta m(H)=0
+\quad\text{almost surely on randomized histories}.
+\]
+In particular, $p(H)=1/2$ wherever $g(H)\ne0$ yields local ancillarity
+uniformly over the outcome law.
+\end{corollary}
+
+This is local adaptivity, not global independence of the target from the
+assignment law: $\theta_g$ still depends on $p$ through $p(1-p)$.
+
+\section{Unrestricted longitudinal canonical gradient}
+
+For every decision time $k=1,\ldots,T$, define
+\[
+m_{t,k}(H_k)=\E(U_t\given H_k),
+\]
+\[
+\delta_{t,k}(H_k)
+=
+\begin{cases}
+\E(U_t\given H_k,A_k=1)-\E(U_t\given H_k,A_k=0),
+&H_k\in\mathcal I_k,\\
+0,&H_k\notin\mathcal I_k.
+\end{cases}
+\]
+For the intervention-active times $u=t,\ldots,T$, set
+\[
+\rho_{t,u}(H_u)=g_u(H_u)v_u(H_u)\delta_{t,u}(H_u).
+\]
+The familiar outcome-regression representation is
+\begin{equation}
+\theta_t^g
+=
+\sum_{u=t}^T\E\{\rho_{t,u}(H_u)\}.
+\label{eq:or-representation}
+\end{equation}
+
+\begin{theorem}[Unrestricted longitudinal EIF]
+\label{thm:unrestricted}
+In $\M_U$, the efficient influence function for $\theta_t^g$ is
+\begin{equation}
+D_t^U(O)
+=
+\sum_{u=t}^T
+g_u(H_u)Z_u\{U_t-m_{t,u}(H_u)\}
+-\theta_t^g.
+\label{eq:unrestricted-eif}
+\end{equation}
+Thus the unrestricted efficiency bound is
+\begin{equation}
+\V_U(\theta_t^g)=\E\{D_t^U(O)^2\}.
+\label{eq:unrestricted-bound}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For each $u\ge t$, the coordinate contribution is the expected conditional
+covariance
+\[
+\theta_{t,u}^g
+=
+\E\!\left[g_u(H_u)\Cov\{A_u,U_t\given H_u\}\right].
+\]
+The canonical gradient of this covariance functional in the unrestricted
+law of $(H_u,A_u,U_t)$ is
+\[
+g_u(H_u)Z_u\{U_t-m_{t,u}(H_u)\}-\theta_{t,u}^g.
+\]
+Lifting each marginal gradient to the full longitudinal law and summing over
+$u=t,\ldots,T$ gives \eqref{eq:unrestricted-eif}.  Component-wise
+differentiation with respect to the baseline, treatment, and transition
+factors verifies the gradient equation.  The result belongs to
+$\Tspace_U$ in \eqref{eq:tangent-decomp}; hence it is canonical.
+\end{proof}
+
+\section{Known assignment: equivalence with the main-paper EIF}
+
+For every decision time $k=1,\ldots,T$, including $k<t$, define the treatment
+projection coefficient of the unrestricted EIF by
+\begin{equation}
+b_{t,k}^N(H_k)
+=
+\begin{cases}
+\displaystyle
+\frac{\E\{D_t^U Z_k\given H_k\}}{v_k(H_k)},
+&H_k\in\mathcal I_k,\\[1.1em]
+0,&H_k\notin\mathcal I_k.
+\end{cases}
+\label{eq:bN}
+\end{equation}
+Equivalently, $b_{t,k}^N=\Delta_kD_t^U$.
+
+\begin{theorem}[Known-design EIF and efficiency gain]
+\label{thm:known}
+In $\M_K$, the efficient influence function is
+\begin{equation}
+D_t^K
+=
+D_t^U-
+\sum_{k=1}^Tb_{t,k}^N(H_k)Z_k.
+\label{eq:known-projection}
+\end{equation}
+Moreover,
+\begin{equation}
+\V_U(\theta_t^g)-\V_K(\theta_t^g)
+=
+\sum_{k=1}^T
+\E\!\left[v_k(H_k)\{b_{t,k}^N(H_k)\}^2\right].
+\label{eq:long-gap}
+\end{equation}
+The sequential assignment mechanism is ancillary for this target at $P$ if
+and only if $b_{t,k}^N=0$ almost surely on $\mathcal I_k$ for every $k$.
+\end{theorem}
+
+\begin{proof}
+The known-design tangent space is $\Tspace_K$.  By
+\eqref{eq:tangent-decomp} and \eqref{eq:binary-projection}, subtracting the
+mutually orthogonal treatment-mechanism projections from $D_t^U$ gives
+\eqref{eq:known-projection}.  Pythagoras gives \eqref{eq:long-gap}.
+\end{proof}
+
+We now connect \eqref{eq:known-projection} exactly to the main paper's
+coupled raw-score formula.  Define
+\[
+\nu_{t,k}(H_k,A_k)=\E(R_t\given H_k,A_k)
+\]
+and
+\[
+\Delta\nu_{t,k}(H_k)=\Delta_kR_t(H_k),
+\]
+with the contrast set to zero off $\mathcal I_k$.
+
+\begin{proposition}[Bridge to the main-paper canonical gradient]
+\label{prop:bridge}
+For every $k=1,\ldots,T$,
+\begin{equation}
+b_{t,k}^N(H_k)
+=
+\Delta\nu_{t,k}(H_k)
+-\widetilde g_{t,k}(H_k)m_{t,k}(H_k),
+\label{eq:b-bridge}
+\end{equation}
+where $m_{t,k}(H_k)=\E(U_t\given H_k)$ and the second term is zero for
+$k<t$.  Consequently,
+\begin{equation}
+D_t^K
+=
+R_t-\theta_t^g
+-\sum_{k=1}^T
+\Delta\nu_{t,k}(H_k)Z_k,
+\label{eq:main-eif}
+\end{equation}
+which is exactly the efficient influence function in the main paper.
+\end{proposition}
+
+\begin{proof}
+From \eqref{eq:R} and \eqref{eq:unrestricted-eif},
+\begin{equation}
+D_t^U
+=
+R_t-\theta_t^g
+-\sum_{k=1}^T
+\widetilde g_{t,k}(H_k)m_{t,k}(H_k)Z_k.
+\label{eq:DU-raw}
+\end{equation}
+The projection of $R_t-\theta_t^g$ onto $\Tspace_{A,k}$ is
+$\Delta\nu_{t,k}(H_k)Z_k$.  The final sum in \eqref{eq:DU-raw} already lies
+in the orthogonal direct sum of the treatment tangent spaces, and its
+$k$th component is
+$\widetilde g_{t,k}m_{t,k}Z_k$.  This proves \eqref{eq:b-bridge}.
+Substitution into \eqref{eq:known-projection} gives \eqref{eq:main-eif}.
+\end{proof}
+
+\begin{remark}[Why the known-design sum begins at 1]
+Although $\widetilde g_{t,k}=0$ for $k<t$, the coefficient
+$b_{t,k}^N=\Delta\nu_{t,k}$ can be nonzero before the intervention starts.
+Pre-$t$ treatment changes the distribution of $H_t$ and therefore the
+distribution of the future-path score and utility.  This is the geometric
+reason that the main paper's EIF subtracts treatment-score projections at all
+times $k=1,\ldots,T$.
+\end{remark}
+
+\section{Past-score, local, and future-composition sensitivity}
+
+Define the tilted-score prefix before decision $k$ by
+\[
+G_{t,k-1}^g
+=
+\sum_{u=t}^{k-1}g_u(H_u)Z_u,
+\]
+with the sum equal to zero when $k\le t$.
+
+\begin{proposition}[Decomposition of assignment sensitivity]
+\label{prop:b-decomp}
+On randomized histories at decision $k$,
+\begin{align}
+b_{t,k}^N(H_k)
+={}&
+\left[
+G_{t,k-1}^g
++\widetilde g_{t,k}(H_k)\{1-2p_k(H_k)\}
+\right]
+\delta_{t,k}(H_k)
+\label{eq:b-decomp}\\
+&+
+\frac{1}{v_k(H_k)}
+\E\!\left[
+Z_k
+\sum_{u>k}\rho_{t,u}(H_u)
+\given H_k
+\right].
+\nonumber
+\end{align}
+The final term is equivalently
+\[
+\E\!\left[\sum_{u>k}\rho_{t,u}(H_u)
+\given H_k,A_k=1\right]
+-
+\E\!\left[\sum_{u>k}\rho_{t,u}(H_u)
+\given H_k,A_k=0\right].
+\]
+Off randomized histories, $b_{t,k}^N$ is zero by convention.
+\end{proposition}
+
+\begin{proof}
+Write $D_t^U=\sum_{u=t}^T\xi_{t,u}-\theta_t^g$, where
+\[
+\xi_{t,u}=g_u(H_u)Z_u\{U_t-m_{t,u}(H_u)\}.
+\]
+The constant contributes nothing to \eqref{eq:bN}.  For $t\le u<k$,
+$g_uZ_u$ is $H_k$-measurable and
+\[
+\E\{Z_k(U_t-m_{t,u})\given H_k\}
+=v_k\delta_{t,k},
+\]
+giving $G_{t,k-1}^g\delta_{t,k}$.  When $u=k$, the Bernoulli identity
+$Z_k^2=v_k+(1-2p_k)Z_k$ gives the local term.  For $u>k$, $Z_k$ is
+$H_u$-measurable and
+\[
+\E(\xi_{t,u}\given H_u)=\rho_{t,u}(H_u),
+\]
+which gives the final term.
+\end{proof}
+
+\begin{corollary}[Balanced randomization is not generally ancillary]
+Suppose $p_k(H_k)=1/2$ on every randomized history.  Balance removes the
+local term
+$\widetilde g_{t,k}(1-2p_k)\delta_{t,k}$ from
+\eqref{eq:b-decomp}, but the prefix and future-composition terms may remain.
+Therefore balance at every decision time does not generally imply
+$\V_U(\theta_t^g)=\V_K(\theta_t^g)$.
+\end{corollary}
+
+There are three distinct longitudinal sources of assignment sensitivity.
+
+\begin{enumerate}
+\item For $k<t$, only future composition can contribute: treatment at $k$
+  can change the histories under which later incremental contributions are
+  evaluated.
+\item For $k\ge t$, the accumulated tilted score before $k$ can interact
+  with the current utility contrast.
+\item Treatment at $k$ can change the distribution of all later local
+  incremental contributions.
+\end{enumerate}
+
+Only the middle, same-time Bernoulli-curvature term disappears automatically
+under balance.
+
+\section{Restricted randomization families}
+
+Suppose the sequential treatment mechanism belongs to a regular
+finite-dimensional family indexed by $\eta\in\mathbb R^d$.  Let
+$S_\eta(O)$ be its score and
+\[
+\Gamma_\eta=\E(S_\eta S_\eta^\top)
+\]
+its nonsingular information matrix.  Define the unrestricted treatment
+component
+\[
+B_t^N(O)=\sum_{k=1}^Tb_{t,k}^N(H_k)Z_k
+\]
+and
+\[
+r_{t,\eta}=\E(S_\eta B_t^N).
+\]
+
+\begin{theorem}[Restricted-mechanism EIF]
+\label{thm:restricted}
+In $\M_\eta$, the efficient influence function is
+\begin{equation}
+D_t^\eta
+=
+D_t^K+r_{t,\eta}^\top\Gamma_\eta^{-1}S_\eta,
+\label{eq:restricted-eif}
+\end{equation}
+and
+\begin{equation}
+\V_\eta(\theta_t^g)-\V_K(\theta_t^g)
+=
+r_{t,\eta}^\top\Gamma_\eta^{-1}r_{t,\eta}.
+\label{eq:restricted-gap}
+\end{equation}
+Hence
+\[
+\V_K(\theta_t^g)
+\le \V_\eta(\theta_t^g)
+\le \V_U(\theta_t^g).
+\]
+\end{theorem}
+
+\begin{proof}
+The restricted tangent space is the direct sum of $\Tspace_K$ and the
+linear span of $S_\eta$.  Since $D_t^K$ is orthogonal to every treatment
+score, only $B_t^N$ must be projected onto that span.  The projection
+coefficient is $\Gamma_\eta^{-1}r_{t,\eta}$, giving
+\eqref{eq:restricted-eif}; its squared norm gives
+\eqref{eq:restricted-gap}.
+\end{proof}
+
+Constant randomization, time-specific constants, stratified designs, and
+parametric logistic randomization rules are special cases.  This result is
+the longitudinal analogue of Hahn's comparison with a constant but unknown
+propensity score.
+
+\section{Normalized future-path incremental effects}
+
+\subsection{Master ratio result}
+
+Let $C_t(g;P)>0$ be a path-size functional and define
+\[
+\Psi_t^g=\frac{\theta_t^g}{C_t(g)}.
+\]
+Let $D_C^U$ be the unrestricted canonical gradient for $C_t(g)$ and define
+its treatment projection coefficients by
+\begin{equation}
+b_{t,k}^C(H_k)
+=
+\begin{cases}
+\displaystyle
+\frac{\E(D_C^UZ_k\given H_k)}{v_k(H_k)},
+&H_k\in\mathcal I_k,\\[1.1em]
+0,&H_k\notin\mathcal I_k.
+\end{cases}
+\label{eq:bC}
+\end{equation}
+
+\begin{theorem}[Normalized EIFs and efficiency gap]
+\label{thm:normalized}
+The unrestricted canonical gradient is
+\begin{equation}
+D_\Psi^U
+=
+\frac{D_t^U-\Psi_t^gD_C^U}{C_t(g)}.
+\label{eq:norm-unrestricted}
+\end{equation}
+Its projection coefficient onto $\Tspace_{A,k}$ is
+\begin{equation}
+r_{t,k}^\Psi(H_k)
+=
+\frac{b_{t,k}^N(H_k)-\Psi_t^g b_{t,k}^C(H_k)}{C_t(g)}.
+\label{eq:norm-coef}
+\end{equation}
+The known-design canonical gradient is
+\begin{equation}
+D_\Psi^K
+=
+D_\Psi^U-
+\sum_{k=1}^Tr_{t,k}^\Psi(H_k)Z_k,
+\label{eq:norm-known}
+\end{equation}
+and
+\begin{equation}
+\V_U(\Psi_t^g)-\V_K(\Psi_t^g)
+=
+\frac{1}{C_t(g)^2}
+\sum_{k=1}^T
+\E\!\left[
+v_k\{b_{t,k}^N-\Psi_t^g b_{t,k}^C\}^2
+\right].
+\label{eq:norm-gap}
+\end{equation}
+Thus normalization residualizes numerator sensitivity against denominator
+sensitivity; it does not generally eliminate dependence on the assignment
+mechanism.
+\end{theorem}
+
+\begin{proof}
+Equation \eqref{eq:norm-unrestricted} is the pathwise ratio rule.
+Projection is linear, giving \eqref{eq:norm-coef}.  Removing the orthogonal
+treatment projections gives \eqref{eq:norm-known}, and Pythagoras gives
+\eqref{eq:norm-gap}.
+\end{proof}
+
+Equivalently, if $D_C^K=D_C^U-\sum_kb_{t,k}^CZ_k$ is the known-design
+canonical gradient of the denominator, then
+\begin{equation}
+D_\Psi^K
+=
+\frac{D_t^K-\Psi_t^gD_C^K}{C_t(g)}.
+\label{eq:known-ratio-rule}
+\end{equation}
+This identity separates an efficient influence function from the influence
+function of an arbitrary regular ratio estimator: the latter has the same
+delta-method form but need not use canonical gradients for its numerator and
+denominator.
+
+\subsection{Signed and absolute local movement}
+
+For fixed functions $c_u(H_u)$, define
+\begin{equation}
+D_{c,t}
+=
+\sum_{u=t}^T\E\{c_u(H_u)v_u(H_u)\}.
+\label{eq:Dc}
+\end{equation}
+The choices $c_u=g_u$ and $c_u=|g_u|$ give the signed and absolute local
+treatment-probability movement, respectively, evaluated under the natural
+history law.  Extend $c_u$ by
+$\widetilde c_{t,k}=\ind(k\ge t)c_k$.
+
+\begin{proposition}[Movement gradients]
+\label{prop:movement}
+An unrestricted canonical gradient for \eqref{eq:Dc} is
+\begin{equation}
+D_{D_c}^U
+=
+\sum_{u=t}^Tc_u(H_u)Z_u^2-D_{c,t}.
+\label{eq:Dc-gradient}
+\end{equation}
+Its treatment projection coefficient at decision $k$ is, on randomized
+histories,
+\begin{align}
+b_{t,k}^{D_c}(H_k)
+={}&
+\widetilde c_{t,k}(H_k)\{1-2p_k(H_k)\}
+\label{eq:Dc-projection}\\
+&+
+\frac{1}{v_k(H_k)}
+\E\!\left[
+Z_k\sum_{u>k}
+\widetilde c_{t,u}(H_u)v_u(H_u)
+\given H_k
+\right].
+\nonumber
+\end{align}
+It is set to zero off randomized histories.  Substitution into
+Theorem~\ref{thm:normalized} gives the unrestricted and known-design EIFs
+and their efficiency gap for signed- or absolute-movement standardization.
+\end{proposition}
+
+\begin{proof}
+For one coordinate,
+$c_u(H_u)\{Z_u^2-v_u(H_u)\}$ captures perturbations of the treatment kernel,
+while $c_uv_u-\E(c_uv_u)$ captures perturbations of the history law.  Their
+sum is $c_uZ_u^2-\E(c_uv_u)$.  Summing gives
+\eqref{eq:Dc-gradient}.  Projecting each term onto
+$\Tspace_{A,k}$ gives \eqref{eq:Dc-projection}; earlier terms are
+$H_k$-measurable and hence orthogonal to $Z_k$.
+\end{proof}
+
+\begin{remark}[Not a cumulative-count derivative]
+At more than one decision time,
+\[
+\sum_{u=t}^T\E\{g_u(H_u)v_u(H_u)\}
+\]
+is signed local movement of the treatment kernels under the natural history
+law.  It is not generally
+$\left.d\E_{q_\epsilon^g}(\sum_{u=t}^TA_u)/d\epsilon\right|_{\epsilon=0}$,
+because earlier treatments can alter later histories and hence later
+assignment probabilities.  The actual cumulative-count derivative also
+contains the cross-time terms
+\[
+\sum_{t\le r<u\le T}
+\E\!\left[A_u g_r(H_r)Z_r\right].
+\]
+This distinction disappears for a single decision time.
+\end{remark}
+
+\subsection{Square-root KL normalization}
+
+Define
+\begin{equation}
+J_t(g)
+=
+\sum_{u=t}^T\E\{g_u(H_u)^2v_u(H_u)\},
+\qquad
+L_t(g)=\sqrt{J_t(g)}.
+\label{eq:J}
+\end{equation}
+The chain rule for relative entropy and a second-order expansion of each
+Bernoulli logit tilt give
+\begin{equation}
+\KL(P^{q_\epsilon^g}\Vert P^p)
+=
+\frac{\epsilon^2}{2}J_t(g)+o(\epsilon^2).
+\label{eq:KL-expansion}
+\end{equation}
+Thus $L_t(g)$ is the local Fisher/KL length of the dynamic policy
+perturbation.  The standardized target is
+\[
+\Psi_{t,\mathrm{KL}}^g
+=
+\frac{\theta_t^g}{\sqrt{J_t(g)}}.
+\]
+
+Taking $c_u=g_u^2$ in Proposition~\ref{prop:movement} yields
+\begin{equation}
+D_J^U
+=
+\sum_{u=t}^Tg_u(H_u)^2Z_u^2-J_t(g)
+\label{eq:J-gradient}
+\end{equation}
+and projection coefficients
+\begin{align}
+b_{t,k}^J(H_k)
+={}&
+\widetilde g_{t,k}(H_k)^2\{1-2p_k(H_k)\}
+\label{eq:J-projection}\\
+&+
+\frac{1}{v_k(H_k)}
+\E\!\left[
+Z_k\sum_{u>k}
+\widetilde g_{t,u}(H_u)^2v_u(H_u)
+\given H_k
+\right].
+\nonumber
+\end{align}
+
+\begin{corollary}[Square-root-KL efficiency comparison]
+\label{cor:KL}
+The unrestricted canonical gradient is
+\begin{equation}
+D_{\mathrm{KL}}^U
+=
+\frac{1}{\sqrt{J_t(g)}}
+\left\{
+D_t^U-
+\frac{\theta_t^g}{2J_t(g)}D_J^U
+\right\}.
+\label{eq:KL-unrestricted}
+\end{equation}
+The efficiency gain from knowing the assignment mechanism is
+\begin{equation}
+\V_U(\Psi_{t,\mathrm{KL}}^g)
+-\V_K(\Psi_{t,\mathrm{KL}}^g)
+=
+\frac{1}{J_t(g)}
+\sum_{k=1}^T
+\E\!\left[
+v_k
+\left\{
+b_{t,k}^N-
+\frac{\theta_t^g}{2J_t(g)}b_{t,k}^J
+\right\}^2
+\right].
+\label{eq:KL-gap}
+\end{equation}
+\end{corollary}
+
+The square root, rather than $J_t(g)$ itself, is the natural metric
+normalization: under $g\mapsto cg$, the numerator scales by $c$ and
+$L_t(g)$ scales by $|c|$.  The magnitude of the ratio is therefore invariant
+to arbitrary rescaling of the direction.
+
+\section{Summary of the Hahn correspondence}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.24\textwidth}XX}
+\toprule
+& Hahn's point-treatment comparison
+& Future-path incremental comparison \\
+\midrule
+Unrestricted mechanism
+& One propensity tangent space
+& Orthogonal sum $\bigoplus_{k=1}^T\Tspace_{A,k}$ \\
+Known mechanism
+& Delete the propensity component
+& Delete all sequential treatment components, recovering
+  \eqref{eq:main-eif} \\
+Efficiency gain
+& One squared projection norm
+& $\sum_k\E\{v_k(b_{t,k}^N)^2\}$ \\
+Restricted mechanism
+& Project onto a finite-dimensional propensity score
+& Project onto the sequential-design score $S_\eta$ \\
+Balance
+& Removes the mechanism component for the unnormalized derivative
+& Removes only the same-time curvature term in general \\
+Normalization
+& Residualizes numerator and denominator sensitivity
+& Same ratio rule, with longitudinal composition terms \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The new contribution is not merely that a point-treatment expression is
+summed over time.  Each projection coefficient depends on the entire
+longitudinal structure.  In particular, a treatment before the starting time
+can change the distribution of the future target, accumulated tilt scores can
+interact with later utility contrasts, and current treatment can change the
+composition of all future incremental contributions.  These features explain
+both why known randomization can yield a genuine efficiency gain and why
+balanced sequential randomization does not generally make the mechanism
+ancillary.
+
+\section{Scope and extensions}
+
+The results are fixed-$T$, fixed-starting-time, and fixed-direction
+semiparametric comparisons.  They do not by themselves establish uniform
+inference over a growing collection of starting times, joint $n,T$
+asymptotics, or inference after learning the direction on the same sample.
+If the utility, direction, normalization, or assignment rule depends on
+additional unknown features, their pathwise derivatives must be included.
+
+The known-design EIF \eqref{eq:main-eif} already suggests the efficient
+centered-score control-variate estimator in the main paper.  Practical
+estimators for the unrestricted and restricted models would additionally
+require estimation of the assignment law or its finite-dimensional
+parameter.  That estimator construction is separate from the geometric
+comparison developed here.
+
+\begin{thebibliography}{9}
+
+\bibitem[Hahn(1998)]{Hahn1998}
+Hahn, J. (1998).
+On the role of the propensity score in efficient semiparametric estimation
+of average treatment effects.
+\emph{Econometrica}, \textbf{66}(2), 315--331.
+
+\bibitem[Bickel et~al.(1993)]{BKRW1993}
+Bickel, P. J., Klaassen, C. A. J., Ritov, Y., and Wellner, J. A. (1993).
+\emph{Efficient and Adaptive Estimation for Semiparametric Models}.
+Johns Hopkins University Press.
+
+\bibitem[van der Vaart(1998)]{vanderVaart1998}
+van der Vaart, A. W. (1998).
+\emph{Asymptotic Statistics}.
+Cambridge University Press.
+
+\end{thebibliography}
+
+\end{document}
