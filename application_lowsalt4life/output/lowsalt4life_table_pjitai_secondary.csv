@@ -1,0 +1,7 @@
+phase,direction,Phase,Direction,App opening (95% CI),N,Participants,SBP improvement (95% CI)
+month_0_2,dosage,First 2 months,Dosage tilt,"-0.181 (-0.528, 0.166)",1745,99,"10.226 (-20.534, 40.986)"
+month_0_2,current_policy,First 2 months,Amplify logged policy,"-0.151 (-0.327, 0.024)",1745,99,"11.150 (-2.354, 24.654)"
+month_3_4,dosage,Months 3--4,Dosage tilt,"-0.055 (-0.288, 0.178)",1481,91,"-4.907 (-23.930, 14.115)"
+month_3_4,current_policy,Months 3--4,Amplify logged policy,"-0.125 (-0.238, -0.011)",1481,91,"17.189 (4.560, 29.818)"
+month_5_6,dosage,Months 5--6,Dosage tilt,"-0.036 (-0.127, 0.055)",1560,83,"-1.032 (-13.293, 11.229)"
+month_5_6,current_policy,Months 5--6,Amplify logged policy,"-0.083 (-0.147, -0.018)",1560,83,"11.356 (1.956, 20.755)"

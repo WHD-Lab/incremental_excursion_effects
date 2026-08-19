@@ -125,32 +125,23 @@ uv run python application_lowsalt4life/analyze_engage_distal.py \
 
 ## Output tables
 
-The manuscript uses:
+The manuscript-facing tables are deliberately focused:
 
-- `lowsalt4life_table_main.tex`: primary-arm estimates by phase for long-run
-  app opening, using the participant-cross-fitted tail-regression augmented
-  estimator;
-- `lowsalt4life_table_direct_score_sensitivity.tex`: compact direct-score
-  sensitivity estimates for the same primary-arm long-run app-opening marginal
-  effects;
-- `lowsalt4life_table_sbp_direct.tex`: secondary direct-score estimates for
-  the 10-mmHg SBP-improvement utility;
-- `lowsalt4life_table_standardization.tex`: primary-arm direction-scale
-  quantities by phase, including net dosage, positive and negative dosage,
-  total movement, and local-KL norm;
-- `lowsalt4life_table_standardized_estimates.tex`: primary-arm standardized
-  ratio estimates for the tail-augmented app-opening analysis with
-  participant-level delta-method confidence intervals;
-- `lowsalt4life_table_message_type.tex`: primary-arm message-type summaries
-  for the tail-augmented app-opening utility;
-- `lowsalt4life_table_optimized_exploratory.tex`: optimized-arm exploratory
-  estimates by phase;
-- `lowsalt4life_table_optimized_standardization.tex`: optimized-arm
-  direction-scale quantities by phase;
-- `lowsalt4life_table_optimized_standardized_estimates.tex`: optimized-arm
-  descriptive standardized ratio summaries;
-- `lowsalt4life_table_optimized_message_type.tex`: optimized-arm exploratory
-  message-type summaries.
+- `lowsalt4life_table_primary_compact.tex`: primary fixed-arm dosage estimates
+  by phase, comparing the tail-augmented and direct-score estimators;
+- `lowsalt4life_table_alternative_directions.tex`: selected fixed-arm signed
+  directions on the raw, movement-standardized, and local-KL scales;
+- `lowsalt4life_table_sbp_dosage.tex`: dosage-direction estimates for the
+  secondary 10-mmHg SBP-improvement utility;
+- `lowsalt4life_table_pjitai_secondary.tex`: a stable, compact table for the
+  secondary pJITAI analysis, restricted to the dosage and logged-policy
+  amplification directions. Its current intervals are descriptive and are
+  intended to be replaced by uncertainty-aware estimates from the pooled
+  adaptive-sampling method.
+
+The script continues to generate the broader direction, standardization,
+message-type, and optimized-arm tables as aggregate review artifacts. They are
+retained for reproducibility but are not included in the manuscript.
 
 The script also writes CSV versions of these tables and
 `lowsalt4life_run_manifest.json`. The manifest records the input filename but

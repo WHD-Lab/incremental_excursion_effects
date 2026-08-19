@@ -16,6 +16,7 @@ from application_lowsalt4life.analysis import (
     prepare_analysis_frame,
     prepare_data,
 )
+from application_lowsalt4life.analyze_engage_distal import write_outputs
 
 
 FIXTURE = (
@@ -166,6 +167,46 @@ def test_synthetic_lowsalt4life_dataset_produces_prior_engagement_curve():
     assert opened_first["prior_engagement_label"] == "Prior app opening"
     assert opened_first["n_decision_points"] == 1
     assert np.isfinite(opened_first["estimate"])
+
+
+def test_lowsalt4life_writes_focused_manuscript_tables(tmp_path):
+    df = prepare_data(
+        FIXTURE,
+        policy_reference_probability=0.8,
+        policy_smoothing_width=0.05,
+        invalid_prob_action="drop",
+    )
+    estimates = make_all_estimates(df, n_bootstrap=5, seed=20260706)
+
+    write_outputs(estimates, tmp_path)
+
+    primary = pd.read_csv(tmp_path / "lowsalt4life_table_primary_compact.csv")
+    assert len(primary) == 3
+    assert {
+        "Tail estimate (95% CI)",
+        "Direct estimate (95% CI)",
+    }.issubset(primary.columns)
+
+    alternatives = pd.read_csv(
+        tmp_path / "lowsalt4life_table_alternative_directions.csv"
+    )
+    assert len(alternatives) == 6
+    assert set(alternatives["direction"]) == {
+        "context_reallocation",
+        "prior_engagement",
+    }
+
+    sbp = pd.read_csv(tmp_path / "lowsalt4life_table_sbp_dosage.csv")
+    assert len(sbp) == 3
+    assert sbp["direction"].eq("dosage").all()
+
+    pjitai = pd.read_csv(tmp_path / "lowsalt4life_table_pjitai_secondary.csv")
+    assert len(pjitai) == 6
+    assert set(pjitai["direction"]) == {"dosage", "current_policy"}
+    assert {
+        "App opening (95% CI)",
+        "SBP improvement (95% CI)",
+    }.issubset(pjitai.columns)
 
 
 def test_lowsalt4life_rejects_unknown_invalid_probability_action():
