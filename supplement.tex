@@ -1915,6 +1915,54 @@ Type-personalized & signed & 0.0232 & 0.0000 & 22.7500 & 4.7697 & 0.0057 \\
 \end{tabular}
 \end{table}
 
+\section{Baseline Estimator Simulation: Design Details}
+\label{app:sim-estimators}
+
+This section gives the full design for the estimator comparison in Section~\ref{sec:sim-estimators}. We simulate $n=300$ independent trajectories over $T=100$ decision times and repeat the experiment for $1000$ Monte Carlo replicates. The state at decision time $u$ is $(S_u,L_u,B_u)$, where $S_u$ is binary, $L_u=Y_u$ is the lagged binary outcome, and $B_u\in\{0,1,2\}$ is a treatment-burden summary. Initially, $S_1\sim\mathrm{Bernoulli}(0.5)$ and $L_1=B_1=0$. Treatments are independently randomized with known probability
+\[
+p_u(H_u)=0.5,\qquad u=1,\ldots,T.
+\]
+
+Conditional on the current state and treatment, the proximal outcome is Bernoulli with probability
+\begin{align*}
+&\Pr(Y_{u+1}=1\mid S_u,L_u,B_u,A_u)\\
+&\qquad=
+0.25+0.14S_u+0.08L_u\\
+&\qquad\quad
++A_u\{0.10-0.06S_u+0.06L_u-0.04\1(B_u=2)\}.
+\end{align*}
+The burden summary evolves according to
+\[
+B_{u+1}
+=
+\begin{cases}
+\min(2,B_u+1),&A_u=1,\\
+\max(0,B_u-1),&A_u=0,
+\end{cases}
+\]
+and, given the newly observed outcome and burden,
+\begin{align*}
+&\Pr(S_{u+1}=1\mid S_u,Y_{u+1},A_u,B_{u+1})\\
+&\qquad=
+0.20+0.45S_u+0.18Y_{u+1}
+-0.08A_u+0.06\1(B_{u+1}=0),\\
+&L_{u+1}=Y_{u+1}.
+\end{align*}
+Thus both the immediate treatment contrast and the distribution of future histories depend on the observed state. The target is the future-path derivative at $t=1$ under the common direction $g_u(H_u)=1$ and the uniform long-run utility
+\[
+U_1=\frac{1}{T}\sum_{u=1}^{T}Y_{u+1}.
+\]
+Because the state space is finite, the true derivative and the known-design semiparametric efficiency bound are computed exactly by backward and forward recursion.
+
+\noindent\textit{Working regressions and estimators.}
+All feasible nuisance regressions use ordinary least squares with features
+\[
+\{1,S_u,L_u,B_u,A_u,S_uA_u,L_uA_u,B_uA_u,(u-1)/(T-1)\}.
+\]
+The nonrecursive full-regression estimator fits the full utility $U_1$ at each decision time. The recursive estimator works backward, regressing the current weighted outcome plus the fitted continuation value on the same features. Five-fold cross-fitting is performed by individual: the complete backward recursion, including every pseudo-response, is fitted using only training-fold trajectories and evaluated on held-out trajectories. The oracle tail estimator replaces these fitted regressions with the exact finite-state continuation values.
+
+The tail-plus-control-variate estimator begins with the cross-fitted recursive pseudo-outcome. Within each training fold, it then fits ridge-stabilized regressions of that pseudo-outcome on the same treatment-interaction features and subtracts the resulting centered treatment-score control variates on the held-out fold. The direct estimator uses the unaugmented score representation. For every estimator, the standard error is the empirical standard deviation of the participant-level contributions divided by $\sqrt n$; coverage is based on pointwise 95\% Wald intervals.
+
 \section{Signed-Direction Simulation: Design and Results}
 \label{app:sim-longer}
 
