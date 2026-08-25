@@ -810,9 +810,20 @@ We prespecify four directions. The dosage direction has $g_u(H_u)=1$ and asks wh
 \[
 g_u(H_u)=\mathrm{clip}\!\left(\frac{p_u(H_u)-p_{\mathrm{ref}}}{w},-1,1\right),
 \]
-with reference probability $p_{\mathrm{ref}}=0.8$ (the probability used in the App + JITAI arm) and smoothing width $w=0.05$. At each future decision time $u$, this direction locally amplifies the logged randomization probability when $p_u(H_u)>p_{\mathrm{ref}}$ and attenuates it when $p_u(H_u)<p_{\mathrm{ref}}$. When $p_u(H_u)\equiv p_{\mathrm{ref}}$, as in the fixed App + JITAI arm, the direction is identically zero and is omitted from the fixed-arm displays. It remains meaningful in the pJITAI arm, where logged probabilities vary; focused descriptive summaries appear in Supplement~\ref{app:lowsalt-application}.
+with reference probability $p_{\mathrm{ref}}=0.8$ (the probability used in the App + JITAI arm) and smoothing width $w=0.05$. At each future decision time $u$, this direction locally amplifies the logged randomization probability when $p_u(H_u)>p_{\mathrm{ref}}$ and attenuates it when $p_u(H_u)<p_{\mathrm{ref}}$. When $p_u(H_u)\equiv p_{\mathrm{ref}}$, as in the fixed App + JITAI arm, the direction is identically zero and is omitted from the fixed-arm displays. It remains meaningful in the pJITAI arm, where logged probabilities vary.  Summaries of these analyses appear in Supplement~\ref{app:lowsalt-application}.
 
-\begin{figure}[t]
+Table~\ref{tab:lowsalt-primary} gives the primary marginal dosage estimates. The tail-augmented estimates are compatible with little effect in the first two months and positive in months 3--4 and 5--6. Their intervals are appreciably narrower than the corresponding direct-score intervals.
+
+\begin{table}[H]
+\centering
+\caption{LowSalt4Life 2 primary App + JITAI dosage-direction estimates for long-run app opening by starting-time phase. The utility is the future average of app opening from the starting decision time through the participant's final observed eligible decision point. Tail-augmented and direct-score estimates target the same phase-pooled derivative.}
+\label{tab:lowsalt-primary}
+\resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/lowsalt4life_table_primary_compact.tex}}
+\end{table}
+
+Figure~\ref{fig:lowsalt-prior-engagement} then examines whether the dosage-direction effect varies by prior engagement. Within each two-month phase, the pseudo-outcome is averaged separately over decision points with and without prior engagement. The tail estimates are positive in both strata, with wide uncertainty for the smaller prior-engaged stratum and no sharp evidence of a large stratum difference.
+
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[
@@ -834,30 +845,20 @@ with reference probability $p_{\mathrm{ref}}=0.8$ (the probability used in the A
 \input{application_lowsalt4life/output/lowsalt4life_prior_engagement_curve_pgfplots.tex}
 \end{axis}
 \end{tikzpicture}
-\caption{LowSalt4Life 2 primary App + JITAI dosage-direction estimates for the long-run app-opening utility, stratified by prior engagement. Prior app opening means that the previous eligible decision point for the participant had app opening within 30 minutes. Solid curves are participant-cross-fitted tail-regression augmented estimates; lighter jittered points are direct-score sensitivity estimates. Vertical bars are participant-level Wald 95\% intervals.}
+\caption{LowSalt4Life 2 App + JITAI dosage-direction estimates for the long-run app-opening utility, stratified by prior engagement. Prior app opening means that the previous eligible decision point for the participant had app opening within 30 minutes. Solid curves are participant-cross-fitted tail-regression augmented estimates; lighter jittered points are direct-score sensitivity estimates. Vertical bars are participant-level Wald 95\% intervals.}
 \label{fig:lowsalt-prior-engagement}
 \end{figure}
 
-Figure~\ref{fig:lowsalt-prior-engagement} displays the dosage-direction curve for the long-run app-opening utility, stratified by whether the previous eligible decision point had an app opening. This is a simple discrete-summary moderation analysis. Within each two-month phase, the pseudo-outcome is averaged separately over decision points with and without prior engagement. In that figure, solid curves use the cross-fitted tail estimator and lighter jittered points show direct-score sensitivity estimates. The tail estimates are positive in both strata, with wide uncertainty for the smaller prior-engaged stratum and no sharp evidence of a large stratum difference.
-
-Table~\ref{tab:lowsalt-primary} gives the primary marginal dosage estimates. The tail-augmented estimates are compatible with little effect in the first two months and positive in months 3--4 and 5--6. Their intervals are appreciably narrower than the corresponding direct-score intervals. Supplement~\ref{app:lowsalt-application} reports selected signed reallocations on raw and standardized scales, the secondary SBP dosage analysis, numeric values underlying Figure~\ref{fig:lowsalt-prior-engagement}, and the focused pJITAI display.
-
-
-\begin{table}[t]
-\centering
-\caption{LowSalt4Life 2 primary App + JITAI dosage-direction estimates for long-run app opening by starting-time phase. The utility is the future average of app opening from the starting decision time through the participant's final observed eligible decision point. Tail-augmented and direct-score estimates target the same phase-pooled derivative.}
-\label{tab:lowsalt-primary}
-\resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/lowsalt4life_table_primary_compact.tex}}
-\end{table}
+Supplement~\ref{app:lowsalt-application} reports selected signed reallocations on raw and standardized scales, the secondary SBP dosage analysis, numeric values underlying Figure~\ref{fig:lowsalt-prior-engagement}, and the focused pJITAI display.
 
 \FloatBarrier
 
 \section{Discussion}
 \label{sec:discussion}
 
-Sequentially randomized trials provide repeated opportunities to learn whether an intervention component is useful in time-varying contexts. Micro-randomized trials, our leading use case, do so at the scale of hundreds of decision times per participant. Standard causal excursion effects answer this question for proximal outcomes.  Distal excursion effects to date have focused on long-term impact of a small local treatment effect. The future-path incremental excursion effect remains local to the randomized policy, but the perturbation begins at a decision time and continues through the remaining treatment path, which is what matters when treatment effects are mediated through later states, later treatment opportunities, or accumulated burden. The proposed parameter is a first step toward a more general theory incremental effects in sequentially randomized trials.
+Sequentially randomized trials provide repeated opportunities to learn whether an intervention component is useful in time-varying contexts. Micro-randomized trials, our leading use case, do so at the scale of hundreds of decision times per participant. Standard causal excursion effects answer this question for proximal outcomes.  Distal excursion effects to date have focused on long-term impact of a small local treatment effect. The future-path incremental excursion effect remains local to the randomized policy, but the perturbation begins at a decision time and continues through the remaining treatment path, which is what matters when treatment effects are mediated through later states, later treatment opportunities, or accumulated burden. The proposed future-path incremental excursion effect is a first step toward a more general theory incremental effects in sequentially randomized trials.
 
-The main statistical benefit of our local formulation is that the derivative admits a sum-of-scores representation under the randomized trial design. This avoids directly estimating the value of a distant future regime when the scientific question is local to the observed policy, while preserving a causal interpretation under the known randomization probabilities of the trial. Backward tail regressions remove predictable variation in the long-run utility, while cross-fitting keeps inference tied to out-of-fold pseudo-outcomes. The Hahn-style comparison quantifies the efficiency value of knowing the design and shows why longitudinal balance alone need not make the assignment law ancillary. The simulations show that our recursion can recover much of the oracle precision gain without changing the estimand.
+The main statistical benefit of our local formulation is that the derivative admits a sum-of-scores representation under the randomized trial design. This avoids directly estimating the value of a distant future regime when the scientific question is local to the observed policy, while preserving a causal interpretation under the known randomization probabilities of the trial. Backward tail regressions remove predictable variation in the long-run utility, while cross-fitting keeps inference tied to out-of-fold pseudo-outcomes. Efficient influence function comparisons quantify the efficiency value of knowing the design and shows why longitudinal balance alone need not make the assignment law ancillary. The simulations show that our recursion can recover much of the oracle precision gain without changing the estimand.
 
 % The estimand also clarifies the role of direction functions. A fixed direction defines a scientific contrast: for example, increasing treatment odds throughout the remaining path, delaying the increase, or reallocating odds across histories. Signed directions are especially useful for policy-relevant diagnostics, but they should be interpreted as unnormalized policy-gradient contrasts rather than overlap-weighted average conditional effects. When the scientific question concerns effect heterogeneity by a decision-time summary, the appropriate target is a conditional derivative for well-supported discrete summaries or a finite-dimensional projection for richer summaries. This distinction keeps moderation analyses interpretable without implying that a full high-dimensional conditional effect curve has been estimated.
 

@@ -267,7 +267,12 @@ def write_outputs(estimates: pd.DataFrame, out_dir: Path) -> None:
         primary_dosage["estimator"] == TAIL_ESTIMATOR
     ][
         ["phase", "Phase", "Estimate (95% CI)", "N", "Participants"]
-    ].rename(columns={"Estimate (95% CI)": "Tail estimate (95% CI)"})
+    ].rename(
+        columns={
+            "Estimate (95% CI)": "Tail estimate (95% CI)",
+            "N": "Decision points",
+        }
+    )
     primary_direct = primary_dosage[
         primary_dosage["estimator"] == DIRECT_ESTIMATOR
     ][["phase", "Estimate (95% CI)"]].rename(
@@ -289,7 +294,7 @@ def write_outputs(estimates: pd.DataFrame, out_dir: Path) -> None:
             "Phase",
             "Tail estimate (95% CI)",
             "Direct estimate (95% CI)",
-            "N",
+            "Decision points",
             "Participants",
         ],
         alignment="lrrrr",
