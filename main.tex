@@ -86,7 +86,7 @@
 } \fi
 
 \begin{abstract}
-In sequentially randomized trials, researchers are often interested in assessing time-varying effects of the interventions on both proximal as well as distal outcomes.  When the number of decision points is large, a common approach is to either focus on proximal effects of the intervention marginal over the history (i.e., causal excursion effects).  When considering impact on distal outcomes, it is common to either assess the long-term value of an intervention policy under strong assumptions such as time-homogeneous Markov dynamics or to assess a localized contrast of an intervention versus no interention at a single decision point on the distal outcome which requires minimal assumptions but averages over the remaining treatment path.  In this paper, we propose a future-path incremental excursion effect defined through the local derivative of expected downstream utility under an infinitesimal log-odds tilt of future treatment probabilities from a decision time onward which bypasses the curse of the horizon problem without strong assumptions on the underlying dynamics. The parameter is anchored to the randomized trial policy while allowing analysis of both cumulative long-term proximal outcomes and distal. We derive likelihood-ratio, score, outcome-regression, and recursive continuation-value representations, yielding direct and cross-fitted recursive augmented estimators. The score representation replaces long products of future treatment weights by sums of centered treatment scores.  We derive an efficient gradient that identifies optimal centered-score control variates, and quantify the efficiency value of knowing the sequential randomization law. The same local gradient supports KL-calibrated pessimistic policy updates that recommend changes only when a lower confidence bound is positive. We also develop moderation projections. Large-sample theory establishes asymptotic normality. Simulations show that the estimand captures future-path heterogeneity and that recursive augmentation can substantially improve precision. An application to LowSalt4Life 2, a micro-randomized trial, illustrates long-run engagement and a secondary clinical endpoint.
+In sequentially randomized trials, researchers are often interested in assessing time-varying effects of the interventions on both proximal and distal outcomes.  When the number of potential intervention occasions is large, a common approach is to define proximal effects marginal over the history~\citep{boruvka2018assessing,qian2022mrt} and assess the long-term value of an intervention policy under strong assumptions such as time-homogeneous Markov dynamics.  Recent work by~\cite{qian2025distal} has weakened assumptions on the dynamics by assessing a localized contrast of an intervention versus no interention at a single decision point on the distal outcome by averaging over the remaining future treatment path.  In this paper, we propose a future-path incremental excursion effect defined through the local derivative of expected downstream utility under an infinitesimal log-odds tilt of future treatment probabilities from a decision time onward which bypasses the curse of the horizon problem without strong assumptions on the underlying dynamics. The parameter is anchored to the randomized trial policy while allowing analysis of both cumulative long-term proximal outcomes and distal. We derive likelihood-ratio, score, outcome-regression, and recursive continuation-value representations, yielding direct and cross-fitted recursive augmented estimators. The score representation replaces long products of future treatment weights by sums of centered treatment scores.  We derive an efficient gradient that identifies optimal centered-score control variates, and quantify the efficiency value of knowing the sequential randomization law. The same local gradient supports KL-calibrated pessimistic policy updates that recommend changes only when a lower confidence bound is positive. We also develop moderation projections. Large-sample theory establishes asymptotic normality. Simulations show that the estimand captures future-path heterogeneity and that recursive augmentation can substantially improve precision. An application to LowSalt4Life 2, a micro-randomized trial, illustrates long-run engagement and a secondary clinical endpoint.
 \end{abstract}
 
 \noindent%
@@ -99,39 +99,40 @@ In sequentially randomized trials, researchers are often interested in assessing
 \section{Introduction}
 \label{sec:intro}
 
-In sequentially randomized trials, each participant is randomized at multiple decision times, and the resulting data help scientists assess whether, when, and in what contexts intervention components should be delivered. Assessing moderation of time-varying causal effects is a central goal of these designs \citep{boruvka2018assessing}. The causal excursion effect formalizes this goal by comparing a treatment excursion at a decision time while averaging over the remaining treatment schedule under a reference policy \citep{boruvka2018assessing,qian2021estimating}. Here the excursion is local in time: the treatment policy is changed at one decision time, or over a prespecified short window, and later assignments are averaged under the reference policy. Thus the averaging is part of the excursion target rather than a conditional blip-function interpretation. Consider our motivating use case, the micro-randomized trial (MRT) in mobile health, where interventions deliver support repeatedly, in context, and over long periods of follow-up, and each participant may be randomized at hundreds of decision times \citep{qian2022mrt}. In these settings, causal excursion effects are a central tool for studying time-varying moderation of just-in-time adaptive interventions \citep{dempsey2020}.
 
-Many scientific questions that motivate sequentially randomized trials are not about the immediate or proximal effects of interventions. Instead, scientific interest centers on how an intervention delivered at one point in time impacts downstream engagement, burden, habituation, or health outcomes through its influence on subsequent decision points and behaviors. Consider LowSalt4Life MRT, a six-month mobile-health study for adults with hypertension, evaluating app-based support for lower-sodium choices at grocery stores and restaurant.  Delivering a prompt to reduce sodium intake may not have a large immediate effect, but might instead encourage healthier choices or sustained engagement over time. Conversely, an intervention that produces a favorable short-term response may have negative long-term consequences if repeated delivery results in habituation or increased burden. These scientific questions can be formalized by estimands that are not just the effect of a single treatment on the next outcome, but the value of modifying the future treatment path as it relates to downstream outcomes.
+Sequentially randomized trials are experimental designs where participants are randomized at decision times to receive one of several treatment options and where the eligible set of those treatment options can depend on the participant's observed history.  Consider this paper's motivating use case, the micro-randomized trial, which is an increasingly common sequentially randomized trial.  In such designs, participants are randomized at hundreds of decision times to potentially receive an intervention where the randomization probability may depend on the participant's observed history~\citep{boruvka2018assessing,qian2022mrt}. These designs are used to learn whether, when, and in what contexts intervention components should be delivered~\citep{dempsey2020}. Often ``should be delivered'' is formally defined as having a positive impact on an important proximal outcome.  Causal excursion effects formalize these questions by comparing treatment excursion at a decision time, or over a short window, on said proximal outcome while averaging later assignments under a reference policy \citep{boruvka2018assessing,qian2021estimating,dempsey2020}. They are closely related to treatment blips in structural nested mean models \citep{robins1994,robins1997,almirall2010}, but condition on a low-dimensional summary of history and fix future treatments to follow a reference policy.
+
+While analysis of MRTs has focused extensively on treatment effects on proximaloutcomes, many scientific questions that motivate sequentially randomized trials are not about immediate effects of interventions. Instead, scientific interest often centers on how the sequence of interventions impact downstream outcomes. Consider LowSalt4Life2, a six-month mobile-health study for adults with hypertension, evaluating app-based support for lower-sodium choices at grocery stores and restaurant.  Delivering a prompt to reduce sodium intake may not have a large immediate effect, but might instead encourage healthier choices or sustained engagement over time. Conversely, an intervention that produces a favorable short-term response may have negative long-term consequences if repeated delivery results in habituation or increased burden. These scientific questions can be formalized by estimands that are not just the effect of a single treatment on the next outcome, but the value of modifying the future treatment path as it relates to downstream outcomes.
 
 One natural way to define such effects is to compare deterministic future treatment regimes. For long horizons this approach can be difficult to estimate in sequentially randomized trials because simple inverse-probability representations involve products over many future randomizations. The resulting weights may be unstable precisely in the settings where distal outcomes are most scientifically relevant. Regression-based, value-function, density-ratio, and marginalized importance-sampling methods can reduce or avoid raw product weights when the target is the value of a pre-specified alternative policy \citep{liu2018breaking,kallus2019double,luckett2016estimating}. 
 These approaches require strong modeling assumptions or structure on the longitudinal process.
 
 Recent work on distal causal excursion effects reduces the reliance on assumptions by comparing distal outcomes under a 1-step treatment excursion at time~$t$ \citep{qian2025distal}. Our goal is to also require minimal assumptions but account for the future treatment path, not just treatment at time~$t$.
-To this end, we propose a future-path incremental excursion effect. Starting at decision time $t$, the parameter is the local derivative of expected downstream utility under a log-odds tilt of treatment probabilities from time $t$ through the end of follow-up. The direction of the tilt is prespecified and may depend on the histories available at future decision times as they arise. The two notions of locality are therefore different: a standard excursion contrast makes a finite treatment change that is local in time, whereas our derivative is local to the observed randomized policy but acts across the remaining treatment path. It evaluates the coordinated effect of perturbing that path on the utility chosen for the scientific question.
+To this end, we propose a future-path incremental excursion effect. Starting at decision time $t$, the parameter is the local derivative of expected downstream utility under a log-odds tilt of treatment probabilities from time $t$ through the end of follow-up. The direction of the tilt is prespecified, scientifically motivated, and may depend on the observed history. Our notions of local is therefore distinct.  A standard excursion contrast considres treatment changes that are local in time but allowed to vary greatly from the randomization policy, whereas our derivative is local to the observed randomized policy but acts across the remaining treatment path. 
 
 \subsection{Related work and contributions}
 \label{sec:related-contributions}
 
-The paper focuses on distal outcomes in sequentially randomized trials where policy contrasts over the entire future treatment path are prone to the ``curse of the horizon''. Our approach focuses on a local derivative that is a generalization of the incremental propensity-score intervention in the causal inference literature \citep{kennedy2019incremental,bonvini2021incremental}: by tilting treatment odds rather than setting treatment deterministically, such interventions remain supported on the observed treatment mechanism and avoid the hard positivity requirements of deterministic regime contrasts. Stochastic interventions and longitudinal modified treatment policies provide a broader framework for policy-based causal effects under feasible intervention rules \citep{munoz2012population,diaz2023lmtp}. In reinforcement learning, score-function policy gradients give related optimization tools \citep{williams1992simple,sutton2000policy}. The present paper combines these ideas in a novel sequential decision making setting. The target is an excursion-style starting-time derivative of a pre-specified downstream utility in a fixed, perturbation direction, and inference is based on cross-fitted pseudo-outcomes for the local causal gradient.
+This paper focuses on distal outcomes in sequentially randomized trials where policy contrasts over the entire future treatment path suffer from the ``curse of the horizon''. Our approach focuses on a local derivative that is a generalization of the incremental propensity-score intervention in the causal inference literature \citep{kennedy2019incremental,bonvini2021incremental}. Stochastic interventions and longitudinal modified treatment policies provide a broader framework for policy-based causal effects under feasible intervention rules \citep{munoz2012population,diaz2023lmtp}. In reinforcement learning, score-function policy gradients give related optimization tools \citep{williams1992simple,sutton2000policy}. The present paper combines these ideas in a novel sequential decision making setting. The target is an excursion-style starting-time derivative of a pre-specified downstream utility in a fixed, perturbation direction, and inference is based on cross-fitted pseudo-outcomes for the local causal gradient.
 
-This paper makes four key contributions, with details provided in the indicated sections. First, we adapt incremental stochastic-intervention ideas to an excursion target for sequentially randomized trials and derive likelihood-ratio, score, outcome-regression, and recursive continuation-value representations for the resulting future-path derivative (see Section~\ref{sec:id}). The score representation turns the local derivative of a future likelihood-ratio product into a sum of centered future treatment scores, which is the main technical advantage of the local parameter. Second, we develop direct and augmented estimators, focusing on a recursive tail-regression estimator that uses backward continuation values to reduce variance while preserving valid cross-fitted inference. The efficient gradient gives the optimal centered-score control variates; a Hahn-style comparison \citep{hahn1998role} quantifies the gain from knowing the randomization law and shows why balance is not generally ancillary longitudinally (see Sections~\ref{sec:estimation} and~\ref{sec:efficiency}). Third, we show how a finite collection of such local effects can be combined into a KL-calibrated, pessimistic local policy update (see Section~\ref{sec:policy-update}). Fourth, we distinguish marginal time-indexed effects from conditional and projection moderation targets, clarifying what can be learned about effect heterogeneity from decision-time summaries (see Section~\ref{sec:moderation-targets}). Proofs and extensions, including normalized targets, are given in the online Supplementary Material.
+This paper makes four key contributions, with details provided in the indicated sections. First, we adapt incremental stochastic-intervention ideas to an excursion target for sequentially randomized trials and derive likelihood-ratio, score, outcome-regression, and recursive continuation-value representations for the resulting future-path derivative (see Section~\ref{sec:id}). The score representation turns the local derivative of a future likelihood-ratio product into a sum of centered future treatment scores, which is the main technical advantage of the local parameter. Second, we develop direct and augmented estimators, focusing on a recursive tail-regression estimator that uses backward continuation values to reduce variance while preserving valid cross-fitted inference. The efficient gradient gives optimal control variates and a comparison \citep{hahn1998role} quantifies the gain from knowing the randomization law (see Sections~\ref{sec:estimation} and~\ref{sec:efficiency}). Third, we show how a finite collection of such local effects can be combined into a KL-calibrated, pessimistic local policy update (see Section~\ref{sec:policy-update}). Fourth, we clarify the difference between marginal time-indexed effects where the tilt may depend on the observed history from moderation of these local causal gradients (see Section~\ref{sec:moderation-targets}). Proofs and extensions, including normalized targets, are given in the online Supplementary Material.
 
 \section{Setup and Estimand}
 \label{sec:setup}
 
 \subsection{Observed data and decision-time histories}
 
-\noindent For one individual, let the observed data be
+\noindent For each participant, the observed data is denoted
 \[
 O = (X_1, A_1, X_2, A_2, \ldots, X_T, A_T, X_{T+1}),
 \]
 where $A_t \in \{0,1\}$ is the binary treatment assigned at decision time $t$ and $X_t$ denotes information observed between decisions $t-1$ and $t$. Define the pre-treatment history at time $t$ by $H_t = (X_1, A_1, \ldots, X_t)$, or equivalently $H_t=(\bar X_t,\bar A_{t-1})$. We assume the study is sequentially randomized, so that the treatment assignment probability $p_t(H_t) = \P(A_t = 1 \given H_t)$ is known by design, as in a micro-randomized trial. We write $p_t$ in place of $p_t(H_t)$ when the dependence on the history is clear.
 %  Moderated versions may be indexed by a lower-dimensional summary $S_t$ measurable with respect to $H_t$; Section~\ref{sec:moderation-targets} defines the corresponding conditional and projection targets.
-For estimation and inference, unless explicitly stated otherwise, we observe independent and identically distributed trajectories $O_1,\ldots,O_n$ generated from this single-individual law.
+Unless otherwise stated, we assume independent and identically distributed trajectories $O_1,\ldots,O_n$ generated a common distribution.  In Section XX, we extend inference to account for settings where the randomization probabilities depend on other participants' observed trajectories (e.g., partial pooling in hierarchical Thompson Sampling algorithms)~\citep{gonzalez2026practical}. 
 
 \subsection{Potential outcomes and future utility}
 
-\noindent For each deterministic treatment sequence $\bar a_T=(a_1,\ldots,a_T)$, let $X_{u+1}(\bar a_u)$ denote the potential covariate and outcome information that would be observed after treatments $\bar a_u$~\citep{rubin1978bayesian,robins1986new}. The corresponding pre-treatment counterfactual history is
+\noindent For each deterministic treatment sequence $\bar a_T=(a_1,\ldots,a_T)$, let $X_{u+1}(\bar a_u)$ at time~$u \in \{1,\ldots,T\}:[T]$ denote the potential covariate and outcome information that would be observed after treatments $\bar a_u$~\citep{rubin1978bayesian,robins1986new}. The corresponding pre-treatment counterfactual history is
 \[
 H_u(\bar a_{u-1})
 =
@@ -139,7 +140,7 @@ H_u(\bar a_{u-1})
 \]
 Let $O^{\bar a_T}$ be the trajectory constructed from these deterministic-path potential variables, and define $U_t(\bar a_T)=\mathcal U_t(O^{\bar a_T})$ to be the utility at time~$t$ of that potential trajectory. Let $q=(q_1,\ldots,q_T)$ be a sequence of stochastic treatment laws, with $q_u(1\given h)\in[0,1]$. 
 
-The primary scientific utility in this paper is a long-run summary of outcomes after decision time $t$. A convenient class is
+The primary example of utility in this paper is the long-run summary of proximal outcomes after decision time $t$. Such utilities can be expressed as
 \[
 U_t (\bar a_T) 
 =
@@ -149,7 +150,7 @@ c_{t,v}\ge 0,
 \qquad
 \sum_{v=t}^{T} c_{t,v}=1,
 \]
-where $Y_{v+1} (\bar a_v)$ is a scalar potential outcome embedded in $X_{v+1} (\bar a_v)$~\citep{boruvka2018assessing}; the leading example is the long-term average outcome with $c_{t,v}=1/(T-t+1)$. The same functional applied to a counterfactual trajectory defines $U_t^q$. The class includes discounted averages and net rewards that subtract a prespecified burden or cost penalty; Supplement~\ref{app:utilities-tilts} records these utilities explicitly and reports finite-tilt checks for representative directions. The theory also covers terminal or otherwise distal endpoints measurable with respect to $H_{T+1}$ (Supplement~\ref{app:distal}). The immediate proximal utility $U_t=Y_{t+1}$ is a one-decision-time boundary case used only for comparison with standard causal excursion effects, and if a utility depends only on treatments through time $t+\Delta-1$, then $T$ is replaced by $t+\Delta-1$ in the intervention and score below.
+where $Y_{v+1} (\bar a_v)$ is a scalar potential outcome embedded in $X_{v+1} (\bar a_v)$~\citep{boruvka2018assessing}; the main example is the long-term average outcome which has $c_{t,v}=1/(T-t+1)$. The same functional applied to a counterfactual trajectory defines $U_t^q$. Supplement~\ref{app:utilities-tilts} shows additional examples of these utilities. This paper also covers terminal or otherwise distal endpoints measurable with respect to $H_{T+1}$ (Supplement~\ref{app:distal}). The immediate proximal utility $U_t=Y_{t+1}$ is included as a one-decision-time boundary case. 
 
 \subsection{Future-path incremental intervention}
 
@@ -160,8 +161,8 @@ q_{u,\varepsilon}^g(1 \given H_u)
 \frac{e^{\varepsilon g_u(H_u)}\,p_u(H_u)}{e^{\varepsilon g_u(H_u)}\,p_u(H_u)+\{1-p_u(H_u)\}},
 \qquad u=t,\ldots,T.
 \]
-On histories with $p_u(H_u)\in(0,1)$ this coincides with $\expit\{\logit p_u(H_u)+\varepsilon g_u(H_u)\}$; when $p_u(H_u)\in\{0,1\}$ the tilted probability equals $p_u(H_u)$ for every finite $\varepsilon$, so the construction never moves off the observed treatment support. Micro-randomized trials often include an eligibility indicator $I_u\in\{0,1\}$ in the history. When $I_u=0$, a participant is ineligible for treatment and $A_u=0$ by design. When $I_u=1$, there are no eligibility restrictions. Incremental tilts handle eligibility restrictions naturally by acting only on eligible decision times. 
-For times prior to $t$ the policy is left unchanged, $q_{u,\varepsilon}^g(1\given H_u)=p_u(H_u)$ for $u<t$, so the perturbation begins at time $t$ and acts on the entire future treatment sequence. Write $q_\varepsilon^g$ for the full policy that uses $q_{u,\varepsilon}^g$ for $u=t,\ldots,T$ and the trial policy elsewhere. The choice $g_u(H_u)\equiv 1$ gives a common log-odds tilt from time $t$ onward, whereas more general direction functions allow the perturbation to vary across decision times and histories. Supplement~\ref{app:utilities-tilts} gives a concrete catalog, including upward, downward, early-window, delayed, time-decaying, signed, state-aware, burden-aware, deployable, and oracle directions.
+On histories with $p_u(H_u)\in(0,1)$ this coincides with $\expit\{\logit p_u(H_u)+\varepsilon g_u(H_u)\}$; when $p_u(H_u)\in\{0,1\}$ the tilted probability equals $p_u(H_u)$ for every finite $\varepsilon$, so the tilted law has equivalent treatment support as the original law. Micro-randomized trials often include an eligibility indicator $I_u\in\{0,1\}$ in the history. When $I_u=0$, a participant is ineligible for treatment and $A_u=0$ by design. When $I_u=1$, there are no eligibility restrictions. Incremental tilts handle eligibility restrictions naturally. 
+Reflecting the prior causal excursion effect literature~\citep{boruvka2018assessing,dempsey2020}, for times prior to $t$ the policy is left unchanged, $q_{u,\varepsilon}^g(1\given H_u)=p_u(H_u)$ for $u<t$, so the perturbation begins at time $t$ and acts on the entire future treatment sequence. Write $q_\varepsilon^g$ for the full policy that uses $q_{u,\varepsilon}^g$ for $u=t,\ldots,T$ and the trial policy elsewhere. The choice $g_u(H_u)\equiv 1$ gives a common log-odds tilt from time $t$ onward, whereas more general direction functions allow the perturbation to vary across decision times and histories. Supplement~\ref{app:utilities-tilts} provides a list of potential tilts that align with varying scientific questions.
 
 The following assumptions link the potential-outcomes construction to the observed data.
 
@@ -186,7 +187,7 @@ Unlike standard causal excursion effects, incremental tilts do not require a str
 On $\{I_u=0\}$, $A_u=0$ almost surely and both the observed and tilted laws put probability one on no treatment. For each starting time $t$, the direction functions~$g_u$ are fixed, measurable functions with respect to the natural filtration that are uniformly bounded over $u=t,\ldots,T$. Moreover, the utility $U_t(\bar a_T)$ is integrable for every deterministic treatment sequence $\bar a_T$.
 \end{assumption}
 
-Under finite $T$, the boundedness of the directions in Assumption~\ref{ass:regularity} justifies differentiation under the expectation by a standard dominated-convergence envelope argument, which applies equally to the coordinate-wise tilt in Definition~\ref{def:coordinate}; details are given in Supplement~\ref{app:id}. We next define the future-path incremental excursion derivative.
+Under finite $T$, Assumption~\ref{ass:regularity} justifies differentiation under the expectation. See Supplement~\ref{app:id} for further details. We next define the future-path incremental excursion derivative.
 
 \begin{definition}[Future-path incremental excursion derivative]
 \label{def:fpied}
@@ -241,25 +242,25 @@ g_u(H_u)\{A_u - p_u(H_u)\}
 \end{equation}
 \end{theorem}
 
-The sum in Theorem~\ref{thm:score} is a property of the treatment-law path, not of the utility. On randomized histories, the Bernoulli treatment kernel is an exponential family with natural parameter $\logit p_u(H_u)$, and the incremental intervention adds $\varepsilon g_u(H_u)$ on that natural-parameter scale. Its single-time score at $\varepsilon=0$ is therefore $g_u(H_u)\{A_u-p_u(H_u)\}$. The score of the product of the future treatment kernels is the sum of these single-time scores; because the likelihood ratio equals one at $\varepsilon=0$, no product weight remains in the derivative. More generally, a natural-parameter tilt of an exponential-family treatment kernel yields the same calculation with $A_u-p_u(H_u)$ replaced by the centered sufficient statistic.
+The resulting sum in Theorem~\ref{thm:score} and its simple dependence on $g_u (H_u) (A_u - p_u (H_u))$ is a property of the specified incremental tilt law $\{q_{u,\varepsilon}^g\}_{u=t}^{T}$, not a property of the utility. This is the result of our choice of the incremental tilt law. Specifically, it was chosen to be additive on the natural parameter scale exactly to produce this simple resulting form. The score of the product of the future treatment kernels is the sum of these time-specific scores. Since the likelihood ratio $W_{t:T}^g(\varepsilon)$ equals one at $\varepsilon=0$, no product weight remains in the derivative. This approach extends to natural-parameter tilts of any exponential-family treatment kernel, yielding the same calculation with $A_u-p_u(H_u)$ replaced by the centered sufficient statistic.
 
-A corollary of Theorem~\ref{thm:score} is that the same differentiation argument applied one coordinate at a time gives the following decomposition.
-
-\begin{corollary}[Coordinate-wise decomposition]
-\label{cor:coordinate}
-The future-path derivative decomposes as
-\[
-\theta_t^g
-=
-\sum_{u=t}^{T}\theta_{t,u}^g, \quad \text{where} \quad
-\theta_{t,u}^g = \E\!\left[U_t g_u(H_u)\{A_u-p_u(H_u)\}\right].
-\]
-Each coordinate-specific derivative admits a one-step score representation.
-\end{corollary}
+% A corollary of Theorem~\ref{thm:score} is that the same differentiation argument applied one coordinate at a time gives the following decomposition.
+%
+% \begin{corollary}[Coordinate-wise decomposition]
+% \label{cor:coordinate}
+% The future-path derivative decomposes as
+% \[
+% \theta_t^g
+% =
+% \sum_{u=t}^{T}\theta_{t,u}^g, \quad \text{where} \quad
+% \theta_{t,u}^g = \E\!\left[U_t g_u(H_u)\{A_u-p_u(H_u)\}\right].
+% \]
+% Each coordinate-specific derivative admits a one-step score representation.
+% \end{corollary}
 
 The key technical advantage over raw inverse-probability representations of long-horizon regime contrasts is that the derivative yields a \emph{sum} of centered actions rather than a \emph{product} of future treatment weights, so the local derivative has a simple unbiased score representation under the sequentially randomized design.
 
-We next establish an equivalent outcome-regression representation that shows that each future decision time contributes a local treatment contrast in the utility $U_t$ weighted by the overlap factor $p_u(H_u)\{1-p_u(H_u)\}$ and the direction $g_u(H_u)$. We then refine this representation and build a recursive continuation-value representation that is useful for estimation.
+We next establish an equivalent outcome-regression representation that shows that each future decision time contributes a local treatment contrast in the utility $U_t$ weighted by the overlap factor $p_u(H_u)\{1-p_u(H_u)\}$ and the direction $g_u(H_u)$. We use this to build a recursive representation that is useful for estimation.
 
 \begin{proposition}[Outcome-regression representation]
 \label{prop:or}
@@ -291,10 +292,10 @@ In standard excursion-effect analyses, the estimand is a local treatment contras
 \subsection{Prefix-tail decomposition}
 \label{sec:recursive}
 
-The outcome-regression representation may not be useful in practice because it tries to model the long-horizon utility as a function of the history up to and including time~$t$ and the current action~$A_t$. A more convenient formulation would separate the part of the utility realized prior to a given future decision time~$u \geq t$ from the remaining post-decision tail. This yields a Bellman-style recursion.
-In this section, we focus on the case where the utility is a weighted average of future proximal outcomes. For general utilities, the recursion can be derived by replacing the utility with a working regression and then fitting the continuation regressions backwards in time; see Supplement~\ref{app:distal} for the purely distal-endpoint case and its associated estimator construction. For a distal endpoint, the backward continuation regressions estimate behavior-policy Q-functions and contrasts of these Q-functions enter the local derivative representation.
+The outcome-regression representation may not be useful in practice because it tries to model the long-horizon utility as a function of the history up to and including time~$t$ and the current action~$A_t$. Here, we derive a Bellman-style recursive representation that separates the part of the utility realized prior to a given future decision time~$u \geq t$ from the remaining post-decision tail.
+We focus on the setting where the utility is a weighted average of future proximal outcomes. For general utilities, the recursion can be derived by replacing the utility with a working regression and then fitting the continuation regressions backwards in time; see Supplement~\ref{app:distal} for the purely distal-endpoint case and its associated estimator construction. For a distal endpoint, the continuation regressions estimate behavior-policy Q-functions and contrasts of these Q-functions enter the local derivative representation.
 
-Fix $t$ and $u\in\{t,\ldots,T\}$. Define the realized utility prefix $U_{t,u-1}^{\mathrm{pre}} := \sum_{v=t}^{u-1}c_{t,v}Y_{v+1}$,
+Fix $t$ and $u\in\{t,\ldots,T\}$. Define the realized utility prior to time $u$ as $U_{t,u-1}^{\mathrm{pre}} := \sum_{v=t}^{u-1}c_{t,v}Y_{v+1}$,
 with the convention $U_{t,t-1}^{\mathrm{pre}}=0$, and define the tail utility $U_{t,u}^{\mathrm{tail}} := \sum_{v=u}^{T}c_{t,v}Y_{v+1}$. Then $U_t = U_{t,u-1}^{\mathrm{pre}}+U_{t,u}^{\mathrm{tail}}$. Because $U_{t,u-1}^{\mathrm{pre}}$ is $H_u$-measurable,
 \[
 \E\!\left[\{A_u-p_u(H_u)\}U_{t,u-1}^{\mathrm{pre}}\given H_u\right]=0,
@@ -347,16 +348,21 @@ g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
 \right].
 \]
 \end{theorem}
-The recursion in Theorem~\ref{thm:bellman} expresses the future-path derivative as a sum of local treatment contrasts at each future decision time, so the derivative can be computed through a manageable recursion rather than by estimating the full value of a distant alternative regime, and without Markov or time-homogeneity assumptions.
+Theorem~\ref{thm:bellman} expresses the future-path derivative as a sum of local treatment contrasts at each future decision time, so the derivative can be computed through Q-learning recursions rather than by estimating the full value of a distant alternative regime, and without Markov or time-homogeneity assumptions.
 
-Each coordinate-wise derivative also admits an unnormalized conditional-covariance representation, $\theta_{t,u}^g=\E[g_u(H_u)\Cov\{A_u,m_{t,u}(H_u,A_u)\given H_u\}]$ \citep[cf.][]{hines2026average}. This raw derivative is linear in the direction: replacing $g$ by $cg$ multiplies $\theta_t^g$ by $c$, so comparisons across directions should report how much policy movement each direction induces. A signed direction can increase treatment probabilities in some histories and decrease them in others. Those changes may nearly cancel in a net-dosage denominator even when the policy undergoes substantial reallocation, making a per-unit-net-dose ratio unstable or misleading. Supplement~\ref{app:covariance-scales} therefore reports the raw derivative together with positive and negative dosage movement and develops three optional scales: signed net dosage for predominantly one-sided directions, absolute probability movement for signed reallocations, and a local-KL norm for policy-gradient comparisons. It also gives delta-method inference for the corresponding ratios and recommends reporting numerator and denominator separately when cancellation makes the net ratio ill-conditioned.
+We note two more aspects of our estimand before moving on to estimation. First, each coordinate-wise derivative admits an unnormalized conditional-covariance representation \citep[cf.][]{hines2026average},
+\[
+\theta_{t,u}^g=\E\!\left[g_u(H_u)\Cov\{A_u,m_{t,u}(H_u,A_u)\given H_u\}\right].
+\]
+See Supplement~\ref{sec:weighted} for further details.  Second, $\theta_t^g$ is linear in the direction. That is, replacing $g$ by $cg$ multiplies $\theta_t^g$ by $c$.  This suggests normalization as a reasonable strategy in reporting.  A key question, however, is how to normalize the estimand.  A common approach is to standardize using the same estimand with utility set to a constant.  This is equivalent to standardizing by the unsigned direction
+$\sum_{u=t}^{T}\E\!\left[p_u(H_u)\{1-p_u(H_u)\} g_u(H_u)\right]$.
+We refer to this as a total dosage adjustment.  However, a signed tilt~$g_u$ can increase treatment probabilities in some histories and decrease them in others. Those changes may nearly cancel in a net-dosage denominator even when the policy undergoes substantial reallocation. Supplement~\ref{app:covariance-scales} therefore reports the raw derivative together with positive and negative dosage movement and develops three optional standardization strategies (i.e., total dose based on tilt~$g_u$, signed dose based on absolute tilt~$|g_u|$, and a local-KL norm for policy-gradient comparisons based on squared tilt~$g_u^2$). We also provide inference for the corresponding ratios and recommendations on statistical reporting.
 
 \section{Estimation}
 \label{sec:estimation}
 
-We first consider estimation of the marginal parameter $\theta_t^g$. By Theorem~\ref{thm:score},
-the target parameter~$\theta_t^g$ can be interpreted as the expected value of the utility at time $t$ weighted by the centered sum of future-path scores as represented in~\eqref{eq:theta-t-g-main}.
-The estimators in this section first target this marginal, fixed-direction parameter. After constructing the pseudo-outcomes, we define conditional and projection moderation targets and estimate the finite-dimensional projection.
+We first consider estimation of the marginal parameter $\theta_t^g$ using Theorem~\ref{thm:score}, which shows that the target parameter~$\theta_t^g$ is the expected value of the utility at time $t$ weighted by the centered sum of future-path scores as represented in~\eqref{eq:theta-t-g-main}.
+After, we define conditional and projection moderation targets and provide inference for the finite-dimensional projection.
 
 \subsection{Direct score estimation}
 We start by building a direct score estimator of $\theta_t^g$ that only uses the known treatment probabilities and the observed utility, with no nuisance regression required.
@@ -366,16 +372,16 @@ We start by building a direct score estimator of $\theta_t^g$ that only uses the
 Define $G_t^g=\sum_{u=t}^{T}g_u(H_u)\{A_u-p_u(H_u)\}$. Then a direct estimator of $\theta_t^g$ is the empirical average $\widehat\psi_{t,\mathrm{dir}}^g = \frac{1}{n}\sum_{i=1}^{n}U_{it}G_{it}^g$. Under the sequentially randomized design, $\E(\widehat\psi_{t,\mathrm{dir}}^g)=\theta_t^g$.
 \end{proposition}
 
-The main limitation of the direct estimator is variance: when $U_t$ is highly variable, multiplying it by the centered future-path score can be noisy.
+The main limitation of the direct estimator is variance. That is, when $U_t$ is highly variable multiplying it by the centered future-path score can be noisy. We next propose estimation methods to reduce variance without making strong model-based assumptions.
 
 \subsection{Recursive augmented estimation}
 
-The augmented estimator uses working continuation regressions to remove predictable variation from the long-horizon utility while retaining design-based unbiasedness under the known randomization probabilities. The nonrecursive full-regression pseudo-outcome, based directly on $m_{t,u}(H_u,A_u)=\E(U_t\given H_u,A_u)$, is derived in Supplement~\ref{app:estimation}. 
+We next derive an augmented estimator that uses working continuation regressions to remove predictable variation from the long-horizon utility. The nonrecursive full-regression pseudo-outcome, based directly on $m_{t,u}(H_u,A_u)=\E(U_t\given H_u,A_u)$, is derived in Supplement~\ref{app:estimation}. 
 % In the main text we focus on the recursive tail form because it is the form used in the simulations and application.
 
 \begin{theorem}[Recursive augmented estimating equation]
 \label{thm:augmented}
-For each $u\ge t$, let $Q_{t,u}(H_u,A_u)$ be any measurable working tail regression with finite expectation and define
+For each $u\ge t$, let $Q_{t,u}(H_u,A_u)$ be any measureable working tail regression with finite expectation and define
 \begin{align}
 \phi_{t,u}^{\mathrm{tail}}(O;Q_{t,u})
 &=
@@ -387,7 +393,7 @@ g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
 \label{eq:aug-score-tail-main}
 \end{align}
 Let $\phi_t^{g,\mathrm{tail}}(O;Q)=\sum_{u=t}^{T}\phi_{t,u}^{\mathrm{tail}}(O;Q_{t,u})$. Then $\E\{\phi_t^{g,\mathrm{tail}}(O;Q)\}=\theta_t^g$.
-Accordingly, an augmented estimator is
+Then the augmented estimator is
 \begin{equation}
 \widehat\psi_{t,\mathrm{aug}}^g
 =
@@ -396,19 +402,19 @@ Accordingly, an augmented estimator is
 \end{equation}
 \end{theorem}
 
-The augmentation is unbiased for \emph{any} working tail regressions. In the sequentially randomized setting with known assignment probabilities, \eqref{eq:aug-estimator} is best viewed as a variance-reduction device rather than as a doubly robust correction for confounding. Well chosen continuation regressions remove a substantial amount of predictable variation from the long-horizon utility, and the recursion replaces direct modeling of the full utility by a sequence of one-step-ahead regressions.
+The augmented estimator is unbiased for \emph{any} working tail regression assuming measurability and finite expectations. In sequentially randomized trials, \eqref{eq:aug-estimator} should be viewed as a variance-reduction estimator rather than as a doubly-robust estimator.
 
 \begin{remark}[Purely distal outcomes]
 \label{rem:distal-tail}
-When the utility is a distal outcome such as $U_t=Y_{T+1}$ the above approach is valid with minor changes. Specifically, one may define $V_{t,T+1}(H_{T+1}) := U_t$ and then $Q_{t,u}(H_u,a)=\E\!\left\{V_{t,u+1}(H_{u+1})\given H_u,A_u=a\right\}$ with $V_{t,u}(H_u)$ defined as before. By iterated expectation, $Q_{t,u}(H_u,a)=\E(U_t\given H_u,A_u=a)=m_{t,u}(H_u,a)$, so the outcome-regression representation, the direct score estimator, and the augmented estimator all continue to hold with the same local contrast $Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0)$. Thus the recursion should be interpreted more generally as a backward sequence of continuation regressions, of which the additive tail-utility construction is a particularly convenient special case. 
+When the utility is a distal outcome such as $U_t=Y_{T+1}$ the above approach is valid with minor changes. Specifically, one may define $V_{t,T+1}(H_{T+1}) := U_t$ and then $Q_{t,u}(H_u,a)=\E\!\left\{V_{t,u+1}(H_{u+1})\given H_u,A_u=a\right\}$ with $V_{t,u}(H_u)$ defined as before. By iterated expectation, $Q_{t,u}(H_u,a)=\E(U_t\given H_u,A_u=a)=m_{t,u}(H_u,a)$, so all prior representations continue to hold with the same local contrast $Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0)$. Thus the recursion should be interpreted more generally as a backward sequence of continuation regressions, of which the additive tail-utility construction is a particularly convenient special case. 
 \end{remark}
 
-\subsection{Recursive nuisance estimation}
+% \subsection{Recursive nuisance estimation}
 
-Here, we focus on the additive outcome setting~$U_t = \sum_{v=t}^T c_{t,v} Y_{v+1}$ and establish a backward fitting procedure.
-For each fixed starting time $t$, the working tail regressions are estimated backwards in $u$: starting from $\widehat V_{t,T+1}(H_{T+1})=0$, regress the pseudo-response $Z_{t,u}=c_{t,u}Y_{u+1}+\widehat V_{t,u+1}(H_{u+1})$ on $(H_u,A_u)$ to obtain $\widehat Q_{t,u}$, update $\widehat V_{t,u}(h)=p_u(h)\widehat Q_{t,u}(h,1)+\{1-p_u(h)\}\widehat Q_{t,u}(h,0)$, and plug the fitted regressions into \eqref{eq:aug-score-tail-main} to form $\widehat\phi_t^{g,\mathrm{tail}}=\sum_{u=t}^{T}\widehat\phi_{t,u}^{\mathrm{tail}}$ and $\widehat\psi_{t,\mathrm{aug}}^g=\frac1n\sum_{i=1}^n\widehat\phi_{it}^{g,\mathrm{tail}}$; see Proposition~\ref{prop:backward} in Supplement~\ref{app:same-sample}.
+For the additive outcome setting~$U_t = \sum_{v=t}^T c_{t,v} Y_{v+1}$, we next establish a backward fitting procedure.
+For each fixed starting time $t$, the working tail regressions are estimated backwards in $u$: starting from $\widehat V_{t,T+1}(H_{T+1})=0$, regress the pseudo-response $Z_{t,u}=c_{t,u}Y_{u+1}+\widehat V_{t,u+1}(H_{u+1})$ on $(H_u,A_u)$ to obtain $\widehat Q_{t,u}$, update $\widehat V_{t,u}(h)=p_u(h)\widehat Q_{t,u}(h,1)+\{1-p_u(h)\}\widehat Q_{t,u}(h,0)$, and plug the fitted regressions into \eqref{eq:aug-score-tail-main} to form $\widehat\phi_t^{g,\mathrm{tail}}=\sum_{u=t}^{T}\widehat\phi_{t,u}^{\mathrm{tail}}$ and $\widehat\psi_{t,\mathrm{aug}}^g=\frac1n\sum_{i=1}^n\widehat\phi_{it}^{g,\mathrm{tail}}$; see Proposition~\ref{prop:backward} in Supplement~\ref{app:same-sample}. Inference when using parametric working tail regressions can be handled naturally via stacked estimating equations.  For general nuisance estimation, we next discuss cross-fitting as a potential solution.
 
-The regressions may be fit separately within treatment groups or jointly in $(H_u,A_u)$; the recursion converts a difficult long-horizon regression problem into a sequence of one-step-ahead regressions.
+% The regressions may be fit separately within treatment groups or jointly in $(H_u,A_u)$; the recursion converts a difficult long-horizon regression problem into a sequence of one-step-ahead regressions.
 
 \noindent\textit{Individual-level cross-fitting.}
 Let $\mathcal I_1,\ldots,\mathcal I_K$ be a data-independent partition of the $n$ individuals, where $K$ is fixed, $n_k=|\mathcal I_k|$, and $n_k/n\to\rho_k\in(0,1)$.  For each fold $k$, fit the \emph{entire} backward recursion in Proposition~\ref{prop:backward} using only the training individuals $\mathcal I_k^c$.  In particular, every pseudo-response used at an earlier time must be constructed from continuation regressions fitted within the same training sample.  Denote the resulting regressions by $\widehat Q_t^{(-k)}$ and, for $i\in\mathcal I_k$, set
@@ -444,26 +450,15 @@ For values $s$ in the support of $S_t$, define
 \theta_t^g(s)=
 \left.\frac{d}{d\varepsilon}\Psi_t^g(\varepsilon;s)\right|_{\varepsilon=0},
 \]
-whenever the conditional derivative exists. If $S_t$ is discrete, the target is interpreted on cells with $\P(S_t=s)>0$. If $S_t$ is continuous, $\theta_t^g(s)$ is a nonparametric regression function and pointwise estimation requires smoothing and regularity conditions beyond those needed for the marginal target.
+whenever the conditional derivative exists. If $S_t$ is discrete, the target should be interpreted on cells with $\P(S_t=s)>0$. If $S_t$ is continuous, $\theta_t^g(s)$ is a nonparametric regression function.
 \end{definition}
 
 Let $\phi_t^{g,\mathrm{dir}}(O)=U_tG_t^g$ with $G_t^g=\sum_{u=t}^{T}g_u(H_u)\{A_u-p_u(H_u)\}$. Also let $\phi_t^{g,\mathrm{tail}}(O;Q)$ denote the augmented pseudo-outcome in \eqref{eq:aug-score-tail-main}; the nonrecursive full-regression pseudo-outcome is given in Supplement~\ref{app:estimation}.
 
 \begin{proposition}[Conditional identification]
 \label{prop:conditional-moderation}
-Under Assumptions~\ref{ass:core} and~\ref{ass:regularity}, suppose, when $S_t$ is continuous, that a regular conditional distribution is chosen for which the following conditional dominated-convergence condition holds: for $P_{S_t}$-almost every $s$, there are $r>0$ and a measurable envelope $M_s(O)$, integrable under $P(\,\cdot\mid S_t=s)$, such that for all $|\varepsilon|\le r$, both $|U_tW_{t:T}^g(\varepsilon)|$ and $|U_t\,dW_{t:T}^g(\varepsilon)/d\varepsilon|$ are bounded by $M_s(O)$. Then
-$\theta_t^g(S_t)=\E\{\phi_t^{g,\mathrm{dir}}(O)\given S_t\}$
-almost surely. The same identity holds with $\phi_t^{g,\mathrm{dir}}$ replaced by $\phi_t^{g,\mathrm{tail}}(O;Q)$ whenever the tail form is defined, and by the nonrecursive full-regression pseudo-outcome in Supplement~\ref{app:estimation}. Equivalently,
-\[
-\theta_t^g(s)
-=
-\sum_{u=t}^{T}
-\E\!\left[
-g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
-\{m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\}
-\given S_t=s
-\right].
-\]
+Under Assumptions~\ref{ass:core} and~\ref{ass:regularity}, $\theta_t^g(S_t)=\E\{\phi_t^{g,\mathrm{dir}}(O)\given S_t\}$ almost surely. The same identity holds with $\phi_t^{g,\mathrm{dir}}$ replaced by $\phi_t^{g,\mathrm{tail}}(O;Q)$ whenever the tail form is defined, and by the nonrecursive full-regression pseudo-outcome in Supplement~\ref{app:estimation}. Equivalently, $\theta_t^g(s)=\sum_{u=t}^{T}\E\!\left[g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}\{m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\} \given S_t=s \right]$.
+When $S_t$ is continuous, the identity holds $P_{S_t}$-almost everywhere under regularity conditions discussed in Supplement~\ref{app:moderation-proofs}.
 \end{proposition}
 
 For continuous or multi-dimensional summaries, we focus on a finite-dimensional projection which is often a more stable target. Let $B_t=b_t(S_t)\in\R^d$ be pre-specified moderator features and let $w_t(S_t)$ be a bounded, nonnegative weight. We assume
@@ -472,20 +467,17 @@ $M_t^B=\E\{w_t(S_t)B_tB_t^\top\}$ is nonsingular.
 \begin{definition}[Projection moderation target]
 \label{def:projection-moderation}
 The projection moderation coefficient is
-\[
+\begin{align*}
 \beta_t^{g,\star}
-=
+&=
 \operatorname*{arg\,min}_{\beta\in\R^d}
 \E\!\left[
 w_t(S_t)\{\theta_t^g(S_t)-B_t^\top\beta\}^2
-\right].
-\]
-Equivalently, for any valid pseudo-outcome $\phi_t^g$ from Proposition~\ref{prop:conditional-moderation},
-\[
-\beta_t^{g,\star}
+\right]
 =
-(M_t^B)^{-1}\E\{w_t(S_t)B_t\phi_t^g(O)\}.
-\]
+(M_t^B)^{-1}\E\{w_t(S_t)B_t\phi_t^g(O)\},
+\end{align*}
+where the second equality holds for any valid pseudo-outcome $\phi_t^g$ from Proposition~\ref{prop:conditional-moderation}.
 \end{definition}
 
 % The finite-cell conditional estimand is a special case: if $S_t$ has finitely many reported strata, $B_t$ is the vector of stratum indicators, and $w_t\equiv1$, then the components of $\beta_t^{g,\star}$ are the cell-specific derivatives $\theta_t^g(s)$ for cells with positive probability. If $S_t$ is continuous, root-$n$ inference is for the projection coefficient, not the entire conditional curve; smoothed estimates of $\theta_t^g(s)$ require the usual support, smoothness, and bandwidth conditions.
@@ -567,19 +559,11 @@ In the direct case, let $\phi_t^{g,\star}=\phi_t^{g,\mathrm{dir}}$. If $\E[w_t(S
 
 Condition~\eqref{eq:crossfit-l2} is a stability condition. A sufficient condition is fixed $T$, uniformly bounded directions, and foldwise $L_2(P)$ convergence of each continuation regression with a square-integrable envelope. No product-rate condition is needed because we assume known randomization probabilities; see Supplement~\ref{app:same-sample} for details.
 
-\section{Semiparametric Efficiency and Known Randomization}
+\section{Efficiency and the Impact of Known Randomizations}
 \label{sec:efficiency}
 
-Fix $T$, a starting time $t$, and a prespecified direction $g^t$. Let $\mathcal M_K$ be the nonparametric longitudinal model in which the treatment kernels are fixed at the known design probabilities $p=(p_1,\ldots,p_T)$, while the baseline and post-treatment transition laws are unrestricted. Define
-\[
-R_t
-=
-U_tG_t^g
-=
-U_t\sum_{u=t}^{T}g_u(H_u)\{A_u-p_u(H_u)\},
-\qquad
-\theta_t^g(P)=\E_P(R_t).
-\]
+Fix $T$, a starting time $t$, and a prespecified direction $g^t$. Let $\mathcal M_K$ be the nonparametric longitudinal model in which the treatment kernels are fixed at the known design probabilities $p=(p_1,\ldots,p_T)$, while the baseline and post-treatment transition laws are unrestricted. Define $R_t :=
+U_tG_t^g$ and $\theta_t^g(P)=\E_P(R_t)$.
 For $k=1,\ldots,T$, let $\nu_{t,k}(H_k,A_k)=\E(R_t\given H_k,A_k)$ and define
 \[
 \Delta\nu_{t,k}(H_k)
@@ -589,26 +573,18 @@ For $k=1,\ldots,T$, let $\nu_{t,k}(H_k,A_k)=\E(R_t\given H_k,A_k)$ and define
 0,&p_k(H_k)\in\{0,1\}.
 \end{cases}
 \]
-To quantify the value of knowing the randomization law, embed $\mathcal M_K$ in the larger model $\mathcal M_U$ that also leaves the treatment kernels unrestricted on randomized histories, while preserving structural assignments with $p_k\in\{0,1\}$. In $\mathcal M_U$, $\theta_t^g(P)$ denotes the same incremental derivative, anchored to the treatment kernels of $P$. Write
+To quantify the value of knowing the randomization law, embed $\mathcal M_K$ in the larger model $\mathcal M_U$ that also leaves the treatment kernels unrestricted on randomized histories, while preserving structural assignments with $p_k\in\{0,1\}$. In $\mathcal M_U$, $\theta_t^g(P)$ denotes the same incremental derivative, anchored to the treatment kernels of $P$. Define
 \[
 e_k=A_k-p_k(H_k),\qquad
-v_k(H_k)=p_k(H_k)\{1-p_k(H_k)\},\qquad
+\sigma_k^2(H_k)=p_k(H_k)\{1-p_k(H_k)\},\qquad \text{and }
 m_{t,u}(H_u)=\E(U_t\given H_u).
 \]
 
-We derive the efficient influence function both to characterize the most efficient regular estimators and to determine how their attainable precision depends on the trial design. A Hahn-style comparison \citep{hahn1998role} shows that, unlike for the point-treatment average treatment effect, the randomization law is generally non-ancillary here: knowing it lowers the efficiency bound by an amount that depends explicitly on the randomization probabilities.
+We derive the efficient influence function both to characterize the most efficient regular estimators and to determine how their attainable precision depends on the trial design. Unlike for the average treatment effect~\citep{hahn1998role}, the randomization law is generally non-ancillary. Knowing it lowers the efficiency bound by an amount that depends explicitly on the randomization probabilities.
 
 \begin{theorem}[Efficient influence functions and the value of known randomization]
 \label{thm:efficiency}
-Suppose the displayed gradients are square-integrable. In the known-design model $\mathcal M_K$, the efficient influence function for $\theta_t^g$ is
-\begin{equation}
-D_t^*(O)
-=
-R_t-\theta_t^g
--\sum_{k=1}^{T}\Delta\nu_{t,k}(H_k)\{A_k-p_k(H_k)\}.
-\label{eq:eif-main}
-\end{equation}
-In the unrestricted-assignment model $\mathcal M_U$, the efficient influence function is
+Suppose the displayed gradients are square-integrable. In the unrestricted-assignment model $\mathcal M_U$, the efficient influence function for $\theta_t^g$ is
 \[
 D_t^U(O)
 =
@@ -624,23 +600,28 @@ b_{t,k}^N(H_k)
 0,&p_k(H_k)\in\{0,1\}.
 \end{cases}
 \]
-Then
-\[
-D_t^*=D_t^U-\sum_{k=1}^{T}b_{t,k}^N(H_k)e_k.
-\]
+In the known-design model $\mathcal M_K$, the efficient influence function is
+\begin{align}
+D_t^*(O)
+&=
+D_t^U(O)-\sum_{k=1}^{T}b_{t,k}^N(H_k)e_k
+\nonumber\\
+&=
+R_t-\theta_t^g
+-\sum_{k=1}^{T}\Delta\nu_{t,k}(H_k)e_k.
+\label{eq:eif-main}
+\end{align}
 Consequently,
 \begin{equation}
 \mathcal V_U(\theta_t^g)-\mathcal V_K(\theta_t^g)
 =
-\sum_{k=1}^{T}\E\!\left[v_k(H_k)\{b_{t,k}^N(H_k)\}^2\right],
+\sum_{k=1}^{T}\E\!\left[\sigma_k^2(H_k)\{b_{t,k}^N(H_k)\}^2\right],
 \label{eq:known-randomization-gap}
 \end{equation}
 where $\mathcal V_K(\theta_t^g)=\Var\{D_t^*(O)\}$ and $\mathcal V_U(\theta_t^g)=\Var\{D_t^U(O)\}$. Thus every regular estimator in either model has asymptotic variance at least the corresponding bound.
 \end{theorem}
 
-Theorem~\ref{thm:efficiency} shows that knowledge of the randomization law removes from the unrestricted gradient its projections onto the treatment-mechanism tangent spaces. At one decision time, balanced randomization removes the treatment-mechanism component of the unnormalized derivative. Longitudinally, it removes only a same-time curvature term: pre-start, accumulated-score, and future-composition terms can remain. Thus balance is not generally ancillary.
-
-Equation~\eqref{eq:eif-main} also shows that the efficient gradient subtracts optimal centered-score control variates based on regressions of the \emph{whole} raw score, rather than separate coordinates of $G_t^g$. The sum begins at $k=1$ because treatments before $t$ affect the distribution of $H_t$. Coordinate-wise augmented pseudo-outcomes remain valid variance-reduction devices but need not be canonical. Supplement~\ref{app:efficiency-details} proves the theorem and gives the equivalent telescoping representation, longitudinal sensitivity decomposition, restricted-design and normalized-target extensions, and the cross-fitted efficient refinement.
+Theorem~\ref{thm:efficiency} shows that knowledge of the randomization law removes from the unrestricted gradient its projections onto the treatment-mechanism tangent spaces. Equation~\eqref{eq:eif-main} also shows that the efficient gradient subtracts optimal centered-score control variates based on regressions of the \emph{whole} raw score, rather than separate coordinates of $G_t^g$. The sum begins at $k=1$ because treatments before $t$ affect the distribution of $H_t$. Coordinate-wise augmented pseudo-outcomes remain valid variance-reduction devices but need not be canonical. Supplement~\ref{app:efficiency-details} proves the theorem and gives the equivalent telescoping representation, longitudinal sensitivity decomposition, restricted-design and normalized-target extensions, and the cross-fitted efficient refinement.
 
 \section{Pessimistic KL-Calibrated Policy Updates}
 \label{sec:policy-update}

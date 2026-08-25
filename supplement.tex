@@ -126,33 +126,34 @@ Table~\ref{tab:lowsalt-pjitai-secondary} preserves a focused secondary display f
 \section{Proofs for Section \ref{sec:id}}
 \label{app:id}
 
-The following definition records the formal coordinate-wise tilt summarized in the main text.
-
-\begin{definition}[Coordinate-wise derivative]
-\label{def:coordinate}
-Let $\bm\varepsilon=(\varepsilon_t,\ldots,\varepsilon_T)$ and define
-\[
-q_{u,\bm\varepsilon}(1\given H_u)
-=
-\frac{e^{\varepsilon_u g_u(H_u)}\,p_u(H_u)}{e^{\varepsilon_u g_u(H_u)}\,p_u(H_u)+\{1-p_u(H_u)\}},
-\qquad u=t,\ldots,T.
-\]
-As above, the coordinate-wise tilt is applied only on eligible histories and leaves ineligible histories unchanged; when $p_u(H_u)\in\{0,1\}$ the tilted law coincides with the observed law.
-The coordinate-wise derivative at time $u$ is
-\[
-\theta_{t,u}^g
-=
-\left.
-\frac{\partial}{\partial \varepsilon_u}
-\E_{\bm\varepsilon}(U_t)
-\right|_{\bm\varepsilon=\bm 0},
-\qquad
-u=t,\ldots,T.
-\]
-\end{definition}
+% The following definition records the formal coordinate-wise tilt summarized in the main text.
+%
+% \begin{definition}[Coordinate-wise derivative]
+% \label{def:coordinate}
+% Let $\bm\varepsilon=(\varepsilon_t,\ldots,\varepsilon_T)$ and define
+% \[
+% q_{u,\bm\varepsilon}(1\given H_u)
+% =
+% \frac{e^{\varepsilon_u g_u(H_u)}\,p_u(H_u)}{e^{\varepsilon_u g_u(H_u)}\,p_u(H_u)+\{1-p_u(H_u)\}},
+% \qquad u=t,\ldots,T.
+% \]
+% As above, the coordinate-wise tilt is applied only on eligible histories and leaves ineligible histories unchanged; when $p_u(H_u)\in\{0,1\}$ the tilted law coincides with the observed law.
+% The coordinate-wise derivative at time $u$ is
+% \[
+% \theta_{t,u}^g
+% =
+% \left.
+% \frac{\partial}{\partial \varepsilon_u}
+% \E_{\bm\varepsilon}(U_t)
+% \right|_{\bm\varepsilon=\bm 0},
+% \qquad
+% u=t,\ldots,T.
+% \]
+% \end{definition}
 
 \paragraph{Envelope argument for differentiation.}
-Under finite $T$, the primitive boundedness in Assumption~\ref{ass:regularity} justifies the differentiation steps below: if $|g_u(H_u)|\le G_t$ for $u=t,\ldots,T$, then on any compact neighborhood $|\varepsilon|\le r$ each Bernoulli likelihood-ratio contribution under the observed law is bounded by $\exp(rG_t)$, so $W_{t:T}^g(\varepsilon)$ and $dW_{t:T}^g(\varepsilon)/d\varepsilon$ are bounded by constants, and hence $|U_t|W_{t:T}^g(\varepsilon)$ and $|U_t|dW_{t:T}^g(\varepsilon)/d\varepsilon$ are dominated by constants times $|U_t|$. The same envelope argument applies to the finite coordinate-wise tilt in Definition~\ref{def:coordinate}. No strict positivity constraint is used: the odds-tilt likelihood ratio is bounded under the observed treatment mechanism for bounded directions, and contributions at boundary propensities are identically one.
+Under finite $T$, the primitive boundedness in Assumption~\ref{ass:regularity} justifies the differentiation steps below: if $|g_u(H_u)|\le G_t$ for $u=t,\ldots,T$, then on any compact neighborhood $|\varepsilon|\le r$ each Bernoulli likelihood-ratio contribution under the observed law is bounded by $\exp(rG_t)$, so $W_{t:T}^g(\varepsilon)$ and $dW_{t:T}^g(\varepsilon)/d\varepsilon$ are bounded by constants, and hence $|U_t|W_{t:T}^g(\varepsilon)$ and $|U_t|dW_{t:T}^g(\varepsilon)/d\varepsilon$ are dominated by constants times $|U_t|$. % The same envelope argument applies to the finite coordinate-wise tilt in Definition~\ref{def:coordinate}.
+No strict positivity constraint is used: the odds-tilt likelihood ratio is bounded under the observed treatment mechanism for bounded directions, and contributions at boundary propensities are identically one.
 
 \begin{proof}[Proof of Theorem~\ref{thm:score}]
 Under Assumption~\ref{ass:core}, the observed law admits the sequential factorization
@@ -266,15 +267,15 @@ Summing over $u=t,\ldots,T$ gives
 which proves the result.
 \end{proof}
 
-\begin{proof}[Proof of Corollary~\ref{cor:coordinate}]
-Repeat the proof of Theorem \ref{thm:score}, but vary only the coordinate $\varepsilon_u$ while holding the remaining future treatment laws fixed at the observed trial policy. The same bounded-direction envelope applies to the finite vector of coordinates in a neighborhood of $\bm 0$, so the partial derivative can be interchanged with expectation. The resulting derivative is
-\[
-\theta_{t,u}^g
-=
-\E\!\left[U_tg_u(H_u)\{A_u-p_u(H_u)\}\right].
-\]
-Summing the coordinate-wise derivatives over $u=t,\ldots,T$ recovers $\theta_t^g$.
-\end{proof}
+% \begin{proof}[Proof of Corollary~\ref{cor:coordinate}]
+% Repeat the proof of Theorem \ref{thm:score}, but vary only the coordinate $\varepsilon_u$ while holding the remaining future treatment laws fixed at the observed trial policy. The same bounded-direction envelope applies to the finite vector of coordinates in a neighborhood of $\bm 0$, so the partial derivative can be interchanged with expectation. The resulting derivative is
+% \[
+% \theta_{t,u}^g
+% =
+% \E\!\left[U_tg_u(H_u)\{A_u-p_u(H_u)\}\right].
+% \]
+% Summing the coordinate-wise derivatives over $u=t,\ldots,T$ recovers $\theta_t^g$.
+% \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:or}]
 For each $u\ge t$, let
@@ -653,7 +654,7 @@ Since $S_t$ is measurable with respect to $H_t$ and the intervention leaves the 
 =
 \E\{U_tW_{t:T}^g(\varepsilon)\given S_t=s\}
 \]
-for values $s$ with positive support. For continuous summaries, use the regular conditional version and conditional envelope assumed in Proposition~\ref{prop:conditional-moderation}; conditional dominated convergence then justifies differentiation for $P_{S_t}$-almost every $s$. Differentiating at zero gives
+for values $s$ with positive support. When $S_t$ is continuous, work with a regular conditional distribution of $O$ given $S_t$ such that, for $P_{S_t}$-almost every $s$, there exist $r>0$ and a measurable envelope $M_s(O)$, integrable under $P(\,\cdot\mid S_t=s)$, with $|U_tW_{t:T}^g(\varepsilon)|$ and $|U_t\,dW_{t:T}^g(\varepsilon)/d\varepsilon|$ bounded by $M_s(O)$ for all $|\varepsilon|\le r$. Conditional dominated convergence then justifies differentiation for $P_{S_t}$-almost every $s$. Differentiating at zero gives
 \[
 \theta_t^g(s)
 =
@@ -1299,7 +1300,7 @@ This section contains all efficiency results beyond the main-text theorem.  We f
 \[
 e_k=A_k-p_k(H_k),
 \qquad
-v_k(H_k)=p_k(H_k)\{1-p_k(H_k)\},
+\sigma_k^2(H_k)=p_k(H_k)\{1-p_k(H_k)\},
 \qquad
 \widetilde g_{t,k}=\1(k\ge t)g_k.
 \]
@@ -1396,7 +1397,7 @@ For every $k$, define
 \]
 and, for $u\ge t$, set
 \[
-\rho_{t,u}(H_u)=g_u(H_u)v_u(H_u)\delta_{t,u}(H_u),
+\rho_{t,u}(H_u)=g_u(H_u)\sigma_u^2(H_u)\delta_{t,u}(H_u),
 \qquad
 G_{t,k-1}^g=\sum_{u=t}^{k-1}g_u(H_u)e_u,
 \]
@@ -1414,7 +1415,7 @@ G_{t,k-1}^g
 \right]\delta_{t,k}(H_k)
 \label{eq:assignment-sensitivity}\\
 &+
-\frac{1}{v_k(H_k)}
+\frac{1}{\sigma_k^2(H_k)}
 \E\!\left[
 e_k\sum_{u>k}\rho_{t,u}(H_u)
 \given H_k
@@ -1429,7 +1430,7 @@ Write $D_t^U=\sum_{u=t}^T\xi_{t,u}-\theta_t^g$, with
 $\xi_{t,u}=g_ue_u\{U_t-\E(U_t\given H_u)\}$.  Terms with $u<k$, $u=k$, and $u>k$ contribute, respectively,
 $G_{t,k-1}^g\delta_{t,k}$,
 $\widetilde g_{t,k}(1-2p_k)\delta_{t,k}$ by
-$e_k^2=v_k+(1-2p_k)e_k$, and the final conditional expectation in
+$e_k^2=\sigma_k^2+(1-2p_k)e_k$, and the final conditional expectation in
 \eqref{eq:assignment-sensitivity} because
 $\E(\xi_{t,u}\given H_u)=\rho_{t,u}$.
 \end{proof}
@@ -1490,7 +1491,7 @@ Consequently,
 \frac{1}{C_t(g)^2}
 \sum_{k=1}^T
 \E\!\left[
-v_k\{b_{t,k}^N-\Psi_t^g b_{t,k}^C\}^2
+\sigma_k^2\{b_{t,k}^N-\Psi_t^g b_{t,k}^C\}^2
 \right].
 \label{eq:normalized-efficiency-gap}
 \end{equation}
@@ -1503,7 +1504,7 @@ Equation~\eqref{eq:normalized-eif-u} is the pathwise ratio rule.  Linearity of p
 
 For the signed- and absolute-movement denominators in Supplement~\ref{app:standardization}, write
 \[
-C_{c,t}=\sum_{u=t}^T\E\{c_u(H_u)v_u(H_u)\},
+C_{c,t}=\sum_{u=t}^T\E\{c_u(H_u)\sigma_u^2(H_u)\},
 \qquad c_u=g_u\ \text{or}\ |g_u|.
 \]
 Their unrestricted canonical gradient is
@@ -1518,9 +1519,9 @@ with treatment projection coefficient
 b_{t,k}^c
 =
 \widetilde c_{t,k}(1-2p_k)
-+\frac{1}{v_k}
++\frac{1}{\sigma_k^2}
 \E\!\left[
-e_k\sum_{u>k}\widetilde c_{t,u}(H_u)v_u(H_u)
+e_k\sum_{u>k}\widetilde c_{t,u}(H_u)\sigma_u^2(H_u)
 \given H_k
 \right],
 \label{eq:movement-denominator-projection}
@@ -1529,7 +1530,7 @@ where $\widetilde c_{t,u}=\1(u\ge t)c_u$.
 
 For the KL norm, let
 \[
-J_t(g)=\sum_{u=t}^T\E\{g_u(H_u)^2v_u(H_u)\}.
+J_t(g)=\sum_{u=t}^T\E\{g_u(H_u)^2\sigma_u^2(H_u)\}.
 \]
 Then
 \[
@@ -1549,7 +1550,7 @@ D_{\mathrm{KL}}^U
 &=
 \frac{1}{J_t(g)}
 \sum_{k=1}^T\E\!\left[
-v_k\left\{b_{t,k}^N-
+\sigma_k^2\left\{b_{t,k}^N-
 \frac{\theta_t^g}{2J_t(g)}b_{t,k}^J\right\}^2
 \right].
 \label{eq:kl-normalized-gap}
