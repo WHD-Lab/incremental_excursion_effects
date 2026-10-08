@@ -179,7 +179,7 @@ A_u \indep
 where $p_u$ is known by design.
 \end{assumption}
 
-Sequential randomization and the known assignment probabilities follow from correct implementation and recording of the sequentially randomized design; consistency and no interference are separate causal assumptions. 
+Sequential randomization and the known assignment probabilities follow from correct implementation and recording of the sequentially randomized design. Consistency and no interference are separate causal assumptions. 
 Unlike standard causal excursion effects, incremental tilts do not require a strict positivity (overlap) constraint~\citep{boruvka2018assessing, dempsey2026assessing}. Assumption~\ref{ass:regularity} ensures no violation of eligibility restrictions and puts sufficient conditions on the direction functions to justify differentiation under the expectation.
 
 \begin{assumption}[Eligibility and differentiation]
@@ -441,7 +441,7 @@ The split is by individual, not by decision time, because the repeated observati
 \subsection{Moderation by decision-time summaries}
 \label{sec:moderation-targets}
 
-The marginal derivative $\theta_t^g$ averages over the distribution of histories at the starting time. To ask whether the derivative varies by context, fix a lower-dimensional summary $S_t=s_t(H_t)$ measured before treatment at time $t$. Because the future-path tilt begins at time $t$, the distribution of $S_t$ is not changed by the intervention.
+The marginal derivative $\theta_t^g$ averages over the distribution of histories at the starting time. To ask whether the derivative varies by context, fix a lower-dimensional summary $S_t=s_t(H_t)$ measured before treatment at time $t$. Because the future-path tilt begins at time $t$, the distribution of $S_t$ is not changed by interventions after time~$t$.
 
 \begin{definition}[Conditional future-path derivative]
 \label{def:conditional-moderation}
@@ -452,7 +452,7 @@ For values $s$ in the support of $S_t$, define
 \theta_t^g(s)=
 \left.\frac{d}{d\varepsilon}\Psi_t^g(\varepsilon;s)\right|_{\varepsilon=0},
 \]
-whenever the conditional derivative exists. If $S_t$ is discrete, the target should be interpreted on cells with $\P(S_t=s)>0$. If $S_t$ is continuous, $\theta_t^g(s)$ is a nonparametric regression function.
+whenever the conditional derivative exists. If $S_t$ is discrete, the estimand should be interpreted on cells with $\P(S_t=s)>0$. If $S_t$ is continuous, $\theta_t^g(s)$ is a nonparametric regression function.
 \end{definition}
 
 Let $\phi_t^{g,\mathrm{dir}}(O)=U_tG_t^g$ with $G_t^g=\sum_{u=t}^{T}g_u(H_u)\{A_u-p_u(H_u)\}$. Also let $\phi_t^{g,\mathrm{tail}}(O;Q)$ denote the augmented pseudo-outcome in \eqref{eq:aug-score-tail-main}; the nonrecursive full-regression pseudo-outcome is given in Supplement~\ref{app:estimation}.
@@ -544,7 +544,7 @@ N(0,\sigma_{t,\ast}^2),
 Moreover, $\widehat\sigma_{t,\mathrm{cf}}^2\overset{p}{\to}\sigma_{t,\ast}^2$, so Wald intervals based on $\widehat\sigma_{t,\mathrm{cf}}/\sqrt n$ have asymptotic coverage $1-\alpha$ when $\sigma_{t,\ast}^2>0$.
 \end{theorem}
 
-The theorem and variance conclusion apply verbatim to the full-regression pseudo-outcome in Supplement~\ref{app:estimation} under the analogous fold-specific $L_2(P)$ condition.
+The theorem and variance conclusion apply equally as well to the full-regression pseudo-outcome in Supplement~\ref{app:estimation} under the analogous fold-specific $L_2(P)$ condition.
 
 \begin{corollary}[Projection moderation asymptotics]
 \label{cor:projection-moderation}
@@ -559,7 +559,7 @@ w_t(S_t)^{1/2}\|B_t\|
 In the direct case, let $\phi_t^{g,\star}=\phi_t^{g,\mathrm{dir}}$. If $\E[w_t(S_t)^2\|B_t\|^2\{\phi_t^{g,\star}(O)-B_t^\top\beta_t^{g,\star}\}^2]<\infty$, then the weighted least-squares estimator $\widehat\beta_t^g$ of Definition~\ref{def:projection-moderation} is asymptotically linear for $\beta_t^{g,\star}$, hence asymptotically normal, and its asymptotic covariance is consistently estimated by a weighted sandwich estimator. The formal expansion and sandwich formula are given as Theorem~\ref{thm:projection-moderation} in Supplement~\ref{app:projection-inference}.
 \end{corollary}
 
-Condition~\eqref{eq:crossfit-l2} is a stability condition. A sufficient condition is fixed $T$, uniformly bounded directions, and foldwise $L_2(P)$ convergence of each continuation regression with a square-integrable envelope. No product-rate condition is needed because we assume known randomization probabilities; see Supplement~\ref{app:same-sample} for details.
+Condition~\eqref{eq:crossfit-l2} requires only that the cross-fitted pseudo-outcomes converge in $L_2$ to a square-integrable limit. With a fixed horizon and bounded directions, foldwise $L_2$ consistency of the continuation regressions is sufficient. Because the randomization probabilities are known by design, no product-rate condition on nuisance estimation is required; see Supplement~\ref{app:same-sample} for details.
 
 \section{Efficiency and the Impact of Known Randomizations}
 \label{sec:efficiency}
@@ -586,7 +586,7 @@ We derive the efficient influence function both to characterize the most efficie
 
 \begin{theorem}[Efficient influence functions and the value of known randomization]
 \label{thm:efficiency}
-Suppose the displayed gradients are square-integrable. In the unrestricted-assignment model $\mathcal M_U$, the efficient influence function for $\theta_t^g$ is
+Suppose the directions are bounded and $R_t\in L_2(P)$. In the unrestricted-assignment model $\mathcal M_U$, the efficient influence function for $\theta_t^g$ is
 \[
 D_t^U(O)
 =
@@ -654,7 +654,7 @@ U_t\sum_{u=t}^{T}F_u(H_u)\{A_u-p_u(H_u)\}
 \]
 Each component of $\Gamma_t$ is one future-path incremental excursion derivative, obtained by taking $g_u$ equal to the corresponding feature. Thus $\Gamma_t$ can be estimated by the same participant-cross-fitted recursive pseudo-outcomes as in Section~\ref{sec:estimation}, applied componentwise. Let $\widehat\Gamma_t$ denote the resulting vector estimate and let $\widehat\Sigma_t$ be the empirical covariance matrix of the corresponding participant-level vector influence estimates.
 
-To keep the updated policy close to the randomized policy, use the local randomized-design metric $M_t = \E\!\left[\sum_{u=t}^{T} p_u(H_u)\{1-p_u(H_u)\}F_u(H_u)F_u(H_u)^\top\right].$
+To keep the updated policy close to the randomized policy, we use the local randomized-design metric $M_t = \E\!\left[\sum_{u=t}^{T} p_u(H_u)\{1-p_u(H_u)\}F_u(H_u)F_u(H_u)^\top\right].$
 For small $\eta$, the expected future-path KL movement satisfies
 \[
 \sum_{u=t}^{T}
