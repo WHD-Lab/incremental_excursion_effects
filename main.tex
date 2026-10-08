@@ -13,7 +13,7 @@
 \usepackage{url}
 \usepackage{hyperref}
 \usepackage{xr-hyper}
-\externaldocument{supplement}
+\externaldocument[][nocite]{supplement}
 \usepackage{booktabs}
 \usepackage{newtxtext}
 \usepackage[subscriptcorrection]{newtxmath}
@@ -622,6 +622,61 @@ Consequently,
 \end{equation}
 where $\mathcal V_K(\theta_t^g)=\Var\{D_t^*(O)\}$ and $\mathcal V_U(\theta_t^g)=\Var\{D_t^U(O)\}$. Thus every regular estimator in either model has asymptotic variance at least the corresponding bound.
 \end{theorem}
+
+\begin{corollary}[Single-decision case]
+\label{cor:single-decision}
+Under the conditions of Theorem~\ref{thm:efficiency}, suppose $T=1$,
+so that $t=1$. Let
+$m_{1,1}(H_1,a)=\E(U_1\given H_1,A_1=a)$ and define
+$\delta_{1,1}(H_1)=m_{1,1}(H_1,1)-m_{1,1}(H_1,0)$ on randomized histories,
+with $\delta_{1,1}=0$ on histories where $p_1\in\{0,1\}$.
+Suppressing history arguments, the target and efficient influence
+functions satisfy
+\begin{align*}
+\theta_1^g
+&=\E(g_1\sigma_1^2\delta_{1,1}),\\
+D_1^*(O)
+&=g_1e_1\{U_1-m_{1,1}(H_1,A_1)\}
+  +g_1\sigma_1^2\delta_{1,1}-\theta_1^g,\\
+D_1^U(O)
+&=D_1^*(O)+g_1(1-2p_1)\delta_{1,1}e_1.
+\end{align*}
+Consequently,
+\[
+\mathcal V_U(\theta_1^g)-\mathcal V_K(\theta_1^g)
+=
+\E\!\left[
+\sigma_1^2g_1^2(1-2p_1)^2\delta_{1,1}^2
+\right].
+\]
+The gap vanishes if and only if
+$g_1(1-2p_1)\delta_{1,1}=0$ almost surely on randomized histories.
+In particular, balanced randomization on those histories gives
+equality of the bounds. Structural deterministic assignments
+contribute zero to the gap.
+\end{corollary}
+
+With one decision, the incremental derivative integrates the conditional
+treatment effect against the local change in treatment probability,
+$\left.\partial_\varepsilon q_{1,\varepsilon}^g(1\given H_1)\right|_{\varepsilon=0}
+=g_1p_1(1-p_1)$. The treatment-mechanism projection coefficient is exactly
+the effect times the sensitivity of this weight to the assignment
+probability, $b_{1,1}^N=g_1\delta_{1,1}\,\partial\sigma_1^2/\partial p_1
+=g_1(1-2p_1)\delta_{1,1}$ on randomized histories. At balanced randomization
+the weight is stationary in $p_1$, so the target is locally insensitive
+to the assignment law and knowing that law does not reduce the efficiency
+bound. In particular, when $g_1\equiv1$ and $p_1\equiv1/2$, the target equals
+one quarter of the average treatment effect, and both efficient influence
+functions equal one quarter of the average treatment effect's efficient
+influence function. Equality of the bounds does not imply that the direct
+score estimator is efficient; outcome adjustment can still improve its
+precision. Over multiple decisions, assignment also affects future
+histories and interacts with earlier treatment scores. Thus balance alone
+need not imply equality of the bounds when $T>1$, as shown by
+Proposition~\ref{prop:assignment-sensitivity} in
+Supplement~\ref{app:efficiency-details}. The same supplement gives the
+proof and explains the relation to the ancillarity result of
+\citet{hahn1998role}.
 
 Theorem~\ref{thm:efficiency} shows that knowledge of the randomization law removes from the unrestricted gradient its projections onto the treatment-mechanism tangent spaces. Equation~\eqref{eq:eif-main} also shows that the efficient gradient subtracts optimal centered-score control variates based on regressions of the \emph{whole} raw score, rather than separate coordinates of $G_t^g$. Supplement~\ref{app:efficiency-details} proves the theorem and gives additional technical details.
 
