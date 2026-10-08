@@ -13,7 +13,7 @@
 \usepackage{url}
 \usepackage{hyperref}
 \usepackage{xr-hyper}
-\externaldocument{main}
+\externaldocument[][nocite]{main}
 \usepackage{booktabs}
 \usepackage{newtxtext}
 \usepackage[subscriptcorrection]{newtxmath}
@@ -1435,8 +1435,94 @@ $e_k^2=\sigma_k^2+(1-2p_k)e_k$, and the final conditional expectation in
 $\E(\xi_{t,u}\given H_u)=\rho_{t,u}$.
 \end{proof}
 
-When there is only one randomized decision, the prefix and future terms are absent and
-$b_{t,t}^N=g_t(1-2p_t)\delta_{t,t}$; hence balanced randomization recovers the point-treatment ancillarity result.  Proposition~\ref{prop:assignment-sensitivity} shows exactly why that conclusion fails over a treatment path.
+\begin{proof}[Proof of Corollary~\ref{cor:single-decision}]
+For $t=T=1$, Proposition~\ref{prop:or} gives
+$\theta_1^g=\E\{g_1\sigma_1^2\delta_{1,1}\}$, and Theorem~\ref{thm:efficiency} gives
+\[
+D_1^U
+=g_1e_1\{U_1-m_{1,1}(H_1)\}-\theta_1^g.
+\]
+The prefix sum and future-composition term in Proposition~\ref{prop:assignment-sensitivity} are absent, so
+$b_{1,1}^N=g_1(1-2p_1)\delta_{1,1}$ on randomized histories.
+The identities
+\[
+m_{1,1}(H_1,A_1)-m_{1,1}(H_1)=e_1\delta_{1,1},
+\qquad
+e_1^2=\sigma_1^2+(1-2p_1)e_1
+\]
+therefore yield
+\begin{align*}
+D_1^*
+&=D_1^U-g_1(1-2p_1)\delta_{1,1}e_1\\
+&=g_1e_1\{U_1-m_{1,1}(H_1,A_1)\}
++g_1\sigma_1^2\delta_{1,1}-\theta_1^g.
+\end{align*}
+The first term has conditional mean zero given $(H_1,A_1)$, and the remaining terms form a centered function of $H_1$, so this expression belongs to $\mathcal T_K$.
+Orthogonality gives the stated gap. Its nonnegative integrand vanishes if and only if
+$g_1(1-2p_1)\delta_{1,1}=0$ almost surely on randomized histories, where $\sigma_1^2>0$.
+On deterministic histories, $e_1=\sigma_1^2=0$ and $\delta_{1,1}=0$ by convention, so these histories contribute zero to the treatment-mechanism component and the gap.
+\end{proof}
+
+\begin{remark}[Relation to Hahn's ancillarity result]
+\label{rem:single-decision-hahn}
+Under strict overlap, $0<p_1(H_1)<1$ almost surely, the average treatment effect is $\E(\delta_{1,1})$.
+For this functional, knowing the propensity score does not reduce the nonparametric efficiency bound~\citep{hahn1998role}.
+In contrast, with $g_1\equiv1$, the incremental derivative is the unnormalized overlap-weighted contrast $\E(\sigma_1^2\delta_{1,1})$, rather than the normalized contrast $\E(\sigma_1^2\delta_{1,1})/\E(\sigma_1^2)$.
+Its weight depends on the assignment law.
+When $p_1\equiv1/2$, the incremental derivative equals one quarter of the average treatment effect, and both influence functions in Corollary~\ref{cor:single-decision} equal one quarter of the average treatment effect's efficient influence function.
+The equality of bounds at balance is local: the incremental functional still depends on $p_1$ away from that law.
+
+More generally, in $\mathcal M_K$ the weight $w=g_1\sigma_1^2$ is known.
+On randomized histories,
+\[
+g_1e_1\{U_1-m_{1,1}(H_1,A_1)\}
+=w\left\{
+\frac{A_1}{p_1}\{U_1-m_{1,1}(H_1,1)\}
+-\frac{1-A_1}{1-p_1}\{U_1-m_{1,1}(H_1,0)\}
+\right\}.
+\]
+Thus $D_1^*$ has the augmented inverse-probability form for the known-weight contrast $\E(w\delta_{1,1})$.
+The fractions in this identity are used only on randomized histories; the simplified residual on the left is well-defined and zero on deterministic histories.
+
+For an inverse-overlap direction, fix a law $P_0$ satisfying
+$c\le p_{1,0}(H_1)\le1-c$ almost surely for some $0<c<1/2$, and set
+$g_{1,0}=1/\{p_{1,0}(1-p_{1,0})\}$.
+This direction is bounded and is held fixed as $P$ varies.
+In $\mathcal M_K$, where the assignment kernel remains $p_{1,0}$, $\theta_1^{g_{1,0}}$ equals the average treatment effect throughout the model, so their efficient influence functions and bounds agree.
+In $\mathcal M_U$, equality of their values at $P_0$ does not generally extend to nearby assignment laws.
+Write $D_{\mathrm{ATE}}$ for the unrestricted efficient influence function of the average treatment effect.
+With all quantities in the next two displays evaluated at $P_0$, including $e_1=A_1-p_{1,0}(H_1)$,
+\[
+D_1^{U,g_{1,0}}-D_{\mathrm{ATE}}
+=\frac{(1-2p_{1,0})\delta_{1,1}}
+{p_{1,0}(1-p_{1,0})}\,e_1.
+\]
+Assuming these influence functions are square-integrable, this treatment-mechanism component is orthogonal to $D_{\mathrm{ATE}}$, and hence
+\[
+\mathcal V_U(\theta_1^{g_{1,0}})-\mathcal V_U(\mathrm{ATE})
+=\E_{P_0}\!\left[
+\frac{(1-2p_{1,0})^2\delta_{1,1}^2}
+{p_{1,0}(1-p_{1,0})}
+\right].
+\]
+The two unrestricted influence functions therefore differ if and only if $(1-2p_{1,0})\delta_{1,1}\ne0$ on a set of positive $P_0$ probability.
+
+For the normalized overlap-weighted effect, take $g_1\equiv1$ and
+$C=\E(\sigma_1^2)>0$, and write $\Psi=\theta_1^g/C$.
+The denominator's treatment-mechanism projection coefficient is $1-2p_1$ on randomized histories, so Proposition~\ref{prop:normalized-efficiency} gives
+\[
+\mathcal V_U(\Psi)-\mathcal V_K(\Psi)
+=\frac{\E\!\left[
+\sigma_1^2(1-2p_1)^2(\delta_{1,1}-\Psi)^2
+\right]}{\{\E(\sigma_1^2)\}^2}.
+\]
+At a fixed law, this gap is zero if and only if $(1-2p_1)(\delta_{1,1}-\Psi)=0$ almost surely on randomized histories.
+In particular, balance or a constant treatment effect on those histories is sufficient.
+To make a statement uniform over assignment laws, hold the baseline and conditional outcome laws and the structural deterministic histories fixed, and allow unrestricted interior assignment probabilities on the remaining histories, including constant unbalanced probabilities there, subject to the displayed moment conditions.
+Then knowing the assignment law leaves the efficiency bound unchanged for every such law if and only if $\delta_{1,1}$ is constant almost surely on the randomized histories.
+Necessity follows by taking a constant unbalanced probability on those histories, for which the gap is a positive multiple of the conditional variance of $\delta_{1,1}$ among them.
+Under strict overlap, this is homogeneity throughout the population.
+\end{remark}
 
 \subsection{Restricted assignment mechanisms}
 
