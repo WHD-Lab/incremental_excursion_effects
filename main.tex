@@ -295,14 +295,14 @@ In standard excursion-effect analyses, the estimand is a local treatment contras
 \subsection{Prefix-tail decomposition}
 \label{sec:recursive}
 
-The outcome-regression representation may not be useful in practice because it tries to model the long-horizon utility as a function of the history up to and including time~$t$ and the current action~$A_t$. Here, we derive a Bellman-style recursive representation that separates the part of the utility realized prior to a given future decision time~$u \geq t$ from the remaining post-decision tail.
+The outcome-regression representation may not be useful in practice because it tries to model the long-horizon utility as a function of the history up to and including time~$t$ and the current action, i.e,~$H_t$ and $A_t$ respectively. Here, we derive a Bellman-style recursive representation that separates the part of the utility realized prior to a given future decision time~$u \geq t$ from the remaining post-decision tail.
 We focus on the setting where the utility is a weighted average of future proximal outcomes. For general utilities, the recursion can be derived by replacing the utility with a working regression and then fitting the continuation regressions backwards in time; see Supplement~\ref{app:distal} for the purely distal-endpoint case and its associated estimator construction. 
 
 Fix $t$ and $u\in\{t,\ldots,T\}$. Define the realized utility prior to time $u$ as $U_{t,u-1}^{\mathrm{pre}} := \sum_{v=t}^{u-1}c_{t,v}Y_{v+1}$,
 with the convention $U_{t,t-1}^{\mathrm{pre}}=0$, and define the tail utility $U_{t,u}^{\mathrm{tail}} := \sum_{v=u}^{T}c_{t,v}Y_{v+1}$. Then $U_t = U_{t,u-1}^{\mathrm{pre}}+U_{t,u}^{\mathrm{tail}}$. Because $U_{t,u-1}^{\mathrm{pre}}$ is $H_u$-measurable,
-\[
+$
 \E\!\left[\{A_u-p_u(H_u)\}U_{t,u-1}^{\mathrm{pre}}\given H_u\right]=0,
-\]
+$
 and therefore
 \[
 \E\!\left[\{A_u-p_u(H_u)\}U_t\given H_u\right]
@@ -384,7 +384,7 @@ We next derive an augmented estimator that uses working continuation regressions
 
 \begin{theorem}[Recursive augmented estimating equation]
 \label{thm:augmented}
-For each $u\ge t$, let $Q_{t,u}(H_u,A_u)$ be any measureable working tail regression with finite expectation and define
+For each $u\ge t$, let $Q_{t,u}(H_u,A_u)$ be any measurable working tail regression with finite expectation and define
 \begin{align}
 \phi_{t,u}^{\mathrm{tail}}(O;Q_{t,u})
 &=
