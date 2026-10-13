@@ -357,9 +357,9 @@ We note two more aspects of our estimand before moving on to estimation. First, 
 \[
 \theta_{t,u}^g=\E\!\left[g_u(H_u)\Cov\{A_u,m_{t,u}(H_u,A_u)\given H_u\}\right].
 \]
-See Supplement~\ref{sec:weighted} for further details.  Second, $\theta_t^g$ is linear in the direction. That is, replacing $g$ by $cg$ multiplies $\theta_t^g$ by $c$.  This suggests normalization as a reasonable strategy in reporting.  A key question, however, is how to normalize the estimand.  A common approach is to standardize using the same estimand with utility set to a constant.  This is equivalent to standardizing by the unsigned direction
+See Supplement~\ref{sec:weighted} for further details.  Second, $\theta_t^g$ is linear in the direction. That is, replacing $g$ by $cg$ multiplies $\theta_t^g$ by $c$.  This suggests normalization as a reasonable strategy in reporting.  A key question, however, is how to normalize the estimand.  A common approach is a ratio-of-covariances standardization (equivalent to replacing the outcome by treatment)~\citep{neugebauer2007nonparametric,chambaz2012estimation,hines2026average}.  This is equivalent to standardizing by the unsigned direction
 $\sum_{u=t}^{T}\E\!\left[p_u(H_u)\{1-p_u(H_u)\} g_u(H_u)\right]$.
-We refer to this as a total dosage adjustment.  However, a signed tilt~$g_u$ can increase treatment probabilities in some histories and decrease them in others. Those changes may nearly cancel in a net-dosage denominator even when the policy undergoes substantial reallocation. Supplement~\ref{app:covariance-scales} therefore reports the raw derivative together with positive and negative dosage movement and develops three optional standardization strategies (i.e., total dose based on tilt~$g_u$, signed dose based on absolute tilt~$|g_u|$, and a local-KL norm for policy-gradient comparisons based on squared tilt~$g_u^2$). We also provide inference for the corresponding ratios and recommendations on statistical reporting.
+We refer to this as a total dosage adjustment.  However, a signed tilt~$g_u$ can increase treatment probabilities in some histories and decrease them in others. Those changes may cancel in a net-dosage denominator even when the policy performs substantial reallocation. Supplement~\ref{app:covariance-scales} therefore reports the raw derivative together with positive and negative dosage movement and develops three optional standardization strategies (i.e., total dose based on tilt~$g_u$, signed dose based on absolute tilt~$|g_u|$, and a local-KL norm for policy-gradient comparisons based on squared tilt~$g_u^2$). We also provide inference for the corresponding ratios and recommendations on statistical reporting.
 
 \section{Estimation}
 \label{sec:estimation}
@@ -442,13 +442,13 @@ The split is by individual, not by decision time, because the repeated observati
 \subsection{Moderation by decision-time summaries}
 \label{sec:moderation-targets}
 
-The marginal derivative $\theta_t^g$ averages over the distribution of histories at the starting time. To ask whether the derivative varies by context, fix a lower-dimensional summary $S_t=s_t(H_t)$ measured before treatment at time $t$. Because the future-path tilt begins at time $t$, the distribution of $S_t$ is not changed by interventions after time~$t$.
+The marginal derivative $\theta_t^g$ averages over the distribution of histories at the starting time~$t$. To ask whether the derivative varies by context, we fix a lower-dimensional summary $S_t=s_t(H_t)$ measured before treatment at time $t$ and next define a conditional derivative based on $S_t$.
 
 \begin{definition}[Conditional future-path derivative]
 \label{def:conditional-moderation}
 For values $s$ in the support of $S_t$, define
 \[
-\Psi_t^g(\varepsilon;s)=\E_\varepsilon(U_t\given S_t=s),
+\Psi_t^g(\varepsilon;s)=\E_{q_\varepsilon^g}(U_t\given S_t=s),
 \qquad
 \theta_t^g(s)=
 \left.\frac{d}{d\varepsilon}\Psi_t^g(\varepsilon;s)\right|_{\varepsilon=0},
@@ -464,7 +464,7 @@ Under Assumptions~\ref{ass:core} and~\ref{ass:regularity}, $\theta_t^g(S_t)=\E\{
 When $S_t$ is continuous, the identity holds $P_{S_t}$-almost everywhere under regularity conditions discussed in Supplement~\ref{app:moderation-proofs}.
 \end{proposition}
 
-For continuous or multi-dimensional summaries, we focus on a finite-dimensional projection which is often a more stable target. Let $B_t=b_t(S_t)\in\R^d$ be pre-specified moderator features and let $w_t(S_t)$ be a bounded, nonnegative weight. We assume
+For continuous or multi-dimensional summaries, we focus on a finite-dimensional projection which is a stable target that aligns with prior work on causal excursion effect literature~\cite{boruvka2018assessing,dempsey2020}. Let $B_t=b_t(S_t)\in\R^d$ be pre-specified moderator features and let $w_t(S_t)$ be a bounded, nonnegative weight. We assume
 $M_t^B=\E\{w_t(S_t)B_tB_t^\top\}$ is nonsingular.
 
 \begin{definition}[Projection moderation target]
