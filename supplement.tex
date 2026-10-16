@@ -85,14 +85,28 @@ Department of Biostatistics, University of Michigan, Ann Arbor, U.S.A.
 
 \section{Additional LowSalt4Life Application Tables}
 \label{app:lowsalt-application}
+ 
+This appendix records the phase-pooled estimand and secondary summaries for the LowSalt4Life 2 case study presented in Section \ref{sec:lowsalt-application}. Three phases were defined by the months between updates by the LowSalt4Life2 reinforcement learning algorithm.  See \cite{gonzalez2026practical} for technical details.  During Months 0--2, the randomization probabilities were fixed at $80\%$ to send a notification at decision times and $20\%$ to send no notification.  At the end of month $2$, a Bayesian hierarchical logistic regression model was fit and used as part of a Thompson sampling algorithm to select notification probabilities based on the user and their current context.  Phase 2 lasted Months 3 and 4.  At the end of month 4, the model was refit using all data collected through that date on all participants.  Phase 3 lasted from month 5 to 6 using this updated policy.
 
-This appendix records the phase-pooled estimand and secondary summaries for the LowSalt4Life 2 application in Section~\ref{sec:lowsalt-application}.
-
-The application reports phase-pooled summaries over eligible starting decision points. For a phase set $\mathcal T_a$, let $\widehat\phi_{it}^g$ denote either the cross-fitted tail pseudo-outcome or the direct-score pseudo-outcome for participant $i$ at eligible start $t$, and define $M_i(a)=\sum_{t\in\mathcal T_a}1\{t\text{ observed and eligible for }i\}$ and $X_i^g(a)=\sum_{t\in\mathcal T_a}\widehat\phi_{it}^g$. The displayed phase-pooled estimand is the ratio
+The phase-pooled summaries below give equal weight to each observed eligible decision point, i.e., each detected grocery-store or restaurant opportunity at which notification delivery could be randomized, whether or not a notification was sent. Equivalently, they average participant-specific means with weights proportional to each participant's number of eligible starting points in that phase. For a phase set $\mathcal T_a$, let $\widehat\phi_{it}^g$ denote either the cross-fitted tail pseudo-outcome or the direct-score pseudo-outcome for participant $i$ at eligible decision point $t$, and define
+\[
+M_i(a)=\sum_{t\in\mathcal T_a}1\{t\text{ observed and eligible for }i\},
+\qquad
+X_i^g(a)=\sum_{t\in\mathcal T_a}\widehat\phi_{it}^g.
+\]
+The displayed phase-pooled estimand is the ratio
 \[
 \Theta_a^g=\frac{\E\{X_i^g(a)\}}{\E\{M_i(a)\}},
 \]
-with empirical analogue $\widehat\Theta_a^g=\sum_iX_i^g(a)/\sum_iM_i(a)$. Its participant-level influence contribution is estimated by $\{\widehat X_i^g(a)-\widehat\Theta_a^g\widehat M_i(a)\}/\mathbb P_n\{\widehat M_i(a)\}$, yielding the Wald intervals in the fixed-arm tables and figure. These summaries weight participants by their observed eligible starting points and are an application display of the time-varying estimand rather than a new fixed-time theorem. The generated file \texttt{lowsalt4life\_prior\_engagement\_curve.csv} records the numeric values plotted in main-text Figure~\ref{fig:lowsalt-prior-engagement}.
+with empirical analogue
+\[
+\widehat\Theta_a^g
+=\frac{\sum_iX_i^g(a)}{\sum_iM_i(a)}
+=\sum_{i:M_i(a)>0}\frac{M_i(a)}{\sum_jM_j(a)}\,\overline\phi_i^g(a),
+\qquad
+\overline\phi_i^g(a)=\frac{X_i^g(a)}{M_i(a)}.
+\]
+Here $\overline\phi_i^g(a)$ is the participant's mean pseudo-outcome over eligible starting points in that phase, defined when $M_i(a)>0$. A participant with no such points has zero weight in the phase summary; a participant with twice as many points receives twice the weight. Its participant-level influence contribution is estimated by $\{\widehat X_i^g(a)-\widehat\Theta_a^g\widehat M_i(a)\}/\mathbb P_n\{\widehat M_i(a)\}$, yielding the Wald intervals in the fixed-arm tables and figure. 
 
 Table~\ref{tab:lowsalt-alternative-directions} reports the two selected signed reallocations for long-run app opening. The grocery-versus-restaurant direction is near zero. The prior-engagement direction is negative in months 3--4, illustrating that a signed direction probes reallocation across future states rather than a subgroup contrast. Because net movement can be cancellation-dominated for signed directions, the table reports movement- and KL-standardized ratios alongside the raw derivative.
 
@@ -151,12 +165,11 @@ Table~\ref{tab:lowsalt-pjitai-secondary} preserves a focused secondary display f
 % \]
 % \end{definition}
 
-\paragraph{Envelope argument for differentiation.}
-Under finite $T$, the primitive boundedness in Assumption~\ref{ass:regularity} justifies the differentiation steps below: if $|g_u(H_u)|\le G_t$ for $u=t,\ldots,T$, then on any compact neighborhood $|\varepsilon|\le r$ each Bernoulli likelihood-ratio contribution under the observed law is bounded by $\exp(rG_t)$, so $W_{t:T}^g(\varepsilon)$ and $dW_{t:T}^g(\varepsilon)/d\varepsilon$ are bounded by constants, and hence $|U_t|W_{t:T}^g(\varepsilon)$ and $|U_t|dW_{t:T}^g(\varepsilon)/d\varepsilon$ are dominated by constants times $|U_t|$. % The same envelope argument applies to the finite coordinate-wise tilt in Definition~\ref{def:coordinate}.
-No strict positivity constraint is used: the odds-tilt likelihood ratio is bounded under the observed treatment mechanism for bounded directions, and contributions at boundary propensities are identically one.
+\paragraph{Argument for differentiation.}
+Under finite $T$, the boundedness in Assumption~\ref{ass:regularity} justifies the differentiation steps below: if $|g_u(H_u)|\le G_t$ for $u=t,\ldots,T$, then on any compact neighborhood $|\varepsilon|\le r$ each Bernoulli likelihood-ratio contribution under the observed law is bounded by $\exp(rG_t)$, so $W_{t:T}^g(\varepsilon)$ and $dW_{t:T}^g(\varepsilon)/d\varepsilon$ are bounded by constants, and hence $|U_t|W_{t:T}^g(\varepsilon)$ and $|U_t|dW_{t:T}^g(\varepsilon)/d\varepsilon$ are dominated by constants times $|U_t|$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:score}]
-Under Assumption~\ref{ass:core}, the observed law admits the sequential factorization
+Under Assumption~\ref{ass:core}, the observed law admits the sequential factorization:
 \[
 dP(o)
 =
@@ -165,7 +178,7 @@ dP_1(x_1)
 p_u(a_u\given h_u)\,
 dK_{u+1}(x_{u+1}\given h_u,a_u),
 \]
-where $p_u(\cdot\given h_u)$ is the randomized treatment kernel and $K_{u+1}$ is the post-treatment transition law. The g-formula counterfactual law that replaces the treatment kernels from $t$ through $T$ by the tilted kernels has factorization
+where $p_u(\cdot\given h_u)$ is the randomized treatment law and $K_{u+1}$ is the post-treatment transition law. The g-formula counterfactual law that replaces the treatment laws from $t$ through $T$ by the tilted laws has factorization
 \[
 dP_{t,\varepsilon}^g(o)
 =
@@ -177,8 +190,8 @@ dK_{u+1}(x_{u+1}\given h_u,a_u)\right\}
 q_{u,\varepsilon}^g(a_u\given h_u)\,
 dK_{u+1}(x_{u+1}\given h_u,a_u)\right\}.
 \]
-This factorization follows by the usual longitudinal g-formula: consistency identifies the observed utility with the trial-policy potential utility, sequential randomization supplies the treatment kernels, and iterated conditioning over the post-treatment transitions leaves the $K_{u+1}$ laws unchanged.
-The baseline and transition laws are unchanged by the stochastic intervention; only the future treatment kernels differ. Therefore the Radon--Nikodym derivative of $P_{t,\varepsilon}^g$ with respect to the observed law is the product of the future treatment-kernel ratios, with ratio one at ineligible decision times. Consistency then gives
+This factorization follows by the usual longitudinal g-formula: consistency identifies the observed utility with the trial-policy potential utility, sequential randomization supplies the treatment laws, and iterated conditioning over the post-treatment transitions leaves the $K_{u+1}$ laws unchanged.
+The baseline and transition laws are unchanged by the stochastic intervention; only the future treatment laws differ. Therefore the Radon--Nikodym derivative of $P_{t,\varepsilon}^g$ with respect to the observed law is the product of the future treatment-law ratios, with ratio one at ineligible decision times. Consistency then gives
 \[
 \Psi_t^g(\varepsilon)
 =
@@ -413,9 +426,9 @@ The representation for $\theta_{t,u}^g$ follows from Proposition \ref{prop:or}; 
 \section{Standardizing Incremental Policy Effects Across Directions}
 \label{app:standardization}
 
-This appendix gives optional reporting scales for comparing prespecified directions $g$ after the raw derivative $\theta_t^g$ has been estimated. These standardizations are not competing as they put the same local utility derivative on different scientific scales.
+This appendix gives optional reporting scales for comparing prespecified directions $g$ after the raw derivative $\theta_t^g$ has been estimated. 
 
-The signed first-order movement of the future treatment-assignment kernels,
+The signed first-order movement of the future treatment probabilities,
 averaged over the natural history law, is
 \[
 D_{\mathrm{net},t}(g)
@@ -451,7 +464,7 @@ This is the first-order absolute treatment-probability movement induced by the d
 \E\!\left[p_u(H_u)\{1-p_u(H_u)\}g_u(H_u)^2\right]
 \right\}^{1/2}.
 \]
-Indeed, for the one-dimensional tilt $q_{u,\varepsilon}^g$,
+For the one-dimensional tilt $q_{u,\varepsilon}^g$,
 \[
 \sum_{u=t}^{T}
 \E\!\left[
@@ -872,7 +885,7 @@ and finite value changes at $\varepsilon=\pm0.25$. Tables~\ref{tab:app-utilities
 \section{Product-Weight Instability Diagnostic}
 \label{app:product-weight-instability}
 
-This appendix records the product-weight diagnostic referenced in Section~\ref{sec:sim-estimators}. The goal is not to compare two estimators of the same estimand. Product weights target the finite stochastic-policy value $E_q(U_L)$, whereas the derivative estimator with tail regressions targets the local signed derivative at the behavior policy. The comparison is instead a stability diagnostic: it quantifies how quickly long-horizon likelihood-ratio products become practically unusable even when the alternative policy is stochastic and support-respecting. Fixed-policy value estimation can also be approached with value-function, density-ratio, or marginalized importance-sampling methods. These are important alternatives for a different estimand, but their stability comes from additional structure, such as Markovian or stationary dynamics and accurate value or density-ratio models, rather than from the randomized design alone.
+Here we present the product-weight diagnostic referenced in Section~\ref{sec:sim-estimators}. Product weights target the finite stochastic-policy value $E_q(U_L)$, whereas the derivative estimator with tail regressions targets the local signed derivative at the behavior policy. The comparison quantifies how quickly long-horizon likelihood-ratio products become practically unusable even when the alternative policy is stochastic and support-respecting. Fixed-policy value estimation can also be approached with value-function, density-ratio, or marginalized importance-sampling methods. These are important alternatives for a different estimand, but their stability comes from additional structure, such as Markovian or stationary dynamics and accurate value or density-ratio models, rather than from the randomized design alone.
 
 For a study horizon $L$, let
 \[
@@ -1308,7 +1321,7 @@ On histories with $p_k\in\{0,1\}$, set conditional treatment contrasts and the c
 
 \subsection{Comparison models and proof of the main theorem}
 
-Let $\mathcal M_K$ be the main-text model with known treatment kernels, and let $\mathcal M_U$ also leave the kernels unrestricted on randomized histories while preserving structural deterministic assignments.  In $\mathcal M_U$, the treatment-mechanism tangent space at time $k$ is
+Let $\mathcal M_K$ be the main-text model with known treatment probabilities, and let $\mathcal M_U$ also leave the treatment probabilities unrestricted on randomized histories while preserving structural deterministic assignments.  In $\mathcal M_U$, the treatment-mechanism tangent space at time $k$ is
 \[
 \mathcal T_{A,k}
 =
@@ -1363,10 +1376,87 @@ The projection coefficient of $R_t-\theta_t^g$ onto $\mathcal T_{A,k}$ is $\Delt
 b_{t,k}^N(H_k)
 =
 \Delta\nu_{t,k}(H_k)
--\widetilde g_{t,k}(H_k)\E(U_t\given H_k),
+-\widetilde g_{t,k}(H_k)\E(U_t\given H_k).
 \label{eq:b-bridge-supp}
 \end{equation}
-and substitution into \eqref{eq:known-projection-supp} yields $D_t^K=D_t^*$.  Finally, Pythagoras and mutual orthogonality give \eqref{eq:known-randomization-gap}.  The convolution theorem gives the stated lower bound \citep[Theorem~25.20]{vanderVaart1998}.
+Substituting \eqref{eq:b-bridge-supp} into \eqref{eq:known-projection-supp} and using the preceding display for $D_t^U$ therefore gives
+\begin{align*}
+D_t^K
+&=
+D_t^U
+-
+\sum_{k=1}^T
+\bigl\{\Delta\nu_{t,k}(H_k)
+-
+\widetilde g_{t,k}(H_k)\E(U_t\given H_k)\bigr\}e_k \\
+&=
+R_t-\theta_t^g
+-
+\sum_{k=1}^T
+\widetilde g_{t,k}(H_k)\E(U_t\given H_k)\,e_k
+-
+\sum_{k=1}^T
+\Delta\nu_{t,k}(H_k)e_k
++
+\sum_{k=1}^T
+\widetilde g_{t,k}(H_k)\E(U_t\given H_k)\,e_k \\
+&=
+R_t-\theta_t^g
+-
+\sum_{k=1}^T
+\Delta\nu_{t,k}(H_k)e_k.
+\end{align*}
+The last display is $D_t^*$ in \eqref{eq:eif-main}, so $D_t^K=D_t^*$.  Equivalently,
+\begin{equation}
+D_t^U
+=
+D_t^*
++
+\sum_{k=1}^T b_{t,k}^N(H_k)e_k.
+\label{eq:DU-orthogonal-decomp}
+\end{equation}
+Each summand $b_{t,k}^N(H_k)e_k$ lies in $\mathcal T_{A,k}$.  For $j<k$, the product $b_{t,j}^N(H_j)e_j$ is $H_k$-measurable, and $\E(e_k\given H_k)=0$, so
+\[
+\E\bigl[b_{t,j}^N(H_j)e_j\,b_{t,k}^N(H_k)e_k\given H_k\bigr]
+=
+b_{t,j}^N(H_j)e_j\,b_{t,k}^N(H_k)\E(e_k\given H_k)
+=0.
+\]
+Hence the treatment-score summands are pairwise orthogonal:
+\[
+\E\bigl[b_{t,j}^N(H_j)e_j\,b_{t,k}^N(H_k)e_k\bigr]
+=0,
+\qquad j\neq k.
+\]
+The residual $D_t^*$ is likewise orthogonal to every $\mathcal T_{A,k}$.  Indeed, $\Pi_{\mathcal T_{A,k}}D_t^*=0$ by construction of \eqref{eq:known-projection-supp}.  For binary treatment,
+\[
+\E(F e_k\given H_k)
+=
+\sigma_k^2(H_k)
+\bigl\{\E(F\given H_k,A_k=1)-\E(F\given H_k,A_k=0)\bigr\},
+\]
+so $\Pi_{\mathcal T_{A,k}}D_t^*=0$ is equivalent to $\E(D_t^* e_k\given H_k)=0$.  Therefore
+\[
+\E\bigl[D_t^*\,b_{t,k}^N(H_k)e_k\bigr]
+=
+\E\bigl[b_{t,k}^N(H_k)\E(D_t^* e_k\given H_k)\bigr]
+=0.
+\]
+Both influence functions are mean zero, so $\mathcal V_U(\theta_t^g)=\E\{(D_t^U)^2\}$ and $\mathcal V_K(\theta_t^g)=\E\{(D_t^*)^2\}$.  Expanding the square of \eqref{eq:DU-orthogonal-decomp} and dropping the cross terms just shown to vanish yields
+\begin{align*}
+\mathcal V_U(\theta_t^g)
+&=
+\E\{(D_t^*)^2\}
++
+\sum_{k=1}^T
+\E\bigl[\{b_{t,k}^N(H_k)e_k\}^2\bigr] \\
+&=
+\mathcal V_K(\theta_t^g)
++
+\sum_{k=1}^T
+\E\bigl[\sigma_k^2(H_k)\{b_{t,k}^N(H_k)\}^2\bigr],
+\end{align*}
+where the last step uses $H_k$-measurability of $b_{t,k}^N$ and $\E(e_k^2\given H_k)=\sigma_k^2(H_k)$.  Rearrangement is \eqref{eq:known-randomization-gap}.  The convolution theorem gives the stated lower bound \citep[Theorem~25.20]{vanderVaart1998}.
 \end{proof}
 
 For completeness, the equivalent longitudinal telescoping form moved from the main text is obtained by defining
@@ -1488,7 +1578,7 @@ For an inverse-overlap direction, fix a law $P_0$ satisfying
 $c\le p_{1,0}(H_1)\le1-c$ almost surely for some $0<c<1/2$, and set
 $g_{1,0}=1/\{p_{1,0}(1-p_{1,0})\}$.
 This direction is bounded and is held fixed as $P$ varies.
-In $\mathcal M_K$, where the assignment kernel remains $p_{1,0}$, $\theta_1^{g_{1,0}}$ equals the average treatment effect throughout the model, so their efficient influence functions and bounds agree.
+In $\mathcal M_K$, where the assignment probabilities remain $p_{1,0}$, $\theta_1^{g_{1,0}}$ equals the average treatment effect throughout the model, so their efficient influence functions and bounds agree.
 In $\mathcal M_U$, equality of their values at $P_0$ does not generally extend to nearby assignment laws.
 Write $D_{\mathrm{ATE}}$ for the unrestricted efficient influence function of the average treatment effect.
 With all quantities in the next two displays evaluated at $P_0$, including $e_1=A_1-p_{1,0}(H_1)$,
@@ -1526,7 +1616,7 @@ Under strict overlap, this is homogeneity throughout the population.
 
 \subsection{Restricted assignment mechanisms}
 
-Suppose the treatment kernels belong to a regular finite-dimensional family indexed by $\eta\in\mathbb R^d$, with score $S_\eta$ and nonsingular information $\Gamma_\eta=\E(S_\eta S_\eta^\top)$.  Let
+Suppose the treatment probabilities belong to a regular finite-dimensional family indexed by $\eta\in\mathbb R^d$, with score $S_\eta$ and nonsingular information $\Gamma_\eta=\E(S_\eta S_\eta^\top)$.  Let
 \[
 B_t^N=\sum_{k=1}^Tb_{t,k}^N(H_k)e_k,
 \qquad
@@ -1702,7 +1792,7 @@ The componentwise covariance benchmark is
 \Omega^*=\E\{\bm D^*(O)\bm D^*(O)^\top\}.
 \label{eq:eif-curve-covariance}
 \end{equation}
-This is a fixed-collection benchmark, not a uniform result for a number of starting times growing with $n$.  Learned directions, adaptive utilities, and law-dependent treatment kernels require their own pathwise-derivative terms.
+This is a fixed-collection benchmark, not a uniform result for a number of starting times growing with $n$.  Learned directions, adaptive utilities, and law-dependent treatment probabilities require their own pathwise-derivative terms.
 
 \section{Pessimistic KL-Calibrated Local Policy Updates}
 \label{app:policy-update}
