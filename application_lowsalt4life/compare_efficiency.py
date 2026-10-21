@@ -20,6 +20,7 @@ import pandas as pd
 
 from .analysis import prepare_data
 from .efficiency_comparison import run_comparison
+from .engagement_audit import load_engagement_audit, write_engagement_audit
 
 
 REPOSITORY = Path(__file__).resolve().parents[1]
@@ -56,6 +57,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--invalid-prob-action", choices=["error", "drop"],
                         default="error")
     parser.add_argument(
+        "--audit-only", action="store_true",
+        help="Write the local engagement data audit without fitting estimators.",
+    )
+    parser.add_argument(
         "--synthetic-check", action="store_true",
         help="Only for the repository's artificial fixture. Allows the "
              "explicit zero-calibration/zero-F fallback for two participants.",
@@ -84,7 +89,10 @@ def _source_hashes() -> dict[str, str]:
         name: hashlib.sha256(
             (Path(__file__).parent / name).read_bytes().replace(b"\r\n", b"\n")
         ).hexdigest()
-        for name in ("analysis.py", "efficiency_comparison.py", "compare_efficiency.py")
+        for name in (
+            "analysis.py", "efficiency_comparison.py", "compare_efficiency.py",
+            "engagement_audit.py",
+        )
     }
 
 
@@ -144,6 +152,7 @@ def write_outputs(result: dict, out: Path, args: argparse.Namespace) -> None:
                 "seed", "outer_folds", "inner_folds", "ridge",
                 "policy_reference_probability", "policy_smoothing_width",
                 "invalid_prob_action", "synthetic_check",
+                "audit_only",
             )
         },
         "software": {"numpy": np.__version__, "pandas": pd.__version__,
@@ -170,6 +179,10 @@ def write_outputs(result: dict, out: Path, args: argparse.Namespace) -> None:
         "Input checks reject undefined future-average utilities and previous "
         "engagement outcomes used before their 30-minute window closes. "
         "date_created must represent the actual assignment time.\n\n"
+        "Read ENGAGEMENT_DATA_AUDIT.txt and engagement_data_audit.json for "
+        "raw/retained outcome coverage, assignment groups, and follow-up. "
+        "Passing internal checks cannot establish that all source decisions "
+        "or all app activity are present in this extract.\n\n"
         "Read efficiency_paper_candidates.csv first: the three primary methods "
         "for dosage by phase, ready for aggregate review before updating the paper. "
         "efficiency_primary_dosage.csv also retains calibration, restricted F, "
@@ -202,6 +215,7 @@ def write_outputs(result: dict, out: Path, args: argparse.Namespace) -> None:
         "efficiency_estimates.csv", "efficiency_paired_differences.csv",
         "efficiency_primary_dosage.csv", "efficiency_paper_candidates.csv",
         "efficiency_calibration.csv", "efficiency_future_score.csv", "READ_ME.txt",
+        "engagement_data_audit.json", "ENGAGEMENT_DATA_AUDIT.txt",
     )
     manifest["output_sha256"] = {
         name: hashlib.sha256((out / name).read_bytes()).hexdigest()
@@ -229,6 +243,18 @@ def main(argv: list[str] | None = None) -> int:
         print("Could not create the selected output directory.", file=sys.stderr)
         return 2
     try:
+        audit = load_engagement_audit(args.input)
+        write_engagement_audit(audit, args.out)
+        if audit["blocking_issues"]:
+            print(
+                "Engagement data checks found blocking issues. Inspect "
+                "ENGAGEMENT_DATA_AUDIT.txt locally before fitting.",
+                file=sys.stderr,
+            )
+            return 1
+        if args.audit_only:
+            print("Wrote the local engagement audit; no estimators were fitted.")
+            return 0
         prepared = prepare_data(
             args.input, args.policy_reference_probability,
             args.policy_smoothing_width, args.invalid_prob_action,
@@ -241,6 +267,11 @@ def main(argv: list[str] | None = None) -> int:
         result["metadata"]["n_dropped_invalid_prob_rows"] = int(
             prepared.attrs.get("n_dropped_invalid_prob_rows", 0)
         )
+        result["metadata"]["engagement_data_audit"] = {
+            "status": audit["status"],
+            "completeness_status": audit["completeness_status"],
+            "warning_count": len(audit["warnings"]),
+        }
         write_outputs(result, args.out, args)
     except Exception:
         # Tracebacks can contain data or paths. Keep them in the analyst's

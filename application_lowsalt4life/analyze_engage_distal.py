@@ -19,6 +19,7 @@ from pathlib import Path
 import pandas as pd
 
 if __package__:
+    from .engagement_audit import load_engagement_audit, write_engagement_audit
     from .analysis import (
         DIRECTION_LABELS,
         DIRECTION_ORDER,
@@ -35,6 +36,7 @@ if __package__:
         prepare_data,
     )
 else:
+    from engagement_audit import load_engagement_audit, write_engagement_audit
     from analysis import (
         DIRECTION_LABELS,
         DIRECTION_ORDER,
@@ -77,6 +79,10 @@ def parse_args() -> argparse.Namespace:
         ),
     )
     parser.add_argument("--seed", type=int, default=20260702)
+    parser.add_argument(
+        "--audit-only", action="store_true",
+        help="Write the local engagement data audit without fitting estimators.",
+    )
     parser.add_argument(
         "--policy-reference-probability",
         type=float,
@@ -805,7 +811,10 @@ def write_prior_engagement_curve_outputs(
     )
 
 
-def write_manifest(df: pd.DataFrame, out_dir: Path, args: argparse.Namespace) -> None:
+def write_manifest(
+    df: pd.DataFrame, out_dir: Path, args: argparse.Namespace,
+    audit: dict | None = None,
+) -> None:
     manifest = {
         "input_file": args.input.name,
         "input_path_note": "The private input path is intentionally not recorded.",
@@ -843,6 +852,12 @@ def write_manifest(df: pd.DataFrame, out_dir: Path, args: argparse.Namespace) ->
         "directions": DIRECTION_LABELS,
         "utilities": {spec.name: spec.label for spec in UTILITY_SPECS},
     }
+    if audit is not None:
+        manifest["engagement_data_audit"] = {
+            "status": audit["status"],
+            "completeness_status": audit["completeness_status"],
+            "warning_count": len(audit["warnings"]),
+        }
     (out_dir / "lowsalt4life_run_manifest.json").write_text(
         json.dumps(manifest, indent=2) + "\n"
     )
@@ -850,6 +865,20 @@ def write_manifest(df: pd.DataFrame, out_dir: Path, args: argparse.Namespace) ->
 
 def main() -> None:
     args = parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+    try:
+        audit = load_engagement_audit(args.input)
+        write_engagement_audit(audit, args.out)
+    except (OSError, ValueError):
+        raise SystemExit("Could not audit the selected input; inspect the file locally.") from None
+    if audit["blocking_issues"]:
+        raise SystemExit(
+            "Engagement data checks found blocking issues. Inspect "
+            "ENGAGEMENT_DATA_AUDIT.txt locally before fitting."
+        )
+    if args.audit_only:
+        print("Wrote the local engagement audit; no estimators were fitted.")
+        return
     df = prepare_data(
         args.input,
         args.policy_reference_probability,
@@ -862,7 +891,7 @@ def main() -> None:
     )
     write_outputs(estimates, args.out)
     write_prior_engagement_curve_outputs(curve_estimates, args.out)
-    write_manifest(df, args.out, args)
+    write_manifest(df, args.out, args, audit)
     dropped = int(df.attrs.get("n_dropped_invalid_prob_rows", 0))
     if dropped:
         print(

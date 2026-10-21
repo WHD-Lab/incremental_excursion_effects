@@ -1,7 +1,7 @@
 # Reviewed aggregate handoff
 
 The comparison writes to the analyst's private output folder outside the
-repository. After reviewing the eight aggregate files for disclosure, copy
+repository. After reviewing the ten aggregate files for disclosure, copy
 only the approved files here under a unique run ID. No analysis has been run
 on private data by the assistant. This folder is a handoff location, not a
 destination for raw data or a command that edits the paper.
@@ -23,7 +23,9 @@ $approvedFiles = @(
   'efficiency_calibration.csv',
   'efficiency_future_score.csv',
   'efficiency_manifest.json',
-  'READ_ME.txt'
+  'READ_ME.txt',
+  'engagement_data_audit.json',
+  'ENGAGEMENT_DATA_AUDIT.txt'
 )
 if ((Get-Content -LiteralPath (Join-Path $analysisOutput 'efficiency_manifest.json') -Raw | ConvertFrom-Json).status -ne 'complete') {
   throw 'The run is not complete.'
@@ -44,7 +46,8 @@ if .venv/bin/python -c 'import json,sys; from pathlib import Path; assert json.l
   for name in efficiency_paper_candidates.csv efficiency_primary_dosage.csv \
     efficiency_estimates.csv efficiency_paired_differences.csv \
     efficiency_calibration.csv efficiency_future_score.csv \
-    efficiency_manifest.json READ_ME.txt; do
+    efficiency_manifest.json READ_ME.txt \
+    engagement_data_audit.json ENGAGEMENT_DATA_AUDIT.txt; do
     cp -n "$analysis_output/$name" "$reviewed_output/$name" || break
   done
 fi

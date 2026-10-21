@@ -660,6 +660,8 @@ def test_cli_synthetic_check_exports_only_aggregate_results(tmp_path, capsys):
         "efficiency_paper_candidates.csv",
         "efficiency_manifest.json",
         "READ_ME.txt",
+        "engagement_data_audit.json",
+        "ENGAGEMENT_DATA_AUDIT.txt",
     }
     manifest = json.loads((output / "efficiency_manifest.json").read_text())
     assert manifest["input_kind"] == "synthetic_fixture"
@@ -667,6 +669,7 @@ def test_cli_synthetic_check_exports_only_aggregate_results(tmp_path, capsys):
     assert manifest["status"] == "complete"
     assert manifest["settings"]["synthetic_check"] is True
     assert manifest["analysis"]["n_dropped_invalid_prob_rows"] == 1
+    assert manifest["analysis"]["engagement_data_audit"]["completeness_status"] == "unverified"
     assert "input" not in manifest
     assert set(manifest["output_sha256"]) == {
         path.name for path in output.iterdir() if path.name != "efficiency_manifest.json"
@@ -769,7 +772,9 @@ def test_cli_probability_errors_stay_in_local_log(tmp_path, monkeypatch, capsys)
     assert args.invalid_prob_action == "error"
 
     assert cli.main(["--input", str(source), "--out", str(output)]) == 1
-    assert {path.name for path in output.iterdir()} == {"comparison_error.log"}
+    assert {path.name for path in output.iterdir()} == {
+        "comparison_error.log", "engagement_data_audit.json", "ENGAGEMENT_DATA_AUDIT.txt",
+    }
     log = (output / "comparison_error.log").read_text(encoding="utf-8")
     assert "prob_sent" in log
     assert "Traceback" in log

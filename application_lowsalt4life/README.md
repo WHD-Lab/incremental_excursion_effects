@@ -6,6 +6,14 @@ be run by an analyst with access to the private merged decision-point dataset
 `engage_distal.csv`. The repository intentionally does not contain real
 LowSalt4Life data.
 
+For the short, verified sequence to reproduce the current tables and run the
+three-method comparison, start with [RUN_ANALYSES.md](RUN_ANALYSES.md).
+The guide uses `~/Downloads/engage_distal.csv` and begins with a local engagement
+data audit. Both analysis runners write `ENGAGEMENT_DATA_AUDIT.txt` and
+`engagement_data_audit.json` before fitting; `--audit-only` writes just these
+checks. Passing them does not establish that the extract contains all source
+opportunities, all participants, or app use between opportunities.
+
 The small CSV in `data/synthetic/engage_distal_synthetic.csv` is artificial and
 exists only as a test fixture and executable documentation of the data contract.
 It spans all reported study phases, both expected message contexts, two
@@ -50,6 +58,7 @@ The core required columns are:
 | Role | Column(s) |
 | --- | --- |
 | Participant identifier | `pid` |
+| Baseline predictors | `age`, `gender` |
 | Treatment arm | `treatment` |
 | Time/order | `days_in_study`, `date_created`, `rand_id` |
 | Treatment sent | `sent_value` |
@@ -214,9 +223,9 @@ For the private analysis, place the input at the path below or change
 A timestamp creates a new result directory; existing results are preserved.
 
 ```powershell
-$analysisPrivate = Join-Path $env:USERPROFILE 'PrivateResearch\LowSalt4Life'
+$analysisPrivate = Join-Path $env:USERPROFILE 'Downloads'
 $analysisRun = 'efficiency_' + (Get-Date -Format 'yyyyMMdd_HHmmss')
-$analysisOutput = Join-Path $analysisPrivate "outputs\$analysisRun"
+$analysisOutput = Join-Path $analysisPrivate "lowsalt4life_outputs\$analysisRun"
 & $analysisPython -m application_lowsalt4life.compare_efficiency `
   --input (Join-Path $analysisPrivate 'engage_distal.csv') `
   --out $analysisOutput --seed 20261020 --outer-folds 5 --inner-folds 3
@@ -235,11 +244,10 @@ git pull --ff-only
 python3 -m venv .venv
 .venv/bin/python -m pip install 'numpy>=2.0' 'pandas>=2.0'
 
-analysis_private="$HOME/PrivateResearch/LowSalt4Life"
 analysis_run="efficiency_$(date +%Y%m%d_%H%M%S)"
-analysis_output="$analysis_private/outputs/$analysis_run"
+analysis_output="$HOME/Downloads/lowsalt4life_outputs/$analysis_run"
 .venv/bin/python -m application_lowsalt4life.compare_efficiency \
-  --input "$analysis_private/engage_distal.csv" \
+  --input "$HOME/Downloads/engage_distal.csv" \
   --out "$analysis_output" --seed 20261020 --outer-folds 5 --inner-folds 3
 ```
 
@@ -276,6 +284,9 @@ Review these outputs locally before sharing:
   fallback diagnostics;
 - `efficiency_future_score.csv`: aggregate F training diagnostics, including
   rank, residual size, response source, and fallback status;
+- `engagement_data_audit.json` and `ENGAGEMENT_DATA_AUDIT.txt`: raw and retained
+  engagement coverage, sent/unsent missingness, follow-up, and source-completeness
+  limitations; these are also available before fitting with `--audit-only`;
 - `efficiency_manifest.json` and `READ_ME.txt`: settings, source hashes,
   target/assumption notes, and limitations.
 
@@ -283,7 +294,7 @@ The runner refuses to overwrite a nonempty output directory. Small-cell
 disclosure review remains the analyst's responsibility. Existing manuscript
 tables remain unchanged until the private analysis has been reviewed.
 
-After approving the aggregate files for sharing, copy only these eight named
+After approving the aggregate files for sharing, copy only these ten named
 files to `application_lowsalt4life/output/efficiency_reviewed/<run-id>/`.
 That directory's [README](output/efficiency_reviewed/README.md) gives exact
 Windows and Mac copy commands. It is ignored by Git by default so results
@@ -618,16 +629,18 @@ repository. Copy only reviewed, approved aggregate artifacts into the
 repository's output directory.
 
 ```bash
-uv run python application_lowsalt4life/analyze_engage_distal.py \
-  --input /absolute/path/to/engage_distal.csv \
-  --out application_lowsalt4life/output \
+analysis_run="historical_$(date +%Y%m%d_%H%M%S)"
+uv run --locked python -m application_lowsalt4life.analyze_engage_distal \
+  --input "$HOME/Downloads/engage_distal.csv" \
+  --out "$HOME/Downloads/lowsalt4life_outputs/$analysis_run" \
   --seed 20260702 \
+  --n-bootstrap 1000 --invalid-prob-action drop \
   --policy-reference-probability 0.8 \
   --policy-smoothing-width 0.05
 ```
 
-The script writes CSV and LaTeX tables into `application_lowsalt4life/output/`.
-Those aggregate files are the intended artifacts to bring back into the paper.
+The script writes CSV and LaTeX tables into the selected private output folder.
+Only locally reviewed aggregate files should be brought back into the paper.
 By default, rows with `prob_sent` not strictly between 0 and 1 are dropped and
 the number dropped is recorded in `lowsalt4life_run_manifest.json`, because a
 log-odds tilt requires local positivity. To stop instead, add
