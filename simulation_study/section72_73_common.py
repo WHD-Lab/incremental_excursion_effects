@@ -89,6 +89,8 @@ def treatment_prob(time_idx: int, states: np.ndarray, cfg: SimConfig) -> np.ndar
     b = states[:, 2]
     if cfg.name in {"section72_baseline", "section74_null_gradient"}:
         return np.full(states.shape[0], 0.5, dtype=float)
+    if cfg.name == "prefix_strong_carryover":
+        return 0.75 + 0.10 * s
     time_scaled = (time_idx - 1) / max(cfg.horizon - 1, 1)
     logits = -0.2 + 0.45 * s - 0.35 * (b >= 2) + 0.25 * time_scaled
     return clip_prob(expit(logits))
@@ -100,6 +102,8 @@ def reward_prob(time_idx: int, states: np.ndarray, actions: np.ndarray, cfg: Sim
     b = states[:, 2]
     if cfg.name == "section74_null_gradient":
         return clip_prob(0.25 + 0.14 * s + 0.08 * l)
+    if cfg.name == "prefix_strong_carryover":
+        return 0.10 + 0.70 * s + 0.05 * l + 0.02 * actions
     if cfg.name == "section72_baseline":
         mu = (
             0.25
@@ -131,6 +135,8 @@ def next_state_prob_scalar(time_idx: int, state: tuple[int, int, int], action: i
     if cfg.name == "section74_null_gradient":
         p = 0.20 + 0.45 * s + 0.18 * y_next
         return float(clip_prob(p))
+    if cfg.name == "prefix_strong_carryover":
+        return float(0.985 + 0.01 * action if s else 0.005 + 0.03 * action)
     if cfg.name == "section72_baseline":
         p = 0.20 + 0.45 * s + 0.18 * y_next - 0.08 * action + 0.06 * (new_b == 0)
         return float(clip_prob(p))

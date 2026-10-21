@@ -86,7 +86,7 @@ Department of Biostatistics, University of Michigan, Ann Arbor, U.S.A.
 \section{Additional LowSalt4Life Application Tables}
 \label{app:lowsalt-application}
  
-This appendix records the phase-pooled estimand and secondary summaries for the LowSalt4Life 2 case study presented in Section \ref{sec:lowsalt-application}. Three phases were defined by the months between updates by the LowSalt4Life2 reinforcement learning algorithm.  See \cite{gonzalez2026practical} for technical details.  During Months 0--2, the randomization probabilities were fixed at $80\%$ to send a notification at decision times and $20\%$ to send no notification.  At the end of month $2$, a Bayesian hierarchical logistic regression model was fit and used as part of a Thompson sampling algorithm to select notification probabilities based on the user and their current context.  Phase 2 lasted Months 3 and 4.  At the end of month 4, the model was refit using all data collected through that date on all participants.  Phase 3 lasted from month 5 to 6 using this updated policy.
+This appendix gives the phase-pooled estimand and secondary case-study summaries for Section~\ref{sec:lowsalt-application}. The analysis uses approximately two-month windows (days $<60$, $60$--$119$, and $\ge120$). These need not coincide exactly with algorithm-update dates. The continued fixed-policy arm retains notification probability $0.8$, while the personalized arm updates its policy \citep{gonzalez2026practical}. During Months 0--2, notifications were randomized with probability $0.8$. At month $2$, the personalized arm began using a Bayesian hierarchical logistic regression model within a Thompson sampling algorithm, with probabilities depending on the participant and current context. Phase 2 comprises Months 3--4. The personalized policy was updated again at month $4$ using pooled participant data, and Phase 3 comprises Months 5--6.
 
 The phase-pooled summaries below give equal weight to each observed eligible decision point, i.e., each detected grocery-store or restaurant opportunity at which notification delivery could be randomized, whether or not a notification was sent. Equivalently, they average participant-specific means with weights proportional to each participant's number of eligible starting points in that phase. For a phase set $\mathcal T_a$, let $\widehat\phi_{it}^g$ denote either the cross-fitted tail pseudo-outcome or the direct-score pseudo-outcome for participant $i$ at eligible decision point $t$, and define
 \[
@@ -107,6 +107,8 @@ with empirical analogue
 \overline\phi_i^g(a)=\frac{X_i^g(a)}{M_i(a)}.
 \]
 Here $\overline\phi_i^g(a)$ is the participant's mean pseudo-outcome over eligible starting points in that phase, defined when $M_i(a)>0$. A participant with no such points has zero weight in the phase summary; a participant with twice as many points receives twice the weight. Its participant-level influence contribution is estimated by $\{\widehat X_i^g(a)-\widehat\Theta_a^g\widehat M_i(a)\}/\mathbb P_n\{\widehat M_i(a)\}$, yielding the Wald intervals in the fixed-arm tables and figure. 
+
+The phase-pooling ratio does not resolve the separate within-trajectory denominator issue. The engagement utility uses the realized number of future observed opportunities, so the removed outcome prefix may depend on observations after the current assignment. The predictable-prefix identity requires a justification for those weights before the tail and direct summaries can be interpreted as estimates of the same causal derivative. The application tables retain the existing numerical results; the new efficiency benchmarks use utilities for which the required decomposition is valid and do not validate this observation process.
 
 Table~\ref{tab:lowsalt-alternative-directions} reports the two selected signed reallocations for long-run app opening. The grocery-versus-restaurant direction is near zero. The prior-engagement direction is negative in months 3--4, illustrating that a signed direction probes reallocation across future states rather than a subgroup contrast. Because net movement can be cancellation-dominated for signed directions, the table reports movement- and KL-standardized ratios alongside the raw derivative.
 
@@ -179,17 +181,18 @@ p_u(a_u\given h_u)\,
 dK_{u+1}(x_{u+1}\given h_u,a_u),
 \]
 where $p_u(\cdot\given h_u)$ is the randomized treatment law and $K_{u+1}$ is the post-treatment transition law. The g-formula counterfactual law that replaces the treatment laws from $t$ through $T$ by the tilted laws has factorization
-\[
+\begin{align*}
 dP_{t,\varepsilon}^g(o)
-=
+&=
 dP_1(x_1)
 \left\{\prod_{u=1}^{t-1}
 p_u(a_u\given h_u)\,
-dK_{u+1}(x_{u+1}\given h_u,a_u)\right\}
+dK_{u+1}(x_{u+1}\given h_u,a_u)\right\}\\
+&\quad{}\times
 \left\{\prod_{u=t}^{T}
 q_{u,\varepsilon}^g(a_u\given h_u)\,
 dK_{u+1}(x_{u+1}\given h_u,a_u)\right\}.
-\]
+\end{align*}
 This factorization follows by the usual longitudinal g-formula: consistency identifies the observed utility with the trial-policy potential utility, sequential randomization supplies the treatment laws, and iterated conditioning over the post-treatment transitions leaves the $K_{u+1}$ laws unchanged.
 The baseline and transition laws are unchanged by the stochastic intervention; only the future treatment laws differ. Therefore the Radon--Nikodym derivative of $P_{t,\varepsilon}^g$ with respect to the observed law is the product of the future treatment-law ratios, with ratio one at ineligible decision times. Consistency then gives
 \[
@@ -383,9 +386,9 @@ Substituting this identity into Theorem \ref{thm:score} and summing over $u=t,\l
 
 Average derivative effects can be interpreted through conditional covariances and ratio-of-covariances summaries of least-squares projections \citep{hines2026average,neugebauer2007nonparametric,chambaz2012estimation}. Proposition~\ref{prop:cov-un} gives the future-path analogue: the derivative is a sum of direction-weighted conditional covariances across future decision times.
 
-\begin{proposition}[Unnormalized covariance representation]
+\begin{proposition}[Covariance representation]
 \label{prop:cov-un}
-For binary treatment, each coordinate-wise derivative can be written as
+Each coordinate derivative has the representation
 \[
 \theta_{t,u}^g
 =
@@ -403,7 +406,7 @@ g_u(H_u)\Cov\!\left\{A_u, m_{t,u}(H_u,A_u) \given H_u\right\}
 \]
 \end{proposition}
 
-Thus $\theta_t^g$ is most naturally an \emph{unnormalized} expected conditional covariance, which is the object directly tied to the incremental score derivation and our primary estimand. Because $\theta_t^g$ is linear in $g$, comparisons across differently shaped directions should also report the scale of the induced policy perturbation: Section~\ref{app:standardization} defines three such scales (a net dosage derivative, total treatment-probability movement, and a local-KL norm), gives the overlap-weighted representation for nonnegative directions, and provides delta-method inference for ratio standardizations. Net-dosage ratios suit one-sided intensification or reduction directions; for signed reallocations, positive and negative changes can cancel, so movement or KL standardization is more interpretable.
+Thus $\theta_t^g$ is most naturally an \emph{unnormalized} expected conditional covariance, which is the object directly tied to the incremental score derivation and our primary estimand. Because $\theta_t^g$ is linear in $g$, comparisons across differently shaped directions should also report the scale of the induced policy perturbation: Section~\ref{app:standardization} defines three such scales (signed treatment-probability movement, total absolute movement, and a local-KL norm), gives the overlap-weighted representation for nonnegative directions, and provides delta-method inference for ratio standardizations. Net-dosage ratios suit one-sided intensification or reduction directions; for signed reallocations, positive and negative changes can cancel, so movement or KL standardization is more interpretable.
 
 \section{Proofs for Section \ref{sec:weighted}}
 \label{app:weighted}
@@ -437,17 +440,16 @@ D_{\mathrm{net},t}(g)
 \E\!\left[p_u(H_u)\{1-p_u(H_u)\}g_u(H_u)\right].
 \]
 This quantity summarizes the signed local change in treatment probabilities induced by the tilt. It is not, in general, the derivative of the expected cumulative treatment count, because earlier treatments can alter later histories and hence later assignment probabilities. It is appropriate for directions that are predominantly treatment intensification. For signed directions, positive and negative probability changes may cancel. We therefore also define
-\[
+\begin{align*}
 D_{+,t}(g)
-=
+&=
 \sum_{u=t}^{T}
-\E\!\left[p_u(H_u)\{1-p_u(H_u)\}g_u^+(H_u)\right],
-\quad
+\E\!\left[p_u(H_u)\{1-p_u(H_u)\}g_u^+(H_u)\right],\\
 D_{-,t}(g)
-=
+&=
 \sum_{u=t}^{T}
 \E\!\left[p_u(H_u)\{1-p_u(H_u)\}g_u^-(H_u)\right],
-\]
+\end{align*}
 where $g_u^+=\max(g_u,0)$ and $g_u^-=\max(-g_u,0)$. The total movement denominator is
 \[
 D_{\mathrm{move},t}(g)=D_{+,t}(g)+D_{-,t}(g)
@@ -693,11 +695,10 @@ g_u(H_u)\{A_u-p_u(H_u)\}\{U_t-m_{t,u}^{\mathrm{work}}(H_u,A_u)\}
 \right] \\
 &\quad =
 g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
-\Big[
-\{m_{t,u}^{0}(H_u,1)-m_{t,u}^{\mathrm{work}}(H_u,1)\}
--
-\{m_{t,u}^{0}(H_u,0)-m_{t,u}^{\mathrm{work}}(H_u,0)\}
-\Big],
+\{m_{t,u}^{0}(H_u,1)-m_{t,u}^{\mathrm{work}}(H_u,1)\}\\
+&\qquad -
+g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+\{m_{t,u}^{0}(H_u,0)-m_{t,u}^{\mathrm{work}}(H_u,0)\},
 \end{align*}
 where $m_{t,u}^{0}(H_u,a)=\E(U_t\given H_u,A_u=a)$. Adding the augmentation term in \eqref{eq:aug-score-full-main} leaves
 \[
@@ -1111,7 +1112,7 @@ The empirical variance of the fitted pseudo-outcomes is consistent for the varia
 
 The main text focuses on the recursive tail pseudo-outcome. For completeness, the nonrecursive full-regression augmentation is as follows.
 
-\begin{proposition}[Full-regression augmented estimating equation]
+\begin{proposition}[Full-regression augmentation]
 \label{prop:full-augmented}
 For each $u\ge t$, let $m_{t,u}(H_u,A_u)$ be any measurable working regression for
 \[
@@ -1306,10 +1307,12 @@ Write $\phi(O;\beta)=\phi_t^{g,\mathrm{tail}}\{O;Q_t(\beta)\}$.  A Taylor expans
 For every fixed $\beta$ near $\beta^\ast$, Theorem~\ref{thm:augmented} gives $P\phi(\beta)=\theta_t^g$.  Differentiation under the expectation, justified by the derivative envelope, therefore yields $P\dot\phi(\beta^\ast)=0$.  Hence $\mathbb P_n\dot\phi(\beta^\ast)=O_p(n^{-1/2})$.  Since $\widehat\beta-\beta^\ast=O_p(n^{-1/2})$, both the linear nuisance term and the quadratic remainder are $O_p(n^{-1})$.  This proves the stated expansion.  The same Taylor argument gives empirical $L_2$ convergence of the fitted pseudo-outcomes to $\phi(O;\beta^\ast)$; the variance conclusion follows from the law of large numbers.
 \end{proof}
 
+\input{efficiency_appendix}
+
 \section{Assignment Mechanisms and Efficiency}
 \label{app:efficiency-details}
 
-This section contains all efficiency results beyond the main-text theorem.  We first prove the known-versus-unknown assignment comparison, then give the longitudinal sensitivity decomposition, restricted-mechanism and normalized-target extensions, and the efficient control-variate refinement.  Throughout, $t$, $T$, the utility, and the direction are fixed.  Write
+This section complements the practical tail-gap analysis in Supplement~\ref{app:tail-efficiency}. We give the known-versus-unknown assignment comparison, its longitudinal sensitivity decomposition, restricted-mechanism and normalized-target extensions, and the general efficient control-variate refinement.  Throughout, $t$, $T$, the utility, and the direction are fixed.  Write
 \[
 e_k=A_k-p_k(H_k),
 \qquad
@@ -1319,7 +1322,100 @@ e_k=A_k-p_k(H_k),
 \]
 On histories with $p_k\in\{0,1\}$, set conditional treatment contrasts and the coefficients below to zero.  Since $e_k=0$ there, this fixes only an arbitrary version on a null treatment arm.
 
-\subsection{Comparison models and proof of the main theorem}
+\subsection{Comparison models and efficiency bounds}
+
+Fix $T$, a starting time $t$, and a prespecified direction $g^t$. Let $\mathcal M_K$ be the nonparametric longitudinal model in which the treatment probabilities are fixed at the known design values $p=(p_1,\ldots,p_T)$, while the baseline and post-treatment transition laws are unrestricted. Define $R_t :=
+U_tG_t^g$ and $\theta_t^g(P)=\E_P(R_t)$.
+For $k=1,\ldots,T$, let $\nu_{t,k}(H_k,A_k)=\E(R_t\given H_k,A_k)$ and define
+\[
+\Delta\nu_{t,k}(H_k)
+=
+\begin{cases}
+\nu_{t,k}(H_k,1)-\nu_{t,k}(H_k,0),&0<p_k(H_k)<1,\\
+0,&p_k(H_k)\in\{0,1\}.
+\end{cases}
+\]
+To quantify the value of knowing the randomization law, embed $\mathcal M_K$ in the larger model $\mathcal M_U$ that also leaves the treatment probabilities unrestricted on randomized histories, while preserving structural assignments with $p_k\in\{0,1\}$. In $\mathcal M_U$, $\theta_t^g(P)$ denotes the same incremental derivative, anchored to the treatment probabilities of $P$. Define
+\[
+e_k=A_k-p_k(H_k),\qquad
+\sigma_k^2(H_k)=p_k(H_k)\{1-p_k(H_k)\},\qquad \text{and }
+\overline m_{t,u}(H_u)=\E(U_t\given H_u).
+\]
+
+\begin{theorem}[Efficient influence functions and the value of known randomization]
+\label{thm:efficiency}
+Suppose the directions are bounded, $R_t\in L_2(P)$, and the displayed gradients are square-integrable. In the unrestricted-assignment model $\mathcal M_U$, the efficient influence function for $\theta_t^g$ is
+\[
+D_t^U(O)
+=
+\sum_{u=t}^{T}g_u(H_u)e_u\{U_t-\overline m_{t,u}(H_u)\}
+-\theta_t^g.
+\]
+For $k=1,\ldots,T$, including $k<t$, define
+\[
+b_{t,k}^N(H_k)
+=
+\begin{cases}
+\E(D_t^U\given H_k,A_k=1)-\E(D_t^U\given H_k,A_k=0),&0<p_k(H_k)<1,\\
+0,&p_k(H_k)\in\{0,1\}.
+\end{cases}
+\]
+In the known-design model $\mathcal M_K$, the efficient influence function is
+\begin{align}
+D_t^*(O)
+&=
+D_t^U(O)-\sum_{k=1}^{T}b_{t,k}^N(H_k)e_k
+\nonumber\\
+&=
+R_t-\theta_t^g
+-\sum_{k=1}^{T}\Delta\nu_{t,k}(H_k)e_k.
+\label{eq:eif-main}
+\end{align}
+Therefore,
+\begin{equation}
+\mathcal V_U(\theta_t^g)-\mathcal V_K(\theta_t^g)
+=
+\sum_{k=1}^{T}\E\!\left[\sigma_k^2(H_k)\{b_{t,k}^N(H_k)\}^2\right],
+\label{eq:known-randomization-gap}
+\end{equation}
+where $\mathcal V_K(\theta_t^g)=\Var\{D_t^*(O)\}$ and $\mathcal V_U(\theta_t^g)=\Var\{D_t^U(O)\}$. The limiting variance of every regular, $\sqrt n$-scaled estimator in either model is at least the corresponding bound.
+\end{theorem}
+
+For one decision, the gap depends only on the conditional treatment effect and the assignment probability.
+
+\begin{corollary}[Single-decision case]
+\label{cor:single-decision}
+Under the conditions of Theorem~\ref{thm:efficiency}, suppose $T=1$,
+so that $t=1$. Let
+$m_{1,1}(H_1,a)=\E(U_1\given H_1,A_1=a)$ and define
+$\delta_{1,1}(H_1)=m_{1,1}(H_1,1)-m_{1,1}(H_1,0)$ on randomized histories,
+with $\delta_{1,1}=0$ on histories where $p_1\in\{0,1\}$.
+Then the target and efficient influence functions satisfy
+\begin{align*}
+\theta_1^g
+&=\E(g_1\sigma_1^2\delta_{1,1}),\\
+D_1^*(O)
+&=g_1e_1\{U_1-m_{1,1}(H_1,A_1)\}
+  +g_1\sigma_1^2\delta_{1,1}-\theta_1^g,\\
+D_1^U(O)
+&=D_1^*(O)+g_1(1-2p_1)\delta_{1,1}e_1.
+\end{align*}
+Consequently,
+\[
+\mathcal V_U(\theta_1^g)-\mathcal V_K(\theta_1^g)
+=
+\E\!\left[
+\sigma_1^2g_1^2(1-2p_1)^2\delta_{1,1}^2
+\right].
+\]
+The gap vanishes if and only if
+$g_1(1-2p_1)\delta_{1,1}=0$ almost surely on randomized histories.
+In particular, balanced randomization implies no improved precision when the randomization probabilities are known.
+\end{corollary}
+
+For multiple decisions, the past-score and future-score terms in Proposition~\ref{prop:assignment-sensitivity} can remain under balance, so the two efficiency bounds need not agree.
+
+\subsection{Proof of the assignment-mechanism comparison}
 
 Let $\mathcal M_K$ be the main-text model with known treatment probabilities, and let $\mathcal M_U$ also leave the treatment probabilities unrestricted on randomized histories while preserving structural deterministic assignments.  In $\mathcal M_U$, the treatment-mechanism tangent space at time $k$ is
 \[
@@ -1342,6 +1438,24 @@ For any mean-zero $F\in L_2(P)$, its projection onto $\mathcal T_{A,k}$ is
 \label{eq:binary-treatment-projection}
 \end{equation}
 on randomized histories.
+
+\begin{proof}[Proof of main-text Theorem~\ref{thm:known-design}]
+With the assignment law fixed, $R_t$ is a fixed square-integrable function of the trajectory. The gradient of $\E(R_t)$ in the known-design model is therefore the projection of $R_t-\theta_t^g$ onto $\mathcal T_K$. Equations~\eqref{eq:eff-tangent-decomposition} and~\eqref{eq:binary-treatment-projection} give $b_{t,k}^*=\Delta_kR_t$ and \eqref{eq:eif-known-main}. For any predictable control $b$ satisfying the stated weighted square-integrability condition,
+\[
+\psi_t(b)-\theta_t^g
+=D_t^*+\sum_{k=1}^T\{b_{t,k}^*-b_k\}e_k.
+\]
+Each summand on the right is orthogonal to $D_t^*$ and to the other treatment-score summands. Its variance is $\E[\sigma_k^2(b_{t,k}^*-b_k)^2]$, proving \eqref{eq:control-identity}. Conditional centering gives $\E\{\psi_t(b)\}=\theta_t^g$. The canonical-gradient variance is the regular asymptotic lower bound.
+\end{proof}
+
+\begin{proof}[Proof of main-text Proposition~\ref{prop:control-decomposition}]
+Split $R_t=U_t\sum_u\widetilde g_{t,u}e_u$ into terms before, at, and after $k$. Their treatment contrasts at $k$ are respectively $C_{t,k}$,
+\[
+\widetilde g_{t,k}\{(1-p_k)m_{t,k}(H_k,1)+p_km_{t,k}(H_k,0)\}
+=\widetilde g_{t,k}\overline m_{t,k}+L_{t,k},
+\]
+and $F_{t,k}$. This proves the control decomposition. The unrestricted gradient in Theorem~\ref{thm:efficiency} uses $b_k^U=\widetilde g_{t,k}\overline m_{t,k}$. Applying \eqref{eq:control-identity} to this control gives \eqref{eq:known-design-value}. The stated moment condition ensures square-integrability of the displayed treatment-score components.
+\end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:efficiency}]
 For $u\ge t$, the coordinate parameter is
@@ -1459,7 +1573,7 @@ Both influence functions are mean zero, so $\mathcal V_U(\theta_t^g)=\E\{(D_t^U)
 where the last step uses $H_k$-measurability of $b_{t,k}^N$ and $\E(e_k^2\given H_k)=\sigma_k^2(H_k)$.  Rearrangement is \eqref{eq:known-randomization-gap}.  The convolution theorem gives the stated lower bound \citep[Theorem~25.20]{vanderVaart1998}.
 \end{proof}
 
-For completeness, the equivalent longitudinal telescoping form moved from the main text is obtained by defining
+An equivalent longitudinal telescoping form is obtained by defining
 \[
 \mu_{t,1}(H_1)=\E(R_t\given H_1),
 \qquad
@@ -1493,7 +1607,7 @@ G_{t,k-1}^g=\sum_{u=t}^{k-1}g_u(H_u)e_u,
 \]
 where the last sum is zero when $k\le t$.
 
-\begin{proposition}[Past-score, local, and future-composition terms]
+\begin{proposition}[Past-score, local, and future-score terms]
 \label{prop:assignment-sensitivity}
 On randomized histories,
 \begin{align}
@@ -1512,7 +1626,7 @@ e_k\sum_{u>k}\rho_{t,u}(H_u)
 \right].
 \nonumber
 \end{align}
-For $k<t$, only the future-composition term can remain.  Even if every randomized decision is balanced, the prefix and future-composition terms need not vanish; balance is therefore not generally ancillary longitudinally.
+For $k<t$, only the future-score term can remain.  Even if every randomized decision is balanced, the past-score and future-score terms need not vanish; balance is therefore not generally ancillary longitudinally.
 \end{proposition}
 
 \begin{proof}
@@ -1530,13 +1644,13 @@ For $t=T=1$, Proposition~\ref{prop:or} gives
 $\theta_1^g=\E\{g_1\sigma_1^2\delta_{1,1}\}$, and Theorem~\ref{thm:efficiency} gives
 \[
 D_1^U
-=g_1e_1\{U_1-m_{1,1}(H_1)\}-\theta_1^g.
+=g_1e_1\{U_1-\overline m_{1,1}(H_1)\}-\theta_1^g.
 \]
-The prefix sum and future-composition term in Proposition~\ref{prop:assignment-sensitivity} are absent, so
+The past-score sum and future-score term in Proposition~\ref{prop:assignment-sensitivity} are absent, so
 $b_{1,1}^N=g_1(1-2p_1)\delta_{1,1}$ on randomized histories.
 The identities
 \[
-m_{1,1}(H_1,A_1)-m_{1,1}(H_1)=e_1\delta_{1,1},
+m_{1,1}(H_1,A_1)-\overline m_{1,1}(H_1)=e_1\delta_{1,1},
 \qquad
 e_1^2=\sigma_1^2+(1-2p_1)e_1
 \]
@@ -1750,16 +1864,20 @@ where $\ell_i$ is the fold containing individual $i$.
 
 \begin{proposition}[Cross-fitted centered-score control variates]
 \label{prop:cv-refinement}
-Suppose the trajectories are i.i.d., $R_t\in L_2(P)$, and
+Suppose the trajectories are i.i.d., the horizon and direction are fixed, and $R_t\in L_2(P)$. Use a fixed number of data-independent participant folds whose proportions converge to limits in $(0,1)$. In each fold, fit the predictable controls using only the other participants, with square-integrable centered-score terms conditional on training. Suppose deterministic predictable limits $b_{t,k}^\circ$ satisfy
+\[
+\sum_{k=1}^T\E\!\left[\sigma_k^2(H_k)\{b_{t,k}^\circ(H_k)\}^2\right]<\infty,
+\]
+and, for every fold $\ell$,
 \[
 \left\|
 \sum_{k=1}^{T}
 \{\widehat b_{t,k}^{(-\ell)}-b_{t,k}^\circ\}(H_k)
 \{A_k-p_k(H_k)\}
 \right\|_{P,2}
-=o_p(1)
+=o_p(1).
 \]
-for deterministic square-integrable limits $b_{t,k}^\circ$. Then
+Then
 \[
 \widehat\psi_{t,\mathrm{cv}}^g-\theta_t^g
 =
@@ -1771,13 +1889,19 @@ b_{t,k}^\circ(H_{ik})\{A_{ik}-p_k(H_{ik})\}
 \right]
 +o_p(n^{-1/2}).
 \]
-The empirical variance of the cross-fitted summands is consistent. If $b_{t,k}^\circ=\Delta\nu_{t,k}$ for all $k$, the estimator attains the bound in Theorem~\ref{thm:efficiency}.
+The empirical variance of the cross-fitted summands is consistent. If $b_{t,k}^\circ=\Delta\nu_{t,k}$ on randomized histories for all $k$, the estimator attains the known-design bound in Theorem~\ref{thm:efficiency}.
 \end{proposition}
 
 \begin{proof}
 Conditional on each training sample, the fitted coefficients are fixed and every validation-fold term
-$\widehat b_{t,k}^{(-\ell)}(H_k)\{A_k-p_k(H_k)\}$ has mean zero.  Conditional Chebyshev's inequality and the displayed $L_2(P)$ convergence yield the expansion; the same argument for second moments gives variance consistency.
+$\widehat b_{t,k}^{(-\ell)}(H_k)\{A_k-p_k(H_k)\}$ has mean zero. Orthogonality of the treatment-score spaces identifies the squared norm in the assumption with
+\[
+\sum_{k=1}^T\E\!\left[\sigma_k^2(H_k)\{\widehat b_{t,k}^{(-\ell)}(H_k)-b_{t,k}^\circ(H_k)\}^2\given\text{training}\right].
+\]
+Conditional Chebyshev's inequality makes each fold's averaged difference $o_p(n^{-1/2})$; summing over the fixed number of folds yields the expansion. Conditional Markov's inequality gives empirical mean-square convergence of the fitted contributions to their limiting counterparts. Cauchy--Schwarz and the law of large numbers then give variance consistency.
 \end{proof}
+
+Only the products $b_{t,k}^\circ e_k$ must be square-integrable; the coefficients themselves need not be square-integrable without the factor $\sigma_k^2$. Thus the result does not impose strict overlap. No nuisance product-rate condition is needed because known randomization centers each fitted control exactly on validation participants. The comparison with $\mathcal M_U$ does not extend this conclusion to estimated assignment probabilities.
 
 The refinement may also be applied to the recursive tail pseudo-outcome by fitting centered-score controls to its remaining predictable variation.  This preserves design-based validity, but a noisy second-stage fit need not improve finite-sample precision when the tail regressions already remove most predictable variation.
 
@@ -2029,7 +2153,7 @@ over observed eligible decision points. Useful summaries include the mean, media
 \section{Motivating Example: Design and Additional Results}
 \label{app:sim-motivation}
 
-This section records the full design and additional finite-tilt checks for the motivating personalized-policy example of the main text. The primary display is main-text Figure~\ref{fig:sim-motivation} and Table~\ref{tab:sim-motivation}.
+This section gives the design and finite-tilt checks for the motivating example in the main text. The primary display is main-text Figure~\ref{fig:sim-motivation} and Table~\ref{tab:sim-motivation}.
 
 This experiment contrasts an immediate proximal excursion effect with the proposed derivative of a long-run utility. It is a conceptual illustration rather than an estimator comparison.
 
@@ -2076,7 +2200,7 @@ For comparison only, we also generate trajectories under a $0.5$ micro-randomize
 
 Table~\ref{tab:sim-motivation} shows the intended distinction. The state~0 proximal contrast recovers the homogeneous immediate benefit, while the state~1 proximal contrast is small because the type-specific effects largely cancel. In contrast, the long-run derivative $\theta_t^g$ under $g_u(H_u)=X$ is positive: it evaluates a coordinated tilt of every remaining treatment decision and includes both direct outcome changes and treatment-induced state carryover. Figure~\ref{fig:sim-motivation} also shows that changing the starting time changes the length and composition of the path being perturbed. The common ($g_u\equiv 1$) and personalized ($g_u=X$) curves therefore need not coincide even though both are local to the same behavior policy.
 
-Table~\ref{tab:finite-tilt-check} records one finite-tilt check from Section~\ref{app:utilities-tilts}. For the signed type-personalized direction, the net dosage derivative is zero even though the total treatment-probability movement is substantial. The raw derivative and the finite $\varepsilon=0.25$ value change both point in the same positive direction, while the zero net denominator illustrates why signed reallocations should be reported with the raw derivative and movement or KL scales rather than a net-dosage ratio.
+Table~\ref{tab:finite-tilt-check} records one finite-tilt check from Section~\ref{app:utilities-tilts}. For the signed type-personalized direction, the signed treatment-probability movement is zero even though the total treatment-probability movement is substantial. The raw derivative and the finite $\varepsilon=0.25$ value change both point in the same positive direction, while the zero net denominator illustrates why signed reallocations should be reported with the raw derivative and movement or KL scales rather than a net-dosage ratio.
 
 \begin{table}[t]
 \centering
@@ -2168,7 +2292,7 @@ For each target direction, we report truth, bias, Monte Carlo standard deviation
 
 \begin{table}[t]
 \centering
-\caption{Direction-scale quantities for the signed-direction simulation. Here $D_{\mathrm{net}}$ is the net dosage derivative, $D_+$ and $D_-$ are the positive and negative dosage components, $D_{\mathrm{move}}=D_++D_-$ is total treatment-probability movement, and $\|g\|_M$ is the local-KL norm.}
+\caption{Direction-scale quantities for the signed-direction simulation. Here $D_{\mathrm{net}}$ is the signed treatment-probability movement, $D_+$ and $D_-$ are the positive and negative dosage components, $D_{\mathrm{move}}=D_++D_-$ is total treatment-probability movement, and $\|g\|_M$ is the local-KL norm.}
 \label{tab:sim-moderation-standardization}
 \resizebox{\columnwidth}{!}{\input{simulation_study/output/section73_final/section73_standardization.tex}}
 \end{table}

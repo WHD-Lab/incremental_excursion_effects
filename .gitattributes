@@ -1,3 +1,10 @@
-# Auto detect text files and perform LF normalization
+# Auto detect text files and perform LF normalization.
 * text=auto
+
+# Frozen study manifests hash exact bytes. Preserve their data and source
+# line endings across Windows/macOS; generated SVG whitespace is intentional.
+simulation_study/output/*_2026102*/** -text -whitespace
+simulation_study/*.py text eol=lf
+simulation_study/section72_73_common.py -text whitespace=cr-at-eol
+tests/test_efficiency_ladder_*.py text eol=lf
 *.pdf binary

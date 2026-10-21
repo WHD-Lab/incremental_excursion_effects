@@ -1,5 +1,328 @@
 # Current Status
 
+## Application F comparison implemented and fixture-validated: 2026-10-21
+
+The user's latest request authorized implementing the local LowSalt4Life
+full-utility / past-score / post-start F comparison and pushing all accumulated
+work for a laptop handoff. No private data, new simulations, or paper edits
+were authorized or performed in this step. Prior manuscript edits are included
+in the requested GitHub transfer, unchanged during this implementation.
+
+`compare_efficiency` now adds `past_score_post_f` and
+`past_score_post_f_restricted` in the full-utility family. Inner participant
+holdouts supply Q contrasts for the future-score response; final Q fits are
+shared. Predictable features, raw centered controls, post-start scope, and
+participant ratio inference are preserved. Legacy tail stays diagnostic.
+
+Validation: 58 application comparison/policy tests passed, using deterministic
+arrays and fixed synthetic fixture copies only. The CLI fixture check completed
+under `output/efficiency_f_synthetic_check_20261021/` (ignored, not scientific
+results). Its two fixed-arm participants require explicit zero calibration/F
+fallbacks; learned F is exercised by the deterministic tests. Independent code
+review found no material blocker. No private records were read or exported.
+
+The application README gives exact Windows/macOS setup/run commands. The new
+`efficiency_paper_candidates.csv` contains the three primary methods by phase;
+supporting CSVs include F diagnostics, restricted F, calibration, and paired
+differences. A complete manifest is written last with source/output hashes.
+Private output stays outside the repository until the analyst approves the
+eight aggregate files and copies them to the ignored
+`application_lowsalt4life/output/efficiency_reviewed/<run-id>/` handoff folder.
+
+Next: analyst's local run and aggregate review, then the paper's application
+update. Pre-start pooled-ratio refinement, SBP baseline-adjustment audit, and
+policy-curvature issues remain separate. Older entries below are historical.
+
+## Core results incorporated into the manuscript: 2026-10-21
+
+The latest request authorized integration of the completed six-cell results.
+The main paper now presents the tail / past-score / future-score story in
+Section 7.2, with corresponding abstract, Section 5, and discussion updates.
+`efficiency_benchmarks.tex` leads with the matched six-cell experiment,
+oracle-versus-fitted distinctions, paired uncertainty, coverage, and secondary
+pre-start F, F-only restriction, and clipped-calibration comparisons. Earlier
+experiments remain supporting evidence; they do not establish noisy-state F
+robustness. These results are illustrative, not an engagement-calibrated model.
+
+No simulations ran and no private data were accessed in this editing step.
+The saved results and application estimates remain unchanged. The case-study
+future-count issue is explicitly retained: C and F cannot repair an invalid
+tail decomposition. The next practical comparison should use full-utility
+augmentation, unit C, and then post-start F on common fits/folds. Application F
+still needs implementation and synthetic-fixture validation; pre-start controls
+for the pooled phase ratio require a separate derivation. No coverage guarantee
+can be established from the one observed trial.
+
+Older scope entries below are historical and are superseded by this entry.
+
+Validation: independent checks matched the new tables and prose to the saved
+CSV/oracle outputs; all nine completed-run output hashes still match the
+manifest. Native MiKTeX builds main/supplement to 38/78 pages. New result pages
+and tables were rendered and visually checked; no overfull boxes or undefined
+references/citations remain. The supplement retains its pre-existing float-page
+and rerun warnings. The built-in compiler still fails on the existing external
+caption macro handling, so the installed toolchain supplied the verified PDFs.
+
+## Six core comparisons completed; terminology updated: 2026-10-21
+
+The user authorized the six-cell run, followed by a terminology-only paper
+update. All 6,000 planned replicates are complete (1,000 per cell), with zero
+estimator failures. No private data were accessed. No new numerical results
+were inserted into the paper. Further simulations or substantive manuscript
+integration are not part of this completed step.
+
+Final results: `simulation_study/output/efficiency_ladder_core_20261021_recovered/`.
+The original run stopped on a Windows manifest-replacement error after 4,938
+checkpointed successes. The new recovery module validated source hashes,
+settings, seeds, job order, and all methods; preserved the original folder;
+copied the completed checkpoint byte-for-byte; and ran only the remaining
+1,062 jobs. Its 18 deterministic recovery tests passed. Final hashes, all
+48,000 method rows, and summary calculations passed independent checks.
+
+The narrative and full paired intervals are at the top of
+`simulation_study/README.md`. Main findings (n=100 / n=300):
+
+- Small gap: C changes variance by -2.4% / +1.0% reduction, neither clear.
+- Moderate F=0: C reduces variance 18.1% / 15.7%; F adds essentially zero.
+- Nonzero F: C reduces variance 40.1% / 47.6%; all-time F adds 8.7% / 13.1%.
+  Pre-start F supplies much of that extra gain. Restricting only F loses some
+  precision; clipped calibration worsens variance relative to unit C here.
+- MSE agrees, but inference is not uniformly nominal. In the F setting,
+  tail coverage is 92.9% / 92.4%; full F coverage is 93.6% / 95.3%.
+  Large contributions and the n=100 fitting cost remain visible in diagnostics.
+
+Terminology is now C = past-score term/correction, F = future-score term,
+and L = local term across the five manuscript sources. Actual utility-prefix
+language, Upre, assumptions, labels, references, and historical paths remain.
+C-corrected phi superscripts were renamed from pre to C. Main and supplement
+compile with installed MiKTeX to 38/73 pages; affected tables/proposition pages
+were visually checked. No overfull boxes or undefined references remain in
+the final native logs; prior supplement float/rerun warnings remain. The built-in
+compiler has font/cross-document limitations on this project, so native MiKTeX
+was used without altering fonts or preambles. The current editor stays open.
+
+## Six-comparison runner prepared: 2026-10-21
+
+Current scope is **plan and code preparation only: no simulation execution or
+manuscript edits**. This instruction supersedes the broader editing/execution
+scope in historical entries below. The open `efficiency_benchmarks.tex` remains
+untouched. No private data were accessed.
+
+- `simulation_study/README.md` now specifies six cells: three mechanism regimes
+  at n=100 and n=300. The former 13-cell proposal is superseded; historical
+  completed studies and exact design calculations remain supporting evidence.
+- `benchmark_efficiency_ladder.py` previews the plan by default. Its future
+  execution requires `--run` and a new or empty output directory. All methods
+  share participants, outer folds, and ordinary Q fits. Secondary comparisons
+  isolate post-start versus all-time F, restrict only the F regression, and use
+  nested calibrated prefix. Generic ridge and noisy-state F cells are deferred.
+- The estimation core now supports derivative-only refitting and separate
+  pre-/post-start F controls. The reporting module preserves paired replicates,
+  approximate pointwise Monte Carlo intervals, timing/rank/tail diagnostics,
+  and explicit failed/incomplete-run status. No new fitted result exists.
+- The LowSalt4Life README provides a local analyst protocol: target/timing
+  checks, common participant folds, paired estimates and uncertainty, stability
+  checks, and approved aggregate release. The existing plain/unit/calibrated
+  comparison is implemented; application F and all-time ratio refinements are
+  still specifications. The future-count tail issue remains open.
+
+Validation: 57 fixed-array, exact-calculation, and mocked/planning/reporting
+tests passed across the three efficiency-ladder test modules. The CLI
+`--dry-run` displayed six cells without executing the study. Hashes for all
+45 protected manuscript/PDF/bibliography and historical-result files are
+unchanged. No Monte Carlo run or application/private-data run was performed.
+
+## Second Section 5 presentation integrated: 2026-10-21
+
+Latest manuscript-only pass: integrated the author's `section5_revision_2.tex`
+and reviewed its PDF preview. `section5_revision.tex` now retains the new
+past/present/future explanation, four-column estimator/literature table,
+Bellman interpretation, and mobile-health implications. The theorem explicitly
+defines `b*` as the conditional treatment contrast of the utility-weighted score.
+
+Accuracy changes during integration:
+
+- Kept the prior moment, predictable-prefix, independent-training, and
+  oracle-versus-fitted qualifications. The general EIF correspondence to
+  Kallus remains explicit near its first statement.
+- Verified the working-regression TD identity and added the exact working
+  derivative-telescoping identity in `efficiency_appendix.tex`. Design averages
+  and contrasts must come from the same working functions; arbitrary TD
+  bootstrapping is not covered. A second pass is not guaranteed to be less noisy.
+- Added explicit conditions and limits for the persistent-state approximation;
+  terminal measurement noise cannot be dropped without justification.
+  Distinguished excess variance / bound from removable variance / tail variance.
+- Scoped small binary gains to the studied mechanisms. Removed the proposed
+  guarantee that independent-fold products eliminate gap-estimation bias.
+- Section 7.2 now reports the saved exact baseline ratio 1.0024, corresponding
+  to about 0.24% available reduction; the older empirical Monte Carlo ratio near
+  1.02 is not the exact efficiency gap. Existing numerical tables are unchanged.
+
+Main and supplement compile to 38 and 69 pages. Section 5 spans pages 16--23.
+No undefined citations/references or overfull boxes remain; the supplement's
+existing float-only and persistent rerun warnings remain. Updated pages were
+visually checked and the final algebra independently reviewed. No simulations,
+analysis-code changes, or private-data access occurred. The 13-cell fitted
+study and application F extension remain pending as described below.
+
+## Section 5 and redesigned experiments: 2026-10-20
+
+This is the latest update. The user authorized manuscript edits based on the
+author-supplied Section 5 revision and reopened simulation work, specifically
+requesting preparation and redesign first. Earlier instructions closing
+simulations and manuscript edits below are historical. No new Monte Carlo
+study or private-data analysis ran in this step.
+
+- `main.tex` now inputs `section5_revision.tex`: general known-design control
+  identity, value of randomization with the Hahn connection, and the progression
+  from tail through prefix to F. Abstract, contribution statement, existing
+  simulation interpretation, and discussion were aligned. General gradient
+  connections to prior policy-gradient work remain explicit; efficiency claims
+  distinguish oracle/consistent limits from working-model validity.
+- The supplement includes proofs of the new main-text statements. Existing
+  benchmark prose now separates the small-gap and prefix-sufficient cases and
+  explicitly notes that those F=0 results do not test learning nonzero F.
+  Existing numerical results and case-study tables were not replaced.
+- The revised simulation specification is at the top of
+  `simulation_study/README.md`: three primary regimes, six primary fitted cells,
+  four targeted robustness cells, and three diagnostic cells (13 total rather
+  than the supplied 54-cell proposal). New Monte Carlo runs remain pending.
+- `efficiency_ladder_design.py` computes exact finite-horizon oracle quantities.
+  Its saved design audit is `output/efficiency_ladder_design_20261020/`.
+  Primary oracle tail/prefix/full variance ratios are 1.0112/1/1,
+  1.2800/1/1, and 2.1087/1.1463/1. Scalar oracle calibration still leaves a
+  1.1418 ratio in the F regime. These are design calculations, not fitted results.
+- `efficiency_ladder_estimation.py` prepares both backward fitting passes and
+  the five shared-fold scores. The new design/core modules pass 33 deterministic
+  tests and an independent mathematical review. No experiment driver was run.
+- `application_lowsalt4life/README.md` now specifies the five-rung full-utility
+  comparison, post-start F learning, and the separate ratio/pre-start refinement
+  needed for full phase-pooled efficiency. This is a design, not an implemented
+  F application runner. Existing comparison/policy code and private commands
+  were not changed. The privacy constraint remains in force.
+
+The main manuscript and supplement compile to 36 and 68 pages respectively;
+Section 5 and the added proof pages were checked visually. No undefined
+references/citations or overfull boxes remain. The supplement retains a
+cross-reference rerun warning and its existing float-only page warning.
+
+## Policy runner prepared: 2026-10-20
+
+The separate local command is
+`python -m application_lowsalt4life.analyze_policy`. Estimation and optimization
+are in `policy_estimation.py` and `policy_optimization.py`; the application
+README supplies the synthetic and private PowerShell commands.
+
+- Defines one operational start: the first eligible decision on/after day 60.
+  The policy remains unchanged before activation. The objective is future
+  average recorded engagement from activation, with zero contributions for
+  participants without activation. The denominator includes all fixed-arm
+  participants represented in the input; a broader enrollment population needs
+  a roster.
+- Reports plain, unit-prefix, calibrated-prefix, and direct gradients with
+  common participant folds and their joint covariance. Full-utility regression
+  preserves the scientific target. Unit-prefix is the default primary method;
+  the others are sensitivity diagnostics, not candidates for post hoc selection.
+- Uses three directions (dosage, context, prior engagement), a simultaneous
+  asymptotic first-order lower bound, and an empirical local KL budget.
+  Global probability bounds cover all six feature patterns. Insufficient
+  information, rank failure, or no positive bound yields abstention.
+- This is not a finite policy-value certificate, population-KL guarantee,
+  or deployed policy. The supplement's curvature issue remains open.
+- The existing two-person synthetic fixture completed with zero update and
+  explicit abstention; its public gradient SEs/covariances are suppressed.
+  All 57 targeted application tests passed (26 policy, 25 comparison, 6
+  existing application). Tests use fixed inputs and artificial trajectories;
+  no new simulations ran.
+- Only aggregate output schemas are written. Private runs require input and
+  output outside the repository, executed by the analyst in a separate local
+  terminal. No private records were accessed. Neither manuscript sources/PDFs
+  nor the existing comparison implementation were changed in this step.
+
+Both private analyses and review of user-approved aggregates remain pending.
+
+## Application comparison prepared: 2026-10-20
+
+The new local runner is
+`python -m application_lowsalt4life.compare_efficiency`. Its estimation core is
+`application_lowsalt4life/efficiency_comparison.py`; PowerShell commands and
+interpretation notes are in the application README.
+
+- Reports full-utility plain, unit-prefix, and calibrated-prefix estimates
+  plus a direct benchmark for the existing future-average engagement target.
+  Original-tail versions are retained as assumption-dependent diagnostics;
+  mean-zero controls do not repair a nonpredictable removed prefix.
+- Uses nested participant folds, common starts/fits, ratio-aware calibration
+  bounded to [0,1], participant ratio SEs, and paired differences.
+- Stops on undefined future-average utilities and on previous 30-minute
+  engagement outcomes used before the next assignment could observe them.
+  The analyst must verify that `date_created` denotes assignment time.
+- Exports aggregates only; private input/output paths are required outside
+  the repository. The analyst runs the private data separately and reviews
+  selected summaries before sharing. No private records were accessed.
+- The existing two-fixed-participant fixture executes with a clearly labeled
+  unavailable-calibration fallback (lambda=0); its SEs/CIs are suppressed.
+  It is an execution check, not evidence of calibration gains.
+- Validation: 25 new deterministic tests and 6 existing application tests
+  passed (31 total). The standalone synthetic command also succeeded.
+  Tests include a four-assignment future-count counterexample, actual prefix
+  algebra, nested holdout invariance, unequal-count calibration, paired SEs,
+  timestamp guards, and aggregate-only exports. No new simulations ran.
+
+The private application comparison and policy analysis remain pending.
+Manuscript sources, PDFs, and existing application output tables were not
+changed during this implementation step.
+
+## Update: 2026-10-20
+
+This dated update supersedes the older status below. The active checkout is
+`main` at `2261c39`, with uncommitted research and manuscript changes.
+
+The user authorized drafting the efficiency appendix and revising the main
+paper, with scientific motivation central and the simulation narrative concise.
+The user explicitly closed the simulation program: **no further simulations**.
+
+Current manuscript work:
+
+- Abstract, introduction, contribution statement, and discussion now lead with
+  the trial-anchored future-path scientific question.
+- The main efficiency section states the oracle-tail gap and its interpretation.
+  The longer known-versus-unknown assignment comparison moved to the supplement.
+- `efficiency_appendix.tex` gives the gap proof, working-regression distinction,
+  prefix/future decomposition, cancellation example, calibration construction,
+  literature correspondence, and persistent/noisy-state analytic mechanisms.
+- `efficiency_benchmarks.tex` integrates the completed binary, persistent, and
+  noisy/restricted-model benchmarks; all 12 noisy cells are retained.
+- Main simulation prose summarizes the two regimes and the absence of an added
+  calibration benefit in the larger-gap experiments.
+- Unbiasedness, adaptive-inference scope, normalization wording, proximal
+  comparison, and post-optimization clipping statements were qualified.
+- Application numerical results were not rerun or changed. The future-count
+  denominator problem is now explicit and remains unresolved.
+
+Against the six-part revision plan: contribution analysis (1), gap analysis (3),
+the chosen experiments (4), and scope control (6) are complete for this pass;
+manuscript integration (5) is drafted; consequential accuracy work (2) is only
+partially addressed. In particular, the case-study utility/estimator requires
+resolution, the SBP audit remains open, and the finite-value curvature extension
+needs a separate technical repair. Do not describe the paper as submission-ready.
+
+## Validation of this draft
+
+- `main.pdf` (32 pages) and `supplement.pdf` (67 pages) rebuilt successfully,
+  with cross-references synchronized and no undefined-reference or overfull-box
+  warnings in the final logs.
+- Rendered and visually reviewed 28 pages covering the principal main-text
+  changes and the full new efficiency appendix, including its four tables.
+- All 102 benchmark summary rows were checked against 102,000 saved replicate
+  records; the four manuscript tables were checked against the saved CSVs.
+- No new simulations or bootstrap calculations were run. Application estimates
+  and implementation code were not changed in this drafting pass.
+- `git diff --check` passes. Earlier simulation code/tests/results remain
+  uncommitted alongside these manuscript edits; no commit or push was made.
+
+## Historical status before this review
+
 ## Paper Draft
 
 The manuscript has gone through the two Claude reviewer-style passes and the

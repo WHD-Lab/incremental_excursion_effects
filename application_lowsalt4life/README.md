@@ -12,6 +12,25 @@ It spans all reported study phases, both expected message contexts, two
 participants in each paper-facing intervention arm, and one invalid-probability
 row used to exercise the positivity handling path.
 
+## Private-data workflow
+
+The author requires that raw participant data not be uploaded to OpenAI
+(2026-10-20). Develop and test analysis code using the existing synthetic
+fixture. Do not attach, preview, print, or send private records or
+participant-level derived quantities through an AI session.
+
+Keep the real CSV and unreviewed outputs in a private location outside this
+repository and agent workspace. The analyst should run the prepared analysis
+in a separate local terminal, supplying explicit `--input` and `--out` paths.
+Review the outputs locally before sharing selected aggregate tables; inspect
+small cells and error logs before release. A supplied file path does not
+authorize reading its contents into the AI session.
+
+The ignored `data/private/` path prevents ordinary Git addition but does not
+block agent access, cloud synchronization, or transmission. Disabling model
+training also does not prevent transmission. These documentation instructions
+are a workflow constraint, not an enforced operating-system access boundary.
+
 ## Data contract
 
 The analysis module is `application_lowsalt4life.analysis`. Its main interface
@@ -94,9 +113,509 @@ the current decision point. Estimates are reported by starting-time phase:
 The appendix table reports message-type moderation by conditioning on the
 current starting decision-point value of `message_type`.
 
-## Running the private analysis
+## Efficiency comparison: preferred next analysis
+
+`compare_efficiency.py` runs the new comparison separately from the historical
+manuscript-table pipeline. It does not edit manuscript files or regenerate
+simulations. It uses the fixed `App + JITAI` arm, common starting decisions,
+and common participant folds.
+
+The future-average utility divides by a realized future observation count.
+Removing earlier rewards after dividing them by that count is not generally
+a predictable-prefix operation. Consequently the comparison reports:
+
+- `full_utility`: plain augmentation, unit past-score subtraction, and past-score
+  plus post-start F. Calibrated past-score, an F-only restricted model, and
+  direct score are supporting comparisons. Each Q regression uses the
+  complete future-average utility as its response. This preserves the
+  existing scientific target without discarding a nonpredictable prefix.
+- `legacy_tail`: the original tail augmentation and its unit/calibrated prefix
+  versions. These are assumption-dependent diagnostics. A mean-zero prefix
+  control cannot repair the original tail construction's target mismatch.
+
+The code key `unit_prefix` means **past-score correction**; it does not add
+back the removed utility prefix. The primary new F method is
+`past_score_post_f`; `past_score_post_f_restricted` changes only the F model.
+Both reuse exactly the same Q fits and starting decisions. The F fit uses
+inner-held-out Q contrasts from outer training participants. It includes
+only decisions at or after each start and does not impose zero F simply
+because a row happens to be the last observed one.
+
+All prediction features are available before the relevant assignment; future
+counts appear in the regression response, not in the features. The prefix
+control uses the accumulated direction-weighted treatment score strictly
+before the current decision. Its contrast is multiplied by the current
+centered treatment, without an additional current-direction factor.
+The comparison requires valid, ordered `date_created` assignment timestamps.
+It stops if a previous observed engagement outcome is used less than 30 minutes
+after its assignment, because that outcome's measurement window may not yet
+have closed. The analyst must verify that these timestamps represent assignment
+times and that the outcomes were available when their windows closed.
+
+For each outer training set, inner participant folds supply held-out
+contributions for calibration. For a phase and direction let `X_i`, `Z_i`,
+and `M_i` be participant totals of the plain contribution, control, and number
+of starting decisions. Define
+
+```text
+RX_i = X_i - (sum X / sum M) M_i
+RZ_i = Z_i - (sum Z / sum M) M_i
+lambda = clip(sum RX_i RZ_i / sum RZ_i^2, 0, 1)
+```
+
+This minimizes the empirical ratio influence-function variance in the inner
+sample. The outer validation correction subtracts `lambda * Z_i` without
+centering `Z_i`. Participants absent from a phase contribute zero totals.
+Standard errors use participant-level ratio influence values; paired
+differences retain within-participant covariance. These are asymptotic Wald
+calculations, conditional on stable nuisance/calibration limits, not exact
+small-sample guarantees. Estimated SE reductions are not proof of true
+efficiency improvements.
+
+The runner stops on starts with no observed future engagement rather than
+silently conditioning on their future-dependent exclusion. Invalid
+randomization probabilities also stop the run by default. An analyst must
+resolve such cases before interpreting results; `--invalid-prob-action drop`
+is available for a justified exclusion rule and is recorded in the manifest.
+
+### Commands for Windows PowerShell
+
+Run these in a separate local PowerShell terminal with Python 3.11 or newer.
+Change the first path if the repository is elsewhere. Dependency installation
+uses the network; the analysis itself makes no network or model-API calls.
+If you already use the tracked lockfile, `uv sync --locked --no-dev` can replace
+the venv/pip setup below.
+
+```powershell
+Set-Location "$env:USERPROFILE\Documents\GitHub\Incremental_Excursion_Effects"
+git pull --ff-only
+py -3 -m venv .venv
+& .\.venv\Scripts\python.exe -m pip install 'numpy>=2.0' 'pandas>=2.0'
+$analysisPython = (Resolve-Path '.\.venv\Scripts\python.exe').Path
+```
+
+Optional execution check using the repository's existing artificial fixture:
+
+```powershell
+& $analysisPython -m application_lowsalt4life.compare_efficiency `
+  --input '.\application_lowsalt4life\data\synthetic\engage_distal_synthetic.csv' `
+  --out '.\application_lowsalt4life\output\efficiency_synthetic_check' `
+  --synthetic-check --invalid-prob-action drop
+```
+
+The fixture has only two fixed-arm participants. Nested calibration and F
+training are unavailable, so the CLI explicitly uses `lambda=0` and `F=0`
+and suppresses inference. Deterministic tests using copies of the fixed
+artificial trajectories exercise learned F, calibration, and holdout isolation.
+Neither is a simulation study or evidence of an efficiency gain.
+
+For the private analysis, place the input at the path below or change
+`$analysisPrivate` to its actual private folder, outside the repository.
+A timestamp creates a new result directory; existing results are preserved.
+
+```powershell
+$analysisPrivate = Join-Path $env:USERPROFILE 'PrivateResearch\LowSalt4Life'
+$analysisRun = 'efficiency_' + (Get-Date -Format 'yyyyMMdd_HHmmss')
+$analysisOutput = Join-Path $analysisPrivate "outputs\$analysisRun"
+& $analysisPython -m application_lowsalt4life.compare_efficiency `
+  --input (Join-Path $analysisPrivate 'engage_distal.csv') `
+  --out $analysisOutput --seed 20261020 --outer-folds 5 --inner-folds 3
+if ($LASTEXITCODE -ne 0) { throw 'Comparison failed; inspect its local log.' }
+Write-Host "Review results locally in $analysisOutput"
+```
+
+### Commands for macOS Terminal
+
+Use Python 3.11 or newer. Change the repository/private paths if needed.
+Run in your own local terminal; the analysis does not transmit data.
+
+```bash
+cd "$HOME/Documents/GitHub/Incremental_Excursion_Effects"
+git pull --ff-only
+python3 -m venv .venv
+.venv/bin/python -m pip install 'numpy>=2.0' 'pandas>=2.0'
+
+analysis_private="$HOME/PrivateResearch/LowSalt4Life"
+analysis_run="efficiency_$(date +%Y%m%d_%H%M%S)"
+analysis_output="$analysis_private/outputs/$analysis_run"
+.venv/bin/python -m application_lowsalt4life.compare_efficiency \
+  --input "$analysis_private/engage_distal.csv" \
+  --out "$analysis_output" --seed 20261020 --outer-folds 5 --inner-folds 3
+```
+
+Check that the command reports success and that `efficiency_manifest.json`
+has `status: complete` before reviewing its tables. Optional macOS fixture check:
+
+```bash
+.venv/bin/python -m application_lowsalt4life.compare_efficiency \
+  --input application_lowsalt4life/data/synthetic/engage_distal_synthetic.csv \
+  --out "application_lowsalt4life/output/efficiency_synthetic_check_$(date +%Y%m%d_%H%M%S)" \
+  --synthetic-check --invalid-prob-action drop
+```
+
+The computation uses local NumPy/pandas and makes no network or model-API
+calls. It does not install dependencies during a run. Input paths, filenames,
+participant IDs, fitted models, and participant-level contributions are not
+exported in the result tables or manifest. Unexpected errors are recorded in
+`comparison_error.log` inside the selected local output folder; keep that log
+private and inspect it locally.
+
+### Outputs and handoff for the paper
+
+Review these outputs locally before sharing:
+
+- `efficiency_paper_candidates.csv`: the primary three-method dosage comparison
+  by phase, with readable labels, estimates, CIs, and SE ratios to plain and
+  past-score augmentation; these are candidates for review, not automatic paper edits;
+- `efficiency_primary_dosage.csv`: dosage estimates including supporting methods
+  and the clearly labeled legacy-tail diagnostic;
+- `efficiency_estimates.csv`: all prespecified directions, estimates, SEs,
+  intervals, and SE/variance ratios relative to each family's plain method;
+- `efficiency_paired_differences.csv`: paired changes and their uncertainty;
+- `efficiency_calibration.csv`: aggregate training-fold coefficients and
+  fallback diagnostics;
+- `efficiency_future_score.csv`: aggregate F training diagnostics, including
+  rank, residual size, response source, and fallback status;
+- `efficiency_manifest.json` and `READ_ME.txt`: settings, source hashes,
+  target/assumption notes, and limitations.
+
+The runner refuses to overwrite a nonempty output directory. Small-cell
+disclosure review remains the analyst's responsibility. Existing manuscript
+tables remain unchanged until the private analysis has been reviewed.
+
+After approving the aggregate files for sharing, copy only these eight named
+files to `application_lowsalt4life/output/efficiency_reviewed/<run-id>/`.
+That directory's [README](output/efficiency_reviewed/README.md) gives exact
+Windows and Mac copy commands. It is ignored by Git by default so results
+cannot be accidentally pushed before review. Do not copy the input CSV,
+error logs, fitted models, or participant contributions. The completed manifest
+records source and output hashes so the later paper update can identify the
+exact analysis. No manuscript file is written by this runner.
+
+## Policy analysis at an operational start
+
+The separate `analyze_policy.py` runner prepares a first-order policy
+recommendation using the same private local input. It does not use the
+phase-pooled comparison estimates as if they defined a deployable policy:
+it recomputes the gradients and their joint covariance for a single
+operational start.
+
+The default activation is the **first eligible decision on or after study
+day 60**. Before activation, retain the trial policy. From activation onward,
+apply
+
+```text
+logit(q) = logit(0.8) + eta_dosage
+          + eta_context * context + eta_prior * prior_engagement
+```
+
+Here context is +1 for grocery and -1 for restaurant opportunities. Prior
+engagement is +1 or -1 for the previous eligible outcome, and zero when it is
+unavailable or its 30-minute measurement window has not finished. Observed
+short-gap records fail the current timing check rather than silently changing
+the fitted history or direction. The runner requires the fixed arm's
+randomization probability to be 0.8 and recognizes the two study contexts.
+The identically zero logged-policy-amplification direction is excluded.
+
+The utility is the future average of recorded app openings from activation
+through observed follow-up. Participants without an eligible activation
+contribute zero utility, gradients, and metric. All fixed-arm participants
+represented in the input remain in the population denominator. A decision-level
+CSV cannot identify enrolled participants absent entirely; a complete enrollment
+roster would be needed to target that broader population.
+The intervention cannot change whether
+activation occurs, because it leaves the policy unchanged until activation.
+A zero observed-outcome count at the selected start stops the run. A missing
+outcome later in the path does not remove that decision's treatment score.
+
+Unit-prefix subtraction is the prespecified primary estimator, with plain,
+calibrated-prefix, and direct-score gradients reported as sensitivity checks.
+All use full-utility regression and common participant folds. This target has
+one contribution vector per participant, so calibration centers participant
+contributions over the full population, including zero contributions from
+inactive participants. The joint covariance is the sample covariance of those
+vectors divided by the total participant count.
+
+For the chosen estimator, the recommendation maximizes the simultaneous
+first-order lower bound within an empirical local KL ball:
+
+```text
+LCB(eta) = eta' gradient - sqrt(chi_square_3(1-alpha) * eta' V eta)
+0.5 * eta' M eta <= kl_budget
+```
+
+`V` is the covariance of the estimated gradient, already divided by participant
+count. `M` averages the sum of `p(1-p) h h'` over post-activation decisions
+across all participants. The default budget is 0.01 nats per participant and
+the default confidence level is 95%. A nonpositive maximum or a rank-deficient
+covariance/metric yields abstention. Unsupported directions are not silently
+removed and covariance uncertainty is not replaced by a numerical ridge.
+
+To respect the default probability bounds [0.1, 0.9], the whole candidate
+coefficient vector is shrunk if needed, checking **all six possible context
+and prior-engagement patterns**, including patterns absent from the dataset.
+This preserves the sign of the first-order bound. It gives a conservative
+feasible update, not necessarily the maximizer under both constraints.
+There is no post-optimization probability clipping.
+
+The bound is asymptotic and first-order; it does not certify a finite
+improvement in policy value. The estimated metric does not certify a population
+KL constraint. The additional reference-path KL diagnostic averages
+`KL(Bernoulli(p) || Bernoulli(q))` over logged histories and all participants.
+Neither that diagnostic nor the probability-shift summaries predict the
+histories that the changed policy would generate.
+
+Prespecify activation day, estimator, features, budget, and confidence level
+before inspecting private results. Only the chosen estimator produces a policy
+recommendation; selecting the most favorable estimator afterward is not covered
+by its confidence statement. No policy is deployed by this runner.
+
+### Policy commands
+
+Use the same `Set-Location` and `$analysisPython` setup above in a separate
+PowerShell terminal. For the existing synthetic fixture:
+
+```powershell
+& $analysisPython -m application_lowsalt4life.analyze_policy `
+  --input '.\application_lowsalt4life\data\synthetic\engage_distal_synthetic.csv' `
+  --out '.\application_lowsalt4life\output\policy_synthetic_check' `
+  --synthetic-check --invalid-prob-action drop
+```
+
+The two-participant fixture cannot support a three-dimensional confidence
+ellipsoid. Its run deliberately returns **no scientific recommendation and a
+zero update**. Deterministic tests using fixed vectors/matrices and copies of
+the existing artificial trajectories check the estimation and optimizer.
+No new simulations are involved.
+
+For private data, replace both example paths and use a new output directory:
+
+```powershell
+& $analysisPython -m application_lowsalt4life.analyze_policy `
+  --input 'D:\PrivateResearch\LowSalt4Life\engage_distal.csv' `
+  --out 'D:\PrivateResearch\LowSalt4Life\policy_analysis_20261020' `
+  --start-day 60 --estimator unit_prefix --kl-budget 0.01 --alpha 0.05 `
+  --probability-min 0.1 --probability-max 0.9 `
+  --seed 20261020 --outer-folds 5 --inner-folds 3
+```
+
+Read `policy_recommendation.json` first for the update-or-abstain decision,
+coefficients, first-order lower bound, and aggregate probability shifts.
+`policy_gradients.csv`, `policy_covariance.csv`, `policy_metric.csv`, and
+`policy_calibration.csv` provide aggregate diagnostics.
+`policy_state_probabilities.csv` describes the six policy-feature patterns,
+not participant-specific probabilities. `policy_manifest.json` and
+`READ_ME.txt` record settings and limitations.
+
+No participant records, individual gradients, fitted models, or row-level
+probabilities are exported. Review all aggregates locally before sharing.
+Keep `policy_error.log` private if a failed run creates it. Both input and
+output must be outside the repository for a private run; a nonempty output
+directory is never overwritten.
+
+## Analyst protocol for the efficiency comparison
+
+The post-start F comparison is implemented (updated 2026-10-21), using the
+same `compare_efficiency` command above. It has been validated only on the
+fixed synthetic fixture and deterministic checks. No private-data result is
+available from this preparation. All-time ratio refinement remains proposed.
+
+The practical question is whether each added correction gives a meaningfully
+narrower interval without making the answer depend strongly on the fitted
+model, the fold assignment, or a few participants. Compare both the change in
+the effect estimate and the change in uncertainty. The trial can show whether
+the refinement is useful in this application; it cannot establish its true
+efficiency gap from one observed dataset.
+
+| Stage | Available now | Additional work needed |
+| --- | --- | --- |
+| Phase comparison | `compare_efficiency`: full utility, past-score, post-start F, restricted F, calibrated past-score, and direct score | Local analyst run and review of approved aggregates |
+| Operational policy | `analyze_policy`: the existing postactivation estimator choices | Local analyst run after reviewing the phase comparison |
+| Post-start F control | Implemented in the same comparison, with full/restricted F models and common Q fits | Local analyst run and stability review |
+| All-time ratio projection | Specification below only | Separate derivation, implementation, and checks; not supplied by adding post-start F |
+
+### 1. Fix the analysis and audit the target locally
+
+Start with the primary fixed `App + JITAI` arm, dosage direction, app-opening
+utility, and the existing three phases. Confirm the arm labels and known
+randomization probabilities against the trial documentation and logging;
+do not treat the optimized arm as if it had the same participant-independent
+randomization design. Record the eligibility rules, participant count,
+decision count, starts per phase, and participants with no starts in each
+phase. Check whether an enrollment roster is needed to identify participants
+entirely absent from the decision CSV. Keep the population and handling of
+invalid probabilities or undefined utilities fixed across estimators.
+
+For each start s, the target utility U_s remains the average of recorded
+future app-opening outcomes, with its realized future observation count.
+Audit which outcomes are observed, when the 30-minute outcome window closes,
+and what each timestamp records. Verify that prior engagement, completed
+outcome sums/counts, context, and elapsed time are available before the
+assignment whose control uses them. Passing the code's timing checks alone
+does not establish those logging semantics. Follow-up length, future counts,
+and eventual last-record status may enter a response, but not a predictor
+used before they are known.
+
+Use `full_utility` as the comparison's primary base: its continuation
+regressions target the complete U_s. This preserves the recorded-average
+target without assuming that an observed outcome prefix divided by the
+eventual count is predictable. The historical `legacy_tail` analysis makes
+that extra assumption; a mean-zero prefix control does not repair a mismatch
+in its base estimating equation. Keep it a labeled diagnostic. Recompute and
+review the full-utility results before replacing historical manuscript tables
+or removing their target caveat.
+
+### 2. Run the implemented comparison with common participant folds
+
+The first private run is the existing `compare_efficiency` command above.
+Compare direct score, plain full-utility augmentation, unit past-score, post-start
+F, restricted F, and calibrated past-score using the same participants, starts, directions, outer
+folds, and fitted Q functions. Assign participant folds independently of
+outcomes and trajectories; all records for one participant stay together.
+Calibration uses only the outer training participants and the existing inner
+participant folds. Validation participants must not supply outcomes to any
+fit, feature selection, tuning, or calibration used to evaluate them.
+
+Before examining results, specify a primary fold assignment and a small set
+of repeat assignments and model sensitivities. Repeat the same comparison
+under each assignment, sharing folds and fits across its estimator choices.
+Report the primary analysis and all prespecified sensitivities; do not choose
+the seed or model with the smallest reported SE. Repeated folds describe
+sensitivity to nuisance fitting, not independent replications of the trial.
+
+### 3. Assess the implemented post-start F correction
+
+The primary three-method comparison is full-utility augmentation, its unit
+past-score correction, and past-score plus **post-start F**. Direct score,
+calibrated past-score, and restricted F are supporting comparisons. The same
+fitted Q functions are reused, so adding F is the change being assessed.
+
+For variable-length, irregular records, a pooled continuation regression
+targets F directly. With full-utility treatment contrasts delta_(s,u), define
+
+```text
+J_(s,k) = sum_(u>k) p_u(1-p_u) g_u delta_(s,u)
+F_(s,k) = Delta_k E[J_(s,k) | H_k,A_k].
+```
+
+Here Delta_k is the fitted difference between treatment 1 and 0 at the
+current history. Within each outer training set, inner participant folds
+generate held-out Q contrasts for the responses J. The runner fits J on
+predictable start/current-history features and treatment, then applies the
+fitted action contrast to outer validation participants. Features include
+the existing Q base, earlier direction-weighted scores, and completed outcome
+sums/counts before the current decision and since the start. The full F model
+includes their treatment interactions; the restricted model keeps all the
+same base features but only a treatment main effect. Both use the same J
+responses and ridge parameter. Q is unchanged between the comparisons.
+Neither the prefix control nor F receives an extra current g_k factor.
+Do not force validation F to zero at an event merely because it is the last
+recorded event: that status may not have been known when treatment was assigned.
+
+The included F-only model sensitivity keeps Q fits and all other
+analysis choices identical. This separates the usefulness of learning F
+from changes in the underlying continuation model. Restricting F can miss
+real treatment effects on future sensitivity; a fitted F need not improve
+precision in a finite sample. Its oracle interpretation requires the relevant
+continuation functions to be correct. With known logged probabilities and
+properly held-out predictable coefficients, the added treatment residual
+control is centered even when those working models are misspecified; that
+fact alone establishes neither efficiency nor reliable finite-sample SEs.
+
+### 4. Keep pooled-ratio and pre-start claims separate
+
+The phase analysis pools starts using theta=E[N]/E[M], where N is a
+participant's summed score contribution and M is the number of starts.
+Post-start controls preserve this target, but adding F does not generally
+attain its known-design efficiency bound. The fixed-start variance formula
+cannot simply be applied to this random-count ratio. Full efficiency also
+involves pre-start assignments and denominator variation: the optimal
+all-time controls project **N-theta*M** onto treatment-score spaces.
+
+A separately justified secondary extension is a **remaining-score
+refinement**. Use inner-held-out continuation fits to build the participant's
+unit-prefix phase total X, estimate theta using training participants only,
+and regress `X-theta*M` on current history and treatment at every actual
+decision. Apply fitted action contrasts on outer validation participants.
+This can address pre-start variation, denominator variation, F, and remaining
+Q error together; its gain does not isolate F. Learning the needed conditional
+contrasts consistently is required before calling this refinement efficient.
+
+Future start dates, phases, and eventual start membership may enter its
+training response, but cannot be used as pre-start predictors. An all-time
+correction can give a participant with M=0 a nonzero corrected numerator, so
+the current summarizer's `M=0 implies X=0` check cannot be reused. Retain every
+fixed-arm participant represented in the input and account explicitly for
+any enrollment-roster limitation.
+
+The existing operational policy target offers a separate staged analysis:
+M=1, with activation at the first eligible decision on or after the specified
+day. The proposed policy leaves the preactivation law unchanged, but this
+does not imply that alternative preactivation assignments could not affect
+whether or when activation occurs. A preactivation projection must model
+the complete operational gradient, including its zero contribution when no
+activation occurs, using only information available at each earlier decision.
+Its corrected gradient can be nonzero for an inactive participant, while
+that participant's utility and KL metric remain zero. It must not inherit
+the current postactivation-only convention that every inactive contribution
+is zero, or condition retrospectively on the eventually activated sample.
+
+### 5. Assess the gain and its stability, not just the smallest SE
+
+For each phase, report the participant and start counts, point estimate,
+participant SE, confidence interval, and SE ratio to plain full-utility
+augmentation. Use the common participant ratio influences
+`(X-theta_hat*M)/mean(M)` for uncertainty. Report paired point-estimate
+changes and their SEs using differences of those influences, preserving
+within-participant covariance rather than treating estimators as independent.
+Keep phase and direction choices prespecified; describe cross-phase patterns
+without selecting only the largest apparent gain.
+
+Inspect participant contributions locally for unusually influential
+participants, large start counts, and unstable fitted controls. Summarize
+whether the SE reduction and the point estimates persist across the
+prespecified fold and model sensitivities. A large reduction driven by a few
+participants or one fit calls for a leakage and stability audit; it does not
+justify selecting that fit or dropping those participants. Report calibration
+coefficients and any degeneracy or clipping along with the comparison.
+
+As a diagnostic, summarize the raw subtracted control totals by participant,
+including their mean and participant-level uncertainty. A near-zero mean is
+consistent with the centering argument but does not prove correct logging,
+absence of leakage, or model validity. Nor are finite-sample ratio differences
+exactly mean zero simply because unnormalized controls are centered. Paired
+differences are useful for showing how much the reported scientific conclusion
+changes, not for verifying estimator bias. A single observed dataset cannot
+verify bias or confidence-interval coverage. SE ratios describe estimated
+precision; uncertainty for those ratios would require a separately specified
+procedure that includes refitting the nuisance models.
+
+For moderation, use controls at or after the conditioning start; all-time
+marginal corrections cannot be inserted directly into a moderator curve.
+For SBP, first audit the utility and fit baseline adjustment within participant
+training folds. The historical adjustment uses the full repeated-row frame,
+so this protocol does not establish that secondary analysis as complete.
+
+### 6. Keep the analyst's private workflow separate from release
+
+Run private analyses in the analyst's separate local terminal, with input,
+unreviewed output, logs, and any participant diagnostic session outside the
+repository and AI workspace. The current commands export aggregate tables;
+the runner excludes participant-level records,
+influences, fitted models, and individual predictions from its release
+outputs. Review all aggregates for disclosure before sharing or copying them
+into the repository. Only approved aggregate results should return to the
+paper workflow. These instructions do not authorize assistant access to private
+data; the analyst runs the commands locally.
+
+## Running the historical manuscript-table analysis
 
 Run the script from the repository root and point `--input` at the private CSV:
+
+For the author's no-upload workflow, run this yourself outside the AI session
+and replace `--out` below with a private staging directory outside the
+repository. Copy only reviewed, approved aggregate artifacts into the
+repository's output directory.
 
 ```bash
 uv run python application_lowsalt4life/analyze_engage_distal.py \
