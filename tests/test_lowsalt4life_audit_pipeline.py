@@ -54,6 +54,29 @@ def test_historical_audit_only_also_precedes_data_preparation(tmp_path, monkeypa
 
 
 @pytest.mark.parametrize("runner", ["historical", "comparison"])
+def test_reused_randomization_ids_pass_audit_in_both_runners(tmp_path, monkeypatch, runner):
+    raw = pd.read_csv(FIXTURE)
+    raw["rand_id"] = 1
+    source = tmp_path / "artificial_fixture_copy.csv"
+    raw.to_csv(source, index=False)
+    out = tmp_path / runner
+    argv = ["--input", str(source), "--out", str(out), "--audit-only"]
+    if runner == "comparison":
+        monkeypatch.setattr(comparison, "REPOSITORY", tmp_path / "repository")
+        monkeypatch.setattr(comparison, "prepare_data", no_fit)
+        assert comparison.main(argv) == 0
+    else:
+        monkeypatch.setattr(historical, "prepare_data", no_fit)
+        monkeypatch.setattr(sys, "argv", ["analyze_engage_distal", *argv])
+        historical.main()
+    report = json.loads((out / "engagement_data_audit.json").read_text())
+    assert report["status"] == "ok"
+    assert "reused_randomization_ids" in report["warnings"]
+    assert report["counts"]["n_reused_randomization_id_rows"] == 24
+    assert report["counts"]["n_identical_input_records"] == 0
+
+
+@pytest.mark.parametrize("runner", ["historical", "comparison"])
 def test_trailing_missing_engagement_stops_both_runners_before_fitting(
     tmp_path, monkeypatch, capsys, runner
 ):

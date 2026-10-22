@@ -41,10 +41,17 @@ command inventories invalid probabilities; it does not apply the later
 `error`/`drop` analysis choice.
 
 The audit checks observed/missing engagement for sent and unsent decisions by
-arm and phase, duplicate decision keys, assignments and timestamps, follow-up
+arm and phase, identical input rows, assignments and timestamps, follow-up
 extent, and starts with no remaining observed outcomes. It compares raw data
 with the rows retained by the probability filter: dropping a row also removes
 its engagement outcome and changes later utility/history calculations.
+
+`rand_id` is an ordering field; `(pid, rand_id)` is not an established unique
+decision key. Reused values and tied timestamps produce warnings, not an
+assertion of duplicated decisions. Rows identical across all supplied columns
+require local review before fitting. The audit never deduplicates records.
+Audit schema 2 corrects the overly strong ID-uniqueness blocker in the first
+audit release.
 
 The current utility averages nonmissing app-opening-within-30-minutes outcomes
 at recorded future eligible opportunities. It is not a daily engagement rate

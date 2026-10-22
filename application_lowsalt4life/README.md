@@ -13,6 +13,9 @@ data audit. Both analysis runners write `ENGAGEMENT_DATA_AUDIT.txt` and
 `engagement_data_audit.json` before fitting; `--audit-only` writes just these
 checks. Passing them does not establish that the extract contains all source
 opportunities, all participants, or app use between opportunities.
+The audit treats repeated `(pid, rand_id)` values as a warning: `rand_id` is
+used in ordering and has no established unique-decision-key contract. Identical
+full input rows require review; the audit does not remove records.
 
 The small CSV in `data/synthetic/engage_distal_synthetic.csv` is artificial and
 exists only as a test fixture and executable documentation of the data contract.

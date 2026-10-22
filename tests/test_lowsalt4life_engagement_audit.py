@@ -59,12 +59,13 @@ def test_probability_exclusion_can_make_remaining_future_utility_undefined():
     assert "undefined_future_average_valid_probability" in report["blocking_issues"]
 
 
-def test_duplicate_keys_and_nonbinary_values_block_without_exporting_records():
+def test_identical_records_and_nonbinary_values_block_without_exporting_records():
     raw = fixture().query("pid == 'P200'").copy()
     raw.loc[raw.index[0], "app_open_value"] = 2
     raw = pd.concat([raw, raw.iloc[[1]]], ignore_index=True)
     report = audit_engagement_frame(raw)
-    assert "duplicate_randomization_keys" in report["blocking_issues"]
+    assert "identical_input_records" in report["blocking_issues"]
+    assert report["counts"]["n_identical_input_records"] == 2
     assert "invalid_engagement_values" in report["blocking_issues"]
     text = json.dumps(report, allow_nan=False)
     assert "P200" not in text and "2026-" not in text
@@ -163,10 +164,38 @@ def test_numeric_event_ordering_does_not_make_a_future_average_undefined():
     assert report["status"] == "ok"
 
 
-def test_malformed_randomization_ids_block_and_numeric_aliases_are_duplicates():
+def test_malformed_randomization_ids_block_but_numeric_aliases_only_warn():
     raw = fixture().query("pid == 'P200'").copy()
     raw["rand_id"] = raw["rand_id"].astype(object)
     raw.loc[raw.index[0], "rand_id"] = "not-a-numeric-id"
     assert "invalid_randomization_ids" in audit_engagement_frame(raw)["blocking_issues"]
     raw.loc[raw.index[:2], "rand_id"] = ["001", 1]
-    assert "duplicate_randomization_keys" in audit_engagement_frame(raw)["blocking_issues"]
+    report = audit_engagement_frame(raw)
+    assert report["status"] == "ok"
+    assert "reused_randomization_ids" in report["warnings"]
+    assert report["counts"]["n_reused_randomization_id_rows"] == 2
+    assert report["counts"]["n_identical_input_records"] == 0
+
+
+def test_reused_randomization_ids_at_distinct_decisions_do_not_block():
+    raw = fixture()
+    raw["rand_id"] = 1
+    report = audit_engagement_frame(raw)
+    assert report["status"] == "ok"
+    assert "reused_randomization_ids" in report["warnings"]
+    assert report["counts"]["n_reused_randomization_id_rows"] == 24
+    assert report["counts"]["n_identical_input_records"] == 0
+    assert report["future_averages"]["raw"]["n_starts"] == len(raw)
+    assert report["decision_identity"]["unique_event_key_verified"] is False
+
+
+def test_audit_preserves_all_records_when_identical_rows_require_review():
+    raw = fixture().query("pid == 'P200'").copy()
+    raw = pd.concat([raw, raw.iloc[[0]]], ignore_index=True)
+    before = raw.copy(deep=True)
+    report = audit_engagement_frame(raw)
+    pd.testing.assert_frame_equal(raw, before)
+    assert report["status"] == "blocked"
+    assert report["counts"]["n_rows"] == len(raw)
+    assert report["future_averages"]["raw"]["n_starts"] == len(raw)
+    assert report["counts"]["n_identical_input_records"] == 2

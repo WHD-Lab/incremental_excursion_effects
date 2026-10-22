@@ -38,12 +38,13 @@ ISSUES = {
     "invalid_study_days": "Study days must be observed, finite, and nonnegative.",
     "invalid_assignment_timestamps": "Some assignment timestamps cannot be parsed.",
     "missing_treatment_labels": "Some rows have no treatment-arm label.",
-    "duplicate_randomization_keys": "Participant/randomization keys are duplicated.",
+    "identical_input_records": "Some input rows are identical across all supplied columns; confirm whether these are repeated records before fitting. The audit does not remove them.",
     "undefined_future_average_raw": "Some recorded starts have no observed subsequent engagement outcome.",
     "undefined_future_average_valid_probability": "Some starts have no observed subsequent engagement after invalid-probability rows are removed.",
     "missing_engagement": "Some engagement outcomes are missing and omitted from the recorded-average denominator.",
     "invalid_probabilities": "Some probabilities are missing, nonnumeric, or outside (0,1); audit the explicit exclusion rule.",
     "duplicate_assignment_timestamps": "Some participants have multiple rows at one timestamp; verify event identity and ordering locally.",
+    "reused_randomization_ids": "Some participants reuse rand_id. This field is used for ordering and is not assumed to uniquely identify an individual decision; repeated values alone do not establish duplicated records.",
     "other_treatment_labels": "Some treatment labels are outside the two analysis arms; verify them locally.",
     "no_untreated_rows": "An observed arm has no untreated rows; verify that the extract includes opportunities without sent notifications.",
     "no_treated_rows": "An observed arm has no treated rows; verify assignment coverage locally.",
@@ -98,11 +99,17 @@ def audit_engagement_frame(raw: pd.DataFrame) -> dict:
     """Return JSON-safe aggregate checks; never return IDs, dates, or records."""
     missing_columns = sorted(REQUIRED.difference(raw.columns))
     result = {
-        "schema_version": 1, "status": "ok", "completeness_status": "unverified",
+        "schema_version": 2, "status": "ok", "completeness_status": "unverified",
         "limitation": LIMITATION, "blocking_issues": [], "warnings": [],
         "missing_required_columns": missing_columns, "counts": {"n_rows": int(len(raw))},
         "phases": [], "arms": [], "followup": {}, "future_averages": {},
         "probability_filter": {},
+        "decision_identity": {
+            "unique_event_key_verified": False,
+            "rand_id": "Numeric ordering field; uniqueness within participant is not required by the analysis contract.",
+            "identical_input_records": "Counts all rows belonging to identical full-input-row groups, not a verified number of duplicated events.",
+            "record_handling": "The audit never removes or deduplicates input rows.",
+        },
         "required_source_checks": [
             "Reconcile eligible opportunities, including unsent notifications, against the authoritative decision log.",
             "Reconcile participants and follow-up endpoints against the enrollment and follow-up roster.",
@@ -140,6 +147,7 @@ def audit_engagement_frame(raw: pd.DataFrame) -> dict:
     invalid_engagement = ~_missing(raw["app_open_value"]) & ~frame["engagement"].isin([0, 1])
     duplicate_key = (~missing_pid & ~missing_rand & ~invalid_rand
                      & frame.duplicated(["pid", "rand_id"], keep=False))
+    identical_rows = raw.duplicated(keep=False)
     duplicate_time = (~missing_pid & frame["timestamp"].notna()
                       & frame.duplicated(["pid", "timestamp"], keep=False))
     counts = result["counts"]
@@ -152,7 +160,7 @@ def audit_engagement_frame(raw: pd.DataFrame) -> dict:
         ("invalid_study_days", ~valid_day),
         ("invalid_assignment_timestamps", frame["timestamp"].isna()),
         ("missing_treatment_labels", _missing(raw["treatment"])),
-        ("duplicate_randomization_keys", duplicate_key),
+        ("identical_input_records", identical_rows),
     ]
     for name, mask in checks:
         counts["n_" + name] = int(mask.sum())
@@ -161,6 +169,7 @@ def audit_engagement_frame(raw: pd.DataFrame) -> dict:
     counts.update(n_participants=int(raw.loc[~missing_pid, "pid"].nunique()),
                   n_missing_engagement=int(_missing(raw["app_open_value"]).sum()),
                   n_invalid_probabilities=int((~valid_probability).sum()),
+                  n_reused_randomization_id_rows=int(duplicate_key.sum()),
                   n_duplicate_assignment_timestamp_rows=int(duplicate_time.sum()))
     retained = frame.loc[valid_probability]
     result["probability_filter"] = {
@@ -176,6 +185,7 @@ def audit_engagement_frame(raw: pd.DataFrame) -> dict:
         ("missing_engagement", counts["n_missing_engagement"] > 0),
         ("invalid_probabilities", (~valid_probability).any()),
         ("duplicate_assignment_timestamps", duplicate_time.any()),
+        ("reused_randomization_ids", duplicate_key.any()),
         ("other_treatment_labels", frame["arm"].eq("other_or_missing").any()),
     ):
         if condition:
