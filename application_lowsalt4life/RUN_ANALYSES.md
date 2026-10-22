@@ -10,6 +10,10 @@ historical table generator and the newer comparison are separate entry points.
 The historical results retain their observation-process qualification; replaying
 them is different from validating that estimator for the scientific target.
 
+To establish replication before any new results, use the guarded command in
+Section 3. It runs frozen original code, verifies every saved paper artifact,
+and starts the new comparison only after the verification passes.
+
 ## 1. Install the recorded environment
 
 Use Python 3.11 or newer and uv. In the repository root:
@@ -62,7 +66,49 @@ unverified until reconciled with the upstream decision log and follow-up roster.
 Irregular gaps or a last opportunity before six months do not by themselves
 prove that records are missing.
 
-## 3. Reproduce the historical paper tables
+## 3. Verify paper replication then run the new comparison
+
+```bash
+analysis_run="replication_then_efficiency_$(date +%Y%m%d_%H%M%S)"
+uv run --locked python -m application_lowsalt4life.reproduce_paper \
+  --input "$HOME/Downloads/engage_distal.csv" \
+  --out "$HOME/Downloads/lowsalt4life_outputs/$analysis_run" \
+  --then-compare
+```
+
+The command freezes the original `analysis.py`, historical table writer,
+all 37 saved outputs, and dependency specifications from paper reference
+commit `b4f35a5`. It executes that original code locally with seed `20260702`,
+reference probability `.8`, width `.05`, and the original probability-exclusion
+rule. New audit gates do not alter this historical replay. The current Python,
+NumPy, and pandas versions are recorded; the old manifest did not record its
+installed software versions.
+
+Every one of the **17 CSVs, 15 LaTeX files, four plot-data files, and original
+manifest settings** must match. CSV categories, ordering, missingness, and
+counts match exactly; estimates/SEs use fixed `rtol=1e-9`, `atol=1e-10`.
+LaTeX and plot-data text match after line-ending/trailing-space normalization.
+These checks cover the paper's primary engagement table, signed directions,
+prior-engagement figure, SBP, and descriptive pJITAI results, together with the
+broader saved summaries. A numerical or rendering mismatch stops the workflow;
+do not change tolerances or select a seed merely to obtain a pass.
+
+Read `REPLICATION_READ_ME.txt` and `replication_report.json` in the run folder.
+`status: matched` confirms computational reproduction of the saved findings.
+`historical/` holds the replay, `reference/` holds frozen code/outputs, and
+`efficiency/` is created only after successful verification. Omit
+`--then-compare` to stop after replication. The source input is checked for
+changes between stages without exporting its fingerprint or contents.
+
+The optional new comparison uses the same input, seed, and original four-row
+exclusion rule. It keeps all current audit and timing checks. If it stops,
+the successful historical replication report is preserved; do not remove
+short-gap rows or otherwise change the sample to force the new run through.
+Execution/error logs stay in the private run folder. Review only aggregate
+replication reports and comparison tables for sharing. Computational replication
+does not remove the existing tail-target, SBP, or adaptive-arm qualifications.
+
+### Manual historical replay without verification
 
 macOS or Linux, after adjusting the private folder:
 
@@ -140,6 +186,14 @@ Use the same setup in the repository root:
 ```powershell
 uv sync --locked
 $analysisPrivate = Join-Path $env:USERPROFILE 'Downloads'
+$analysisRun = 'replication_then_efficiency_' + (Get-Date -Format 'yyyyMMdd_HHmmss')
+uv run --locked python -m application_lowsalt4life.reproduce_paper `
+  --input (Join-Path $analysisPrivate 'engage_distal.csv') `
+  --out (Join-Path $analysisPrivate "lowsalt4life_outputs\$analysisRun") `
+  --then-compare
+if ($LASTEXITCODE -ne 0) { throw 'Inspect the replication report and private logs locally.' }
+
+# The following are the separate audit/manual analysis entry points.
 $analysisRun = 'engagement_audit_' + (Get-Date -Format 'yyyyMMdd_HHmmss')
 uv run --locked python -m application_lowsalt4life.compare_efficiency `
   --input (Join-Path $analysisPrivate 'engage_distal.csv') `

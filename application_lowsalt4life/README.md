@@ -8,6 +8,12 @@ LowSalt4Life data.
 
 For the short, verified sequence to reproduce the current tables and run the
 three-method comparison, start with [RUN_ANALYSES.md](RUN_ANALYSES.md).
+For verified replication before new results, use
+`python -m application_lowsalt4life.reproduce_paper --input ... --out ... --then-compare`.
+It freezes the original paper code and 37 saved outputs, checks all reproduced
+artifacts and original settings, and stops before the new comparison if any
+result differs. Its private output folder contains a separate replication
+report, historical replay, and new comparison results.
 The guide uses `~/Downloads/engage_distal.csv` and begins with a local engagement
 data audit. Both analysis runners write `ENGAGEMENT_DATA_AUDIT.txt` and
 `engagement_data_audit.json` before fitting; `--audit-only` writes just these
