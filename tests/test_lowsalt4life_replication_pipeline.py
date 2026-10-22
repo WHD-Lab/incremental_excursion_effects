@@ -41,6 +41,7 @@ def test_replication_uses_frozen_original_code_and_stops_after_match_by_default(
         assert arguments[arguments.index("--seed") + 1] == "20260702"
         assert arguments[arguments.index("--invalid-prob-action") + 1] == "drop"
         assert "--engagement-history" not in arguments
+        assert "--outcome" not in arguments
         _copy_public_reference(arguments, cwd)
         return 0
 
@@ -73,13 +74,14 @@ def test_new_analysis_starts_only_after_all_saved_outputs_match(tmp_path, monkey
             assert arguments[arguments.index("--seed") + 1] == "20260702"
             assert arguments[arguments.index("--invalid-prob-action") + 1] == "drop"
             assert arguments[arguments.index("--engagement-history") + 1] == "completed"
+            assert arguments[arguments.index("--outcome") + 1] == "both"
             output = Path(arguments[arguments.index("--out") + 1])
             output.mkdir()
             (output / "efficiency_manifest.json").write_text('{"status":"complete"}')
         return 0
 
     monkeypatch.setattr(pipeline, "_run_child", child)
-    assert pipeline.main(_arguments(tmp_path, "--then-compare")) == 0
+    assert pipeline.main(_arguments(tmp_path, "--then-compare", "--outcome", "both")) == 0
     assert len(calls) == 2
     workflow = json.loads((tmp_path / "run/replication_workflow.json").read_text())
     assert workflow["status"] == "complete"

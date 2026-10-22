@@ -14,6 +14,11 @@ To establish replication before any new results, use the guarded command in
 Section 3. It runs frozen original code, verifies every saved paper artifact,
 and starts the new comparison only after the verification passes.
 
+Historical replication has been confirmed for the original extract. To run the
+current three-method comparison for **both engagement and distal blood
+pressure**, use Section 4 with `--outcome both`. It preserves the historical
+artifacts and creates separate outcome folders plus a combined primary table.
+
 ## 1. Install the recorded environment
 
 Use Python 3.11 or newer and uv. In the repository root:
@@ -73,6 +78,7 @@ analysis_run="replication_then_efficiency_$(date +%Y%m%d_%H%M%S)"
 uv run --locked python -m application_lowsalt4life.reproduce_paper \
   --input "$HOME/Downloads/engage_distal.csv" \
   --out "$HOME/Downloads/lowsalt4life_outputs/$analysis_run" \
+  --outcome both \
   --engagement-history completed \
   --then-compare
 ```
@@ -163,7 +169,71 @@ fingerprints, so matching the original extract is needed to confirm numerical
 reproduction. The historical runner does not protect a nonempty output folder;
 always use a fresh folder.
 
-## 4. Run the updated efficiency comparison
+## 4. Run engagement and distal blood-pressure comparisons together
+
+After the verified historical replay, run this command in the local repository.
+It uses the already audited historical exclusion rule, seed and model settings:
+
+```bash
+analysis_run="both_outcomes_$(date +%Y%m%d_%H%M%S)"
+uv run --locked python -m application_lowsalt4life.compare_efficiency \
+  --input "$HOME/Downloads/engage_distal.csv" \
+  --out "$HOME/Downloads/lowsalt4life_outputs/$analysis_run" \
+  --outcome both --seed 20260702 \
+  --outer-folds 5 --inner-folds 3 --ridge 1e-6 \
+  --engagement-history completed \
+  --policy-reference-probability 0.8 --policy-smoothing-width 0.05 \
+  --invalid-prob-action drop
+```
+
+Read `efficiency_manifest.json` at the root first. It must say `complete`, with
+`common_participant_folds: true`, before interpreting a matched comparison.
+`outcome_comparison.csv` combines the nine primary rows per outcome: augmented
+base, base + C, and base + C + F in each phase. `engagement/` and `sbp/` each
+contain their own estimates, paired differences, calibration/F diagnostics,
+data audits and completion manifest. `--outcome engagement` (the default) or
+`--outcome sbp` runs one outcome directly in the selected output folder.
+
+Every method for an outcome shares its Q fits, starting decisions and outer
+participant folds. The two outcomes use the same retained input and participant
+fold assignment; their Q and F responses are outcome-specific. A stopped outcome
+does not erase the successful one. In that case the root manifest says `partial`;
+inspect the corresponding data audit before proceeding and keep error logs
+private. Nothing silently drops participants for missing blood pressure.
+
+### Distal blood-pressure definition and baseline adjustment
+
+The new SBP utility is `(baseline_sbp - last_sbp) / 10`: a positive derivative
+favors lower final SBP, on a 10-mmHg improvement scale. The same participant's
+terminal response is used for every starting/future pair. It is not divided by
+future engagement counts, and it has no removed engagement prefix. Only the
+`full_utility` family is reported for SBP.
+
+This uses a fixed baseline change rather than reusing the historical
+full-extract fitted baseline residualizer. Under the stated sequential
+randomization and predictable-start assumptions, adding a baseline-only
+function does not change the population policy derivative. Finite estimates
+and variances can nevertheless differ from the historical SBP table. Baseline
+SBP enters the common Q and F features; final SBP is a response only. Training
+fits therefore do not use held-out endpoint values through a global baseline
+adjustment. The new comparison never fits that historical residualizer.
+
+`SBP_DATA_AUDIT.txt` and `sbp_data_audit.json` check the supplied endpoint
+columns. Each retained fixed-arm row must have finite baseline and final SBP,
+consistent within participant to `1e-10` mmHg; otherwise SBP stops. Consistent
+copies are represented by their first value within this roundoff tolerance.
+The audit does not fill endpoints, select complete cases, or verify the
+clinical visit/date/units. Confirm those definitions locally. An undefined
+future engagement average can block engagement without blocking an otherwise
+defined terminal SBP analysis; missing engagement still remains unavailable
+history rather than a zero.
+
+After a complete run, review the root combined table and both outcome
+subfolders locally. Return the aggregate bundle for review before changing the
+paper. Timestamp-pair identity, conditional randomization, outcome availability
+and upstream completeness qualifications still apply to both outcomes.
+
+### Engagement-only command and output interpretation
 
 Use the same original extract and seed to align the outer folds with the
 historical analysis when retained participants are identical:
@@ -221,6 +291,7 @@ $analysisRun = 'replication_then_efficiency_' + (Get-Date -Format 'yyyyMMdd_HHmm
 uv run --locked python -m application_lowsalt4life.reproduce_paper `
   --input (Join-Path $analysisPrivate 'engage_distal.csv') `
   --out (Join-Path $analysisPrivate "lowsalt4life_outputs\$analysisRun") `
+  --outcome both `
   --then-compare
 if ($LASTEXITCODE -ne 0) { throw 'Inspect the replication report and private logs locally.' }
 

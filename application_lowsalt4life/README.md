@@ -14,6 +14,12 @@ It freezes the original paper code and 37 saved outputs, checks all reproduced
 artifacts and original settings, and stops before the new comparison if any
 result differs. Its private output folder contains a separate replication
 report, historical replay, and new comparison results.
+The comparison now supports `--outcome both` for engagement and distal blood
+pressure, or `--outcome sbp` for blood pressure alone. A combined run writes
+`outcome_comparison.csv`, separate `engagement/` and `sbp/` folders, and a root
+completion manifest that verifies common participant folds. The default
+`--outcome engagement` preserves existing engagement-only commands. See the
+two-outcome command and SBP definition in [RUN_ANALYSES.md](RUN_ANALYSES.md).
 The guide uses `~/Downloads/engage_distal.csv` and begins with a local engagement
 data audit. Both analysis runners write `ENGAGEMENT_DATA_AUDIT.txt` and
 `engagement_data_audit.json` before fitting; `--audit-only` writes just these
@@ -137,6 +143,25 @@ current starting decision-point value of `message_type`.
 manuscript-table pipeline. It does not edit manuscript files or regenerate
 simulations. It uses the fixed `App + JITAI` arm, common starting decisions,
 and common participant folds.
+
+For distal blood pressure, the new comparison uses fixed baseline-to-final
+improvement `(baseline_sbp - last_sbp)/10`, with the participant's terminal
+response repeated at every starting/future pair. All methods share the same
+Q fits; C and F are added using the same nested participant folds as engagement.
+Baseline SBP is a predictable Q/F feature, and final SBP is never a predictor.
+This avoids reusing the historical full-extract fitted baseline residualizer.
+Under the randomization/start assumptions, this baseline-only adjustment leaves
+the population policy derivative unchanged; finite estimates and variances
+need not equal the historical direct-score table. Historical replay remains
+unchanged. SBP has no removed engagement tail and uses only `full_utility`.
+
+SBP-specific aggregate audits reject missing, nonfinite or inconsistent
+participant endpoint copies, with roundoff tolerance `1e-10` mmHg; no complete
+cases are silently selected and no endpoint values are filled. A failed SBP
+stage preserves any completed engagement results, and vice versa. In both-mode,
+review root `status: complete` and `common_participant_folds: true` before a
+matched comparison. Each outcome retains its own paired-difference and fitting
+diagnostics; rank/fallback warnings are not evidence of an efficiency gain.
 
 The future-average utility divides by a realized future observation count.
 Removing earlier rewards after dividing them by that count is not generally

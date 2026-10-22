@@ -7,9 +7,11 @@ to be predictable. ``legacy_tail`` reproduces the existing truncated-tail
 target and is an assumption-dependent diagnostic when that denominator is
 determined by subsequent follow-up or missingness.
 
-All starts must have a defined utility. In particular, this module rejects
+All starts must have a defined utility. For engagement this module rejects
 zero future outcome counts instead of selecting starts using that future
-event. Identification still requires a well-defined stopped-trajectory
+event. The SBP option repeats one fixed baseline-minus-final utility at every
+pair, uses only the full-utility family, and requires both endpoints for every
+primary participant. Identification still requires a well-defined stopped-trajectory
 utility, predictable starting-time selection, and the sequential
 randomization model. Cross-fitting does not establish those assumptions.
 
@@ -29,10 +31,65 @@ from application_lowsalt4life import analysis
 
 
 FAMILIES = ("full_utility", "legacy_tail")
+OUTCOME_CODES = ("longrun_app_open", "sbp_improvement_10mmhg")
+SBP_REPEATED_VALUE_ATOL = 1e-10
 METHODS = ("plain", "unit_prefix", "calibrated_prefix")
 F_METHODS = ("past_score_post_f", "past_score_post_f_restricted")
 PHASES = tuple(analysis.PHASE_LABELS)
 DIRECTIONS = tuple(analysis.DIRECTION_ORDER)
+
+
+def _outcome_families(outcome: str) -> tuple[str, ...]:
+    if outcome not in OUTCOME_CODES:
+        raise ValueError("outcome must be 'longrun_app_open' or 'sbp_improvement_10mmhg'")
+    return FAMILIES if outcome == "longrun_app_open" else ("full_utility",)
+
+
+def audit_sbp_endpoints(frame: pd.DataFrame) -> dict:
+    """Report only aggregate endpoint validity; never remove rows or expose IDs."""
+    required = {"pid", "treatment", "baseline_sbp", "last_sbp"}
+    missing = sorted(required.difference(frame.columns))
+    report = {
+        "schema_version": 1, "status": "blocked" if missing else "ok",
+        "primary_arm": analysis.PRIMARY_TREATMENT,
+        "missing_required_columns": missing, "counts": {},
+        "blocking_issues": ["missing_required_columns"] if missing else [],
+        "consistency_atol_mmhg": SBP_REPEATED_VALUE_ATOL,
+        "utility_definition": "(baseline_sbp - last_sbp) / 10; positive means lower final SBP",
+        "sample_policy": "Every retained primary row needs both endpoints; no silent complete-case selection",
+    }
+    if missing:
+        return report
+    primary = frame.loc[frame["treatment"].eq(analysis.PRIMARY_TREATMENT)]
+    counts = report["counts"]
+    counts.update(n_primary_rows=int(len(primary)),
+                  n_primary_participants=int(primary["pid"].nunique()),
+                  n_missing_pid_rows=int(primary["pid"].isna().sum()))
+    if not len(primary):
+        report["blocking_issues"].append("no_primary_participants")
+    if counts["n_missing_pid_rows"]:
+        report["blocking_issues"].append("missing_primary_participant_ids")
+    for column in ("baseline_sbp", "last_sbp"):
+        values = pd.to_numeric(primary[column], errors="coerce").astype(float)
+        finite = np.isfinite(values.to_numpy())
+        counts[f"n_missing_{column}_rows"] = int(primary[column].isna().sum())
+        counts[f"n_invalid_{column}_rows"] = int((primary[column].notna() & values.isna()).sum())
+        counts[f"n_nonfinite_{column}_rows"] = int(np.count_nonzero(~finite))
+        inconsistent = 0
+        for _, group in primary.assign(_endpoint_value=values).groupby("pid", sort=False):
+            observed = group["_endpoint_value"].to_numpy(dtype=float)
+            observed = observed[np.isfinite(observed)]
+            if observed.size and not np.allclose(observed, observed[0], rtol=0,
+                                                 atol=SBP_REPEATED_VALUE_ATOL):
+                inconsistent += 1
+        counts[f"n_inconsistent_{column}_participants"] = inconsistent
+        if counts[f"n_nonfinite_{column}_rows"]:
+            report["blocking_issues"].append(f"nonfinite_{column}")
+        if inconsistent:
+            report["blocking_issues"].append(f"inconsistent_{column}")
+    if report["blocking_issues"]:
+        report["status"] = "blocked"
+    return report
 
 
 def _finite_vectors(*values: np.ndarray) -> list[np.ndarray]:
@@ -299,20 +356,27 @@ class _ParticipantPairs:
     start_ids: np.ndarray
     future_positions: np.ndarray
     future_base: np.ndarray
+    families: tuple[str, ...] = FAMILIES
 
 
 def _validated_primary_frame(
     prepared: pd.DataFrame, *, engagement_history: str = "completed",
+    outcome: str = "longrun_app_open",
 ) -> pd.DataFrame:
+    _outcome_families(outcome)
+    engagement_utility = outcome == "longrun_app_open"
     if engagement_history not in {"completed", "previous"}:
         raise ValueError("engagement_history must be 'completed' or 'previous'")
     required = {
         "pid", "treatment", "sent_value", "prob_sent", "app_open_value",
         "days_in_study", "date_created", "age", "gender", "message_type", "phase",
-        "_prior_app_open_value", "_future_app_sum", "_future_app_count",
-        "utility_longrun_app_open",
+        "_prior_app_open_value",
         *(f"g_{direction}" for direction in DIRECTIONS),
     }
+    required.update(
+        {"_future_app_sum", "_future_app_count", "utility_longrun_app_open"}
+        if engagement_utility else {"baseline_sbp", "last_sbp"}
+    )
     missing = sorted(required.difference(prepared.columns))
     if missing:
         raise ValueError(f"prepared frame is missing required columns: {missing}")
@@ -321,6 +385,14 @@ def _validated_primary_frame(
     ].copy()
     if frame.empty:
         raise ValueError("no primary fixed-arm participants are available")
+    if not engagement_utility:
+        sbp_audit = audit_sbp_endpoints(frame)
+        if sbp_audit["blocking_issues"]:
+            raise ValueError(
+                "SBP endpoint checks failed: " + ", ".join(sbp_audit["blocking_issues"])
+                + "; no participants or starts are silently removed"
+            )
+        frame.attrs["sbp_data_audit"] = sbp_audit
     if frame["pid"].isna().any():
         raise ValueError("primary-arm participant identifiers must be nonmissing")
     primary_pids = set(frame["pid"])
@@ -329,22 +401,26 @@ def _validated_primary_frame(
         raise ValueError("a primary participant cannot have multiple treatment labels")
     if not frame["phase"].isin(PHASES).all():
         raise ValueError("all primary-arm starts must have a recognized phase")
-    future_counts = pd.to_numeric(
-        frame["_future_app_count"], errors="coerce"
-    ).to_numpy(dtype=float)
-    unusable_count = int(np.count_nonzero(
-        ~np.isfinite(future_counts) | (future_counts <= 0)
-    ))
-    if unusable_count:
-        raise ValueError(
-            f"{unusable_count} primary starts have zero, negative or nonfinite "
-            "future outcome counts; future-dependent dropping is not permitted"
-        )
+    if engagement_utility:
+        future_counts = pd.to_numeric(
+            frame["_future_app_count"], errors="coerce"
+        ).to_numpy(dtype=float)
+        unusable_count = int(np.count_nonzero(
+            ~np.isfinite(future_counts) | (future_counts <= 0)
+        ))
+        if unusable_count:
+            raise ValueError(
+                f"{unusable_count} primary starts have zero, negative or nonfinite "
+                "future outcome counts; future-dependent dropping is not permitted"
+            )
     numeric = [
         "sent_value", "prob_sent", "days_in_study", "age",
-        "_future_app_sum", "_future_app_count", "utility_longrun_app_open",
         *(f"g_{direction}" for direction in DIRECTIONS),
     ]
+    numeric.extend(
+        ["_future_app_sum", "_future_app_count", "utility_longrun_app_open"]
+        if engagement_utility else ["baseline_sbp", "last_sbp"]
+    )
     for column in numeric:
         values = pd.to_numeric(frame[column], errors="coerce").to_numpy(dtype=float)
         if not np.all(np.isfinite(values)):
@@ -359,14 +435,14 @@ def _validated_primary_frame(
         raise ValueError("primary-arm actions must be binary")
     if not frame["prob_sent"].between(0, 1, inclusive="neither").all():
         raise ValueError("primary-arm probabilities must lie strictly between 0 and 1")
-    if (frame["_future_app_count"] <= 0).any():
+    if engagement_utility and (frame["_future_app_count"] <= 0).any():
         raise ValueError("zero future outcome counts cannot be dropped or analyzed")
-    outcome = pd.to_numeric(frame["app_open_value"], errors="coerce")
-    if (frame["app_open_value"].notna() & outcome.isna()).any():
+    app_outcome = pd.to_numeric(frame["app_open_value"], errors="coerce")
+    if (frame["app_open_value"].notna() & app_outcome.isna()).any():
         raise ValueError("observed app-opening outcomes must be numeric")
-    if not outcome.dropna().isin([0, 1]).all():
+    if not app_outcome.dropna().isin([0, 1]).all():
         raise ValueError("observed app-opening outcomes must be finite binary values")
-    frame["app_open_value"] = outcome
+    frame["app_open_value"] = app_outcome
     timestamps = pd.to_datetime(frame["date_created"], errors="coerce", utc=True)
     invalid_timestamps = int(timestamps.isna().sum())
     if invalid_timestamps:
@@ -385,6 +461,18 @@ def _validated_primary_frame(
         "n_primary_rows": int(len(frame)),
     }
     for _, group in frame.groupby("pid", sort=False):
+        if not engagement_utility:
+            for column in ("baseline_sbp", "last_sbp"):
+                values = group[column].to_numpy(dtype=float)
+                if not np.allclose(values, values[0], rtol=0, atol=SBP_REPEATED_VALUE_ATOL):
+                    raise ValueError(
+                        f"primary-arm {column} must be constant within each participant "
+                        f"(absolute tolerance {SBP_REPEATED_VALUE_ATOL:g} mmHg); "
+                        "no participants or starts are silently removed"
+                    )
+                # Canonicalize permitted floating-point repetition noise so
+                # each participant has one fixed terminal utility.
+                frame.loc[group.index, column] = values[0]
         if np.any(np.diff(group["days_in_study"].to_numpy()) < 0):
             raise ValueError("prepared participant rows must be chronologically ordered")
         elapsed = group["date_created"].diff()
@@ -415,6 +503,8 @@ def _validated_primary_frame(
             )
             frame.loc[group.index, "_prior_app_open_value"] = available_previous
             frame.loc[group.index, "g_prior_engagement"] = available_direction
+        if not engagement_utility:
+            continue
         expected_count = group["app_open_value"].notna().to_numpy()[::-1].cumsum()[::-1]
         expected_sum = (
             group["app_open_value"].fillna(0).to_numpy()[::-1].cumsum()[::-1]
@@ -441,8 +531,11 @@ def _validated_primary_frame(
     return frame
 
 
-def _participant_cache(frame: pd.DataFrame) -> list[_ParticipantPairs]:
+def _participant_cache(
+    frame: pd.DataFrame, *, outcome: str = "longrun_app_open",
+) -> list[_ParticipantPairs]:
     """Build each participant's pair features once, plus regression statistics."""
+    families = _outcome_families(outcome)
     cached = []
     phase_ids = {phase: index for index, phase in enumerate(PHASES)}
     for pid, group in frame.groupby("pid", sort=False):
@@ -461,6 +554,11 @@ def _participant_cache(frame: pd.DataFrame) -> list[_ParticipantPairs]:
         prob = group["prob_sent"].to_numpy(dtype=float)
         if not np.allclose(features[:, width:], action[future, None] * base):
             raise ValueError("the application action-interaction feature map changed")
+        if outcome == "sbp_improvement_10mmhg":
+            # Baseline SBP is available before every assignment. The final
+            # endpoint is a response only, never a Q or F predictor.
+            base = np.column_stack((base, group["baseline_sbp"].to_numpy()[future] / 100.0))
+            features = np.column_stack((base, action[future, None] * base))
         g = group[[f"g_{direction}" for direction in DIRECTIONS]].to_numpy(dtype=float)
         e = action - prob
         increments = g * e[:, None]
@@ -473,9 +571,9 @@ def _participant_cache(frame: pd.DataFrame) -> list[_ParticipantPairs]:
         # Assignment order within a tied timestamp is not established by a
         # sort key. Exclude the whole tied block from predictable controls.
         prefix = before[np.maximum(start, strictly_earlier[future])] - before[start]
-        outcome = group["app_open_value"]
-        observed = np.r_[0.0, outcome.notna().to_numpy().cumsum()]
-        opened = np.r_[0.0, outcome.fillna(0).to_numpy().cumsum()]
+        app_outcome = group["app_open_value"]
+        observed = np.r_[0.0, app_outcome.notna().to_numpy().cumsum()]
+        opened = np.r_[0.0, app_outcome.fillna(0).to_numpy().cumsum()]
         since_start_end = np.maximum(start, closed[future])
         # Only outcomes whose full 30-minute windows have closed enter this
         # map. Since-start totals exclude assignments before the start even
@@ -490,12 +588,17 @@ def _participant_cache(frame: pd.DataFrame) -> list[_ParticipantPairs]:
                 (observed[since_start_end] - observed[start]) / 180.0,
             )
         )
-        utility = group["utility_longrun_app_open"].to_numpy(dtype=float)
-        future_sum = group["_future_app_sum"].to_numpy(dtype=float)
-        future_count = group["_future_app_count"].to_numpy(dtype=float)
-        targets = np.column_stack(
-            (utility[start], future_sum[future] / future_count[start])
-        )
+        if outcome == "longrun_app_open":
+            utility = group["utility_longrun_app_open"].to_numpy(dtype=float)
+            future_sum = group["_future_app_sum"].to_numpy(dtype=float)
+            future_count = group["_future_app_count"].to_numpy(dtype=float)
+            targets = np.column_stack(
+                (utility[start], future_sum[future] / future_count[start])
+            )
+        else:
+            utility = (group["baseline_sbp"].to_numpy(dtype=float)
+                       - group["last_sbp"].to_numpy(dtype=float)) / 10.0
+            targets = utility[start, None]
         phases = group["phase"].map(phase_ids).to_numpy(dtype=int)
         counts = np.bincount(phases, minlength=len(PHASES)).astype(float)
         direct = np.zeros((len(PHASES), len(DIRECTIONS)))
@@ -509,7 +612,7 @@ def _participant_cache(frame: pd.DataFrame) -> list[_ParticipantPairs]:
                 future_directions=g[future], prefix_scores=prefix,
                 pair_phases=phases[start], counts=counts, direct=direct,
                 start_ids=start, future_positions=future,
-                future_base=future_base,
+                future_base=future_base, families=families,
             )
         )
     return cached
@@ -530,17 +633,18 @@ def _fit_coefficients(
         coefficients, *_ = np.linalg.lstsq(gram + regularizer, rhs, rcond=None)
     if not np.all(np.isfinite(coefficients)):
         raise ValueError("continuation regression produced nonfinite coefficients")
-    return {family: coefficients[:, index].copy() for index, family in enumerate(FAMILIES)}
+    families = cached[int(indices[0])].families
+    return {family: coefficients[:, index].copy() for index, family in enumerate(families)}
 
 
 def _evaluate(
     person: _ParticipantPairs, coefficients: dict[str, np.ndarray]
 ) -> tuple[np.ndarray, np.ndarray]:
-    shape = (len(FAMILIES), len(PHASES), len(DIRECTIONS))
+    shape = (len(person.families), len(PHASES), len(DIRECTIONS))
     x = np.zeros(shape)
     z = np.zeros(shape)
     width = person.base.shape[1]
-    for family_index, family in enumerate(FAMILIES):
+    for family_index, family in enumerate(person.families):
         coef = coefficients[family]
         contrast = person.base @ coef[width:]
         q0 = person.base @ coef[:width]
@@ -662,8 +766,9 @@ def run_comparison(
     ridge: float = 1e-6,
     allow_small_sample: bool = False,
     engagement_history: str = "completed",
+    outcome: str = "longrun_app_open",
 ) -> dict[str, object]:
-    """Compare full-utility and legacy-tail estimators on identical starts.
+    """Compare estimators of the selected utility on identical starting decisions.
 
     The returned ``participant_totals`` and ``fold_models`` are in-memory
     audit seams containing participant information; callers must not export
@@ -675,6 +780,9 @@ def run_comparison(
     mode masks an unavailable immediately previous engagement outcome in Q
     and its supporting direction; previous-history mode retains the old
     short-gap rejection. Neither mode changes rows or the future utility.
+    Engagement retains full-utility and diagnostic legacy-tail families. SBP
+    uses only full-utility responses (baseline_sbp-last_sbp)/10, with baseline
+    as a predictor and the final endpoint excluded from prediction features.
     """
     if not isinstance(seed, (int, np.integer)) or seed < 0:
         raise ValueError("seed must be a nonnegative integer")
@@ -685,8 +793,11 @@ def run_comparison(
         raise ValueError("outer_folds and inner_folds must be integers of at least two")
     if not np.isfinite(ridge) or ridge < 0:
         raise ValueError("ridge must be finite and nonnegative")
-    frame = _validated_primary_frame(prepared_df, engagement_history=engagement_history)
-    cached = _participant_cache(frame)
+    families = _outcome_families(outcome)
+    frame = _validated_primary_frame(
+        prepared_df, engagement_history=engagement_history, outcome=outcome,
+    )
+    cached = _participant_cache(frame, outcome=outcome)
     n = len(cached)
     if n < 2 or (n < 3 and not allow_small_sample):
         raise ValueError(
@@ -698,7 +809,7 @@ def run_comparison(
     fold_map = analysis._assign_pid_folds(pids, outer_folds, int(seed))
     folds = np.asarray([fold_map[pid] for pid in pids])
     counts = np.stack([person.counts for person in cached])
-    shape = (n, len(FAMILIES), len(PHASES), len(DIRECTIONS))
+    shape = (n, len(families), len(PHASES), len(DIRECTIONS))
     numerators = {method: np.zeros(shape) for method in (*METHODS, *F_METHODS)}
     controls = np.zeros(shape)
     future_controls = {model: np.zeros((n, len(PHASES), len(DIRECTIONS)))
@@ -746,7 +857,7 @@ def run_comparison(
                     }
                 )
         lambdas = np.zeros(shape[1:])
-        for fi, family in enumerate(FAMILIES):
+        for fi, family in enumerate(families):
             for pi, phase in enumerate(PHASES):
                 for di, direction in enumerate(DIRECTIONS):
                     calibration = calibrate_ratio_prefix(
@@ -788,7 +899,7 @@ def run_comparison(
 
     direct = np.stack([person.direct for person in cached])
     totals_rows, estimate_rows, paired_rows = [], [], []
-    for fi, family in enumerate(FAMILIES):
+    for fi, family in enumerate(families):
         for pi, phase in enumerate(PHASES):
             m = counts[:, pi]
             for di, direction in enumerate(DIRECTIONS):
@@ -881,9 +992,30 @@ def run_comparison(
     future_status_counts = Counter(row["status"] for row in future_diagnostics)
     metadata = {
         "primary_arm": analysis.PRIMARY_TREATMENT,
-        "utility": "future average of observed app-opening outcomes",
+        "outcome_code": outcome,
+        "utility": ("future average of observed app-opening outcomes"
+                    if outcome == "longrun_app_open" else "final SBP improvement in 10-mmHg units"),
+        "utility_definition": (
+            "average of observed app-opening outcomes from each start through recorded follow-up"
+            if outcome == "longrun_app_open" else
+            "(baseline_sbp - last_sbp) / 10; one fixed terminal utility per participant, "
+            "repeated at every start and future decision; positive values mean lower final SBP"
+        ),
+        "outcome_scale": ("app-opening probability" if outcome == "longrun_app_open"
+                          else "10 mmHg improvement in final systolic blood pressure"),
+        "baseline_adjustment_policy": (
+            "not applicable to the engagement utility" if outcome == "longrun_app_open" else
+            "fixed baseline-minus-final change score; no fitted endpoint residualization. "
+            "Baseline SBP/100 enters Q and F predictors, with interactions in Q "
+            "and the full F model (the restricted F model keeps a treatment main effect); "
+            "final SBP is response-only. The historical global OLS residualized utility "
+            "is not reused. Adding the fixed baseline term to -last_sbp/10 preserves the population "
+            "future-policy derivative under the stated randomization/start assumptions, "
+            "but finite estimates differ from the historical fitted adjustment"
+        ),
         "primary_family": "full_utility",
-        "diagnostic_family": "legacy_tail",
+        "diagnostic_family": "legacy_tail" if outcome == "longrun_app_open" else None,
+        "families": list(families),
         "seed": int(seed), "outer_folds_requested": int(outer_folds),
         "outer_folds_used": int(len(np.unique(folds))),
         "inner_folds_requested": int(inner_folds), "ridge": float(ridge),
@@ -936,7 +1068,11 @@ def run_comparison(
             np.all(frame[f"g_{direction}"].to_numpy() == 0)
             for direction in DIRECTIONS
         )),
-        "zero_future_count_policy": "reject; never drop starts based on future counts",
+        "zero_future_count_policy": (
+            "reject; never drop starts based on future counts" if outcome == "longrun_app_open" else
+            "not required for terminal SBP; missing engagement is unavailable history, "
+            "not a reason to remove participants or starting decisions"
+        ),
         "engagement_window_minutes": 30,
         "engagement_timing_checked": True,
         "engagement_history": engagement_history,
@@ -989,13 +1125,28 @@ def run_comparison(
             "assumption-dependent diagnostic: the realized future outcome-count "
             "denominator need not be predictable, so truncating past utility "
             "need not preserve the full-utility target"
-        ),
+        ) if outcome == "longrun_app_open" else None,
         "uncertainty_note": (
             "SE ratios are descriptive estimated variance comparisons, not "
             "Monte Carlo efficiency ratios or evidence of a guaranteed gain"
         ),
         "audit_only_keys_never_export": ["participant_totals", "fold_models"],
     }
+    if outcome == "sbp_improvement_10mmhg":
+        metadata.update(
+            sbp_data_audit=frame.attrs["sbp_data_audit"],
+            sbp_repeated_values=(
+                f"both endpoints must be finite on every row and constant within "
+                f"participant at absolute tolerance {SBP_REPEATED_VALUE_ATOL:g} mmHg "
+                "(relative tolerance zero); use the first repeated value after validation"
+            ),
+            terminal_target_note=(
+                "full terminal utility at every pair; no utility prefix is removed, "
+                "so no engagement future-count/predictable-prefix equivalence is required. "
+                "Past-score and post-start F controls use the same fitted Q functions; "
+                "the pooled phase ratio is not claimed fully efficient"
+            ),
+        )
     return {
         "estimates": pd.DataFrame(estimate_rows),
         "paired_differences": pd.DataFrame(paired_rows),
