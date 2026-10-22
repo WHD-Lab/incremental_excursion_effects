@@ -40,6 +40,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                         help="Frozen paper reference Git commit (hex SHA).")
     parser.add_argument("--then-compare", action="store_true",
                         help="Run the new comparison only if all historical outputs match.")
+    parser.add_argument(
+        "--engagement-history", choices=["completed", "previous"], default="completed",
+        help="Engagement history for the new comparison only; frozen historical "
+             "replication is unchanged. Default: completed 30-minute windows.",
+    )
     parser.add_argument("--synthetic-check", action="store_true",
                         help="Only for the repository fixture; it cannot replicate real paper results.")
     return parser.parse_args(argv)
@@ -178,6 +183,7 @@ def main(argv: list[str] | None = None) -> int:
         "historical_settings": {"seed": 20260702, "n_bootstrap_compatibility": 1000,
                                 "policy_reference_probability": 0.8,
                                 "policy_smoothing_width": 0.05, "invalid_prob_action": "drop"},
+        "new_analysis_settings": {"engagement_history": args.engagement_history},
         "new_analysis_status": "not_requested" if not args.then_compare else "not_started",
     }
     try:
@@ -232,6 +238,7 @@ def main(argv: list[str] | None = None) -> int:
             "--seed", "20260702", "--outer-folds", "5", "--inner-folds", "3",
             "--ridge", "1e-6", "--policy-reference-probability", "0.8",
             "--policy-smoothing-width", "0.05", "--invalid-prob-action", "drop",
+            "--engagement-history", args.engagement_history,
         ]
         if args.synthetic_check:
             new_args.append("--synthetic-check")

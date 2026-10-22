@@ -278,7 +278,8 @@ def test_previous_engagement_window_must_close_before_next_decision(gap_minutes)
     )
     raw.loc[second, "days_in_study"] = raw.loc[first, "days_in_study"]
     with pytest.raises(ValueError, match="(?i)(30-minute|prior engagement)"):
-        run_comparison(_prepare(raw), outer_folds=3, inner_folds=2)
+        run_comparison(_prepare(raw), outer_folds=3, inner_folds=2,
+                       engagement_history="previous")
 
 
 def test_exactly_thirty_minutes_between_decisions_is_accepted():
@@ -665,8 +666,9 @@ def test_cli_synthetic_check_exports_only_aggregate_results(tmp_path, capsys):
     }
     manifest = json.loads((output / "efficiency_manifest.json").read_text())
     assert manifest["input_kind"] == "synthetic_fixture"
-    assert manifest["schema_version"] == 2
+    assert manifest["schema_version"] == 3
     assert manifest["status"] == "complete"
+    assert manifest["settings"]["engagement_history"] == "completed"
     assert manifest["settings"]["synthetic_check"] is True
     assert manifest["analysis"]["n_dropped_invalid_prob_rows"] == 1
     assert manifest["analysis"]["engagement_data_audit"]["completeness_status"] == "unverified"

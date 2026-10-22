@@ -57,6 +57,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--invalid-prob-action", choices=["error", "drop"],
                         default="error")
     parser.add_argument(
+        "--engagement-history", choices=["completed", "previous"], default="completed",
+        help="Use the previous opportunity's engagement only after its 30-minute "
+             "window closes (completed), or require all previous outcomes to be "
+             "available and stop on overlapping windows (previous).",
+    )
+    parser.add_argument(
         "--audit-only", action="store_true",
         help="Write the local engagement data audit without fitting estimators.",
     )
@@ -141,7 +147,7 @@ def write_outputs(result: dict, out: Path, args: argparse.Namespace) -> None:
         out / "efficiency_future_score.csv", index=False
     )
     manifest = {
-        "schema_version": 2,
+        "schema_version": 3,
         "status": "complete",
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "input_kind": "synthetic_fixture" if args.synthetic_check else "private_local_file",
@@ -152,7 +158,7 @@ def write_outputs(result: dict, out: Path, args: argparse.Namespace) -> None:
                 "seed", "outer_folds", "inner_folds", "ridge",
                 "policy_reference_probability", "policy_smoothing_width",
                 "invalid_prob_action", "synthetic_check",
-                "audit_only",
+                "audit_only", "engagement_history",
             )
         },
         "software": {"numpy": np.__version__, "pandas": pd.__version__,
@@ -176,9 +182,20 @@ def write_outputs(result: dict, out: Path, args: argparse.Namespace) -> None:
         "F responses use inner-held-out full-utility Q contrasts; validation "
         "participants are excluded from every fit used for their corrections.\n"
         "No pre-start controls are added; this phase ratio is not claimed efficient.\n\n"
-        "Input checks reject undefined future-average utilities and previous "
-        "engagement outcomes used before their 30-minute window closes. "
-        "date_created must represent the actual assignment time.\n\n"
+        "Input checks reject undefined future-average utilities. "
+        "In completed-history mode, previous-opportunity engagement is missing "
+        "until its 30-minute window closes; no older outcome is substituted. "
+        "Cumulative engagement history uses completed windows only. "
+        "The prior-engagement direction is zero while that previous result "
+        "is unavailable, so it differs from the historical direction at those "
+        "decisions. The dosage direction and future utility are unchanged. "
+        "Previous-history mode instead rejects such overlapping windows. "
+        "Both modes exclude same-timestamp assignments from past-score controls. "
+        "All analysis rows are retained.\n"
+        "date_created must represent assignment time, and outcomes and their "
+        "observed/missing status must be available at the 30-minute endpoint, "
+        "before any assignment at exactly that endpoint. Timestamp handling "
+        "does not establish the conditional randomization law for tied assignments.\n\n"
         "Read ENGAGEMENT_DATA_AUDIT.txt and engagement_data_audit.json for "
         "raw/retained outcome coverage, assignment groups, and follow-up. "
         "Passing internal checks cannot establish that all source decisions "
@@ -263,6 +280,7 @@ def main(argv: list[str] | None = None) -> int:
             prepared, seed=args.seed, outer_folds=args.outer_folds,
             inner_folds=args.inner_folds, ridge=args.ridge,
             allow_small_sample=args.synthetic_check,
+            engagement_history=args.engagement_history,
         )
         result["metadata"]["n_dropped_invalid_prob_rows"] = int(
             prepared.attrs.get("n_dropped_invalid_prob_rows", 0)

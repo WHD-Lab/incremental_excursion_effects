@@ -73,6 +73,7 @@ analysis_run="replication_then_efficiency_$(date +%Y%m%d_%H%M%S)"
 uv run --locked python -m application_lowsalt4life.reproduce_paper \
   --input "$HOME/Downloads/engage_distal.csv" \
   --out "$HOME/Downloads/lowsalt4life_outputs/$analysis_run" \
+  --engagement-history completed \
   --then-compare
 ```
 
@@ -111,7 +112,26 @@ Read `REPLICATION_READ_ME.txt` and `replication_report.json` in the run folder.
 changes between stages without exporting its fingerprint or contents.
 
 The optional new comparison uses the same input, seed, and original four-row
-exclusion rule. It keeps all current audit and timing checks. If it stops,
+exclusion rule. The explicit `--engagement-history completed` setting applies
+only to the new comparison, never to the frozen historical replay. It retains
+all analysis rows, masks the previous opportunity's engagement until that
+30-minute window closes, and builds cumulative outcome history from completed
+windows. No older response is substituted for an unavailable previous one.
+Past-score controls exclude same-timestamp assignments. The supporting
+prior-engagement direction is zero when the previous result is unavailable;
+the dosage, current-policy, and context directions and future utility are
+unchanged. The manifest records the history convention and aggregate counts.
+`--engagement-history previous` retains the original short-gap rejection.
+
+Verify that `date_created` records assignment time, that the recorded decision
+sequence is meaningful, and that final outcome values and their observed/missing
+status are available when the 30-minute window closes, before any assignment
+at exactly that endpoint. Longer reporting delays need an availability-time
+definition. Tied times still require the usual conditional-randomization
+assumption; the corrected controls do not establish within-time ordering or
+independence from this extract.
+
+The new comparison keeps the other audit and timing checks. If it stops,
 the successful historical replication report is preserved; do not remove
 short-gap rows or otherwise change the sample to force the new run through.
 Execution/error logs stay in the private run folder. Review only aggregate
@@ -154,6 +174,7 @@ uv run --locked python -m application_lowsalt4life.compare_efficiency \
   --input "$HOME/Downloads/engage_distal.csv" \
   --out "$HOME/Downloads/lowsalt4life_outputs/$analysis_run" \
   --seed 20260702 --outer-folds 5 --inner-folds 3 --ridge 1e-6 \
+  --engagement-history completed \
   --policy-reference-probability 0.8 --policy-smoothing-width 0.05 \
   --invalid-prob-action error
 ```

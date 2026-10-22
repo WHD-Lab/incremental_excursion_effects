@@ -165,10 +165,28 @@ control uses the accumulated direction-weighted treatment score strictly
 before the current decision. Its contrast is multiplied by the current
 centered treatment, without an additional current-direction factor.
 The comparison requires valid, ordered `date_created` assignment timestamps.
-It stops if a previous observed engagement outcome is used less than 30 minutes
-after its assignment, because that outcome's measurement window may not yet
-have closed. The analyst must verify that these timestamps represent assignment
-times and that the outcomes were available when their windows closed.
+Its default `--engagement-history completed` uses the immediately previous
+opportunity's engagement only when that opportunity's 30-minute window has
+closed; otherwise both previous-outcome indicators are zero. It does not
+substitute an older response. The prior-engagement direction is likewise zero
+while the previous result is unavailable. This changes that supporting
+direction at affected decisions; the dosage, current-policy, and context
+directions and the future-average utility are unchanged. No analysis rows are
+removed. `--engagement-history previous` preserves the earlier rejection of
+short gaps for checking the original previous-outcome convention.
+
+F regression history includes only completed outcome windows. Past-score
+controls in both modes include only assignments at strictly earlier timestamps,
+starting at the selected decision; same-timestamp actions are excluded. These
+are conservative predictable controls, not a claim to the full theoretical
+past-score correction when assignment times are tied. The recorded decision
+sequence still defines the immediately previous opportunity and the utility.
+The analyst must verify that timestamps represent assignment times, that the
+recorded sequence is meaningful, that observed/missing outcomes are finalized
+and available at window closure, and that closure precedes any assignment at
+exactly the 30-minute endpoint. Logged probabilities must be the actual
+conditional randomization probabilities; timestamp handling alone cannot
+establish the assignment law for simultaneous decisions.
 
 For each outer training set, inner participant folds supply held-out
 contributions for calibration. For a phase and direction let `X_i`, `Z_i`,

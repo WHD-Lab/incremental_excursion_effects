@@ -301,7 +301,11 @@ class _ParticipantPairs:
     future_base: np.ndarray
 
 
-def _validated_primary_frame(prepared: pd.DataFrame) -> pd.DataFrame:
+def _validated_primary_frame(
+    prepared: pd.DataFrame, *, engagement_history: str = "completed",
+) -> pd.DataFrame:
+    if engagement_history not in {"completed", "previous"}:
+        raise ValueError("engagement_history must be 'completed' or 'previous'")
     required = {
         "pid", "treatment", "sent_value", "prob_sent", "app_open_value",
         "days_in_study", "date_created", "age", "gender", "message_type", "phase",
@@ -371,17 +375,46 @@ def _validated_primary_frame(prepared: pd.DataFrame) -> pd.DataFrame:
         )
     frame["date_created"] = timestamps
     frame = frame.reset_index(drop=True)
-    premature_prior_outcomes = 0
+    history_diagnostics = {
+        "premature_previous_outcome_count": 0,
+        "masked_previous_outcome_count": 0,
+        "prior_engagement_direction_changed_count": 0,
+        "closed_previous_outcome_count": 0,
+        "same_timestamp_group_count": 0,
+        "same_timestamp_row_count": 0,
+        "n_primary_rows": int(len(frame)),
+    }
     for _, group in frame.groupby("pid", sort=False):
         if np.any(np.diff(group["days_in_study"].to_numpy()) < 0):
             raise ValueError("prepared participant rows must be chronologically ordered")
         elapsed = group["date_created"].diff()
         if elapsed.lt(pd.Timedelta(0)).any():
             raise ValueError("primary decision timestamps must be chronological per participant")
-        previous_outcome_known = group["app_open_value"].shift().notna()
-        premature_prior_outcomes += int(
-            (previous_outcome_known & elapsed.lt(pd.Timedelta(minutes=30))).sum()
+        previous_outcome = group["app_open_value"].shift()
+        previous_closed = elapsed.ge(pd.Timedelta(minutes=30))
+        pending_previous = previous_outcome.notna() & ~previous_closed
+        history_diagnostics["premature_previous_outcome_count"] += int(pending_previous.sum())
+        history_diagnostics["closed_previous_outcome_count"] += int(
+            (previous_outcome.notna() & previous_closed).sum()
         )
+        tied = group["date_created"].duplicated(keep=False)
+        history_diagnostics["same_timestamp_row_count"] += int(tied.sum())
+        history_diagnostics["same_timestamp_group_count"] += int(
+            group.loc[tied, "date_created"].nunique()
+        )
+        if engagement_history == "completed":
+            # Keep the immediately previous opportunity, without backfilling
+            # an older closed outcome when that previous window is pending.
+            available_previous = previous_outcome.where(previous_closed)
+            available_direction = np.select(
+                [available_previous.eq(1), available_previous.eq(0)], [1.0, -1.0], default=0.0,
+            )
+            history_diagnostics["masked_previous_outcome_count"] += int(pending_previous.sum())
+            history_diagnostics["prior_engagement_direction_changed_count"] += int(
+                np.count_nonzero(group["g_prior_engagement"].to_numpy() != available_direction)
+            )
+            frame.loc[group.index, "_prior_app_open_value"] = available_previous
+            frame.loc[group.index, "g_prior_engagement"] = available_direction
         expected_count = group["app_open_value"].notna().to_numpy()[::-1].cumsum()[::-1]
         expected_sum = (
             group["app_open_value"].fillna(0).to_numpy()[::-1].cumsum()[::-1]
@@ -397,12 +430,14 @@ def _validated_primary_frame(prepared: pd.DataFrame) -> pd.DataFrame:
             )
         ):
             raise ValueError("prepared future utilities/counts are inconsistent with outcomes")
-    if premature_prior_outcomes:
+    premature_prior_outcomes = history_diagnostics["premature_previous_outcome_count"]
+    if engagement_history == "previous" and premature_prior_outcomes:
         raise ValueError(
             f"{premature_prior_outcomes} primary decisions occur before the previous "
             "30-minute app-opening window closes; prior engagement is not "
             "established as predictable"
         )
+    frame.attrs["engagement_history_diagnostics"] = history_diagnostics
     return frame
 
 
@@ -429,20 +464,30 @@ def _participant_cache(frame: pd.DataFrame) -> list[_ParticipantPairs]:
         g = group[[f"g_{direction}" for direction in DIRECTIONS]].to_numpy(dtype=float)
         e = action - prob
         increments = g * e[:, None]
-        before = np.vstack((np.zeros((1, len(DIRECTIONS))), np.cumsum(increments, axis=0)[:-1]))
-        prefix = before[future] - before[start]
+        timestamps = group["date_created"].to_numpy(dtype="datetime64[ns]")
+        strictly_earlier = np.searchsorted(timestamps, timestamps, side="left")
+        closed = np.searchsorted(
+            timestamps, timestamps - np.timedelta64(30, "m"), side="right",
+        )
+        before = np.vstack((np.zeros((1, len(DIRECTIONS))), np.cumsum(increments, axis=0)))
+        # Assignment order within a tied timestamp is not established by a
+        # sort key. Exclude the whole tied block from predictable controls.
+        prefix = before[np.maximum(start, strictly_earlier[future])] - before[start]
         outcome = group["app_open_value"]
-        observed_before = np.r_[0.0, outcome.notna().to_numpy().cumsum()[:-1]]
-        opened_before = np.r_[0.0, outcome.fillna(0).to_numpy().cumsum()[:-1]]
-        # Only completed past outcomes and earlier assignments enter this map.
+        observed = np.r_[0.0, outcome.notna().to_numpy().cumsum()]
+        opened = np.r_[0.0, outcome.fillna(0).to_numpy().cumsum()]
+        since_start_end = np.maximum(start, closed[future])
+        # Only outcomes whose full 30-minute windows have closed enter this
+        # map. Since-start totals exclude assignments before the start even
+        # when their windows close after the start.
         # Scaling uses a fixed 180-day constant, never the eventual row count.
         future_base = np.column_stack(
             (
                 base, prefix / np.sqrt(180.0),
-                opened_before[future] / 180.0,
-                observed_before[future] / 180.0,
-                (opened_before[future] - opened_before[start]) / 180.0,
-                (observed_before[future] - observed_before[start]) / 180.0,
+                opened[closed[future]] / 180.0,
+                observed[closed[future]] / 180.0,
+                (opened[since_start_end] - opened[start]) / 180.0,
+                (observed[since_start_end] - observed[start]) / 180.0,
             )
         )
         utility = group["utility_longrun_app_open"].to_numpy(dtype=float)
@@ -616,6 +661,7 @@ def run_comparison(
     inner_folds: int = 3,
     ridge: float = 1e-6,
     allow_small_sample: bool = False,
+    engagement_history: str = "completed",
 ) -> dict[str, object]:
     """Compare full-utility and legacy-tail estimators on identical starts.
 
@@ -625,7 +671,10 @@ def run_comparison(
     explicit opt-in, sets unavailable calibration coefficients and F controls
     to zero, and suppresses scientific Wald inference. F responses use only
     inner-held-out full-utility Q contrasts; the full and restricted F fits
-    share these responses and leave the Q fits unchanged.
+    share these responses and leave the Q fits unchanged. Completed-history
+    mode masks an unavailable immediately previous engagement outcome in Q
+    and its supporting direction; previous-history mode retains the old
+    short-gap rejection. Neither mode changes rows or the future utility.
     """
     if not isinstance(seed, (int, np.integer)) or seed < 0:
         raise ValueError("seed must be a nonnegative integer")
@@ -636,7 +685,7 @@ def run_comparison(
         raise ValueError("outer_folds and inner_folds must be integers of at least two")
     if not np.isfinite(ridge) or ridge < 0:
         raise ValueError("ridge must be finite and nonnegative")
-    frame = _validated_primary_frame(prepared_df)
+    frame = _validated_primary_frame(prepared_df, engagement_history=engagement_history)
     cached = _participant_cache(frame)
     n = len(cached)
     if n < 2 or (n < 3 and not allow_small_sample):
@@ -859,9 +908,11 @@ def run_comparison(
             "restricted": "same predictable base, treatment main effect only",
         },
         "future_score_features": (
-            "existing Q start/current-history base; accumulated earlier scores "
-            "for each direction; completed app-opening sums/counts before the "
-            "current decision and since the start; fixed 180 scaling; no future "
+            "Q start/current-history base using available previous engagement; "
+            "accumulated scores at strictly earlier timestamps for each direction; "
+            "app-opening sums/counts whose 30-minute windows are closed before the "
+            "current assignment, with since-start totals restricted to assignments "
+            "at or after the start; fixed 180 scaling; no future "
             "counts, future outcomes, eventual duration, or last-record indicator"
         ),
         "future_score_response": (
@@ -888,6 +939,38 @@ def run_comparison(
         "zero_future_count_policy": "reject; never drop starts based on future counts",
         "engagement_window_minutes": 30,
         "engagement_timing_checked": True,
+        "engagement_history": engagement_history,
+        "engagement_history_diagnostics": frame.attrs["engagement_history_diagnostics"],
+        "engagement_history_definition": (
+            "immediately previous opportunity's observed engagement is available "
+            "only at or after its assignment timestamp plus 30 minutes; pending "
+            "or missing previous outcomes are unavailable, with no older-outcome backfill"
+            if engagement_history == "completed" else
+            "historical previous-opportunity engagement; reject an observed previous "
+            "outcome whose 30-minute window is still pending"
+        ),
+        "engagement_availability_assumptions": (
+            "date_created records actual assignment time; the finalized 30-minute "
+            "engagement outcome and its observed/missing status are available at "
+            "assignment time plus 30 minutes. At an exact shared endpoint, window "
+            "closure is assumed to precede the next assignment. Recorded row order "
+            "still defines the immediately previous opportunity and utility when "
+            "timestamps tie; excluding tied assignments from controls does not "
+            "validate that sequence or the joint assignment law"
+        ),
+        "prior_engagement_direction_note": (
+            "completed mode sets g_prior_engagement to +1/-1 for the available "
+            "immediately previous outcome and zero otherwise; this can change the "
+            "supporting prior-engagement direction relative to the historical "
+            "analysis. Dosage, logged-policy and context directions, rows, starts "
+            "and complete future utilities are unchanged"
+        ),
+        "past_score_history_definition": (
+            "controls include scores from assignments at or after the start and "
+            "strictly earlier timestamps than the current assignment; all same-time "
+            "assignments are excluded. This timestamp-safe control need not equal "
+            "the full index-ordered past-score C, and no full C-efficiency claim is made"
+        ),
         "phase_aggregation": (
             "ratio of participant numerator and start-count totals; all primary "
             "participants, including zero-start participants, enter every phase"
