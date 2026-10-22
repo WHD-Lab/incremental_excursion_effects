@@ -93,6 +93,16 @@ prior-engagement figure, SBP, and descriptive pJITAI results, together with the
 broader saved summaries. A numerical or rendering mismatch stops the workflow;
 do not change tolerances or select a seed merely to obtain a pass.
 
+The frozen writer and ten saved broad CSVs differ in one presentation detail:
+the writer appends `Estimate (95% CI)`, while those saved CSVs contain its two
+source columns separately. The verifier checks every original column and
+accepts only this known appended column, after checking that each cell exactly
+joins `Estimate`, a space, and `95% CI`. The report explicitly records this as
+`validated_added_columns`; it does not rewrite results or relax tolerances.
+Other added, missing, or reordered columns still fail verification. This fixes
+the earlier report in which all raw estimates and LaTeX tables matched but
+these ten CSVs failed solely on their column layout.
+
 Read `REPLICATION_READ_ME.txt` and `replication_report.json` in the run folder.
 `status: matched` confirms computational reproduction of the saved findings.
 `historical/` holds the replay, `reference/` holds frozen code/outputs, and

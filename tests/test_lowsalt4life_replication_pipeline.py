@@ -185,3 +185,21 @@ def test_exception_in_new_stage_does_not_erase_verified_replication(tmp_path, mo
     assert workflow["status"] == "historical_replicated_new_analysis_stopped"
     assert workflow["replication_status"] == "matched"
     assert workflow["new_analysis_status"] == "failed"
+
+
+def test_readme_explains_validated_display_column_and_mismatch_reason(tmp_path):
+    report = {
+        "status": "mismatch", "reference_commit": pipeline.PAPER_REFERENCE,
+        "files": [
+            {"file": "lowsalt4life_table_main.csv", "status": "numeric_match",
+             "validated_added_columns": ["Estimate (95% CI)"]},
+            {"file": "lowsalt4life_table_message_type.csv", "status": "mismatch",
+             "reason": "shape_or_column_order"},
+        ],
+    }
+    pipeline._write_report(report, tmp_path)
+    readme = (tmp_path / "REPLICATION_READ_ME.txt").read_text()
+    assert "validated redundant display column: Estimate (95% CI)" in readme
+    assert "(shape_or_column_order)" in readme
+    assert "Every original column is checked under the same rules" in readme
+    assert "tolerances are unchanged" in readme

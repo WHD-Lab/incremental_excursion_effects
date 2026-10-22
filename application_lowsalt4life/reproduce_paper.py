@@ -120,7 +120,24 @@ def _write_report(report: dict, out: Path) -> None:
         "Reproduction does not resolve existing causal-target or inference qualifications.",
         "",
     ]
-    lines.extend(f"{item['file']}: {item['status']}" for item in report.get("files", []))
+    for item in report.get("files", []):
+        line = f"{item['file']}: {item['status']}"
+        if item.get("validated_added_columns"):
+            line += " (validated redundant display column: " + ", ".join(
+                item["validated_added_columns"]
+            ) + ")"
+        if item.get("reason"):
+            line += " (" + item["reason"] + ")"
+        lines.append(line)
+    if any(item.get("validated_added_columns") for item in report.get("files", [])):
+        lines.extend([
+            "",
+            "The frozen writer appends Estimate (95% CI) to ten broad CSVs;",
+            "the saved reference CSVs predate that redundant display column.",
+            "Every original column is checked under the same rules, and the added",
+            "column must exactly concatenate Estimate, a space, and 95% CI.",
+            "Historical outputs are not rewritten; tolerances are unchanged.",
+        ])
     lines.extend(["", "Review JSON details locally. Execution/error logs remain private."])
     (out / "REPLICATION_READ_ME.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

@@ -30,6 +30,11 @@ HISTORICAL_FILENAMES = tuple(sorted([
       for extension in ("csv", "tex")),
 ]))
 _PRIVATE_MANIFEST_KEYS = {"input_file", "input_path", "input_path_note"}
+_DISPLAY_COLUMN = "Estimate (95% CI)"
+DISPLAY_COMPATIBLE_FILENAMES = tuple(
+    f"lowsalt4life_table_{name}.csv" for name in _TABLES
+    if name not in {"alternative_directions", "pjitai_secondary", "primary_compact", "sbp_dosage"}
+)
 
 
 def _count_column(column: str) -> bool:
@@ -46,12 +51,33 @@ def _read_csv(raw: bytes) -> tuple[list[str], np.ndarray]:
     return rows[0], np.asarray(rows[1:], dtype=object).reshape(-1, len(rows[0]))
 
 
-def _csv_comparison(expected: bytes, actual: bytes, rtol: float, atol: float) -> dict:
+def _csv_comparison(
+    expected: bytes, actual: bytes, rtol: float, atol: float, *, filename: str | None = None,
+) -> dict:
     columns, left = _read_csv(expected)
     actual_columns, right = _read_csv(actual)
-    result = {"rows": int(left.shape[0]), "columns": len(columns)}
+    result = {"rows": int(left.shape[0]), "columns": len(columns),
+              "actual_rows": int(right.shape[0]), "actual_columns": len(actual_columns)}
+    if len(set(columns)) != len(columns) or len(set(actual_columns)) != len(actual_columns):
+        return {**result, "status": "mismatch", "reason": "duplicate_columns"}
+    # A historical writer added this redundant display field after the saved
+    # broad CSVs were generated. Accept only that documented appended field.
+    if (filename in DISPLAY_COMPATIBLE_FILENAMES and _DISPLAY_COLUMN not in columns
+            and actual_columns == [*columns, _DISPLAY_COLUMN]
+            and left.shape[0] == right.shape[0]
+            and "Estimate" in columns and "95% CI" in columns):
+        derived = right[:, columns.index("Estimate")] + " " + right[:, columns.index("95% CI")]
+        invalid = derived != right[:, -1]
+        if np.any(invalid):
+            return {**result, "status": "mismatch", "reason": "invalid_added_display_column",
+                    "mismatched_columns": [_DISPLAY_COLUMN],
+                    "differing_cells": int(np.count_nonzero(invalid))}
+        result["validated_added_columns"] = [_DISPLAY_COLUMN]
+        actual_columns, right = actual_columns[:-1], right[:, :-1]
     if columns != actual_columns or left.shape != right.shape:
-        return {**result, "status": "mismatch", "reason": "shape_or_column_order"}
+        return {**result, "status": "mismatch", "reason": "shape_or_column_order",
+                "missing_columns": [column for column in columns if column not in actual_columns],
+                "unexpected_column_count": sum(column not in columns for column in actual_columns)}
     mismatches, numeric_columns = [], []
     max_absolute = max_relative = 0.0
     differing_cells = overflow_discrepancies = 0
@@ -150,6 +176,9 @@ def verify_replication(
     integral numeric equality. Other numeric cells use
     ``abs(actual-expected) <= atol + rtol*abs(expected)``; strings match exactly.
     TEX/DAT files match after CRLF/trailing-whitespace normalization.
+    Ten named broad CSVs may append only ``Estimate (95% CI)``, validated as
+    the exact concatenation of their existing ``Estimate`` and ``95% CI`` cells.
+    All original columns still undergo the same verification.
     Every original non-private manifest field must match exactly; additive
     top-level audit/software metadata is allowed. No input file is accessed.
     Returned discrepancies identify files/columns/counts, never cell values.
@@ -181,7 +210,7 @@ def verify_replication(
         exact = actual == expected
         try:
             if name.endswith(".csv"):
-                comparison = _csv_comparison(expected, actual, rtol, atol)
+                comparison = _csv_comparison(expected, actual, rtol, atol, filename=name)
             elif name.endswith(".json"):
                 comparison = _manifest_comparison(expected, actual)
             else:

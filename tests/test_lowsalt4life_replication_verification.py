@@ -2,11 +2,13 @@
 
 import json
 from pathlib import Path
+import shutil
 
+import pandas as pd
 import pytest
 
 from application_lowsalt4life.replication_verification import (
-    HISTORICAL_FILENAMES, verify_replication,
+    DISPLAY_COMPATIBLE_FILENAMES, HISTORICAL_FILENAMES, verify_replication,
 )
 
 
@@ -143,3 +145,52 @@ def test_missing_required_file_is_a_failure(bundles, directory):
 def test_tolerances_must_be_finite_and_nonnegative(bundles, tolerance):
     with pytest.raises(ValueError):
         verify_replication(*bundles, rtol=tolerance)
+
+
+@pytest.mark.parametrize("name", DISPLAY_COMPATIBLE_FILENAMES)
+def test_known_appended_display_column_is_validated_and_reported(bundles, name):
+    (bundles[1] / name).write_text('phase,Estimate,95% CI,n_participants\nearly,0.055,"(0.014, 0.096)",94\n')
+    (bundles[0] / name).write_text('phase,Estimate,95% CI,n_participants,Estimate (95% CI)\nearly,0.055,"(0.014, 0.096)",94,"0.055 (0.014, 0.096)"\n')
+    report = verify_replication(*bundles)
+    assert report["status"] == "matched"
+    assert _record(report, name)["validated_added_columns"] == ["Estimate (95% CI)"]
+    assert _record(report, name)["status"] == "numeric_match"
+
+
+@pytest.mark.parametrize("header,row", [
+    ('phase,Estimate,95% CI,n_participants,Estimate (95% CI)', 'early,0.055,"(0.014, 0.096)",94,wrong'),
+    ('phase,Estimate,95% CI,n_participants,Estimate (95% CI)', 'early,0.055,"(0.014, 0.096)",94.000001,"0.055 (0.014, 0.096)"'),
+    ('phase,Estimate,95% CI,n_participants,Estimate (95% CI)', 'early,0.075,"(0.014, 0.096)",94,"0.075 (0.014, 0.096)"'),
+    ('Estimate (95% CI),phase,Estimate,95% CI,n_participants', '"0.055 (0.014, 0.096)",early,0.055,"(0.014, 0.096)",94'),
+    ('phase,Estimate,95% CI,n_participants,Estimate (95% CI),extra', 'early,0.055,"(0.014, 0.096)",94,"0.055 (0.014, 0.096)",value'),
+    ('phase,Estimate,95% CI,n_participants,Estimate', 'early,0.055,"(0.014, 0.096)",94,0.055'),
+])
+def test_compatibility_rejects_bad_display_original_data_and_arbitrary_columns(bundles, header, row):
+    name = "lowsalt4life_table_main.csv"
+    (bundles[1] / name).write_text('phase,Estimate,95% CI,n_participants\nearly,0.055,"(0.014, 0.096)",94\n')
+    (bundles[0] / name).write_text(f"{header}\n{row}\n")
+    assert verify_replication(*bundles)["status"] == "mismatch"
+
+
+def test_display_column_compatibility_is_not_applied_to_other_csvs(bundles):
+    name = "lowsalt4life_all_estimates.csv"
+    (bundles[1] / name).write_text('Estimate,95% CI\n0.055,"(0.014, 0.096)"\n')
+    (bundles[0] / name).write_text('Estimate,95% CI,Estimate (95% CI)\n0.055,"(0.014, 0.096)","0.055 (0.014, 0.096)"\n')
+    assert verify_replication(*bundles)["status"] == "mismatch"
+
+
+def test_current_writer_recreates_public_saved_outputs_with_only_validated_display_additions(tmp_path):
+    from application_lowsalt4life.analyze_engage_distal import write_outputs
+
+    reference = Path(__file__).resolve().parents[1] / "application_lowsalt4life/output"
+    reproduced = tmp_path / "public-replayed-output"
+    reproduced.mkdir()
+    for name in HISTORICAL_FILENAMES:
+        shutil.copyfile(reference / name, reproduced / name)
+    estimates = pd.read_csv(reference / "lowsalt4life_all_estimates.csv", float_precision="round_trip")
+    write_outputs(estimates, reproduced)
+    report = verify_replication(reproduced, reference)
+    assert report["status"] == "matched"
+    additions = {row["file"] for row in report["files"] if row.get("validated_added_columns")}
+    assert additions == set(DISPLAY_COMPATIBLE_FILENAMES)
+    assert report["summary"]["status_counts"] == {"exact_bytes": 27, "numeric_match": 10}
