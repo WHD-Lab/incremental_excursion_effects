@@ -51,7 +51,8 @@ _ENGAGEMENT_ONLY_BLOCKERS = {
 
 
 def prepare_data(path: Path, policy_reference_probability: float,
-                 policy_smoothing_width: float, invalid_prob_action: str) -> pd.DataFrame:
+                 policy_smoothing_width: float, invalid_prob_action: str,
+                 engagement_history: str = "ordered") -> pd.DataFrame:
     """Prepare comparison histories without fitting the historical SBP residualizer."""
     frame = pd.read_csv(path, parse_dates=["date_created"], low_memory=False)
     # The legacy normalizer requires the SBP column names even for engagement.
@@ -61,6 +62,26 @@ def prepare_data(path: Path, policy_reference_probability: float,
         if column not in frame:
             frame[column] = np.nan
     frame = analysis.normalize_decision_points(frame, invalid_prob_action)
+    if engagement_history == "ordered":
+        legacy_order = frame["_input_row"].to_numpy().copy()
+        # Restore the supplied visit sequence BEFORE any lags or suffix
+        # utilities are computed. rand_id need not identify or order a visit.
+        frame = frame.sort_values(["pid", "_input_row"], kind="mergesort").reset_index(drop=True)
+        moved = frame["_input_row"].to_numpy() != legacy_order
+        dates = pd.to_datetime(frame["date_created"], errors="coerce", utc=True).dt.normalize()
+        if dates.isna().any() or frame["days_in_study"].isna().any():
+            raise ValueError("Source visit order requires valid calendar dates and study days.")
+        for _, group in frame.assign(_calendar_date=dates).groupby("pid", sort=False):
+            if (group["_calendar_date"].diff().lt(pd.Timedelta(0)).any()
+                    or group["days_in_study"].diff().lt(0).any()):
+                raise ValueError("Source participant visit order must be chronological; rows are not silently reordered.")
+        frame.attrs["visit_order_preparation"] = {
+            "basis": "supplied source row order within participant, assumed chronological",
+            "scope": "all retained rows, before primary-arm selection",
+            "n_rows_repositioned_vs_legacy_rand_id_sort": int(moved.sum()),
+            "n_participants_reordered_vs_legacy_rand_id_sort": int(frame.loc[moved, "pid"].nunique()),
+            "histories_and_suffix_utilities_recomputed_after_order_restoration": True,
+        }
     frame = analysis.add_phase(frame)
     frame = analysis.add_direction_columns(
         frame, policy_reference_probability, policy_smoothing_width,
@@ -87,10 +108,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--invalid-prob-action", choices=["error", "drop"],
                         default="error")
     parser.add_argument(
-        "--engagement-history", choices=["completed", "previous"], default="completed",
-        help="Use the previous opportunity's engagement only after its 30-minute "
-             "window closes (completed), or require all previous outcomes to be "
-             "available and stop on overlapping windows (previous).",
+        "--engagement-history", choices=["ordered", "completed", "previous"], default="ordered",
+        help="Default ordered: use source visit order and ASSUME each previous "
+             "30-minute outcome is finalized before the next visit; date_created "
+             "is a calendar date. completed/previous require actual assignment "
+             "timestamps for elapsed-window diagnostics.",
     )
     parser.add_argument(
         "--audit-only", action="store_true",
@@ -177,7 +199,7 @@ def write_outputs(result: dict, out: Path, args: argparse.Namespace) -> None:
         out / "efficiency_future_score.csv", index=False
     )
     manifest = {
-        "schema_version": 4,
+        "schema_version": 5,
         "status": "complete",
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "input_kind": "synthetic_fixture" if args.synthetic_check else "private_local_file",
@@ -223,6 +245,26 @@ def write_outputs(result: dict, out: Path, args: argparse.Namespace) -> None:
         "until its observation-process/predictability assumption is justified.\n"
         "Past-score and future-score controls cannot fix a target mismatch in legacy_tail.\n"
     )
+    history_note = (
+        "Visit-order assumption for this paper: source rows within participant "
+        "are chronological, including multiple visits on one calendar day. "
+        "date_created records the visit calendar date, not an intraday clock. "
+        "Each previous visit's 30-minute engagement outcome and observed/missing "
+        "status are ASSUMED finalized and available before the next randomized "
+        "visit. This availability is not empirically verified from the extract. "
+        "Past-score C includes every strictly earlier visit since the selected "
+        "start, including same-day visits; F history includes earlier outcomes "
+        "under this assumption. Current and future outcomes are excluded from "
+        "current predictors. Lags and suffix utilities are recomputed after "
+        "restoring source order, so estimates may differ from older comparisons.\n\n"
+        if args.engagement_history == "ordered" else
+        "Elapsed-clock diagnostic mode requires actual assignment timestamps. "
+        "completed masks the previous engagement until its 30-minute window "
+        "closes; previous rejects a still-pending previous outcome. Both use "
+        "closed-window outcome histories and exclude same-timestamp assignments "
+        "from past-score controls. These modes are not appropriate for calendar "
+        "dates without assignment times.\n\n"
+    )
     note = (
         "LowSalt4Life estimator comparison\n\n"
         + target_note +
@@ -232,20 +274,8 @@ def write_outputs(result: dict, out: Path, args: argparse.Namespace) -> None:
         "F responses use inner-held-out full-utility Q contrasts; validation "
         "participants are excluded from every fit used for their corrections.\n"
         "No pre-start controls are added; this phase ratio is not claimed efficient.\n\n"
-        "Input checks reject undefined future-average utilities. "
-        "In completed-history mode, previous-opportunity engagement is missing "
-        "until its 30-minute window closes; no older outcome is substituted. "
-        "Cumulative engagement history uses completed windows only. "
-        "The prior-engagement direction is zero while that previous result "
-        "is unavailable, so it differs from the historical direction at those "
-        "decisions. The dosage direction and future utility are unchanged. "
-        "Previous-history mode instead rejects such overlapping windows. "
-        "Both modes exclude same-timestamp assignments from past-score controls. "
-        "All analysis rows are retained.\n"
-        "date_created must represent assignment time, and outcomes and their "
-        "observed/missing status must be available at the 30-minute endpoint, "
-        "before any assignment at exactly that endpoint. Timestamp handling "
-        "does not establish the conditional randomization law for tied assignments.\n\n"
+        "Input checks reject undefined future-average engagement utilities. "
+        "All retained analysis rows are kept.\n" + history_note +
         "Read ENGAGEMENT_DATA_AUDIT.txt and engagement_data_audit.json for "
         "raw/retained outcome coverage, assignment groups, and follow-up. "
         "Passing internal checks cannot establish that all source decisions "
@@ -343,6 +373,9 @@ def _run_outcome(prepared: pd.DataFrame, audit: dict, args: argparse.Namespace,
     result["metadata"]["n_dropped_invalid_prob_rows"] = int(
         prepared.attrs.get("n_dropped_invalid_prob_rows", 0)
     )
+    result["metadata"]["visit_order_preparation"] = prepared.attrs.get("visit_order_preparation", {
+        "basis": "legacy study-day/date/rand_id sort for explicit elapsed-clock mode",
+    })
     result["metadata"]["engagement_data_audit"] = {
         "status": audit["status"], "completeness_status": audit["completeness_status"],
         "warning_count": len(audit["warnings"]),
@@ -400,8 +433,11 @@ def _run_both(prepared: pd.DataFrame, audit: dict, args: argparse.Namespace,
         "SBP utility is fixed (baseline_sbp-last_sbp)/10; its population policy "
         "derivative matches the historical baseline-adjusted target under the model, "
         "but finite estimates may differ. Read sbp/READ_ME.txt for this convention.\n"
-        "Historical paper results are preserved. Timing, event identity and source "
-        "completeness assumptions still require local confirmation.\n"
+        "Historical paper results are preserved. In ordered mode, chronological "
+        "source visit order and availability of the previous finalized 30-minute "
+        "engagement outcome before the next visit are assumptions for this paper, "
+        "not timing claims verified from calendar dates. Source completeness "
+        "remains unverified by this extract.\n"
         "Review aggregate outputs before sharing. Keep any execution/error logs private.\n",
         encoding="utf-8",
     )
@@ -419,12 +455,14 @@ def _run_both(prepared: pd.DataFrame, audit: dict, args: argparse.Namespace,
                 "ENGAGEMENT_DATA_AUDIT.txt", "engagement_data_audit.json", "SBP_DATA_AUDIT.txt", "sbp_data_audit.json",
             ) if (args.out / name / file).is_file()]
     manifest = {
-        "schema_version": 4, "status": status, "outcome": "both",
+        "schema_version": 5, "status": status, "outcome": "both",
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "input_kind": "synthetic_fixture" if args.synthetic_check else "private_local_file",
         "privacy": "Only aggregate results and settings are exported; no input paths, "
                    "fingerprints, participant IDs, fitted models, or participant contributions.",
         "outcomes": outcomes, "common_participant_folds": common_folds,
+        "analysis_assumptions": audit.get("analysis_assumptions", {}),
+        "visit_order_preparation": prepared.attrs.get("visit_order_preparation", {}),
         "settings": {key: getattr(args, key) for key in (
             "seed", "outer_folds", "inner_folds", "ridge", "engagement_history",
             "policy_reference_probability", "policy_smoothing_width", "invalid_prob_action", "synthetic_check",
@@ -460,6 +498,12 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     try:
         audit = load_engagement_audit(args.input)
+        audit["analysis_assumptions"] = {
+            "engagement_history": args.engagement_history,
+            "chronological_source_visit_order": "assumed_for_paper" if args.engagement_history == "ordered" else "elapsed_clock_mode",
+            "previous_engagement_finalized_before_next_assignment": "assumed_for_paper" if args.engagement_history == "ordered" else "requires_assignment_clock",
+            "intraday_timing_empirically_verified": False,
+        }
         write_engagement_audit(audit, args.out)
         selected = tuple(OUTCOME_CODES) if args.outcome == "both" else (args.outcome,)
         raw_sbp_audit = None
@@ -483,6 +527,7 @@ def main(argv: list[str] | None = None) -> int:
         prepared = prepare_data(
             args.input, args.policy_reference_probability,
             args.policy_smoothing_width, args.invalid_prob_action,
+            args.engagement_history,
         )
         if args.outcome == "both":
             _write_sbp_audit(

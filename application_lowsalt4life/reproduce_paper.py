@@ -46,9 +46,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
              "still checks all original engagement and SBP artifacts.",
     )
     parser.add_argument(
-        "--engagement-history", choices=["completed", "previous"], default="completed",
+        "--engagement-history", choices=["ordered", "completed", "previous"], default="ordered",
         help="Engagement history for the new comparison only; frozen historical "
-             "replication is unchanged. Default: completed 30-minute windows.",
+             "replication is unchanged. Default: ordered visits, assuming each "
+             "previous 30-minute engagement outcome is finalized before the next visit.",
     )
     parser.add_argument("--synthetic-check", action="store_true",
                         help="Only for the repository fixture; it cannot replicate real paper results.")

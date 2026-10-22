@@ -31,20 +31,20 @@ ISSUES = {
     "missing_required_columns": "Required engagement audit columns are absent.",
     "empty_input": "The input contains no decision rows.",
     "missing_participant_ids": "Some rows have no participant identifier.",
-    "missing_randomization_ids": "Some rows have no randomization identifier.",
-    "invalid_randomization_ids": "Randomization identifiers must be finite numeric values, as required by the analysis ordering.",
+    "missing_randomization_ids": "Some rows have no rand_id value.",
+    "invalid_randomization_ids": "rand_id values must be finite numeric values under the input contract; this field does not establish event identity or visit order.",
     "invalid_assignments": "Treatment-sent values must be observed numeric 0 or 1.",
     "invalid_engagement_values": "Observed engagement values must be numeric 0 or 1.",
     "invalid_study_days": "Study days must be observed, finite, and nonnegative.",
-    "invalid_assignment_timestamps": "Some assignment timestamps cannot be parsed.",
+    "invalid_assignment_timestamps": "Some recorded date_created values cannot be parsed as dates.",
     "missing_treatment_labels": "Some rows have no treatment-arm label.",
     "identical_input_records": "Some input rows are identical across all supplied columns; confirm whether these are repeated records before fitting. The audit does not remove them.",
     "undefined_future_average_raw": "Some recorded starts have no observed subsequent engagement outcome.",
     "undefined_future_average_valid_probability": "Some starts have no observed subsequent engagement after invalid-probability rows are removed.",
     "missing_engagement": "Some engagement outcomes are missing and omitted from the recorded-average denominator.",
     "invalid_probabilities": "Some probabilities are missing, nonnumeric, or outside (0,1); audit the explicit exclusion rule.",
-    "duplicate_assignment_timestamps": "Some participants have multiple rows at one timestamp; verify event identity and ordering locally.",
-    "reused_randomization_ids": "Some participants reuse rand_id. This field is used for ordering and is not assumed to uniquely identify an individual decision; repeated values alone do not establish duplicated records.",
+    "duplicate_assignment_timestamps": "Some participants have repeated recorded date_created values. These values may be calendar dates; repetition does not establish duplicate events, simultaneous assignments, or overlapping engagement windows.",
+    "reused_randomization_ids": "Some participants reuse rand_id. Uniqueness is not required, and repeated values alone do not establish duplicated records or visit order. The audit preserves source row order within participant.",
     "other_treatment_labels": "Some treatment labels are outside the two analysis arms; verify them locally.",
     "no_untreated_rows": "An observed arm has no untreated rows; verify that the extract includes opportunities without sent notifications.",
     "no_treated_rows": "An observed arm has no treated rows; verify assignment coverage locally.",
@@ -71,9 +71,10 @@ def _future_summary(frame: pd.DataFrame) -> dict:
     if frame.empty:
         return {"n_starts": 0, "n_undefined_future_averages": 0,
                 "observed_future_count": _quantiles(pd.Series(dtype=float))}
-    ordered = frame.sort_values(
-        ["pid", "days", "timestamp", "rand_id", "input_order"], kind="mergesort"
-    )
+    # The supplied within-participant sequence defines randomized-visit order.
+    # Calendar dates and rand_id cannot resolve visits within a day. Filtering
+    # may remove rows, but must not change the order of those that remain.
+    ordered = frame.sort_values("input_order", kind="mergesort")
     observed = ordered["engagement"].isin([0, 1]).astype(int)
     remaining = observed.groupby(ordered["pid"], sort=False).transform(
         lambda x: x.iloc[::-1].cumsum().iloc[::-1]
@@ -106,14 +107,18 @@ def audit_engagement_frame(raw: pd.DataFrame) -> dict:
         "probability_filter": {},
         "decision_identity": {
             "unique_event_key_verified": False,
-            "rand_id": "Numeric ordering field; uniqueness within participant is not required by the analysis contract.",
+            "rand_id": "Numeric input field; uniqueness is not required and neither event identity nor visit order is inferred from it.",
+            "within_participant_row_order": "Source input order defines randomized-visit order for this audit; date_created, days_in_study, and rand_id are not used to reorder suffix outcomes.",
+            "date_created": "Calendar date when applicable; recorded date values are not verified within-day assignment times.",
+            "within_day_assignment_times_verified": False,
+            "repeated_recorded_date_values": "Legacy duplicate_assignment_timestamps and n_duplicate_assignment_timestamp_rows fields count repeated parsed date_created values within participant, not proven simultaneous or duplicated events.",
             "identical_input_records": "Counts all rows belonging to identical full-input-row groups, not a verified number of duplicated events.",
             "record_handling": "The audit never removes or deduplicates input rows.",
         },
         "required_source_checks": [
             "Reconcile eligible opportunities, including unsent notifications, against the authoritative decision log.",
             "Reconcile participants and follow-up endpoints against the enrollment and follow-up roster.",
-            "Confirm what missing engagement means and when the 30-minute window closes.",
+            "Confirm what missing engagement means. Availability of the previous visit's finalized 30-minute engagement before the next randomized visit is an explicit analysis assumption when using visit order; calendar dates alone do not verify it.",
             "Confirm whether the intended utility is engagement at decision opportunities or a different app-use/daily outcome.",
         ],
     }

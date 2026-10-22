@@ -73,7 +73,7 @@ def test_new_analysis_starts_only_after_all_saved_outputs_match(tmp_path, monkey
             assert (tmp_path / "run/replication_report.json").exists()
             assert arguments[arguments.index("--seed") + 1] == "20260702"
             assert arguments[arguments.index("--invalid-prob-action") + 1] == "drop"
-            assert arguments[arguments.index("--engagement-history") + 1] == "completed"
+            assert arguments[arguments.index("--engagement-history") + 1] == "ordered"
             assert arguments[arguments.index("--outcome") + 1] == "both"
             output = Path(arguments[arguments.index("--out") + 1])
             output.mkdir()

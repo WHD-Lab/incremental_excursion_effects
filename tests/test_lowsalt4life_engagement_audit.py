@@ -151,17 +151,38 @@ def test_probability_filter_reports_lost_outcomes_and_wholly_lost_participants()
     assert coverage["n_participants_lost_entirely"] == 1
 
 
-def test_numeric_event_ordering_does_not_make_a_future_average_undefined():
+def test_same_day_suffix_outcomes_follow_source_order_not_randomization_ids():
     raw = fixture().query("pid == 'P200'").head(2).copy()
     raw["rand_id"] = [10, 2]
     raw["days_in_study"] = 10
     raw["date_created"] = "2026-01-10"
     raw["app_open_value"] = [1, np.nan]
-    # Numeric order is 2 then 10: both starts have a future observed outcome.
-    # Lexicographic order would incorrectly put the missing outcome last.
+    # The second source visit has no observed future outcome. Reversing an ID
+    # cannot move it before the observed outcome at the first source visit.
     report = audit_engagement_frame(raw)
-    assert report["future_averages"]["raw"]["n_undefined_future_averages"] == 0
+    raw["rand_id"] = [2, 10]
+    reversed_ids = audit_engagement_frame(raw)
+    assert report["future_averages"] == reversed_ids["future_averages"]
+    assert report["future_averages"]["raw"]["n_undefined_future_averages"] == 1
+    assert report["status"] == "blocked"
+
+
+def test_repeated_calendar_dates_do_not_assert_simultaneous_visits(tmp_path):
+    raw = fixture().query("pid == 'P200'").head(2).copy()
+    raw["days_in_study"] = 10
+    raw["date_created"] = "2026-01-10"
+    report = audit_engagement_frame(raw)
     assert report["status"] == "ok"
+    assert "duplicate_assignment_timestamps" in report["warnings"]
+    assert report["counts"]["n_duplicate_assignment_timestamp_rows"] == 2
+    identity = report["decision_identity"]
+    assert identity["within_day_assignment_times_verified"] is False
+    assert "Source input order" in identity["within_participant_row_order"]
+    assert "Calendar date" in identity["date_created"]
+    write_engagement_audit(report, tmp_path)
+    text = (tmp_path / "ENGAGEMENT_DATA_AUDIT.txt").read_text()
+    assert "repetition does not establish duplicate events, simultaneous assignments" in text
+    assert "multiple rows at one timestamp" not in text
 
 
 def test_malformed_randomization_ids_block_but_numeric_aliases_only_warn():

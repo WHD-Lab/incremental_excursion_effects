@@ -666,9 +666,9 @@ def test_cli_synthetic_check_exports_only_aggregate_results(tmp_path, capsys):
     }
     manifest = json.loads((output / "efficiency_manifest.json").read_text())
     assert manifest["input_kind"] == "synthetic_fixture"
-    assert manifest["schema_version"] == 4
+    assert manifest["schema_version"] == 5
     assert manifest["status"] == "complete"
-    assert manifest["settings"]["engagement_history"] == "completed"
+    assert manifest["settings"]["engagement_history"] == "ordered"
     assert manifest["settings"]["outcome"] == "engagement"
     assert manifest["settings"]["synthetic_check"] is True
     assert manifest["analysis"]["n_dropped_invalid_prob_rows"] == 1

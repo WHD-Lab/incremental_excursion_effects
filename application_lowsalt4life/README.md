@@ -25,9 +25,10 @@ data audit. Both analysis runners write `ENGAGEMENT_DATA_AUDIT.txt` and
 `engagement_data_audit.json` before fitting; `--audit-only` writes just these
 checks. Passing them does not establish that the extract contains all source
 opportunities, all participants, or app use between opportunities.
-The audit treats repeated `(pid, rand_id)` values as a warning: `rand_id` is
-used in ordering and has no established unique-decision-key contract. Identical
-full input rows require review; the audit does not remove records.
+The audit treats repeated `(pid, rand_id)` values as a warning: `rand_id` has no
+established unique-decision-key contract and does not override source row order.
+Repeated calendar dates do not establish duplicate or simultaneous visits.
+Identical full input rows require review; the audit does not remove records.
 
 The small CSV in `data/synthetic/engage_distal_synthetic.csv` is artificial and
 exists only as a test fixture and executable documentation of the data contract.
@@ -75,7 +76,8 @@ The core required columns are:
 | Participant identifier | `pid` |
 | Baseline predictors | `age`, `gender` |
 | Treatment arm | `treatment` |
-| Time/order | `days_in_study`, `date_created`, `rand_id` |
+| Study phase and recorded calendar date | `days_in_study`, `date_created` |
+| Numeric compatibility field | `rand_id` |
 | Treatment sent | `sent_value` |
 | Known randomization probability | `prob_sent` |
 | Proximal engagement outcome | `app_open_value` |
@@ -189,29 +191,30 @@ counts appear in the regression response, not in the features. The prefix
 control uses the accumulated direction-weighted treatment score strictly
 before the current decision. Its contrast is multiplied by the current
 centered treatment, without an additional current-direction factor.
-The comparison requires valid, ordered `date_created` assignment timestamps.
-Its default `--engagement-history completed` uses the immediately previous
-opportunity's engagement only when that opportunity's 30-minute window has
-closed; otherwise both previous-outcome indicators are zero. It does not
-substitute an older response. The prior-engagement direction is likewise zero
-while the previous result is unavailable. This changes that supporting
-direction at affected decisions; the dosage, current-policy, and context
-directions and the future-average utility are unchanged. No analysis rows are
-removed. `--engagement-history previous` preserves the earlier rejection of
-short gaps for checking the original previous-outcome convention.
+The comparison defaults to `--engagement-history ordered`. `date_created`
+records a calendar date; the source row order within each participant supplies
+the chronological randomized-visit sequence, including multiple visits on one
+day. Current preparation restores that order before constructing lagged
+engagement and future sums/counts. Neither dates nor `rand_id` are used to
+reorder same-day visits.
 
-F regression history includes only completed outcome windows. Past-score
-controls in both modes include only assignments at strictly earlier timestamps,
-starting at the selected decision; same-timestamp actions are excluded. These
-are conservative predictable controls, not a claim to the full theoretical
-past-score correction when assignment times are tied. The recorded decision
-sequence still defines the immediately previous opportunity and the utility.
-The analyst must verify that timestamps represent assignment times, that the
-recorded sequence is meaningful, that observed/missing outcomes are finalized
-and available at window closure, and that closure precedes any assignment at
-exactly the 30-minute endpoint. Logged probabilities must be the actual
-conditional randomization probabilities; timestamp handling alone cannot
-establish the assignment law for simultaneous decisions.
+The paper **assumes** that the previous visit's 30-minute engagement result
+and observed/missing status are finalized before the next randomized visit.
+This is an analysis assumption, not a timing fact verified from calendar dates.
+Under it, C includes every strictly earlier action since the selected start,
+including actions earlier on the same day. F's history includes finalized
+engagement outcomes from earlier visits. All retained rows are preserved;
+missing engagement remains missing, and the previous-result indicators and
+prior-engagement direction are zero when the preceding value is missing.
+
+This preparation can change current estimates if earlier sorting changed
+within-day order, so rerun both engagement and SBP comparisons. The frozen
+historical replay is unchanged. Optional `completed` and `previous` modes
+provide the earlier clock-based diagnostics when genuine assignment timestamps
+are supplied; they are not appropriate defaults for the calendar-date extract.
+The manifest records the chosen history convention and labels availability
+as assumed rather than empirically verified. Logged probabilities must still
+be the actual conditional randomization probabilities at each ordered visit.
 
 For each outer training set, inner participant folds supply held-out
 contributions for calibration. For a phase and direction let `X_i`, `Z_i`,
@@ -280,7 +283,8 @@ $analysisRun = 'efficiency_' + (Get-Date -Format 'yyyyMMdd_HHmmss')
 $analysisOutput = Join-Path $analysisPrivate "lowsalt4life_outputs\$analysisRun"
 & $analysisPython -m application_lowsalt4life.compare_efficiency `
   --input (Join-Path $analysisPrivate 'engage_distal.csv') `
-  --out $analysisOutput --seed 20261020 --outer-folds 5 --inner-folds 3
+  --out $analysisOutput --seed 20261020 --outer-folds 5 --inner-folds 3 `
+  --engagement-history ordered
 if ($LASTEXITCODE -ne 0) { throw 'Comparison failed; inspect its local log.' }
 Write-Host "Review results locally in $analysisOutput"
 ```
@@ -300,7 +304,8 @@ analysis_run="efficiency_$(date +%Y%m%d_%H%M%S)"
 analysis_output="$HOME/Downloads/lowsalt4life_outputs/$analysis_run"
 .venv/bin/python -m application_lowsalt4life.compare_efficiency \
   --input "$HOME/Downloads/engage_distal.csv" \
-  --out "$analysis_output" --seed 20261020 --outer-folds 5 --inner-folds 3
+  --out "$analysis_output" --seed 20261020 --outer-folds 5 --inner-folds 3 \
+  --engagement-history ordered
 ```
 
 Check that the command reports success and that `efficiency_manifest.json`
@@ -362,6 +367,9 @@ recommendation using the same private local input. It does not use the
 phase-pooled comparison estimates as if they defined a deployable policy:
 it recomputes the gradients and their joint covariance for a single
 operational start.
+
+The ordered-history option above applies to the comparison pipeline. This
+separate policy runner retains its existing timestamp checks.
 
 The default activation is the **first eligible decision on or after study
 day 60**. Before activation, retain the trial policy. From activation onward,
@@ -511,13 +519,14 @@ invalid probabilities or undefined utilities fixed across estimators.
 
 For each start s, the target utility U_s remains the average of recorded
 future app-opening outcomes, with its realized future observation count.
-Audit which outcomes are observed, when the 30-minute outcome window closes,
-and what each timestamp records. Verify that prior engagement, completed
-outcome sums/counts, context, and elapsed time are available before the
-assignment whose control uses them. Passing the code's timing checks alone
-does not establish those logging semantics. Follow-up length, future counts,
-and eventual last-record status may enter a response, but not a predictor
-used before they are known.
+The default ordered analysis uses the chronological source sequence and the
+stated assumption that earlier visits' engagement results and observation
+status are finalized before the next randomized visit. Repeated calendar
+dates require no additional timing reconstruction for this working assumption.
+Audit observed/missing outcomes and coverage descriptively; external
+completeness remains unverified. Follow-up length, future counts, and eventual
+last-record status may enter a response, but not a predictor used before they
+are known.
 
 Use `full_utility` as the comparison's primary base: its continuation
 regressions target the complete U_s. This preserves the recorded-average
@@ -566,8 +575,9 @@ current history. Within each outer training set, inner participant folds
 generate held-out Q contrasts for the responses J. The runner fits J on
 predictable start/current-history features and treatment, then applies the
 fitted action contrast to outer validation participants. Features include
-the existing Q base, earlier direction-weighted scores, and completed outcome
-sums/counts before the current decision and since the start. The full F model
+the existing Q base, earlier direction-weighted scores, and finalized outcome
+sums/counts from strictly earlier visits, including earlier same-day visits,
+before the current decision and since the start. The full F model
 includes their treatment interactions; the restricted model keeps all the
 same base features but only a treatment main effect. Both use the same J
 responses and ridge parameter. Q is unchanged between the comparisons.

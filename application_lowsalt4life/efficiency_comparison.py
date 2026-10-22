@@ -365,8 +365,8 @@ def _validated_primary_frame(
 ) -> pd.DataFrame:
     _outcome_families(outcome)
     engagement_utility = outcome == "longrun_app_open"
-    if engagement_history not in {"completed", "previous"}:
-        raise ValueError("engagement_history must be 'completed' or 'previous'")
+    if engagement_history not in {"completed", "previous", "ordered"}:
+        raise ValueError("engagement_history must be 'completed', 'previous' or 'ordered'")
     required = {
         "pid", "treatment", "sent_value", "prob_sent", "app_open_value",
         "days_in_study", "date_created", "age", "gender", "message_type", "phase",
@@ -449,9 +449,18 @@ def _validated_primary_frame(
         raise ValueError(
             f"{invalid_timestamps} primary decisions have invalid or missing timestamps"
         )
-    frame["date_created"] = timestamps
+    # Ordered mode interprets dates as calendar labels, never elapsed clocks.
+    frame["date_created"] = timestamps.dt.normalize() if engagement_history == "ordered" else timestamps
     frame = frame.reset_index(drop=True)
-    history_diagnostics = {
+    history_diagnostics = ({
+        "n_previous_opportunities": 0,
+        "previous_observed_outcome_count": 0,
+        "previous_missing_outcome_count": 0,
+        "prior_engagement_direction_changed_count": 0,
+        "same_calendar_date_group_count": 0,
+        "same_calendar_date_row_count": 0,
+        "n_primary_rows": int(len(frame)),
+    } if engagement_history == "ordered" else {
         "premature_previous_outcome_count": 0,
         "masked_previous_outcome_count": 0,
         "prior_engagement_direction_changed_count": 0,
@@ -459,7 +468,7 @@ def _validated_primary_frame(
         "same_timestamp_group_count": 0,
         "same_timestamp_row_count": 0,
         "n_primary_rows": int(len(frame)),
-    }
+    })
     for _, group in frame.groupby("pid", sort=False):
         if not engagement_utility:
             for column in ("baseline_sbp", "last_sbp"):
@@ -477,27 +486,40 @@ def _validated_primary_frame(
             raise ValueError("prepared participant rows must be chronologically ordered")
         elapsed = group["date_created"].diff()
         if elapsed.lt(pd.Timedelta(0)).any():
-            raise ValueError("primary decision timestamps must be chronological per participant")
+            raise ValueError("primary decision calendar dates/timestamps must be chronological per participant")
         previous_outcome = group["app_open_value"].shift()
-        previous_closed = elapsed.ge(pd.Timedelta(minutes=30))
-        pending_previous = previous_outcome.notna() & ~previous_closed
-        history_diagnostics["premature_previous_outcome_count"] += int(pending_previous.sum())
-        history_diagnostics["closed_previous_outcome_count"] += int(
-            (previous_outcome.notna() & previous_closed).sum()
-        )
         tied = group["date_created"].duplicated(keep=False)
-        history_diagnostics["same_timestamp_row_count"] += int(tied.sum())
-        history_diagnostics["same_timestamp_group_count"] += int(
-            group.loc[tied, "date_created"].nunique()
-        )
-        if engagement_history == "completed":
-            # Keep the immediately previous opportunity, without backfilling
-            # an older closed outcome when that previous window is pending.
+        if engagement_history == "ordered":
+            previous_closed = pd.Series(True, index=group.index)
+            history_diagnostics["n_previous_opportunities"] += max(0, len(group) - 1)
+            history_diagnostics["previous_observed_outcome_count"] += int(previous_outcome.notna().sum())
+            history_diagnostics["previous_missing_outcome_count"] += (
+                max(0, len(group) - 1) - int(previous_outcome.notna().sum())
+            )
+            history_diagnostics["same_calendar_date_row_count"] += int(tied.sum())
+            history_diagnostics["same_calendar_date_group_count"] += int(
+                group.loc[tied, "date_created"].nunique()
+            )
+        else:
+            previous_closed = elapsed.ge(pd.Timedelta(minutes=30))
+            pending_previous = previous_outcome.notna() & ~previous_closed
+            history_diagnostics["premature_previous_outcome_count"] += int(pending_previous.sum())
+            history_diagnostics["closed_previous_outcome_count"] += int(
+                (previous_outcome.notna() & previous_closed).sum()
+            )
+            history_diagnostics["same_timestamp_row_count"] += int(tied.sum())
+            history_diagnostics["same_timestamp_group_count"] += int(
+                group.loc[tied, "date_created"].nunique()
+            )
+        if engagement_history in {"completed", "ordered"}:
+            # Keep the immediately previous opportunity, without backfilling.
+            # Availability follows the mode's clock rule or explicit assumption.
             available_previous = previous_outcome.where(previous_closed)
             available_direction = np.select(
                 [available_previous.eq(1), available_previous.eq(0)], [1.0, -1.0], default=0.0,
             )
-            history_diagnostics["masked_previous_outcome_count"] += int(pending_previous.sum())
+            if engagement_history == "completed":
+                history_diagnostics["masked_previous_outcome_count"] += int(pending_previous.sum())
             history_diagnostics["prior_engagement_direction_changed_count"] += int(
                 np.count_nonzero(group["g_prior_engagement"].to_numpy() != available_direction)
             )
@@ -520,7 +542,7 @@ def _validated_primary_frame(
             )
         ):
             raise ValueError("prepared future utilities/counts are inconsistent with outcomes")
-    premature_prior_outcomes = history_diagnostics["premature_previous_outcome_count"]
+    premature_prior_outcomes = history_diagnostics.get("premature_previous_outcome_count", 0)
     if engagement_history == "previous" and premature_prior_outcomes:
         raise ValueError(
             f"{premature_prior_outcomes} primary decisions occur before the previous "
@@ -528,14 +550,20 @@ def _validated_primary_frame(
             "established as predictable"
         )
     frame.attrs["engagement_history_diagnostics"] = history_diagnostics
+    frame.attrs["engagement_history_mode"] = engagement_history
     return frame
 
 
 def _participant_cache(
     frame: pd.DataFrame, *, outcome: str = "longrun_app_open",
+    engagement_history: str | None = None,
 ) -> list[_ParticipantPairs]:
     """Build each participant's pair features once, plus regression statistics."""
     families = _outcome_families(outcome)
+    if engagement_history is None:
+        engagement_history = frame.attrs.get("engagement_history_mode", "completed")
+    if engagement_history not in {"completed", "previous", "ordered"}:
+        raise ValueError("engagement_history must be 'completed', 'previous' or 'ordered'")
     cached = []
     phase_ids = {phase: index for index, phase in enumerate(PHASES)}
     for pid, group in frame.groupby("pid", sort=False):
@@ -562,22 +590,27 @@ def _participant_cache(
         g = group[[f"g_{direction}" for direction in DIRECTIONS]].to_numpy(dtype=float)
         e = action - prob
         increments = g * e[:, None]
-        timestamps = group["date_created"].to_numpy(dtype="datetime64[ns]")
-        strictly_earlier = np.searchsorted(timestamps, timestamps, side="left")
-        closed = np.searchsorted(
-            timestamps, timestamps - np.timedelta64(30, "m"), side="right",
-        )
         before = np.vstack((np.zeros((1, len(DIRECTIONS))), np.cumsum(increments, axis=0)))
-        # Assignment order within a tied timestamp is not established by a
-        # sort key. Exclude the whole tied block from predictable controls.
-        prefix = before[np.maximum(start, strictly_earlier[future])] - before[start]
+        if engagement_history == "ordered":
+            # Known visit sequence and assumed outcome finalization before the
+            # next assignment include earlier same-calendar-day visits.
+            closed = np.arange(len(group))
+            prefix = before[future] - before[start]
+        else:
+            timestamps = group["date_created"].to_numpy(dtype="datetime64[ns]")
+            strictly_earlier = np.searchsorted(timestamps, timestamps, side="left")
+            closed = np.searchsorted(
+                timestamps, timestamps - np.timedelta64(30, "m"), side="right",
+            )
+            # Clock modes do not establish within-timestamp assignment order.
+            prefix = before[np.maximum(start, strictly_earlier[future])] - before[start]
         app_outcome = group["app_open_value"]
         observed = np.r_[0.0, app_outcome.notna().to_numpy().cumsum()]
         opened = np.r_[0.0, app_outcome.fillna(0).to_numpy().cumsum()]
         since_start_end = np.maximum(start, closed[future])
-        # Only outcomes whose full 30-minute windows have closed enter this
-        # map. Since-start totals exclude assignments before the start even
-        # when their windows close after the start.
+        # The mode supplies outcome availability: assumed pre-next-visit
+        # finalization in ordered mode, clock-based closure in other modes.
+        # Since-start totals always exclude assignments before the start.
         # Scaling uses a fixed 180-day constant, never the eventual row count.
         future_base = np.column_stack(
             (
@@ -780,6 +813,9 @@ def run_comparison(
     mode masks an unavailable immediately previous engagement outcome in Q
     and its supporting direction; previous-history mode retains the old
     short-gap rejection. Neither mode changes rows or the future utility.
+    Ordered mode instead uses the supplied visit sequence and the unverified
+    assumption that each engagement outcome is finalized before the next
+    assignment; its dates are calendar labels and supply no elapsed times.
     Engagement retains full-utility and diagnostic legacy-tail families. SBP
     uses only full-utility responses (baseline_sbp-last_sbp)/10, with baseline
     as a predictor and the final endpoint excluded from prediction features.
@@ -1145,6 +1181,52 @@ def run_comparison(
                 "so no engagement future-count/predictable-prefix equivalence is required. "
                 "Past-score and post-start F controls use the same fitted Q functions; "
                 "the pooled phase ratio is not claimed fully efficient"
+            ),
+        )
+    if engagement_history == "ordered":
+        availability_assumption = (
+            "ASSUMED, not verified from clock times: each visit's finalized engagement "
+            "outcome and its observed/missing status are available before the next "
+            "randomized visit. date_created is a calendar-day label, not an assignment "
+            "timestamp; no 30-minute separation is inferred from it"
+        )
+        metadata.update(
+            engagement_timing_checked=False,
+            engagement_availability_verified=False,
+            engagement_availability_assumption=availability_assumption,
+            engagement_availability_assumptions=availability_assumption,
+            date_created_resolution="calendar_day",
+            visit_sequence_assumption=(
+                "the supplied retained row order within each participant is the actual "
+                "randomized-visit sequence; shared calendar dates can represent several "
+                "ordered visits and do not establish simultaneous assignments. The "
+                "sequential randomization law is assumed, not verified by this ordering"
+            ),
+            engagement_history_definition=(
+                "immediately previous observed engagement by the supplied visit sequence; "
+                "missing previous outcomes stay unavailable with no older-outcome backfill; "
+                "no elapsed-time masking under the assumed pre-next-visit finalization"
+            ),
+            prior_engagement_direction_note=(
+                "g_prior_engagement is recomputed from the supplied visit sequence as "
+                "+1/-1 for the immediately previous observed outcome and zero otherwise, "
+                "including earlier same-day visits under the explicit availability "
+                "assumption. This differs from clock-masked history analyses; dosage, "
+                "logged-policy and context directions are otherwise unchanged"
+            ),
+            past_score_history_definition=(
+                "controls include every earlier assignment index at or after the start "
+                "in the supplied visit sequence, including earlier visits on the same "
+                "calendar day; the current assignment is excluded and each start resets "
+                "the prefix. No full-efficiency claim is made for the pooled phase ratio"
+            ),
+            future_score_features=(
+                "Q start/current-history base; accumulated earlier assignment scores by "
+                "visit sequence; observed engagement sums/counts from earlier visits, "
+                "including same-day visits, assuming outcomes finalized before the next "
+                "assignment; since-start totals exclude pre-start assignments; current "
+                "and future outcomes are excluded. Fixed 180 scaling; baseline SBP is "
+                "also included for the SBP outcome; no elapsed-time verification"
             ),
         )
     return {
