@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "status": "complete_aggregate_paper_render",
+  "source_run_manifest_sha256": "3688b928e0eaa7afa895f38f59426f0986548c7dfd67e8804677a8a1d3fbf772",
+  "source_output_sha256": {
+    "engagement_data_audit.json": "73031ee6b61df1f0ceff815508d7fbe17d42cf92d1e96dbd19a0c04a6045d8c4",
+    "ENGAGEMENT_DATA_AUDIT.txt": "d0a2bfe7b87a49935b0807d428898529cd3e5b3e5d56769ef6e10920ffd3e99a",
+    "policy_gradients.csv": "2313d27b9598dac4ce93bc86c0cbbae3ffb530b8ff5f485bf7d65027cd569fd1",
+    "policy_covariances.csv": "c4248ce60eaebc5d6eb902243f3a501595cfe7dabacb1c6a5736b61105348b35",
+    "policy_metric.csv": "e21d49b4ff103ccaaef276224f26bb22add678eed1f6eb4e088a3ef11a13f050",
+    "policy_updates.csv": "7efc2108df368eca513fbe8e8fbf79153aa97c62f72ff20143a30627021f3e26",
+    "policy_coefficients.csv": "caa1892a189a04c07fe091bb42a6e33f123fb5aebb8f53ba3944885a2474537b",
+    "policy_probabilities.csv": "93b480585dd2ecee68de05f760b0e02b26382421e9c2a21dbe655be0a28105e2",
+    "policy_shifts.csv": "e635a81ef892283d6fcb2c91f244b095996acb24a4c20ab132f0936c7f58a831",
+    "paper/policy_fixed_engagement.csv": "5556c7c861cfc3722c9387a5a58ff90dc2e4c4fb67e62fe6acfe94c8cda9a887",
+    "paper/policy_fixed_engagement.tex": "ea873642e5d270f0aa7a579fec6d9953ea71da1b6c737423a73889f26c889dcc",
+    "paper/policy_fixed_sbp.csv": "ed9676b28255b8f1e6dc9121812d7487c677fff9e5944609f89dcfc24e45049e",
+    "paper/policy_fixed_sbp.tex": "25890ca1442ccb8975c8df12972be296c84772b269ece6dc7a69191485e93719",
+    "paper/policy_adaptive_engagement.csv": "85e967830c94ce6a5fb8ada572b2b1d51d8702a83b4a60d4a3bd5d83616f7c80",
+    "paper/policy_adaptive_engagement.tex": "59d8d4b83430056d05ebe0356f75ebcdde2b8d65852dd8cb02c9c3ace21e27ba",
+    "paper/policy_adaptive_sbp.csv": "85e967830c94ce6a5fb8ada572b2b1d51d8702a83b4a60d4a3bd5d83616f7c80",
+    "paper/policy_adaptive_sbp.tex": "59d8d4b83430056d05ebe0356f75ebcdde2b8d65852dd8cb02c9c3ace21e27ba",
+    "READ_ME.txt": "8ee7e99bff1e92d8ecb1ff9d4387d6c6202490993bede34f214c8c5fd174a184"
+  },
+  "source_analysis_sha256": {
+    "analysis.py": "9bf04370459be15da666d5f90b5775f624072121a9093d94032db96bfb76b071",
+    "compare_efficiency.py": "9e884f782bf930c7270fec71f7f50c260deb32f460a499dd2b1a18b61c69e0e0",
+    "efficiency_comparison.py": "4ae9114cef2799615333b0fa5f6061f2e58c88503a9f1507d6243770d8322704",
+    "engagement_audit.py": "be9e2a7d9385d18804e09c742874e481ad96959905703aa0081c7d6b8e333824",
+    "policy_activation.py": "0e3ce5f08266996cdbc493854f12516a4b6c07384d341d6148e55979f81e1115",
+    "policy_optimization.py": "d8f32948968181b2533736041b553e8592eec70740390ed1a41a46c1a28ea3f1",
+    "analyze_activation_policy.py": "8021a0d339352b07ae44a98c23bf0f541ca364387d6bd28c6ab11ea26fc6f20d"
+  },
+  "renderer_sha256": "c84914d039f6a43227a3fb58f67b14ff35c760d4b31a5d60656955f5cd43d612",
+  "output_sha256": {
+    "activation_decisions.csv": "195b5d007d7b1c6e15025eab8a5b52f23de7e7cfc83e619eeaf67d214c96dff0",
+    "activation_decisions.tex": "a516cbee52058cd537654d825441059f81a5637f1c2639930d9c0b2347731bb4",
+    "adaptive_plugin_candidates.csv": "e9bd77f758a342f6017831fc3f4d34d56725fe850fd9ee069cc6921df5c803ef",
+    "adaptive_plugin_candidates.tex": "d9a49a049f06736824783bddcf5440d97f59f1b52210db74ebc2dd1d5ac77b9c",
+    "late_sbp_budgets.csv": "c48743553ea32f31d683cdda28dfa58709e2fc7a2ed258167584483a0ff31ed0",
+    "late_sbp_budgets.tex": "b62d6e74b8d30f9ba9636d64ecdea2c74def114175fc0f656b09d01d614914e2",
+    "late_sbp_probabilities.csv": "aa96d7def569bb63b5c56effe69ba25f7be06ff4cf9f4611660b9b9d676aa43e",
+    "late_sbp_probabilities.tex": "e87a132e9ef61eb86b36815713c01bb041918f632d89210241252e15af19bebf",
+    "late_sbp_sensitivity.csv": "cc13905a74f6537865e4324d4e8ea1d0f3e85bff56fa23d8d668879c8ceaa6fb",
+    "late_sbp_sensitivity.tex": "2c7b7bfe8fc5ce5937116e8e7896d149fca824df15be2dfabe5256e4aeb2847f"
+  },
+  "units": {
+    "late_sbp_tables": "mmHg of first-order improvement",
+    "probabilities": "percent",
+    "adaptive_engagement": "percentage points of first-order improvement",
+    "adaptive_sbp": "mmHg of first-order improvement"
+  },
+  "same_policy_sensitivity": "Both estimators evaluate the identical pooled-selected day-120 coefficient vector; the direct policy is not re-optimized.",
+  "scope": "First-order local gains and simultaneous lower bounds; adaptive gains and bounds are descriptive nominal calculations only. Local quadratic KL budget is not an exact finite path-KL certificate.",
+  "privacy": "Aggregate results and policy-rule coefficients only; no participant records, identities, individual contributions, nuisance models or logs."
+}

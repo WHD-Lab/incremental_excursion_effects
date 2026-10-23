@@ -134,6 +134,75 @@ Table~\ref{tab:lowsalt-alternative-directions} reports raw signed derivatives fo
 \paragraph{Sensitivity to backward fitting.}
 A matched backward-recursive sensitivity analysis used the same complete utilities, participants, starts, and outer folds, but a different working feature basis. Of 695 fold/stage design cells per outcome, 692 had training support and 203 of these had fewer than ten training participants; three unsupported cells used predictable zero controls for 414 held-out start/future pairs. The stage designs were rank deficient and the resulting estimates were unstable. This diagnostic changes the working specification along with the fitting algorithm, so it does not isolate a recursion effect or support an efficiency ordering or clinical interpretation.
 
+\subsection{Policies activated at a phase threshold}
+\label{app:lowsalt-activation}
+
+For each threshold $a\in\{0,60,120\}$ study days, let $\tau_i(a)$ be participant $i$'s first eligible visit on or after $a$. The reference policy continues before activation and the proposed update continues thereafter through recorded follow-up. There is no upper activation window; these are three alternative scenarios. The analysis retains all 101 fixed-arm participants, including those without activation, whose gradient and metric contributions are zero. Active counts are 101, 95, and 83. This operational-start target differs from averaging every eligible start within a phase.
+
+Let $h_u$ contain dosage, context reallocation, and prior engagement. Write $Z_{ia}$ for the vector of full-utility augmented contributions at $\tau_i(a)$. The same pooled Q fitting strategy, seed, five outer folds, ridge penalty, and ordered-history assumption described above are used, without $C/F$ corrections. One held-out Q fit supplies all activation scenarios. The estimated gradient, its covariance, and the design metric are
+\[
+\begin{gathered}
+\widehat\Gamma_a=\mathbb P_n Z_{ia},\qquad
+\widehat V_a=\widehat{\operatorname{Cov}}(Z_{ia})/n,\\
+\widehat M_a=\mathbb P_n\!\left[\sum_{u\ge\tau_i(a)}p_u(1-p_u)h_uh_u^\top\right],
+\end{gathered}
+\]
+where the covariance uses the usual $n-1$ divisor. Thus participant count divides the gradient covariance once. The uncertainty-aware rule in Section~\ref{sec:policy-update} uses comparison level $0.05/6$ for the six outcome-by-activation choices. The resulting bound is simultaneous over coefficient vectors and preset budgets. The quadratic constraint is $\eta^\top\widehat M_a\eta/2\le\kappa$, with primary path-KL budget $\kappa=c/2=0.01$ per represented participant and $0.005$ and $0.02$ sensitivities; probability bounds $[10^{-9},1-10^{-9}]$ were nonbinding.
+
+For engagement, the rule retains the fixed reference policy at all thresholds; for SBP, it retains it at days 0 and 60. The day-120 SBP update has estimated first-order improvement $0.537$ mmHg and lower bound $0.0066$ mmHg. Its joint Wald statistic is $12.0315$, compared with cutoff $11.7389$; the dosage and prior-engagement gradient estimates have correlation $-0.9667$. Evaluating the same selected update with direct score gives improvement $0.396$ mmHg and lower bound $-0.225$ mmHg (Table~\ref{tab:lowsalt-policy-sensitivity}). The positive primary bound is therefore narrow and sensitive to estimation; it does not establish improved finite policy value or clinical benefit.
+
+\begin{table}[!ht]
+\centering
+\caption{First-order SBP improvement for the same late-activation policy, in mmHg. Both evaluations use the penalty from a joint confidence ellipsoid at comparison level $0.05/6$; the policy is selected using pooled augmentation.}
+\label{tab:lowsalt-policy-sensitivity}
+\begingroup
+\spacingset{1}
+\small
+\setlength{\tabcolsep}{6pt}
+\input{application_lowsalt4life/output/activation_policy_20261023/paper_summary/late_sbp_sensitivity.tex}
+\endgroup
+\end{table}
+
+At the primary budget, the selected log-odds change is $-0.1477+0.0140g_{\rm context}-0.1701g_{\rm prior}$. Table~\ref{tab:lowsalt-policy-probabilities} gives all six feature patterns. On logged histories, mean probability change is $-0.0758$ percentage points, RMS change is $1.525$ points, and maximum absolute change is $5.836$ points. The exact reference diagnostic $\mathrm{KL}(q\Vert p)$ averages $0.01117$ over participant paths, compared with quadratic budget $0.01$; neither calculation certifies an interventional population path-KL constraint. Across the preset budgets, coefficients and bounds scale with $\sqrt\kappa$ and decisions agree (Table~\ref{tab:lowsalt-policy-budgets}).
+
+\begin{table}[!ht]
+\centering
+\caption{Notification probabilities for the fixed-arm SBP policy activated on or after day 120, at quadratic KL budget $0.01$. The reference probability is 80\% in every pattern.}
+\label{tab:lowsalt-policy-probabilities}
+\begingroup
+\spacingset{1}
+\small
+\setlength{\tabcolsep}{6pt}
+\input{application_lowsalt4life/output/activation_policy_20261023/paper_summary/late_sbp_probabilities.tex}
+\endgroup
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\caption{Preset quadratic path-KL budgets for the late fixed-arm SBP update. Gains and simultaneous lower bounds are first-order predictions in mmHg.}
+\label{tab:lowsalt-policy-budgets}
+\begingroup
+\spacingset{1}
+\small
+\setlength{\tabcolsep}{6pt}
+\input{application_lowsalt4life/output/activation_policy_20261023/paper_summary/late_sbp_budgets.tex}
+\endgroup
+\end{table}
+
+The personalized-arm calculations retain 100 participants, with 100, 97, and 83 active, and add logged-policy amplification to $h_u$. All four-dimensional covariance and metric matrices have full rank. Every nominal uncertainty-aware candidate is zero; the plug-in candidates have negative nominal lower bounds (Table~\ref{tab:lowsalt-policy-adaptive}). These are exploratory calculations around the realized logged reference. Shared learning couples participants and counterfactual policies, so neither a cohort-wide adaptive-policy derivative nor independent-participant inference is established. No formal personalized-arm recommendation is issued.
+
+\begin{table}[!ht]
+\centering
+\caption{Exploratory personalized-arm plug-in candidates at quadratic KL budget $0.01$, including amplification. Engagement gains are in percentage points and SBP gains in mmHg. Nominal bounds use comparison level $0.05/6$ and do not support formal inference under pooled adaptation. All nominal uncertainty-aware candidates select zero change.}
+\label{tab:lowsalt-policy-adaptive}
+\begingroup
+\spacingset{1}
+\small
+\setlength{\tabcolsep}{6pt}
+\input{application_lowsalt4life/output/activation_policy_20261023/paper_summary/adaptive_plugin_candidates.tex}
+\endgroup
+\end{table}
+
 \FloatBarrier
 
 \section{Proofs for Section \ref{sec:id}}
@@ -2077,7 +2146,7 @@ q_{u,\widehat\eta_c}(1\given H_u)
 \frac{e^{F_u(H_u)^\top\widehat\eta_c}\,p_u(H_u)}{e^{F_u(H_u)^\top\widehat\eta_c}\,p_u(H_u)+\{1-p_u(H_u)\}},
 \qquad u=t,\ldots,T,
 \]
-optionally clipped to preserve exploration.
+with operational probability restrictions included in the feasible policy class. A conservative implementation may shrink the entire coefficient vector until those restrictions hold; it does not clip probabilities after optimization.
 
 \begin{proof}[Proof of Theorem~\ref{thm:pessimistic-update}]
 Asymptotic normality of $\widehat\Gamma_t$ and consistency of $\widehat\Sigma_t$ imply
@@ -2145,7 +2214,7 @@ The radius $c$ is a policy-change budget, not a tuning parameter to optimize aft
 =
 q_{u,\widehat\eta_c}(1\given H_u)-p_u(H_u)
 \]
-over observed eligible decision points. Useful summaries include the mean, median, 90th percentile, maximum absolute shift, and the proportion of probabilities that would be clipped by operational bounds. A final recommendation should state whether the lower bound is positive and whether the induced shifts are scientifically and operationally plausible. If policy features are chosen adaptively, they should be learned on an independent sample or through a prespecified sample-splitting rule; otherwise their selection contributes additional uncertainty not covered by Theorem~\ref{thm:pessimistic-update}.
+over observed eligible decision points. Useful summaries include the mean, median, 90th percentile, maximum absolute shift, operational-bound activity, and any uniform coefficient shrink used to satisfy the bounds. A final recommendation should state whether the lower bound is positive and whether the induced shifts are scientifically and operationally plausible. If policy features are chosen adaptively, they should be learned on an independent sample or through a prespecified sample-splitting rule; otherwise their selection contributes additional uncertainty not covered by Theorem~\ref{thm:pessimistic-update}.
 
 \section{Motivating Example: Design and Additional Results}
 \label{app:sim-motivation}

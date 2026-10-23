@@ -601,7 +601,7 @@ Write $V_t(\eta)=\E_\eta(U_t)$ for the expected utility under the interventional
 U_t\sum_{u=t}^{T}F_u(H_u)\{A_u-p_u(H_u)\}
 \right].
 \]
-Each component of $\Gamma_t$ is one future-path incremental excursion derivative, obtained by taking $g_u$ equal to the corresponding feature. Thus $\Gamma_t$ can be estimated by the same participant-cross-fitted recursive pseudo-outcomes as in Section~\ref{sec:estimation}, applied componentwise. Let $\widehat\Gamma_t$ denote the resulting vector estimate and let $\widehat\Sigma_t$ be the empirical covariance matrix of the corresponding participant-level vector influence estimates.
+Each component of $\Gamma_t$ is one future-path incremental excursion derivative, obtained by taking $g_u$ equal to the corresponding feature. Thus $\Gamma_t$ can be estimated by the participant-cross-fitted augmented pseudo-outcomes in Section~\ref{sec:estimation}, applied componentwise, with continuation regressions learned by backward fitting or pooling. Let $\widehat\Gamma_t$ denote the resulting vector estimate and let $\widehat\Sigma_t$ be the empirical covariance matrix of the corresponding participant-level vector influence estimates.
 
 To keep the updated policy close to the randomized policy, we use the local randomized-design metric $M_t = \E\!\left[\sum_{u=t}^{T} p_u(H_u)\{1-p_u(H_u)\}F_u(H_u)F_u(H_u)^\top\right].$
 For small $\eta$, the expected future-path KL movement satisfies
@@ -820,6 +820,22 @@ Figure~\ref{fig:lowsalt-prior-engagement} groups the same held-out starting-poin
 \end{figure}
 
 Supplement~\ref{app:lowsalt-application} reports the signed reallocations, the complete $C/F$ comparison for both outcomes, phase and stratum weighting, and fitting-stability diagnostics. The aggregate reproducibility files retain the numerical inputs to all tables and Figure~\ref{fig:lowsalt-prior-engagement}.
+
+We also applied the uncertainty-aware policy rule of Section~\ref{sec:policy-update} to the three nonzero fixed-arm directions jointly. The alternatives activate at the first eligible visit on or after study day 0, 60, or 120 and continue through remaining follow-up. Each uses one activation per participant, with zero gradient contribution when no activation occurs; this objective differs from averaging every eligible start within a phase. We used the same pooled continuation-regression specification, a primary quadratic path-KL budget of $c/2=0.01$ nats per participant, and joint lower bounds with nominal family error level 0.05 across the six outcome-by-activation comparisons.
+
+\begin{table}[H]
+\centering
+\caption{Fixed-arm policy decisions at quadratic path-KL budget 0.01. Phase labels identify the alternative activation thresholds at days 0, 60, and 120. Retention indicates insufficient support to recommend an update.}
+\label{tab:lowsalt-policy-activation}
+\begingroup
+\spacingset{1}
+\small
+\setlength{\tabcolsep}{6pt}
+\input{application_lowsalt4life/output/activation_policy_20261023/paper_summary/activation_decisions.tex}
+\endgroup
+\end{table}
+
+Table~\ref{tab:lowsalt-policy-activation} retains the reference policy for engagement at all activations and for SBP at the first two. The day-120 SBP update mainly reallocates notifications away from visits following app opening: delivery probabilities decrease from 80\% to 74.2--74.7\% after opening and remain at 80.1--80.6\% after no opening. Its estimated first-order SBP improvement is 0.54 mmHg, with a simultaneous lower bound of 0.0066 mmHg. Support is narrow: direct-score evaluation of the same rule gives an estimated improvement of 0.40 mmHg but a lower bound of $-0.22$ mmHg. This is a borderline local result, without demonstrated finite policy-value improvement. Supplement~\ref{app:lowsalt-activation} gives the rule, budget sensitivity, and personalized-arm calculations including policy amplification; those exploratory calculations select zero change under the nominal uncertainty-aware rule for both outcomes at all activations.
 
 \FloatBarrier
 

@@ -468,9 +468,25 @@ After local disclosure review, share only
 `activation_policy_review_bundle.zip`. The archive uses an explicit allowlist;
 it contains no input data, participant identities or contributions, fitted
 nuisance models, individual probabilities, private input fingerprints, or error logs.
-Keep the complete output folder and any error log private. Existing paper
-artifacts are not overwritten; manuscript policy results await review of the
-local run.
+Keep the complete output folder and any error log private. New local runs do
+not overwrite existing paper artifacts.
+
+The reviewed run used in the manuscript is archived at
+`output/activation_policy_20261023/`. Its 19 original aggregate files and run
+manifest are preserved unchanged. Reproduce the five compact manuscript tables
+and their numerical inputs from those aggregates with:
+
+```bash
+uv run --locked python -m application_lowsalt4life.render_activation_policy \
+  --input application_lowsalt4life/output/activation_policy_20261023 \
+  --out application_lowsalt4life/output/activation_policy_20261023/paper_summary
+```
+
+This validates the archived output hashes and writes only the derived tables
+and rendering manifest under `paper_summary/`; it does not refit models or
+read participant data. The tables retain the narrow late-BP finding, its
+direct-score sensitivity, and the exploratory status of personalized-arm
+calculations.
 
 ## Historical single-activation policy runner
 
