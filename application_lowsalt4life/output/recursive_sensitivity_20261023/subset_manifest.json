@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "status": "complete_aggregate_sensitivity_subset",
+  "source_run": "lowsalt4life_recursive_20261023_100446",
+  "source_created_utc": "2026-10-23T14:04:52.452343+00:00",
+  "source_code_commit": "559653402566f6078fc3e731e683cc82493b0658",
+  "source_manifests_are_original_full_run_provenance_not_subset_completion": true,
+  "provenance_note": "The three source_*_manifest.json files are unchanged provenance from the original complete recursive run. Their output listings describe the original full run, including files not imported in this subset. This subset_manifest.json alone records the five exact artifacts imported here.",
+  "scope": "Only two aggregate fit-diagnostic CSVs and original root/child provenance manifests. No estimates are imported in this sensitivity subset.",
+  "privacy": "No participant records, input data, IDs, input fingerprints, individual contributions, fitted models or logs are imported.",
+  "source_files_sha256": {
+    "engagement/recursive_fit_diagnostics.csv": "13c0772fa250fabc5aaf3e11ac0488afe8276a5e381d7264911ddc04ba0aedaa",
+    "sbp/recursive_fit_diagnostics.csv": "b54362549b93c7c4afadbe52c9db1a83ff52861b7efe556a8e4f76f8921bc3bb",
+    "recursive_manifest.json": "663ffd58b987742be45dec66932b3d4d34f7cedb632397f19de3d6546ffe3b3b",
+    "engagement/recursive_manifest.json": "43017e2fefc42171aa1ea10baff7201fff4be97403aa216739ef54db216f76d0",
+    "sbp/recursive_manifest.json": "41d153bce1d024ef37230b1ab5ce27470be4d7f9ac3cd0788a6a0b8fff2c08de"
+  },
+  "output_sha256": {
+    "engagement/recursive_fit_diagnostics.csv": "13c0772fa250fabc5aaf3e11ac0488afe8276a5e381d7264911ddc04ba0aedaa",
+    "sbp/recursive_fit_diagnostics.csv": "b54362549b93c7c4afadbe52c9db1a83ff52861b7efe556a8e4f76f8921bc3bb",
+    "provenance/source_root_manifest.json": "663ffd58b987742be45dec66932b3d4d34f7cedb632397f19de3d6546ffe3b3b",
+    "provenance/source_engagement_manifest.json": "43017e2fefc42171aa1ea10baff7201fff4be97403aa216739ef54db216f76d0",
+    "provenance/source_sbp_manifest.json": "41d153bce1d024ef37230b1ab5ce27470be4d7f9ac3cd0788a6a0b8fff2c08de"
+  },
+  "diagnostic_summary": {
+    "engagement": {
+      "n_fold_stage_rows": 695,
+      "n_supported_fold_stages": 692,
+      "n_supported_stages_under_10_training_participants": 203,
+      "n_supported_stages_under_5_training_participants": 64,
+      "n_validation_fallback_pairs": 414,
+      "n_validation_fallback_starts": 139,
+      "n_validation_fallback_participants": 1
+    },
+    "sbp": {
+      "n_fold_stage_rows": 695,
+      "n_supported_fold_stages": 692,
+      "n_supported_stages_under_10_training_participants": 203,
+      "n_supported_stages_under_5_training_participants": 64,
+      "n_validation_fallback_pairs": 414,
+      "n_validation_fallback_starts": 139,
+      "n_validation_fallback_participants": 1
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "outcome": "engagement",
+  "outcome_code": "longrun_app_open",
+  "cohort": {
+    "n_primary_participants": 101,
+    "n_primary_starts": 4831,
+    "phase_start_counts": {
+      "month_0_2": 1615,
+      "month_3_4": 1570,
+      "month_5_6": 1646
+    }
+  },
+  "analysis": {
+    "fitting_method": "pooled_complete_utility",
+    "estimation_engine": "pooled_complete_utility",
+    "outcome_code": "longrun_app_open",
+    "primary_family": "full_utility",
+    "families": [
+      "full_utility",
+      "legacy_tail"
+    ],
+    "seed": 20260702,
+    "outer_folds_requested": 5,
+    "outer_folds_used": 5,
+    "inner_folds_requested": 3,
+    "ridge": 1e-06,
+    "n_primary_participants": 101,
+    "n_primary_starts": 4831,
+    "synthetic_smoke_only": false,
+    "scientific_inference_available": true,
+    "utility": "future average of observed app-opening outcomes",
+    "utility_definition": "average of observed app-opening outcomes from each start through recorded follow-up",
+    "outcome_scale": "app-opening probability",
+    "baseline_adjustment_policy": "not applicable to the engagement utility",
+    "diagnostic_family": "legacy_tail",
+    "coefficient_bounds": [
+      0.0,
+      1.0
+    ],
+    "small_sample_warning": null,
+    "calibration_status_counts": {
+      "ok": 90,
+      "constant_ratio_control": 30
+    },
+    "calibration_fallback_count": 30,
+    "future_score_status_counts": {
+      "ok": 40
+    },
+    "future_score_fallback_count": 0,
+    "future_score_models": {
+      "full": "predictable base and all treatment-by-base interactions",
+      "restricted": "same predictable base, treatment main effect only"
+    },
+    "future_score_features": "Q start/current-history base; accumulated earlier assignment scores by visit sequence; observed engagement sums/counts from earlier visits, including same-day visits, assuming outcomes finalized before the next assignment; since-start totals exclude pre-start assignments; current and future outcomes are excluded. Fixed 180 scaling; baseline SBP is also included for the SBP outcome; no elapsed-time verification",
+    "future_score_response": "J(s,k)=sum_{u>k} p_u(1-p_u)g_u delta(s,u), using inner-held-out full-utility Q contrasts within the outer training participants",
+    "future_score_control": "subtract raw (A_k-p_k) fitted F(s,k) at k>=s; no extra current g; no retrospective final-row zero mask; unit past-score subtraction and final Q fits are common to both F comparators",
+    "future_score_scope": "full_utility only; post-start controls for a pooled random-count phase ratio; no pre-start correction or full-efficiency claim",
+    "future_score_small_sample_fallback": "zero F when inner participant Q fitting is unavailable; the two-person synthetic smoke run tests I/O, not learned F or inference",
+    "degenerate_direction_count": 1,
+    "zero_future_count_policy": "reject; never drop starts based on future counts",
+    "engagement_window_minutes": 30,
+    "engagement_history_definition": "immediately previous observed engagement by the supplied visit sequence; missing previous outcomes stay unavailable with no older-outcome backfill; no elapsed-time masking under the assumed pre-next-visit finalization",
+    "engagement_availability_assumptions": "ASSUMED, not verified from clock times: each visit's finalized engagement outcome and its observed/missing status are available before the next randomized visit. date_created is a calendar-day label, not an assignment timestamp; no 30-minute separation is inferred from it",
+    "prior_engagement_direction_note": "g_prior_engagement is recomputed from the supplied visit sequence as +1/-1 for the immediately previous observed outcome and zero otherwise, including earlier same-day visits under the explicit availability assumption. This differs from clock-masked history analyses; dosage, logged-policy and context directions are otherwise unchanged",
+    "past_score_history_definition": "controls include every earlier assignment index at or after the start in the supplied visit sequence, including earlier visits on the same calendar day; the current assignment is excluded and each start resets the prefix. No full-efficiency claim is made for the pooled phase ratio",
+    "phase_aggregation": "ratio of participant numerator and start-count totals; all primary participants, including zero-start participants, enter every phase",
+    "calibration": "nested participant folds; covariance/variance of ratio-residualized X and Z; clip [0,1]; subtract raw uncentered Z on validation",
+    "inference_assumptions": "independent primary-arm trajectories, sequential randomization, well-defined stopped-trajectory utility, predictable start selection, and stable square-integrable nuisance/calibration limits; phase ratios are not claimed exactly unbiased in finite samples",
+    "legacy_tail_caveat": "assumption-dependent diagnostic: the realized future outcome-count denominator need not be predictable, so truncating past utility need not preserve the full-utility target",
+    "uncertainty_note": "SE ratios are descriptive estimated variance comparisons, not Monte Carlo efficiency ratios or evidence of a guaranteed gain",
+    "curve_estimates_included": true,
+    "curve_fitting": "full-utility direct/plain/unit-prefix/post-start-F scores regrouped from the same outer validation Q/F fits; no additional fitting or stratum-specific fitting; no horizon, utility, cohort, or feature change",
+    "curve_aggregation": "separate participant numerator/start-count ratios by phase and start-time previous engagement (0,1,missing); every primary participant, including zero-count participants, enters each ratio SE",
+    "engagement_history": "ordered",
+    "engagement_history_diagnostics": {
+      "n_previous_opportunities": 4730,
+      "previous_observed_outcome_count": 4730,
+      "previous_missing_outcome_count": 0,
+      "prior_engagement_direction_changed_count": 0,
+      "same_calendar_date_group_count": 308,
+      "same_calendar_date_row_count": 616,
+      "n_primary_rows": 4831
+    },
+    "engagement_timing_checked": false,
+    "engagement_availability_verified": false,
+    "engagement_availability_assumption": "ASSUMED, not verified from clock times: each visit's finalized engagement outcome and its observed/missing status are available before the next randomized visit. date_created is a calendar-day label, not an assignment timestamp; no 30-minute separation is inferred from it",
+    "date_created_resolution": "calendar_day",
+    "visit_sequence_assumption": "the supplied retained row order within each participant is the actual randomized-visit sequence; shared calendar dates can represent several ordered visits and do not establish simultaneous assignments. The sequential randomization law is assumed, not verified by this ordering"
+  },
+  "analysis_assumptions": {
+    "engagement_history": "ordered",
+    "date_created_resolution": "calendar_day",
+    "chronological_source_visit_order": "assumed_for_paper",
+    "previous_engagement_finalized_before_next_assignment": "assumed_for_paper",
+    "intraday_timing_empirically_verified": false,
+    "utility": "Recorded-opportunity future-average engagement or fixed (baseline_sbp-last_sbp)/10 terminal SBP.",
+    "control_scope": "Post-start C/F for participant phase ratios; no all-time efficiency claim."
+  },
+  "shared_q_fits_across_methods": true,
+  "scientific_inference_available": true,
+  "same_q_f_fits_for_marginals_and_curves": true,
+  "stratum_specific_fitting": false,
+  "output_sha256": {
+    "efficiency_estimates.csv": "807e59d8cbb057254a464f4e3beef1a878ad4c9b7a28dffa94b187dc780d4d2c",
+    "efficiency_paired_differences.csv": "9d38a5786ccb1f0a0399623e74d0cc77b6f3615406fc371f2377c814620256bb",
+    "efficiency_primary_dosage.csv": "a41a5335342a5d6bb904575912b9e68a5c2c92c7ca16bdb97afdb542eccfdd54",
+    "pooled_curve_estimates.csv": "80bb41d9629a29cbabdde279fbe1b980f86367ecba0b661a1e0655ac4e9982a7",
+    "efficiency_calibration.csv": "f968ed19ff8a7de56eca356fc73766ff8ba747fc17bd824a14601cba3b632568",
+    "efficiency_future_score.csv": "866ec4a4a95fa91b8f7b84423053c6ed939de43fa6f458510432c2d0e3f64f8a",
+    "pooled_primary_comparison.csv": "5c13e929011f8f16548582246365f5b9fb6e7a9b1ba93d1435a6a8157971dc2a",
+    "READ_ME.txt": "d1114ae9f8d7514bc7688e8922e271aed129df84f64d040a3d171afdc08ac661"
+  }
+}

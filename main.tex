@@ -373,13 +373,12 @@ With $G_t^g$ as in \eqref{eq:theta-t-g-main}, a direct estimator of $\theta_t^g$
 
 The main limitation of the direct estimator is variance. That is, when $U_t$ is highly variable multiplying it by the centered future-path score can be noisy. We next propose estimation methods to reduce variance without making strong model-based assumptions.
 
-\subsection{Recursive augmented estimation}
+\subsection{Augmented estimation and continuation fitting}
 \label{sec:recursive-augmented}
 
-We next derive an augmented estimator that uses working continuation regressions to remove predictable variation from the long-horizon utility. The nonrecursive full-regression pseudo-outcome, based directly on $m_{t,u}(H_u,A_u)=\E(U_t\given H_u,A_u)$, is derived in Supplement~\ref{app:estimation}. 
-% In the main text we focus on the recursive tail form because it is the form used in the simulations and application.
+We next use working continuation regressions to remove predictable variation from the long-horizon utility. The augmented estimating equation permits different regression-fitting algorithms: backward regression uses the continuation recursion, whereas pooled working regressions share parameters across starting and future decision times. We first give the tail form. The full-utility form, using working regressions for $m_{t,u}(H_u,A_u)=\E(U_t\given H_u,A_u)$, is given in Proposition~\ref{prop:full-augmented} of Supplement~\ref{app:estimation}.
 
-\begin{theorem}[Recursive augmented estimating equation]
+\begin{theorem}[Augmented tail estimating equation]
 \label{thm:augmented}
 For each $u\ge t$, let $Q_{t,u}(H_u,A_u)$ be any measurable working tail regression with finite expectation and define
 \begin{align}
@@ -403,6 +402,8 @@ Then the augmented estimator is
 \end{theorem}
 
 The estimating equation is unbiased for any fixed working tail regressions satisfying the stated integrability conditions. The same conclusion holds conditionally for validation observations when the regressions are trained on independent participants, including the foldwise construction below. It does not assert finite-sample unbiasedness for arbitrary fits evaluated on their own training observations. Known randomization protects the target from working-regression misspecification; the regression choice governs precision, and an arbitrary working regression need not reduce variance. Even the true continuation regressions need not yield an efficient estimator, as Section~\ref{sec:efficiency} explains.
+
+For a complete utility, replace $U_{t,u}^{\mathrm{tail}}$ and $Q_{t,u}$ in \eqref{eq:aug-score-tail-main} by $U_t$ and $m_{t,u}$. Known randomization gives $\E[\{A_u-p_u(H_u)\}m_{t,u}(H_u,A_u)\given H_u]=p_u(H_u)\{1-p_u(H_u)\}\{m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\}$, so the regression terms cancel in expectation for any integrable working $m_{t,u}$. Under a predictable utility prefix, matched fits $\widehat m_{t,u}=U_{t,u-1}^{\mathrm{pre}}+\widehat Q_{t,u}$ give identical full-utility and tail pseudo-outcomes. Separately fitted regressions can have different precision. The primary recursive estimators in the simulations use backward fitting; the application uses pooled complete-utility regressions to share information across sparsely supported decision times.
 
 \begin{remark}[Purely distal outcomes]
 \label{rem:distal-tail}
@@ -569,7 +570,7 @@ In the direct case, let $\phi_t^{g,\star}=\phi_t^{g,\mathrm{dir}}$. If $\E[w_t(S
 
 Condition~\eqref{eq:crossfit-l2} requires only that the cross-fitted pseudo-outcomes converge in $L_2$ to a square-integrable limit. With a fixed horizon and bounded directions, foldwise $L_2$ consistency of the continuation regressions is sufficient. Because the randomization probabilities are known by design, no product-rate condition on nuisance estimation is required; see Supplement~\ref{app:same-sample} for details. These are conditions for valid inference. Attaining the efficiency bound requires the limiting score to remove all relevant treatment-score variation, which is a separate requirement.
 
-The recursive augmented estimator, as defined in Section~\ref{sec:recursive-augmented}, provides our baseline procedure. We next examine which sources of randomization variation it removes and which additional corrections could improve precision.
+The recursive augmented estimator, as defined in Section~\ref{sec:recursive-augmented}, provides our baseline procedure for the backward-fitted comparisons below. We next examine which sources of randomization variation it removes and which additional corrections could improve precision; the same control construction also accommodates pooled working continuation regressions.
 
 \input{section5_revision}
 
@@ -756,38 +757,35 @@ The first tilt reallocates treatment odds along a state that indexes long-run ef
 \section{Application: LowSalt4Life 2}
 \label{sec:lowsalt-application}
 
-LowSalt4Life 2 is a six-month mobile-health study for adults with hypertension, evaluating app-based support for lower-sodium choices at grocery stores and restaurants \citep{dorsch2026lowsalt4life2}. Participants were initially randomized to App Only or App + JITAI; at two months, intervention participants were re-randomized to continued fixed-probability JITAI or personalized JITAI. Contextual notifications could be delivered at detected restaurant or grocery-store opportunities. The personalized policy pooled information across participants through a hierarchical Thompson sampling algorithm \citep{gonzalez2026practical}. We focus on the fixed-policy group; first-phase summaries use the treatment-arm labels supplied in the analysis extract. The pJITAI summaries in Supplement~\ref{app:lowsalt-application} are descriptive: their intervals do not account for dependence induced by pooled adaptation, which is outside the independent-trajectory theory developed here.
+LowSalt4Life 2 is a six-month mobile-health study for adults with hypertension, evaluating app-based support for lower-sodium choices at grocery stores and restaurants \citep{dorsch2026lowsalt4life2}. Participants were initially randomized to App Only or App + JITAI; at two months, intervention participants were re-randomized to continued fixed-probability JITAI or personalized JITAI. Contextual notifications could be delivered at detected restaurant or grocery-store opportunities. The personalized policy pooled information across participants through a hierarchical Thompson sampling algorithm \citep{gonzalez2026practical}. We analyze the fixed-policy group; first-phase summaries use the treatment-arm labels supplied in the analysis extract. Inference for the pooled adaptive learner is outside the independent-trajectory theory developed here.
 
-The primary utility is the long-term average of the binary proximal outcome, app opening within 30 minutes, which is  analyzed using the participant-cross-fitted tail-regression estimators. The primary table compares these estimates with direct-score sensitivity estimates, which also appear as overlays in Figure~\ref{fig:lowsalt-prior-engagement}. The secondary distal utility is final systolic blood pressure, residualized on baseline and scaled so that one unit corresponds to a 10 mmHg improvement. A focused direct-score summary appears in Supplement~\ref{app:lowsalt-application}.
-The field \texttt{date\_created} records the calendar visit day, and the supplied within-participant row order defines the chronological decision sequence, including multiple visits per day. We assume the previous visit's 30-minute engagement outcome is finalized and available before the next assignment, making the prior-engagement features measurable with respect to $H_u$; the day-only extract does not verify this assumption.
-The application reports phase-pooled summaries over eligible starting decision points. See Supplement~\ref{app:lowsalt-application} for details. The fitted tail models pool realized-tail responses over starting and future decision times, rather than using the backward regressions in the simulations.
+The analysis includes 101 participants and 4,831 eligible starting decisions. The primary utility is the average of observed app-opening-within-30-minutes outcomes from each start through recorded follow-up. It describes engagement at recorded eligible opportunities, including those at which no notification was sent, rather than all app use or daily engagement. The secondary utility is the fixed terminal change $(\mathrm{baseline\ SBP}-\mathrm{final\ SBP})/10$, positive for improvement. We implement the full-utility augmented equation of Section~\ref{sec:recursive-augmented} using participant-cross-fitted pooled regressions over starting/future-decision pairs. This shares information across visits while retaining the realized future observation count inside the engagement response; no utility prefix is removed. A separate stage-specific backward specification was unstable with sparse later-stage support, as documented in Supplement~\ref{app:lowsalt-application}.
 
-% Accuracy item 2 remains open: justify the future-count weights or revise the utility/estimator before finalizing causal claims.
-The engagement utility divides by the realized number of future observed opportunities. Consequently, the prefix removed by the tail estimator need not be measurable before treatment: its denominator includes future observations. Equivalence with the direct-score derivative therefore requires an additional predictability justification for the observation process; neither known randomization nor cross-fitting supplies it. The displayed tail results remain conditional on that requirement, which must be resolved before treating them as estimates of the same causal derivative. Past-score and future-score corrections do not resolve this issue. It is separate from the participant-level ratio inference used to pool starting points.
+The supplied within-participant row order defines the chronological visit sequence, including multiple visits on a calendar day recorded by \texttt{date\_created}. We assume the preceding visit's 30-minute engagement outcome and observed/missing status are finalized before the next assignment; calendar-day dates cannot verify this assumption. Held-out contributions are then averaged over eligible starts within each phase, with participant-level ratio standard errors. The observation and stopping assumptions for these recorded-opportunity utilities remain relevant; Supplement~\ref{app:lowsalt-application} gives the target and fitting details.
 
-We prespecify four directions. The dosage direction has $g_u(H_u)=1$ and asks whether a local increase in future notification odds would improve the selected utility. The context-reallocation direction is $+1$ at grocery-store opportunities and $-1$ at restaurant opportunities. The prior-engagement direction is $+1$ if the previous eligible decision point had app opening, $-1$ if it did not, and zero when no prior eligible engagement value is available. The fourth direction, labeled ``Amplify logged policy'' in the tables, sets
+We consider four directions. The dosage direction has $g_u(H_u)=1$ and asks whether a local increase in future notification odds would improve the selected utility. The context-reallocation direction is $+1$ at grocery-store opportunities and $-1$ at restaurant opportunities. The prior-engagement direction is $+1$ if the previous eligible decision point had app opening, $-1$ if it did not, and zero when no prior eligible engagement value is available. The fourth direction amplifies the logged policy by setting
 \[
 g_u(H_u)=\mathrm{clip}\!\left(\frac{p_u(H_u)-p_{\mathrm{ref}}}{w},-1,1\right),
 \]
-with reference probability $p_{\mathrm{ref}}=0.8$ (the probability used in the App + JITAI arm) and smoothing width $w=0.05$. At each future decision time $u$, this direction locally amplifies the logged randomization probability when $p_u(H_u)>p_{\mathrm{ref}}$ and attenuates it when $p_u(H_u)<p_{\mathrm{ref}}$. When $p_u(H_u)\equiv p_{\mathrm{ref}}$, as in the fixed App + JITAI arm, the direction is identically zero and is omitted from the fixed-arm displays. It remains meaningful in the pJITAI arm, where logged probabilities vary.  Summaries of these analyses appear in Supplement~\ref{app:lowsalt-application}.
+with reference probability $p_{\mathrm{ref}}=0.8$ and smoothing width $w=0.05$. It increases odds where the logged probability exceeds the reference and decreases them below it. In the fixed App + JITAI arm, $p_u(H_u)\equiv p_{\mathrm{ref}}$, so this direction is identically zero and omitted from the displays. Supplement~\ref{app:lowsalt-application} reports the two signed directions.
 
-Table~\ref{tab:lowsalt-primary} gives the primary marginal dosage estimates. The first-phase tail interval is wide; the later point estimates are positive, with narrower intervals than the direct-score summaries. Their causal interpretation is subject to the observation-process qualification above.
+Table~\ref{tab:lowsalt-primary} reports the phase-specific dosage estimates. Augmented engagement point estimates are positive across phases, with estimated standard errors 25--30\% smaller than direct score. Uncertainty remains substantial: the first and final augmented intervals include zero, and the middle-phase interval only narrowly excludes it. All primary SBP dosage intervals include zero. The supplement compares augmentation with $C$ and $C+F$ using the same continuation fits and folds; neither refinement gives a consistent precision gain, although $C$ lowers the late-phase BP standard error by 13.2\%.
 
 \begin{table}[H]
 \centering
-\caption{LowSalt4Life 2 primary App + JITAI dosage-direction estimates for long-run app opening by starting-time phase. The utility is the future average of app opening from the starting decision time through the participant's final observed eligible decision point. Equivalence of the tail-augmented and direct-score targets requires the observation-process justification discussed in the text.}
+\caption{LowSalt4Life 2 fixed App + JITAI dosage derivatives by starting-time phase. Pooled complete-utility augmentation and direct score use pointwise participant-level ratio 95\% Wald intervals. SBP derivatives are in 10-mmHg improvement units per unit log-odds tilt.}
 \label{tab:lowsalt-primary}
-\resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/lowsalt4life_table_primary_compact.tex}}
+\resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/pooled_paper_20261023/paper/lowsalt4life_table_augmented_direct.tex}}
 \end{table}
 
-Figure~\ref{fig:lowsalt-prior-engagement} then examines whether the dosage-direction effect varies by prior engagement. Within each two-month phase, the pseudo-outcome is averaged separately over decision points with and without prior engagement. The tail estimates are positive in both strata, with wide uncertainty for the smaller prior-engaged stratum and no sharp evidence of a large stratum difference.
+Figure~\ref{fig:lowsalt-prior-engagement} groups the same held-out starting-point contributions by engagement at the preceding visit, without refitting. Point estimates are higher following prior app opening, with wider intervals in this smaller stratum. All six augmented stratum-specific intervals include zero. These descriptive curves do not establish a difference between strata; no formal stratum-contrast test is reported.
 
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[
-    width=0.72\textwidth,
-    height=0.42\textwidth,
+    width=0.78\textwidth,
+    height=0.46\textwidth,
     xlabel={Starting-time phase},
     ylabel={Derivative estimate},
     xmin=0.75,
@@ -797,18 +795,21 @@ Figure~\ref{fig:lowsalt-prior-engagement} then examines whether the dosage-direc
     x tick label style={font=\small, align=center, text width=2.2cm},
     ymajorgrids=true,
     grid style={black!12},
-    legend style={draw=none, fill=none, at={(0.02,0.98)}, anchor=north west, font=\small},
+    legend columns=1,
+    legend style={draw=none, fill=none, at={(0.5,-0.40)}, anchor=north, font=\footnotesize},
     tick label style={font=\small},
     label style={font=\small},
 ]
-\input{application_lowsalt4life/output/lowsalt4life_prior_engagement_curve_pgfplots.tex}
+\newcommand{\LowSaltPooledFigureDataPath}{application_lowsalt4life/output/pooled_paper_20261023/paper}
+\addplot[black!35, densely dotted, forget plot] coordinates {(0.75,0) (3.25,0)};
+\input{application_lowsalt4life/output/pooled_paper_20261023/paper/lowsalt4life_prior_engagement_curve_pgfplots.tex}
 \end{axis}
 \end{tikzpicture}
-\caption{LowSalt4Life 2 App + JITAI dosage-direction estimates for the long-run app-opening utility, stratified by prior engagement. Prior app opening means that the previous eligible decision point for the participant had app opening within 30 minutes. The darker curves are participant-cross-fitted tail-regression augmented estimates; lighter jittered points are direct-score sensitivity estimates. Vertical bars are participant-level Wald 95\% intervals.}
+\caption{Dosage derivatives by engagement at the preceding visit and starting-time phase. Dark curves show pooled complete-utility augmentation; lighter jittered points show direct score. Both group the held-out contributions underlying Table~\ref{tab:lowsalt-primary}, without stratum-specific fitting. Bars are pointwise participant-level ratio 95\% Wald intervals.}
 \label{fig:lowsalt-prior-engagement}
 \end{figure}
 
-Supplement~\ref{app:lowsalt-application} reports selected signed reallocations on raw and standardized scales, the secondary SBP dosage analysis, numeric values underlying Figure~\ref{fig:lowsalt-prior-engagement}, and the focused pJITAI display.
+Supplement~\ref{app:lowsalt-application} reports the signed reallocations, the complete $C/F$ comparison for both outcomes, phase and stratum weighting, and fitting-stability diagnostics. The aggregate reproducibility files retain the numerical inputs to all tables and Figure~\ref{fig:lowsalt-prior-engagement}.
 
 \FloatBarrier
 
@@ -819,7 +820,7 @@ The scientific question motivating this work concerns a change in intervention d
 
 Known randomization yields a sum-of-scores representation, supports inference with working continuation regressions, and determines which treatment-score variation can be removed without changing the target. The efficiency decomposition connects that design information to practical estimation choices. Tail regression can be sufficient when little variation remains; past-score correction can recover useful precision from the same fitted contrasts; and learning the future-score term can add value when treatment changes how useful later treatments become. The simulations exhibit all three situations with noisy outcomes. The earlier measurement-error checks support past-score correction, while the new comparisons isolate the additional contribution of $F$. Clipped scalar calibration did not improve on unit past-score subtraction in the larger-gap experiments. The gains must be weighed against estimation cost and finite-sample inference: coverage remained below nominal in some settings even after refinement.
 
-The target remains local to the trial policy, and its first-order interpretation does not identify the value of a distant replacement policy. Replacing product weights by a score sum does not make precision independent of horizon; our inference treats the horizon and direction as fixed. The predictable-prefix construction also requires suitable utility weights and observation assumptions, an unresolved consideration for the engagement analysis with realized future counts. Independent-trajectory theory does not cover pooled adaptive randomization. Finally, engagement is a chosen behavioral utility and does not itself establish a clinical benefit. These limits identify where further justification is needed without changing the future-path question the framework is designed to answer.
+The target remains local to the trial policy, and its first-order interpretation does not identify the value of a distant replacement policy. Replacing product weights by a score sum does not make precision independent of horizon; our inference treats the horizon and direction as fixed. Full-utility augmentation avoids requiring a predictable utility prefix, but interpretation still depends on the recorded-opportunity process, stopping rule, and predictable decision-time histories. Independent-trajectory theory does not cover pooled adaptive randomization. Finally, engagement is a chosen behavioral utility and does not itself establish a clinical benefit. These limits identify where further justification is needed without changing the future-path question the framework is designed to answer.
 
 \section*{Supplementary Material and Reproducibility}
 \label{app:code}

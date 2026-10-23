@@ -83,61 +83,56 @@ Department of Biostatistics, University of Michigan, Ann Arbor, U.S.A.
 
 \spacingset{1.72}
 
-\section{Additional LowSalt4Life Application Tables}
+\section{Additional LowSalt4Life Application Results}
 \label{app:lowsalt-application}
- 
-This appendix gives the phase-pooled estimand and secondary case-study summaries for Section~\ref{sec:lowsalt-application}. The analysis uses approximately two-month windows (days $<60$, $60$--$119$, and $\ge120$). These need not coincide exactly with algorithm-update dates. The continued fixed-policy arm retains notification probability $0.8$, while the personalized arm updates its policy \citep{gonzalez2026practical}. During Months 0--2, notifications were randomized with probability $0.8$. At month $2$, the personalized arm began using a Bayesian hierarchical logistic regression model within a Thompson sampling algorithm, with probabilities depending on the participant and current context. Phase 2 comprises Months 3--4. The personalized policy was updated again at month $4$ using pooled participant data, and Phase 3 comprises Months 5--6.
 
-Within each participant, decision index $u$ follows the supplied chronological row order, including multiple visits on a calendar day recorded by \texttt{date\_created}. We assume the immediately preceding visit's 30-minute engagement outcome is finalized and available in the pre-assignment history $H_u$; this filtration assumption cannot be checked from the calendar-day field.
+The fixed App + JITAI analysis in Section~\ref{sec:lowsalt-application} includes 101 participants and 4,831 eligible starting decisions. Four rows with invalid randomization probabilities were excluded before recomputing histories and utilities; both outcomes use the same retained participants and starts. Phases use study days $<60$, $60$--$119$, and $\ge120$, with 1,615, 1,570, and 1,646 starts, respectively. Eligible decisions are recorded grocery-store or restaurant opportunities at which notification delivery could be randomized, whether or not a notification was sent. Inference for the personalized arm's pooled adaptive policy is outside the independent-trajectory analysis here.
 
-The phase-pooled summaries below give equal weight to each observed eligible decision point, i.e., each detected grocery-store or restaurant opportunity at which notification delivery could be randomized, whether or not a notification was sent. Equivalently, they average participant-specific means with weights proportional to each participant's number of eligible starting points in that phase. For a phase set $\mathcal T_a$, let $\widehat\phi_{it}^g$ denote either the cross-fitted tail pseudo-outcome or the direct-score pseudo-outcome for participant $i$ at eligible decision point $t$, and define
+Within each participant, the supplied chronological row order defines the visit sequence, including multiple visits on a calendar day recorded by \texttt{date\_created}. We assume that each visit's finalized 30-minute engagement outcome and its observed/missing status are available before the next randomized visit. Calendar-day dates do not verify this assumption.
+
+Let $\mathcal T_i(a)$ contain participant $i$'s eligible starts in phase $a$. Define the population phase target using the ideal direct-score contribution $U_{it}G_{it}^g$ from Theorem~\ref{thm:score}:
 \[
-M_i(a)=\sum_{t\in\mathcal T_a}1\{t\text{ observed and eligible for }i\},
+M_i(a)=|\mathcal T_i(a)|,
 \qquad
-X_i^g(a)=\sum_{t\in\mathcal T_a}\widehat\phi_{it}^g.
-\]
-The displayed phase-pooled estimand is the ratio
-\[
-\Theta_a^g=\frac{\E\{X_i^g(a)\}}{\E\{M_i(a)\}},
-\]
-with empirical analogue
-\[
-\widehat\Theta_a^g
-=\frac{\sum_iX_i^g(a)}{\sum_iM_i(a)}
-=\sum_{i:M_i(a)>0}\frac{M_i(a)}{\sum_jM_j(a)}\,\overline\phi_i^g(a),
+X_i^g(a)=\sum_{t\in\mathcal T_i(a)}U_{it}G_{it}^g,
 \qquad
-\overline\phi_i^g(a)=\frac{X_i^g(a)}{M_i(a)}.
+\Theta_a^g=\frac{\E\{X_i^g(a)\}}{\E\{M_i(a)\}}.
 \]
-Here $\overline\phi_i^g(a)$ is the participant's mean pseudo-outcome over eligible starting points in that phase, defined when $M_i(a)>0$. A participant with no such points has zero weight in the phase summary; a participant with twice as many points receives twice the weight. Its participant-level influence contribution is estimated by $\{\widehat X_i^g(a)-\widehat\Theta_a^g\widehat M_i(a)\}/\mathbb P_n\{\widehat M_i(a)\}$, yielding the Wald intervals in the fixed-arm tables and figure. 
+For a full-utility cross-fitted pseudo-outcome $\widehat\phi_{it}^{g,\mathrm{full}}$, estimation uses
+\[
+\begin{aligned}
+\widehat X_i^g(a)&=\sum_{t\in\mathcal T_i(a)}\widehat\phi_{it}^{g,\mathrm{full}},
+&\qquad
+\widehat\Theta_a^g&=\frac{\sum_i\widehat X_i^g(a)}{\sum_iM_i(a)},\\
+\widehat I_i^g(a)&=\frac{\widehat X_i^g(a)-\widehat\Theta_a^g M_i(a)}{\mathbb P_n\{M_i(a)\}}.
+\end{aligned}
+\]
+Starts receive equal weight; participants contribute in proportion to their eligible-start counts. All 101 participants enter the sample variance of $\widehat I_i^g(a)$ used for the ratio SE, including those with zero numerator and start-count totals in a phase. The displayed 95\% Wald intervals are pointwise and do not adjust for multiplicity.
 
-The phase-pooling ratio does not resolve the separate within-trajectory denominator issue. The engagement utility uses the realized number of future observed opportunities, so the removed outcome prefix may depend on observations after the current assignment. The predictable-prefix identity requires a justification for those weights before the tail and direct summaries can be interpreted as estimates of the same causal derivative. The application tables retain the existing numerical results; the new efficiency benchmarks use utilities for which the required decomposition is valid and do not validate this observation process.
+The working regressions pool starting/future-decision pairs with the complete starting utility as the response. Engagement uses the average of observed app-opening outcomes from the start through recorded follow-up; missing outcomes are not zeros. SBP uses the fixed terminal utility $(\text{baseline SBP}-\text{final SBP})/10$, without a fitted endpoint residualizer. Retaining complete engagement utility avoids removing a prefix divided by a future observation count; identification still requires the stated observation and stopping assumptions, and the extract cannot certify completeness of unrecorded opportunities. We use five participant outer folds, three inner folds, seed 20260702, and ridge penalty $10^{-6}$. Past-score $C$ accumulates earlier assignment scores from the current start in the supplied visit sequence. Post-start $F$ learning uses inner-held-out full-utility Q contrasts; comparisons share the final Q fits, participants, starts, and outer folds.
 
-Table~\ref{tab:lowsalt-alternative-directions} reports the two selected signed reallocations for long-run app opening. The grocery-versus-restaurant direction is near zero. The prior-engagement direction is negative in months 3--4, illustrating that a signed direction probes reallocation across future states rather than a subgroup contrast. Because net movement can be cancellation-dominated for signed directions, the table reports movement- and KL-standardized ratios alongside the raw derivative.
+Figure~\ref{fig:lowsalt-prior-engagement} regroups the same held-out contributions, without stratum-specific fitting. Prior-opening strata contain 225, 152, and 114 starts, versus 1,290, 1,417, and 1,532 following no opening. The remaining 100, 1, and 0 starts with missing prior engagement remain in the marginal analysis but neither displayed stratum. Each stratum uses its own start-count denominator and the full participant cohort for its ratio SE.
+
+Table~\ref{tab:lowsalt-efficiency-comparison} compares the additional controls. Engagement SE ratios relative to pooled augmentation are 3.11, 1.79, and 1.00 for $+C$, and 3.02, 1.77, and 1.06 for $+C+F_{\rm post}$. The late SBP $C$ correction reduces the SE from 0.4038 to 0.3505, a 13.2\% SE reduction (24.7\% variance reduction), but adding $F$ raises it to 0.5194. These working-fit comparisons show no uniform precision ordering and do not establish an efficiency bound or guaranteed gain. The controls are post-start corrections for phase ratios, rather than a complete all-time efficiency correction.
 
 \begin{table}[!ht]
 \centering
-\caption{Selected alternative directions for the primary LowSalt4Life 2 App + JITAI long-run app-opening analysis. Raw tail-augmented derivatives and movement- and KL-standardized ratios are shown with participant-level 95\% intervals.}
+\caption{Fixed App + JITAI dosage estimates and SEs for pooled complete-utility augmentation, with past-score $C$ and post-start $F$ corrections. SE ratios use uncorrected pooled augmentation as the reference. SBP derivatives are in 10-mmHg improvement units per unit log-odds tilt.}
+\label{tab:lowsalt-efficiency-comparison}
+\resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/pooled_paper_20261023/paper/lowsalt4life_table_efficiency_comparison.tex}}
+\end{table}
+
+Table~\ref{tab:lowsalt-alternative-directions} reports raw signed derivatives for both utilities. The grocery-versus-restaurant direction reallocates notification odds across future contexts; the prior-engagement direction reallocates them across future engagement histories. Neither is a subgroup contrast or a movement-standardized effect. The pooled augmented prior-engagement derivative for engagement is negative in months 3--4, with a pointwise interval excluding zero; its direct-score interval includes zero.
+
+\begin{table}[!ht]
+\centering
+\caption{Raw signed-direction derivatives for pooled complete-utility augmentation and direct score in the fixed App + JITAI arm, with participant ratio 95\% Wald intervals. The logged-policy amplification direction is identically zero at the fixed probability 0.8 and is omitted.}
 \label{tab:lowsalt-alternative-directions}
-\resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/lowsalt4life_table_alternative_directions.tex}}
+\resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/pooled_paper_20261023/paper/lowsalt4life_table_signed_directions.tex}}
 \end{table}
 
-\begin{table}[!ht]
-\centering
-\caption{Secondary LowSalt4Life 2 App + JITAI direct-score dosage estimates for final systolic-blood-pressure improvement, reported in 10 mmHg units. Positive values correspond to lower final systolic blood pressure. The pointwise intervals are not adjusted for multiplicity.}
-\label{tab:lowsalt-sbp-dosage}
-\input{application_lowsalt4life/output/lowsalt4life_table_sbp_dosage.tex}
-\end{table}
-
-The SBP analysis shows how a distal clinical utility can be put on the same derivative scale; it is not confirmatory clinical evidence. In the late phase, the dosage estimate is approximately $-9.68$ in 10-mmHg improvement units per unit log-odds. Under the local linear approximation, a tilt of $\varepsilon=0.1$ corresponds to roughly 9.7 mmHg in the unfavorable direction. We treat this pointwise finding as hypothesis-generating and multiplicity-sensitive.
-
-\begin{table}[!ht]
-\centering
-\caption{Focused descriptive pJITAI summaries for the dosage and logged-policy amplification directions. App opening and SBP improvement are reported with the current participant-level pointwise intervals. These intervals do not account for dependence induced by the pooled online learner and should not be interpreted as formal inference for the pJITAI arm.}
-\label{tab:lowsalt-pjitai-secondary}
-\resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/lowsalt4life_table_pjitai_secondary.tex}}
-\end{table}
-
-Table~\ref{tab:lowsalt-pjitai-secondary} preserves a focused secondary display for the adaptive arm. The logged-policy amplification direction is meaningful there because the randomization probabilities vary across histories. Incorporating uncertainty from the pooled adaptive procedure requires additional theory; until then, these estimates are descriptive diagnostics around the realized logged policy.
+\paragraph{Sensitivity to backward fitting.}
+A matched backward-recursive sensitivity analysis used the same complete utilities, participants, starts, and outer folds, but a different working feature basis. Of 695 fold/stage design cells per outcome, 692 had training support and 203 of these had fewer than ten training participants; three unsupported cells used predictable zero controls for 414 held-out start/future pairs. The stage designs were rank deficient and the resulting estimates were unstable. This diagnostic changes the working specification along with the fitting algorithm, so it does not isolate a recursion effect or support an efficiency ordering or clinical interpretation.
 
 \FloatBarrier
 
@@ -1939,7 +1934,7 @@ Let $V_t(\eta)=\E_\eta(U_t)$ and write
 U_t\sum_{u=t}^{T}F_u(H_u)\{A_u-p_u(H_u)\}
 \right].
 \]
-The $j$th component is the scalar derivative $\theta_t^{f_j}$, so any valid scalar pseudo-outcome from the main text can be applied componentwise to estimate $\Gamma_t$. In applications we use the recursive tail pseudo-outcome from Theorem~\ref{thm:augmented}. Let $\widehat\Gamma_t$ be the resulting vector estimate and suppose
+The $j$th component is the scalar derivative $\theta_t^{f_j}$, so any valid scalar pseudo-outcome from the main text can be applied componentwise to estimate $\Gamma_t$. The recursive tail pseudo-outcome from Theorem~\ref{thm:augmented} is one such choice. Let $\widehat\Gamma_t$ be the resulting vector estimate and suppose
 \[
 \sqrt n(\widehat\Gamma_t-\Gamma_t)\rightsquigarrow N(0,\Sigma_t),
 \qquad

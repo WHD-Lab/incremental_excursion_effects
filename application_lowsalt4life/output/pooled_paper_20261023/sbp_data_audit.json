@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "ok",
+  "primary_arm": "App + JITAI",
+  "missing_required_columns": [],
+  "counts": {
+    "n_primary_rows": 4831,
+    "n_primary_participants": 101,
+    "n_missing_pid_rows": 0,
+    "n_missing_baseline_sbp_rows": 0,
+    "n_invalid_baseline_sbp_rows": 0,
+    "n_nonfinite_baseline_sbp_rows": 0,
+    "n_inconsistent_baseline_sbp_participants": 0,
+    "n_missing_last_sbp_rows": 0,
+    "n_invalid_last_sbp_rows": 0,
+    "n_nonfinite_last_sbp_rows": 0,
+    "n_inconsistent_last_sbp_participants": 0
+  },
+  "blocking_issues": [],
+  "consistency_atol_mmhg": 1e-10,
+  "utility_definition": "(baseline_sbp - last_sbp) / 10; positive means lower final SBP",
+  "sample_policy": "Every retained primary row needs both endpoints; no silent complete-case selection"
+}
