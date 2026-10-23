@@ -751,7 +751,12 @@ The first tilt reallocates treatment odds along a state that indexes long-run ef
 \input{simulation_study/output/section73_final/section73_augmented_caption.tex}
 \caption{\SectionThreeAugmentedCaption}
 \label{tab:sim-moderation}
-\resizebox{\columnwidth}{!}{\input{simulation_study/output/section73_final/section73_augmented_summary.tex}}
+\begingroup
+\spacingset{1}
+\small
+\setlength{\tabcolsep}{6pt}
+\input{simulation_study/output/section73_final/section73_augmented_summary.tex}
+\endgroup
 \end{table}
 
 \section{Application: LowSalt4Life 2}
@@ -775,7 +780,12 @@ Table~\ref{tab:lowsalt-primary} reports the phase-specific dosage estimates. Aug
 \centering
 \caption{LowSalt4Life 2 fixed App + JITAI dosage derivatives by starting-time phase. Pooled complete-utility augmentation and direct score use pointwise participant-level ratio 95\% Wald intervals. SBP derivatives are in 10-mmHg improvement units per unit log-odds tilt.}
 \label{tab:lowsalt-primary}
-\resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/pooled_paper_20261023/paper/lowsalt4life_table_augmented_direct.tex}}
+\begingroup
+\spacingset{1}
+\small
+\setlength{\tabcolsep}{6pt}
+\input{application_lowsalt4life/output/pooled_paper_20261023/paper/lowsalt4life_table_augmented_direct.tex}
+\endgroup
 \end{table}
 
 Figure~\ref{fig:lowsalt-prior-engagement} groups the same held-out starting-point contributions by engagement at the preceding visit, without refitting. Point estimates are higher following prior app opening, with wider intervals in this smaller stratum. All six augmented stratum-specific intervals include zero. These descriptive curves do not establish a difference between strata; no formal stratum-contrast test is reported.
