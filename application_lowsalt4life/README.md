@@ -374,7 +374,109 @@ error logs, fitted models, or participant contributions. The completed manifest
 records source and output hashes so the later paper update can identify the
 exact analysis. No manuscript file is written by this runner.
 
-## Policy analysis at an operational start
+## Phase activation policies: current pooled analysis
+
+Use `analyze_activation_policy.py` for the agreed policy-update analysis. It
+uses pooled complete-utility augmentation without C/F corrections and examines
+three **separate activation scenarios**: the first eligible visit on or after
+study day 0, 60, or 120, labeled 0--2, 2--4, and 4--6 months. The trial policy
+continues before activation; the proposed update then continues through the
+remaining observed follow-up. These scenarios are not combined into a single
+policy with three changes. The day is a lower activation threshold, without
+an upper phase cutoff.
+
+The pooled regressions share information across start/future-decision pairs,
+using participant cross-fitting, seed 20260702, five outer folds, and ridge
+penalty `1e-6`. The operational policy objective uses one starting visit per
+participant. It differs from averaging all eligible starts in a phase in the
+paper's effect tables. Every represented participant in the selected arm
+remains in the denominator; those with no activation contribute zero. The
+runner does not identify enrolled participants absent entirely from the CSV.
+
+The two utilities match the current paper: observed future-average app opening
+and fixed `(baseline_sbp - last_sbp)/10` improvement. The supplied within-person
+row order defines visit order. As agreed for the paper, preceding engagement
+and its observed/missing status are assumed finalized before the next visit;
+calendar-day dates do not verify this assumption. Missing outcomes are not
+zeros, and participants or future assignments are not silently removed to
+obtain a result.
+
+The fixed arm uses the three tested policy features jointly: dosage,
+grocery-versus-restaurant context, and prior engagement. The personalized arm
+also includes amplification of its logged probability, using the existing
+reference 0.8 and smoothing width 0.05. The amplification feature is computed
+from the **reference logged probability**, not from the updated probability.
+Continuation-model predictors are not automatically added to the policy class.
+
+The runner computes the full gradient covariance and future-path KL metric.
+It reports the plug-in candidate and the uncertainty-aware candidate, allowing
+the fixed-arm recommendation to retain the current policy. Default family
+alpha is 0.05, divided across the three activations and both selected outcomes
+(six fixed-arm decisions when both outcomes are requested). The feature
+ellipsoid simultaneously covers coefficient choices and the preset budget
+grid; no additional budget correction is needed. The primary KL budget is
+0.01 nats per participant's remaining path, with 0.005 and 0.02 sensitivity
+budgets. Equal path budgets do not imply equal per-decision changes across
+activation times. Singular covariance or metric gives an explicit unavailable
+result; features are not dropped to manufacture a recommendation.
+
+Personalized-arm calculations are **exploratory around the realized logged
+reference policy**. Its shared learning algorithm couples participants and
+policy responses. The participant covariance and nominal lower bound do not
+validate a cohort-wide causal policy derivative or a policy recommendation.
+The compact personalized-arm tables explicitly withhold certification.
+
+Probability restrictions are imposed by shrinking the coefficient vector,
+not by clipping the resulting probabilities. The new runner defaults to
+nearly unrestricted bounds `[1e-9, 1 - 1e-9]`; optional narrower bounds must
+contain the logged reference probabilities. Fixed-arm checks cover all six
+context/prior-engagement patterns. Personalized-arm checks cover those patterns
+throughout the reported logged-probability interval, including between observed
+values; they make no guarantee outside that interval. The exact reference
+diagnostic uses `KL(q || p)` at logged histories. These are local, first-order
+analyses, not finite policy-value certificates or deployments.
+
+From your Mac repository, run:
+
+```bash
+git pull --ff-only
+uv sync --locked
+uv run --locked python -m application_lowsalt4life.analyze_activation_policy \
+  --input "$HOME/Downloads/engage_distal.csv" \
+  --out "$HOME/Downloads/analysis_private/activation_policy_$(date +%Y%m%d_%H%M%S)" \
+  --arm both --outcome both --activation-days 0 60 120 \
+  --kl-budgets 0.005 0.01 0.02 --primary-kl-budget 0.01 --alpha 0.05 \
+  --seed 20260702 --outer-folds 5 --ridge 1e-6 \
+  --engagement-history ordered --invalid-prob-action drop \
+  --expect-primary-participants 101 --expect-primary-starts 4831
+```
+
+The count guards stop a changed fixed-arm sample before fitting. Private input
+and output must remain outside the repository, and the output directory must
+be new or empty. For a public execution check, use the existing artificial
+fixture with `--synthetic-check` and omit the real-data count guards; no
+scientific recommendation is available from that check.
+
+Read the compact phase tables under `paper/` first. The primary-budget tables
+report activation, active participant count, update/retain or exploratory
+status, and estimated first-order gain and lower bound. Full gradients,
+covariance/metric matrices, candidate coefficients, probability profiles, KL
+diagnostics, and budget sensitivity are retained as aggregates with source
+and output hashes in `activation_manifest.json`.
+
+After local disclosure review, share only
+`activation_policy_review_bundle.zip`. The archive uses an explicit allowlist;
+it contains no input data, participant identities or contributions, fitted
+nuisance models, individual probabilities, private input fingerprints, or error logs.
+Keep the complete output folder and any error log private. Existing paper
+artifacts are not overwritten; manuscript policy results await review of the
+local run.
+
+## Historical single-activation policy runner
+
+The following documents the earlier `analyze_policy.py` implementation. Use
+the current `analyze_activation_policy.py` command above for the agreed pooled,
+both-outcome, three-activation analysis.
 
 The separate `analyze_policy.py` runner prepares a first-order policy
 recommendation using the same private local input. It does not use the
@@ -515,7 +617,7 @@ efficiency gap from one observed dataset.
 | Stage | Available now | Additional work needed |
 | --- | --- | --- |
 | Phase comparison | `compare_efficiency`: full utility, past-score, post-start F, restricted F, calibrated past-score, and direct score | Local analyst run and review of approved aggregates |
-| Operational policy | `analyze_policy`: the existing postactivation estimator choices | Local analyst run after reviewing the phase comparison |
+| Operational policy | `analyze_activation_policy`: pooled complete utility, three activation scenarios, both outcomes and arms | Local analyst run; personalized-arm calculations remain exploratory |
 | Post-start F control | Implemented in the same comparison, with full/restricted F models and common Q fits | Local analyst run and stability review |
 | All-time ratio projection | Specification below only | Separate derivation, implementation, and checks; not supplied by adding post-start F |
 
@@ -760,12 +862,11 @@ intentionally omits the private absolute input path.
 - Do not commit `engage_distal.csv` or any participant-level derivative
   contributions.
 - It is acceptable to commit aggregate tables and figures after review.
-- The primary fixed-arm app-opening analysis uses participant-cross-fitted
-  working tail regressions as a variance-reduction augmentation. Direct-score
-  estimates are retained as compact sensitivity tables and muted figure
-  overlays.
-- The SBP endpoint remains direct-score only because it is a secondary distal
-  endpoint display rather than the primary application utility.
+- The current fixed-arm analysis uses participant-cross-fitted pooled
+  complete-utility augmentation for both engagement and SBP. Direct-score
+  estimates are retained as compact sensitivity tables and figure overlays;
+  C/F comparisons are supplementary. Historical tail and fitted-residual SBP
+  artifacts remain reproducibility records rather than current estimates.
 - The optimized-arm tables are exploratory. The optimized probabilities were
   generated by a pooled online learner, so formal inference for that arm would
   require adaptive-sampling theory beyond the independent-trajectory analysis

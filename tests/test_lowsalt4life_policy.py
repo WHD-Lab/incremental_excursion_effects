@@ -17,6 +17,8 @@ from application_lowsalt4life.policy_estimation import (
     estimate_policy_inputs,
 )
 from application_lowsalt4life.policy_optimization import (
+    adaptive_probability_extrema,
+    chi_square_quantile,
     chi_square_quantile_3,
     feasible_policy_features,
     optimize_policy,
@@ -552,3 +554,171 @@ def test_policy_cli_keeps_data_errors_out_of_console(tmp_path, monkeypatch, caps
     assert str(source) not in captured.err
     assert "prob_sent" not in captured.err
     assert "Traceback" not in captured.err
+
+
+@pytest.mark.parametrize(
+    ("dimension", "expected"),
+    [(1, 3.841458820694124), (2, 5.991464547107979),
+     (4, 9.487729036781154), (9, 16.918977604620448),
+     (100, 124.34211340400407)],
+)
+def test_joint_cutoff_uses_complete_policy_feature_dimension(dimension, expected):
+    assert chi_square_quantile(0.95, dimension) == pytest.approx(expected, rel=1e-10)
+
+
+def test_four_feature_policy_has_joint_closed_form_and_exact_probability_domain():
+    gradient = np.array([1.0, 2.0, 2.0, 1.0])
+    metric = 2.0 * np.eye(4)
+    covariance = 0.01 * np.eye(4)
+    budget = 0.0005
+    result = optimize_policy(
+        gradient, covariance, metric, kl_budget=budget,
+        probability_bounds=(0.01, 0.99), amplification_probability_range=(0.2, 0.9),
+    )
+    expected = np.sqrt(budget) * gradient / np.linalg.norm(gradient)
+    np.testing.assert_allclose(result["eta"], expected, rtol=1e-10, atol=1e-12)
+    assert result["recommended"]
+    assert result["wald_dimension"] == 4
+    assert result["chi_square_cutoff"] == pytest.approx(9.487729036781154)
+    assert result["local_kl"] == pytest.approx(budget)
+    probability = np.linspace(0.2, 0.9, 20001)
+    logits = np.log(probability / (1 - probability))
+    amplification = np.clip((probability - 0.8) / 0.05, -1, 1)
+    predicted = np.concatenate([
+        1 / (1 + np.exp(-(logits + expected[0] + context * expected[1]
+                         + prior * expected[2] + amplification * expected[3])))
+        for context in (-1, 1) for prior in (-1, 0, 1)
+    ])
+    assert result["probability_min"] == pytest.approx(predicted.min(), abs=1e-10)
+    assert result["probability_max"] == pytest.approx(predicted.max(), abs=1e-10)
+    assert "declared" in result["probability_support_scope"]
+
+
+def test_exact_adaptive_bounds_include_interior_stationary_extremum():
+    # Endpoint/breakpoint checks miss a minimum near p=.82733. This minimum
+    # determines whether the complete update respects the operational bound.
+    candidate = np.array([-0.4, 0.0, 0.0, -0.35])
+    exact_min, _ = adaptive_probability_extrema(candidate, (0.75, 0.85))
+    endpoints = np.array([0.75, 0.8, 0.85])
+    endpoint_logits = np.log(endpoints / (1 - endpoints)) + candidate[0] + candidate[3] * np.clip(
+        (endpoints - 0.8) / 0.05, -1, 1
+    )
+    endpoint_min = float((1 / (1 + np.exp(-endpoint_logits))).min())
+    assert exact_min < 0.727 < endpoint_min
+    result = optimize_policy(
+        candidate, np.eye(4) * 1e-8, np.eye(4),
+        kl_budget=0.5 * float(candidate @ candidate),
+        probability_bounds=(0.727, 0.95), amplification_probability_range=(0.75, 0.85),
+    )
+    assert result["recommended"]
+    assert 0 < result["probability_shrink"] < 1
+    assert result["probability_min"] == pytest.approx(0.727, abs=1e-12)
+    grid = np.linspace(0.75, 0.85, 100001)
+    eta = np.asarray(result["eta"])
+    logits = np.log(grid / (1 - grid)) + eta[0] + eta[3] * np.clip((grid - 0.8) / 0.05, -1, 1)
+    assert np.min(1 / (1 + np.exp(-logits))) >= 0.727 - 1e-12
+
+
+def test_unavailable_inference_preserves_exploratory_candidates_without_recommendation():
+    result = optimize_policy(
+        np.array([1.0, 0.5, -0.3, 0.7]), np.eye(4) * 0.001, np.eye(4),
+        kl_budget=0.005, probability_bounds=(0.01, 0.99),
+        amplification_probability_range=(0.4, 0.9), allow_recommendation=False,
+    )
+    assert result["status"] == "insufficient_information"
+    assert result["candidate_evaluation_status"] == "available"
+    assert result["inference_available"] is False
+    assert result["recommended"] is False
+    np.testing.assert_array_equal(result["eta"], np.zeros(4))
+    for name in ("plug_in_candidate", "pessimistic_candidate"):
+        candidate = result[name]
+        assert candidate["status"] == "available"
+        assert np.linalg.norm(candidate["eta"]) > 0
+        assert candidate["lcb_linear"] > 0
+        assert candidate["local_kl"] <= 0.005 * (1 + 1e-10)
+    assert "unavailable" in result["guarantee"]
+    assert "descriptive" in result["guarantee"]
+
+
+def test_finite_varying_probability_support_is_explicit_and_not_global():
+    patterns = np.array([[1, -1], [1, 1], [1, 0]], dtype=float)
+    probabilities = np.array([0.2, 0.8, 0.9])
+    result = optimize_policy(
+        np.array([2.0, 1.0]), np.eye(2) * 1e-4, np.eye(2), kl_budget=2,
+        probability_bounds=(0.1, 0.95),
+        support_patterns=patterns, support_probabilities=probabilities,
+        feature_order=("dosage", "context"),
+    )
+    eta = np.asarray(result["eta"])
+    q = 1 / (1 + np.exp(-(np.log(probabilities / (1 - probabilities)) + patterns @ eta)))
+    assert result["recommended"]
+    assert q.min() >= 0.1 - 1e-12
+    assert q.max() <= 0.95 + 1e-12
+    assert result["probability_max"] == pytest.approx(q.max())
+    assert "finite" in result["probability_support_scope"]
+    assert result["chi_square_cutoff"] == pytest.approx(5.991464547107979)
+
+
+@pytest.mark.parametrize("singular", ["covariance", "metric"])
+def test_four_dimensional_singular_geometry_never_drops_amplification(singular):
+    covariance, metric = np.eye(4) * 0.01, np.eye(4)
+    if singular == "covariance":
+        covariance[3, 3] = 0
+    else:
+        metric[3, 3] = 0
+    result = optimize_policy(
+        np.ones(4), covariance, metric, kl_budget=0.01,
+        amplification_probability_range=(0.5, 0.85),
+    )
+    assert not result["recommended"]
+    assert result["status"] == f"rank_deficient_{singular}"
+    assert result["wald_dimension"] == 4
+    np.testing.assert_array_equal(result["eta"], np.zeros(4))
+
+
+@pytest.mark.parametrize("singular", ["covariance", "metric"])
+def test_descriptive_adaptive_failure_preserves_candidate_failure_reason(singular):
+    covariance, metric = np.eye(4) * 0.01, np.eye(4)
+    if singular == "covariance":
+        covariance[3, 3] = 0
+    else:
+        metric[3, 3] = 0
+    result = optimize_policy(
+        np.ones(4), covariance, metric, kl_budget=0.01,
+        amplification_probability_range=(0.5, 0.85), allow_recommendation=False,
+    )
+    assert result["status"] == "insufficient_information"
+    assert result["candidate_evaluation_status"] == f"rank_deficient_{singular}"
+    assert result["pessimistic_candidate"]["status"] == "not_available"
+    assert result["pessimistic_candidate"]["reason"] == f"rank_deficient_{singular}"
+    assert not result["recommended"]
+    np.testing.assert_array_equal(result["eta"], np.zeros(4))
+    if singular == "covariance":
+        assert result["plug_in_candidate"]["status"] == "available"
+    else:
+        assert result["plug_in_candidate"]["reason"] == "rank_deficient_metric"
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        {},
+        {"support_patterns": np.ones((3, 4))},
+        {"support_patterns": np.ones((3, 3)), "support_probabilities": np.full(3, 0.8)},
+        {"support_patterns": np.ones((3, 4)), "support_probabilities": np.array([0.8, np.nan, 0.8])},
+        {"amplification_probability_range": (0.05, 0.85)},
+        {"amplification_probability_range": (0.5, 0.85),
+         "feature_order": ("dosage", "current_policy", "context_reallocation", "prior_engagement")},
+    ],
+)
+def test_nondefault_policy_rejects_missing_or_invalid_probability_support(extra):
+    with pytest.raises(ValueError):
+        optimize_policy(np.ones(4), np.eye(4), np.eye(4), kl_budget=0.01, **extra)
+
+
+def test_nuisance_features_cannot_inherit_context_prior_probability_support():
+    with pytest.raises(ValueError, match="explicit probability support"):
+        optimize_policy(
+            np.ones(3), np.eye(3), np.eye(3), kl_budget=0.01,
+            feature_order=("dosage", "age", "baseline_sbp"),
+        )
