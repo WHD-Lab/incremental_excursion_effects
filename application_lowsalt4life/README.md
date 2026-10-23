@@ -6,25 +6,28 @@ be run by an analyst with access to the private merged decision-point dataset
 `engage_distal.csv`. The repository intentionally does not contain real
 LowSalt4Life data.
 
-For the next paper run, use the **matched backward-recursive comparison** in
-[RUN_ANALYSES.md, Section 0](RUN_ANALYSES.md#0-matched-recursive-rerun-for-the-paper).
-It runs both outcomes, shares ordinary continuation fits across augmentation,
-+C, and +C+F, and produces phase tables and prior-engagement figure inputs from
-the same predictions. Direct score is included. Its entry point is
-`python -m application_lowsalt4life.compare_recursive`; results go to a new
-private directory under `~/Downloads/analysis_private/`.
+For the next paper run, use **pooled complete-utility estimation and same-fit
+Figure 2** in [RUN_ANALYSES.md, Section 0](RUN_ANALYSES.md#0-pooled-complete-utility-results-and-figure-2).
+Its entry point is `python -m application_lowsalt4life.compare_pooled`. It
+preserves the reviewed pooled Q/F fits, compares both outcomes and C/F
+refinements, and adds prior-engagement figure inputs from those same predictions.
+A frozen aggregate reference verifies all existing marginal estimates and
+paired comparisons before a completed review bundle is released. Results go to
+a new private directory under `~/Downloads/analysis_private/`.
 
 The historical and pooled-regression workflows remain available below.
-`compare_efficiency` fits pooled direct-response regressions; it is not the
-new backward-recursive runner. For the verified sequence to reproduce the
+`compare_efficiency` runs the original pooled comparison without the new figure
+export and reference gate. `compare_recursive` retains the separate backward-fit
+sensitivity, which was highly variable in the returned study run. For the
+verified sequence to reproduce the
 historical tables, start with [RUN_ANALYSES.md](RUN_ANALYSES.md).
 For verified historical replication, use
 `python -m application_lowsalt4life.reproduce_paper --input ... --out ...`.
 It freezes the original paper code and 37 saved outputs and checks all
 reproduced artifacts and original settings. Its private output folder contains
 a replication report and historical replay. The optional `--then-compare`
-starts the older pooled comparison after a pass, rather than the new recursive
-runner.
+starts the older pooled comparison after a pass; use `compare_pooled` for the
+new reference-checked paper bundle and Figure 2 inputs.
 The older pooled comparison supports `--outcome both` for engagement and distal blood
 pressure, or `--outcome sbp` for blood pressure alone. A combined run writes
 `outcome_comparison.csv`, separate `engagement/` and `sbp/` folders, and a root

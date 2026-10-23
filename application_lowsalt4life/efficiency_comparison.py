@@ -790,6 +790,79 @@ def _evaluate_future_score(
     return result
 
 
+def _same_fit_curve_summaries(
+    frame: pd.DataFrame, cached: list[_ParticipantPairs], folds: np.ndarray,
+    fold_models: dict[int, dict[str, object]], *, outcome: str, smoke: bool,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Regroup the existing full-utility held-out scores without fitting models.
+
+    Every curve stratum retains every primary participant in its ratio SE,
+    including participants with no starts in that phase/stratum. The second
+    returned table is a PRIVATE participant-level audit seam, never an export.
+    """
+    methods = ("direct", "plain", "unit_prefix", "past_score_post_f")
+    strata = ("0", "1", "missing")
+    n = len(cached)
+    counts = np.zeros((n, len(PHASES), len(strata)))
+    totals = {method: np.zeros((n, len(PHASES), len(strata), len(DIRECTIONS)))
+              for method in methods}
+    groups = list(frame.groupby("pid", sort=False))
+    for index, person in enumerate(cached):
+        _, group = groups[index]
+        previous = group["_prior_app_open_value"]
+        start_strata = np.select([previous.eq(0), previous.eq(1)], [0, 1], default=2)
+        diagonal = person.start_ids == person.future_positions
+        start_phases = person.pair_phases[diagonal]
+        np.add.at(counts[index], (start_phases, start_strata), 1)
+        fitted = fold_models[int(folds[index])]
+        coef = fitted["coefficients"]["full_utility"]
+        width = person.base.shape[1]
+        q0 = person.base @ coef[:width]
+        contrast = person.base @ coef[width:]
+        common = augmented_pair_contributions(
+            person.action, person.probability, np.ones_like(person.action),
+            person.targets[:, person.families.index("full_utility")], q0, q0 + contrast,
+        )
+        pairs = person.future_directions * common[:, None]
+        prefix = person.prefix_scores * (contrast * person.residual)[:, None]
+        f_coef = fitted["future_score_models"]["full"]["coefficients"]
+        f_contrast = person.future_base @ f_coef[person.future_base.shape[1]:]
+        future = future_score_contributions(person.action, person.probability, f_contrast)
+        pair_strata = start_strata[person.start_ids]
+        for method, values in (("plain", pairs), ("unit_prefix", pairs - prefix),
+                               ("past_score_post_f", pairs - prefix - future)):
+            np.add.at(totals[method][index], (person.pair_phases, pair_strata), values)
+        increments = person.future_directions[diagonal] * person.residual[diagonal, None]
+        suffix_score = np.cumsum(increments[::-1], axis=0)[::-1]
+        direct = person.targets[diagonal, person.families.index("full_utility"), None] * suffix_score
+        np.add.at(totals["direct"][index], (start_phases, start_strata), direct)
+    rows, private_rows = [], []
+    for pi, phase in enumerate(PHASES):
+        for si, stratum in enumerate(strata):
+            denominator = counts[:, pi, si]
+            for di, direction in enumerate(DIRECTIONS):
+                summaries = {method: summarize_participant_totals(
+                    totals[method][:, pi, si, di], denominator, allow_inference=not smoke)
+                    for method in methods}
+                plain_se = summaries["plain"]["se"]
+                for method in methods:
+                    summary = summaries[method]
+                    ratio = (float(summary["se"] / plain_se)
+                             if np.isfinite(plain_se) and plain_se > 0 else float("nan"))
+                    rows.append({"family": "full_utility", "outcome": outcome,
+                        "phase": phase, "direction": direction, "estimator": method,
+                        "prior_engagement": stratum, **summary,
+                        "se_ratio_vs_plain": ratio, "variance_ratio_vs_plain": ratio ** 2})
+                    for index, person in enumerate(cached):
+                        private_rows.append({"pid": person.pid, "outer_fold": int(folds[index]),
+                            "family": "full_utility", "outcome": outcome, "phase": phase,
+                            "direction": direction, "estimator": method,
+                            "prior_engagement": stratum,
+                            "numerator": float(totals[method][index, pi, si, di]),
+                            "denominator": float(denominator[index])})
+    return pd.DataFrame(rows), pd.DataFrame(private_rows)
+
+
 def run_comparison(
     prepared_df: pd.DataFrame,
     *,
@@ -800,12 +873,14 @@ def run_comparison(
     allow_small_sample: bool = False,
     engagement_history: str = "completed",
     outcome: str = "longrun_app_open",
+    include_curves: bool = False,
 ) -> dict[str, object]:
     """Compare estimators of the selected utility on identical starting decisions.
 
-    The returned ``participant_totals`` and ``fold_models`` are in-memory
-    audit seams containing participant information; callers must not export
-    them. All other tables are aggregates. Two-person smoke mode requires
+    The returned ``participant_totals``, ``fold_models``, ``cohort_fold_identity``
+    and optional ``curve_participant_totals`` are private in-memory audit seams;
+    callers must not export them. The remaining tables are aggregates.
+    Two-person smoke mode requires
     explicit opt-in, sets unavailable calibration coefficients and F controls
     to zero, and suppresses scientific Wald inference. F responses use only
     inner-held-out full-utility Q contrasts; the full and restricted F fits
@@ -819,7 +894,14 @@ def run_comparison(
     Engagement retains full-utility and diagnostic legacy-tail families. SBP
     uses only full-utility responses (baseline_sbp-last_sbp)/10, with baseline
     as a predictor and the final endpoint excluded from prediction features.
+    When include_curves=True, regroup the same full-utility outer-validation
+    scores by phase and prior engagement for direct/plain/C/C+post-start F.
+    No extra fitting, model selection, or stratum-specific fitting occurs.
+    The optional curve_participant_totals and cohort_fold_identity are PRIVATE
+    in-memory audit seams and must never be exported.
     """
+    if not isinstance(include_curves, bool):
+        raise ValueError("include_curves must be a boolean")
     if not isinstance(seed, (int, np.integer)) or seed < 0:
         raise ValueError("seed must be a nonnegative integer")
     if any(
@@ -1229,7 +1311,25 @@ def run_comparison(
                 "also included for the SBP outcome; no elapsed-time verification"
             ),
         )
-    return {
+    metadata.update(
+        fitting_method="pooled_complete_utility",
+        estimation_engine="pooled_complete_utility",
+        curve_estimates_included=include_curves,
+        curve_fitting=(
+            "full-utility direct/plain/unit-prefix/post-start-F scores regrouped "
+            "from the same outer validation Q/F fits; no additional fitting or "
+            "stratum-specific fitting; no horizon, utility, cohort, or feature change"
+        ),
+        curve_aggregation=(
+            "separate participant numerator/start-count ratios by phase and "
+            "start-time previous engagement (0,1,missing); every primary "
+            "participant, including zero-count participants, enters each ratio SE"
+        ),
+    )
+    metadata["audit_only_keys_never_export"] = [
+        *metadata["audit_only_keys_never_export"], "curve_participant_totals", "cohort_fold_identity",
+    ]
+    result = {
         "estimates": pd.DataFrame(estimate_rows),
         "paired_differences": pd.DataFrame(paired_rows),
         "calibration_diagnostics": pd.DataFrame(diagnostics),
@@ -1237,4 +1337,10 @@ def run_comparison(
         "metadata": metadata,
         "participant_totals": pd.DataFrame(totals_rows),
         "fold_models": fold_models,
+        "cohort_fold_identity": tuple(zip(pids, map(int, folds))),
     }
+    if include_curves:
+        result["curve_estimates"], result["curve_participant_totals"] = _same_fit_curve_summaries(
+            frame, cached, folds, fold_models, outcome=outcome, smoke=smoke,
+        )
+    return result

@@ -6,18 +6,19 @@ The analysis commands use local Python and make no model or network calls.
 Dependency installation uses the network.
 
 Historical replication has passed for the original extract. The next paper run
-is the **matched recursive comparison in Section 0**, for both engagement and
-distal blood pressure. The older `compare_efficiency` commands below reproduce
-the pooled-regression comparison; they do not fit the backward algorithm in
-Section 4.2 of the paper. Historical reproduction, pooled comparison, and
-recursive comparison are separate entry points and output folders.
+is the **pooled complete-utility comparison and same-fit Figure 2 in Section 0**,
+for both engagement and distal blood pressure. It preserves the reviewed pooled
+working models and verifies their existing results before releasing new figure
+inputs. The stage-specific backward run was highly variable and remains a
+separate sensitivity analysis.
 
 To repeat historical verification, use Section 3 without `--then-compare`.
 That optional flag still starts the older pooled comparison after verification;
-it does not invoke the new recursive runner. Computational replication does not
+it does not generate the new pooled paper bundle and Figure 2 inputs.
+Computational replication does not
 resolve the historical estimator's scientific qualifications.
 
-## 0. Matched recursive rerun for the paper
+## 0. Pooled complete-utility results and Figure 2
 
 From the repository root on macOS, pull the updated code and use the existing
 local Python environment. The input stays in Downloads, and each new run gets
@@ -27,13 +28,13 @@ its own directory under `~/Downloads/analysis_private/`:
 cd "$HOME/Documents/github/incremental_excursion_effects"
 git pull --ff-only
 
-analysis_run="recursive_both_$(date +%Y%m%d_%H%M%S)"
+analysis_run="pooled_paper_$(date +%Y%m%d_%H%M%S)"
 analysis_output="$HOME/Downloads/analysis_private/$analysis_run"
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python \
-  -m application_lowsalt4life.compare_recursive \
+  -m application_lowsalt4life.compare_pooled \
   --input "$HOME/Downloads/engage_distal.csv" \
   --out "$analysis_output" \
-  --outcome both --seed 20260702 --outer-folds 5 \
+  --outcome both --seed 20260702 --outer-folds 5 --inner-folds 3 \
   --ridge 0.000001 --invalid-prob-action drop \
   --expect-primary-participants 101 --expect-primary-starts 4831
 ```
@@ -48,22 +49,22 @@ does not have the 101 participants and 4,831 starts in the approved ordered run.
 Matching counts alone do not establish that two extracts contain identical
 records; use the same original extract.
 
-The runner audits the data, fits backward ordinary continuation regressions,
-and then fits backward derivative continuations for F. The recursive augmented
-estimate, +C, and +C+F share the ordinary continuation predictions, participants,
-and folds. Direct score is also reported. Engagement uses the complete observed
-future average as its terminal response, without removing a prefix divided by
-the future observation count. BP uses `(baseline_sbp - last_sbp)/10` throughout;
-this differs from the historical globally fitted baseline residualization.
+The runner reuses the reviewed pooled Q fits, features, ridge penalty, inner
+fitting, F models, participants and folds. It reports augmentation, +C, +C+post-start F,
+and direct score, while preserving the original broader comparison CSVs.
+Engagement uses the complete observed future average at every start/future
+pair, without removing a prefix divided by the future observation count.
+BP uses `(baseline_sbp - last_sbp)/10` throughout, with final BP used only as
+a response. The historical fitted baseline residualizer is not reused.
 
-Predictions use information available before the current assignment. The
-working models include earlier outcome totals and counts, including since-start
-summaries, to represent the complete utility. These added history features mean
-differences from the older pooled run cannot be attributed to recursion alone.
-If an outer training fold has no observations at a late decision index, its
-ordinary and F predictions at that index are explicitly zero: the base score
-then reduces to direct score there. This fallback is recorded in aggregate fit
-diagnostics; the affected decisions are retained.
+All four original estimate and paired-comparison CSVs must match the frozen
+approved aggregate reference in `reference/pooled_ordered_20261022/`. Settings,
+keys, row order, categories, counts and missingness must match exactly; finite
+numerical estimates, SEs, intervals and ratios use `rtol=1e-9`, `atol=1e-10`.
+Changing a reference or loosening tolerances is not a way to proceed after a
+mismatch. The runner withholds its completed review bundle if this check fails.
+This verifies the 2026-10-22 ordered pooled analysis, separately from the
+37-artifact historical-paper verification in Section 3.
 
 The visit-order assumption remains the one agreed for the paper: source rows
 are chronological within participant, and the preceding visit's 30-minute
@@ -71,21 +72,29 @@ engagement outcome and observed/missing status are finalized before the next
 assignment. Calendar dates alone do not verify this assumption. The utility
 describes engagement at recorded eligible opportunities, not all app use.
 
-For every starting decision, the runner constructs the same four method
-pseudo-outcomes and then averages them over the starting-time phase. Participant
-ratio standard errors retain participants with zero starts in a phase. The
-prior-engagement curves use those same fitted predictions, restricted by the
-engagement status recorded before each start. C and F controls act at and after
-each start. Pre-start corrections require additional treatment of random start
-eligibility and phase counts; this comparison does not claim the full efficiency
-bound for the phase-ratio estimand.
+The new Figure 2 groups those same held-out predictions by starting phase and
+prior engagement. No models are fitted separately by phase or prior-engagement
+stratum. Each participant contributes that stratum's numerator and start count;
+all 101 participants, including zero-count participants, enter its ratio SE.
+Starts with missing prior engagement remain in marginal estimates and a
+separate aggregate CSV group, and enter neither displayed stratum. The old
+historical tail figure and the unstable backward figure are not substituted
+for these complete-utility pooled curves.
 
-Read `recursive_manifest.json` and the local `READ_ME.txt`; completion must be
-reported for both outcomes. Review the generated tables, curve inputs, and fit
-diagnostics, then share only `recursive_review_bundle.zip`. That archive contains
-allowlisted aggregate outputs and provenance, excluding the input, fitted
-models, participant contributions, and private execution/error logs. The
-runner does not insert new results into the manuscript before review.
+Read `pooled_manifest.json`, `pooled_reference_check.json` and
+`READ_ME.txt`. After both outcomes complete and reference verification passes,
+review the tables and Figure 2 inputs in `paper/`, then share only
+`pooled_review_bundle.zip`. The archive contains allowlisted aggregates and
+provenance, excluding input records, participant contributions, models and
+private execution/error logs. C/F are post-start controls; this comparison does
+not claim the full efficiency bound for the random-start phase ratio.
+
+Pooling is a working-model parameter-sharing choice within the augmented
+estimating equation. It does not require the true conditional means to share
+those parameters. Its observed stability here is not a general variance
+guarantee. The runner prepares paper inputs without editing the manuscript.
+`compare_recursive` remains available to reproduce the separate backward-fit
+sensitivity analysis.
 
 ## 1. Install the recorded environment
 
