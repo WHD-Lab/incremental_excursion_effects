@@ -823,19 +823,7 @@ Supplement~\ref{app:lowsalt-application} reports the signed reallocations, the c
 
 We also applied the uncertainty-aware policy rule of Section~\ref{sec:policy-update} to the three nonzero fixed-arm directions jointly. The alternatives activate at the first eligible visit on or after study day 0, 60, or 120 and continue through remaining follow-up. Each uses one activation per participant, with zero gradient contribution when no activation occurs; this objective differs from averaging every eligible start within a phase. We used the same pooled continuation-regression specification, a primary quadratic path-KL budget of $c/2=0.01$ nats per participant, and joint lower bounds with nominal family error level 0.05 across the six outcome-by-activation comparisons.
 
-\begin{table}[H]
-\centering
-\caption{Fixed-arm policy decisions at quadratic path-KL budget 0.01. Phase labels identify the alternative activation thresholds at days 0, 60, and 120. Retention indicates insufficient support to recommend an update.}
-\label{tab:lowsalt-policy-activation}
-\begingroup
-\spacingset{1}
-\small
-\setlength{\tabcolsep}{6pt}
-\input{application_lowsalt4life/output/activation_policy_20261023/paper_summary/activation_decisions.tex}
-\endgroup
-\end{table}
-
-Table~\ref{tab:lowsalt-policy-activation} retains the reference policy for engagement at all activations and for SBP at the first two. The day-120 SBP update mainly reallocates notifications away from visits following app opening: delivery probabilities decrease from 80\% to 74.2--74.7\% after opening and remain at 80.1--80.6\% after no opening. Its estimated first-order SBP improvement is 0.54 mmHg, with a simultaneous lower bound of 0.0066 mmHg. Support is narrow: direct-score evaluation of the same rule gives an estimated improvement of 0.40 mmHg but a lower bound of $-0.22$ mmHg. This is a borderline local result, without demonstrated finite policy-value improvement. Supplement~\ref{app:lowsalt-activation} gives the rule, budget sensitivity, and personalized-arm calculations including policy amplification; those exploratory calculations select zero change under the nominal uncertainty-aware rule for both outcomes at all activations.
+The rule retains the reference policy for engagement at all three activation thresholds and recommends an SBP update only for the final option (months 4--6; day 120). The update mainly reallocates notifications away from visits following app opening: delivery probabilities decrease from 80\% to 74.2--74.7\% after opening and remain at 80.1--80.6\% after no opening. Its estimated first-order SBP improvement is 0.54 mmHg, with a simultaneous lower bound of 0.0066 mmHg. Support is narrow: direct-score evaluation of the same rule gives an estimated improvement of 0.40 mmHg but a lower bound of $-0.22$ mmHg. This is a borderline local result, without demonstrated finite policy-value improvement. Supplement~\ref{app:lowsalt-activation} gives the rule, budget sensitivity, and personalized-arm calculations including policy amplification; those exploratory calculations select zero change under the nominal uncertainty-aware rule for both outcomes at all activations.
 
 \FloatBarrier
 

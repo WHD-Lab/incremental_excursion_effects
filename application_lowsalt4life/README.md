@@ -473,7 +473,7 @@ not overwrite existing paper artifacts.
 
 The reviewed run used in the manuscript is archived at
 `output/activation_policy_20261023/`. Its 19 original aggregate files and run
-manifest are preserved unchanged. Reproduce the five compact manuscript tables
+manifest are preserved unchanged. Reproduce the five compact summary tables
 and their numerical inputs from those aggregates with:
 
 ```bash
