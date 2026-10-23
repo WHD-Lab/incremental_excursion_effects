@@ -5,19 +5,87 @@ the real input, output, and logs outside the repository and AI workspace.
 The analysis commands use local Python and make no model or network calls.
 Dependency installation uses the network.
 
-The existing code already implements the requested three-way comparison. The
-historical table generator and the newer comparison are separate entry points.
-The historical results retain their observation-process qualification; replaying
-them is different from validating that estimator for the scientific target.
+Historical replication has passed for the original extract. The next paper run
+is the **matched recursive comparison in Section 0**, for both engagement and
+distal blood pressure. The older `compare_efficiency` commands below reproduce
+the pooled-regression comparison; they do not fit the backward algorithm in
+Section 4.2 of the paper. Historical reproduction, pooled comparison, and
+recursive comparison are separate entry points and output folders.
 
-To establish replication before any new results, use the guarded command in
-Section 3. It runs frozen original code, verifies every saved paper artifact,
-and starts the new comparison only after the verification passes.
+To repeat historical verification, use Section 3 without `--then-compare`.
+That optional flag still starts the older pooled comparison after verification;
+it does not invoke the new recursive runner. Computational replication does not
+resolve the historical estimator's scientific qualifications.
 
-Historical replication has been confirmed for the original extract. To run the
-current three-method comparison for **both engagement and distal blood
-pressure**, use Section 4 with `--outcome both`. It preserves the historical
-artifacts and creates separate outcome folders plus a combined primary table.
+## 0. Matched recursive rerun for the paper
+
+From the repository root on macOS, pull the updated code and use the existing
+local Python environment. The input stays in Downloads, and each new run gets
+its own directory under `~/Downloads/analysis_private/`:
+
+```bash
+cd "$HOME/Documents/github/incremental_excursion_effects"
+git pull --ff-only
+
+analysis_run="recursive_both_$(date +%Y%m%d_%H%M%S)"
+analysis_output="$HOME/Downloads/analysis_private/$analysis_run"
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python \
+  -m application_lowsalt4life.compare_recursive \
+  --input "$HOME/Downloads/engage_distal.csv" \
+  --out "$analysis_output" \
+  --outcome both --seed 20260702 --outer-folds 5 \
+  --ridge 0.000001 --invalid-prob-action drop \
+  --expect-primary-participants 101 --expect-primary-starts 4831
+```
+
+If `.venv` does not exist, first run `uv sync --locked`, or create it with
+`python3 -m venv .venv` and install `numpy>=2.0` and `pandas>=2.0` into it.
+The explicit probability exclusion rule matches the previously approved run;
+it excludes invalid probabilities before rebuilding histories and utilities.
+No other participants or starts are removed to make a fit succeed.
+The expected-count checks stop before fitting if the retained primary cohort
+does not have the 101 participants and 4,831 starts in the approved ordered run.
+Matching counts alone do not establish that two extracts contain identical
+records; use the same original extract.
+
+The runner audits the data, fits backward ordinary continuation regressions,
+and then fits backward derivative continuations for F. The recursive augmented
+estimate, +C, and +C+F share the ordinary continuation predictions, participants,
+and folds. Direct score is also reported. Engagement uses the complete observed
+future average as its terminal response, without removing a prefix divided by
+the future observation count. BP uses `(baseline_sbp - last_sbp)/10` throughout;
+this differs from the historical globally fitted baseline residualization.
+
+Predictions use information available before the current assignment. The
+working models include earlier outcome totals and counts, including since-start
+summaries, to represent the complete utility. These added history features mean
+differences from the older pooled run cannot be attributed to recursion alone.
+If an outer training fold has no observations at a late decision index, its
+ordinary and F predictions at that index are explicitly zero: the base score
+then reduces to direct score there. This fallback is recorded in aggregate fit
+diagnostics; the affected decisions are retained.
+
+The visit-order assumption remains the one agreed for the paper: source rows
+are chronological within participant, and the preceding visit's 30-minute
+engagement outcome and observed/missing status are finalized before the next
+assignment. Calendar dates alone do not verify this assumption. The utility
+describes engagement at recorded eligible opportunities, not all app use.
+
+For every starting decision, the runner constructs the same four method
+pseudo-outcomes and then averages them over the starting-time phase. Participant
+ratio standard errors retain participants with zero starts in a phase. The
+prior-engagement curves use those same fitted predictions, restricted by the
+engagement status recorded before each start. C and F controls act at and after
+each start. Pre-start corrections require additional treatment of random start
+eligibility and phase counts; this comparison does not claim the full efficiency
+bound for the phase-ratio estimand.
+
+Read `recursive_manifest.json` and the local `READ_ME.txt`; completion must be
+reported for both outcomes. Review the generated tables, curve inputs, and fit
+diagnostics, then share only `recursive_review_bundle.zip`. That archive contains
+allowlisted aggregate outputs and provenance, excluding the input, fitted
+models, participant contributions, and private execution/error logs. The
+runner does not insert new results into the manuscript before review.
 
 ## 1. Install the recorded environment
 

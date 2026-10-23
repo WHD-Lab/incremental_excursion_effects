@@ -6,22 +6,33 @@ be run by an analyst with access to the private merged decision-point dataset
 `engage_distal.csv`. The repository intentionally does not contain real
 LowSalt4Life data.
 
-For the short, verified sequence to reproduce the current tables and run the
-three-method comparison, start with [RUN_ANALYSES.md](RUN_ANALYSES.md).
-For verified replication before new results, use
-`python -m application_lowsalt4life.reproduce_paper --input ... --out ... --then-compare`.
-It freezes the original paper code and 37 saved outputs, checks all reproduced
-artifacts and original settings, and stops before the new comparison if any
-result differs. Its private output folder contains a separate replication
-report, historical replay, and new comparison results.
-The comparison now supports `--outcome both` for engagement and distal blood
+For the next paper run, use the **matched backward-recursive comparison** in
+[RUN_ANALYSES.md, Section 0](RUN_ANALYSES.md#0-matched-recursive-rerun-for-the-paper).
+It runs both outcomes, shares ordinary continuation fits across augmentation,
++C, and +C+F, and produces phase tables and prior-engagement figure inputs from
+the same predictions. Direct score is included. Its entry point is
+`python -m application_lowsalt4life.compare_recursive`; results go to a new
+private directory under `~/Downloads/analysis_private/`.
+
+The historical and pooled-regression workflows remain available below.
+`compare_efficiency` fits pooled direct-response regressions; it is not the
+new backward-recursive runner. For the verified sequence to reproduce the
+historical tables, start with [RUN_ANALYSES.md](RUN_ANALYSES.md).
+For verified historical replication, use
+`python -m application_lowsalt4life.reproduce_paper --input ... --out ...`.
+It freezes the original paper code and 37 saved outputs and checks all
+reproduced artifacts and original settings. Its private output folder contains
+a replication report and historical replay. The optional `--then-compare`
+starts the older pooled comparison after a pass, rather than the new recursive
+runner.
+The older pooled comparison supports `--outcome both` for engagement and distal blood
 pressure, or `--outcome sbp` for blood pressure alone. A combined run writes
 `outcome_comparison.csv`, separate `engagement/` and `sbp/` folders, and a root
 completion manifest that verifies common participant folds. The default
 `--outcome engagement` preserves existing engagement-only commands. See the
 two-outcome command and SBP definition in [RUN_ANALYSES.md](RUN_ANALYSES.md).
 The guide uses `~/Downloads/engage_distal.csv` and begins with a local engagement
-data audit. Both analysis runners write `ENGAGEMENT_DATA_AUDIT.txt` and
+data audit. All analysis runners write `ENGAGEMENT_DATA_AUDIT.txt` and
 `engagement_data_audit.json` before fitting; `--audit-only` writes just these
 checks. Passing them does not establish that the extract contains all source
 opportunities, all participants, or app use between opportunities.
