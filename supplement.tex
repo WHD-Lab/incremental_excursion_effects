@@ -41,6 +41,15 @@
 \newcommand{\R}{\mathbb{R}}
 \pgfplotsset{compat=1.18}
 
+% Keep table bodies at a consistent size instead of stretching them to the page.
+\newcommand{\SupplementTable}[2][5pt]{%
+\begingroup
+\spacingset{1}\small
+\setlength{\tabcolsep}{#1}%
+#2%
+\endgroup
+}
+
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
@@ -119,7 +128,7 @@ Table~\ref{tab:lowsalt-efficiency-comparison} compares the additional controls. 
 \centering
 \caption{Fixed App + JITAI dosage estimates and SEs for pooled complete-utility augmentation, with past-score $C$ and post-start $F$ corrections. SE ratios use uncorrected pooled augmentation as the reference. SBP derivatives are in 10-mmHg improvement units per unit log-odds tilt.}
 \label{tab:lowsalt-efficiency-comparison}
-\resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/pooled_paper_20261023/paper/lowsalt4life_table_efficiency_comparison.tex}}
+\SupplementTable{\input{application_lowsalt4life/output/pooled_paper_20261023/paper/lowsalt4life_table_efficiency_comparison.tex}}
 \end{table}
 
 Table~\ref{tab:lowsalt-alternative-directions} reports raw signed derivatives for both utilities. The grocery-versus-restaurant direction reallocates notification odds across future contexts; the prior-engagement direction reallocates them across future engagement histories. Neither is a subgroup contrast or a movement-standardized effect. The pooled augmented prior-engagement derivative for engagement is negative in months 3--4, with a pointwise interval excluding zero; its direct-score interval includes zero.
@@ -128,7 +137,7 @@ Table~\ref{tab:lowsalt-alternative-directions} reports raw signed derivatives fo
 \centering
 \caption{Raw signed-direction derivatives for pooled complete-utility augmentation and direct score in the fixed App + JITAI arm, with participant ratio 95\% Wald intervals. The logged-policy amplification direction is identically zero at the fixed probability 0.8 and is omitted.}
 \label{tab:lowsalt-alternative-directions}
-\resizebox{\columnwidth}{!}{\input{application_lowsalt4life/output/pooled_paper_20261023/paper/lowsalt4life_table_signed_directions.tex}}
+\SupplementTable{\input{application_lowsalt4life/output/pooled_paper_20261023/paper/lowsalt4life_table_signed_directions.tex}}
 \end{table}
 
 \paragraph{Sensitivity to backward fitting.}
@@ -930,21 +939,21 @@ and finite value changes at $\varepsilon=\pm0.25$. Tables~\ref{tab:app-utilities
 \centering
 \caption{Utility choices under the common upward future-path tilt, using the finite-state illustration from Section~\ref{sec:sim-motivation}. The table includes long-run summaries, the final proximal outcome, and a separate terminal distal endpoint $D_{T+1}$ with and without a treatment-burden penalty. The derivative column is the analytic derivative at $\varepsilon=0$ and the finite-difference column uses $h=10^{-5}$.}
 \label{tab:app-utilities}
-\resizebox{\columnwidth}{!}{\input{simulation_study/output/appendix_tilts/appendix_utility_summary.tex}}
+\SupplementTable{\input{simulation_study/output/appendix_tilts/appendix_utility_summary.tex}}
 \end{table}
 
 \begin{table}[!ht]
 \centering
 \caption{Representative max-normalized directions for the full-horizon average utility. The columns $D_{\mathrm{net}}$, $D_{\mathrm{move}}$, and $\|g\|_M$ report the net-dosage, movement, and local-KL direction scales from Appendix~\ref{app:standardization}; the finite value column reports the change from the behavior policy to an $\varepsilon=0.25$ log-odds tilt. The type-personalized row is reproduced in Table~\ref{tab:finite-tilt-check}.}
 \label{tab:app-directions}
-\resizebox{\columnwidth}{!}{\input{simulation_study/output/appendix_tilts/appendix_direction_summary.tex}}
+\SupplementTable{\input{simulation_study/output/appendix_tilts/appendix_direction_summary.tex}}
 \end{table}
 
 \begin{table}[!ht]
 \centering
 \caption{Checks across horizons and starting times for the common upward and type-personalized directions. The finite-difference errors compare the analytic derivative with the symmetric finite difference at $h=10^{-5}$.}
 \label{tab:app-horizons}
-\resizebox{\columnwidth}{!}{\input{simulation_study/output/appendix_tilts/appendix_horizon_start_summary.tex}}
+\SupplementTable{\input{simulation_study/output/appendix_tilts/appendix_horizon_start_summary.tex}}
 \end{table}
 
 \FloatBarrier
@@ -2369,22 +2378,24 @@ For each target direction, we report truth, bias, Monte Carlo standard deviation
 \centering
 \caption{Complete signed-direction comparison underlying main-text Table~\ref{tab:sim-moderation}. Relative efficiency uses direct-score sampling variance as its numerator.}
 \label{tab:sim-moderation-all-estimators}
-\resizebox{\columnwidth}{!}{\input{simulation_study/output/section73_final/section73_summary.tex}}
+\SupplementTable{\input{simulation_study/output/section73_final/section73_summary.tex}}
 \end{table}
 
 \begin{table}[t]
 \centering
 \caption{Direction-scale quantities for the signed-direction simulation. Here $D_{\mathrm{net}}$ is the signed treatment-probability movement, $D_+$ and $D_-$ are the positive and negative dosage components, $D_{\mathrm{move}}=D_++D_-$ is total treatment-probability movement, and $\|g\|_M$ is the local-KL norm.}
 \label{tab:sim-moderation-standardization}
-\resizebox{\columnwidth}{!}{\input{simulation_study/output/section73_final/section73_standardization.tex}}
+\SupplementTable{\input{simulation_study/output/section73_final/section73_standardization.tex}}
 \end{table}
 
 \begin{table}[t]
 \centering
 \caption{Movement- and KL-standardized performance for the signed-direction simulation. Net-dosage ratios are omitted from the manuscript table because these targets are signed reallocations; the reproducible CSV output also records net ratios when the net denominator is not cancellation-dominated.}
 \label{tab:sim-moderation-standardized}
-\resizebox{\columnwidth}{!}{\input{simulation_study/output/section73_final/section73_standardized_summary.tex}}
+\SupplementTable[3pt]{\input{simulation_study/output/section73_final/section73_standardized_summary.tex}}
 \end{table}
+
+\FloatBarrier
 
 \bibliographystyle{agsm}
 \bibliography{main}
