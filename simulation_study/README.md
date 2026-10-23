@@ -3,6 +3,50 @@
 This folder holds the paper-facing simulation code for Sections 7.2, 7.3,
 and 7.4, and the completed efficiency comparison below.
 
+## Baseline estimator comparison and signed-direction display
+
+The current Section 7.2 table uses
+`output/section72_structured_20261023/`. It retains the binary design,
+sample size, seed, and participant-fold sequence of `section72_final`, and
+replaces the generic ridge control-variate row with structured C and C+F
+comparators. Recursive augmentation and its two refinements reuse exactly
+the same ordinary backward continuation fits. A separate backward
+derivative-continuation pass supplies F. Direct score, full-regression
+augmentation, and oracle tail remain reference methods. The original
+`section72_final` artifacts are preserved.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run --locked python \
+  -m simulation_study.section72_structured_comparison \
+  --r 1000 --n 300 --seed 20260511 --folds 5 --workers 4 \
+  --out simulation_study/output/section72_structured_NEW
+```
+
+Use a new or empty output directory. A complete manifest is written only
+after all replicates and six methods succeed. The saved replicate results,
+paired Monte Carlo comparisons, fold diagnostics, and source/output hashes
+support the table. The four common estimators reproduce the historical
+results up to numerical differences across platforms.
+
+All 1,000 matched replicates completed. C/base sampling variance was 1.0329
+(paired pointwise 95% Monte Carlo interval 1.0140–1.0522), and C+F/C was
+0.9997 (0.9987–1.0008). Coverage was 0.946 for recursive augmentation and
+0.947 for both refinements. Thus this baseline remains a small-gap example:
+the estimated corrections do not improve its precision.
+
+The main Section 7.3 display now contains only recursive augmentation for
+the two signed directions. The complete direct/augmented/oracle table is
+retained in the supplement. Its compact display is rendered from the saved
+aggregates without new fitting:
+
+```bash
+uv run --locked python -m simulation_study.render_section73_augmented
+```
+
+Section 7.1 is a conceptual example: it averages exact conditional
+derivatives from the known model over simulated histories. It does not
+evaluate a fitted augmented estimator.
+
 ## Tail, past-score, and F: six core comparisons
 
 Updated 2026-10-21. The authorized six-cell run is complete: 1,000 paired

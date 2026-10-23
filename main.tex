@@ -374,6 +374,7 @@ With $G_t^g$ as in \eqref{eq:theta-t-g-main}, a direct estimator of $\theta_t^g$
 The main limitation of the direct estimator is variance. That is, when $U_t$ is highly variable multiplying it by the centered future-path score can be noisy. We next propose estimation methods to reduce variance without making strong model-based assumptions.
 
 \subsection{Recursive augmented estimation}
+\label{sec:recursive-augmented}
 
 We next derive an augmented estimator that uses working continuation regressions to remove predictable variation from the long-horizon utility. The nonrecursive full-regression pseudo-outcome, based directly on $m_{t,u}(H_u,A_u)=\E(U_t\given H_u,A_u)$, is derived in Supplement~\ref{app:estimation}. 
 % In the main text we focus on the recursive tail form because it is the form used in the simulations and application.
@@ -568,6 +569,8 @@ In the direct case, let $\phi_t^{g,\star}=\phi_t^{g,\mathrm{dir}}$. If $\E[w_t(S
 
 Condition~\eqref{eq:crossfit-l2} requires only that the cross-fitted pseudo-outcomes converge in $L_2$ to a square-integrable limit. With a fixed horizon and bounded directions, foldwise $L_2$ consistency of the continuation regressions is sufficient. Because the randomization probabilities are known by design, no product-rate condition on nuisance estimation is required; see Supplement~\ref{app:same-sample} for details. These are conditions for valid inference. Attaining the efficiency bound requires the limiting score to remove all relevant treatment-score variation, which is a separate requirement.
 
+The recursive augmented estimator, as defined in Section~\ref{sec:recursive-augmented}, provides our baseline procedure. We next examine which sources of randomization variation it removes and which additional corrections could improve precision.
+
 \input{section5_revision}
 
 \section{Pessimistic KL-Calibrated Policy Updates}
@@ -681,6 +684,8 @@ Supplement~\ref{app:utilities-tilts} reports additional exact finite-state check
 
 We first illustrate the scientific distinction between a proximal causal excursion effect~\citep{boruvka2018assessing} and a future-path derivative for long-run utility. In a two-state generative model, treatment has a homogeneous immediate benefit in one state, an observed baseline-type-specific immediate effect in the other that largely cancels marginally, and a treatment-induced state carryover. The full design is given in Supplement~\ref{app:sim-motivation}. We compare the common upward tilt $g_u(H_u)\equiv 1$ with the signed type-personalized tilt $g_u(H_u)=X$, where $X\in\{-1,1\}$ is the observed baseline type. Each tilt applies at every remaining decision time $u=t,\ldots,T$.
 
+For this conceptual illustration, we compute conditional future-path derivatives exactly from the known finite-state model and average them over each replicate's simulated histories. These are oracle plug-in summaries; the following simulations assess the performance of fitted estimators.
+
 \begin{table}[H]
 \centering
 \input{aim1_simulation_example/paper_run/future_path/tables/sim_table_caption.tex}
@@ -711,22 +716,21 @@ We next examine practical estimation and the distinction between accurate contin
 We simulate trajectories for $n=300$ individuals over $T=100$ decision times under a micro-randomized trial with known randomization probability $p_t(H_t)=0.5$. The observed history contains a binary state, a lagged outcome, and a cumulative treatment-burden summary. Proximal outcomes follow a history-dependent Bernoulli model in which treatment effects vary with all three and the utility is the long-run average of the proximal outcomes. Results are based on $1000$ Monte Carlo replicates. Further details are given in Supplement~\ref{app:sim-estimators}.
 
 \noindent\textit{Estimators.}
-For each replicate we computed the direct score estimator, the recursive tail-regression estimator with five-fold cross-fitting, the nonrecursive full-regression augmented estimator, and a regression-based control-variate refinement described in Supplement~\ref{app:efficiency-details}.
-We also report the tail estimator with true continuation means. Both feasible augmented estimators use least squares, but their responses and use of the realized prefix differ. The comparison therefore assesses the implemented regression specifications; it does not isolate recursion from every other aspect of the tail construction.
+For each replicate we computed the direct score estimator, the recursive augmented estimator of Section~\ref{sec:recursive-augmented} with five-fold cross-fitting, and that estimator with the $C$ and $C+F$ corrections of Section~\ref{sec:estimator-ladder}. These three recursive estimators share exactly the same ordinary continuation fits; $C$ reuses their treatment contrasts and $F$ requires a separate backward derivative-continuation fit. We also report nonrecursive full-regression augmentation and the tail estimator with true continuation means as references. The full and tail regressions use least squares, but their responses and use of the realized prefix differ; that comparison assesses the implemented specifications and does not isolate recursion alone.
 
 \noindent\textit{Results.}
-Table~\ref{tab:sim-estimators} reports bias, precision, coverage, and variance relative to the known-design efficiency bound. The recursive estimator nearly matched the oracle tail estimator, with variance about $1.03$ times the bound and coverage $0.946$. Here randomization is balanced, so Proposition~\ref{thm:tail-efficiency} identifies the oracle-tail variance with the unrestricted-assignment bound. Exact finite-state calculations put the oracle-tail variance at $1.0024$ times the known-design bound, leaving only about $0.24\%$ of tail variance available for further correction. The fitted tail regressions nearly recover that oracle precision; the generic second-stage controls add estimation variability. These are separate findings about the available gain and the cost of learning it.
+Table~\ref{tab:sim-estimators} reports bias, precision, coverage, and variance relative to the known-design efficiency bound. The recursive estimator nearly matched the oracle tail estimator, with variance about $1.03$ times the bound and coverage $0.946$. Here randomization is balanced, so Proposition~\ref{thm:tail-efficiency} identifies the oracle-tail variance with the unrestricted-assignment bound. Exact finite-state calculations put the oracle-tail variance at $1.0024$ times the known-design bound, leaving only about $0.24\%$ of tail variance available for further correction. The fitted recursive estimator nearly recovers that oracle precision. Adding $C$ increased sampling variance by about $3.3\%$, and adding $F$ had negligible further effect; both refined estimators had coverage $0.947$. These findings distinguish the small available gain from the cost of estimating additional controls. Paired Monte Carlo comparisons are recorded with the simulation outputs described in Supplement~\ref{app:sim-estimators}.
 
 \begin{table}[htbp]
 \centering
-\input{simulation_study/output/section72_final/section72_caption.tex}
-\caption{\SectionTwoCaption}
+\input{simulation_study/output/section72_structured_20261023/section72_caption.tex}
+\caption{\SectionTwoCaption\ ``Recursive tail'' denotes the recursive augmented estimator of Section~\ref{sec:recursive-augmented}.}
 \label{tab:sim-estimators}
-\resizebox{\columnwidth}{!}{\input{simulation_study/output/section72_final/section72_summary.tex}}
+\resizebox{\columnwidth}{!}{\input{simulation_study/output/section72_structured_20261023/section72_summary.tex}}
 \end{table}
 
 \noindent\textit{When refinements help.}
-Six further comparisons examine three regimes of an illustrative persistent-state model with a noisy distal outcome and randomization probability $0.8$, at $n=100$ and $300$, with $1000$ replicates per cell. The excursion begins midway through follow-up. We vary how strongly treatment moves the state and whether its effect depends on the current state; all methods share participants, folds, and ordinary continuation fits. When the remaining efficiency gap is small, past-score correction gives no clear improvement. With a larger, state-independent treatment effect, it reduces variance by $16$--$18\%$ relative to tail, and learning $F$ adds essentially nothing. When treatment also changes the usefulness of later treatments, past-score correction reduces variance by $40$--$48\%$, and future-score correction at decisions before and after the start supplies a further $9$--$13\%$ reduction relative to past-score correction alone. These percentages have different denominators and are not additive. Mean squared error gives the same substantive conclusions.
+We next compare the recursive augmented estimator of Section~\ref{sec:recursive-augmented} with the same estimator plus $C$, and then plus $C+F$, holding its ordinary continuation fits fixed. Six comparisons examine three regimes of an illustrative persistent-state model with a noisy distal outcome and randomization probability $0.8$, at $n=100$ and $300$, with $1000$ replicates per cell. The excursion begins midway through follow-up. We vary how strongly treatment moves the state and whether its effect depends on the current state; all methods share participants, folds, and ordinary continuation fits. When the remaining efficiency gap is small, past-score correction gives no clear improvement. With a larger, state-independent treatment effect, it reduces variance by $16$--$18\%$ relative to recursive augmentation, and learning $F$ adds essentially nothing. When treatment also changes the usefulness of later treatments, past-score correction reduces variance by $40$--$48\%$, and future-score correction at decisions before and after the start supplies a further $9$--$13\%$ reduction relative to past-score correction alone. These percentages have different denominators and are not additive. Mean squared error gives the same substantive conclusions.
 
 The precision gains do not ensure nominal coverage. In the nonzero-$F$ setting, coverage of normal $95\%$ intervals for tail is $92.9\%$ and $92.4\%$ at $n=100$ and $300$; with both corrections it is $93.6\%$ and $95.3\%$. Supplement~\ref{app:efficiency-benchmarks} gives paired Monte Carlo uncertainty and shows the contribution of pre-start $F$, the cost of restricting only the $F$ regression, and the absence of an additional gain from the studied clipped calibration of the past-score correction. Earlier noisy-state experiments support past-score correction under the studied regression restrictions, but do not test learning nonzero $F$. Together these designs illustrate when each refinement can help, rather than a universal ranking or a rule for selecting the smallest estimated standard error.
 
@@ -739,14 +743,14 @@ Supplement~\ref{app:product-weight-instability} contrasts product weighting for 
 
 The third simulation uses a three-component state $S_t=(S_{1t},S_{2t},S_{3t})$ in which the deployment policy depends on only $S_{1t}$. The simulation is designed such that both $S_1$ and $S_{2}$ have a positive impact on the long-run average outcome while $S_3$ has no impact.  
 Two prespecified signed directions focus on the omitted components, $g_u^{(2)}(H_u)=2S_{2u}-1$ and $g_u^{(3)}(H_u)=2S_{3u}-1$.
-The first tilt reallocates treatment odds along a state that indexes long-run effect heterogeneity; the second applies the same reallocation to a null state. Table~\ref{tab:sim-moderation} reports Monte Carlo performance for the direct and recursive tail-augmented estimators. The cross-fitted tail estimator closely matches the oracle estimator. Design details, direction-scale summaries, and standardized-scale results are given in Supplement~\ref{app:sim-longer}.
+The first tilt reallocates treatment odds along a state that indexes long-run effect heterogeneity; the second applies the same reallocation to a null state. Table~\ref{tab:sim-moderation} reports the recursive augmented estimator of Section~\ref{sec:recursive-augmented} for each direction. The estimates recover the positive derivative along $S_2$ and the null derivative along $S_3$. Design details, direct-score and oracle comparisons, and standardized-scale results are given in Supplement~\ref{app:sim-longer}.
 
 \begin{table}[t]
 \centering
-\input{simulation_study/output/section73_final/section73_caption.tex}
-\caption{\SectionThreeCaption}
+\input{simulation_study/output/section73_final/section73_augmented_caption.tex}
+\caption{\SectionThreeAugmentedCaption}
 \label{tab:sim-moderation}
-\resizebox{\columnwidth}{!}{\input{simulation_study/output/section73_final/section73_summary.tex}}
+\resizebox{\columnwidth}{!}{\input{simulation_study/output/section73_final/section73_augmented_summary.tex}}
 \end{table}
 
 \section{Application: LowSalt4Life 2}

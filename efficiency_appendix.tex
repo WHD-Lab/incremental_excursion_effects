@@ -499,18 +499,25 @@ D^*&=\sum_{k=1}^Td_kG_{1,k}^g\eta_k+G_{1,T}^g\epsilon,\nonumber\\
 For the first line, successive outcome-state residuals are $d_kG_{1,k}^g\eta_k$, with terminal residual $G_{1,T}^g\epsilon$; the baseline term is zero because the conditional expected gradient given $L_1$ equals $\theta$.
 Independence and $\E((G_{1,k}^g)^2)=kv$ prove the variance formula. Orthogonality of $G_{1,k-1}^g e_k$ across $k$ gives the formula for $\mathcal C_2$.
 
-For a positive bound, let $r=\mathcal C_2/\mathcal V_K$, $A_T=\sum_kd_k^2$, and $B_T=\sum_kkd_k^2$. If $\sigma_w>0$, then
+\subsubsection{Implications for mobile-health trials}
+\label{sec:efficiency-mhealth}
+
+This homogeneous mechanism makes explicit when refinements beyond tail augmentation could be useful. For a positive bound, let $r=\mathcal C_2/\mathcal V_K$ be the excess tail variance relative to that bound. The removable fraction of tail variance is $r/(1+r)$, and oracle past-score correction recovers this entire gap because $F=0$. Write $A_T=\sum_kd_k^2$ and $B_T=\sum_kkd_k^2$. If $\sigma_w>0$, then
 \[
 r=\frac{vb^2}{\sigma_w^2}
 \frac{1-A_T/B_T}{1+T\sigma_m^2/(\sigma_w^2B_T)}.
 \]
-Thus the approximation in Section~\ref{sec:efficiency-mhealth} requires both $A_T/B_T$ and $T\sigma_m^2/(\sigma_w^2B_T)$ to be small. In particular, for fixed $0\le\rho<1$, as $T\to\infty$,
+Thus $r\approx p(1-p)(b/\sigma_w)^2$ requires both $A_T/B_T$ and $T\sigma_m^2/(\sigma_w^2B_T)$ to be small: the weighted horizon must be long and accumulated state noise must dominate terminal measurement noise. In particular, for fixed $0\le\rho<1$, as $T\to\infty$,
 \[
 r\longrightarrow\frac{vb^2}{\sigma_w^2+(1-\rho^2)\sigma_m^2}.
 \]
 For $\rho=1$, the finite-horizon expression is $r=vb^2(T-1)/\{\sigma_w^2(T+1)+2\sigma_m^2\}$. These formulas distinguish a long horizon from negligible terminal measurement noise.
 
-Here the relative oracle gain is $\mathcal C_2/(\mathcal V_K+\mathcal C_2)$: it depends on accumulated treatment effects relative to outcome-state and terminal variation. Persistence alone does not ensure a large gain. If $\sigma_w=\sigma_m=0$, the oracle corrected contribution equals the constant $\theta$, even though randomization still gives the tail score positive variance when $\mathcal C_2>0$. This is a limit of this homogeneous, fully observed mechanism, not a general claim that deterministic dynamics imply a zero bound. Baseline effect heterogeneity or incomplete state observation can leave variation. Ordinary positive-variance Wald approximations and ratios to a zero efficiency bound do not apply in that limit.
+The gain depends on accumulated treatment effects relative to outcome-state and terminal variation; persistence alone does not ensure a large gain. Future-score correction becomes relevant when treatment also changes the histories that determine later treatment effects, assignment probabilities, or directions. If $\sigma_w=\sigma_m=0$, the oracle corrected contribution equals the constant $\theta$, even though randomization still gives the tail score positive variance when $\mathcal C_2>0$. This is a limit of this homogeneous, fully observed mechanism, not a general claim that deterministic dynamics imply a zero bound. Baseline effect heterogeneity or incomplete state observation can leave variation. Ordinary positive-variance Wald approximations and ratios to a zero efficiency bound do not apply in that limit.
+
+The completed binary benchmarks illustrate a different regime: oracle past-score correction removes about $0.2$--$0.5\%$ of tail variance in those designs, leaving little additional precision beyond continuation regression. This is evidence about the studied mechanisms, not a bound implied by small immediate treatment effects or by binary outcomes. Carryover, effect modification, and history-dependent treatment directions can change the conclusion. More precisely measured, persistent outcomes may offer greater opportunities when each treatment moves the process by a substantial fraction of its innovation noise. Repeated physiological measurements and interventions intended to build a skill or habit are settings in which to examine that mechanism; measurement precision alone does not establish a large gain.
+
+Estimated controls can provide exploratory diagnostics of the remaining gap, but their squared norms also reflect regression error. Products from separate fits do not generally remove regression bias, and ordinary cross-fitting uses overlapping training samples. Such diagnostics require uncertainty assessment and do not guarantee gains from a fitted refinement.
 
 \subsection{Noisy observations and the efficiency bound}
 \label{app:noisy-prefix-mechanism}

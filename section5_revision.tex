@@ -2,7 +2,7 @@
 \section{Efficiency and the Value of Known Randomization}
 \label{sec:efficiency}
 
-A sequentially randomized trial raises two efficiency questions: how much precision the known design makes attainable, and how much of it the estimators of Section~\ref{sec:estimation} recover. Knowing the treatment probabilities lets us account for variation caused by the random treatment draws. We first characterize the best possible adjustment, then show which parts are recovered by tail regression, past-score correction, and a further correction for how treatment changes future conditions.
+We build on the ordinary recursive augmented estimator in Section~\ref{sec:recursive-augmented}. Past-score correction reuses its fitted treatment contrasts, whereas learning the future-score correction requires an additional regression. We ask how much precision these choices recover from the known randomization and characterize their remaining gap to the efficiency bound.
 
 \subsection{The efficient influence function as a control variate}
 \label{sec:efficient-score}
@@ -144,18 +144,6 @@ To learn $F$ separately, a second backward pass predicts how the remaining utili
 
 The practical questions are therefore whether tail regression leaves enough variation to justify a refinement, how much past-score correction removes, and whether a worthwhile gain remains from learning $F$. Calibration can account for part of $F$ when it varies with $C$, so a nonzero $F$ alone does not justify another regression. Section~\ref{sec:sim-estimators} examines each question in matched comparisons: tail leaves little room for improvement in one regime, past-score correction captures the useful gain in another, and a separate future-score regression adds precision when treatment changes the usefulness of later treatments. The fitted gains and their coverage limitations are detailed in Supplement~\ref{app:efficiency-benchmarks}.
 
+The homogeneous persistent-state example in Supplement~\ref{app:persistent-prefix-mechanism} makes the size of these gains explicit. There $F=0$, so oracle past-score correction removes the remaining gap, but its size depends on treatment-induced changes relative to state and terminal noise; persistence alone does not ensure a large gain. Supplement~\ref{sec:efficiency-mhealth} develops the implications for mobile-health trials.
+
 Two scope distinctions matter for the application. Full-regression augmentation has no oracle efficiency advantage when the utility prefix is predictable: its oracle controls coincide with \eqref{eq:tail-control}. It does preserve validity for a general full utility without requiring that decomposition; fitted full and tail regressions can have different precision. For moderation, controls at $k\ge t$ have mean zero conditional on $S_t$ and preserve the conditional target. Pre-start controls generally do not and cannot be inserted unchanged into the moderation regressions. Restricting those analyses to post-start controls preserves validity, without claiming full marginal efficiency.
-
-\subsection{Implications for mobile-health trials}
-\label{sec:efficiency-mhealth}
-
-The decomposition provides a way to assess when refinements beyond tail augmentation could be useful. In the homogeneous persistent-state mechanism of Supplement~\ref{app:persistent-prefix-mechanism}, each treatment shifts a state by $b$, the state receives innovations with standard deviation $\sigma_w$ and persistence $\rho$, and the terminal outcome adds noise with standard deviation $\sigma_m$. With a common direction from $t=1$ and a positive efficiency bound, the excess variance relative to that bound is exactly
-\[
-r:=\frac{\Var(\phi_1^0)-\mathcal V_K}{\mathcal V_K}
-=\frac{p(1-p)\,b^2\sum_{k=1}^{T}(k-1)\rho^{2(T-k)}}{\sigma_w^2\sum_{k=1}^{T}k\,\rho^{2(T-k)}+T\sigma_m^2}.
-\]
-The removable fraction of tail variance is $r/(1+r)$. When the weighted horizon is long and accumulated state noise dominates terminal measurement noise, $r\approx p(1-p)(b/\sigma_w)^2$, for $\sigma_w>0$. Terminal noise can materially reduce the gain; persistence alone is insufficient. Here $F=0$, so oracle past-score correction recovers the entire gap. Future-score correction becomes relevant when treatment also changes the histories that determine later treatment effects, assignment probabilities, or directions.
-
-The completed binary benchmarks illustrate a different regime: oracle past-score correction removes about $0.2$--$0.5\%$ of tail variance in those designs, leaving little additional precision beyond continuation regression. This is evidence about the studied mechanisms, not a bound implied by small immediate treatment effects or by binary outcomes. Carryover, effect modification, and history-dependent treatment directions can change the conclusion. More precisely measured, persistent outcomes may offer greater opportunities when each treatment moves the process by a substantial fraction of its innovation noise. Repeated physiological measurements and interventions intended to build a skill or habit are settings in which to examine that mechanism; measurement precision alone does not establish a large gain.
-
-Estimated controls can provide exploratory diagnostics of the remaining gap, but their squared norms also reflect regression error. Products from separate fits do not generally remove regression bias, and ordinary cross-fitting uses overlapping training samples. Such diagnostics require uncertainty assessment and do not guarantee gains from a fitted refinement.
