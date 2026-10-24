@@ -572,7 +572,155 @@ Condition~\eqref{eq:crossfit-l2} requires only that the cross-fitted pseudo-outc
 
 The recursive augmented estimator, as defined in Section~\ref{sec:recursive-augmented}, provides our baseline procedure for the backward-fitted comparisons below. We next examine which sources of randomization variation it removes and which additional corrections could improve precision; the same control construction also accommodates pooled working continuation regressions.
 
-\input{section5_revision}
+% Section 5, integrated from the author's second revision on 2026-10-21.
+\section{Efficiency and the Value of Known Randomization}
+\label{sec:efficiency}
+
+We build on the augmented estimating equation in Section~\ref{sec:recursive-augmented}, with its continuation regressions learned by backward fitting or pooling. Past-score correction reuses the fitted treatment contrasts, whereas learning the future-score correction requires an additional regression. We ask how much precision these choices recover from the known randomization and characterize their remaining gap to the efficiency bound.
+
+\subsection{The efficient influence function as a control variate}
+\label{sec:efficient-score}
+
+Fix $t$, $T$, and the direction $g^t$, and extend the direction by $\widetilde g_{t,k}=\1(k\ge t)g_k$. Let $\mathcal M_K$ be the nonparametric model in which the baseline and post-treatment transition laws are unrestricted and the assignment probabilities are fixed at their design values $p_k(H_k)$. Write $R_t=U_tG_t^g$, $e_k=A_k-p_k(H_k)$, $\sigma_k^2=p_k(1-p_k)$, and, for a random variable $Z$,
+\[
+\Delta_kZ=\E(Z\given H_k,A_k=1)-\E(Z\given H_k,A_k=0),
+\]
+set to zero on histories with $p_k\in\{0,1\}$. A \emph{predictable control} is a vector $b=(b_1,\ldots,b_T)$ in which each $b_k$ is a function of $H_k$ with $\E\{\sigma_k^2b_k(H_k)^2\}<\infty$. For such $b$, define
+\[
+\psi_t(b)=R_t-\sum_{k=1}^Tb_k(H_k)e_k.
+\]
+
+\begin{theorem}[Efficient influence function and control-variate representation]
+\label{thm:known-design}
+Suppose the directions are bounded and $R_t\in L_2(P)$. For the fixed excursion starting at $t$, define the efficient control at decision $k$ by
+\[
+b_{t,k}^*(H_k):=\Delta_kR_t
+=\E(R_t\given H_k,A_k=1)-\E(R_t\given H_k,A_k=0)
+\]
+on randomized histories, and set it to zero otherwise. In $\mathcal M_K$, the efficient influence function for $\theta_t^g$ is
+\begin{equation}
+D_t^*=R_t-\theta_t^g-\sum_{k=1}^Tb_{t,k}^*(H_k)e_k,
+\label{eq:eif-known-main}
+\end{equation}
+and the limiting variance of every regular, $\sqrt n$-scaled estimator is at least $\mathcal V_K=\Var(D_t^*)$. Moreover, for every predictable control $b$, $\E\{\psi_t(b)\}=\theta_t^g$ and
+\begin{equation}
+\Var\{\psi_t(b)\}
+=\mathcal V_K+\sum_{k=1}^T\E\!\left[\sigma_k^2\{b_k(H_k)-b_{t,k}^*(H_k)\}^2\right].
+\label{eq:control-identity}
+\end{equation}
+\end{theorem}
+
+Given the history, treatment differs from its known probability by a mean-zero amount. Each adjustment $b_k(H_k)e_k$ therefore preserves the target. Equation~\eqref{eq:control-identity} says that the remaining variance depends on how closely these adjustments match $b^*$. Supplement~\ref{app:efficiency-details} proves the result by orthogonal projection. The efficient influence function agrees with the full-history policy-gradient construction of \citet{kallus2020policygradient} evaluated at the trial policy; Supplement~\ref{app:policy-gradient-efficiency-map} gives the correspondence.
+
+Theorem~\ref{thm:known-design} turns each estimator into a choice of controls. The direct estimator uses $b=0$. Under the predictable-prefix conditions of Section~\ref{sec:recursive}, the tail pseudo-outcome of Theorem~\ref{thm:augmented} is $\psi_t(b^{\mathrm{tail}})$ with, for $k\ge t$,
+\begin{equation}
+b_k^{\mathrm{tail}}
+=g_k\bigl\{U_{t,k-1}^{\mathrm{pre}}+(1-p_k)Q_{t,k}(H_k,1)+p_kQ_{t,k}(H_k,0)\bigr\}.
+\label{eq:tail-control}
+\end{equation}
+Set $b_k^{\mathrm{tail}}=0$ for $k<t$; for a purely distal utility the utility prefix is zero. The identity follows by expanding the binary-treatment augmentation. Validity holds for any fixed working regressions giving square-integrable controls, and conditionally on independent training for validation observations. Precision depends on the coefficient error in \eqref{eq:control-identity}, so predicting $U_t$ accurately and estimating its derivative efficiently are different goals.
+
+The general feasible estimator averages $R_{it}-\sum_k\widehat b_{t,k}^{(-\ell_i)}(H_{ik})e_{ik}$ over participants, using a fixed number of data-independent participant folds and fitting each control outside participant $i$'s fold. One route regresses $R_t$ on $(H_k,A_k)$ and takes the fitted action contrast. Convergence to $b^*$ in the weighted norm of \eqref{eq:control-identity} attains $\mathcal V_K$, with no product-rate condition (Proposition~\ref{prop:cv-refinement} in Supplement~\ref{app:efficiency-details}). The efficient controls include decisions before $t$, because earlier assignments shape the histories at which the excursion begins.
+
+\subsection{What knowledge of the randomization is worth}
+\label{sec:value-of-design}
+
+To measure the value of the known design, compare $\mathcal M_K$ with the model $\mathcal M_U$ that leaves the assignment probabilities unrestricted on randomized histories, keeps structural assignments with $p_k\in\{0,1\}$, and holds the direction fixed. In $\mathcal M_U$ the incremental intervention is reanchored to each law's own assignment probabilities. This specifies a trial-relative target even as the assignment law varies. Write $m_{t,k}(H_k,a)=\E(U_t\given H_k,A_k=a)$, $\overline m_{t,k}(H_k)=\E(U_t\given H_k)$, $\delta_{t,k}=\Delta_kU_t$, and $G_{t,k}^g=\sum_{u\le k}\widetilde g_{t,u}e_u$, with $G_{t,0}^g=0$ and $G_{t,T}^g=G_t^g$. For $k=1,\ldots,T$, define
+\[
+L_{t,k}=\widetilde g_{t,k}(1-2p_k)\delta_{t,k},
+\qquad
+C_{t,k}=G_{t,k-1}^g\,\delta_{t,k},
+\qquad
+F_{t,k}=\Delta_k\Bigl(U_t\sum_{u>k}\widetilde g_{t,u}e_u\Bigr).
+\]
+Here $G_{t,k-1}^g$ is the accumulated past treatment score; we call $C_{t,k}$ the past-score term and $F_{t,k}$ the future-score term.
+
+\begin{proposition}[Decomposition of the efficient controls]
+\label{prop:control-decomposition}
+Under the conditions of Theorem~\ref{thm:known-design}, with $U_t\in L_2(P)$, on randomized histories,
+\[
+b_{t,k}^*=\widetilde g_{t,k}\,\overline m_{t,k}+L_{t,k}+C_{t,k}+F_{t,k}.
+\]
+In $\mathcal M_U$, the efficient influence function is $D_t^U=\psi_t(b^U)-\theta_t^g$ with $b_k^U=\widetilde g_{t,k}\overline m_{t,k}$, that is,
+\[
+D_t^U=\sum_{u=t}^Tg_u(H_u)e_u\{U_t-\overline m_{t,u}(H_u)\}-\theta_t^g.
+\]
+Consequently,
+\begin{equation}
+\mathcal V_U-\mathcal V_K
+=\sum_{k=1}^T\E\!\left[\sigma_k^2(L_{t,k}+C_{t,k}+F_{t,k})^2\right].
+\label{eq:known-design-value}
+\end{equation}
+\end{proposition}
+
+The unrestricted efficient influence function has the algebraic form of a score estimator with a value baseline, a familiar policy-gradient construction \citep{williams1992simple,greensmith2004variance}. This comparison concerns the unknown-assignment model; it does not assert efficiency of an arbitrary plug-in estimate of that baseline or assignment law. Knowing randomization permits removal of the remaining control $L+C+F$. The local term $L$ arises because each decision's contrast is weighted by $\sigma_k^2=p_k(1-p_k)$, which depends on the treatment probability. The past-score term $C$ and future-score term $F$ describe the additional variation across decisions, as explained below. Before $t$, only $F$ can remain.
+
+A single decision makes the connection to propensity-weighted effects explicit. With $T=1$ and $g\equiv1$, $\theta_1=\E\{p_1(1-p_1)\delta_{1,1}\}$ is an unnormalized overlap-weighted contrast; dividing by $\E\{p_1(1-p_1)\}$ gives the overlap-population effect of \citet{li2018balancing}. Here $C=F=0$, and
+\[
+\mathcal V_U-\mathcal V_K=\E\!\left\{p_1(1-p_1)(1-2p_1)^2\delta_{1,1}^2\right\}.
+\]
+\citet{hahn1998role} showed that knowing the propensity score leaves the nonparametric bound for the average treatment effect unchanged but can lower the bound for the effect on the treated, whose weights depend on the score. The incremental derivative also has assignment-dependent weights: $1-2p_1$ is the derivative of $p_1(1-p_1)$ with respect to $p_1$. The displayed gain vanishes exactly when $(1-2p_1)\delta_{1,1}=0$ on randomized histories, including balance. Over a path, balance removes $L$ but need not remove $C+F$. Behavior-relative policy evaluation likewise distinguishes known and unknown assignment laws \citep{kallus2020naturalpolicy}; \eqref{eq:known-design-value} identifies the components for this excursion derivative. Supplement~\ref{app:efficiency-details} gives restricted-mechanism and normalized-target extensions.
+
+\subsection{Which estimators recover the value of the design}
+\label{sec:estimator-ladder}
+
+Tail regression predicts the utility remaining after each decision. Even when this conditional mean is known, the realized utility can vary because of later treatment draws. Past-score correction uses the fitted treatment contrasts to account for those draws in earlier decisions' scores; this is $C$. A further term, $F$, arises when today's treatment changes the circumstances in which later treatments are delivered, and hence their contribution to the excursion effect. For example, a notification today may change engagement, making a later notification more or less useful.
+
+Table~\ref{tab:control-ladder} makes this comparison precise. At the true continuation means, tail augmentation uses the controls $\widetilde g_{t,k}\overline m_{t,k}+L_{t,k}$, leaving $C+F$. Past-score correction removes $C$; a further correction targets $F$. The last column connects these choices to established policy-gradient constructions.
+
+\begin{table}[htbp]
+\centering
+\caption{Controls at the true conditional means, with subscripts $t,k$ suppressed. Each row adds to the preceding controls. Excess variance is the weighted squared norm of the remaining control in \eqref{eq:control-identity}. This is a sequence of control additions, not a guaranteed ordering of variances.}
+\label{tab:control-ladder}
+\small
+\begin{tabular}{@{}p{0.23\textwidth}p{0.14\textwidth}p{0.22\textwidth}p{0.31\textwidth}@{}}
+\toprule
+Estimator & Added control & Remaining control & Policy-gradient analogue\\
+\midrule
+Direct score & none & $\widetilde g\,\overline m+L+C+F$ & score function\\
+Value baseline & $\widetilde g\,\overline m$ & $L+C+F$ & state-value baseline\\
+Tail (Theorem~\ref{thm:augmented}) & $L$ & $C+F$ & action-dependent baseline\\
+Tail + past-score & $C$ & $F$ & trajectory-wise control variate\\
+Tail + past-score + $F$ & $F$ & none & efficient policy gradient\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Efficiency of the tail estimator]
+\label{thm:tail-efficiency}
+Under the conditions of Proposition~\ref{prop:control-decomposition}, assume the predictable-prefix conditions of Section~\ref{sec:recursive}, or a purely distal utility. Let $\phi_t^0$ be the tail pseudo-outcome at the true continuation regressions. Then
+\begin{equation}
+\Var(\phi_t^0)-\mathcal V_K=\sum_{k=1}^T\E\!\left[\sigma_k^2(C_{t,k}+F_{t,k})^2\right].
+\label{eq:tail-gap-main}
+\end{equation}
+If, in addition, $L_{t,k}=0$ almost surely for every $k$, as under balanced randomization $p_k\equiv1/2$, then $\phi_t^0-\theta_t^g=D_t^U$ almost surely and $\Var(\phi_t^0)=\mathcal V_U$.
+\end{proposition}
+
+In a balanced trial, the oracle tail score equals the unrestricted-model efficient influence function after centering. Its gap to the known-design bound therefore equals the value of knowing randomization. This statement concerns true continuation means, or consistent fitted limits; a working tail regression can have a different variance. The balanced binary identity also illustrates why an action-dependent augmentation need not improve on a value baseline, consistent with the broader findings of \citet{tucker2018mirage}. Away from balance, adding the local control $L$ need not lower variance because its covariance with $C+F$ can be negative. Even with a single decision, the oracle tail score is efficient in the known-design model for every $p$, whereas the value of knowing $p$ can be positive.
+
+Past-score correction recovers $C$ without an additional regression. With independently trained contrasts $\widehat\delta_{t,k}=\widehat Q_{t,k}(H_k,1)-\widehat Q_{t,k}(H_k,0)$, subtract
+\[
+\widehat Z_{t,C}=\sum_{k=t+1}^TG_{t,k-1}^g\,\widehat\delta_{t,k}\,e_k
+\]
+from the tail pseudo-outcome. This is the binary-treatment form of a trajectory-wise control variate \citep{cheng2019trajcv}. It preserves the target under independent training. With true regressions it leaves excess variance $\sum_k\E(\sigma_k^2F_{t,k}^2)$, and is efficient when $F=0$. Removing $C$ can disturb cancellation with $F$; calibration on training participants permits partial or zero subtraction, with no finite-sample improvement guarantee.
+
+\noindent\textit{A one-step view of past-score correction.} The same correction can be understood by comparing successive predictions of utility. At the true full-utility continuations, the past-score-corrected pseudo-outcome equals
+\begin{equation}
+\sum_{k=t}^{T}\Bigl[G_{t,k}^g\bigl\{\overline m_{t,k+1}(H_{k+1})-m_{t,k}(H_k,A_k)\bigr\}+g_k\sigma_k^2\delta_{t,k}\Bigr],
+\qquad \overline m_{t,T+1}=U_t.
+\label{eq:td-form}
+\end{equation}
+The tail score compares each prediction with the final realized utility. Expression~\eqref{eq:td-form} instead compares it with the prediction at the next decision, averaging over that next treatment using the design probabilities. At the final decision, the next value is the observed utility $U_t$. Supplement~\ref{app:mc-td} derives this temporal-difference connection. With true regressions, it removes the contribution of later treatment draws from those prediction errors. The complete estimator also contains the local contrast terms, so this removal need not lower its total variance.
+
+The identity also holds for working regressions when each $\overline m_{t,k}$ is the design-weighted average of the same two fitted action values and $\delta_{t,k}$ is their difference. For tail fits with a predictable prefix, use $m_{t,k}=U_{t,k-1}^{\mathrm{pre}}+Q_{t,k}$. With independent training, the complete expression remains unbiased even when the individual prediction errors do not have conditional mean zero.
+
+To learn $F$ separately, a second backward pass predicts how the remaining utility changes under the tilt. The treatment contrast of this derivative prediction is $F$, including before $t$ \citep{huang2020drpolicygradient,kallus2020policygradient}. In \eqref{eq:td-form}, this correction replaces the local contrast sum by an initial derivative value and successive derivative-prediction errors; Supplement~\ref{app:policy-gradient-efficiency-map} gives the full identity. At the true regressions it yields the efficient policy gradient. Alternatively, regressing the tail pseudo-outcome on $(H_k,A_k)$ targets the combined remainder, since $\Delta_k\phi_t^0=C_{t,k}+F_{t,k}$. Separating the corrections shows what can be recovered from existing tail fits and what needs further learning.
+
+The practical questions are therefore whether tail regression leaves enough variation to justify a refinement, how much past-score correction removes, and whether a worthwhile gain remains from learning $F$. Calibration can account for part of $F$ when it varies with $C$, so a nonzero $F$ alone does not justify another regression. Section~\ref{sec:sim-estimators} examines each question in matched comparisons: tail leaves little room for improvement in one regime, past-score correction captures the useful gain in another, and a separate future-score regression adds precision when treatment changes the usefulness of later treatments. The fitted gains and their coverage limitations are detailed in Supplement~\ref{app:efficiency-benchmarks}.
+
+The homogeneous persistent-state example in Supplement~\ref{app:persistent-prefix-mechanism} makes the size of these gains explicit. There $F=0$, so oracle past-score correction removes the remaining gap, but its size depends on treatment-induced changes relative to state and terminal noise; persistence alone does not ensure a large gain. Supplement~\ref{sec:efficiency-mhealth} develops the implications for mobile-health trials.
+
+Two scope distinctions matter for the application. Full-regression augmentation has no oracle efficiency advantage when the utility prefix is predictable: its oracle controls coincide with \eqref{eq:tail-control}. It does preserve validity for a general full utility without requiring that decomposition; fitted full and tail regressions can have different precision. For moderation, controls at $k\ge t$ have mean zero conditional on $S_t$ and preserve the conditional target. Pre-start controls generally do not and cannot be inserted unchanged into the moderation regressions. Restricting those analyses to post-start controls preserves validity, without claiming full marginal efficiency.
 
 \section{Pessimistic KL-Calibrated Policy Updates}
 \label{sec:policy-update}
