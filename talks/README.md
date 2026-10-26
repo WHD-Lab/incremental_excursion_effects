@@ -1,0 +1,83 @@
+# The downstream-impact talk
+
+The current talk is **Assessing the downstream impact of personalized JITAIs**: 35 main slides timed for 39 minutes 30 seconds, with eight backup slides, editable equations, speaker notes, and a fully offline presentation. It follows MRTs → pJITAIs → LS4L → Bayesian Thompson sampling → the downstream question → methods → simulations → case study. The navy/maize style follows the user's supplied workshop opening PDF. The original warm-paper specimen and design files are retained separately.
+
+## Review or present
+
+- `_output/jitai-policy-gradients.html`: offline slides; use arrows or space, N/S for notes, O for overview, Home/End, and F for fullscreen.
+- `_output/jitai-policy-gradients.pdf`: 35-slide main talk, 16:9.
+- `_output/jitai-policy-gradients-with-backup.pdf`: all 43 slides.
+- `_output/jitai-policy-gradients-speaker-notes.md`: extracted notes for rehearsal.
+- `outline.md`: section and slide timings, plus 30- and 40-minute options.
+- `jitai-policy-gradients.qmd`: the editable source of truth.
+
+The source uses standard fenced-div Markdown and TeX equations. The offline builder converts equations to native MathML; it never rasterizes the math. HTML includes images and CSS. The PDF excludes speaker notes. The original Quarto theme is retained for the specimen; use the builder below to reproduce the current Michigan-style deck.
+
+## Rebuild
+
+From the repository root:
+
+```bash
+python talks/scripts/check_deck.py talks/jitai-policy-gradients.qmd
+python talks/scripts/build_research_talk.py --screenshots
+```
+
+The builder needs Python with `PyYAML`, `lxml`, `playwright`, and `Pillow`, plus Pandoc and Chromium. `--html-only` skips browser/PDF rendering. The output build report records slide counts, math conversion, browser errors, and potential overflow; the contact sheet and per-slide PNGs support visual review. In restricted environments Chromium may require the execution environment's approved process permissions.
+
+The builder finds `chromium` or `chromium-browser` on PATH, then falls back to
+Playwright's installed Chromium (`python -m playwright install chromium`).
+
+The offline HTML, main PDF, combined PDF, and speaker-note Markdown in
+`_output/` are intentional repository deliverables. Generated screenshots,
+contact sheets, build reports, and browser caches remain local and ignored.
+
+To regenerate the verified result figures:
+
+```bash
+python talks/scripts/make_research_talk_figures.py
+```
+
+This reads saved aggregate CSVs only, fits no models, draws no new simulated observations, and uses no participant-level records. Figures are written as SVG/PDF/PNG to `figures/research/`; `provenance.json` records source hashes and interpretation. `ls4l-design.svg` is a separate editable study schematic.
+
+## Scientific sources
+
+Current manuscript: `../main.tex`, with Section 5 inlined in that file. The talk uses the October 23 application and structured comparison, rather than the older placeholders or superseded handoff descriptions.
+
+| Material | Source |
+|:---|:---|
+| Trial design | Supplied `trial_design_pJITAI_2mo.pdf`; Dorsch et al., American Heart Journal 292 (2026), 107294, DOI 10.1016/j.ahj.2025.107294 |
+| Learning algorithm | Gonzalez et al., Practical considerations when designing an online learning algorithm for an app-based mHealth intervention, arXiv:2511.08719 |
+| Motivating simulation | `../aim1_simulation_example/paper_run/future_path/tables/` |
+| Structured estimator comparison | `../simulation_study/output/section72_structured_20261023/` |
+| Control-gain regimes | `../simulation_study/output/efficiency_ladder_core_20261021_recovered/` |
+| Case study | `../application_lowsalt4life/output/pooled_paper_20261023/paper/` |
+
+The question about overall pJITAI clinical impact motivates the talk. The paper's estimand is a local future-path derivative around the trial policy, and its application analyzes the fixed-probability arm. These are explicitly distinguished. Engagement point estimates are positive but uncertain. SBP has positive point estimates for some signed directions, including prior-engagement reallocation in the first two phases, with all current intervals including zero. No new simulations or private-data analyses were performed to prepare this deck.
+
+The supplied study schematic labels urinary sodium as primary, while the later protocol labels two-month SBP as primary. Backup slide 41 records that source-version difference. The main clinical setting slide avoids merging endpoint hierarchies.
+
+Old `figures/PLACEHOLDER-*.png` files and their historical generator remain for provenance. They are not referenced by the revised deck or the new figure script. Do not regenerate or interpret them as research results.
+
+## Original design system
+
+`specimen.qmd`, `preview.html`, `theme/print-tech.scss`, and `skill/print-tech-talk/` preserve the earlier warm-paper style reference. The current offline talk uses `theme/michigan-talk.css`. `_quarto.yml` retains the specimen workflow; it is not the current PDF build route.
+
+## Expanded Thompson sampling section
+
+Slides 8–13 now include a simple Gaussian linear reward model, normal prior/posterior, an analytic 80% action-probability example, and two practical complexities: prior specification and fidelity of delivered randomization. Backup 36 provides exact posterior mean/precision formulas. `scripts/make_linear_ts_figure.py` reproduces the analytic teaching plot in `figures/research/linear-ts.*`; it fits no model and creates no simulation sample.
+
+The user confirmed that the intended Gonzalez plot is the observed-versus-intended randomization diagnostic, public Figure 2 in §3.3.1. Its exact source is [the original image](https://arxiv.org/html/2511.08719v1/Figures/calibration_plot.png). The user supplied the original calibration image, now embedded unchanged on slide 12 as `figures/research/gonzalez-calibration.png`. Its transparency is preserved and it renders over white. `gonzalez-calibration.json` records source, dimensions, interpretation, and SHA-256. No points were reconstructed. The dashed reference follows bin midpoints, and red intervals are monitoring flags rather than proof of implementation failure.
+
+## Zero immediate effect, positive future-path derivative
+
+Slide 25 replaces the former proximal-excursion comparison with an exact two-decision teaching example, using plain language about the immediate reward difference. A prompt has no immediate effect in state0 but raises the chance of reaching responsive state1 from0.2 to0.8. Tilting future treatment odds only in state0 gives a terminal-utility derivative of+0.075; state1 delivery remains fixed at0.5. This illustration is explicitly separate from the existing paper simulation. Backup 43 contains the derivation.
+
+`python talks/scripts/make_delayed_benefit_example.py` regenerates the editable SVG and its provenance JSON. All8 paths are enumerated with exact rational arithmetic. No simulation data, fitted study results, or manuscript files are changed.
+
+Slides 18–19 center the mathematical displays. Slide 18 equates the value derivative under the tilted policy with its trial-law weighted representation, showing the product of future action likelihood ratios; slide 19 then displays the resulting centered-score sum.
+
+Slide 22 now displays the Bellman continuation recursion, its zero terminal boundary, and its fixed-weight additive-utility scope. Slide 23 follows with C/F intuition only: later randomization noise in earlier score contributions, and changes in the usefulness of future treatments. The formal efficiency decomposition stays in backup. Timing is 39 minutes 30 seconds with 35 main slides and eight backups.
+
+The SBP case-study slides now separate common intensification (slide 31, g=1) from signed reallocation (slide 32). The signed-direction slide displays current pooled-augmented estimates and pointwise intervals from `lowsalt4life_table_sbp_signed_directions.tex` / `all_estimates.csv`: positive early prior-engagement estimates (+1.08, +1.21), a positive late context estimate (+0.18), and the negative estimates in other cells. All intervals include zero. The saved paper aggregates and manuscript remain unchanged.
+
+The final main slide (35) now displays the earlier exploratory pJITAI logged-policy-amplification SBP results, sourced from `application_lowsalt4life/output/lowsalt4life_table_pjitai_secondary.tex` and the corresponding historical aggregate CSV. Its title emphasizes preliminary potential, and the visible note labels the intervals descriptive and unadjusted for pooled-learning dependence. It identifies the earlier SBP-adjustment analysis and derivative units. This is separate from the current pooled fixed-arm results. No historical estimates, manuscript files, or analysis code were changed. The complete planned main-talk time is 39:30.

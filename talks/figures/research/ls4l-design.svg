@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="350" viewBox="0 0 1100 350" role="img" aria-labelledby="title desc">
+<title id="title">LowSalt4Life 2 study design</title><desc id="desc">Initial randomization to App Only or App plus JITAI. At two months, the intervention arm randomizes to fixed JITAI or personalized JITAI. Prompt delivery is repeatedly randomized at eligible opportunities.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#00274c"/></marker></defs>
+<g font-family="Arial, sans-serif" fill="#00274c">
+<text x="30" y="30" font-size="18" font-weight="700" letter-spacing="1.5">INITIAL ALLOCATION</text>
+<text x="635" y="30" font-size="18" font-weight="700" letter-spacing="1.5">AT TWO MONTHS</text>
+<rect x="20" y="104" width="198" height="110" rx="8" fill="#f1f5f8"/>
+<text x="119" y="146" font-size="25" text-anchor="middle">Adults treated</text><text x="119" y="179" font-size="25" text-anchor="middle">for hypertension</text>
+<circle cx="278" cy="159" r="25" fill="#ffcb05"/><text x="278" y="168" font-size="27" text-anchor="middle" font-weight="700">R</text>
+<path d="M219 159H246 M306 159L366 91 M306 159L366 226" fill="none" stroke="#00274c" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="377" y="57" width="207" height="69" rx="6" fill="#f1f5f8"/><text x="480" y="101" font-size="27" text-anchor="middle">App Only</text>
+<rect x="377" y="192" width="207" height="69" rx="6" fill="#f1f5f8"/><text x="480" y="235" font-size="27" text-anchor="middle">App + JITAI</text>
+<path d="M586 226H654 M714 226L776 159 M714 226L776 294" fill="none" stroke="#00274c" stroke-width="3" marker-end="url(#arrow)"/>
+<circle cx="684" cy="226" r="25" fill="#ffcb05"/><text x="684" y="235" font-size="27" text-anchor="middle" font-weight="700">R</text>
+<rect x="787" y="125" width="292" height="69" rx="6" fill="#f1f5f8"/><text x="933" y="167" font-size="25" text-anchor="middle">App + fixed JITAI</text>
+<rect x="787" y="260" width="292" height="69" rx="6" fill="#00274c"/><text x="933" y="303" font-size="25" text-anchor="middle" fill="#ffcb05">App + personalized JITAI</text>
+<text x="24" y="314" font-size="21" fill="#586b7a">At eligible visits: randomize notification → observe 30-minute opening</text>
+</g></svg>

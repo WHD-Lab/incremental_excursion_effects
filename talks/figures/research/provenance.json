@@ -1,0 +1,86 @@
+{
+  "motivation_future_path": {
+    "sources": [
+      {
+        "path": "aim1_simulation_example/paper_run/future_path/tables/sim_time_series_summary.csv",
+        "sha256": "b025f43bbfffea31c5777ae94735a3cb373910cd45de65d3c45a641f69ad217a"
+      }
+    ],
+    "meaning": "Exact future-average utility derivatives versus excursion start in known two-state model; signed observed-type direction and common upward direction. These are oracle truths, not confidence intervals or fitted estimates.",
+    "outputs": [
+      "motivation_future_path.svg",
+      "motivation_future_path.pdf",
+      "motivation_future_path.png"
+    ]
+  },
+  "efficiency_regimes": {
+    "sources": [
+      {
+        "path": "simulation_study/output/efficiency_ladder_core_20261021_recovered/paired_comparisons.csv",
+        "sha256": "64ac8df51965039b439699d56d9672883a2ad15222d4a26a41cfc8e82d75a62e"
+      }
+    ],
+    "meaning": "Matched fitted estimator comparisons, 1000 replicates per cell; points show percentage reduction in sampling variance with paired pointwise 95% Monte Carlo intervals. C gain uses tail variance denominator, F gain uses tail+C denominator; gains are not additive. Fixed start t=21, T=40, p=.8. Full F includes decisions before and after start.",
+    "outputs": [
+      "efficiency_regimes.svg",
+      "efficiency_regimes.pdf",
+      "efficiency_regimes.png"
+    ]
+  },
+  "estimator_precision": {
+    "sources": [
+      {
+        "path": "simulation_study/output/section72_structured_20261023/section72_summary.csv",
+        "sha256": "cb6e57c2ce369ff78a4a7141fd0991b229b6cc80802cbcb52603a0c9d2c5132f"
+      }
+    ],
+    "meaning": "Binary-outcome estimator experiment, n=300, T=100, p=.5, 1000 replicates. MC SD, not estimated within-study SE. Full versus recursive-tail comparison changes both response and prefix use, so it does not isolate recursion alone. Exact oracle-tail removable variance is only .24%; fitted C/F offer no gain in this setting.",
+    "outputs": [
+      "estimator_precision.svg",
+      "estimator_precision.pdf",
+      "estimator_precision.png"
+    ]
+  },
+  "application_engagement": {
+    "sources": [
+      {
+        "path": "application_lowsalt4life/output/pooled_paper_20261023/paper/table_cells.csv",
+        "sha256": "0c5bca0abffce51f4acddd136e12c809c9c4923c3b336dd9f79c796ea1841719"
+      }
+    ],
+    "meaning": "Fixed App+JITAI group, 101 participants and 4831 eligible starts; dosage g=1. engagement local derivative by starting-time phase, pointwise participant-level ratio 95% Wald intervals. Engagement response is future average observed opening-within-30-minutes at recorded eligible opportunities; SBP improvement is (baseline minus final)/10. This is not a pJITAI-versus-control treatment contrast and not the estimated impact of a finite probability increase.",
+    "outputs": [
+      "application_engagement.svg",
+      "application_engagement.pdf",
+      "application_engagement.png"
+    ]
+  },
+  "application_sbp": {
+    "sources": [
+      {
+        "path": "application_lowsalt4life/output/pooled_paper_20261023/paper/table_cells.csv",
+        "sha256": "0c5bca0abffce51f4acddd136e12c809c9c4923c3b336dd9f79c796ea1841719"
+      }
+    ],
+    "meaning": "Fixed App+JITAI group, 101 participants and 4831 eligible starts; dosage g=1. sbp local derivative by starting-time phase, pointwise participant-level ratio 95% Wald intervals. Engagement response is future average observed opening-within-30-minutes at recorded eligible opportunities; SBP improvement is (baseline minus final)/10. This is not a pJITAI-versus-control treatment contrast and not the estimated impact of a finite probability increase.",
+    "outputs": [
+      "application_sbp.svg",
+      "application_sbp.pdf",
+      "application_sbp.png"
+    ]
+  },
+  "application_prior_engagement": {
+    "sources": [
+      {
+        "path": "application_lowsalt4life/output/pooled_paper_20261023/paper/figure2_cells.csv",
+        "sha256": "04348ad98babb3130264daf76bb47e05bb328786ae4fb7e2c1bf33d5666cb647"
+      }
+    ],
+    "meaning": "Augmented held-out contribution summaries grouped by previous eligible-visit opening, without refitting. Pointwise participant-level ratio 95% CIs. All six intervals include zero; this descriptive display does not establish effect modification or a difference between strata.",
+    "outputs": [
+      "application_prior_engagement.svg",
+      "application_prior_engagement.pdf",
+      "application_prior_engagement.png"
+    ]
+  }
+}

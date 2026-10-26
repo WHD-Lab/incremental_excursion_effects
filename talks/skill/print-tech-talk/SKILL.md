@@ -79,7 +79,7 @@ natively, figures come straight from the Python pipeline, and the whole visual
 system lives in one SCSS file.
 
 ```
-talk/
+talks/
   _quarto.yml                  format defaults + an explicit `render:` list
   <talkname>.qmd               the deck
   theme/print-tech.scss        the design system
@@ -93,10 +93,10 @@ talk/
 Build:
 
 ```bash
-quarto render talk/<talkname>.qmd              # → talk/_output/<talkname>.html
-quarto render talk/<talkname>.qmd --to pdf     # venue backup (needs Chrome)
-python talk/scripts/make_figures.py            # regenerate figures
-python talk/scripts/make_preview.py            # contact sheet, opens in any browser
+quarto render talks/<talkname>.qmd              # → talks/_output/<talkname>.html
+quarto render talks/<talkname>.qmd --to pdf     # venue backup (needs Chrome)
+python talks/scripts/make_figures.py            # regenerate figures
+python talks/scripts/make_preview.py            # contact sheet, opens in any browser
 ```
 
 `_quarto.yml` must carry an explicit `render:` list. With `type: default` and
@@ -106,7 +106,7 @@ and outline files come out as slide decks.
 Speaker notes go in `::: {.notes}` blocks. Press `S` in the rendered deck.
 
 If Quarto is unavailable, `make_preview.py` still produces a reviewable
-`talk/preview.html` — use it to check design work without a render.
+`talks/preview.html` — use it to check design work without a render.
 
 ---
 
@@ -189,7 +189,7 @@ MRT trial schematics specifically. Seed every `Sketch` so figures don't churn in
 diagram must match a figure in the paper exactly.
 
 **Matplotlib (`theme/print-tech.mplstyle` → `.plate`)** — for results.
-`plt.style.use("talk/theme/print-tech.mplstyle")` and the figure lands in the
+`plt.style.use("talks/theme/print-tech.mplstyle")` and the figure lands in the
 deck's palette and type. Existing paper figures should be *re-rendered* through
 this style sheet rather than dropped in as-is; a figure in Computer Modern on a
 Spectral slide reads as a screenshot.

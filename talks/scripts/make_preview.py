@@ -4,10 +4,10 @@ make_preview.py — render the specimen slides as a static contact sheet.
 Why: Quarto is the production path, but reviewing a design shouldn't require
 installing a toolchain. This script compiles theme/print-tech.scss down to
 plain CSS (the theme deliberately uses no SCSS nesting, so a variable
-substitution is sufficient) and emits talk/preview.html — a scrollable board
+substitution is sufficient) and emits talks/preview.html — a scrollable board
 of 1280x720 slide frames you can open in any browser.
 
-Run from the repo root:   python talk/scripts/make_preview.py
+Run from the repo root:   python talks/scripts/make_preview.py
 """
 
 from __future__ import annotations

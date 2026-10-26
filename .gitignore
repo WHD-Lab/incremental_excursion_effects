@@ -38,7 +38,11 @@ simulation_study/output/**/report_staging/
 simulation_study/output/**/.efficiency_ladder_run_claim
 simulation_study/output/**/*.pending
 
-# Quarto talk build artifacts
-talk/_output/
-talk/.quarto/
+# Version the portable talk deliverables; keep previews and browser caches local.
+talks/_output/*
+!talks/_output/jitai-policy-gradients.html
+!talks/_output/jitai-policy-gradients.pdf
+!talks/_output/jitai-policy-gradients-with-backup.pdf
+!talks/_output/jitai-policy-gradients-speaker-notes.md
+talks/.quarto/
 *_files/

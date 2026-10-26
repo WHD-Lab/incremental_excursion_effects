@@ -25,6 +25,10 @@ Working repository for the paper on future-path incremental excursion effects in
   LowSalt4Life 2 analysis code, synthetic test fixture, and aggregate paper-facing outputs.
 - `figures/`
   Current manuscript figure assets.
+- `talks/`
+  Editable seminar slides, figure sources, and the offline presentation. See
+  `talks/README.md` for rehearsal/build instructions; the main and combined PDFs,
+  offline HTML, and speaker notes are in `talks/_output/`.
 - `tests/`
   Pytest checks for the simulation, efficiency, policy, and application code.
 - `project_status/`

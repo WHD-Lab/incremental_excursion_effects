@@ -1,7 +1,7 @@
 """
 make_figures.py — builds the specimen figures for the print-tech sample deck.
 
-Run from the repo root:   python talk/scripts/make_figures.py
+Run from the repo root:   python talks/scripts/make_figures.py
 
 Produces three plates that between them exercise every figure pathway the
 skill supports:

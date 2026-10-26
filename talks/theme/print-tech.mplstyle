@@ -1,5 +1,5 @@
 # print-tech — matplotlib style matched to the reveal.js deck.
-# Usage:  plt.style.use("talk/theme/print-tech.mplstyle")
+# Usage:  plt.style.use("talks/theme/print-tech.mplstyle")
 #
 # Design intent: figures should look like plates set in the same book as the
 # slides, not screenshots pasted in. That means the deck's paper white, the

@@ -1,0 +1,18 @@
+{
+  "kind": "exact analytic teaching example; no original-study or simulation estimate",
+  "model": {
+    "initial_state": 0,
+    "immediate_reward": "Y2=0 under either A1",
+    "responsive_transition": "P(S2=1|A1=a)=1/5+3a/5",
+    "utility": "U=Y3=S2*A2",
+    "reference_policy": "p1=p2=1/2",
+    "direction": "g_u=1{S_u=0}; state1 policy unchanged"
+  },
+  "value_curve": "V(epsilon)=.5*(.2+.6*expit(epsilon))",
+  "reference_value": "1/4",
+  "derivative": "3/40",
+  "derivative_decimal": 0.075,
+  "verification": "Exact enumeration of all8 action/state/action paths agrees with analytic derivative .5*.6*.5*(1-.5).",
+  "script_sha256": "32e04f66b06d241b8b1882788b4fa0949ab77844a1ef49e1d54716ad1ba52490",
+  "svg_sha256": "116184b9aee6f611ff25bc5230eadd13f899fe9f3368f37a8661cc7e0f558a9c"
+}

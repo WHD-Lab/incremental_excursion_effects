@@ -1,5 +1,18 @@
 # Current Status
 
+## Talk ready for presentation: 2026-10-26
+
+The current presentation is in `talks/`: 35 main slides plus eight backups,
+timed for 39:30, with editable equations, speaker notes, offline HTML, and
+main/combined PDFs. `talks/README.md` documents the source and rebuild route.
+Its closing slide explicitly marks the earlier adaptive-arm SBP signals as
+preliminary/descriptive and notes the pooled-learning dependence limitation.
+
+The talk transfer preserves the latest GitHub manuscript/supplement versions
+from `5bf7b18`; Section 5 is now inlined in `main.tex`. No manuscript edits,
+new simulations, or private-data analyses were performed in this transfer.
+Older status entries describe earlier stages of the project.
+
 ## Application F comparison implemented and fixture-validated: 2026-10-21
 
 The user's latest request authorized implementing the local LowSalt4Life

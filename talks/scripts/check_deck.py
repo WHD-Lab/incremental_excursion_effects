@@ -1,7 +1,7 @@
 """
 check_deck.py — structural lint for a print-tech deck.
 
-    python talk/scripts/check_deck.py talk/jitai-policy-gradients.qmd
+    python talks/scripts/check_deck.py talks/jitai-policy-gradients.qmd
 
 Quarto's reveal.js output is produced by pandoc's revealjs writer, so running
 that writer directly reproduces Quarto's slide structure without needing Quarto

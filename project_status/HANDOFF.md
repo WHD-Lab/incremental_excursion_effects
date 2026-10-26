@@ -1,5 +1,22 @@
 # Handoff
 
+## Talk and GitHub handoff: 2026-10-26
+
+The downstream-impact presentation now lives in `talks/` (formerly `talk/`).
+It has 35 main slides, eight backups, and a planned runtime of 39:30. The
+editable source, figures, build scripts, offline HTML, main/combined PDFs,
+and speaker notes are versioned; screenshots and browser caches stay local.
+See `talks/README.md` for presentation and rebuild instructions.
+
+Before this transfer, local history was fast-forwarded to GitHub main
+`5bf7b18`, preserving the newer manuscript and supplement edits, including
+the inlined Section 5 and activation-policy analysis. No manuscript text,
+scientific estimates, or analysis code was edited in the talk-transfer step.
+The closing talk slide labels earlier exploratory pJITAI results preliminary
+and descriptive, with the pooled-learning inference limitation visible.
+No new simulations or private-data analyses were run. Older entries below
+are historical; the October 23 manuscript commits supersede their draft state.
+
 ## Application F and GitHub laptop handoff: 2026-10-21
 
 Latest request: implement full-utility, past-score, and post-start F comparison;

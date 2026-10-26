@@ -1,0 +1,19 @@
+{
+  "source": "User-supplied calibration plot in this chat",
+  "paper": "Gonzalez et al., Practical considerations when designing an online learning algorithm for an app-based mHealth intervention",
+  "reference": "https://arxiv.org/html/2511.08719v1/Figures/calibration_plot.png",
+  "size": [
+    2048,
+    1229
+  ],
+  "mode": "RGBA",
+  "alpha_bounds": [
+    14,
+    88,
+    2016,
+    1213
+  ],
+  "sha256": "b29e73ae207c741b680832d8cf9065020d5ce1d370e24d319c9128dc35f0b13b",
+  "treatment": "Original uploaded PNG copied unchanged; render over white. Any clipping of transparent margins is document layout only.",
+  "meaning": "Observed notification fractions in .05-wide bins of intended probabilities, with pointwise95% normal intervals; dashed reference follows bin midpoints. Red intervals exclude that reference. Implementation-fidelity diagnostic."
+}

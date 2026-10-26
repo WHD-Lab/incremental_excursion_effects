@@ -1,0 +1,1 @@
+TEACHING EXAMPLE ONLY: invented Gaussian posterior delta(s)|data ~ Normal(0.20, 0.24^2). Positive probability = 0.797671619036357. No study data or fitted parameters. Plot is a schematic numerical example, not a research result.

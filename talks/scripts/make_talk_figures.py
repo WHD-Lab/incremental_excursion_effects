@@ -1,10 +1,10 @@
 """
 make_talk_figures.py — figures specific to the JITAI policy-gradient talk.
 
-Run from the repo root:   python talk/scripts/make_talk_figures.py
+Run from the repo root:   python talks/scripts/make_talk_figures.py
 
 Splits from make_figures.py (which builds the specimen plates) so neither file
-grows unwieldy. Both write into talk/figures/.
+grows unwieldy. Both write into talks/figures/.
 
   mrt-design.svg            what a micro-randomized trial actually does
   policy-propagation.svg    one policy change, fanning through the horizon

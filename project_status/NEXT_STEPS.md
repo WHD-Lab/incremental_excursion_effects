@@ -1,5 +1,16 @@
 # Next Steps
 
+## After talk transfer: 2026-10-26
+
+Use `talks/_output/jitai-policy-gradients.pdf` for the main talk, the
+`-with-backup.pdf` version for questions, or the offline HTML for presenting
+with speaker notes. Edit `talks/jitai-policy-gradients.qmd` and follow
+`talks/README.md` to rebuild. The final preliminary slide must retain its
+descriptive-inference qualification. Further scientific or manuscript changes
+require a new request; no new simulations or private-data access are pending.
+The October 23 manuscript/activation-policy commits supersede the older
+implementation-pending items below.
+
 ## Laptop/private-run handoff: 2026-10-21
 
 Application post-start F is implemented and validated on deterministic fixtures;

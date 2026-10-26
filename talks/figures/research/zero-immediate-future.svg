@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="340" viewBox="0 0 1100 340" role="img" aria-labelledby="title desc">
+<title id="title">A prompt with no immediate effect can create later benefit</title>
+<desc id="desc">Everyone starts in state0. The immediate action effect is zero. A first prompt increases the probability of responsive state1 at the next decision from20 to80 percent. A later prompt is delivered with probability one half in state1 and produces terminal reward1 there. Tilting future prompt odds only in state0 gives derivative positive0.075.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#00274c"/></marker></defs>
+<g font-family="Arial, sans-serif" fill="#00274c">
+<text x="10" y="25" font-size="17" font-weight="700" letter-spacing="1.2">EXACT ILLUSTRATION · TWO DECISIONS</text>
+<rect x="10" y="91" width="185" height="114" rx="6" fill="#f1f5f8"/>
+<text x="102" y="129" font-size="25" font-weight="700" text-anchor="middle">Start in state 0</text>
+<text x="102" y="164" font-size="22" text-anchor="middle">No immediate</text><text x="102" y="191" font-size="22" text-anchor="middle">reward gain</text>
+<rect x="280" y="53" width="180" height="57" rx="5" fill="#ffcb05"/>
+<text x="370" y="90" font-size="26" font-weight="700" text-anchor="middle">Send prompt</text>
+<rect x="280" y="177" width="180" height="57" rx="5" fill="#f1f5f8"/>
+<text x="370" y="214" font-size="26" text-anchor="middle">No prompt</text>
+<path d="M197 148L269 82 M197 148L269 206 M462 82H542 M462 206H542" fill="none" stroke="#00274c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="560" y="75" font-size="28" font-weight="700">80% reach state 1</text>
+<text x="560" y="105" font-size="21" fill="#586b7a">at the next decision</text>
+<text x="560" y="199" font-size="28" font-weight="700">20% reach state 1</text>
+<text x="560" y="229" font-size="21" fill="#586b7a">at the next decision</text>
+<rect x="858" y="60" width="232" height="174" rx="6" fill="#00274c"/>
+<text x="974" y="95" font-size="21" text-anchor="middle" fill="#ffcb05" font-weight="700">State 1 is responsive</text>
+<text x="974" y="132" font-size="23" text-anchor="middle" fill="white">A later prompt</text><text x="974" y="162" font-size="23" text-anchor="middle" fill="white">produces reward 1.</text>
+<text x="974" y="205" font-size="21" text-anchor="middle" fill="white">Delivery stays at 50%.</text>
+<path d="M810 82H845 M810 206H845" fill="none" stroke="#00274c" stroke-width="2.5" marker-end="url(#arrow)"/>
+<line x1="10" y1="257" x2="1090" y2="257" stroke="#dce3e9" stroke-width="1"/>
+<text x="10" y="300" font-size="27">Immediate effect in state 0:</text><text x="355" y="300" font-size="35" font-weight="700">0</text>
+<text x="510" y="300" font-size="27">Future-path derivative:</text><text x="840" y="300" font-size="35" font-weight="700">+0.075</text>
+</g></svg>
