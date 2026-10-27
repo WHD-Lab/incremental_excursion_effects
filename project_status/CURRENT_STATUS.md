@@ -1,5 +1,15 @@
 # Current Status
 
+## All NeurIPS directions displayed: 2026-10-27
+
+Slides 39–40 now show eight response-feature gradients for each of the two
+NeurIPS outcomes. The plots preserve the existing Q estimator, common
+scale, and simultaneous uncertainty family. All bands include zero.
+The closing example follows on slide 41. There are 41 main slides and eight
+backups, with a 40:00 delivery plan and unchanged timings for slides 1–35.
+Only saved aggregate results were plotted; no statistical or manuscript
+changes were made. The broader polish pass remains next.
+
 ## AI coaching extension added: 2026-10-27
 
 The talk's four-slide LLM ending connects AI coaching to whole-response

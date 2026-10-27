@@ -1,8 +1,8 @@
 # Talk outline — 40 minutes
 
-**39 main slides + 8 backup slides.** Timings total 40:00, excluding Q&A. The final four minutes connect the method to AI coaching and the supplied NeurIPS conversation experiment. The earlier slides keep their content, with a tighter delivery pace. The broader polish pass remains next.
+**41 main slides + 8 backup slides.** Timings total 40:00, excluding Q&A. The six-slide final section connects AI coaching to response tilts, replay, and gradients across eight NeurIPS response directions. The first 35 slides retain their previous content and pace; the closing section stays at four minutes by shortening its repeated summary.
 
-The narrative is MRTs → pJITAIs → LS4L → Bayesian Thompson sampling → downstream question → methods → simulations → case study → LLM extension. The new section uses authentic source-page screenshots of the Nature health-agent and Bloom papers, then moves from whole-response tilts to same-history replay and an exploratory review-assistance result.
+The narrative is MRTs → pJITAIs → LS4L → Bayesian Thompson sampling → downstream question → methods → simulations → case study → LLM extension. The two new forest plots compare all eight directions for area-chair review quality and recorded reviewer usefulness, with a common scale and the original simultaneous uncertainty bands.
 
 ## Timing map
 
@@ -16,8 +16,8 @@ The narrative is MRTs → pJITAIs → LS4L → Bayesian Thompson sampling → do
 | Simulations | 25–28 | 4:05 |
 | Case study | 29–33 | 5:10 |
 | Takeaways | 34–35 | 1:35 |
-| LLMs and AI coaching | 36–39 | 4:00 |
-| **Total** | **1–39** | **40:00** |
+| LLMs and AI coaching | 36–41 | 4:00 |
+| **Total** | **1–41** | **40:00** |
 
 ## Headlines and pace
 
@@ -58,22 +58,24 @@ The narrative is MRTs → pJITAIs → LS4L → Bayesian Thompson sampling → do
 | 33 | Extra corrections do not consistently improve case-study precision. | 0:45 |
 | 34 | Downstream evaluation starts by naming a change we can assess. | 0:45 |
 | 35 | Preliminary signals point to the potential of pJITAIs. | 0:50 |
-| 36 | AI coaching makes the downstream question richer. | 0:45 |
-| 37 | Tilt whole responses toward a named behavior. | 0:50 |
-| 38 | A replay supplies the reference at the same history. | 1:15 |
-| 39 | The NeurIPS experiment gives an exploratory look inside. | 1:10 |
+| 36 | AI coaching makes the downstream question richer. | 0:35 |
+| 37 | Tilt whole responses toward a named behavior. | 0:40 |
+| 38 | A replay supplies the reference at the same history. | 1:00 |
+| 39 | Review-quality estimates vary across response directions. | 0:40 |
+| 40 | Usefulness estimates show a different directional pattern. | 0:40 |
+| 41 | The NeurIPS experiment gives an exploratory look inside. | 0:25 |
 
 ## A 30-minute version
 
-Omit slides 3, 5, 9, 13, 20, 26, 28, and 33, folding their essential points into adjacent slides. Set slides 6, 21, 22, 27, 30, and 31 to 60 seconds; slides 8 and 11 to 50 seconds; slides 10 and 12 to 55 seconds; and slide 37 to 40 seconds. These changes save exactly ten minutes from the timing sheet and preserve the four-slide LLM ending.
+Omit slides 3, 5, 9, 13, 20, 26, 28, and 33, folding their essential points into adjacent slides. Set slides 6, 21, 22, 27, 30, and 31 to 60 seconds; slides 8 and 11 to 50 seconds; slides 10 and 12 to 55 seconds; and slide 40 to 30 seconds. These changes save exactly ten minutes from the timing sheet and preserve both directional-gradient plots.
 
 ## A 40-minute version
 
-Use all 39 main slides at the timings above. The earlier 35-slide core is now paced at 36:00, followed by a 4:00 LLM section. Keep the Bayes model, randomization calibration, Bellman recursion, and preliminary-evidence qualifications. These are planning timings for rehearsal.
+Use all 41 main slides at the timings above. The earlier 35-slide core remains at 36:00, followed by six LLM slides in 4:00. Explain the two plots at 40 seconds each; the uncertainty-language summary then becomes a brief 25-second conclusion. These are planning timings for rehearsal.
 
 ## Backup slides
 
-40: Gaussian posterior; 41: complete-utility augmentation; 42: efficient controls and C/F; 43: cautious policy update; 44: prior-engagement strata; 45: endpoint source versions; 46: references; 47: exact delayed-benefit derivation.
+42: Gaussian posterior; 43: complete-utility augmentation; 44: efficient controls and C/F; 45: cautious policy update; 46: prior-engagement strata; 47: endpoint source versions; 48: references; 49: exact delayed-benefit derivation.
 
 ## Evidence and interpretation
 
@@ -87,7 +89,7 @@ The current paper's application uses 101 fixed-policy participants and 4,831 eli
 
 ## Zero-immediate-effect example
 
-Slide 25 is an exact two-decision teaching illustration. Everyone starts in state 0; prompting has zero immediate effect there, but changes the probability of reaching responsive state 1 from 0.2 to 0.8. Future prompt odds increase only in state 0, while state 1 delivery remains 0.5. For terminal utility Y3=S2*A2, the future-path derivative is exactly +0.075. This isolates delayed benefit; it does not rely on averaging opposite immediate effects or increasing delivery in state 1. The original paper simulation is unchanged. Backup 47 gives the derivation, and the figure script verifies it by exact rational enumeration.
+Slide 25 is an exact two-decision teaching illustration. Everyone starts in state 0; prompting has zero immediate effect there, but changes the probability of reaching responsive state 1 from 0.2 to 0.8. Future prompt odds increase only in state 0, while state 1 delivery remains 0.5. For terminal utility Y3=S2*A2, the future-path derivative is exactly +0.075. This isolates delayed benefit; it does not rely on averaging opposite immediate effects or increasing delivery in state 1. The original paper simulation is unchanged. Backup 49 gives the derivation, and the figure script verifies it by exact rational enumeration.
 
 ## Bellman recursion and efficiency intuition
 
@@ -100,3 +102,8 @@ Slide 31 is explicitly the g=1 common-intensification analysis. Slide 32 now sho
 ## Preliminary pJITAI closing slide
 
 The LS4L section’s closing slide 35 now shows the earlier exploratory adaptive-arm logged-policy-amplification SBP derivatives: +17.189 [4.560,29.818] in months 3–4 and +11.356 [1.956,20.755] in months 5–6. It visibly labels these earlier results preliminary and descriptive, identifies the earlier SBP adjustment, and states that the reported intervals omit dependence from pooled learning. They motivate evaluating the clinical potential of personalization; they are not a validated arm-versus-control efficacy finding or observed mmHg changes. The main fixed-policy case-study estimates remain separate on slides 29–33.
+
+
+## NeurIPS gradients across directions
+
+Slides 39–40 show all eight Q-method directions, separately for area-chair review quality and recorded reviewer usefulness, with identical axes. The plots include exact rounded points and original simultaneous 48-estimate bands from the supplied aggregate CSV. The family includes eight anchors, two outcomes, and three methods; it has not been recomputed for the displayed subset. All bands include zero. Criticism is the positive pole of critical valence, and agreement refers to the user’s assessment. The estimates do not support prescriptions to remove reasoning or technical detail, disagree with users, or infer isolated edits. Slide 41 retains the uncertainty-language summary as the closing example.

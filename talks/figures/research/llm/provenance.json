@@ -27,13 +27,23 @@
   "result_scope": {
     "method": "Q",
     "K": 1,
-    "anchor": "anchor_uncertainty_language",
     "scale": "KL-normalized local slope",
     "interval": "simultaneous_48_low/high; refit-bootstrap max-t fixed 48-coordinate family",
     "n_conversations": 422,
     "n_area_chair_groups": 345,
     "n_eligible_pairs": 2828,
-    "health_coaching_outcomes": false
+    "health_coaching_outcomes": false,
+    "summary_anchor": "anchor_uncertainty_language",
+    "anchors": [
+      "anchor_actionability",
+      "anchor_evidence_grounding",
+      "anchor_uncertainty_language",
+      "anchor_reasoning_explicitness",
+      "anchor_technical_specificity",
+      "anchor_critical_valence",
+      "anchor_reviewer_agreement",
+      "anchor_list_organization"
+    ]
   },
   "paper_sources": {
     "nature": {
@@ -99,5 +109,6 @@
       "static/images/critter-purple.png": "ce797771e900795d50bb7029d3173996215a790c78f8761bb63eff9da829c8ce"
     }
   },
-  "capture_manifest": "source-captures.json"
+  "capture_manifest": "source-captures.json",
+  "direction_gradient_figures": "gradient-figures.json"
 }

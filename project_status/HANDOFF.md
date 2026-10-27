@@ -1,5 +1,20 @@
 # Handoff
 
+## NeurIPS directional gradients: 2026-10-27
+
+Two new main slides (39–40) show all eight frozen response directions in
+forest plots, separately for area-chair review quality and recorded reviewer
+usefulness. They use identical axes and the existing Q, K=1 normalized
+gradients with the original simultaneous 48-estimate bands. Every band
+includes zero. The uncertainty-language closing example is now slide 41;
+backups run from 42 to 49. Bloom was confirmed by the user.
+
+The deck has 41 main slides plus eight backups. The first 35 slide timings
+are unchanged; the six-slide LLM ending is paced at four minutes, keeping
+the full plan at 40:00. The aggregate-only figure script and exact plotted
+values/hashes are versioned beside the talk. No new estimates, intervals,
+simulations, participant-data analyses, or manuscript edits were made.
+
 ## LLM closing section: 2026-10-27
 
 The talk now adds four closing slides (36–39) on AI coaching, whole-response

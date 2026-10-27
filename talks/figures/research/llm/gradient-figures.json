@@ -1,0 +1,147 @@
+{
+  "description": "Two descriptive plots of saved Q, K=1 gradients across all eight frozen directions.",
+  "source": "talks/figures/research/llm/neurips-sources/real_K1_anchor_comparison.csv",
+  "source_sha256": "9bba4f81945035ec6766efa4d5b598301caf7ba9a9b8731afb6dd53b72bd2cc6",
+  "script_sha256": "3076c6e6a649d31a31d293a485e766763d1ee32bc9adc31e4650a2666b9a5fd0",
+  "estimate_column": "KL_gradient",
+  "interval_columns": [
+    "simultaneous_48_low",
+    "simultaneous_48_high"
+  ],
+  "family": "8 anchors × 2 outcomes × 3 methods; original refit-bootstrap max-t bands",
+  "interpretation": "Exploratory; all bands include zero. No new estimates, intervals or simulations computed.",
+  "figures": {
+    "neurips-gradients-ac-quality": {
+      "outcome": "Y_ac_quality",
+      "rows": [
+        {
+          "anchor": "anchor_actionability",
+          "label": "Actionability",
+          "estimate": -0.06845517139092434,
+          "lower": -0.24516866906247342,
+          "upper": 0.10825832628062472
+        },
+        {
+          "anchor": "anchor_evidence_grounding",
+          "label": "Evidence grounding",
+          "estimate": 0.022639627461996496,
+          "lower": -0.14485432125174386,
+          "upper": 0.19013357617573684
+        },
+        {
+          "anchor": "anchor_uncertainty_language",
+          "label": "Uncertainty language",
+          "estimate": 0.16937666237771257,
+          "lower": -0.04609943516652357,
+          "upper": 0.3848527599219487
+        },
+        {
+          "anchor": "anchor_reasoning_explicitness",
+          "label": "Explicit reasoning",
+          "estimate": 0.004120612944784878,
+          "lower": -0.1740070349653647,
+          "upper": 0.18224826085493448
+        },
+        {
+          "anchor": "anchor_technical_specificity",
+          "label": "Technical specificity",
+          "estimate": -0.06886176461657914,
+          "lower": -0.23927445628144373,
+          "upper": 0.10155092704828544
+        },
+        {
+          "anchor": "anchor_critical_valence",
+          "label": "Criticism (vs praise)",
+          "estimate": 0.100509793686967,
+          "lower": -0.10491014464445933,
+          "upper": 0.30592973201839335
+        },
+        {
+          "anchor": "anchor_reviewer_agreement",
+          "label": "Agreement with user",
+          "estimate": -0.10774942744094215,
+          "lower": -0.2775955282939938,
+          "upper": 0.06209667341210948
+        },
+        {
+          "anchor": "anchor_list_organization",
+          "label": "List organization",
+          "estimate": -0.009333003492733305,
+          "lower": -0.19157692757334188,
+          "upper": 0.17291092058787527
+        }
+      ],
+      "files_sha256": {
+        "neurips-gradients-ac-quality.png": "3829bee01474f6a2cb893b7b0c924abd663846078c887aad341fca03681c6401",
+        "neurips-gradients-ac-quality.svg": "f19c9ffc45d154ad5eaf688dee3b9b3dc48e233ff3d48090d3edcc576c0608c3",
+        "neurips-gradients-ac-quality.pdf": "aa753afcfdfc3ffda5f649bff6addb80fbba91a02424fa899a8e0c4f6aafa64f"
+      }
+    },
+    "neurips-gradients-usefulness": {
+      "outcome": "reviewer_ai_usefulness",
+      "rows": [
+        {
+          "anchor": "anchor_actionability",
+          "label": "Actionability",
+          "estimate": 0.02894977752483546,
+          "lower": -0.11407433000328246,
+          "upper": 0.17197388505295338
+        },
+        {
+          "anchor": "anchor_evidence_grounding",
+          "label": "Evidence grounding",
+          "estimate": -0.020284790726340898,
+          "lower": -0.1508360259758732,
+          "upper": 0.1102664445231914
+        },
+        {
+          "anchor": "anchor_uncertainty_language",
+          "label": "Uncertainty language",
+          "estimate": 0.092652676072548,
+          "lower": -0.048683506710240895,
+          "upper": 0.23398885885533688
+        },
+        {
+          "anchor": "anchor_reasoning_explicitness",
+          "label": "Explicit reasoning",
+          "estimate": -0.049584201229033856,
+          "lower": -0.18220388001231735,
+          "upper": 0.08303547755424966
+        },
+        {
+          "anchor": "anchor_technical_specificity",
+          "label": "Technical specificity",
+          "estimate": -0.0749854363051538,
+          "lower": -0.2117609327971885,
+          "upper": 0.061790060186880894
+        },
+        {
+          "anchor": "anchor_critical_valence",
+          "label": "Criticism (vs praise)",
+          "estimate": 0.014898292169565418,
+          "lower": -0.1189219031365486,
+          "upper": 0.14871848747567945
+        },
+        {
+          "anchor": "anchor_reviewer_agreement",
+          "label": "Agreement with user",
+          "estimate": -0.020594770147063204,
+          "lower": -0.1483721588112203,
+          "upper": 0.10718261851709387
+        },
+        {
+          "anchor": "anchor_list_organization",
+          "label": "List organization",
+          "estimate": 0.03833838253128765,
+          "lower": -0.09220695188080677,
+          "upper": 0.16888371694338208
+        }
+      ],
+      "files_sha256": {
+        "neurips-gradients-usefulness.png": "d2f63d0d3953673d0e3effddcb4c98255664a196b8c5523d6a753b8a29e088e8",
+        "neurips-gradients-usefulness.svg": "f16746cd9d66c07998b393fe2f8be53608bb68d7a4f456208be3b6e33123fbb6",
+        "neurips-gradients-usefulness.pdf": "ea9fd1fce6b9c9e5ede737aac309b72c5d00660b3c1c79186c3cf09e4c557027"
+      }
+    }
+  }
+}

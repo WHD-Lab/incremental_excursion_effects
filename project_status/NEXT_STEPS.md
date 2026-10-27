@@ -1,5 +1,14 @@
 # Next Steps
 
+## After the directional-gradient slides: 2026-10-27
+
+Polish the complete talk with both NeurIPS forest plots (39–40) and the
+closing synthesis (41). Keep the common axes, all eight fixed directions,
+original simultaneous bands, and exploratory interpretation. The outline
+contains exact 40- and 30-minute delivery plans. Preserve the main paper's
+scope and the distinction between review-assistance evidence and future
+coaching evaluation. No new analyses or manuscript changes are pending.
+
 ## After the LLM extension: 2026-10-27
 
 Next, polish the complete talk's transitions, repetition, visual consistency,

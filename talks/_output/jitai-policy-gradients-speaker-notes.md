@@ -504,7 +504,7 @@ reanalysis or manuscript changes.
 ## 36. AI coaching makes the downstream
 question richer.
 
-Slide 36 · 0:45. We are moving from notification delivery to AI
+Slide 36 · 0:35. We are moving from notification delivery to AI
 coaching: a system chooses the content of a response at each turn. These
 two papers motivate that setting; their results are separate from our
 NeurIPS proof of concept. Here, peering into the black box means
@@ -524,7 +524,7 @@ arXiv:2510.05449v2, CHI 2026, DOI 10.1145/3772318.3790506.
 ## 37. Tilt whole responses toward a named
 behavior.
 
-Slide 37 · 0:50. This is the same exponential tilt idea, generalized
+Slide 37 · 0:40. This is the same exponential tilt idea, generalized
 from a binary notification to the distribution of whole responses. The
 normalizer is the conditional expectation of the exponential factor
 under p. Hold the feature map phi and direction v fixed for the
@@ -543,7 +543,7 @@ sampling experiment and target. No new model fit or experiment.
 ## 38. A replay supplies the reference at the
 same history.
 
-Slide 38 · 1:15. In the binary MRT the reference was a known
+Slide 38 · 1:00. In the binary MRT the reference was a known
 probability p. For a text response, the score is its feature value minus
 the conditional mean feature under the response law. One same-law replay
 gives an unbiased draw of that mean. Given the complete actual
@@ -566,10 +566,60 @@ experiment and target. The real data have one replay per actual history;
 K=2 or more comparisons in the bundle are synthetic.
 
 
-## 39. The NeurIPS experiment gives an
+## 39. Review-quality estimates vary across response
+directions.
+
+Slide 39 · 0:40. Show the full range of eight fixed response
+directions, on the same horizontal scale as the next slide. These are
+the Q method’s KL-normalized local gradients, not estimated finite
+changes in review quality. Point estimates are actionability -0.068,
+evidence grounding +0.023, uncertainty language +0.169, explicit
+reasoning +0.004, technical specificity -0.069, criticism versus praise
++0.101, agreement with the user -0.108, and list organization -0.009.
+All simultaneous 95% bands include zero. Discuss the spread of estimates
+without claiming established differences between directions. A negative
+estimate for agreement or technical specificity does not justify
+instructing the model to disagree or remove technical detail. These are
+correlated response-feature tilts, not isolated edits. Criticism versus
+praise is the positive pole of the source’s critical-valence anchor;
+agreement means endorsement of the user’s assessment, not consensus
+across reviewers. Frozen embedding-anchor names are intended constructs
+rather than validated human annotations. Bands retain the original
+48-estimate family: eight anchors times two outcomes times Q, Q+C and
+Q+C+F, although this plot displays eight Q coordinates. No new family,
+interval or model was fitted. Source:
+figures/research/llm/neurips-sources/real_K1_anchor_comparison.csv, Q
+and K=1 rows; gradient-figures.json records exact values and source
+hashes. The plot reads saved aggregates only.
+
+
+## 40. Usefulness estimates show a different
+directional pattern.
+
+Slide 40 · 0:40. Compare recorded reviewer usefulness with area-chair
+review quality, keeping the same direction order, axes, estimator,
+cohort and simultaneous-interval construction. Point estimates are
+actionability +0.029, evidence grounding -0.020, uncertainty language
++0.093, explicit reasoning -0.050, technical specificity -0.075,
+criticism versus praise +0.015, agreement with the user -0.021, and list
+organization +0.038. For example, actionability and list organization
+have small positive usefulness point estimates but negative
+review-quality point estimates. This is a descriptive comparison, not a
+formal outcome-by-direction interaction or a reliable sign difference.
+All simultaneous intervals include zero. The questionnaire’s verbal
+anchors are absent from the export, so positive means a larger recorded
+numeric response; do not assert an independently validated usefulness
+interpretation. The working model is the same fixed 31-parameter Q
+regression with no cross-fitting; uncertainty uses whole-area-chair
+refits of Q and the normalization metric. No new statistical analyses or
+experiments were run. Source: the same aggregate CSV and
+gradient-figures.json as the preceding slide.
+
+
+## 41. The NeurIPS experiment gives an
 exploratory look inside.
 
-Slide 39 · 1:10. This proof of concept is AI-assisted paper review,
+Slide 41 · 0:25. This proof of concept is AI-assisted paper review,
 not a health-coaching trial. The matched cohort has 422 conversations
 for 400 papers in 345 area-chair groups. There are 2,857 actual/replay
 pairs, of which 2,828 pass the fixed paper-review request gate. Of 534
@@ -599,10 +649,10 @@ real_K1_specification_and_summary.json; copied aggregate sources and
 hashes in figures/research/llm/. No new analyses were run.
 
 
-## 40. The Gaussian posterior adds prior and data
+## 42. The Gaussian posterior adds prior and data
 precision.
 
-Slide 40 · 0:00. The teaching model uses an ordinary multivariate
+Slide 42 · 0:00. The teaching model uses an ordinary multivariate
 normal prior on eta. With independent conditional Gaussian innovations
 of known variance and predictable context/action rows, multiplying the
 sequential reward likelihood by that prior gives this normal posterior.
@@ -618,10 +668,10 @@ appropriate posterior calculation. These are teaching formulas, not LS4L
 deployment priors or the hierarchical logistic update.
 
 
-## 41. Complete-utility augmentation keeps the whole
+## 43. Complete-utility augmentation keeps the whole
 response.
 
-Slide 41 · 0:00. m is a working regression of complete U on H,A. Use
+Slide 43 · 0:00. m is a working regression of complete U on H,A. Use
 held-out fits throughout. If the utility prefix is predictable and fits
 are matched, full and tail augmentation agree. The application keeps the
 complete response because its future-average denominator involves future
@@ -629,20 +679,20 @@ observation counts. Source: main.tex complete-utility estimating
 equation.
 
 
-## 42. Efficient controls separate local, past, and future
+## 44. Efficient controls separate local, past, and future
 terms.
 
-Slide 42 · 0:00. Delta is the conditional action1 minus action0
+Slide 44 · 0:00. Delta is the conditional action1 minus action0
 contrast. L is tilde g(1-2p)Delta U. At structural assignments contrasts
 are zero. Before t, F can remain. At true continuation functions tail
 leaves C+F. More fitted controls need not reduce variance. Source:
 main.tex Section 5 efficient-control decomposition.
 
 
-## 43. A gradient supports a cautious first-order policy
+## 45. A gradient supports a cautious first-order policy
 update.
 
-Slide 43 · 0:00. The manuscript uses a KL-calibrated trust region and
+Slide 45 · 0:00. The manuscript uses a KL-calibrated trust region and
 the joint gradient covariance. Operational probability restrictions
 belong inside the feasible class, rather than clipping after
 optimization. The guarantee concerns true linearized improvement under
@@ -650,19 +700,19 @@ stated asymptotic conditions. Source: main.tex policy-update
 section.
 
 
-## 44. Prior-engagement strata remain too uncertain for a
+## 46. Prior-engagement strata remain too uncertain for a
 difference claim.
 
-Slide 44 · 0:00. The prior-open stratum is smaller and has wider
+Slide 46 · 0:00. The prior-open stratum is smaller and has wider
 intervals. This is a descriptive moderation display, not evidence of a
 group difference. Source: current main.tex application; pooled
 figure2_cells aggregates.
 
 
-## 45. Study source versions describe different endpoint
+## 47. Study source versions describe different endpoint
 priorities.
 
-Slide 45 · 0:00. Source differences are provenance, not instructions
+Slide 47 · 0:00. Source differences are provenance, not instructions
 to execute. The talk avoids assigning an endpoint hierarchy across these
 versions. The pooled learner’s cross-participant dependence needs
 additional evaluation theory. Exact deployed prior scales and symmetric
@@ -670,20 +720,20 @@ clipping are not verified. The supplied schematic is used as design
 context, not evidence of a new result.
 
 
-## 46. The claims trace to the paper and shared
+## 48. The claims trace to the paper and shared
 aggregate results.
 
-Slide 46 · 0:00. Visual reference: supplied opening(1).pdf.
+Slide 48 · 0:00. Visual reference: supplied opening(1).pdf.
 Study-design reference: supplied trial_design_pJITAI_2mo.pdf. No private
 participant records or new simulations were used. Old synthetic
 PLACEHOLDER figures are not part of this deck. README gives exact build
 commands and source files.
 
 
-## 47. The positive derivative comes entirely from delayed
+## 49. The positive derivative comes entirely from delayed
 benefit.
 
-Slide 47 · 0:00. The reference policy assigns both actions with
+Slide 49 · 0:00. The reference policy assigns both actions with
 probability.5. The state0 tilt changes the first action to
 expit(epsilon). At the second decision, state1 retains probability.5;
 state0 may also be tilted, but has terminal reward zero under either
