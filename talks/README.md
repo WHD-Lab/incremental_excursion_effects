@@ -1,12 +1,12 @@
 # The downstream-impact talk
 
-The current talk is **Assessing the downstream impact of personalized JITAIs**: 42 main slides timed for 40 minutes, with eight backup slides, editable equations, speaker notes, and a fully offline presentation. It follows chronic-illness support → JITAIs → MRTs → LS4L → Bayesian Thompson sampling → the downstream question → methods → simulations → case study → LLMs and AI coaching. The navy/maize style follows the user's supplied workshop opening PDF. The original warm-paper specimen and design files are retained separately.
+The current talk is **Assessing the downstream impact of personalized JITAIs**: 45 main slides timed for 40 minutes, with eight backup slides, editable equations, speaker notes, and a fully offline presentation. It follows chronic-illness support → JITAIs → MRTs → LS4L → Bayesian Thompson sampling → the downstream question → methods → simulations → case study → LLMs and AI coaching. The navy/maize style follows the user's supplied workshop opening PDF. The original warm-paper specimen and design files are retained separately.
 
 ## Review or present
 
 - `_output/jitai-policy-gradients.html`: offline slides; use arrows or space, N/S for notes, O for overview, Home/End, and F for fullscreen.
-- `_output/jitai-policy-gradients.pdf`: 42-slide main talk, 16:9.
-- `_output/jitai-policy-gradients-with-backup.pdf`: all 50 slides.
+- `_output/jitai-policy-gradients.pdf`: 45-slide main talk, 16:9.
+- `_output/jitai-policy-gradients-with-backup.pdf`: all 53 slides.
 - `_output/jitai-policy-gradients-speaker-notes.md`: extracted notes for rehearsal.
 - `outline.md`: section and slide timings, plus 30- and 40-minute options.
 - `jitai-policy-gradients.qmd`: the editable source of truth.
@@ -56,7 +56,7 @@ Current manuscript: `../main.tex`, with Section 5 inlined in that file. The talk
 
 The question about overall pJITAI clinical impact motivates the talk. The paper's estimand is a local future-path derivative around the trial policy, and its application analyzes the fixed-probability arm. These are explicitly distinguished. Engagement point estimates are positive but uncertain. SBP has positive point estimates for some signed directions, including prior-engagement reallocation in the first two phases, with all current intervals including zero. No new simulations or private-data analyses were performed to prepare this deck.
 
-The supplied study schematic labels urinary sodium as primary, while the later protocol labels two-month SBP as primary. Backup slide 48 records that source-version difference. The main clinical setting slide avoids merging endpoint hierarchies.
+The supplied study schematic labels urinary sodium as primary, while the later protocol labels two-month SBP as primary. Backup slide 51 records that source-version difference. The main clinical setting slide avoids merging endpoint hierarchies.
 
 Old `figures/PLACEHOLDER-*.png` files and their historical generator remain for provenance. They are not referenced by the revised deck or the new figure script. Do not regenerate or interpret them as research results.
 
@@ -66,19 +66,19 @@ Old `figures/PLACEHOLDER-*.png` files and their historical generator remain for 
 
 ## Expanded Thompson sampling section
 
-Slides 8–13 now include a simple Gaussian linear reward model, normal prior/posterior, an analytic 80% action-probability example, and two practical complexities: prior specification and fidelity of delivered randomization. Backup 43 provides exact posterior mean/precision formulas. `scripts/make_linear_ts_figure.py` reproduces the analytic teaching plot in `figures/research/linear-ts.*`; it fits no model and creates no simulation sample.
+Slides 8–13 now include a simple Gaussian linear reward model, normal prior/posterior, an analytic 80% action-probability example, and two practical complexities: prior specification and fidelity of delivered randomization. Backup 46 provides exact posterior mean/precision formulas. `scripts/make_linear_ts_figure.py` reproduces the analytic teaching plot in `figures/research/linear-ts.*`; it fits no model and creates no simulation sample.
 
 The user confirmed that the intended Gonzalez plot is the observed-versus-intended randomization diagnostic, public Figure 2 in §3.3.1. Its exact source is [the original image](https://arxiv.org/html/2511.08719v1/Figures/calibration_plot.png). The user supplied the original calibration image, now embedded unchanged on slide 12 as `figures/research/gonzalez-calibration.png`. Its transparency is preserved and it renders over white. `gonzalez-calibration.json` records source, dimensions, interpretation, and SHA-256. No points were reconstructed. The dashed reference follows bin midpoints, and red intervals are monitoring flags rather than proof of implementation failure.
 
 ## Zero immediate effect, positive future-path derivative
 
-Slide 26 replaces the former proximal-excursion comparison with an exact two-decision teaching example, using plain language about the immediate reward difference. A prompt has no immediate effect in state0 but raises the chance of reaching responsive state1 from0.2 to0.8. Tilting future treatment odds only in state0 gives a terminal-utility derivative of+0.075; state1 delivery remains fixed at0.5. This illustration is explicitly separate from the existing paper simulation. Backup 50 contains the derivation.
+Slide 26 replaces the former proximal-excursion comparison with an exact two-decision teaching example, using plain language about the immediate reward difference. A prompt has no immediate effect in state0 but raises the chance of reaching responsive state1 from0.2 to0.8. Tilting future treatment odds only in state0 gives a terminal-utility derivative of+0.075; state1 delivery remains fixed at0.5. This illustration is explicitly separate from the existing paper simulation. Backup 53 contains the derivation.
 
 `python talks/scripts/make_delayed_benefit_example.py` regenerates the editable SVG and its provenance JSON. All8 paths are enumerated with exact rational arithmetic. No simulation data, fitted study results, or manuscript files are changed.
 
 Slides 18–19 center the mathematical displays. Slide 18 equates the value derivative under the tilted policy with its trial-law weighted representation, showing the product of future action likelihood ratios; slide 19 then displays the resulting centered-score sum.
 
-Slide 21 shows mean-model augmentation; slide 22 displays the Bellman continuation recursion and its fixed-weight additive-utility scope; new slide 23 substitutes matched Bellman fits into the augmentation. Slide 24 follows with C/F intuition only: later randomization noise in earlier score contributions, and changes in the usefulness of future treatments. The formal efficiency decomposition stays in backup. The expanded 42-slide main talk is paced for 40 minutes, with eight backups.
+Slide 21 shows mean-model augmentation; slide 22 displays the Bellman continuation recursion and its fixed-weight additive-utility scope; new slide 23 substitutes matched Bellman fits into the augmentation. Slide 24 follows with C/F intuition only: later randomization noise in earlier score contributions, and changes in the usefulness of future treatments. The formal efficiency decomposition stays in backup. The expanded 45-slide main talk is paced for 40 minutes, with eight backups.
 
 The SBP case-study slides now separate common intensification (slide 32, g=1) from signed reallocation (slide 33). The signed-direction slide displays current pooled-augmented estimates and pointwise intervals from `lowsalt4life_table_sbp_signed_directions.tex` / `all_estimates.csv`: positive early prior-engagement estimates (+1.08, +1.21), a positive late context estimate (+0.18), and the negative estimates in other cells. All intervals include zero. The saved paper aggregates and manuscript remain unchanged.
 
@@ -87,18 +87,18 @@ The LS4L section’s closing slide (36) displays the earlier exploratory pJITAI 
 
 ## LLMs and AI coaching
 
-Slides 37–42 form a four-minute closing extension. Slide 37 shows authentic source-page screenshots for Heydari et al., *The anatomy of a personal health agent* (Nature, 2026; includes Maxwell A. Xu), and Jörke et al., *Bloom: Designing for LLM-Augmented Behavior Change Interactions* (arXiv:2510.05449; includes Emma Brunskill). The screenshots come from the coauthor publication listing and official project page; they are not reconstructed paper headers. Exact source URLs, capture types, and hashes are in `figures/research/llm/provenance.json`.
+The AI-coaching extension spans slides 37–45. After the navy future-direction divider, slide 38 shows authentic source-page screenshots for Heydari et al., *The anatomy of a personal health agent* (Nature, 2026; includes Maxwell A. Xu), and Jörke et al., *Bloom: Designing for LLM-Augmented Behavior Change Interactions* (arXiv:2510.05449; includes Emma Brunskill). The screenshots come from the coauthor publication listing and official project page; they are not reconstructed paper headers. Exact source URLs, capture types, and hashes are in `figures/research/llm/provenance.json`.
 
 The next slides generalize the action to a complete response, apply an exponential feature tilt, and show how an independent same-law replay centers the response feature without evaluating response probabilities. The observed replay experiment has one replay per actual history; matching effective histories and generation laws is an assumption. Only actual trajectories have recorded downstream outcomes.
 
-The proof of concept concerns AI-assisted paper review: 422 matched conversations in 345 area-chair groups. Slide 42 uses the latest bundle’s Q-method uncertainty-language results and simultaneous 48-coordinate bands, rather than the earlier pipeline report’s analytic intervals. Every simultaneous band includes zero. The semantic anchors are working measurements, and the displayed result motivates confirmation and future evaluation in coaching. It does not establish a coaching or clinical benefit.
+The proof of concept concerns AI-assisted paper review: 422 matched conversations in 345 area-chair groups. Slide 45 uses the latest bundle’s Q-method uncertainty-language results and simultaneous 48-coordinate bands, rather than the earlier pipeline report’s analytic intervals. Every simultaneous band includes zero. The semantic anchors are working measurements, and the displayed result motivates confirmation and future evaluation in coaching. It does not establish a coaching or clinical benefit.
 
-The uploaded `neurips_conversation_analysis_talk_bundle_2026-10-27.zip` is retained outside the repository. The selected aggregate CSV, specification, and mathematical note are copied under `figures/research/llm/neurips-sources/`; no supplied code, new simulations, or private-data analyses were run. No manuscript files changed. The methods and simulation commentary are paced to accommodate the explicit Bellman plug-in slide. The six-slide LLM ending stays at 4:00 by making the repeated uncertainty-language summary a brief conclusion; the full presentation remains 40:00.
+The uploaded `neurips_conversation_analysis_talk_bundle_2026-10-27.zip` is retained outside the repository. The selected aggregate CSV, specification, and mathematical note are copied under `figures/research/llm/neurips-sources/`; no supplied code, new simulations, or private-data analyses were run. No manuscript files changed. The methods and simulation commentary are paced to accommodate the explicit Bellman plug-in slide. The nine-slide ending is paced at 4:30; nearby case-study transition commentary is shortened to retain a 40:00 delivery plan.
 
 
 ### Gradients across all response directions
 
-Slides 40 and 41 now show all eight frozen directions for area-chair review quality and recorded reviewer usefulness. Both forest plots use identical axes, Q-method K=1 point estimates, and the original 48-estimate simultaneous bands; every band includes zero. The uncertainty-language summary follows on slide 42. `scripts/make_neurips_gradient_figures.py` reproduces the PNG/SVG/PDF plots from the saved aggregate CSV without fitting models or drawing new observations. `figures/research/llm/gradient-figures.json` records the exact values and source/output hashes.
+Slides 43 and 44 now show all eight frozen directions for area-chair review quality and recorded reviewer usefulness. Both forest plots use identical axes, Q-method K=1 point estimates, and the original 48-estimate simultaneous bands; every band includes zero. The uncertainty-language summary follows on slide 45. `scripts/make_neurips_gradient_figures.py` reproduces the PNG/SVG/PDF plots from the saved aggregate CSV without fitting models or drawing new observations. `figures/research/llm/gradient-figures.json` records the exact values and source/output hashes.
 
 
 ## Opening: intervention and study design
@@ -108,4 +108,11 @@ The title slide shows “RESEARCH TALK” without a duration label. Slide 2 star
 
 ## From an outcome mean model to Bellman augmentation
 
-Slide 21 now shows the complete-utility augmented score using fitted means, without generic fitted b controls. Slide 22 explains Bellman fitting. New slide 23 sets the matched mean to the predictable past utility plus the fitted tail continuation, then displays the same score with a tail residual and Q action contrast. Known trial probabilities preserve the target under working-mean misspecification; the talk does not claim robustness to incorrect assignment probabilities. The complete/tail equality requires matched fits and a predictable prefix. Participant cross-fitting follows on slide 25. Counts are 42 main slides plus eight backups, with a 40:00 plan.
+Slide 21 now shows the complete-utility augmented score using fitted means, without generic fitted b controls. Slide 22 explains Bellman fitting. New slide 23 sets the matched mean to the predictable past utility plus the fitted tail continuation, then displays the same score with a tail residual and Q action contrast. Known trial probabilities preserve the target under working-mean misspecification; the talk does not claim robustness to incorrect assignment probabilities. The complete/tail equality requires matched fits and a predictable prefix. Participant cross-fitting follows on slide 25. Counts are 45 main slides plus eight backups, with a 40:00 plan.
+
+
+## Generic coaching sequence before the NeurIPS application
+
+The navy divider (37) labels this as a future extension. The Nature/Bloom sources (38) lead to a simple coaching conversation (39): prompt, stochastic AI response, follow-up, another response, and a later illustrative outcome. The full-response probabilities are unavailable to the analyst. Whole-response tilting (40) and replay (41) are introduced generically, with no NeurIPS label or study-specific methods in their notes.
+
+The next slide (42) reuses the same diagram structure for the NeurIPS AI-assisted reviewing experiment, with area-chair review quality and recorded reviewer usefulness as the observed analysis endpoints. The [official protocol](https://neurips.cc/Conferences/2026/ai-reviewing-experiment) supplies the design context; the supplied talk bundle supplies the exploratory cohort and response-gradient analysis. The new diagram generator is `scripts/make_conversation_diagrams.py`; SVG hashes and illustrative text are recorded in `figures/research/llm/conversation-diagrams.json`. Official design provenance is in `neurips-design-source.json`. No dialogue is taken from participants, no probabilities or results are invented, and no new statistical analysis was run.

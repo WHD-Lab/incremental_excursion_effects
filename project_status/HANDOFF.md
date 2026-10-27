@@ -1,5 +1,25 @@
 # Handoff
 
+## AI-coaching setup before the NeurIPS example: 2026-10-27
+
+The extension now begins with a navy future-direction divider (37), the
+Nature/Bloom sources (38), and a generic coaching conversation (39). The
+matching prompt/AI/prompt/AI/outcome boxes show stochastic replies and
+introduce a later Y; full-response probabilities are unknown to the analyst.
+Whole-response tilt (40) and replay (41) stay generic in both slides and
+notes. NeurIPS is first introduced on new slide 42, immediately after replay,
+using the matching review-assistance diagram. Results follow on 43–45.
+
+The official protocol source is
+https://neurips.cc/Conferences/2026/ai-reviewing-experiment.
+Protocol design, stochastic reply sampling, and the local exploratory
+replay/gradient analysis are kept distinct. The uploaded bundle remains
+the source of cohort, measurements, replay information and results. Both
+dialogues are invented teaching examples, not participant transcripts.
+SVGs, the generator and hashes are versioned beside the talk. The deck has
+45 main slides plus eight backups, with a 40:00 plan. The title remains
+duration-free. No manuscript, scientific results or analysis code changed.
+
 ## Mean-model augmentation and Bellman plug-in: 2026-10-27
 
 Slide 21 now defines the complete-utility outcome mean and displays the

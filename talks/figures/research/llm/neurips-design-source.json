@@ -1,0 +1,12 @@
+{
+  "source_url": "https://neurips.cc/Conferences/2026/ai-reviewing-experiment",
+  "source_title": "NeurIPS 2026 AI-Assisted Reviewing Experiment",
+  "accessed": "2026-10-27",
+  "separate_analysis_source": "neurips-sources/real_K1_specification_and_summary.json",
+  "distinction": "The public protocol does not establish replay-law assumptions or provide the local response-policy gradient results.",
+  "diagram": "Illustrative dialogue; no participant transcript or observed score is shown.",
+  "supports": [
+    "Assistance-condition design",
+    "Reviewer and area-chair roles"
+  ]
+}

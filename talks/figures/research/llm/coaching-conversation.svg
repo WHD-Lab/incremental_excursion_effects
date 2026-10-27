@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="320" viewBox="0 0 1100 320" role="img" aria-labelledby="title desc">
+<title id="title">Illustrative coaching conversation with stochastic AI responses</title>
+<desc id="desc">A person prompt, a stochastic AI-coach response, a follow-up prompt, another stochastic response, and a later activity or self-management outcome. Each history contains the prompt and earlier turns. Response probabilities are unknown and need not be evaluated. No observed transcript or outcome is shown.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#00274C"/></marker></defs>
+<g font-family="Arial, sans-serif">
+<rect x="12" y="13" width="26" height="4" fill="#FFCB05"/>
+<text x="49" y="23" font-size="16" fill="#00274C" font-weight="700" text-anchor="start">ILLUSTRATIVE COACHING CONVERSATION</text>
+<rect x="12" y="58" width="164" height="160" rx="7" fill="#F1F5F8" stroke="#DCE3E9" stroke-width="1.5"/>
+<text x="94" y="88" font-size="18" fill="#00274C" font-weight="700" text-anchor="middle">Person prompt</text>
+<text x="94" y="134" font-size="20" fill="#17334D" font-weight="400" text-anchor="middle">I want to be</text>
+<text x="94" y="158" font-size="20" fill="#17334D" font-weight="400" text-anchor="middle">more active.</text>
+<rect x="204" y="58" width="186" height="160" rx="7" fill="#FFF7D6" stroke="#DCE3E9" stroke-width="1.5"/>
+<path d="M211 58H383" stroke="#FFCB05" stroke-width="5"/>
+<text x="297" y="88" font-size="18" fill="#00274C" font-weight="700" text-anchor="middle">AI coach response</text>
+<text x="297" y="134" font-size="20" fill="#17334D" font-weight="400" text-anchor="middle">When could a</text>
+<text x="297" y="158" font-size="20" fill="#17334D" font-weight="400" text-anchor="middle">short walk fit?</text>
+<text x="297" y="203" font-size="14" fill="#00274C" font-weight="700" text-anchor="middle">STOCHASTIC</text>
+<rect x="418" y="58" width="164" height="160" rx="7" fill="#F1F5F8" stroke="#DCE3E9" stroke-width="1.5"/>
+<text x="500" y="88" font-size="18" fill="#00274C" font-weight="700" text-anchor="middle">Person prompt</text>
+<text x="500" y="134" font-size="20" fill="#17334D" font-weight="400" text-anchor="middle">Lunchtime</text>
+<text x="500" y="158" font-size="20" fill="#17334D" font-weight="400" text-anchor="middle">might work.</text>
+<rect x="610" y="58" width="186" height="160" rx="7" fill="#FFF7D6" stroke="#DCE3E9" stroke-width="1.5"/>
+<path d="M617 58H789" stroke="#FFCB05" stroke-width="5"/>
+<text x="703" y="88" font-size="18" fill="#00274C" font-weight="700" text-anchor="middle">AI coach response</text>
+<text x="703" y="124" font-size="20" fill="#17334D" font-weight="400" text-anchor="middle">Choose a time;</text>
+<text x="703" y="148" font-size="20" fill="#17334D" font-weight="400" text-anchor="middle">check in</text>
+<text x="703" y="172" font-size="20" fill="#17334D" font-weight="400" text-anchor="middle">tomorrow.</text>
+<text x="703" y="203" font-size="14" fill="#00274C" font-weight="700" text-anchor="middle">STOCHASTIC</text>
+<path d="M182 139H197" fill="none" stroke="#00274C" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M396 139H411" fill="none" stroke="#00274C" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M588 139H603" fill="none" stroke="#00274C" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M802 139H817" fill="none" stroke="#00274C" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="824" y="58" width="264" height="160" rx="7" fill="#00274C"/>
+<text x="956" y="88" font-size="18" fill="#FFCB05" font-weight="700" text-anchor="middle">Later outcome</text>
+<text x="956" y="130" font-size="21" fill="white" font-weight="400" text-anchor="middle">Activity or</text>
+<text x="956" y="155" font-size="21" fill="white" font-weight="400" text-anchor="middle">self-management</text>
+<text x="956" y="204" font-size="16" fill="#D7E2EC" font-weight="400" text-anchor="middle">At program end</text>
+<text x="550" y="260" font-size="20" fill="#00274C" font-weight="400" text-anchor="middle">Each new prompt joins all earlier turns in the next conversation history.</text>
+<line x1="12" y1="278" x2="1088" y2="278" stroke="#DCE3E9"/>
+<text x="550" y="305" font-size="17" fill="#586B7A" font-weight="400" text-anchor="middle">Illustrative dialogue, not a real transcript. The outcome is a measurement target.</text>
+</g></svg>

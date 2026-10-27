@@ -36,3 +36,12 @@ The display label “Criticism (vs praise)” corresponds to critical valence;
 positive poles of the original fixed anchors. `gradient-figures.json`
 records all 16 plotted rows and hashes. Rebuild the scientific figures with
 `python talks/scripts/make_neurips_gradient_figures.py` from the repo root.
+
+
+`coaching-conversation.svg` and `reviewing-conversation.svg` use matching
+layouts and invented teaching dialogue. The coaching endpoint is hypothetical;
+the review version identifies the two observed analysis endpoints. The
+reproducible generator and exact SVG hashes are recorded in
+`conversation-diagrams.json`. The official design source is documented in
+`neurips-design-source.json`; it is distinct from the supplied exploratory
+replay/gradient analysis. Study-arm assignment is not response-level sampling.

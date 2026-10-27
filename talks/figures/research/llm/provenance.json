@@ -110,5 +110,7 @@
     }
   },
   "capture_manifest": "source-captures.json",
-  "direction_gradient_figures": "gradient-figures.json"
+  "direction_gradient_figures": "gradient-figures.json",
+  "conversation_diagrams": "conversation-diagrams.json",
+  "official_experiment_design": "neurips-design-source.json"
 }

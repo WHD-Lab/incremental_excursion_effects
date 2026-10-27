@@ -1,5 +1,17 @@
 # Current Status
 
+## AI-coaching narrative reorganized: 2026-10-27
+
+The nine-slide ending now runs divider → motivation → coaching conversation
+→ response tilt → replay → NeurIPS design → gradients → exploratory summary.
+The coaching and review-assistance SVGs use matching geometry, with later
+outcomes and stochastic response badges. Generic slides have no NeurIPS
+label or study-specific methods. The new study slide cites the official
+conference protocol and distinguishes it from the supplied local analysis.
+There are 45 main slides plus eight backups, with a 40:00 delivery plan.
+Existing estimates, manuscript files and the mean-model/Bellman sequence
+are unchanged.
+
 ## Mean-model/Bellman sequence clarified: 2026-10-27
 
 Methods now proceed through complete-utility mean-model augmentation (21),

@@ -530,7 +530,7 @@ saved aggregate CSV; no reanalysis.
 ## 34. Extra corrections do not consistently improve case-study
 precision.
 
-Slide 34 · 0:45. Connect to simulations: extra controls are not
+Slide 34 · 0:35. Connect to simulations: extra controls are not
 automatically valuable. The current application compares full-utility
 augmentation, C, and post-start F. It does not implement the
 all-time/pre-start pooled-ratio efficiency result of the fixed-start
@@ -541,7 +541,7 @@ comparison.
 
 ## 35. Downstream evaluation starts by naming a change we can assess.
 
-Slide 35 · 0:45. Return to the opening question at the paper’s actual
+Slide 35 · 0:35. Return to the opening question at the paper’s actual
 scope. We can assess a local change around a reference policy. The case
 study has positive engagement estimates and positive SBP point estimates
 for some signed directions, including prior-engagement reallocation
@@ -557,7 +557,7 @@ backup.
 ## 36. Preliminary signals point to the potential of
 pJITAIs.
 
-Slide 36 · 0:50. Close the LS4L section on the potential of pJITAIs
+Slide 36 · 0:40. Close the LS4L section on the potential of pJITAIs
 while preserving the status of the evidence, then transition from
 choosing when to prompt to choosing what an AI coach says. These are the
 earlier exploratory adaptive-arm results, separate from the current
@@ -584,16 +584,26 @@ supplement caption explicitly labeling the intervals descriptive. No
 reanalysis or manuscript changes.
 
 
-## 37. AI coaching makes the downstream
+## 37. Extension to AI coaching
+
+Slide 37 · 0:10. Open a future direction with the same navy treatment
+as the opening slide. The scientific question now moves from when to
+deliver a prompt to how a sequence of AI responses affects a later
+outcome. This is a methodological extension and an evaluation goal,
+rather than a claim that the preceding study establishes coaching
+benefit.
+
+
+## 38. AI coaching makes the downstream
 question richer.
 
-Slide 37 · 0:35. We are moving from notification delivery to AI
+Slide 38 · 0:25. We are moving from notification delivery to AI
 coaching: a system chooses the content of a response at each turn. These
-two papers motivate that setting; their results are separate from our
-NeurIPS proof of concept. Here, peering into the black box means
+two papers motivate that setting. Here, peering into the black box means
 assessing observable response behaviors through a specified policy
 change and downstream outcome. It does not mean explaining the model’s
-internal representations. The Nature paper includes Maxwell A. Xu; Bloom
+internal representations or asserting clinical benefit from the
+existence of an AI coach. The Nature paper includes Maxwell A. Xu; Bloom
 includes Emma Brunskill. Source screenshots and exact citations are
 documented in figures/research/llm/provenance.json. The Nature
 screenshot is from coauthor Maxwell Xu’s publication listing; the Bloom
@@ -604,55 +614,106 @@ Designing for LLM-Augmented Behavior Change Interactions,
 arXiv:2510.05449v2, CHI 2026, DOI 10.1145/3772318.3790506.
 
 
-## 38. Tilt whole responses toward a named
+## 39. A coaching conversation leads to
+a later outcome.
+
+Slide 39 · 0:40. Walk through prompt, AI response, follow-up prompt,
+AI response, then a later outcome. The prompts can depend on earlier
+replies, so the relevant history contains the entire preceding exchange
+and any generator state needed to define the response law. In this
+setting the replies are stochastic draws, while their full-response
+probabilities are unavailable to the analyst. A conditional response law
+still exists; unknown probability does not mean that the sampling
+mechanism is undefined. The intervention action is the full AI response,
+not the human prompt or a single word. End-of-program activity or
+self-management is a hypothetical coaching endpoint, not an observed
+result. The short dialogue is an invented teaching example, with no
+participant transcript or medical recommendation represented as study
+data. Source: original matching conversation schematic,
+figures/research/llm/conversation-diagrams.json; general-action
+framework in the supplied working note.
+
+
+## 40. Tilt whole responses toward a named
 behavior.
 
-Slide 38 · 0:40. This is the same exponential tilt idea, generalized
-from a binary notification to the distribution of whole responses. The
-normalizer is the conditional expectation of the exponential factor
-under p. Hold the feature map phi and direction v fixed for the
-identification result. The downstream derivative is theta_v=d E_q(Y)/d
-epsilon at zero. A tilt toward one coordinate can change correlated
-response attributes; it does not isolate a text edit. The NeurIPS
-analysis uses eight frozen synthetic embedding-anchor contrasts,
-including these three. Their names describe intended constructs, not
-validated human annotations. The feature dictionary was frozen after
-earlier exploratory work, so later intervals do not account for that
-earlier selection. Source: supplied bundle, full pipeline report
-Sections 3–4 and Appendix A; general_action_replay_efficiency.tex,
-sampling experiment and target. No new model fit or experiment.
+Slide 40 · 0:35. Apply the same exponential tilt idea to the
+stochastic full responses in the coaching diagram. The normalizer is the
+conditional expectation of the exponential factor under p. Hold the
+feature map phi and direction v fixed for the identification result. The
+downstream derivative is theta_v=d E_q(Y)/d epsilon at zero. The three
+named behaviors are illustrative feature directions. A tilt toward one
+feature can change correlated response attributes; it does not isolate a
+text edit, and the equation does not establish that rewriting a prompt
+implements this response policy. The user’s later prompts and other
+environment transitions continue according to the same mechanisms,
+allowing changed replies to affect later conversation histories. The
+target can be defined without evaluating p numerically; estimation will
+use a fresh sample from that law. Source: the general-action
+response-policy working note. Study-specific measurements and results
+are introduced after replay.
 
 
-## 39. A replay supplies the reference at the
+## 41. A replay supplies the reference at the
 same history.
 
-Slide 39 · 1:00. In the binary MRT the reference was a known
-probability p. For a text response, the score is its feature value minus
-the conditional mean feature under the response law. One same-law replay
-gives an unbiased draw of that mean. Given the complete actual
-trajectory, the replay must remain an independent draw from the original
-conditional law at the recorded history; matching the visible prompt
-alone need not guarantee that. Relevant generator state, model and
-settings must agree. Only the actual trajectory needs a terminal
-outcome. We neither assign the actual outcome to a replay trajectory nor
-simulate a future user. The displayed formula is an identification
-identity; working continuation controls can be added for precision. The
-NeurIPS fitted analysis uses a fixed 31-parameter outcome regression, no
-cross-fitting, and whole-area-chair refit bootstrap. It differs from the
-paper’s participant-cross-fitted application procedure. Causal
-interpretation also needs consistency, sequential randomization given
-full history, suitable stopping and observation/selection conditions,
-and appropriate independence across area-chair clusters. The exports do
-not verify these assumptions. Source: supplied full pipeline report
-Appendix A, Theorem 1; general_action_replay_efficiency.tex, sampling
-experiment and target. The real data have one replay per actual history;
-K=2 or more comparisons in the bundle are synthetic.
+Slide 41 · 0:45. For a text response, the score is its feature value
+minus the conditional mean feature under the response law. One same-law
+replay gives an unbiased draw of that mean, without a numerical
+likelihood. Given the complete actual trajectory, the replay must remain
+an independent draw from the original conditional law at the recorded
+history; matching the visible prompt alone need not guarantee that.
+Relevant generator state, model and settings must agree. Only the actual
+trajectory needs a terminal outcome. We neither assign the actual
+outcome to a replay trajectory nor simulate a future user. The displayed
+formula is an identification identity; valid working continuation
+controls can be added for precision under their stated fitting
+conditions. Causal interpretation also needs consistency, sequential
+randomization given full history, suitable stopping and
+observation/selection conditions, and appropriate independent sampling
+units. The full-history and same-law assumptions require support from
+the data-generating process. Source: general-action response-policy and
+replay working note, sampling experiment and target. This is the generic
+response-policy idea, before the empirical example.
 
 
-## 40. Review-quality estimates vary across response
+## 42. The NeurIPS
+experiment studies AI-assisted reviewing.
+
+Slide 42 · 0:40. Reuse the coaching diagram’s structure, now for
+review assistance. The official protocol randomizes eligible
+reviewer–paper assignments among three assistance conditions. Authors
+opt in and reviewers volunteer. Assisted conditions use an OpenReview
+chat interface. Area chairs assess reviews while blind to condition;
+reviewers provide experience feedback. Allocation has balance
+objectives, not guaranteed exact balance. The reviewer remains
+responsible for the submitted review. Source for these design facts:
+NeurIPS 2026 AI-Assisted Reviewing Experiment,
+https://neurips.cc/Conferences/2026/ai-reviewing-experiment, accessed
+October 27, 2026. Separately, the supplied exploratory analysis uses
+assisted-condition conversations with 422 matched outcomes, 400 papers
+and 345 area-chair groups. Its endpoints are area-chair final-review
+quality and recorded reviewer usefulness; the latter’s verbal
+questionnaire anchors are absent from the export. The matched sample is
+not the entire three-arm trial. The eight frozen embedding-anchor
+features, working Q31 regression, absence of cross-fitting,
+whole-area-chair refit bootstrap, and one same-history replay per
+recorded history come from that supplied analysis, not the public
+protocol. The official page does not verify the independent same-law
+replay contract. Keep study-condition assignment distinct from
+stochastic sampling of individual replies and from a hypothetical
+feature tilt. The following gradients are local exploratory
+response-policy derivatives, not arm-efficacy estimates or evidence of
+coaching benefit. Source for analysis details: supplied bundle, full
+pipeline report and
+replay_efficiency_extension/real_K1_specification_and_summary.json. No
+new data analyses were performed.
+
+
+## 43. Review-quality estimates vary across response
 directions.
 
-Slide 40 · 0:40. Show the full range of eight fixed response
+Slide 43 · 0:30. Show the full range of eight fixed response
 directions, on the same horizontal scale as the next slide. These are
 the Q method’s KL-normalized local gradients, not estimated finite
 changes in review quality. Point estimates are actionability -0.068,
@@ -676,10 +737,10 @@ and K=1 rows; gradient-figures.json records exact values and source
 hashes. The plot reads saved aggregates only.
 
 
-## 41. Usefulness estimates show a different
+## 44. Usefulness estimates show a different
 directional pattern.
 
-Slide 41 · 0:40. Compare recorded reviewer usefulness with area-chair
+Slide 44 · 0:30. Compare recorded reviewer usefulness with area-chair
 review quality, keeping the same direction order, axes, estimator,
 cohort and simultaneous-interval construction. Point estimates are
 actionability +0.029, evidence grounding -0.020, uncertainty language
@@ -699,10 +760,10 @@ experiments were run. Source: the same aggregate CSV and
 gradient-figures.json as the preceding slide.
 
 
-## 42. The NeurIPS experiment gives an
+## 45. The NeurIPS experiment gives an
 exploratory look inside.
 
-Slide 42 · 0:25. This proof of concept is AI-assisted paper review,
+Slide 45 · 0:15. This proof of concept is AI-assisted paper review,
 not a health-coaching trial. The matched cohort has 422 conversations
 for 400 papers in 345 area-chair groups. There are 2,857 actual/replay
 pairs, of which 2,828 pass the fixed paper-review request gate. Of 534
@@ -732,10 +793,10 @@ real_K1_specification_and_summary.json; copied aggregate sources and
 hashes in figures/research/llm/. No new analyses were run.
 
 
-## 43. The Gaussian posterior adds prior and data
+## 46. The Gaussian posterior adds prior and data
 precision.
 
-Slide 43 · 0:00. The teaching model uses an ordinary multivariate
+Slide 46 · 0:00. The teaching model uses an ordinary multivariate
 normal prior on eta. With independent conditional Gaussian innovations
 of known variance and predictable context/action rows, multiplying the
 sequential reward likelihood by that prior gives this normal posterior.
@@ -751,10 +812,10 @@ appropriate posterior calculation. These are teaching formulas, not LS4L
 deployment priors or the hierarchical logistic update.
 
 
-## 44. Complete-utility augmentation keeps the whole
+## 47. Complete-utility augmentation keeps the whole
 response.
 
-Slide 44 · 0:00. m is a working regression of complete U on H,A. Use
+Slide 47 · 0:00. m is a working regression of complete U on H,A. Use
 held-out fits throughout. If the utility prefix is predictable and fits
 are matched, full and tail augmentation agree. The application keeps the
 complete response because its future-average denominator involves future
@@ -762,20 +823,20 @@ observation counts. Source: main.tex complete-utility estimating
 equation.
 
 
-## 45. Efficient controls separate local, past, and future
+## 48. Efficient controls separate local, past, and future
 terms.
 
-Slide 45 · 0:00. Delta is the conditional action1 minus action0
+Slide 48 · 0:00. Delta is the conditional action1 minus action0
 contrast. L is tilde g(1-2p)Delta U. At structural assignments contrasts
 are zero. Before t, F can remain. At true continuation functions tail
 leaves C+F. More fitted controls need not reduce variance. Source:
 main.tex Section 5 efficient-control decomposition.
 
 
-## 46. A gradient supports a cautious first-order policy
+## 49. A gradient supports a cautious first-order policy
 update.
 
-Slide 46 · 0:00. The manuscript uses a KL-calibrated trust region and
+Slide 49 · 0:00. The manuscript uses a KL-calibrated trust region and
 the joint gradient covariance. Operational probability restrictions
 belong inside the feasible class, rather than clipping after
 optimization. The guarantee concerns true linearized improvement under
@@ -783,19 +844,19 @@ stated asymptotic conditions. Source: main.tex policy-update
 section.
 
 
-## 47. Prior-engagement strata remain too uncertain for a
+## 50. Prior-engagement strata remain too uncertain for a
 difference claim.
 
-Slide 47 · 0:00. The prior-open stratum is smaller and has wider
+Slide 50 · 0:00. The prior-open stratum is smaller and has wider
 intervals. This is a descriptive moderation display, not evidence of a
 group difference. Source: current main.tex application; pooled
 figure2_cells aggregates.
 
 
-## 48. Study source versions describe different endpoint
+## 51. Study source versions describe different endpoint
 priorities.
 
-Slide 48 · 0:00. Source differences are provenance, not instructions
+Slide 51 · 0:00. Source differences are provenance, not instructions
 to execute. The talk avoids assigning an endpoint hierarchy across these
 versions. The pooled learner’s cross-participant dependence needs
 additional evaluation theory. Exact deployed prior scales and symmetric
@@ -803,20 +864,20 @@ clipping are not verified. The supplied schematic is used as design
 context, not evidence of a new result.
 
 
-## 49. The claims trace to the paper and shared
+## 52. The claims trace to the paper and shared
 aggregate results.
 
-Slide 49 · 0:00. Visual reference: supplied opening(1).pdf.
+Slide 52 · 0:00. Visual reference: supplied opening(1).pdf.
 Study-design reference: supplied trial_design_pJITAI_2mo.pdf. No private
 participant records or new simulations were used. Old synthetic
 PLACEHOLDER figures are not part of this deck. README gives exact build
 commands and source files.
 
 
-## 50. The positive derivative comes entirely from delayed
+## 53. The positive derivative comes entirely from delayed
 benefit.
 
-Slide 50 · 0:00. The reference policy assigns both actions with
+Slide 53 · 0:00. The reference policy assigns both actions with
 probability.5. The state0 tilt changes the first action to
 expit(epsilon). At the second decision, state1 retains probability.5;
 state0 may also be tilted, but has terminal reward zero under either

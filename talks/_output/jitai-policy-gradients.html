@@ -32,6 +32,8 @@ section.llm-results:has(>table):has(>.kicker){padding-top:32px}.llm-results .eye
 section.llm-gradients{padding-top:36px}section.llm-gradients h2{font-size:40px;line-height:1.1;margin-bottom:14px}.llm-gradients .plate{flex-shrink:0;padding:8px 12px}.llm-gradients .plate img{max-height:430px;max-width:100%;width:auto;height:auto}.llm-gradients .figure-caption{font-size:20px;line-height:1.25;margin-top:10px;max-width:1136px}.gradient-footline{font-size:18px;line-height:1.25;color:var(--soft);margin-top:8px}.gradient-footline p{margin:0}.llm-gradients .note{font-size:20px;line-height:1.25;padding:10px 16px;margin:8px 0}.llm-gradients .note .label{margin-bottom:6px}
 /* Mean-model augmentation and its continuation-regression substitution. */
 section.compact.augmentation-math h2{font-size:40px;line-height:1.1;margin-bottom:18px}.compact.augmentation-math .mathframe{font-size:27px;padding:16px 7px;margin:8px 0 14px}.augmentation-math .gloss{font-size:23px;line-height:1.3;margin-top:14px}.compact.augmentation-math .figure-caption{font-size:20px;line-height:1.3;margin-top:10px}.augmentation-math .note{font-size:22px;line-height:1.3;padding:14px 20px;margin:8px 0}.augmentation-math .mathkey{font-size:20px;gap:24px}
+/* Matching coaching and review-assistance conversations. */
+section.conversation-slide{padding-top:38px}section.conversation-slide h2{font-size:40px;line-height:1.1;margin-bottom:18px}.conversation-slide .sketch{flex-shrink:0}.conversation-slide .sketch img{max-height:330px;max-width:100%;width:auto;height:auto}.conversation-slide .lede{font-size:27px;line-height:1.3;max-width:1136px}.conversation-slide .figure-caption{font-size:21px;line-height:1.3;margin-top:10px}.conversation-slide .mathframe{font-size:28px;padding:14px 8px;margin:10px 0 14px}.conversation-slide .gloss{font-size:23px;line-height:1.3;margin-top:12px}.conversation-slide .note{font-size:22px;line-height:1.3;padding:14px 20px;margin:8px 0}
 </style></head><body><main class="stage"><div class="slides"><section id="title-slide" class="slide title-slide"><div class="eyebrow">RESEARCH TALK</div><h1>Assessing the downstream impact of personalized JITAIs</h1><p class="subtitle">Future-path incremental excursion effects</p><p class="author">Walter Dempsey</p><p class="affiliation">Department of Biostatistics · University of Michigan</p><aside class="notes"><p>0:30. Introduce the scientific question: how can we assess the downstream impact of an intervention that learns to personalize its delivery? The talk follows one motivating study from the trial design to the causal target and its evaluation.</p></aside><div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>1</span></div></section>
 <section id="personalized-jitais-support-daily-chronic-illness-care." class="slide level2 compact jitai-overview">
 <h2 class="compact jitai-overview">Personalized JITAIs support daily
@@ -1190,7 +1192,7 @@ gives no consistent gain across phases and outcomes.</p>
 13.2%.</p>
 </div>
 <aside class="notes">
-<p>Slide 34 · 0:45. Connect to simulations: extra controls are not
+<p>Slide 34 · 0:35. Connect to simulations: extra controls are not
 automatically valuable. The current application compares full-utility
 augmentation, C, and post-start F. It does not implement the
 all-time/pre-start pooled-ratio efficiency result of the fixed-start
@@ -1219,7 +1221,7 @@ benefit.</p>
 </div>
 </div>
 <aside class="notes">
-<p>Slide 35 · 0:45. Return to the opening question at the paper’s actual
+<p>Slide 35 · 0:35. Return to the opening question at the paper’s actual
 scope. We can assess a local change around a reference policy. The case
 study has positive engagement estimates and positive SBP point estimates
 for some signed directions, including prior-engagement reallocation
@@ -1271,7 +1273,7 @@ learner. These signals motivate further evaluation of personalized
 delivery.</p>
 </div>
 <aside class="notes">
-<p>Slide 36 · 0:50. Close the LS4L section on the potential of pJITAIs
+<p>Slide 36 · 0:40. Close the LS4L section on the potential of pJITAIs
 while preserving the status of the evidence, then transition from
 choosing when to prompt to choosing what an AI coach says. These are the
 earlier exploratory adaptive-arm results, separate from the current
@@ -1298,6 +1300,24 @@ supplement caption explicitly labeling the intervals descriptive. No
 reanalysis or manuscript changes.</p>
 </aside>
 <div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>36</span></div></section>
+
+<section id="extension-to-ai-coaching" class="slide level2 divider">
+<h2 class="divider">Extension to AI coaching</h2>
+<div class="eyebrow">
+<p>Future directions</p>
+</div>
+<div class="lede">
+<p>From repeated prompts to whole conversations.</p>
+</div>
+<aside class="notes">
+<p>Slide 37 · 0:10. Open a future direction with the same navy treatment
+as the opening slide. The scientific question now moves from when to
+deliver a prompt to how a sequence of AI responses affects a later
+outcome. This is a methodological extension and an evaluation goal,
+rather than a claim that the preceding study establishes coaching
+benefit.</p>
+</aside>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>37</span></div></section>
 
 <section id="ai-coaching-makes-the-downstream-question-richer." class="slide level2 paper-showcase compact">
 <h2 class="paper-showcase compact">AI coaching makes the downstream
@@ -1332,13 +1352,13 @@ arXiv:2510.05449</a></p>
 coached?</p>
 </div>
 <aside class="notes">
-<p>Slide 37 · 0:35. We are moving from notification delivery to AI
+<p>Slide 38 · 0:25. We are moving from notification delivery to AI
 coaching: a system chooses the content of a response at each turn. These
-two papers motivate that setting; their results are separate from our
-NeurIPS proof of concept. Here, peering into the black box means
+two papers motivate that setting. Here, peering into the black box means
 assessing observable response behaviors through a specified policy
 change and downstream outcome. It does not mean explaining the model’s
-internal representations. The Nature paper includes Maxwell A. Xu; Bloom
+internal representations or asserting clinical benefit from the
+existence of an AI coach. The Nature paper includes Maxwell A. Xu; Bloom
 includes Emma Brunskill. Source screenshots and exact citations are
 documented in figures/research/llm/provenance.json. The Nature
 screenshot is from coauthor Maxwell Xu’s publication listing; the Bloom
@@ -1348,13 +1368,50 @@ DOI 10.1038/s41586-026-11161-8. Bloom citation: Jörke et al., Bloom:
 Designing for LLM-Augmented Behavior Change Interactions,
 arXiv:2510.05449v2, CHI 2026, DOI 10.1145/3772318.3790506.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>37</span></div></section>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>38</span></div></section>
+
+<section id="a-coaching-conversation-leads-to-a-later-outcome." class="slide level2 compact conversation-slide">
+<h2 class="compact conversation-slide">A coaching conversation leads to
+a later outcome.</h2>
+<div class="sketch">
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMTAwIiBoZWlnaHQ9IjMyMCIgdmlld0JveD0iMCAwIDExMDAgMzIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+Cjx0aXRsZSBpZD0idGl0bGUiPklsbHVzdHJhdGl2ZSBjb2FjaGluZyBjb252ZXJzYXRpb24gd2l0aCBzdG9jaGFzdGljIEFJIHJlc3BvbnNlczwvdGl0bGU+CjxkZXNjIGlkPSJkZXNjIj5BIHBlcnNvbiBwcm9tcHQsIGEgc3RvY2hhc3RpYyBBSS1jb2FjaCByZXNwb25zZSwgYSBmb2xsb3ctdXAgcHJvbXB0LCBhbm90aGVyIHN0b2NoYXN0aWMgcmVzcG9uc2UsIGFuZCBhIGxhdGVyIGFjdGl2aXR5IG9yIHNlbGYtbWFuYWdlbWVudCBvdXRjb21lLiBFYWNoIGhpc3RvcnkgY29udGFpbnMgdGhlIHByb21wdCBhbmQgZWFybGllciB0dXJucy4gUmVzcG9uc2UgcHJvYmFiaWxpdGllcyBhcmUgdW5rbm93biBhbmQgbmVlZCBub3QgYmUgZXZhbHVhdGVkLiBObyBvYnNlcnZlZCB0cmFuc2NyaXB0IG9yIG91dGNvbWUgaXMgc2hvd24uPC9kZXNjPgo8ZGVmcz48bWFya2VyIGlkPSJhcnJvdyIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNSIgbWFya2VySGVpZ2h0PSI1IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wIDBMMTAgNUwwIDEweiIgZmlsbD0iIzAwMjc0QyIvPjwvbWFya2VyPjwvZGVmcz4KPGcgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIj4KPHJlY3QgeD0iMTIiIHk9IjEzIiB3aWR0aD0iMjYiIGhlaWdodD0iNCIgZmlsbD0iI0ZGQ0IwNSIvPgo8dGV4dCB4PSI0OSIgeT0iMjMiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiMwMDI3NEMiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+SUxMVVNUUkFUSVZFIENPQUNISU5HIENPTlZFUlNBVElPTjwvdGV4dD4KPHJlY3QgeD0iMTIiIHk9IjU4IiB3aWR0aD0iMTY0IiBoZWlnaHQ9IjE2MCIgcng9IjciIGZpbGw9IiNGMUY1RjgiIHN0cm9rZT0iI0RDRTNFOSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iOTQiIHk9Ijg4IiBmb250LXNpemU9IjE4IiBmaWxsPSIjMDAyNzRDIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5QZXJzb24gcHJvbXB0PC90ZXh0Pgo8dGV4dCB4PSI5NCIgeT0iMTM0IiBmb250LXNpemU9IjIwIiBmaWxsPSIjMTczMzREIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5JIHdhbnQgdG8gYmU8L3RleHQ+Cjx0ZXh0IHg9Ijk0IiB5PSIxNTgiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMxNzMzNEQiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPm1vcmUgYWN0aXZlLjwvdGV4dD4KPHJlY3QgeD0iMjA0IiB5PSI1OCIgd2lkdGg9IjE4NiIgaGVpZ2h0PSIxNjAiIHJ4PSI3IiBmaWxsPSIjRkZGN0Q2IiBzdHJva2U9IiNEQ0UzRTkiIHN0cm9rZS13aWR0aD0iMS41Ii8+CjxwYXRoIGQ9Ik0yMTEgNThIMzgzIiBzdHJva2U9IiNGRkNCMDUiIHN0cm9rZS13aWR0aD0iNSIvPgo8dGV4dCB4PSIyOTciIHk9Ijg4IiBmb250LXNpemU9IjE4IiBmaWxsPSIjMDAyNzRDIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5BSSBjb2FjaCByZXNwb25zZTwvdGV4dD4KPHRleHQgeD0iMjk3IiB5PSIxMzQiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMxNzMzNEQiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPldoZW4gY291bGQgYTwvdGV4dD4KPHRleHQgeD0iMjk3IiB5PSIxNTgiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMxNzMzNEQiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPnNob3J0IHdhbGsgZml0PzwvdGV4dD4KPHRleHQgeD0iMjk3IiB5PSIyMDMiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiMwMDI3NEMiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlNUT0NIQVNUSUM8L3RleHQ+CjxyZWN0IHg9IjQxOCIgeT0iNTgiIHdpZHRoPSIxNjQiIGhlaWdodD0iMTYwIiByeD0iNyIgZmlsbD0iI0YxRjVGOCIgc3Ryb2tlPSIjRENFM0U5IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8dGV4dCB4PSI1MDAiIHk9Ijg4IiBmb250LXNpemU9IjE4IiBmaWxsPSIjMDAyNzRDIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5QZXJzb24gcHJvbXB0PC90ZXh0Pgo8dGV4dCB4PSI1MDAiIHk9IjEzNCIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzE3MzM0RCIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+THVuY2h0aW1lPC90ZXh0Pgo8dGV4dCB4PSI1MDAiIHk9IjE1OCIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzE3MzM0RCIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+bWlnaHQgd29yay48L3RleHQ+CjxyZWN0IHg9IjYxMCIgeT0iNTgiIHdpZHRoPSIxODYiIGhlaWdodD0iMTYwIiByeD0iNyIgZmlsbD0iI0ZGRjdENiIgc3Ryb2tlPSIjRENFM0U5IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8cGF0aCBkPSJNNjE3IDU4SDc4OSIgc3Ryb2tlPSIjRkZDQjA1IiBzdHJva2Utd2lkdGg9IjUiLz4KPHRleHQgeD0iNzAzIiB5PSI4OCIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzAwMjc0QyIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QUkgY29hY2ggcmVzcG9uc2U8L3RleHQ+Cjx0ZXh0IHg9IjcwMyIgeT0iMTI0IiBmb250LXNpemU9IjIwIiBmaWxsPSIjMTczMzREIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5DaG9vc2UgYSB0aW1lOzwvdGV4dD4KPHRleHQgeD0iNzAzIiB5PSIxNDgiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMxNzMzNEQiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmNoZWNrIGluPC90ZXh0Pgo8dGV4dCB4PSI3MDMiIHk9IjE3MiIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzE3MzM0RCIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+dG9tb3Jyb3cuPC90ZXh0Pgo8dGV4dCB4PSI3MDMiIHk9IjIwMyIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzAwMjc0QyIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U1RPQ0hBU1RJQzwvdGV4dD4KPHBhdGggZD0iTTE4MiAxMzlIMTk3IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDI3NEMiIHN0cm9rZS13aWR0aD0iMi41IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgo8cGF0aCBkPSJNMzk2IDEzOUg0MTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMjc0QyIgc3Ryb2tlLXdpZHRoPSIyLjUiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CjxwYXRoIGQ9Ik01ODggMTM5SDYwMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAyNzRDIiBzdHJva2Utd2lkdGg9IjIuNSIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KPHBhdGggZD0iTTgwMiAxMzlIODE3IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDI3NEMiIHN0cm9rZS13aWR0aD0iMi41IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgo8cmVjdCB4PSI4MjQiIHk9IjU4IiB3aWR0aD0iMjY0IiBoZWlnaHQ9IjE2MCIgcng9IjciIGZpbGw9IiMwMDI3NEMiLz4KPHRleHQgeD0iOTU2IiB5PSI4OCIgZm9udC1zaXplPSIxOCIgZmlsbD0iI0ZGQ0IwNSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TGF0ZXIgb3V0Y29tZTwvdGV4dD4KPHRleHQgeD0iOTU2IiB5PSIxMzAiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IndoaXRlIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5BY3Rpdml0eSBvcjwvdGV4dD4KPHRleHQgeD0iOTU2IiB5PSIxNTUiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IndoaXRlIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5zZWxmLW1hbmFnZW1lbnQ8L3RleHQ+Cjx0ZXh0IHg9Ijk1NiIgeT0iMjA0IiBmb250LXNpemU9IjE2IiBmaWxsPSIjRDdFMkVDIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5BdCBwcm9ncmFtIGVuZDwvdGV4dD4KPHRleHQgeD0iNTUwIiB5PSIyNjAiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMwMDI3NEMiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkVhY2ggbmV3IHByb21wdCBqb2lucyBhbGwgZWFybGllciB0dXJucyBpbiB0aGUgbmV4dCBjb252ZXJzYXRpb24gaGlzdG9yeS48L3RleHQ+CjxsaW5lIHgxPSIxMiIgeTE9IjI3OCIgeDI9IjEwODgiIHkyPSIyNzgiIHN0cm9rZT0iI0RDRTNFOSIvPgo8dGV4dCB4PSI1NTAiIHk9IjMwNSIgZm9udC1zaXplPSIxNyIgZmlsbD0iIzU4NkI3QSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SWxsdXN0cmF0aXZlIGRpYWxvZ3VlLCBub3QgYSByZWFsIHRyYW5zY3JpcHQuIFRoZSBvdXRjb21lIGlzIGEgbWVhc3VyZW1lbnQgdGFyZ2V0LjwvdGV4dD4KPC9nPjwvc3ZnPgo=" data-fig-alt="Illustrative coaching sequence: a person asks to be more active, an AI coach asks when a short walk could fit, the person suggests lunchtime, and the coach suggests choosing a time and checking in. Later activity or self-management is the outcome. Both AI-response boxes are marked stochastic."></p>
+</div>
+<div class="note probability-note">
+<p>Each AI response is sampled from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>⋅</mi><mo>∣</mo><msub><mi>H</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_t(\cdot\mid H_t)</annotation></semantics></math>;
+its whole-response probabilities are <strong>unknown to the
+analyst</strong>.</p>
+</div>
+<div class="figure-caption">
+<p>Later outcome
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>:
+activity or self-management after coaching. Dialogue and endpoint are
+illustrative.</p>
+</div>
+<aside class="notes">
+<p>Slide 39 · 0:40. Walk through prompt, AI response, follow-up prompt,
+AI response, then a later outcome. The prompts can depend on earlier
+replies, so the relevant history contains the entire preceding exchange
+and any generator state needed to define the response law. In this
+setting the replies are stochastic draws, while their full-response
+probabilities are unavailable to the analyst. A conditional response law
+still exists; unknown probability does not mean that the sampling
+mechanism is undefined. The intervention action is the full AI response,
+not the human prompt or a single word. End-of-program activity or
+self-management is a hypothetical coaching endpoint, not an observed
+result. The short dialogue is an invented teaching example, with no
+participant transcript or medical recommendation represented as study
+data. Source: original matching conversation schematic,
+figures/research/llm/conversation-diagrams.json; general-action
+framework in the supplied working note.</p>
+</aside>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>39</span></div></section>
 
 <section id="tilt-whole-responses-toward-a-named-behavior." class="slide level2 compact center-math">
 <h2 class="compact center-math">Tilt whole responses toward a named
 behavior.</h2>
 <div class="eyebrow">
-<p>NeurIPS proof of concept · AI-assisted paper review</p>
+<p>Changing the response distribution</p>
 </div>
 <div class="lede">
 <p>The action is now a full response
@@ -1387,22 +1444,23 @@ the slope of a later outcome.</p>
 </div>
 </div>
 <aside class="notes">
-<p>Slide 38 · 0:40. This is the same exponential tilt idea, generalized
-from a binary notification to the distribution of whole responses. The
-normalizer is the conditional expectation of the exponential factor
-under p. Hold the feature map phi and direction v fixed for the
-identification result. The downstream derivative is theta_v=d E_q(Y)/d
-epsilon at zero. A tilt toward one coordinate can change correlated
-response attributes; it does not isolate a text edit. The NeurIPS
-analysis uses eight frozen synthetic embedding-anchor contrasts,
-including these three. Their names describe intended constructs, not
-validated human annotations. The feature dictionary was frozen after
-earlier exploratory work, so later intervals do not account for that
-earlier selection. Source: supplied bundle, full pipeline report
-Sections 3–4 and Appendix A; general_action_replay_efficiency.tex,
-sampling experiment and target. No new model fit or experiment.</p>
+<p>Slide 40 · 0:35. Apply the same exponential tilt idea to the
+stochastic full responses in the coaching diagram. The normalizer is the
+conditional expectation of the exponential factor under p. Hold the
+feature map phi and direction v fixed for the identification result. The
+downstream derivative is theta_v=d E_q(Y)/d epsilon at zero. The three
+named behaviors are illustrative feature directions. A tilt toward one
+feature can change correlated response attributes; it does not isolate a
+text edit, and the equation does not establish that rewriting a prompt
+implements this response policy. The user’s later prompts and other
+environment transitions continue according to the same mechanisms,
+allowing changed replies to affect later conversation histories. The
+target can be defined without evaluating p numerically; estimation will
+use a fresh sample from that law. Source: the general-action
+response-policy working note. Study-specific measurements and results
+are introduced after replay.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>38</span></div></section>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>40</span></div></section>
 
 <section id="a-replay-supplies-the-reference-at-the-same-history." class="slide level2 compact center-math">
 <h2 class="compact center-math">A replay supplies the reference at the
@@ -1435,29 +1493,78 @@ probabilities need not be evaluated.</p>
 response law at each actual history.</p>
 </div>
 <aside class="notes">
-<p>Slide 39 · 1:00. In the binary MRT the reference was a known
-probability p. For a text response, the score is its feature value minus
-the conditional mean feature under the response law. One same-law replay
-gives an unbiased draw of that mean. Given the complete actual
-trajectory, the replay must remain an independent draw from the original
-conditional law at the recorded history; matching the visible prompt
-alone need not guarantee that. Relevant generator state, model and
-settings must agree. Only the actual trajectory needs a terminal
-outcome. We neither assign the actual outcome to a replay trajectory nor
-simulate a future user. The displayed formula is an identification
-identity; working continuation controls can be added for precision. The
-NeurIPS fitted analysis uses a fixed 31-parameter outcome regression, no
-cross-fitting, and whole-area-chair refit bootstrap. It differs from the
-paper’s participant-cross-fitted application procedure. Causal
-interpretation also needs consistency, sequential randomization given
-full history, suitable stopping and observation/selection conditions,
-and appropriate independence across area-chair clusters. The exports do
-not verify these assumptions. Source: supplied full pipeline report
-Appendix A, Theorem 1; general_action_replay_efficiency.tex, sampling
-experiment and target. The real data have one replay per actual history;
-K=2 or more comparisons in the bundle are synthetic.</p>
+<p>Slide 41 · 0:45. For a text response, the score is its feature value
+minus the conditional mean feature under the response law. One same-law
+replay gives an unbiased draw of that mean, without a numerical
+likelihood. Given the complete actual trajectory, the replay must remain
+an independent draw from the original conditional law at the recorded
+history; matching the visible prompt alone need not guarantee that.
+Relevant generator state, model and settings must agree. Only the actual
+trajectory needs a terminal outcome. We neither assign the actual
+outcome to a replay trajectory nor simulate a future user. The displayed
+formula is an identification identity; valid working continuation
+controls can be added for precision under their stated fitting
+conditions. Causal interpretation also needs consistency, sequential
+randomization given full history, suitable stopping and
+observation/selection conditions, and appropriate independent sampling
+units. The full-history and same-law assumptions require support from
+the data-generating process. Source: general-action response-policy and
+replay working note, sampling experiment and target. This is the generic
+response-policy idea, before the empirical example.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>39</span></div></section>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>41</span></div></section>
+
+<section id="the-neurips-experiment-studies-ai-assisted-reviewing." class="slide level2 compact conversation-slide review-experiment">
+<h2 class="compact conversation-slide review-experiment">The NeurIPS
+experiment studies AI-assisted reviewing.</h2>
+<div class="experiment-strip">
+<p>Randomized reviewer–paper assignment: <strong>unassisted</strong>,
+<strong>open-ended</strong>, or <strong>structured</strong> LLM
+assistance.</p>
+</div>
+<div class="sketch">
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMTAwIiBoZWlnaHQ9IjMyMCIgdmlld0JveD0iMCAwIDExMDAgMzIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+Cjx0aXRsZSBpZD0idGl0bGUiPklsbHVzdHJhdGl2ZSBMTE0gcmV2aWV3IGFzc2lzdGFuY2Ugd2l0aCBzdG9jaGFzdGljIEFJIHJlc3BvbnNlczwvdGl0bGU+CjxkZXNjIGlkPSJkZXNjIj5BIHJldmlld2VyIHByb21wdCwgYSBzdG9jaGFzdGljIEFJLXJldmlldy1hc3Npc3RhbnQgcmVzcG9uc2UsIGEgZm9sbG93LXVwIHByb21wdCwgYW5vdGhlciBzdG9jaGFzdGljIHJlc3BvbnNlLCBhbmQgdHdvIHJlY29yZGVkIG91dGNvbWVzIGFmdGVyIHJldmlldyBzdWJtaXNzaW9uOiBhcmVhLWNoYWlyIHJldmlldyBxdWFsaXR5IGFuZCByZWNvcmRlZCByZXZpZXdlciB1c2VmdWxuZXNzLiBUaGUgYXNzaXN0YW50IHN1cHBvcnRzIHRoZSByZXZpZXdlciByYXRoZXIgdGhhbiBhdXRob3JpbmcgdGhlIHJldmlldy4gUmVzcG9uc2UgcHJvYmFiaWxpdGllcyBhcmUgdW5rbm93biBhbmQgbmVlZCBub3QgYmUgZXZhbHVhdGVkLiBObyBvYnNlcnZlZCB0cmFuc2NyaXB0IG9yIG51bWVyaWNhbCByZXN1bHQgaXMgc2hvd24uPC9kZXNjPgo8ZGVmcz48bWFya2VyIGlkPSJhcnJvdyIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNSIgbWFya2VySGVpZ2h0PSI1IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wIDBMMTAgNUwwIDEweiIgZmlsbD0iIzAwMjc0QyIvPjwvbWFya2VyPjwvZGVmcz4KPGcgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIj4KPHJlY3QgeD0iMTIiIHk9IjEzIiB3aWR0aD0iMjYiIGhlaWdodD0iNCIgZmlsbD0iI0ZGQ0IwNSIvPgo8dGV4dCB4PSI0OSIgeT0iMjMiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiMwMDI3NEMiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+SUxMVVNUUkFUSVZFIExMTSBSRVZJRVctQVNTSVNUQU5DRSBDT05WRVJTQVRJT048L3RleHQ+CjxyZWN0IHg9IjEyIiB5PSI1OCIgd2lkdGg9IjE2NCIgaGVpZ2h0PSIxNjAiIHJ4PSI3IiBmaWxsPSIjRjFGNUY4IiBzdHJva2U9IiNEQ0UzRTkiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjx0ZXh0IHg9Ijk0IiB5PSI4OCIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzAwMjc0QyIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UmV2aWV3ZXIgcHJvbXB0PC90ZXh0Pgo8dGV4dCB4PSI5NCIgeT0iMTM0IiBmb250LXNpemU9IjIwIiBmaWxsPSIjMTczMzREIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5XaGF0IHN1cHBvcnRzPC90ZXh0Pgo8dGV4dCB4PSI5NCIgeT0iMTU4IiBmb250LXNpemU9IjIwIiBmaWxsPSIjMTczMzREIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj50aGlzIGNsYWltPzwvdGV4dD4KPHJlY3QgeD0iMjA0IiB5PSI1OCIgd2lkdGg9IjE4NiIgaGVpZ2h0PSIxNjAiIHJ4PSI3IiBmaWxsPSIjRkZGN0Q2IiBzdHJva2U9IiNEQ0UzRTkiIHN0cm9rZS13aWR0aD0iMS41Ii8+CjxwYXRoIGQ9Ik0yMTEgNThIMzgzIiBzdHJva2U9IiNGRkNCMDUiIHN0cm9rZS13aWR0aD0iNSIvPgo8dGV4dCB4PSIyOTciIHk9Ijg4IiBmb250LXNpemU9IjE4IiBmaWxsPSIjMDAyNzRDIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5BSSByZXZpZXcgYXNzaXN0YW50PC90ZXh0Pgo8dGV4dCB4PSIyOTciIHk9IjEzNCIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzE3MzM0RCIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RXhhbWluZSB0aGU8L3RleHQ+Cjx0ZXh0IHg9IjI5NyIgeT0iMTU4IiBmb250LXNpemU9IjIwIiBmaWxsPSIjMTczMzREIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5hYmxhdGlvbiByZXN1bHRzLjwvdGV4dD4KPHRleHQgeD0iMjk3IiB5PSIyMDMiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiMwMDI3NEMiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlNUT0NIQVNUSUM8L3RleHQ+CjxyZWN0IHg9IjQxOCIgeT0iNTgiIHdpZHRoPSIxNjQiIGhlaWdodD0iMTYwIiByeD0iNyIgZmlsbD0iI0YxRjVGOCIgc3Ryb2tlPSIjRENFM0U5IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8dGV4dCB4PSI1MDAiIHk9Ijg4IiBmb250LXNpemU9IjE4IiBmaWxsPSIjMDAyNzRDIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5SZXZpZXdlciBwcm9tcHQ8L3RleHQ+Cjx0ZXh0IHg9IjUwMCIgeT0iMTM0IiBmb250LXNpemU9IjIwIiBmaWxsPSIjMTczMzREIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5XaGF0IGVsc2U8L3RleHQ+Cjx0ZXh0IHg9IjUwMCIgeT0iMTU4IiBmb250LXNpemU9IjIwIiBmaWxsPSIjMTczMzREIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5zaG91bGQgSSBjaGVjaz88L3RleHQ+CjxyZWN0IHg9IjYxMCIgeT0iNTgiIHdpZHRoPSIxODYiIGhlaWdodD0iMTYwIiByeD0iNyIgZmlsbD0iI0ZGRjdENiIgc3Ryb2tlPSIjRENFM0U5IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8cGF0aCBkPSJNNjE3IDU4SDc4OSIgc3Ryb2tlPSIjRkZDQjA1IiBzdHJva2Utd2lkdGg9IjUiLz4KPHRleHQgeD0iNzAzIiB5PSI4OCIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzAwMjc0QyIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QUkgcmV2aWV3IGFzc2lzdGFudDwvdGV4dD4KPHRleHQgeD0iNzAzIiB5PSIxMjQiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMxNzMzNEQiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkNvbXBhcmU8L3RleHQ+Cjx0ZXh0IHg9IjcwMyIgeT0iMTQ4IiBmb250LXNpemU9IjIwIiBmaWxsPSIjMTczMzREIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5hc3N1bXB0aW9uczwvdGV4dD4KPHRleHQgeD0iNzAzIiB5PSIxNzIiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiMxNzMzNEQiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmFuZCBldmlkZW5jZS48L3RleHQ+Cjx0ZXh0IHg9IjcwMyIgeT0iMjAzIiBmb250LXNpemU9IjE0IiBmaWxsPSIjMDAyNzRDIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5TVE9DSEFTVElDPC90ZXh0Pgo8cGF0aCBkPSJNMTgyIDEzOUgxOTciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMjc0QyIgc3Ryb2tlLXdpZHRoPSIyLjUiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CjxwYXRoIGQ9Ik0zOTYgMTM5SDQxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAyNzRDIiBzdHJva2Utd2lkdGg9IjIuNSIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KPHBhdGggZD0iTTU4OCAxMzlINjAzIiBmaWxsPSJub25lIiBzdHJva2U9IiMwMDI3NEMiIHN0cm9rZS13aWR0aD0iMi41IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgo8cGF0aCBkPSJNODAyIDEzOUg4MTciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMjc0QyIgc3Ryb2tlLXdpZHRoPSIyLjUiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CjxyZWN0IHg9IjgyNCIgeT0iNTgiIHdpZHRoPSIyNjQiIGhlaWdodD0iMTYwIiByeD0iNyIgZmlsbD0iIzAwMjc0QyIvPgo8dGV4dCB4PSI5NTYiIHk9Ijg4IiBmb250LXNpemU9IjE4IiBmaWxsPSIjRkZDQjA1IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5MYXRlciBvdXRjb21lczwvdGV4dD4KPHRleHQgeD0iOTU2IiB5PSIxMjMiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IndoaXRlIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5BQyByZXZpZXcgcXVhbGl0eTwvdGV4dD4KPHRleHQgeD0iOTU2IiB5PSIxNDgiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IndoaXRlIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5SZWNvcmRlZCByZXZpZXdlcjwvdGV4dD4KPHRleHQgeD0iOTU2IiB5PSIxNzMiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IndoaXRlIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj51c2VmdWxuZXNzPC90ZXh0Pgo8dGV4dCB4PSI5NTYiIHk9IjIwNCIgZm9udC1zaXplPSIxNiIgZmlsbD0iI0Q3RTJFQyIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QWZ0ZXIgcmV2aWV3IHN1Ym1pc3Npb248L3RleHQ+Cjx0ZXh0IHg9IjU1MCIgeT0iMjYwIiBmb250LXNpemU9IjIwIiBmaWxsPSIjMDAyNzRDIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5FYWNoIG5ldyBwcm9tcHQgam9pbnMgYWxsIGVhcmxpZXIgdHVybnMgaW4gdGhlIG5leHQgY29udmVyc2F0aW9uIGhpc3RvcnkuPC90ZXh0Pgo8bGluZSB4MT0iMTIiIHkxPSIyNzgiIHgyPSIxMDg4IiB5Mj0iMjc4IiBzdHJva2U9IiNEQ0UzRTkiLz4KPHRleHQgeD0iNTUwIiB5PSIzMDUiIGZvbnQtc2l6ZT0iMTciIGZpbGw9IiM1ODZCN0EiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPklsbHVzdHJhdGl2ZSBkaWFsb2d1ZSwgbm90IGEgcmVhbCB0cmFuc2NyaXB0LiBUaGUgcmV2aWV3ZXIgcmVtYWlucyByZXNwb25zaWJsZSBmb3IgdGhlIHJldmlldy48L3RleHQ+CjwvZz48L3N2Zz4K" data-fig-alt="The matching review-assistance conversation schematic: reviewer prompt, stochastic AI review-assistant response, reviewer follow-up, another AI response, then a submitted human review. Later outcomes are area-chair review quality and recorded reviewer usefulness. Dialogue is illustrative, and the reviewer retains responsibility for the review."></p>
+</div>
+<div class="figure-caption">
+<p>Exploratory analysis subset: <strong>422 conversations</strong> in
+<strong>345 area-chair groups</strong>, with one replay per history.</p>
+</div>
+<div class="kicker">
+<p>Official design: <a href="https://neurips.cc/Conferences/2026/ai-reviewing-experiment">NeurIPS
+2026 AI-Assisted Reviewing Experiment</a>. Dialogue is illustrative;
+analysis details come from the supplied bundle.</p>
+</div>
+<aside class="notes">
+<p>Slide 42 · 0:40. Reuse the coaching diagram’s structure, now for
+review assistance. The official protocol randomizes eligible
+reviewer–paper assignments among three assistance conditions. Authors
+opt in and reviewers volunteer. Assisted conditions use an OpenReview
+chat interface. Area chairs assess reviews while blind to condition;
+reviewers provide experience feedback. Allocation has balance
+objectives, not guaranteed exact balance. The reviewer remains
+responsible for the submitted review. Source for these design facts:
+NeurIPS 2026 AI-Assisted Reviewing Experiment,
+https://neurips.cc/Conferences/2026/ai-reviewing-experiment, accessed
+October 27, 2026. Separately, the supplied exploratory analysis uses
+assisted-condition conversations with 422 matched outcomes, 400 papers
+and 345 area-chair groups. Its endpoints are area-chair final-review
+quality and recorded reviewer usefulness; the latter’s verbal
+questionnaire anchors are absent from the export. The matched sample is
+not the entire three-arm trial. The eight frozen embedding-anchor
+features, working Q31 regression, absence of cross-fitting,
+whole-area-chair refit bootstrap, and one same-history replay per
+recorded history come from that supplied analysis, not the public
+protocol. The official page does not verify the independent same-law
+replay contract. Keep study-condition assignment distinct from
+stochastic sampling of individual replies and from a hypothetical
+feature tilt. The following gradients are local exploratory
+response-policy derivatives, not arm-efficacy estimates or evidence of
+coaching benefit. Source for analysis details: supplied bundle, full
+pipeline report and
+replay_efficiency_extension/real_K1_specification_and_summary.json. No
+new data analyses were performed.</p>
+</aside>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>42</span></div></section>
 
 <section id="review-quality-estimates-vary-across-response-directions." class="slide level2 llm-gradients">
 <h2 class="llm-gradients">Review-quality estimates vary across response
@@ -1475,7 +1582,7 @@ family</p>
 higher on the named feature.</p>
 </div>
 <aside class="notes">
-<p>Slide 40 · 0:40. Show the full range of eight fixed response
+<p>Slide 43 · 0:30. Show the full range of eight fixed response
 directions, on the same horizontal scale as the next slide. These are
 the Q method’s KL-normalized local gradients, not estimated finite
 changes in review quality. Point estimates are actionability -0.068,
@@ -1498,7 +1605,7 @@ figures/research/llm/neurips-sources/real_K1_anchor_comparison.csv, Q
 and K=1 rows; gradient-figures.json records exact values and source
 hashes. The plot reads saved aggregates only.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>40</span></div></section>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>43</span></div></section>
 
 <section id="usefulness-estimates-show-a-different-directional-pattern." class="slide level2 llm-gradients">
 <h2 class="llm-gradients">Usefulness estimates show a different
@@ -1516,7 +1623,7 @@ scale</p>
 remains exploratory.</p>
 </div>
 <aside class="notes">
-<p>Slide 41 · 0:40. Compare recorded reviewer usefulness with area-chair
+<p>Slide 44 · 0:30. Compare recorded reviewer usefulness with area-chair
 review quality, keeping the same direction order, axes, estimator,
 cohort and simultaneous-interval construction. Point estimates are
 actionability +0.029, evidence grounding -0.020, uncertainty language
@@ -1535,7 +1642,7 @@ refits of Q and the normalization metric. No new statistical analyses or
 experiments were run. Source: the same aggregate CSV and
 gradient-figures.json as the preceding slide.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>41</span></div></section>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>44</span></div></section>
 
 <section id="the-neurips-experiment-gives-an-exploratory-look-inside." class="slide level2 compact llm-results">
 <h2 class="compact llm-results">The NeurIPS experiment gives an
@@ -1584,7 +1691,7 @@ evaluation in AI coaching.</p>
 consequences. · Questions</p>
 </div>
 <aside class="notes">
-<p>Slide 42 · 0:25. This proof of concept is AI-assisted paper review,
+<p>Slide 45 · 0:15. This proof of concept is AI-assisted paper review,
 not a health-coaching trial. The matched cohort has 422 conversations
 for 400 papers in 345 area-chair groups. There are 2,857 actual/replay
 pairs, of which 2,828 pass the fixed paper-review request gate. Of 534
@@ -1613,7 +1720,7 @@ replay_efficiency_extension/real_K1_anchor_comparison.csv and
 real_K1_specification_and_summary.json; copied aggregate sources and
 hashes in figures/research/llm/. No new analyses were run.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>42</span></div></section>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>45</span></div></section>
 
 <section id="the-gaussian-posterior-adds-prior-and-data-precision." class="slide level2 backup">
 <h2 class="backup">The Gaussian posterior adds prior and data
@@ -1636,7 +1743,7 @@ is known.</p>
 </div>
 </div>
 <aside class="notes">
-<p>Slide 43 · 0:00. The teaching model uses an ordinary multivariate
+<p>Slide 46 · 0:00. The teaching model uses an ordinary multivariate
 normal prior on eta. With independent conditional Gaussian innovations
 of known variance and predictable context/action rows, multiplying the
 sequential reward likelihood by that prior gives this normal posterior.
@@ -1666,7 +1773,7 @@ expectation under independent training.</p>
 </div>
 </div>
 <aside class="notes">
-<p>Slide 44 · 0:00. m is a working regression of complete U on H,A. Use
+<p>Slide 47 · 0:00. m is a working regression of complete U on H,A. Use
 held-out fits throughout. If the utility prefix is predictable and fits
 are matched, full and tail augmentation agree. The application keeps the
 complete response because its future-average denominator involves future
@@ -1688,7 +1795,7 @@ b_{t,k}^*=\Delta_k(U_tG_t^g)=\widetilde g_{t,k}\overline m_{t,k}+L_{t,k}+C_{t,k}
 </div>
 </div>
 <aside class="notes">
-<p>Slide 45 · 0:00. Delta is the conditional action1 minus action0
+<p>Slide 48 · 0:00. Delta is the conditional action1 minus action0
 contrast. L is tilde g(1-2p)Delta U. At structural assignments contrasts
 are zero. Before t, F can remain. At true continuation functions tail
 leaves C+F. More fitted controls need not reduce variance. Source:
@@ -1714,7 +1821,7 @@ simultaneous lower bound on linearized improvement.</p>
 policy replacement.</p>
 </div>
 <aside class="notes">
-<p>Slide 46 · 0:00. The manuscript uses a KL-calibrated trust region and
+<p>Slide 49 · 0:00. The manuscript uses a KL-calibrated trust region and
 the joint gradient covariance. Operational probability restrictions
 belong inside the feasible class, rather than clipping after
 optimization. The guarantee concerns true linearized improvement under
@@ -1734,7 +1841,7 @@ difference claim.</h2>
 formal stratum-contrast test is reported.</p>
 </div>
 <aside class="notes">
-<p>Slide 47 · 0:00. The prior-open stratum is smaller and has wider
+<p>Slide 50 · 0:00. The prior-open stratum is smaller and has wider
 intervals. This is a descriptive moderation display, not evidence of a
 group difference. Source: current main.tex application; pooled
 figure2_cells aggregates.</p>
@@ -1779,7 +1886,7 @@ terminal SBP utilities</td>
 </tbody>
 </table>
 <aside class="notes">
-<p>Slide 48 · 0:00. Source differences are provenance, not instructions
+<p>Slide 51 · 0:00. Source differences are provenance, not instructions
 to execute. The talk avoids assigning an endpoint hierarchy across these
 versions. The pooled learner’s cross-participant dependence needs
 additional evaluation theory. Exact deployed prior scales and symmetric
@@ -1809,11 +1916,13 @@ finite-state example.</li>
 aggregate tables. Figure provenance is saved beside the figures.</li>
 <li>AI coaching: <a href="https://doi.org/10.1038/s41586-026-11161-8">Heydari et al.,
 <em>Nature</em> (2026)</a>; <a href="https://arxiv.org/abs/2510.05449">Jörke et al.,
-<em>Bloom</em></a>. NeurIPS extension: supplied October 27 talk bundle;
-selected aggregate sources in <code>figures/research/llm/</code>.</li>
+<em>Bloom</em></a>.</li>
+<li>Review-assistance example: <a href="https://neurips.cc/Conferences/2026/ai-reviewing-experiment">NeurIPS
+2026 official design</a>; supplied exploratory talk bundle and aggregate
+sources in <code>figures/research/llm/</code>.</li>
 </ul>
 <aside class="notes">
-<p>Slide 49 · 0:00. Visual reference: supplied opening(1).pdf.
+<p>Slide 52 · 0:00. Visual reference: supplied opening(1).pdf.
 Study-design reference: supplied trial_design_pJITAI_2mo.pdf. No private
 participant records or new simulations were used. Old synthetic
 PLACEHOLDER figures are not part of this deck. README gives exact build
@@ -1846,7 +1955,7 @@ and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mn>1</mn></msub><mo>=</mo><msub><mi>Y</mi><mn>3</mn></msub><mo>=</mo><msub><mi>S</mi><mn>2</mn></msub><msub><mi>A</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">U_1=Y_3=S_2A_2</annotation></semantics></math>.</p>
 </div>
 <aside class="notes">
-<p>Slide 50 · 0:00. The reference policy assigns both actions with
+<p>Slide 53 · 0:00. The reference policy assigns both actions with
 probability.5. The state0 tilt changes the first action to
 expit(epsilon). At the second decision, state1 retains probability.5;
 state0 may also be tilted, but has terminal reward zero under either

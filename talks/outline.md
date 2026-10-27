@@ -1,8 +1,8 @@
 # Talk outline — 40 minutes
 
-**42 main slides + 8 backup slides.** Timings total 40:00, excluding Q&A. The methods now progress from the complete-utility mean-model augmentation (21), through Bellman fitting (22), to its explicit substitution into the tail-utility augmented score (23), before C/F intuition and cross-fitting. The chronic-illness opening and six-slide LLM ending are retained.
+**45 main slides + 8 backup slides.** Timings total 40:00, excluding Q&A. The AI-coaching extension now starts with a navy divider and a generic conversation-to-outcome example. Stochastic replies with unknown full-response probabilities motivate the tilt and replay. The NeurIPS experiment is introduced only after replay, reusing the diagram for review assistance.
 
-The narrative is chronic-illness support → JITAIs → MRTs → LS4L → Bayesian Thompson sampling → downstream question → methods → simulations → case study → LLM extension.
+The methods sequence remains complete-utility mean-model augmentation (21), Bellman (22), explicit plug-in (23), C/F intuition (24), and cross-fitting (25). The nine-slide AI-coaching ending is paced at 4:30.
 
 ## Timing map
 
@@ -14,10 +14,10 @@ The narrative is chronic-illness support → JITAIs → MRTs → LS4L → Bayesi
 | The scientific question | 14–15 | 2:05 |
 | Methods | 16–25 | 10:35 |
 | Simulations | 26–29 | 3:50 |
-| Case study | 30–34 | 5:10 |
-| Takeaways | 35–36 | 1:35 |
-| LLMs and AI coaching | 37–42 | 4:00 |
-| **Total** | **1–42** | **40:00** |
+| Case study | 30–34 | 5:00 |
+| Takeaways | 35–36 | 1:15 |
+| LLMs and AI coaching | 37–45 | 4:30 |
+| **Total** | **1–45** | **40:00** |
 
 ## Headlines and pace
 
@@ -56,27 +56,30 @@ The narrative is chronic-illness support → JITAIs → MRTs → LS4L → Bayesi
 | 31 | Engagement estimates are positive, with substantial uncertainty. | 1:20 |
 | 32 | Uniformly increasing prompts gives imprecise SBP estimates. | 1:10 |
 | 33 | SBP estimates depend on the direction of reallocation. | 0:50 |
-| 34 | Extra corrections do not consistently improve case-study precision. | 0:45 |
-| 35 | Downstream evaluation starts by naming a change we can assess. | 0:45 |
-| 36 | Preliminary signals point to the potential of pJITAIs. | 0:50 |
-| 37 | AI coaching makes the downstream question richer. | 0:35 |
-| 38 | Tilt whole responses toward a named behavior. | 0:40 |
-| 39 | A replay supplies the reference at the same history. | 1:00 |
-| 40 | Review-quality estimates vary across response directions. | 0:40 |
-| 41 | Usefulness estimates show a different directional pattern. | 0:40 |
-| 42 | The NeurIPS experiment gives an exploratory look inside. | 0:25 |
+| 34 | Extra corrections do not consistently improve case-study precision. | 0:35 |
+| 35 | Downstream evaluation starts by naming a change we can assess. | 0:35 |
+| 36 | Preliminary signals point to the potential of pJITAIs. | 0:40 |
+| 37 | Extension to AI coaching | 0:10 |
+| 38 | AI coaching makes the downstream question richer. | 0:25 |
+| 39 | A coaching conversation leads to a later outcome. | 0:40 |
+| 40 | Tilt whole responses toward a named behavior. | 0:35 |
+| 41 | A replay supplies the reference at the same history. | 0:45 |
+| 42 | The NeurIPS experiment studies AI-assisted reviewing. | 0:40 |
+| 43 | Review-quality estimates vary across response directions. | 0:30 |
+| 44 | Usefulness estimates show a different directional pattern. | 0:30 |
+| 45 | The NeurIPS experiment gives an exploratory look inside. | 0:15 |
 
 ## A 30-minute version
 
-Omit slides 3, 5, 9, 13, 20, 27, 29, and 34, folding their essential points into adjacent slides. Set slides 6, 21, 22, 28, 31, and 32 to 60 seconds; slides 8 and 11 to 50 seconds; slides 10 and 12 to 55 seconds; slides 23 and 25 to 45 seconds; slide 24 to 25 seconds; slides 37 and 41 to 30 seconds; and slide 42 to 15 seconds. These changes save exactly ten minutes and retain the full mean-model → Bellman → substitution sequence.
+Omit slides 3, 5, 9, 13, 20, 27, 29, and 34, folding their essential points into adjacent slides. Set slides 6, 21, 22, 28, 31, and 32 to 60 seconds; slides 8 and 11 to 50 seconds; slides 10 and 12 to 55 seconds; slides 23 and 25 to 45 seconds; slide 24 to 25 seconds; slide 37 to 5 seconds; slides 39, 40, and 42 to 30 seconds; and slide 41 to 40 seconds. These changes save exactly ten minutes and preserve the generic conversation → tilt → replay → NeurIPS sequence.
 
 ## A 40-minute version
 
-Use all 42 main slides at the timings above. The new plug-in slide receives one minute; the repeated portions of the methods and simulation commentary are shortened to keep the complete talk at 40:00. The six LLM slides remain four minutes. These are planning timings for rehearsal.
+Use all 45 main slides at the timings above. The nine-slide extension is 4:30; case-study precision commentary and the preceding synthesis/preliminary transition are shortened by 30 seconds in total to retain 40:00. Neither the Bayesian TS block nor the revised mean-model/Bellman sequence is shortened. These are planning timings for rehearsal.
 
 ## Backup slides
 
-43: Gaussian posterior; 44: complete-utility augmentation; 45: efficient controls and C/F; 46: cautious policy update; 47: prior-engagement strata; 48: endpoint source versions; 49: references; 50: exact delayed-benefit derivation.
+46: Gaussian posterior; 47: complete-utility augmentation; 48: efficient controls and C/F; 49: cautious policy update; 50: prior-engagement strata; 51: endpoint source versions; 52: references; 53: exact delayed-benefit derivation.
 
 ## Evidence and interpretation
 
@@ -90,7 +93,7 @@ The current paper's application uses 101 fixed-policy participants and 4,831 eli
 
 ## Zero-immediate-effect example
 
-Slide 26 is an exact two-decision teaching illustration. Everyone starts in state 0; prompting has zero immediate effect there, but changes the probability of reaching responsive state 1 from 0.2 to 0.8. Future prompt odds increase only in state 0, while state 1 delivery remains 0.5. For terminal utility Y3=S2*A2, the future-path derivative is exactly +0.075. This isolates delayed benefit; it does not rely on averaging opposite immediate effects or increasing delivery in state 1. The original paper simulation is unchanged. Backup 50 gives the derivation, and the figure script verifies it by exact rational enumeration.
+Slide 26 is an exact two-decision teaching illustration. Everyone starts in state 0; prompting has zero immediate effect there, but changes the probability of reaching responsive state 1 from 0.2 to 0.8. Future prompt odds increase only in state 0, while state 1 delivery remains 0.5. For terminal utility Y3=S2*A2, the future-path derivative is exactly +0.075. This isolates delayed benefit; it does not rely on averaging opposite immediate effects or increasing delivery in state 1. The original paper simulation is unchanged. Backup 53 gives the derivation, and the figure script verifies it by exact rational enumeration.
 
 ## Bellman recursion and efficiency intuition
 
@@ -107,7 +110,7 @@ The LS4L section’s closing slide 36 now shows the earlier exploratory adaptive
 
 ## NeurIPS gradients across directions
 
-Slides 40–41 show all eight Q-method directions, separately for area-chair review quality and recorded reviewer usefulness, with identical axes. The plots include exact rounded points and original simultaneous 48-estimate bands from the supplied aggregate CSV. The family includes eight anchors, two outcomes, and three methods; it has not been recomputed for the displayed subset. All bands include zero. Criticism is the positive pole of critical valence, and agreement refers to the user’s assessment. The estimates do not support prescriptions to remove reasoning or technical detail, disagree with users, or infer isolated edits. Slide 42 retains the uncertainty-language summary as the closing example.
+Slides 43–44 show all eight Q-method directions, separately for area-chair review quality and recorded reviewer usefulness, with identical axes. The plots include exact rounded points and original simultaneous 48-estimate bands from the supplied aggregate CSV. The family includes eight anchors, two outcomes, and three methods; it has not been recomputed for the displayed subset. All bands include zero. Criticism is the positive pole of critical valence, and agreement refers to the user’s assessment. The estimates do not support prescriptions to remove reasoning or technical detail, disagree with users, or infer isolated edits. Slide 45 retains the uncertainty-language summary as the closing example.
 
 
 ## Intervention goal before experimental design
@@ -118,3 +121,8 @@ The opening slide carries no duration label. Slide 2 introduces personalized JIT
 ## Mean-model augmentation and Bellman substitution
 
 Slide 21 replaces generic fitted controls with an outcome mean model and the residual-plus-modeled-action-contrast equation. Slide 23 constructs matched means as known past utility plus the fitted Bellman continuation, then displays the resulting tail score. The predictable prefix cancels from the residual and contrast. This is exact for matched fits and the stated additive utility; separately fitted complete and tail regressions need not agree. Known assignment probabilities protect the target from working-mean misspecification. This is the familiar doubly robust-style architecture, without claiming protection against incorrect assignment probabilities. The application's random future-average denominator still requires complete-utility regression.
+
+
+## AI-coaching narrative before the application
+
+37: navy future-extension divider; 38: Nature/Bloom motivation; 39: generic coaching conversation; 40: whole-response tilt; 41: same-history replay; 42: NeurIPS reviewing design with a matching conversation diagram; 43–44: directional gradients; 45: exploratory closing summary. The generic introduction contains no NeurIPS-specific details. Coaching endpoints and dialogue are illustrative. The official conference page supports the study-design description; the supplied bundle supports the matched analysis cohort, replay information, measurements and results. Condition assignment and response sampling are distinct mechanisms.

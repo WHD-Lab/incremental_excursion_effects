@@ -1,5 +1,15 @@
 # Next Steps
 
+## After the coaching/conversation revision: 2026-10-27
+
+Preserve the generic-to-application order in the final section: future
+divider, AI-coaching sources and conversation, unknown response probabilities,
+tilt, replay, then the NeurIPS review-assistance design and results. Keep the
+matched diagram layouts, illustrative-dialogue labels, and distinction between
+condition assignment and response sampling. The protocol is the design source;
+the supplied bundle is the analysis source. Current counts are 45 main slides
+and eight backups. No additional analyses or manuscript changes are pending.
+
 ## After the mean-model/Bellman revision: 2026-10-27
 
 Preserve the methods sequence during polish: mean-model augmentation,
