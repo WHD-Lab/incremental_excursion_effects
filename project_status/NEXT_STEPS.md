@@ -1,5 +1,13 @@
 # Next Steps
 
+## After the opening revision: 2026-10-27
+
+Preserve the opening distinction in subsequent polish: define the support
+strategy and clinical goal first, then explain that an MRT randomizes
+delivery to learn uncertain timing and context effects. Keep LS4L's online
+learning as an additional implementation choice. The title should carry no
+duration. The current deck remains 41 main slides plus eight backups.
+
 ## After the directional-gradient slides: 2026-10-27
 
 Polish the complete talk with both NeurIPS forest plots (39–40) and the

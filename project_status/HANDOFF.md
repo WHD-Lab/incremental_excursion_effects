@@ -1,5 +1,21 @@
 # Handoff
 
+## Opening distinguishes intervention from study design: 2026-10-27
+
+The title slide now says RESEARCH TALK without a duration. Slide 2 first
+introduces personalized JITAIs for daily chronic-illness self-management:
+clinical goal, support strategy, and study-planning ingredients. Slide 3
+then introduces the MRT as an experiment to learn uncertain delivery times
+and contexts for the selected support component. Slide 4 scopes the added
+person-specific learning to LS4L. A JITAI can use fixed deterministic rules;
+randomization and online learning are separate design choices.
+
+Primary framing sources are Nahum-Shani et al. (2018), DOI
+10.1007/s12160-016-9830-8, and Klasnja et al. (2015), DOI
+10.1037/hea0000305. They are cited on the opening slides and in backup 48.
+Counts and timings remain 41 main slides, eight backups, and 40:00.
+No scientific estimates, analysis code, or manuscript files changed.
+
 ## NeurIPS directional gradients: 2026-10-27
 
 Two new main slides (39–40) show all eight frozen response directions in

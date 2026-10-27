@@ -1,5 +1,14 @@
 # Current Status
 
+## Opening clarified: 2026-10-27
+
+The title has no time label. Slides 2–3 now introduce the chronic-illness
+support goal before explaining MRT randomization as the study design for
+learning when that support helps. Slide 4 distinguishes ordinary JITAI
+tailoring from LS4L's learned participant-specific delivery rules. The
+framing follows Nahum-Shani's components and design principles and Klasnja's
+MRT framework. All estimates and the 41-main/8-backup, 40:00 plan are unchanged.
+
 ## All NeurIPS directions displayed: 2026-10-27
 
 Slides 39–40 now show eight response-feature gradients for each of the two

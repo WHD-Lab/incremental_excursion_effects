@@ -8,35 +8,75 @@ Source: `jitai-policy-gradients.qmd`
 0:30. Introduce the scientific question: how can we assess the downstream impact of an intervention that learns to personalize its delivery? The talk follows one motivating study from the trial design to the causal target and its evaluation.
 
 
-## 2. A mobile intervention makes the same decision many times.
+## 2. Personalized JITAIs support daily
+chronic illness care.
 
-Slide 2 · 1:05. Start with a person entering a grocery store. The
-phone has an opportunity to offer support. A micro-randomized trial
-repeatedly randomizes within people to learn when that support helps.
-The MRT is the experimental design. Decision opportunities need not
-occur on a fixed schedule or equally often for everyone. Source:
-manuscript Introduction; supplied LS4L schematic.
+Slide 2 · 1:05. Begin with the intended intervention and the
+chronic-illness population. Someone managing hypertension or diabetes
+makes health-related choices throughout daily life, between clinic
+visits. A JITAI uses current information to tailor whether, when and how
+much support is offered. Receptivity is the person’s current ability and
+willingness to receive and use that support. The study is built around a
+clinical goal, a proximal goal or response, decision points,
+intervention options including no support, tailoring variables and
+candidate decision rules. These are the six elements in Nahum-Shani’s
+framework. A candidate component could be brief lower-sodium guidance
+near a shopping or meal opportunity; specifying that component does not
+establish its best delivery times. A JITAI can use a fixed deterministic
+rule, and does not inherently require randomization or an online
+learner. Foundational JITAIs already tailor to the individual; the term
+pJITAI later names the additional learning of participant-specific rules
+in this study. The chronic-illness examples describe intended support,
+not demonstrated clinical benefits. Transition: This is the intervention
+we want to build. We need a study to learn when its support is useful.
+Source: Nahum-Shani et al. (2018), Just-in-Time Adaptive Interventions
+(JITAIs) in Mobile Health: Key Components and Design Principles for
+Ongoing Health Behavior Support, Annals of Behavioral Medicine
+52(6):446–462, DOI 10.1007/s12160-016-9830-8, especially Table 1 and the
+design principles; current manuscript Introduction and LS4L context.
 
 
-## 3. An MRT links a randomized prompt to a proximal response.
+## 3. An MRT randomizes delivery to learn
+when support helps.
 
-Slide 3 · 0:50. A proximal outcome supplies feedback quickly.
-Conventional excursion effects compare treatment at one decision or a
-short window, averaging later actions under a reference policy. Distal
-excursion effects also exist; the distinction we will make is one
-treatment versus the remaining treatment path, rather than proximal
-versus all possible distal methods. Source: main.tex Introduction and
-Identification.
+Slide 3 · 0:50. Now distinguish the intervention-development question
+from the experiment used to answer it. We want to offer a useful support
+component, but do not know which candidate times and contexts make it
+helpful. The micro-randomized trial repeatedly randomizes feasible
+intervention options within people, here support versus no support, to
+estimate whether, when and for whom that component helps. Eligibility or
+availability is assessed before randomization; candidate opportunities
+need not occur on a fixed schedule. Au is the randomized action and
+pu(Hu) is its known study probability conditional on pre-decision
+history. A proximal outcome gives feedback soon after the decision, but
+the scientific goal can still be longer-term health. Randomization is a
+research design choice for learning the delivery rule; it is not the
+defining feature of the intended JITAI. An overall-package trial and an
+MRT answer different development questions. Conventional proximal
+excursion effects focus on treatment at one decision or a short window;
+distal excursion effects also exist. Our later distinction concerns
+changing the remaining treatment path, rather than treating all distal
+questions as absent from earlier MRT work. Source: Klasnja et
+al. (2015), Microrandomized trials: An experimental design for
+developing just-in-time adaptive interventions, Health Psychology
+34(Suppl):1220–1228, DOI 10.1037/hea0000305; Nahum-Shani et al. (2018);
+main.tex Introduction and Identification.
 
 
-## 4. A pJITAI learns how delivery should vary across people.
+## 4. Here, a pJITAI learns a person-specific delivery rule.
 
-Slide 4 · 0:50. A shared rule can tailor to context. Personalization
-also uses evidence about the individual, potentially with information
-shared across participants. We will illustrate one specific
-implementation. Keep the design, intervention, and algorithm distinct.
-Source: Gonzalez et al., Practical considerations; current manuscript
-application.
+Slide 4 · 0:50. The previous slides separated the intervention we
+want from the experiment used to learn when to offer it. Now introduce
+the additional learning mechanism used in LS4L. A fixed JITAI rule can
+already adapt to a person’s changing context. Here pJITAI denotes an
+intervention whose participant-specific delivery rule is updated from
+accumulating evidence, potentially sharing information across
+participants. This is one study’s implementation, not a claim that every
+JITAI or all personalization requires an online learner. Thompson
+sampling is the learning and assignment algorithm within this
+personalized arm; an MRT need not use Thompson sampling, and a JITAI
+need not be randomized. Source: Nahum-Shani et al. (2018); Gonzalez et
+al., Practical considerations; current manuscript application.
 
 
 ## 5. LowSalt4Life brings the question into everyday decisions.

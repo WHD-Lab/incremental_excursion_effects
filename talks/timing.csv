@@ -1,11 +1,11 @@
 slide,headline,section,seconds
 1,Assessing the downstream impact of personalized JITAIs,Opening,30
-2,A mobile intervention makes the same decision many times.,"MRTs, pJITAIs, LS4L",65
-3,An MRT links a randomized prompt to a proximal response.,"MRTs, pJITAIs, LS4L",50
-4,A pJITAI learns how delivery should vary across people.,"MRTs, pJITAIs, LS4L",50
-5,LowSalt4Life brings the question into everyday decisions.,"MRTs, pJITAIs, LS4L",55
-6,LS4L randomizes strategies and individual prompts.,"MRTs, pJITAIs, LS4L",80
-7,The learning reward is app opening within 30 minutes.,"MRTs, pJITAIs, LS4L",55
+2,Personalized JITAIs support daily chronic illness care.,"JITAIs, MRTs, LS4L",65
+3,An MRT randomizes delivery to learn when support helps.,"JITAIs, MRTs, LS4L",50
+4,"Here, a pJITAI learns a person-specific delivery rule.","JITAIs, MRTs, LS4L",50
+5,LowSalt4Life brings the question into everyday decisions.,"JITAIs, MRTs, LS4L",55
+6,LS4L randomizes strategies and individual prompts.,"JITAIs, MRTs, LS4L",80
+7,The learning reward is app opening within 30 minutes.,"JITAIs, MRTs, LS4L",55
 8,A Bayesian linear model makes the reward calculation explicit.,Bayesian Thompson sampling,65
 9,A normal prior gives a normal posterior for the coefficients.,Bayesian Thompson sampling,55
 10,Thompson sampling sends when a sampled benefit is positive.,Bayesian Thompson sampling,75

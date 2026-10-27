@@ -1,15 +1,15 @@
 # Talk outline — 40 minutes
 
-**41 main slides + 8 backup slides.** Timings total 40:00, excluding Q&A. The six-slide final section connects AI coaching to response tilts, replay, and gradients across eight NeurIPS response directions. The first 35 slides retain their previous content and pace; the closing section stays at four minutes by shortening its repeated summary.
+**41 main slides + 8 backup slides.** Timings total 40:00, excluding Q&A. The six-slide final section connects AI coaching to response tilts, replay, and gradients across eight NeurIPS response directions. The opening separates chronic-illness support from the study design used to learn its delivery rule. Slide timings remain unchanged; the closing section stays at four minutes.
 
-The narrative is MRTs → pJITAIs → LS4L → Bayesian Thompson sampling → downstream question → methods → simulations → case study → LLM extension. The two new forest plots compare all eight directions for area-chair review quality and recorded reviewer usefulness, with a common scale and the original simultaneous uncertainty bands.
+The narrative is chronic-illness support → JITAIs → MRTs → LS4L → Bayesian Thompson sampling → downstream question → methods → simulations → case study → LLM extension. The two new forest plots compare all eight directions for area-chair review quality and recorded reviewer usefulness, with a common scale and the original simultaneous uncertainty bands.
 
 ## Timing map
 
 | Section | Slides | Time |
 |:---|:---|---:|
 | Opening | 1 | 0:30 |
-| MRTs, pJITAIs, LS4L | 2–7 | 5:55 |
+| JITAIs, MRTs, LS4L | 2–7 | 5:55 |
 | Bayesian Thompson sampling | 8–13 | 6:20 |
 | The scientific question | 14–15 | 2:05 |
 | Methods | 16–24 | 10:20 |
@@ -24,9 +24,9 @@ The narrative is MRTs → pJITAIs → LS4L → Bayesian Thompson sampling → do
 | Slide | Headline | Time |
 |---:|:---|---:|
 | 1 | Assessing the downstream impact of personalized JITAIs | 0:30 |
-| 2 | A mobile intervention makes the same decision many times. | 1:05 |
-| 3 | An MRT links a randomized prompt to a proximal response. | 0:50 |
-| 4 | A pJITAI learns how delivery should vary across people. | 0:50 |
+| 2 | Personalized JITAIs support daily chronic illness care. | 1:05 |
+| 3 | An MRT randomizes delivery to learn when support helps. | 0:50 |
+| 4 | Here, a pJITAI learns a person-specific delivery rule. | 0:50 |
 | 5 | LowSalt4Life brings the question into everyday decisions. | 0:55 |
 | 6 | LS4L randomizes strategies and individual prompts. | 1:20 |
 | 7 | The learning reward is app opening within 30 minutes. | 0:55 |
@@ -107,3 +107,8 @@ The LS4L section’s closing slide 35 now shows the earlier exploratory adaptive
 ## NeurIPS gradients across directions
 
 Slides 39–40 show all eight Q-method directions, separately for area-chair review quality and recorded reviewer usefulness, with identical axes. The plots include exact rounded points and original simultaneous 48-estimate bands from the supplied aggregate CSV. The family includes eight anchors, two outcomes, and three methods; it has not been recomputed for the displayed subset. All bands include zero. Criticism is the positive pole of critical valence, and agreement refers to the user’s assessment. The estimates do not support prescriptions to remove reasoning or technical detail, disagree with users, or infer isolated edits. Slide 41 retains the uncertainty-language summary as the closing example.
+
+
+## Intervention goal before experimental design
+
+The opening slide carries no duration label. Slide 2 introduces personalized JITAIs as support for daily chronic-illness self-management and identifies the clinical goal, support strategy, and study-planning ingredients. Slide 3 introduces randomization as the MRT research design for learning uncertain delivery times and contexts. A JITAI need not randomize or learn online; slide 4 scopes the added participant-specific learning to LS4L. Sources are Nahum-Shani et al. (2018), DOI 10.1007/s12160-016-9830-8, and Klasnja et al. (2015), DOI 10.1037/hea0000305.

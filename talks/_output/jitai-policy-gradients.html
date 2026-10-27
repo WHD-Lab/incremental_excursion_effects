@@ -30,89 +30,149 @@ section.paper-showcase{padding-top:36px}section.paper-showcase h2{font-size:40px
 section.llm-results:has(>table):has(>.kicker){padding-top:32px}.llm-results .eyebrow{margin-bottom:10px}.compact.llm-results h2{font-size:40px;line-height:1.1;margin-bottom:12px}.compact.llm-results .lede{font-size:26px;line-height:1.25;max-width:1136px}.llm-results .lede p{margin-bottom:12px}.llm-results th,.llm-results td{padding:10px 14px}.compact.llm-results .figure-caption{font-size:20px;line-height:1.25;margin-top:8px}.llm-results .note{font-size:24px;line-height:1.28;padding:16px 24px;margin:10px 0}.llm-results .note .label{margin-bottom:8px}.llm-results .kicker{font-size:16px;line-height:1.25;padding-top:8px}section.backup.compact>ul{font-size:22px;line-height:1.26;margin-top:4px;margin-bottom:10px}section.backup.compact>ul>li{margin-bottom:11px}
 /* Eight-direction forest plots: one outcome per slide. */
 section.llm-gradients{padding-top:36px}section.llm-gradients h2{font-size:40px;line-height:1.1;margin-bottom:14px}.llm-gradients .plate{flex-shrink:0;padding:8px 12px}.llm-gradients .plate img{max-height:430px;max-width:100%;width:auto;height:auto}.llm-gradients .figure-caption{font-size:20px;line-height:1.25;margin-top:10px;max-width:1136px}.gradient-footline{font-size:18px;line-height:1.25;color:var(--soft);margin-top:8px}.gradient-footline p{margin:0}.llm-gradients .note{font-size:20px;line-height:1.25;padding:10px 16px;margin:8px 0}.llm-gradients .note .label{margin-bottom:6px}
-</style></head><body><main class="stage"><div class="slides"><section id="title-slide" class="slide title-slide"><div class="eyebrow">RESEARCH TALK · 30–40 MINUTES</div><h1>Assessing the downstream impact of personalized JITAIs</h1><p class="subtitle">Future-path incremental excursion effects</p><p class="author">Walter Dempsey</p><p class="affiliation">Department of Biostatistics · University of Michigan</p><aside class="notes"><p>0:30. Introduce the scientific question: how can we assess the downstream impact of an intervention that learns to personalize its delivery? The talk follows one motivating study from the trial design to the causal target and its evaluation.</p></aside><div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>1</span></div></section>
-<section id="a-mobile-intervention-makes-the-same-decision-many-times." class="slide level2">
-<h2>A mobile intervention makes the same decision many times.</h2>
-<div class="steps">
-<div class="step">
-<p><span class="n">01</span></p>
-<p><span class="t">Observe</span></p>
-<p>Where is this person, and what has happened so far?</p>
+</style></head><body><main class="stage"><div class="slides"><section id="title-slide" class="slide title-slide"><div class="eyebrow">RESEARCH TALK</div><h1>Assessing the downstream impact of personalized JITAIs</h1><p class="subtitle">Future-path incremental excursion effects</p><p class="author">Walter Dempsey</p><p class="affiliation">Department of Biostatistics · University of Michigan</p><aside class="notes"><p>0:30. Introduce the scientific question: how can we assess the downstream impact of an intervention that learns to personalize its delivery? The talk follows one motivating study from the trial design to the causal target and its evaluation.</p></aside><div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>1</span></div></section>
+<section id="personalized-jitais-support-daily-chronic-illness-care." class="slide level2 compact jitai-overview">
+<h2 class="compact jitai-overview">Personalized JITAIs support daily
+chronic illness care.</h2>
+<div class="lede">
+<p>A just-in-time adaptive intervention tailors support to changing
+needs, context, and readiness to use it.</p>
 </div>
-<div class="step">
-<p><span class="n">02</span></p>
-<p><span class="t">Randomize</span></p>
-<p>Deliver a prompt with a known probability.</p>
+<div class="cols three">
+<div class="c">
+<p><span class="t">Clinical goal</span></p>
+<p>Help people manage hypertension or diabetes between clinic
+visits.</p>
 </div>
-<div class="step">
-<p><span class="n">03</span></p>
-<p><span class="t">Measure</span></p>
-<p>Record the response over a short window.</p>
+<div class="c">
+<p><span class="t">Support strategy</span></p>
+<p>Offer timely help with eating, activity, or
+medication-taking—including no support when appropriate.</p>
 </div>
-<div class="step">
-<p><span class="n">04</span></p>
-<p><span class="t">Repeat</span></p>
-<p>Return at the next eligible opportunity.</p>
+<div class="c">
+<p><span class="t">Study planning</span></p>
+<p>Define outcomes, candidate delivery opportunities, support options,
+and tailoring information.</p>
 </div>
+</div>
+<div class="figure-caption">
+<p>We can choose a support component before knowing its most helpful
+delivery times.</p>
+</div>
+<div class="kicker">
+<p>Framework: <a href="https://doi.org/10.1007/s12160-016-9830-8">Nahum-Shani et al.,
+2018</a>.</p>
 </div>
 <aside class="notes">
-<p>Slide 2 · 1:05. Start with a person entering a grocery store. The
-phone has an opportunity to offer support. A micro-randomized trial
-repeatedly randomizes within people to learn when that support helps.
-The MRT is the experimental design. Decision opportunities need not
-occur on a fixed schedule or equally often for everyone. Source:
-manuscript Introduction; supplied LS4L schematic.</p>
+<p>Slide 2 · 1:05. Begin with the intended intervention and the
+chronic-illness population. Someone managing hypertension or diabetes
+makes health-related choices throughout daily life, between clinic
+visits. A JITAI uses current information to tailor whether, when and how
+much support is offered. Receptivity is the person’s current ability and
+willingness to receive and use that support. The study is built around a
+clinical goal, a proximal goal or response, decision points,
+intervention options including no support, tailoring variables and
+candidate decision rules. These are the six elements in Nahum-Shani’s
+framework. A candidate component could be brief lower-sodium guidance
+near a shopping or meal opportunity; specifying that component does not
+establish its best delivery times. A JITAI can use a fixed deterministic
+rule, and does not inherently require randomization or an online
+learner. Foundational JITAIs already tailor to the individual; the term
+pJITAI later names the additional learning of participant-specific rules
+in this study. The chronic-illness examples describe intended support,
+not demonstrated clinical benefits. Transition: This is the intervention
+we want to build. We need a study to learn when its support is useful.
+Source: Nahum-Shani et al. (2018), Just-in-Time Adaptive Interventions
+(JITAIs) in Mobile Health: Key Components and Design Principles for
+Ongoing Health Behavior Support, Annals of Behavioral Medicine
+52(6):446–462, DOI 10.1007/s12160-016-9830-8, especially Table 1 and the
+design principles; current manuscript Introduction and LS4L context.</p>
 </aside>
 <div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>2</span></div></section>
 
-<section id="an-mrt-links-a-randomized-prompt-to-a-proximal-response." class="slide level2">
-<h2>An MRT links a randomized prompt to a proximal response.</h2>
+<section id="an-mrt-randomizes-delivery-to-learn-when-support-helps." class="slide level2 compact mrt-learning">
+<h2 class="compact mrt-learning">An MRT randomizes delivery to learn
+when support helps.</h2>
+<div class="lede">
+<p>We have a support component, but its useful delivery times and
+contexts are uncertain.</p>
+</div>
 <div class="cols two ruled">
 <div class="c">
-<p><span class="t">At a decision time</span></p>
-<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>u</mi></msub><annotation encoding="application/x-tex">A_u</annotation></semantics></math>:
-send a notification or do not send one.</p>
-<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_u(H_u)</annotation></semantics></math>:
-its known probability, given observed history.</p>
+<p><span class="t">The intervention question</span></p>
+<p>At which opportunities does this support help this person?</p>
+<p>Consider both benefit and the burden of repeated delivery.</p>
 </div>
 <div class="c">
-<p><span class="t">Shortly afterward</span></p>
-<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Y</mi><mrow><mi>u</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">Y_{u+1}</annotation></semantics></math>:
-a prespecified proximal outcome.</p>
-<p>Randomization lets us ask whether sending a prompt changes the next
-response.</p>
+<p><span class="t">MRT: the study design</span></p>
+<p>At eligible opportunities, randomize
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>u</mi></msub><annotation encoding="application/x-tex">A_u</annotation></semantics></math>:
+support (1) or no support (0).</p>
+<p>Use known probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_u(H_u)</annotation></semantics></math>;
+record current context and a prespecified near-term response.</p>
 </div>
+</div>
+<div class="figure-caption">
+<p>Repeated randomization supplies evidence about when and for whom to
+offer the chosen support.</p>
+</div>
+<div class="kicker">
+<p>MRT design: <a href="https://doi.org/10.1037/hea0000305">Klasnja et
+al., 2015</a>.</p>
 </div>
 <aside class="notes">
-<p>Slide 3 · 0:50. A proximal outcome supplies feedback quickly.
-Conventional excursion effects compare treatment at one decision or a
-short window, averaging later actions under a reference policy. Distal
-excursion effects also exist; the distinction we will make is one
-treatment versus the remaining treatment path, rather than proximal
-versus all possible distal methods. Source: main.tex Introduction and
-Identification.</p>
+<p>Slide 3 · 0:50. Now distinguish the intervention-development question
+from the experiment used to answer it. We want to offer a useful support
+component, but do not know which candidate times and contexts make it
+helpful. The micro-randomized trial repeatedly randomizes feasible
+intervention options within people, here support versus no support, to
+estimate whether, when and for whom that component helps. Eligibility or
+availability is assessed before randomization; candidate opportunities
+need not occur on a fixed schedule. Au is the randomized action and
+pu(Hu) is its known study probability conditional on pre-decision
+history. A proximal outcome gives feedback soon after the decision, but
+the scientific goal can still be longer-term health. Randomization is a
+research design choice for learning the delivery rule; it is not the
+defining feature of the intended JITAI. An overall-package trial and an
+MRT answer different development questions. Conventional proximal
+excursion effects focus on treatment at one decision or a short window;
+distal excursion effects also exist. Our later distinction concerns
+changing the remaining treatment path, rather than treating all distal
+questions as absent from earlier MRT work. Source: Klasnja et
+al. (2015), Microrandomized trials: An experimental design for
+developing just-in-time adaptive interventions, Health Psychology
+34(Suppl):1220–1228, DOI 10.1037/hea0000305; Nahum-Shani et al. (2018);
+main.tex Introduction and Identification.</p>
 </aside>
 <div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>3</span></div></section>
 
-<section id="a-pjitai-learns-how-delivery-should-vary-across-people." class="slide level2">
-<h2>A pJITAI learns how delivery should vary across people.</h2>
+<section id="here-a-pjitai-learns-a-person-specific-delivery-rule." class="slide level2">
+<h2>Here, a pJITAI learns a person-specific delivery rule.</h2>
 <div class="lede">
-<p>A just-in-time adaptive intervention maps current information to
-support. A <strong>personalized JITAI</strong> updates that mapping
-using accumulating evidence.</p>
+<p>A JITAI already tailors support using current information. In LS4L,
+the <strong>pJITAI</strong> also learns how delivery should vary for
+each participant as evidence accumulates.</p>
 </div>
 <div class="note">
 <p><span class="label">Three different objects</span></p>
-<p>MRT: the trial design. pJITAI: the intervention strategy. Thompson
-sampling: a learning and randomization rule.</p>
+<p>JITAI: the support strategy. MRT: a study design for learning its
+delivery rule. Thompson sampling: the algorithm used by the personalized
+arm to update delivery probabilities.</p>
 </div>
 <aside class="notes">
-<p>Slide 4 · 0:50. A shared rule can tailor to context. Personalization
-also uses evidence about the individual, potentially with information
-shared across participants. We will illustrate one specific
-implementation. Keep the design, intervention, and algorithm distinct.
-Source: Gonzalez et al., Practical considerations; current manuscript
-application.</p>
+<p>Slide 4 · 0:50. The previous slides separated the intervention we
+want from the experiment used to learn when to offer it. Now introduce
+the additional learning mechanism used in LS4L. A fixed JITAI rule can
+already adapt to a person’s changing context. Here pJITAI denotes an
+intervention whose participant-specific delivery rule is updated from
+accumulating evidence, potentially sharing information across
+participants. This is one study’s implementation, not a claim that every
+JITAI or all personalization requires an online learner. Thompson
+sampling is the learning and assignment algorithm within this
+personalized arm; an MRT need not use Thompson sampling, and a JITAI
+need not be randomized. Source: Nahum-Shani et al. (2018); Gonzalez et
+al., Practical considerations; current manuscript application.</p>
 </aside>
 <div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>4</span></div></section>
 
@@ -1652,6 +1712,9 @@ context, not evidence of a new result.</p>
 <h2 class="backup compact">The claims trace to the paper and shared
 aggregate results.</h2>
 <ul>
+<li>Foundations: <a href="https://doi.org/10.1007/s12160-016-9830-8">Nahum-Shani et
+al. (2018)</a> on JITAIs; <a href="https://doi.org/10.1037/hea0000305">Klasnja et al. (2015)</a> on
+MRTs.</li>
 <li>Dempsey and collaborators. <em>Future-Path Incremental Excursion
 Effects in Sequentially Randomized Trials.</em> Current manuscript,
 Sections 2–8.</li>

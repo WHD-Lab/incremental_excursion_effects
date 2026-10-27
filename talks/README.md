@@ -1,6 +1,6 @@
 # The downstream-impact talk
 
-The current talk is **Assessing the downstream impact of personalized JITAIs**: 41 main slides timed for 40 minutes, with eight backup slides, editable equations, speaker notes, and a fully offline presentation. It follows MRTs → pJITAIs → LS4L → Bayesian Thompson sampling → the downstream question → methods → simulations → case study → LLMs and AI coaching. The navy/maize style follows the user's supplied workshop opening PDF. The original warm-paper specimen and design files are retained separately.
+The current talk is **Assessing the downstream impact of personalized JITAIs**: 41 main slides timed for 40 minutes, with eight backup slides, editable equations, speaker notes, and a fully offline presentation. It follows chronic-illness support → JITAIs → MRTs → LS4L → Bayesian Thompson sampling → the downstream question → methods → simulations → case study → LLMs and AI coaching. The navy/maize style follows the user's supplied workshop opening PDF. The original warm-paper specimen and design files are retained separately.
 
 ## Review or present
 
@@ -45,6 +45,8 @@ Current manuscript: `../main.tex`, with Section 5 inlined in that file. The talk
 
 | Material | Source |
 |:---|:---|
+| JITAI framework | Nahum-Shani et al. (2018), *Annals of Behavioral Medicine* 52(6):446–462, DOI 10.1007/s12160-016-9830-8 |
+| MRT design | Klasnja et al. (2015), *Health Psychology* 34(Suppl):1220–1228, DOI 10.1037/hea0000305 |
 | Trial design | Supplied `trial_design_pJITAI_2mo.pdf`; Dorsch et al., American Heart Journal 292 (2026), 107294, DOI 10.1016/j.ahj.2025.107294 |
 | Learning algorithm | Gonzalez et al., Practical considerations when designing an online learning algorithm for an app-based mHealth intervention, arXiv:2511.08719 |
 | Motivating simulation | `../aim1_simulation_example/paper_run/future_path/tables/` |
@@ -97,3 +99,8 @@ The uploaded `neurips_conversation_analysis_talk_bundle_2026-10-27.zip` is retai
 ### Gradients across all response directions
 
 Slides 39 and 40 now show all eight frozen directions for area-chair review quality and recorded reviewer usefulness. Both forest plots use identical axes, Q-method K=1 point estimates, and the original 48-estimate simultaneous bands; every band includes zero. The uncertainty-language summary follows on slide 41. `scripts/make_neurips_gradient_figures.py` reproduces the PNG/SVG/PDF plots from the saved aggregate CSV without fitting models or drawing new observations. `figures/research/llm/gradient-figures.json` records the exact values and source/output hashes.
+
+
+## Opening: intervention and study design
+
+The title slide shows “RESEARCH TALK” without a duration label. Slide 2 starts with the chronic-illness self-management goal and the intended tailored support, then names the ingredients to specify when planning a study. Slide 3 explains why an MRT randomizes delivery: the most helpful times and contexts for the selected support component are still uncertain. Slide 4 distinguishes a context-responsive JITAI rule from the additional participant-specific learning used in LS4L. This framing follows Nahum-Shani et al.’s JITAI components and design principles and Klasnja et al.’s MRT development framework. The revision changes no slide counts or timings.
