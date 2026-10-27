@@ -1,5 +1,15 @@
 # Handoff
 
+## Normalization moved before results: 2026-10-27
+
+The single normalization slide is now 20, immediately after the raw score
+identity. It uses the binary randomized-design metric and explicitly says
+clinical results retain raw derivatives while later AI plots use KL scaling.
+SBP divided by 10 is outcome-unit scaling, not direction normalization.
+The clinical captions now say raw; no values or intervals changed. Replay
+slide 42 supplies the paired general-response metric, and gradients remain
+44–45. Counts remain 46 main slides plus eight backups, with a 40:00 plan.
+
 ## KL normalization explained in the talk: 2026-10-27
 
 New slide 43 explains the local policy-movement scale before the NeurIPS

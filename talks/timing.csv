@@ -18,30 +18,30 @@ slide,headline,section,seconds
 17,Tilt the odds at every remaining eligible decision.,Methods,80
 18,The target is the slope of value at the trial policy.,Methods,70
 19,Differentiating the product leaves a sum of centered actions.,Methods,95
-20,Each decision can affect the rest of the trajectory.,Methods,40
-21,A mean model augments the randomized score.,Methods,70
-22,The Bellman recursion predicts the remaining utility.,Methods,75
-23,Plug the Bellman fits into the augmented score.,Methods,60
-24,Predicting utility can leave precision unused.,Methods,35
-25,"Fit on other participants, then quantify uncertainty.",Methods,55
-26,An action can have no immediate effect and still help later.,Simulations,65
-27,Continuation regression can recover most available precision.,Simulations,50
-28,The value of extra controls depends on the mechanism.,Simulations,85
-29,Better precision still requires a coverage check.,Simulations,30
-30,The case study evaluates the fixed-policy arm.,Case study,60
-31,"Engagement estimates are positive, with substantial uncertainty.",Case study,75
-32,Uniformly increasing prompts gives imprecise SBP estimates.,Case study,65
-33,SBP estimates depend on the direction of reallocation.,Case study,50
-34,Extra corrections do not consistently improve case-study precision.,Case study,35
-35,Downstream evaluation starts by naming a change we can assess.,Takeaways,25
-36,Preliminary signals point to the potential of pJITAIs.,Takeaways,35
-37,Extension to AI coaching,LLMs and AI coaching,5
-38,AI coaching makes the downstream question richer.,LLMs and AI coaching,20
-39,A coaching conversation leads to a later outcome.,LLMs and AI coaching,40
-40,Tilt whole responses toward a named behavior.,LLMs and AI coaching,35
-41,A replay supplies the reference at the same history.,LLMs and AI coaching,45
-42,The NeurIPS experiment studies AI-assisted reviewing.,LLMs and AI coaching,35
-43,Normalization compares equal amounts of policy change.,LLMs and AI coaching,45
+20,Normalization compares equal amounts of policy change.,Methods,45
+21,Each decision can affect the rest of the trajectory.,Methods,40
+22,A mean model augments the randomized score.,Methods,70
+23,The Bellman recursion predicts the remaining utility.,Methods,75
+24,Plug the Bellman fits into the augmented score.,Methods,60
+25,Predicting utility can leave precision unused.,Methods,35
+26,"Fit on other participants, then quantify uncertainty.",Methods,55
+27,An action can have no immediate effect and still help later.,Simulations,65
+28,Continuation regression can recover most available precision.,Simulations,50
+29,The value of extra controls depends on the mechanism.,Simulations,85
+30,Better precision still requires a coverage check.,Simulations,30
+31,The case study evaluates the fixed-policy arm.,Case study,60
+32,"Engagement estimates are positive, with substantial uncertainty.",Case study,75
+33,Uniformly increasing prompts gives imprecise SBP estimates.,Case study,65
+34,SBP estimates depend on the direction of reallocation.,Case study,50
+35,Extra corrections do not consistently improve case-study precision.,Case study,35
+36,Downstream evaluation starts by naming a change we can assess.,Takeaways,25
+37,Preliminary signals point to the potential of pJITAIs.,Takeaways,35
+38,Extension to AI coaching,LLMs and AI coaching,5
+39,AI coaching makes the downstream question richer.,LLMs and AI coaching,20
+40,A coaching conversation leads to a later outcome.,LLMs and AI coaching,40
+41,Tilt whole responses toward a named behavior.,LLMs and AI coaching,35
+42,A replay supplies the reference at the same history.,LLMs and AI coaching,45
+43,The NeurIPS experiment studies AI-assisted reviewing.,LLMs and AI coaching,35
 44,Review-quality estimates vary across response directions.,LLMs and AI coaching,25
 45,Usefulness estimates show a different directional pattern.,LLMs and AI coaching,25
 46,Continual learning requires continual evaluation.,LLMs and AI coaching,25
