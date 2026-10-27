@@ -12,44 +12,41 @@ slide,headline,section,seconds
 11,Complexity 1: the prior shapes how personalization starts.,Bayesian Thompson sampling,65
 12,Complexity 2: monitor the randomization.,Bayesian Thompson sampling,75
 13,LS4L shares information and updates the policy in batches.,Bayesian Thompson sampling,45
-14,What is the impact of the pJITAI on distal outcomes?,The scientific question,55
-15,The paper assesses a local change in future delivery.,The scientific question,70
-16,"Specify the outcome, starting time, and direction.",Methods,55
-17,Tilt the odds at every remaining eligible decision.,Methods,80
-18,The target is the slope of value at the trial policy.,Methods,70
-19,Differentiating the product leaves a sum of centered actions.,Methods,95
-20,Normalization compares equal amounts of policy change.,Methods,45
-21,Each decision can affect the rest of the trajectory.,Methods,40
-22,A mean model augments the randomized score.,Methods,70
-23,The Bellman recursion predicts the remaining utility.,Methods,75
-24,Plug the Bellman fits into the augmented score.,Methods,60
-25,Predicting utility can leave precision unused.,Methods,35
-26,"Fit on other participants, then quantify uncertainty.",Methods,55
-27,An action can have no immediate effect and still help later.,Simulations,65
-28,Continuation regression can recover most available precision.,Simulations,50
-29,The value of extra controls depends on the mechanism.,Simulations,85
-30,Better precision still requires a coverage check.,Simulations,30
-31,The case study evaluates the fixed-policy arm.,Case study,60
-32,"Engagement estimates are positive, with substantial uncertainty.",Case study,75
-33,Uniformly increasing prompts gives imprecise SBP estimates.,Case study,65
-34,SBP estimates depend on the direction of reallocation.,Case study,50
-35,Extra corrections do not consistently improve case-study precision.,Case study,35
-36,Downstream evaluation starts by naming a change we can assess.,Takeaways,25
-37,Preliminary signals point to the potential of pJITAIs.,Takeaways,35
-38,Extension to AI coaching,LLMs and AI coaching,5
-39,AI coaching makes the downstream question richer.,LLMs and AI coaching,20
-40,A coaching conversation leads to a later outcome.,LLMs and AI coaching,40
-41,Tilt whole responses toward a named behavior.,LLMs and AI coaching,35
-42,A replay supplies the reference at the same history.,LLMs and AI coaching,45
-43,The NeurIPS experiment studies AI-assisted reviewing.,LLMs and AI coaching,35
-44,Review-quality estimates vary across response directions.,LLMs and AI coaching,25
-45,Usefulness estimates show a different directional pattern.,LLMs and AI coaching,25
-46,Continual learning requires continual evaluation.,LLMs and AI coaching,25
-47,The Gaussian posterior adds prior and data precision.,Backup,0
-48,Complete-utility augmentation keeps the whole response.,Backup,0
-49,"Efficient controls separate local, past, and future terms.",Backup,0
-50,A gradient supports a cautious first-order policy update.,Backup,0
-51,Prior-engagement strata remain too uncertain for a difference claim.,Backup,0
-52,Study source versions describe different endpoint priorities.,Backup,0
-53,The claims trace to the paper and shared aggregate results.,Backup,0
-54,The positive derivative comes entirely from delayed benefit.,Backup,0
+14,Did the learned policy improve engagement and health?,The scientific question,55
+15,An action can have no immediate effect and still help later.,The scientific question,65
+16,The paper assesses a local change in future delivery.,The scientific question,70
+17,"Specify the outcome, starting time, and direction.",Methods,55
+18,Tilt the odds at every remaining eligible decision.,Methods,80
+19,The target is the slope of value at the trial policy.,Methods,70
+20,Differentiating the product leaves a sum of centered actions.,Methods,95
+21,Normalization compares equal amounts of policy change.,Methods,45
+22,Each decision can affect the rest of the trajectory.,Methods,40
+23,A mean model augments the randomized score.,Methods,70
+24,The Bellman recursion predicts the remaining utility.,Methods,75
+25,Plug the Bellman fits into the augmented score.,Methods,60
+26,Predicting utility can leave precision unused.,Methods,35
+27,"Fit on other participants, then quantify uncertainty.",Methods,55
+28,The value of extra controls depends on the mechanism.,Simulations,85
+29,Better precision still requires a coverage check.,Simulations,30
+30,The case study evaluates the fixed-policy arm.,Case study,70
+31,"Engagement estimates are positive, with substantial uncertainty.",Case study,75
+32,Uniformly increasing prompts gives imprecise SBP estimates.,Case study,65
+33,SBP estimates depend on the direction of reallocation.,Case study,50
+34,Preliminary signals point to the potential of pJITAIs.,Takeaways,35
+35,Extension to AI coaching,LLMs and AI coaching,5
+36,AI coaching makes the downstream question richer.,LLMs and AI coaching,20
+37,A coaching conversation leads to a later outcome.,LLMs and AI coaching,40
+38,Tilt whole responses toward a named behavior.,LLMs and AI coaching,35
+39,A replay supplies the reference at the same history.,LLMs and AI coaching,45
+40,The NeurIPS experiment studies AI-assisted reviewing.,LLMs and AI coaching,35
+41,Review-quality estimates vary across response directions.,LLMs and AI coaching,25
+42,Usefulness estimates show a different directional pattern.,LLMs and AI coaching,25
+43,Continual learning requires continual evaluation.,LLMs and AI coaching,25
+44,The Gaussian posterior adds prior and data precision.,Backup,0
+45,Complete-utility augmentation keeps the whole response.,Backup,0
+46,"Efficient controls separate local, past, and future terms.",Backup,0
+47,A gradient supports a cautious first-order policy update.,Backup,0
+48,Prior-engagement strata remain too uncertain for a difference claim.,Backup,0
+49,Study source versions describe different endpoint priorities.,Backup,0
+50,The claims trace to the paper and shared aggregate results.,Backup,0
+51,The positive derivative comes entirely from delayed benefit.,Backup,0

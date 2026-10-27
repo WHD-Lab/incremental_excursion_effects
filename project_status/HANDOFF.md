@@ -1,5 +1,15 @@
 # Handoff
 
+## Downstream motivation and results streamlined: 2026-10-27
+
+The opening now explicitly evaluates both engagement and downstream health.
+The delayed-benefit illustration is slide 15, before the paper scope on 16.
+The separate continuation-precision table and paper synthesis were dropped.
+The C/F case-study finding is one upfront bullet on cohort slide 30.
+The simulation story now uses the mechanism comparison (28) and coverage
+check (29). There are 43 main slides and eight backups, with 38:20 and
+30:00 rehearsal plans. All saved estimates and figures remain unchanged.
+
 ## Normalization moved before results: 2026-10-27
 
 The single normalization slide is now 20, immediately after the raw score
