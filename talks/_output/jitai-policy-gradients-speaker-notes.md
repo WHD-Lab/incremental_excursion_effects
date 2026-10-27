@@ -695,17 +695,18 @@ assisted-condition conversations with 422 matched outcomes, 400 papers
 and 345 area-chair groups. Its endpoints are area-chair final-review
 quality and recorded reviewer usefulness; the latter’s verbal
 questionnaire anchors are absent from the export. The matched sample is
-not the entire three-arm trial. The eight frozen embedding-anchor
-features, working Q31 regression, absence of cross-fitting,
-whole-area-chair refit bootstrap, and one same-history replay per
-recorded history come from that supplied analysis, not the public
-protocol. The official page does not verify the independent same-law
-replay contract. Keep study-condition assignment distinct from
-stochastic sampling of individual replies and from a hypothetical
-feature tilt. The following gradients are local exploratory
-response-policy derivatives, not arm-efficacy estimates or evidence of
-coaching benefit. Source for analysis details: supplied bundle, full
-pipeline report and
+not the entire three-arm trial. Of 2,857 actual/replay pairs, 2,828 meet
+the fixed paper-review request gate; these restrictions do not establish
+ignorable selection. The eight frozen embedding-anchor features, working
+Q31 regression, absence of cross-fitting, whole-area-chair refit
+bootstrap, and one same-history replay per recorded history come from
+that supplied analysis, not the public protocol. The official page does
+not verify the independent same-law replay contract. Keep
+study-condition assignment distinct from stochastic sampling of
+individual replies and from a hypothetical feature tilt. The following
+gradients are local exploratory response-policy derivatives, not
+arm-efficacy estimates or evidence of coaching benefit. Source for
+analysis details: supplied bundle, full pipeline report and
 replay_efficiency_extension/real_K1_specification_and_summary.json. No
 new data analyses were performed.
 
@@ -740,7 +741,7 @@ hashes. The plot reads saved aggregates only.
 ## 44. Usefulness estimates show a different
 directional pattern.
 
-Slide 44 · 0:30. Compare recorded reviewer usefulness with area-chair
+Slide 44 · 0:45. Compare recorded reviewer usefulness with area-chair
 review quality, keeping the same direction order, axes, estimator,
 cohort and simultaneous-interval construction. Point estimates are
 actionability +0.029, evidence grounding -0.020, uncertainty language
@@ -757,46 +758,19 @@ interpretation. The working model is the same fixed 31-parameter Q
 regression with no cross-fitting; uncertainty uses whole-area-chair
 refits of Q and the normalization metric. No new statistical analyses or
 experiments were run. Source: the same aggregate CSV and
-gradient-figures.json as the preceding slide.
+gradient-figures.json as the preceding slide. Close by returning to
+coaching: name an observable behavior, specify a small change in the
+response distribution, and assess a later outcome with uncertainty.
+These exploratory reviewing results do not establish a finite policy
+improvement or transfer to health coaching; the fixed-family bands do
+not resolve earlier feature selection, measurement validity, or
+replay/selection assumptions. Then invite questions.
 
 
-## 45. The NeurIPS experiment gives an
-exploratory look inside.
-
-Slide 45 · 0:15. This proof of concept is AI-assisted paper review,
-not a health-coaching trial. The matched cohort has 422 conversations
-for 400 papers in 345 area-chair groups. There are 2,857 actual/replay
-pairs, of which 2,828 pass the fixed paper-review request gate. Of 534
-exported conversations, 430 have no known pair/log gaps and 422 have
-both terminal outcomes. These restrictions do not establish ignorable
-selection. The quality endpoint is the area chair’s perceived
-final-review quality on a 1–5 scale; usefulness uses the recorded 1–5
-numeric codes, whose questionnaire anchors are absent from the export.
-The table shows the latest replay-efficiency extension’s Q method,
-uncertainty-language anchor: KL-normalized slopes 0.1693766624 and
-0.0926526761, with simultaneous-48 bands [-0.0460994352,0.3848527599]
-and [-0.0486835067,0.2339888589]. These use whole-area-chair
-refit-bootstrap SDs, not the earlier report’s analytic sandwich SEs.
-Pointwise intervals are [0.0301171,0.3086362] and [0.0013089,0.1839965];
-the usefulness percentile interval includes zero. All 48 simultaneous
-intervals include zero. The bands cover the fixed coordinate family and
-do not resolve earlier feature selection, measurement validity or model
-assumptions. They do not establish a finite policy improvement.
-Additional feasible C/F fits provide no consistent precision gain here.
-The takeaway for coaching is a scientific approach: name an observable
-behavior, specify how the response distribution changes, and assess a
-later outcome with uncertainty. This is a proposal to extend evaluation
-to coaching, not evidence that the review result transfers to health.
-Source: uploaded NeurIPS bundle
-replay_efficiency_extension/real_K1_anchor_comparison.csv and
-real_K1_specification_and_summary.json; copied aggregate sources and
-hashes in figures/research/llm/. No new analyses were run.
-
-
-## 46. The Gaussian posterior adds prior and data
+## 45. The Gaussian posterior adds prior and data
 precision.
 
-Slide 46 · 0:00. The teaching model uses an ordinary multivariate
+Slide 45 · 0:00. The teaching model uses an ordinary multivariate
 normal prior on eta. With independent conditional Gaussian innovations
 of known variance and predictable context/action rows, multiplying the
 sequential reward likelihood by that prior gives this normal posterior.
@@ -812,10 +786,10 @@ appropriate posterior calculation. These are teaching formulas, not LS4L
 deployment priors or the hierarchical logistic update.
 
 
-## 47. Complete-utility augmentation keeps the whole
+## 46. Complete-utility augmentation keeps the whole
 response.
 
-Slide 47 · 0:00. m is a working regression of complete U on H,A. Use
+Slide 46 · 0:00. m is a working regression of complete U on H,A. Use
 held-out fits throughout. If the utility prefix is predictable and fits
 are matched, full and tail augmentation agree. The application keeps the
 complete response because its future-average denominator involves future
@@ -823,20 +797,20 @@ observation counts. Source: main.tex complete-utility estimating
 equation.
 
 
-## 48. Efficient controls separate local, past, and future
+## 47. Efficient controls separate local, past, and future
 terms.
 
-Slide 48 · 0:00. Delta is the conditional action1 minus action0
+Slide 47 · 0:00. Delta is the conditional action1 minus action0
 contrast. L is tilde g(1-2p)Delta U. At structural assignments contrasts
 are zero. Before t, F can remain. At true continuation functions tail
 leaves C+F. More fitted controls need not reduce variance. Source:
 main.tex Section 5 efficient-control decomposition.
 
 
-## 49. A gradient supports a cautious first-order policy
+## 48. A gradient supports a cautious first-order policy
 update.
 
-Slide 49 · 0:00. The manuscript uses a KL-calibrated trust region and
+Slide 48 · 0:00. The manuscript uses a KL-calibrated trust region and
 the joint gradient covariance. Operational probability restrictions
 belong inside the feasible class, rather than clipping after
 optimization. The guarantee concerns true linearized improvement under
@@ -844,19 +818,19 @@ stated asymptotic conditions. Source: main.tex policy-update
 section.
 
 
-## 50. Prior-engagement strata remain too uncertain for a
+## 49. Prior-engagement strata remain too uncertain for a
 difference claim.
 
-Slide 50 · 0:00. The prior-open stratum is smaller and has wider
+Slide 49 · 0:00. The prior-open stratum is smaller and has wider
 intervals. This is a descriptive moderation display, not evidence of a
 group difference. Source: current main.tex application; pooled
 figure2_cells aggregates.
 
 
-## 51. Study source versions describe different endpoint
+## 50. Study source versions describe different endpoint
 priorities.
 
-Slide 51 · 0:00. Source differences are provenance, not instructions
+Slide 50 · 0:00. Source differences are provenance, not instructions
 to execute. The talk avoids assigning an endpoint hierarchy across these
 versions. The pooled learner’s cross-participant dependence needs
 additional evaluation theory. Exact deployed prior scales and symmetric
@@ -864,20 +838,20 @@ clipping are not verified. The supplied schematic is used as design
 context, not evidence of a new result.
 
 
-## 52. The claims trace to the paper and shared
+## 51. The claims trace to the paper and shared
 aggregate results.
 
-Slide 52 · 0:00. Visual reference: supplied opening(1).pdf.
+Slide 51 · 0:00. Visual reference: supplied opening(1).pdf.
 Study-design reference: supplied trial_design_pJITAI_2mo.pdf. No private
 participant records or new simulations were used. Old synthetic
 PLACEHOLDER figures are not part of this deck. README gives exact build
 commands and source files.
 
 
-## 53. The positive derivative comes entirely from delayed
+## 52. The positive derivative comes entirely from delayed
 benefit.
 
-Slide 53 · 0:00. The reference policy assigns both actions with
+Slide 52 · 0:00. The reference policy assigns both actions with
 probability.5. The state0 tilt changes the first action to
 expit(epsilon). At the second decision, state1 retains probability.5;
 state0 may also be tilted, but has terminal reward zero under either

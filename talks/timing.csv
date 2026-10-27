@@ -42,13 +42,12 @@ slide,headline,section,seconds
 41,A replay supplies the reference at the same history.,LLMs and AI coaching,45
 42,The NeurIPS experiment studies AI-assisted reviewing.,LLMs and AI coaching,40
 43,Review-quality estimates vary across response directions.,LLMs and AI coaching,30
-44,Usefulness estimates show a different directional pattern.,LLMs and AI coaching,30
-45,The NeurIPS experiment gives an exploratory look inside.,LLMs and AI coaching,15
-46,The Gaussian posterior adds prior and data precision.,Backup,0
-47,Complete-utility augmentation keeps the whole response.,Backup,0
-48,"Efficient controls separate local, past, and future terms.",Backup,0
-49,A gradient supports a cautious first-order policy update.,Backup,0
-50,Prior-engagement strata remain too uncertain for a difference claim.,Backup,0
-51,Study source versions describe different endpoint priorities.,Backup,0
-52,The claims trace to the paper and shared aggregate results.,Backup,0
-53,The positive derivative comes entirely from delayed benefit.,Backup,0
+44,Usefulness estimates show a different directional pattern.,LLMs and AI coaching,45
+45,The Gaussian posterior adds prior and data precision.,Backup,0
+46,Complete-utility augmentation keeps the whole response.,Backup,0
+47,"Efficient controls separate local, past, and future terms.",Backup,0
+48,A gradient supports a cautious first-order policy update.,Backup,0
+49,Prior-engagement strata remain too uncertain for a difference claim.,Backup,0
+50,Study source versions describe different endpoint priorities.,Backup,0
+51,The claims trace to the paper and shared aggregate results.,Backup,0
+52,The positive derivative comes entirely from delayed benefit.,Backup,0

@@ -1,5 +1,15 @@
 # Handoff
 
+## Redundant closing result removed: 2026-10-27
+
+The main talk now ends on slide 44, the reviewer-usefulness gradients. The
+selected uncertainty-language table was redundant with slides 43–44 and has
+been removed. The coaching takeaway and questions transition are in slide
+44 notes, with the exploratory/transfer qualifications retained. There are
+44 main slides and eight backups (45–52); the 40:00 plan is unchanged by
+allowing 15 seconds for the verbal close. No estimates, figures, manuscript
+files or analysis code changed. Older entries describe earlier deck versions.
+
 ## AI-coaching setup before the NeurIPS example: 2026-10-27
 
 The extension now begins with a navy future-direction divider (37), the

@@ -1,8 +1,8 @@
 # Talk outline — 40 minutes
 
-**45 main slides + 8 backup slides.** Timings total 40:00, excluding Q&A. The AI-coaching extension now starts with a navy divider and a generic conversation-to-outcome example. Stochastic replies with unknown full-response probabilities motivate the tilt and replay. The NeurIPS experiment is introduced only after replay, reusing the diagram for review assistance.
+**44 main slides + 8 backup slides.** Timings total 40:00, excluding Q&A. The AI-coaching extension now starts with a navy divider and a generic conversation-to-outcome example. Stochastic replies with unknown full-response probabilities motivate the tilt and replay. The NeurIPS experiment is introduced only after replay, reusing the diagram for review assistance.
 
-The methods sequence remains complete-utility mean-model augmentation (21), Bellman (22), explicit plug-in (23), C/F intuition (24), and cross-fitting (25). The nine-slide AI-coaching ending is paced at 4:30.
+The methods sequence remains complete-utility mean-model augmentation (21), Bellman (22), explicit plug-in (23), C/F intuition (24), and cross-fitting (25). The eight-slide AI-coaching ending is paced at 4:30.
 
 ## Timing map
 
@@ -16,8 +16,8 @@ The methods sequence remains complete-utility mean-model augmentation (21), Bell
 | Simulations | 26–29 | 3:50 |
 | Case study | 30–34 | 5:00 |
 | Takeaways | 35–36 | 1:15 |
-| LLMs and AI coaching | 37–45 | 4:30 |
-| **Total** | **1–45** | **40:00** |
+| LLMs and AI coaching | 37–44 | 4:30 |
+| **Total** | **1–44** | **40:00** |
 
 ## Headlines and pace
 
@@ -66,8 +66,7 @@ The methods sequence remains complete-utility mean-model augmentation (21), Bell
 | 41 | A replay supplies the reference at the same history. | 0:45 |
 | 42 | The NeurIPS experiment studies AI-assisted reviewing. | 0:40 |
 | 43 | Review-quality estimates vary across response directions. | 0:30 |
-| 44 | Usefulness estimates show a different directional pattern. | 0:30 |
-| 45 | The NeurIPS experiment gives an exploratory look inside. | 0:15 |
+| 44 | Usefulness estimates show a different directional pattern. | 0:45 |
 
 ## A 30-minute version
 
@@ -75,11 +74,11 @@ Omit slides 3, 5, 9, 13, 20, 27, 29, and 34, folding their essential points into
 
 ## A 40-minute version
 
-Use all 45 main slides at the timings above. The nine-slide extension is 4:30; case-study precision commentary and the preceding synthesis/preliminary transition are shortened by 30 seconds in total to retain 40:00. Neither the Bayesian TS block nor the revised mean-model/Bellman sequence is shortened. These are planning timings for rehearsal.
+Use all 44 main slides at the timings above. The eight-slide extension is 4:30; case-study precision commentary and the preceding synthesis/preliminary transition are shortened by 30 seconds in total to retain 40:00. Neither the Bayesian TS block nor the revised mean-model/Bellman sequence is shortened. The final gradient slide includes 15 seconds for the verbal close and questions transition. These are planning timings for rehearsal.
 
 ## Backup slides
 
-46: Gaussian posterior; 47: complete-utility augmentation; 48: efficient controls and C/F; 49: cautious policy update; 50: prior-engagement strata; 51: endpoint source versions; 52: references; 53: exact delayed-benefit derivation.
+45: Gaussian posterior; 46: complete-utility augmentation; 47: efficient controls and C/F; 48: cautious policy update; 49: prior-engagement strata; 50: endpoint source versions; 51: references; 52: exact delayed-benefit derivation.
 
 ## Evidence and interpretation
 
@@ -93,7 +92,7 @@ The current paper's application uses 101 fixed-policy participants and 4,831 eli
 
 ## Zero-immediate-effect example
 
-Slide 26 is an exact two-decision teaching illustration. Everyone starts in state 0; prompting has zero immediate effect there, but changes the probability of reaching responsive state 1 from 0.2 to 0.8. Future prompt odds increase only in state 0, while state 1 delivery remains 0.5. For terminal utility Y3=S2*A2, the future-path derivative is exactly +0.075. This isolates delayed benefit; it does not rely on averaging opposite immediate effects or increasing delivery in state 1. The original paper simulation is unchanged. Backup 53 gives the derivation, and the figure script verifies it by exact rational enumeration.
+Slide 26 is an exact two-decision teaching illustration. Everyone starts in state 0; prompting has zero immediate effect there, but changes the probability of reaching responsive state 1 from 0.2 to 0.8. Future prompt odds increase only in state 0, while state 1 delivery remains 0.5. For terminal utility Y3=S2*A2, the future-path derivative is exactly +0.075. This isolates delayed benefit; it does not rely on averaging opposite immediate effects or increasing delivery in state 1. The original paper simulation is unchanged. Backup 52 gives the derivation, and the figure script verifies it by exact rational enumeration.
 
 ## Bellman recursion and efficiency intuition
 
@@ -110,7 +109,7 @@ The LS4L section’s closing slide 36 now shows the earlier exploratory adaptive
 
 ## NeurIPS gradients across directions
 
-Slides 43–44 show all eight Q-method directions, separately for area-chair review quality and recorded reviewer usefulness, with identical axes. The plots include exact rounded points and original simultaneous 48-estimate bands from the supplied aggregate CSV. The family includes eight anchors, two outcomes, and three methods; it has not been recomputed for the displayed subset. All bands include zero. Criticism is the positive pole of critical valence, and agreement refers to the user’s assessment. The estimates do not support prescriptions to remove reasoning or technical detail, disagree with users, or infer isolated edits. Slide 45 retains the uncertainty-language summary as the closing example.
+Slides 43–44 show all eight Q-method directions, separately for area-chair review quality and recorded reviewer usefulness, with identical axes. The plots include exact rounded points and original simultaneous 48-estimate bands from the supplied aggregate CSV. The family includes eight anchors, two outcomes, and three methods; it has not been recomputed for the displayed subset. All bands include zero. Criticism is the positive pole of critical valence, and agreement refers to the user’s assessment. The estimates do not support prescriptions to remove reasoning or technical detail, disagree with users, or infer isolated edits. The talk ends on slide 44; its notes return to the coaching motivation and invite questions without repeating selected estimates.
 
 
 ## Intervention goal before experimental design
@@ -125,4 +124,4 @@ Slide 21 replaces generic fitted controls with an outcome mean model and the res
 
 ## AI-coaching narrative before the application
 
-37: navy future-extension divider; 38: Nature/Bloom motivation; 39: generic coaching conversation; 40: whole-response tilt; 41: same-history replay; 42: NeurIPS reviewing design with a matching conversation diagram; 43–44: directional gradients; 45: exploratory closing summary. The generic introduction contains no NeurIPS-specific details. Coaching endpoints and dialogue are illustrative. The official conference page supports the study-design description; the supplied bundle supports the matched analysis cohort, replay information, measurements and results. Condition assignment and response sampling are distinct mechanisms.
+37: navy future-extension divider; 38: Nature/Bloom motivation; 39: generic coaching conversation; 40: whole-response tilt; 41: same-history replay; 42: NeurIPS reviewing design with a matching conversation diagram; 43–44: directional gradients and the verbal close. The generic introduction contains no NeurIPS-specific details. Coaching endpoints and dialogue are illustrative. The official conference page supports the study-design description; the supplied bundle supports the matched analysis cohort, replay information, measurements and results. Condition assignment and response sampling are distinct mechanisms.
