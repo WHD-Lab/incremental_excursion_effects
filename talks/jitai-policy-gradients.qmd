@@ -1,11 +1,11 @@
 ---
-title: "Assessing the downstream impact of personalized JITAIs"
-subtitle: "Future-path incremental excursion effects"
+title: "Did the RL Work? Testing Local Policy Improvement in mHealth"
+subtitle: "Policy improvement via future-path incremental excursion effects"
 author: "Walter Dempsey"
 affiliation: "Department of Biostatistics · University of Michigan"
 talk-label: "RESEARCH TALK"
 date: "Research seminar"
-footer: "Assessing downstream impact · Walter Dempsey"
+footer: "Did the RL Work? · Walter Dempsey"
 # AND: Tailored support can help people manage chronic illness in everyday life.
 # BUT: We do not yet know when a chosen support component helps most, or its downstream impact.
 # THEREFORE: Use repeated randomization to learn delivery rules, then assess a local change in future delivery.

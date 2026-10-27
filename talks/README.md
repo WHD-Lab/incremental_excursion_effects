@@ -1,6 +1,6 @@
 # The downstream-impact talk
 
-The current talk is **Assessing the downstream impact of personalized JITAIs**: 44 main slides timed for 40 minutes, with eight backup slides, editable equations, speaker notes, and a fully offline presentation. It follows chronic-illness support → JITAIs → MRTs → LS4L → Bayesian Thompson sampling → the downstream question → methods → simulations → case study → LLMs and AI coaching. The navy/maize style follows the user's supplied workshop opening PDF. The original warm-paper specimen and design files are retained separately.
+The current talk is **Did the RL Work? Testing Local Policy Improvement in mHealth**, subtitled **Policy improvement via future-path incremental excursion effects**: 44 main slides timed for 40 minutes, with eight backup slides, editable equations, speaker notes, and a fully offline presentation. It follows chronic-illness support → JITAIs → MRTs → LS4L → Bayesian Thompson sampling → the downstream question → methods → simulations → case study → LLMs and AI coaching. The navy/maize style follows the user's supplied workshop opening PDF. The original warm-paper specimen and design files are retained separately.
 
 ## Review or present
 

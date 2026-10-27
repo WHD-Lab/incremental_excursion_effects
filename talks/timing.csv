@@ -1,5 +1,5 @@
 slide,headline,section,seconds
-1,Assessing the downstream impact of personalized JITAIs,Opening,30
+1,Did the RL Work? Testing Local Policy Improvement in mHealth,Opening,30
 2,Personalized JITAIs support daily chronic illness care.,"JITAIs, MRTs, LS4L",65
 3,An MRT randomizes delivery to learn when support helps.,"JITAIs, MRTs, LS4L",50
 4,"Here, a pJITAI learns a person-specific delivery rule.","JITAIs, MRTs, LS4L",50

@@ -23,7 +23,7 @@ The methods sequence remains complete-utility mean-model augmentation (21), Bell
 
 | Slide | Headline | Time |
 |---:|:---|---:|
-| 1 | Assessing the downstream impact of personalized JITAIs | 0:30 |
+| 1 | Did the RL Work? Testing Local Policy Improvement in mHealth | 0:30 |
 | 2 | Personalized JITAIs support daily chronic illness care. | 1:05 |
 | 3 | An MRT randomizes delivery to learn when support helps. | 0:50 |
 | 4 | Here, a pJITAI learns a person-specific delivery rule. | 0:50 |

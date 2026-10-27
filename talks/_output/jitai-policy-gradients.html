@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Offline research presentation with native MathML and speaker notes"><title>Assessing the downstream impact of personalized JITAIs</title><style>/* Navy, maize, white: the user's October workshop template. */
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Offline research presentation with native MathML and speaker notes"><title>Did the RL Work? Testing Local Policy Improvement in mHealth</title><style>/* Navy, maize, white: the user's October workshop template. */
 :root{--navy:#00274c;--maize:#ffcb05;--ink:#17334d;--soft:#586b7a;--rule:#dce3e9;--wash:#f1f5f8;--scale:1}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,"Liberation Sans",sans-serif;color:var(--navy);background:#001b35}body{overflow:hidden}
 .stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--scale));transform-origin:center}
@@ -34,7 +34,7 @@ section.llm-gradients{padding-top:36px}section.llm-gradients h2{font-size:40px;l
 section.compact.augmentation-math h2{font-size:40px;line-height:1.1;margin-bottom:18px}.compact.augmentation-math .mathframe{font-size:27px;padding:16px 7px;margin:8px 0 14px}.augmentation-math .gloss{font-size:23px;line-height:1.3;margin-top:14px}.compact.augmentation-math .figure-caption{font-size:20px;line-height:1.3;margin-top:10px}.augmentation-math .note{font-size:22px;line-height:1.3;padding:14px 20px;margin:8px 0}.augmentation-math .mathkey{font-size:20px;gap:24px}
 /* Matching coaching and review-assistance conversations. */
 section.conversation-slide{padding-top:38px}section.conversation-slide h2{font-size:40px;line-height:1.1;margin-bottom:18px}.conversation-slide .sketch{flex-shrink:0}.conversation-slide .sketch img{max-height:330px;max-width:100%;width:auto;height:auto}.conversation-slide .lede{font-size:27px;line-height:1.3;max-width:1136px}.conversation-slide .figure-caption{font-size:21px;line-height:1.3;margin-top:10px}.conversation-slide .mathframe{font-size:28px;padding:14px 8px;margin:10px 0 14px}.conversation-slide .gloss{font-size:23px;line-height:1.3;margin-top:12px}.conversation-slide .note{font-size:22px;line-height:1.3;padding:14px 20px;margin:8px 0}
-</style></head><body><main class="stage"><div class="slides"><section id="title-slide" class="slide title-slide"><div class="eyebrow">RESEARCH TALK</div><h1>Assessing the downstream impact of personalized JITAIs</h1><p class="subtitle">Future-path incremental excursion effects</p><p class="author">Walter Dempsey</p><p class="affiliation">Department of Biostatistics · University of Michigan</p><aside class="notes"><p>0:30. Introduce the scientific question: how can we assess the downstream impact of an intervention that learns to personalize its delivery? The talk follows one motivating study from the trial design to the causal target and its evaluation.</p></aside><div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>1</span></div></section>
+</style></head><body><main class="stage"><div class="slides"><section id="title-slide" class="slide title-slide"><div class="eyebrow">RESEARCH TALK</div><h1>Did the RL Work? Testing Local Policy Improvement in mHealth</h1><p class="subtitle">Policy improvement via future-path incremental excursion effects</p><p class="author">Walter Dempsey</p><p class="affiliation">Department of Biostatistics · University of Michigan</p><aside class="notes"><p>0:30. Introduce the scientific question: how can we assess the downstream impact of an intervention that learns to personalize its delivery? The talk follows one motivating study from the trial design to the causal target and its evaluation.</p></aside><div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>1</span></div></section>
 <section id="personalized-jitais-support-daily-chronic-illness-care." class="slide level2 compact jitai-overview">
 <h2 class="compact jitai-overview">Personalized JITAIs support daily
 chronic illness care.</h2>
@@ -92,7 +92,7 @@ Ongoing Health Behavior Support, Annals of Behavioral Medicine
 52(6):446–462, DOI 10.1007/s12160-016-9830-8, especially Table 1 and the
 design principles; current manuscript Introduction and LS4L context.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>2</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>2</span></div></section>
 
 <section id="an-mrt-randomizes-delivery-to-learn-when-support-helps." class="slide level2 compact mrt-learning">
 <h2 class="compact mrt-learning">An MRT randomizes delivery to learn
@@ -149,7 +149,7 @@ developing just-in-time adaptive interventions, Health Psychology
 34(Suppl):1220–1228, DOI 10.1037/hea0000305; Nahum-Shani et al. (2018);
 main.tex Introduction and Identification.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>3</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>3</span></div></section>
 
 <section id="here-a-pjitai-learns-a-person-specific-delivery-rule." class="slide level2">
 <h2>Here, a pJITAI learns a person-specific delivery rule.</h2>
@@ -178,7 +178,7 @@ personalized arm; an MRT need not use Thompson sampling, and a JITAI
 need not be randomized. Source: Nahum-Shani et al. (2018); Gonzalez et
 al., Practical considerations; current manuscript application.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>4</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>4</span></div></section>
 
 <section id="lowsalt4life-brings-the-question-into-everyday-decisions." class="slide level2">
 <h2>LowSalt4Life brings the question into everyday decisions.</h2>
@@ -205,7 +205,7 @@ merging endpoint hierarchies across source versions. The talk names the
 outcomes without assigning a hierarchy. Source: supplied schematic;
 Dorsch et al. protocol; main.tex application.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>5</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>5</span></div></section>
 
 <section id="ls4l-randomizes-strategies-and-individual-prompts." class="slide level2">
 <h2>LS4L randomizes strategies and individual prompts.</h2>
@@ -226,7 +226,7 @@ follow-up. Later analyses use fixed-arm labels supplied in the extract,
 including first-phase summaries. Source: supplied
 trial_design_pJITAI_2mo.pdf; main.tex application.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>6</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>6</span></div></section>
 
 <section id="the-learning-reward-is-app-opening-within-30-minutes." class="slide level2">
 <h2>The learning reward is app opening within 30 minutes.</h2>
@@ -253,7 +253,7 @@ The application later aggregates observed openings over the remaining
 recorded opportunities. Source: supplied schematic; main.tex
 application; Gonzalez algorithm report.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>7</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>7</span></div></section>
 
 <section id="a-bayesian-linear-model-makes-the-reward-calculation-explicit." class="slide level2 compact">
 <h2 class="compact">A Bayesian linear model makes the reward calculation
@@ -288,7 +288,7 @@ history and action. LS4L has Bernoulli engagement and hierarchical
 logistic regression. Source: standard normal linear model; Gonzalez et
 al. for the deployed-model distinction.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>8</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>8</span></div></section>
 
 <section id="a-normal-prior-gives-a-normal-posterior-for-the-coefficients." class="slide level2">
 <h2>A normal prior gives a normal posterior for the coefficients.</h2>
@@ -325,7 +325,7 @@ rules contribute no additional reward-model parameter factor to this
 likelihood update. That fact does not establish frequentist coverage for
 arbitrary downstream estimators.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>9</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>9</span></div></section>
 
 <section id="thompson-sampling-sends-when-a-sampled-benefit-is-positive." class="slide level2 compact">
 <h2 class="compact">Thompson sampling sends when a sampled benefit is
@@ -360,7 +360,7 @@ specified analytic normal distribution, not simulated or clinical
 evidence. This contextual-bandit rule optimizes the immediate modeled
 reward, leaving the downstream evaluation question open.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>10</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>10</span></div></section>
 
 <section id="complexity-1-the-prior-shapes-how-personalization-starts." class="slide level2 compact">
 <h2 class="compact">Complexity 1: the prior shapes how personalization
@@ -403,7 +403,7 @@ probability regardless of its variance; prior scale changes learning
 after data, not that initial symmetry. A tighter prior can pull the
 posterior mean toward zero as well as reduce posterior variance.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>11</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>11</span></div></section>
 
 <section id="complexity-2-monitor-the-randomization." class="slide level2 calibration compact">
 <h2 class="calibration compact">Complexity 2: monitor the
@@ -435,7 +435,7 @@ assess treatment-effect interval coverage or clinical benefit. Source:
 user-supplied original figure; Gonzalez et al., arXiv:2511.08719v1,
 Section3.3.1 and Figure2.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>12</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>12</span></div></section>
 
 <section id="ls4l-shares-information-and-updates-the-policy-in-batches." class="slide level2">
 <h2>LS4L shares information and updates the policy in batches.</h2>
@@ -461,7 +461,7 @@ probability bound, but exact deployed prior scales and a symmetric lower
 bound are not established in the inspected report. Source: Gonzalez et
 al.; current manuscript application.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>13</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>13</span></div></section>
 
 <section id="what-is-the-impact-of-the-pjitai-on-distal-outcomes" class="slide level2 statement">
 <h2 class="statement">What is the impact of the pJITAI on distal
@@ -477,7 +477,7 @@ aim concerns downstream benefit under a sequence of decisions. The paper
 answers a particular local version of this broader question. State that
 scope explicitly on the next slide.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>14</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>14</span></div></section>
 
 <section id="the-paper-assesses-a-local-change-in-future-delivery." class="slide level2">
 <h2>The paper assesses a local change in future delivery.</h2>
@@ -503,7 +503,7 @@ overall clinical effect of the pooled adaptive learner. A derivative is
 the initial slope of value, not the value of replacing the whole policy.
 Source: main.tex Setup, Application, Discussion.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>15</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>15</span></div></section>
 
 <section id="specify-the-outcome-starting-time-and-direction." class="slide level2">
 <h2>Specify the outcome, starting time, and direction.</h2>
@@ -535,7 +535,7 @@ direction is prespecified and may depend on evolving pre-action history.
 Direction differs from moderation by characteristics measured at the
 start. Source: main.tex Sections 2 and 4.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>16</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>16</span></div></section>
 
 <section id="tilt-the-odds-at-every-remaining-eligible-decision." class="slide level2">
 <h2>Tilt the odds at every remaining eligible decision.</h2>
@@ -568,7 +568,7 @@ probabilities and eligibility. The numerical example is arithmetic, not
 an empirical estimate. Source: main.tex incremental-intervention
 definition.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>17</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>17</span></div></section>
 
 <section id="the-target-is-the-slope-of-value-at-the-trial-policy." class="slide level2 center-math">
 <h2 class="center-math">The target is the slope of value at the trial
@@ -604,7 +604,7 @@ sufficiently small movement under differentiability, rather than the
 value of a finite replacement policy. Source: main.tex estimand
 definition and likelihood-ratio identification theorem.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>18</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>18</span></div></section>
 
 <section id="differentiating-the-product-leaves-a-sum-of-centered-actions." class="slide level2 center-math">
 <h2 class="center-math">Differentiating the product leaves a sum of
@@ -629,7 +629,7 @@ sequential randomization, and differentiation regularity. A score sum
 does not make precision independent of horizon. Source: main.tex
 score-identification theorem.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>19</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>19</span></div></section>
 
 <section id="each-decision-can-affect-the-rest-of-the-trajectory." class="slide level2">
 <h2>Each decision can affect the rest of the trajectory.</h2>
@@ -652,7 +652,7 @@ positivity requirements for this incremental target; it does not remove
 regularity or precision limitations. Source: main.tex Identification and
 Discussion.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>20</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>20</span></div></section>
 
 <section id="a-mean-model-augments-the-randomized-score." class="slide level2 compact center-math augmentation-math">
 <h2 class="compact center-math augmentation-math">A mean model augments
@@ -704,7 +704,7 @@ fitting when utility has a predictable additive prefix. Source: main.tex
 augmented estimation and full-versus-tail discussion; supplement
 Proposition on complete-utility augmentation.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>21</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>21</span></div></section>
 
 <section id="the-bellman-recursion-predicts-the-remaining-utility." class="slide level2 center-math compact">
 <h2 class="center-math compact">The Bellman recursion predicts the
@@ -750,7 +750,7 @@ next slide substitutes these Q fits into the mean-model augmentation
 just displayed; participant cross-fitting follows. Source: main.tex
 recursive characterization of tail utility and augmented estimation.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>22</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>22</span></div></section>
 
 <section id="plug-the-bellman-fits-into-the-augmented-score." class="slide level2 compact center-math augmentation-math">
 <h2 class="compact center-math augmentation-math">Plug the Bellman fits
@@ -802,7 +802,7 @@ remaining precision. Source: main.tex augmented estimation and
 fixed-weight backward-fitting construction; supplement complete-utility
 augmentation and backward-fitting propositions.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>23</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>23</span></div></section>
 
 <section id="predicting-utility-can-leave-precision-unused." class="slide level2">
 <h2>Predicting utility can leave precision unused.</h2>
@@ -839,7 +839,7 @@ gains, and additional F gains. Formal definitions remain available in
 backup for questions. Source: main.tex Section 5 efficiency
 decomposition and estimator ladder.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>24</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>24</span></div></section>
 
 <section id="fit-on-other-participants-then-quantify-uncertainty." class="slide level2">
 <h2>Fit on other participants, then quantify uncertainty.</h2>
@@ -875,7 +875,7 @@ convergence. Known propensities avoid propensity-fitting product-rate
 conditions. This theory does not cover the pooled adaptive arm. Source:
 main.tex large-sample theory and application.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>25</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>25</span></div></section>
 
 <section id="an-action-can-have-no-immediate-effect-and-still-help-later." class="slide level2 compact">
 <h2 class="compact">An action can have no immediate effect and still
@@ -909,7 +909,7 @@ has small or opposing immediate effects, not a full observed state with
 an identically zero effect. Exact rational enumeration verifies the
 teaching numbers. A derivation is in backup 43.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>26</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>26</span></div></section>
 
 <section id="continuation-regression-can-recover-most-available-precision." class="slide level2">
 <h2>Continuation regression can recover most available precision.</h2>
@@ -963,7 +963,7 @@ negligible further effect. These are setting-specific findings, not
 general efficiency guarantees. Source: main.tex7.2;
 section72_structured_20261023/section72_summary.tex.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>27</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>27</span></div></section>
 
 <section id="the-value-of-extra-controls-depends-on-the-mechanism." class="slide level2">
 <h2>The value of extra controls depends on the mechanism.</h2>
@@ -984,7 +984,7 @@ then all-time F another9–13 percent relative to C. All-time F includes
 pre-start decisions. Illustrative, not engagement-calibrated. Source:
 main.tex7.2; efficiency_ladder_core_20261021_recovered.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>28</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>28</span></div></section>
 
 <section id="better-precision-still-requires-a-coverage-check." class="slide level2">
 <h2>Better precision still requires a coverage check.</h2>
@@ -1023,7 +1023,7 @@ not a sound selection rule. Use these experiments to understand
 mechanisms. No simulations were run to prepare the talk. Source: current
 main.tex7.2; completed recovered-run coverage summaries.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>29</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>29</span></div></section>
 
 <section id="the-case-study-evaluates-the-fixed-policy-arm." class="slide level2">
 <h2>The case study evaluates the fixed-policy arm.</h2>
@@ -1053,7 +1053,7 @@ complete-utility regression retains the future observation count inside
 the response. Phase labels summarize day&lt;60, day60–119, and
 day&gt;=120. Source: main.tex application; pooled_paper_20261023.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>30</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>30</span></div></section>
 
 <section id="engagement-estimates-are-positive-with-substantial-uncertainty." class="slide level2">
 <h2>Engagement estimates are positive, with substantial
@@ -1074,7 +1074,7 @@ simultaneous. Do not infer phase differences or a firmly established
 overall engagement benefit. Source:
 pooled_paper_20261023/paper/lowsalt4life_table_augmented_direct.tex.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>31</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>31</span></div></section>
 
 <section id="uniformly-increasing-prompts-gives-imprecise-sbp-estimates." class="slide level2">
 <h2>Uniformly increasing prompts gives imprecise SBP estimates.</h2>
@@ -1100,7 +1100,7 @@ prior-engagement reallocation. It is not an overall adaptive-pJITAI arm
 effect. Source:
 pooled_paper_20261023/paper/lowsalt4life_table_sbp_augmented_direct.tex.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>32</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>32</span></div></section>
 
 <section id="sbp-estimates-depend-on-the-direction-of-reallocation." class="slide level2 compact">
 <h2 class="compact">SBP estimates depend on the direction of
@@ -1174,7 +1174,7 @@ pooled_paper_20261023/paper/lowsalt4life_table_sbp_signed_directions.tex
 and all_estimates.csv. Values transcribed programmatically from the
 saved aggregate CSV; no reanalysis.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>33</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>33</span></div></section>
 
 <section id="extra-corrections-do-not-consistently-improve-case-study-precision." class="slide level2">
 <h2>Extra corrections do not consistently improve case-study
@@ -1200,7 +1200,7 @@ simulations. Avoid calling one lower standard error proof of superior
 inference. Source: current main.tex application and pooled C/F aggregate
 comparison.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>34</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>34</span></div></section>
 
 <section id="downstream-evaluation-starts-by-naming-a-change-we-can-assess." class="slide level2">
 <h2>Downstream evaluation starts by naming a change we can assess.</h2>
@@ -1233,7 +1233,7 @@ availability. Present theory uses independent trajectories and
 fixed-horizon asymptotics. Policy updating is a downstream use, in
 backup.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>35</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>35</span></div></section>
 
 <section id="preliminary-signals-point-to-the-potential-of-pjitais." class="slide level2 compact">
 <h2 class="compact">Preliminary signals point to the potential of
@@ -1299,7 +1299,7 @@ lowsalt4life_all_estimates.csv; historical run manifest and earlier
 supplement caption explicitly labeling the intervals descriptive. No
 reanalysis or manuscript changes.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>36</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>36</span></div></section>
 
 <section id="extension-to-ai-coaching" class="slide level2 divider">
 <h2 class="divider">Extension to AI coaching</h2>
@@ -1317,7 +1317,7 @@ outcome. This is a methodological extension and an evaluation goal,
 rather than a claim that the preceding study establishes coaching
 benefit.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>37</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>37</span></div></section>
 
 <section id="ai-coaching-makes-the-downstream-question-richer." class="slide level2 paper-showcase compact">
 <h2 class="paper-showcase compact">AI coaching makes the downstream
@@ -1368,7 +1368,7 @@ DOI 10.1038/s41586-026-11161-8. Bloom citation: Jörke et al., Bloom:
 Designing for LLM-Augmented Behavior Change Interactions,
 arXiv:2510.05449v2, CHI 2026, DOI 10.1145/3772318.3790506.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>38</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>38</span></div></section>
 
 <section id="a-coaching-conversation-leads-to-a-later-outcome." class="slide level2 compact conversation-slide">
 <h2 class="compact conversation-slide">A coaching conversation leads to
@@ -1405,7 +1405,7 @@ data. Source: original matching conversation schematic,
 figures/research/llm/conversation-diagrams.json; general-action
 framework in the supplied working note.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>39</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>39</span></div></section>
 
 <section id="tilt-whole-responses-toward-a-named-behavior." class="slide level2 compact center-math">
 <h2 class="compact center-math">Tilt whole responses toward a named
@@ -1460,7 +1460,7 @@ use a fresh sample from that law. Source: the general-action
 response-policy working note. Study-specific measurements and results
 are introduced after replay.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>40</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>40</span></div></section>
 
 <section id="a-replay-supplies-the-reference-at-the-same-history." class="slide level2 compact center-math">
 <h2 class="compact center-math">A replay supplies the reference at the
@@ -1512,7 +1512,7 @@ the data-generating process. Source: general-action response-policy and
 replay working note, sampling experiment and target. This is the generic
 response-policy idea, before the empirical example.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>41</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>41</span></div></section>
 
 <section id="the-neurips-experiment-studies-ai-assisted-reviewing." class="slide level2 compact conversation-slide review-experiment">
 <h2 class="compact conversation-slide review-experiment">The NeurIPS
@@ -1565,7 +1565,7 @@ analysis details: supplied bundle, full pipeline report and
 replay_efficiency_extension/real_K1_specification_and_summary.json. No
 new data analyses were performed.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>42</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>42</span></div></section>
 
 <section id="review-quality-estimates-vary-across-response-directions." class="slide level2 llm-gradients">
 <h2 class="llm-gradients">Review-quality estimates vary across response
@@ -1606,7 +1606,7 @@ figures/research/llm/neurips-sources/real_K1_anchor_comparison.csv, Q
 and K=1 rows; gradient-figures.json records exact values and source
 hashes. The plot reads saved aggregates only.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>43</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>43</span></div></section>
 
 <section id="usefulness-estimates-show-a-different-directional-pattern." class="slide level2 llm-gradients">
 <h2 class="llm-gradients">Usefulness estimates show a different
@@ -1649,7 +1649,7 @@ improvement or transfer to health coaching; the fixed-family bands do
 not resolve earlier feature selection, measurement validity, or
 replay/selection assumptions. Then invite questions.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>44</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>44</span></div></section>
 
 <section id="the-gaussian-posterior-adds-prior-and-data-precision." class="slide level2 backup">
 <h2 class="backup">The Gaussian posterior adds prior and data
@@ -1687,7 +1687,7 @@ inference. Estimating sigma or changing the likelihood requires the
 appropriate posterior calculation. These are teaching formulas, not LS4L
 deployment priors or the hierarchical logistic update.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>Backup 1</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>Backup 1</span></div></section>
 
 <section id="complete-utility-augmentation-keeps-the-whole-response." class="slide level2 backup compact">
 <h2 class="backup compact">Complete-utility augmentation keeps the whole
@@ -1709,7 +1709,7 @@ complete response because its future-average denominator involves future
 observation counts. Source: main.tex complete-utility estimating
 equation.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>Backup 2</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>Backup 2</span></div></section>
 
 <section id="efficient-controls-separate-local-past-and-future-terms." class="slide level2 backup">
 <h2 class="backup">Efficient controls separate local, past, and future
@@ -1730,7 +1730,7 @@ are zero. Before t, F can remain. At true continuation functions tail
 leaves C+F. More fitted controls need not reduce variance. Source:
 main.tex Section 5 efficient-control decomposition.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>Backup 3</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>Backup 3</span></div></section>
 
 <section id="a-gradient-supports-a-cautious-first-order-policy-update." class="slide level2 backup">
 <h2 class="backup">A gradient supports a cautious first-order policy
@@ -1757,7 +1757,7 @@ optimization. The guarantee concerns true linearized improvement under
 stated asymptotic conditions. Source: main.tex policy-update
 section.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>Backup 4</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>Backup 4</span></div></section>
 
 <section id="prior-engagement-strata-remain-too-uncertain-for-a-difference-claim." class="slide level2 backup">
 <h2 class="backup">Prior-engagement strata remain too uncertain for a
@@ -1775,7 +1775,7 @@ intervals. This is a descriptive moderation display, not evidence of a
 group difference. Source: current main.tex application; pooled
 figure2_cells aggregates.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>Backup 5</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>Backup 5</span></div></section>
 
 <section id="study-source-versions-describe-different-endpoint-priorities." class="slide level2 backup">
 <h2 class="backup">Study source versions describe different endpoint
@@ -1822,7 +1822,7 @@ additional evaluation theory. Exact deployed prior scales and symmetric
 clipping are not verified. The supplied schematic is used as design
 context, not evidence of a new result.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>Backup 6</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>Backup 6</span></div></section>
 
 <section id="the-claims-trace-to-the-paper-and-shared-aggregate-results." class="slide level2 backup compact">
 <h2 class="backup compact">The claims trace to the paper and shared
@@ -1857,7 +1857,7 @@ participant records or new simulations were used. Old synthetic
 PLACEHOLDER figures are not part of this deck. README gives exact build
 commands and source files.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>Backup 7</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>Backup 7</span></div></section>
 
 <section id="the-positive-derivative-comes-entirely-from-delayed-benefit." class="slide level2 backup">
 <h2 class="backup">The positive derivative comes entirely from delayed
@@ -1902,7 +1902,7 @@ Monte Carlo samples or paper results were changed. Script/provenance:
 talks/scripts/make_delayed_benefit_example.py and
 talks/figures/research/zero-immediate-future.json.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>Backup 8</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>Backup 8</span></div></section>
 </div></main><div class="controls"><button id="prev" aria-label="Previous slide">←</button><button id="toggle-notes">Notes</button><button id="next" aria-label="Next slide">→</button></div><div class="position-label" id="position-label"></div><aside class="notes-panel" id="notes-panel"></aside><script>
 (() => {
  const slides = [...document.querySelectorAll('.slides > section')];

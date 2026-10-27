@@ -3,7 +3,7 @@
 Source: `jitai-policy-gradients.qmd`
 
 
-## 1. Assessing the downstream impact of personalized JITAIs
+## 1. Did the RL Work? Testing Local Policy Improvement in mHealth
 
 0:30. Introduce the scientific question: how can we assess the downstream impact of an intervention that learns to personalize its delivery? The talk follows one motivating study from the trial design to the causal target and its evaluation.
 
