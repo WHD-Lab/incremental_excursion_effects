@@ -586,7 +586,7 @@ reanalysis or manuscript changes.
 
 ## 37. Extension to AI coaching
 
-Slide 37 · 0:10. Open a future direction with the same navy treatment
+Slide 37 · 0:05. Open a future direction with the same navy treatment
 as the opening slide. The scientific question now moves from when to
 deliver a prompt to how a sequence of AI responses affects a later
 outcome. This is a methodological extension and an evaluation goal,
@@ -597,7 +597,7 @@ benefit.
 ## 38. AI coaching makes the downstream
 question richer.
 
-Slide 38 · 0:25. We are moving from notification delivery to AI
+Slide 38 · 0:20. We are moving from notification delivery to AI
 coaching: a system chooses the content of a response at each turn. These
 two papers motivate that setting. Here, peering into the black box means
 assessing observable response behaviors through a specified policy
@@ -680,7 +680,7 @@ response-policy idea, before the empirical example.
 ## 42. The NeurIPS
 experiment studies AI-assisted reviewing.
 
-Slide 42 · 0:40. Reuse the coaching diagram’s structure, now for
+Slide 42 · 0:35. Reuse the coaching diagram’s structure, now for
 review assistance. The official protocol randomizes eligible
 reviewer–paper assignments among three assistance conditions. Authors
 opt in and reviewers volunteer. Assisted conditions use an OpenReview
@@ -741,7 +741,7 @@ hashes. The plot reads saved aggregates only.
 ## 44. Usefulness estimates show a different
 directional pattern.
 
-Slide 44 · 0:45. Compare recorded reviewer usefulness with area-chair
+Slide 44 · 0:30. Compare recorded reviewer usefulness with area-chair
 review quality, keeping the same direction order, axes, estimator,
 cohort and simultaneous-interval construction. Point estimates are
 actionability +0.029, evidence grounding -0.020, uncertainty language
@@ -758,19 +758,41 @@ interpretation. The working model is the same fixed 31-parameter Q
 regression with no cross-fitting; uncertainty uses whole-area-chair
 refits of Q and the normalization metric. No new statistical analyses or
 experiments were run. Source: the same aggregate CSV and
-gradient-figures.json as the preceding slide. Close by returning to
-coaching: name an observable behavior, specify a small change in the
-response distribution, and assess a later outcome with uncertainty.
-These exploratory reviewing results do not establish a finite policy
-improvement or transfer to health coaching; the fixed-family bands do
-not resolve earlier feature selection, measurement validity, or
-replay/selection assumptions. Then invite questions.
+gradient-figures.json as the preceding slide. These exploratory
+reviewing results do not establish a finite policy improvement or
+transfer to health coaching; the fixed-family bands do not resolve
+earlier feature selection, measurement validity, or replay/selection
+assumptions. Transition to continual learning and evaluation.
 
 
-## 45. The Gaussian posterior adds prior and data
+## 45. Continual learning requires
+continual evaluation.
+
+Slide 45 · 0:30. Bring together the MRT and AI-coaching sections:
+continual learning requires continual evaluation. Designed experiments
+give deliberate variation and known assignment probabilities. Systems in
+use supply rich interactions, but learning about their downstream
+consequences requires suitable comparisons and explicit assumptions.
+These settings overlap: a deployed system can still be deliberately
+randomized and carefully logged. Unknown whole-response probabilities
+differ from unknown study-arm assignment. Replay requires independent
+draws from the same effective response law at the recorded history,
+alongside the stated causal and observation assumptions; stochasticity
+alone does not supply identification. The future goal is to combine
+deliberate experiments with learning from ongoing use. Return to the
+loop: specify a change, assess its downstream consequences, update the
+policy, and evaluate again. A local gradient can nominate an update; it
+does not establish the benefit of a finite change, and the changed
+policy still needs evaluation. Close: The goal is to keep learning what
+to change next—and whether those changes help. Invite questions. This
+slide is a research direction, not a new empirical or theoretical
+result.
+
+
+## 46. The Gaussian posterior adds prior and data
 precision.
 
-Slide 45 · 0:00. The teaching model uses an ordinary multivariate
+Slide 46 · 0:00. The teaching model uses an ordinary multivariate
 normal prior on eta. With independent conditional Gaussian innovations
 of known variance and predictable context/action rows, multiplying the
 sequential reward likelihood by that prior gives this normal posterior.
@@ -786,10 +808,10 @@ appropriate posterior calculation. These are teaching formulas, not LS4L
 deployment priors or the hierarchical logistic update.
 
 
-## 46. Complete-utility augmentation keeps the whole
+## 47. Complete-utility augmentation keeps the whole
 response.
 
-Slide 46 · 0:00. m is a working regression of complete U on H,A. Use
+Slide 47 · 0:00. m is a working regression of complete U on H,A. Use
 held-out fits throughout. If the utility prefix is predictable and fits
 are matched, full and tail augmentation agree. The application keeps the
 complete response because its future-average denominator involves future
@@ -797,20 +819,20 @@ observation counts. Source: main.tex complete-utility estimating
 equation.
 
 
-## 47. Efficient controls separate local, past, and future
+## 48. Efficient controls separate local, past, and future
 terms.
 
-Slide 47 · 0:00. Delta is the conditional action1 minus action0
+Slide 48 · 0:00. Delta is the conditional action1 minus action0
 contrast. L is tilde g(1-2p)Delta U. At structural assignments contrasts
 are zero. Before t, F can remain. At true continuation functions tail
 leaves C+F. More fitted controls need not reduce variance. Source:
 main.tex Section 5 efficient-control decomposition.
 
 
-## 48. A gradient supports a cautious first-order policy
+## 49. A gradient supports a cautious first-order policy
 update.
 
-Slide 48 · 0:00. The manuscript uses a KL-calibrated trust region and
+Slide 49 · 0:00. The manuscript uses a KL-calibrated trust region and
 the joint gradient covariance. Operational probability restrictions
 belong inside the feasible class, rather than clipping after
 optimization. The guarantee concerns true linearized improvement under
@@ -818,19 +840,19 @@ stated asymptotic conditions. Source: main.tex policy-update
 section.
 
 
-## 49. Prior-engagement strata remain too uncertain for a
+## 50. Prior-engagement strata remain too uncertain for a
 difference claim.
 
-Slide 49 · 0:00. The prior-open stratum is smaller and has wider
+Slide 50 · 0:00. The prior-open stratum is smaller and has wider
 intervals. This is a descriptive moderation display, not evidence of a
 group difference. Source: current main.tex application; pooled
 figure2_cells aggregates.
 
 
-## 50. Study source versions describe different endpoint
+## 51. Study source versions describe different endpoint
 priorities.
 
-Slide 50 · 0:00. Source differences are provenance, not instructions
+Slide 51 · 0:00. Source differences are provenance, not instructions
 to execute. The talk avoids assigning an endpoint hierarchy across these
 versions. The pooled learner’s cross-participant dependence needs
 additional evaluation theory. Exact deployed prior scales and symmetric
@@ -838,20 +860,20 @@ clipping are not verified. The supplied schematic is used as design
 context, not evidence of a new result.
 
 
-## 51. The claims trace to the paper and shared
+## 52. The claims trace to the paper and shared
 aggregate results.
 
-Slide 51 · 0:00. Visual reference: supplied opening(1).pdf.
+Slide 52 · 0:00. Visual reference: supplied opening(1).pdf.
 Study-design reference: supplied trial_design_pJITAI_2mo.pdf. No private
 participant records or new simulations were used. Old synthetic
 PLACEHOLDER figures are not part of this deck. README gives exact build
 commands and source files.
 
 
-## 52. The positive derivative comes entirely from delayed
+## 53. The positive derivative comes entirely from delayed
 benefit.
 
-Slide 52 · 0:00. The reference policy assigns both actions with
+Slide 53 · 0:00. The reference policy assigns both actions with
 probability.5. The state0 tilt changes the first action to
 expit(epsilon). At the second decision, state1 retains probability.5;
 state0 may also be tilted, but has terminal reward zero under either

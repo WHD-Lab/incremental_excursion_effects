@@ -1,5 +1,14 @@
 # Handoff
 
+## Continual-learning conclusion drafted: 2026-10-27
+
+New slide 45 closes with “Continual learning requires continual evaluation.”
+Controlled experimentation and learning from systems in use feed a shared
+policy-change/evaluation cycle. The prior redundant result summary remains
+removed. The talk has 45 main slides and eight backups, with a 40:00 plan.
+This is a draft for the user to review; no empirical results, manuscript
+files or analysis code changed.
+
 ## Redundant closing result removed: 2026-10-27
 
 The main talk now ends on slide 44, the reviewer-usefulness gradients. The

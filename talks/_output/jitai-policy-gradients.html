@@ -34,6 +34,8 @@ section.llm-gradients{padding-top:36px}section.llm-gradients h2{font-size:40px;l
 section.compact.augmentation-math h2{font-size:40px;line-height:1.1;margin-bottom:18px}.compact.augmentation-math .mathframe{font-size:27px;padding:16px 7px;margin:8px 0 14px}.augmentation-math .gloss{font-size:23px;line-height:1.3;margin-top:14px}.compact.augmentation-math .figure-caption{font-size:20px;line-height:1.3;margin-top:10px}.augmentation-math .note{font-size:22px;line-height:1.3;padding:14px 20px;margin:8px 0}.augmentation-math .mathkey{font-size:20px;gap:24px}
 /* Matching coaching and review-assistance conversations. */
 section.conversation-slide{padding-top:38px}section.conversation-slide h2{font-size:40px;line-height:1.1;margin-bottom:18px}.conversation-slide .sketch{flex-shrink:0}.conversation-slide .sketch img{max-height:330px;max-width:100%;width:auto;height:auto}.conversation-slide .lede{font-size:27px;line-height:1.3;max-width:1136px}.conversation-slide .figure-caption{font-size:21px;line-height:1.3;margin-top:10px}.conversation-slide .mathframe{font-size:28px;padding:14px 8px;margin:10px 0 14px}.conversation-slide .gloss{font-size:23px;line-height:1.3;margin-top:12px}.conversation-slide .note{font-size:22px;line-height:1.3;padding:14px 20px;margin:8px 0}
+/* Two evidence sources feed a shared cycle of learning and evaluation. */
+section.compact.conclusion-slide{padding-top:40px}section.compact.conclusion-slide h2{font-size:42px;line-height:1.1;margin-bottom:20px}.conclusion-slide .conclusion-sources{position:relative;gap:28px;align-items:stretch;margin:0 0 32px}.conclusion-sources>.c{position:relative;background:var(--wash);border-top:3px solid var(--maize);padding:14px 18px 12px}.conclusion-sources>.c p{font-size:23px;line-height:1.24;margin:0 0 8px}.conclusion-sources>.c p:first-child{margin-bottom:10px}.conclusion-sources>.c p:last-child{margin-bottom:0}.conclusion-sources>.c .t{display:block;font-size:26px;line-height:1.15;font-weight:700;margin:0}.conclusion-sources>.c::after{content:"";position:absolute;left:50%;bottom:-14px;height:14px;border-left:1.5px solid #9cb0c0}.conclusion-sources::after{content:"";position:absolute;left:calc(25% - 7px);right:calc(25% - 7px);bottom:-14px;border-top:1.5px solid #9cb0c0}.learning-loop{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr);gap:8px;align-items:stretch;margin:0 0 20px}.learning-loop::before{content:"";position:absolute;left:50%;top:-18px;height:18px;border-left:1.5px solid #9cb0c0}.learning-loop::after{content:"";position:absolute;left:calc(50% - 4px);top:-5px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:6px solid #9cb0c0}.learning-loop>.cycle-step{display:flex;align-items:center;justify-content:center;min-width:0;min-height:76px;padding:12px 10px;border-radius:4px;background:var(--navy);color:#fff;font-size:22px;font-weight:600;line-height:1.2;text-align:center}.cycle-step p{font-size:22px;line-height:1.2;margin:0}.learning-loop>.cycle-arrow{display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:30px;line-height:1}.cycle-arrow p{margin:0}.cycle-arrow:empty::before{content:"→"}.conclusion-slide .closing-line{font-size:26px;line-height:1.28;max-width:1080px;margin:18px 0 0;color:var(--ink)}.closing-line p{margin:0}.conclusion-slide .kicker{font-size:16px;line-height:1.25;padding-top:10px}
 </style></head><body><main class="stage"><div class="slides"><section id="title-slide" class="slide title-slide"><div class="eyebrow">RESEARCH TALK</div><h1>Did the RL Work? Testing Local Policy Improvement in mHealth</h1><p class="subtitle">Policy improvement via future-path incremental excursion effects</p><p class="author">Walter Dempsey</p><p class="affiliation">Department of Biostatistics · University of Michigan</p><aside class="notes"><p>0:30. Introduce the scientific question: how can we assess the downstream impact of an intervention that learns to personalize its delivery? The talk follows one motivating study from the trial design to the causal target and its evaluation.</p></aside><div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>1</span></div></section>
 <section id="personalized-jitais-support-daily-chronic-illness-care." class="slide level2 compact jitai-overview">
 <h2 class="compact jitai-overview">Personalized JITAIs support daily
@@ -1310,7 +1312,7 @@ reanalysis or manuscript changes.</p>
 <p>From repeated prompts to whole conversations.</p>
 </div>
 <aside class="notes">
-<p>Slide 37 · 0:10. Open a future direction with the same navy treatment
+<p>Slide 37 · 0:05. Open a future direction with the same navy treatment
 as the opening slide. The scientific question now moves from when to
 deliver a prompt to how a sequence of AI responses affects a later
 outcome. This is a methodological extension and an evaluation goal,
@@ -1352,7 +1354,7 @@ arXiv:2510.05449</a></p>
 coached?</p>
 </div>
 <aside class="notes">
-<p>Slide 38 · 0:25. We are moving from notification delivery to AI
+<p>Slide 38 · 0:20. We are moving from notification delivery to AI
 coaching: a system chooses the content of a response at each turn. These
 two papers motivate that setting. Here, peering into the black box means
 assessing observable response behaviors through a specified policy
@@ -1535,7 +1537,7 @@ assistance.</p>
 analysis details come from the supplied bundle.</p>
 </div>
 <aside class="notes">
-<p>Slide 42 · 0:40. Reuse the coaching diagram’s structure, now for
+<p>Slide 42 · 0:35. Reuse the coaching diagram’s structure, now for
 review assistance. The official protocol randomizes eligible
 reviewer–paper assignments among three assistance conditions. Authors
 opt in and reviewers volunteer. Assisted conditions use an OpenReview
@@ -1624,7 +1626,7 @@ scale</p>
 remains exploratory.</p>
 </div>
 <aside class="notes">
-<p>Slide 44 · 0:45. Compare recorded reviewer usefulness with area-chair
+<p>Slide 44 · 0:30. Compare recorded reviewer usefulness with area-chair
 review quality, keeping the same direction order, axes, estimator,
 cohort and simultaneous-interval construction. Point estimates are
 actionability +0.029, evidence grounding -0.020, uncertainty language
@@ -1641,15 +1643,84 @@ interpretation. The working model is the same fixed 31-parameter Q
 regression with no cross-fitting; uncertainty uses whole-area-chair
 refits of Q and the normalization metric. No new statistical analyses or
 experiments were run. Source: the same aggregate CSV and
-gradient-figures.json as the preceding slide. Close by returning to
-coaching: name an observable behavior, specify a small change in the
-response distribution, and assess a later outcome with uncertainty.
-These exploratory reviewing results do not establish a finite policy
-improvement or transfer to health coaching; the fixed-family bands do
-not resolve earlier feature selection, measurement validity, or
-replay/selection assumptions. Then invite questions.</p>
+gradient-figures.json as the preceding slide. These exploratory
+reviewing results do not establish a finite policy improvement or
+transfer to health coaching; the fixed-family bands do not resolve
+earlier feature selection, measurement validity, or replay/selection
+assumptions. Transition to continual learning and evaluation.</p>
 </aside>
 <div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>44</span></div></section>
+
+<section id="continual-learning-requires-continual-evaluation." class="slide level2 compact conclusion-slide">
+<h2 class="compact conclusion-slide">Continual learning requires
+continual evaluation.</h2>
+<div class="cols two conclusion-sources">
+<div class="c">
+<p><span class="t">Controlled experimentation</span></p>
+<p>Randomize intervention delivery.</p>
+<p>Log known assignment probabilities.</p>
+<p>Design comparisons of downstream effects.</p>
+</div>
+<div class="c">
+<p><span class="t">Learning from systems in use</span></p>
+<p>Observe rich, stochastic interactions.</p>
+<p>Whole-response probabilities may be unknown.</p>
+<p>Develop comparisons using replay, explicit assumptions, and targeted
+experiments.</p>
+</div>
+</div>
+<div class="learning-loop">
+<div class="cycle-step">
+<p>Specify a change</p>
+</div>
+<div class="cycle-arrow" aria-hidden="true">
+<p>→</p>
+</div>
+<div class="cycle-step">
+<p>Assess downstream consequences</p>
+</div>
+<div class="cycle-arrow" aria-hidden="true">
+<p>→</p>
+</div>
+<div class="cycle-step">
+<p>Update the policy</p>
+</div>
+<div class="cycle-arrow" aria-hidden="true">
+<p>→</p>
+</div>
+<div class="cycle-step">
+<p>Evaluate again</p>
+</div>
+</div>
+<div class="closing-line">
+<p>The goal is to keep learning what to change next—and whether those
+changes help.</p>
+</div>
+<div class="kicker">
+<p>Questions</p>
+</div>
+<aside class="notes">
+<p>Slide 45 · 0:30. Bring together the MRT and AI-coaching sections:
+continual learning requires continual evaluation. Designed experiments
+give deliberate variation and known assignment probabilities. Systems in
+use supply rich interactions, but learning about their downstream
+consequences requires suitable comparisons and explicit assumptions.
+These settings overlap: a deployed system can still be deliberately
+randomized and carefully logged. Unknown whole-response probabilities
+differ from unknown study-arm assignment. Replay requires independent
+draws from the same effective response law at the recorded history,
+alongside the stated causal and observation assumptions; stochasticity
+alone does not supply identification. The future goal is to combine
+deliberate experiments with learning from ongoing use. Return to the
+loop: specify a change, assess its downstream consequences, update the
+policy, and evaluate again. A local gradient can nominate an update; it
+does not establish the benefit of a finite change, and the changed
+policy still needs evaluation. Close: The goal is to keep learning what
+to change next—and whether those changes help. Invite questions. This
+slide is a research direction, not a new empirical or theoretical
+result.</p>
+</aside>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>45</span></div></section>
 
 <section id="the-gaussian-posterior-adds-prior-and-data-precision." class="slide level2 backup">
 <h2 class="backup">The Gaussian posterior adds prior and data
@@ -1672,7 +1743,7 @@ is known.</p>
 </div>
 </div>
 <aside class="notes">
-<p>Slide 45 · 0:00. The teaching model uses an ordinary multivariate
+<p>Slide 46 · 0:00. The teaching model uses an ordinary multivariate
 normal prior on eta. With independent conditional Gaussian innovations
 of known variance and predictable context/action rows, multiplying the
 sequential reward likelihood by that prior gives this normal posterior.
@@ -1702,7 +1773,7 @@ expectation under independent training.</p>
 </div>
 </div>
 <aside class="notes">
-<p>Slide 46 · 0:00. m is a working regression of complete U on H,A. Use
+<p>Slide 47 · 0:00. m is a working regression of complete U on H,A. Use
 held-out fits throughout. If the utility prefix is predictable and fits
 are matched, full and tail augmentation agree. The application keeps the
 complete response because its future-average denominator involves future
@@ -1724,7 +1795,7 @@ b_{t,k}^*=\Delta_k(U_tG_t^g)=\widetilde g_{t,k}\overline m_{t,k}+L_{t,k}+C_{t,k}
 </div>
 </div>
 <aside class="notes">
-<p>Slide 47 · 0:00. Delta is the conditional action1 minus action0
+<p>Slide 48 · 0:00. Delta is the conditional action1 minus action0
 contrast. L is tilde g(1-2p)Delta U. At structural assignments contrasts
 are zero. Before t, F can remain. At true continuation functions tail
 leaves C+F. More fitted controls need not reduce variance. Source:
@@ -1750,7 +1821,7 @@ simultaneous lower bound on linearized improvement.</p>
 policy replacement.</p>
 </div>
 <aside class="notes">
-<p>Slide 48 · 0:00. The manuscript uses a KL-calibrated trust region and
+<p>Slide 49 · 0:00. The manuscript uses a KL-calibrated trust region and
 the joint gradient covariance. Operational probability restrictions
 belong inside the feasible class, rather than clipping after
 optimization. The guarantee concerns true linearized improvement under
@@ -1770,7 +1841,7 @@ difference claim.</h2>
 formal stratum-contrast test is reported.</p>
 </div>
 <aside class="notes">
-<p>Slide 49 · 0:00. The prior-open stratum is smaller and has wider
+<p>Slide 50 · 0:00. The prior-open stratum is smaller and has wider
 intervals. This is a descriptive moderation display, not evidence of a
 group difference. Source: current main.tex application; pooled
 figure2_cells aggregates.</p>
@@ -1815,7 +1886,7 @@ terminal SBP utilities</td>
 </tbody>
 </table>
 <aside class="notes">
-<p>Slide 50 · 0:00. Source differences are provenance, not instructions
+<p>Slide 51 · 0:00. Source differences are provenance, not instructions
 to execute. The talk avoids assigning an endpoint hierarchy across these
 versions. The pooled learner’s cross-participant dependence needs
 additional evaluation theory. Exact deployed prior scales and symmetric
@@ -1851,7 +1922,7 @@ aggregate tables. Figure provenance is saved beside the figures.</li>
 sources in <code>figures/research/llm/</code>.</li>
 </ul>
 <aside class="notes">
-<p>Slide 51 · 0:00. Visual reference: supplied opening(1).pdf.
+<p>Slide 52 · 0:00. Visual reference: supplied opening(1).pdf.
 Study-design reference: supplied trial_design_pJITAI_2mo.pdf. No private
 participant records or new simulations were used. Old synthetic
 PLACEHOLDER figures are not part of this deck. README gives exact build
@@ -1884,7 +1955,7 @@ and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mn>1</mn></msub><mo>=</mo><msub><mi>Y</mi><mn>3</mn></msub><mo>=</mo><msub><mi>S</mi><mn>2</mn></msub><msub><mi>A</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">U_1=Y_3=S_2A_2</annotation></semantics></math>.</p>
 </div>
 <aside class="notes">
-<p>Slide 52 · 0:00. The reference policy assigns both actions with
+<p>Slide 53 · 0:00. The reference policy assigns both actions with
 probability.5. The state0 tilt changes the first action to
 expit(epsilon). At the second decision, state1 retains probability.5;
 state0 may also be tilted, but has terminal reward zero under either

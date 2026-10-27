@@ -35,19 +35,20 @@ slide,headline,section,seconds
 34,Extra corrections do not consistently improve case-study precision.,Case study,35
 35,Downstream evaluation starts by naming a change we can assess.,Takeaways,35
 36,Preliminary signals point to the potential of pJITAIs.,Takeaways,40
-37,Extension to AI coaching,LLMs and AI coaching,10
-38,AI coaching makes the downstream question richer.,LLMs and AI coaching,25
+37,Extension to AI coaching,LLMs and AI coaching,5
+38,AI coaching makes the downstream question richer.,LLMs and AI coaching,20
 39,A coaching conversation leads to a later outcome.,LLMs and AI coaching,40
 40,Tilt whole responses toward a named behavior.,LLMs and AI coaching,35
 41,A replay supplies the reference at the same history.,LLMs and AI coaching,45
-42,The NeurIPS experiment studies AI-assisted reviewing.,LLMs and AI coaching,40
+42,The NeurIPS experiment studies AI-assisted reviewing.,LLMs and AI coaching,35
 43,Review-quality estimates vary across response directions.,LLMs and AI coaching,30
-44,Usefulness estimates show a different directional pattern.,LLMs and AI coaching,45
-45,The Gaussian posterior adds prior and data precision.,Backup,0
-46,Complete-utility augmentation keeps the whole response.,Backup,0
-47,"Efficient controls separate local, past, and future terms.",Backup,0
-48,A gradient supports a cautious first-order policy update.,Backup,0
-49,Prior-engagement strata remain too uncertain for a difference claim.,Backup,0
-50,Study source versions describe different endpoint priorities.,Backup,0
-51,The claims trace to the paper and shared aggregate results.,Backup,0
-52,The positive derivative comes entirely from delayed benefit.,Backup,0
+44,Usefulness estimates show a different directional pattern.,LLMs and AI coaching,30
+45,Continual learning requires continual evaluation.,LLMs and AI coaching,30
+46,The Gaussian posterior adds prior and data precision.,Backup,0
+47,Complete-utility augmentation keeps the whole response.,Backup,0
+48,"Efficient controls separate local, past, and future terms.",Backup,0
+49,A gradient supports a cautious first-order policy update.,Backup,0
+50,Prior-engagement strata remain too uncertain for a difference claim.,Backup,0
+51,Study source versions describe different endpoint priorities.,Backup,0
+52,The claims trace to the paper and shared aggregate results.,Backup,0
+53,The positive derivative comes entirely from delayed benefit.,Backup,0
