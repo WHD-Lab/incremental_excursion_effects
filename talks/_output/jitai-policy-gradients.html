@@ -36,6 +36,8 @@ section.compact.augmentation-math h2{font-size:40px;line-height:1.1;margin-botto
 section.conversation-slide{padding-top:38px}section.conversation-slide h2{font-size:40px;line-height:1.1;margin-bottom:18px}.conversation-slide .sketch{flex-shrink:0}.conversation-slide .sketch img{max-height:330px;max-width:100%;width:auto;height:auto}.conversation-slide .lede{font-size:27px;line-height:1.3;max-width:1136px}.conversation-slide .figure-caption{font-size:21px;line-height:1.3;margin-top:10px}.conversation-slide .mathframe{font-size:28px;padding:14px 8px;margin:10px 0 14px}.conversation-slide .gloss{font-size:23px;line-height:1.3;margin-top:12px}.conversation-slide .note{font-size:22px;line-height:1.3;padding:14px 20px;margin:8px 0}
 /* Two evidence sources feed a shared cycle of learning and evaluation. */
 section.compact.conclusion-slide{padding-top:40px}section.compact.conclusion-slide h2{font-size:42px;line-height:1.1;margin-bottom:20px}.conclusion-slide .conclusion-sources{position:relative;gap:28px;align-items:stretch;margin:0 0 32px}.conclusion-sources>.c{position:relative;background:var(--wash);border-top:3px solid var(--maize);padding:14px 18px 12px}.conclusion-sources>.c p{font-size:23px;line-height:1.24;margin:0 0 8px}.conclusion-sources>.c p:first-child{margin-bottom:10px}.conclusion-sources>.c p:last-child{margin-bottom:0}.conclusion-sources>.c .t{display:block;font-size:26px;line-height:1.15;font-weight:700;margin:0}.conclusion-sources>.c::after{content:"";position:absolute;left:50%;bottom:-14px;height:14px;border-left:1.5px solid #9cb0c0}.conclusion-sources::after{content:"";position:absolute;left:calc(25% - 7px);right:calc(25% - 7px);bottom:-14px;border-top:1.5px solid #9cb0c0}.learning-loop{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr);gap:8px;align-items:stretch;margin:0 0 20px}.learning-loop::before{content:"";position:absolute;left:50%;top:-18px;height:18px;border-left:1.5px solid #9cb0c0}.learning-loop::after{content:"";position:absolute;left:calc(50% - 4px);top:-5px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:6px solid #9cb0c0}.learning-loop>.cycle-step{display:flex;align-items:center;justify-content:center;min-width:0;min-height:76px;padding:12px 10px;border-radius:4px;background:var(--navy);color:#fff;font-size:22px;font-weight:600;line-height:1.2;text-align:center}.cycle-step p{font-size:22px;line-height:1.2;margin:0}.learning-loop>.cycle-arrow{display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:30px;line-height:1}.cycle-arrow p{margin:0}.cycle-arrow:empty::before{content:"→"}.conclusion-slide .closing-line{font-size:26px;line-height:1.28;max-width:1080px;margin:18px 0 0;color:var(--ink)}.closing-line p{margin:0}.conclusion-slide .kicker{font-size:16px;line-height:1.25;padding-top:10px}
+/* Compare feature directions at a common local policy-change scale. */
+section.compact.normalization-slide{padding-top:36px}section.compact.normalization-slide h2{font-size:40px;line-height:1.1;margin-bottom:18px}.compact.normalization-slide .lede{font-size:27px;line-height:1.28;max-width:1136px}.normalization-slide .lede p{margin-bottom:12px}.compact.normalization-slide .mathframe{font-size:40px;padding:12px 8px;margin:8px 0 12px}.normalization-slide .mathframe math[display="block"]{margin:4px auto 8px}.normalization-slide .gloss{font-size:23px;line-height:1.28;margin-top:10px}.normalization-slide .note{font-size:25px;line-height:1.25;padding:14px 22px;margin:8px 0 10px;text-align:center}.normalization-slide .note .label{font-size:15px;line-height:1.2;margin-bottom:10px;text-align:left}.normalization-slide .note math[display="block"]{display:inline-block;max-width:100%;font-size:28px;margin:3px auto 4px;text-align:center}.normalization-slide .note p{margin:0}.compact.normalization-slide .figure-caption{font-size:22px;line-height:1.3;max-width:1136px;margin-top:10px}.normalization-slide .figure-caption math{font-size:1em}
 </style></head><body><main class="stage"><div class="slides"><section id="title-slide" class="slide title-slide"><div class="eyebrow">RESEARCH TALK</div><h1>Did the RL Work? Testing Local Policy Improvement in mHealth</h1><p class="subtitle">Policy improvement via future-path incremental excursion effects</p><p class="author">Walter Dempsey</p><p class="affiliation">Department of Biostatistics · University of Michigan</p><aside class="notes"><p>0:30. Introduce the scientific question: how can we assess the downstream impact of an intervention that learns to personalize its delivery? The talk follows one motivating study from the trial design to the causal target and its evaluation.</p></aside><div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>1</span></div></section>
 <section id="personalized-jitais-support-daily-chronic-illness-care." class="slide level2 compact jitai-overview">
 <h2 class="compact jitai-overview">Personalized JITAIs support daily
@@ -1066,7 +1068,7 @@ follow-up.</p>
 </div>
 </div>
 <aside class="notes">
-<p>Slide 30 · 1:05. These analyses use fixed App plus JITAI participants
+<p>Slide 30 · 1:00. These analyses use fixed App plus JITAI participants
 and phase-specific eligible starts. Engagement includes recorded
 opportunities with no notification; it is not daily engagement or all
 app use. Positive clinical utility means lower final SBP. Pooled
@@ -1087,7 +1089,7 @@ uncertainty.</h2>
 relative to direct score.</p>
 </div>
 <aside class="notes">
-<p>Slide 31 · 1:20. These derivatives use g1 and are per unit log-odds
+<p>Slide 31 · 1:15. These derivatives use g1 and are per unit log-odds
 tilt, not finite-policy effects. Augmented results: .0584[-.0542,.1710],
 .0558[.0002,.1114], .0178[-.0149,.0506]. First/final intervals include
 zero; the middle barely excludes it. Intervals are pointwise, not
@@ -1109,7 +1111,7 @@ Positive values favor lower final SBP; all three intervals include
 zero.</p>
 </div>
 <aside class="notes">
-<p>Slide 32 · 1:10. Scope this plot explicitly to the common
+<p>Slide 32 · 1:05. Scope this plot explicitly to the common
 intensification direction g=1: increase future notification odds at
 every eligible opportunity. Utility is (baseline minus final SBP)/10.
 Augmented values are -1.11[-5.55,3.32], -1.46[-4.05,1.13], and
@@ -1242,7 +1244,7 @@ benefit.</p>
 </div>
 </div>
 <aside class="notes">
-<p>Slide 35 · 0:35. Return to the opening question at the paper’s actual
+<p>Slide 35 · 0:25. Return to the opening question at the paper’s actual
 scope. We can assess a local change around a reference policy. The case
 study has positive engagement estimates and positive SBP point estimates
 for some signed directions, including prior-engagement reallocation
@@ -1294,7 +1296,7 @@ learner. These signals motivate further evaluation of personalized
 delivery.</p>
 </div>
 <aside class="notes">
-<p>Slide 36 · 0:40. Close the LS4L section on the potential of pJITAIs
+<p>Slide 36 · 0:35. Close the LS4L section on the potential of pJITAIs
 while preserving the status of the evidence, then transition from
 choosing when to prompt to choosing what an AI coach says. These are the
 earlier exploratory adaptive-arm results, separate from the current
@@ -1588,6 +1590,73 @@ new data analyses were performed.</p>
 </aside>
 <div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>42</span></div></section>
 
+<section id="normalization-compares-equal-amounts-of-policy-change." class="slide level2 compact center-math normalization-slide">
+<h2 class="compact center-math normalization-slide">Normalization
+compares equal amounts of policy change.</h2>
+<div class="lede">
+<p>Raw slopes depend on the units and variability of each response
+feature.</p>
+</div>
+<div class="mathframe">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>θ</mi><mi>v</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msubsup><mo>=</mo><mfrac><msub><mi>θ</mi><mi>v</mi></msub><msqrt><msub><mi>J</mi><mi>v</mi></msub></msqrt></mfrac></mrow><annotation encoding="application/x-tex">
+\theta_v^{\mathrm{KL}}=\frac{\theta_v}{\sqrt{J_v}}
+</annotation></semantics></math></p>
+<div class="gloss">
+<p>Divide the downstream outcome slope by the local policy-movement
+scale.</p>
+</div>
+</div>
+<div class="note">
+<p><span class="label">Replay estimates the scale</span></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>v</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mspace width="0.167em"></mspace><mi>𝔼</mi><munder><mo>∑</mo><mi>t</mi></munder><msup><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>v</mi><mi>⊤</mi></msup><mo stretchy="false" form="prefix">{</mo><mi>ϕ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>t</mi></msub><mo>,</mo><msub><mi>R</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>ϕ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>t</mi></msub><mo>,</mo><mi>R</mi><msub><mi>′</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo><mo stretchy="true" form="postfix">]</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+J_v=\frac12\,\mathbb E\sum_t
+\left[v^\top\{\phi(H_t,R_t)-\phi(H_t,R'_t)\}\right]^2.
+</annotation></semantics></math></p>
+</div>
+<div class="figure-caption">
+<p>For a small tilt,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow><mo>≈</mo><msup><mi>ε</mi><mn>2</mn></msup><msub><mi>J</mi><mi>v</mi></msub><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\mathrm{KL}\approx\varepsilon^2 J_v/2</annotation></semantics></math>:
+compare directions at the same small KL budget, retaining the outcome’s
+units.</p>
+</div>
+<aside class="notes">
+<p>Slide 43 · 0:45. Explain the normalization before showing the two
+forest plots. A raw slope depends on feature units and the amount of
+policy change induced by a unit epsilon. For the fixed direction v, J_v
+equals E sum_t Var{v-transpose phi(H_t,R_t) given H_t}; the independent
+same-law actual/replay pair estimates each conditional variance through
+half its squared feature difference. Sum eligible turns within each
+conversation, then average conversations; do not divide by the turn
+count. The review-request gate is part of phi, so administrative turns
+contribute zero. J_v is the local Fisher/KL curvature of the
+response-policy path, under the stated regularity, sequential,
+reached-horizon and replay assumptions. The natural centered response
+score has variance J_v; the added replay variability is not the
+definition of J_v, which is why the pair formula has one-half. For small
+epsilon the expected conditional path-KL movement is epsilon squared
+times J_v divided by two, plus a higher-order remainder. Thus at the
+same small budget rho, the first-order outcome change is approximately
+sqrt(2 rho) times theta_v/sqrt(J_v). This is an outcome slope per unit
+local policy distance sqrt(2 KL), not per unit KL. A positive rescaling
+phi to c phi multiplies theta by c and J by c squared, leaving this
+ratio unchanged. This denominator measures policy movement, not the
+sampling standard error; the plotted quantity is not a z-score. Require
+J_v positive and separated from zero. It does not guarantee a finite
+policy benefit or validate the semantic anchors. The whole-area-chair
+refit bootstrap used for the plots re-estimates numerator and metric
+together; no new analyses or intervals are calculated for this slide.
+Sources: supplied NeurIPS bundle,
+full_pipeline_report/paired_response_analysis_report.html Appendix B,
+B1–B3;
+replay_efficiency_extension/source_snapshot/analyze_anchor_controls.py
+lines 103–105; supplement.tex, Standardizing Incremental Policy Effects
+Across Directions. The binary-treatment analogue is J_g=E sum_u
+p_u(1-p_u)g_u squared, and the same slope-over-square-root-metric
+principle applies. The fixed-arm clinical plots earlier in the talk
+retain their reported raw scales.</p>
+</aside>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>43</span></div></section>
+
 <section id="review-quality-estimates-vary-across-response-directions." class="slide level2 llm-gradients">
 <h2 class="llm-gradients">Review-quality estimates vary across response
 directions.</h2>
@@ -1604,7 +1673,7 @@ family</p>
 higher on the named feature.</p>
 </div>
 <aside class="notes">
-<p>Slide 43 · 0:30. Show the full range of eight fixed response
+<p>Slide 44 · 0:25. Show the full range of eight fixed response
 directions, on the same horizontal scale as the next slide. These are
 the Q method’s KL-normalized local gradients, not estimated finite
 changes in review quality. Point estimates are actionability -0.068,
@@ -1627,7 +1696,7 @@ figures/research/llm/neurips-sources/real_K1_anchor_comparison.csv, Q
 and K=1 rows; gradient-figures.json records exact values and source
 hashes. The plot reads saved aggregates only.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>43</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>44</span></div></section>
 
 <section id="usefulness-estimates-show-a-different-directional-pattern." class="slide level2 llm-gradients">
 <h2 class="llm-gradients">Usefulness estimates show a different
@@ -1645,7 +1714,7 @@ scale</p>
 remains exploratory.</p>
 </div>
 <aside class="notes">
-<p>Slide 44 · 0:30. Compare recorded reviewer usefulness with area-chair
+<p>Slide 45 · 0:25. Compare recorded reviewer usefulness with area-chair
 review quality, keeping the same direction order, axes, estimator,
 cohort and simultaneous-interval construction. Point estimates are
 actionability +0.029, evidence grounding -0.020, uncertainty language
@@ -1668,7 +1737,7 @@ transfer to health coaching; the fixed-family bands do not resolve
 earlier feature selection, measurement validity, or replay/selection
 assumptions. Transition to continual learning and evaluation.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>44</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>45</span></div></section>
 
 <section id="continual-learning-requires-continual-evaluation." class="slide level2 compact conclusion-slide">
 <h2 class="compact conclusion-slide">Continual learning requires
@@ -1719,7 +1788,7 @@ changes help.</p>
 <p>Questions</p>
 </div>
 <aside class="notes">
-<p>Slide 45 · 0:30. Bring together the MRT and AI-coaching sections:
+<p>Slide 46 · 0:25. Bring together the MRT and AI-coaching sections:
 continual learning requires continual evaluation. Designed experiments
 give deliberate variation and known assignment probabilities. Systems in
 use supply rich interactions, but learning about their downstream
@@ -1739,7 +1808,7 @@ to change next—and whether those changes help. Invite questions. This
 slide is a research direction, not a new empirical or theoretical
 result.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>45</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>46</span></div></section>
 
 <section id="the-gaussian-posterior-adds-prior-and-data-precision." class="slide level2 backup">
 <h2 class="backup">The Gaussian posterior adds prior and data
@@ -1762,7 +1831,7 @@ is known.</p>
 </div>
 </div>
 <aside class="notes">
-<p>Slide 46 · 0:00. The teaching model uses an ordinary multivariate
+<p>Slide 47 · 0:00. The teaching model uses an ordinary multivariate
 normal prior on eta. With independent conditional Gaussian innovations
 of known variance and predictable context/action rows, multiplying the
 sequential reward likelihood by that prior gives this normal posterior.
@@ -1792,7 +1861,7 @@ expectation under independent training.</p>
 </div>
 </div>
 <aside class="notes">
-<p>Slide 47 · 0:00. m is a working regression of complete U on H,A. Use
+<p>Slide 48 · 0:00. m is a working regression of complete U on H,A. Use
 held-out fits throughout. If the utility prefix is predictable and fits
 are matched, full and tail augmentation agree. The application keeps the
 complete response because its future-average denominator involves future
@@ -1814,7 +1883,7 @@ b_{t,k}^*=\Delta_k(U_tG_t^g)=\widetilde g_{t,k}\overline m_{t,k}+L_{t,k}+C_{t,k}
 </div>
 </div>
 <aside class="notes">
-<p>Slide 48 · 0:00. Delta is the conditional action1 minus action0
+<p>Slide 49 · 0:00. Delta is the conditional action1 minus action0
 contrast. L is tilde g(1-2p)Delta U. At structural assignments contrasts
 are zero. Before t, F can remain. At true continuation functions tail
 leaves C+F. More fitted controls need not reduce variance. Source:
@@ -1840,7 +1909,7 @@ simultaneous lower bound on linearized improvement.</p>
 policy replacement.</p>
 </div>
 <aside class="notes">
-<p>Slide 49 · 0:00. The manuscript uses a KL-calibrated trust region and
+<p>Slide 50 · 0:00. The manuscript uses a KL-calibrated trust region and
 the joint gradient covariance. Operational probability restrictions
 belong inside the feasible class, rather than clipping after
 optimization. The guarantee concerns true linearized improvement under
@@ -1860,7 +1929,7 @@ difference claim.</h2>
 formal stratum-contrast test is reported.</p>
 </div>
 <aside class="notes">
-<p>Slide 50 · 0:00. The prior-open stratum is smaller and has wider
+<p>Slide 51 · 0:00. The prior-open stratum is smaller and has wider
 intervals. This is a descriptive moderation display, not evidence of a
 group difference. Source: current main.tex application; pooled
 figure2_cells aggregates.</p>
@@ -1905,7 +1974,7 @@ terminal SBP utilities</td>
 </tbody>
 </table>
 <aside class="notes">
-<p>Slide 51 · 0:00. Source differences are provenance, not instructions
+<p>Slide 52 · 0:00. Source differences are provenance, not instructions
 to execute. The talk avoids assigning an endpoint hierarchy across these
 versions. The pooled learner’s cross-participant dependence needs
 additional evaluation theory. Exact deployed prior scales and symmetric
@@ -1941,7 +2010,7 @@ aggregate tables. Figure provenance is saved beside the figures.</li>
 sources in <code>figures/research/llm/</code>.</li>
 </ul>
 <aside class="notes">
-<p>Slide 52 · 0:00. Visual reference: supplied opening(1).pdf.
+<p>Slide 53 · 0:00. Visual reference: supplied opening(1).pdf.
 Study-design reference: supplied trial_design_pJITAI_2mo.pdf. No private
 participant records or new simulations were used. Old synthetic
 PLACEHOLDER figures are not part of this deck. README gives exact build
@@ -1974,7 +2043,7 @@ and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mn>1</mn></msub><mo>=</mo><msub><mi>Y</mi><mn>3</mn></msub><mo>=</mo><msub><mi>S</mi><mn>2</mn></msub><msub><mi>A</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">U_1=Y_3=S_2A_2</annotation></semantics></math>.</p>
 </div>
 <aside class="notes">
-<p>Slide 53 · 0:00. The reference policy assigns both actions with
+<p>Slide 54 · 0:00. The reference policy assigns both actions with
 probability.5. The state0 tilt changes the first action to
 expit(epsilon). At the second decision, state1 retains probability.5;
 state0 may also be tilted, but has terminal reward zero under either

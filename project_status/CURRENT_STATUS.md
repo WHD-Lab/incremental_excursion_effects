@@ -1,5 +1,15 @@
 # Current Status
 
+## KL normalization explained in the talk: 2026-10-27
+
+New slide 43 explains the local policy-movement scale before the NeurIPS
+gradients (44–45); the conclusion is 46 and backups are 47–54. The scale
+is half the mean conversation sum of squared paired feature differences.
+The normalized slope is theta_v/sqrt(J_v), with local KL approximately
+epsilon^2 J_v/2. It is not a z-score or finite-policy benefit. The deck has
+46 main slides and eight backups, with 40:00 and 30:00 rehearsal options.
+No estimates, figures, manuscript files or statistical analyses changed.
+
 ## Continual-learning conclusion drafted: 2026-10-27
 
 New slide 45 closes with “Continual learning requires continual evaluation.”

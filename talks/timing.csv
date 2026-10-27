@@ -28,27 +28,28 @@ slide,headline,section,seconds
 27,Continuation regression can recover most available precision.,Simulations,50
 28,The value of extra controls depends on the mechanism.,Simulations,85
 29,Better precision still requires a coverage check.,Simulations,30
-30,The case study evaluates the fixed-policy arm.,Case study,65
-31,"Engagement estimates are positive, with substantial uncertainty.",Case study,80
-32,Uniformly increasing prompts gives imprecise SBP estimates.,Case study,70
+30,The case study evaluates the fixed-policy arm.,Case study,60
+31,"Engagement estimates are positive, with substantial uncertainty.",Case study,75
+32,Uniformly increasing prompts gives imprecise SBP estimates.,Case study,65
 33,SBP estimates depend on the direction of reallocation.,Case study,50
 34,Extra corrections do not consistently improve case-study precision.,Case study,35
-35,Downstream evaluation starts by naming a change we can assess.,Takeaways,35
-36,Preliminary signals point to the potential of pJITAIs.,Takeaways,40
+35,Downstream evaluation starts by naming a change we can assess.,Takeaways,25
+36,Preliminary signals point to the potential of pJITAIs.,Takeaways,35
 37,Extension to AI coaching,LLMs and AI coaching,5
 38,AI coaching makes the downstream question richer.,LLMs and AI coaching,20
 39,A coaching conversation leads to a later outcome.,LLMs and AI coaching,40
 40,Tilt whole responses toward a named behavior.,LLMs and AI coaching,35
 41,A replay supplies the reference at the same history.,LLMs and AI coaching,45
 42,The NeurIPS experiment studies AI-assisted reviewing.,LLMs and AI coaching,35
-43,Review-quality estimates vary across response directions.,LLMs and AI coaching,30
-44,Usefulness estimates show a different directional pattern.,LLMs and AI coaching,30
-45,Continual learning requires continual evaluation.,LLMs and AI coaching,30
-46,The Gaussian posterior adds prior and data precision.,Backup,0
-47,Complete-utility augmentation keeps the whole response.,Backup,0
-48,"Efficient controls separate local, past, and future terms.",Backup,0
-49,A gradient supports a cautious first-order policy update.,Backup,0
-50,Prior-engagement strata remain too uncertain for a difference claim.,Backup,0
-51,Study source versions describe different endpoint priorities.,Backup,0
-52,The claims trace to the paper and shared aggregate results.,Backup,0
-53,The positive derivative comes entirely from delayed benefit.,Backup,0
+43,Normalization compares equal amounts of policy change.,LLMs and AI coaching,45
+44,Review-quality estimates vary across response directions.,LLMs and AI coaching,25
+45,Usefulness estimates show a different directional pattern.,LLMs and AI coaching,25
+46,Continual learning requires continual evaluation.,LLMs and AI coaching,25
+47,The Gaussian posterior adds prior and data precision.,Backup,0
+48,Complete-utility augmentation keeps the whole response.,Backup,0
+49,"Efficient controls separate local, past, and future terms.",Backup,0
+50,A gradient supports a cautious first-order policy update.,Backup,0
+51,Prior-engagement strata remain too uncertain for a difference claim.,Backup,0
+52,Study source versions describe different endpoint priorities.,Backup,0
+53,The claims trace to the paper and shared aggregate results.,Backup,0
+54,The positive derivative comes entirely from delayed benefit.,Backup,0
