@@ -1,0 +1,103 @@
+{
+  "uploaded_bundle": "neurips_conversation_analysis_talk_bundle_2026-10-27.zip",
+  "uploaded_bundle_sha256": "1acec43ec6a97c49f42af6a3c387e33929856d78093d890a97c86150c4df85e5",
+  "use": "Existing aggregate results and mathematical source only; no supplied code executed and no new experiments.",
+  "files": {
+    "neurips-sources/real_K1_anchor_comparison.csv": {
+      "source": "replay_efficiency_extension/real_K1_anchor_comparison.csv",
+      "sha256": "9bba4f81945035ec6766efa4d5b598301caf7ba9a9b8731afb6dd53b72bd2cc6"
+    },
+    "neurips-sources/real_K1_specification_and_summary.json": {
+      "source": "replay_efficiency_extension/real_K1_specification_and_summary.json",
+      "sha256": "2948edeeb75c2e5c95d1130306fd31fbcde4f3a6ed90f77c1bf2f9e365a522bd"
+    },
+    "neurips-sources/general_action_replay_efficiency.tex": {
+      "source": "replay_efficiency_extension/general_action_replay_efficiency.tex",
+      "sha256": "f8304bc73876983ef5e933368b708321f182cdbe41216c2a22caae4c6f75f1e6"
+    },
+    "nature-health-agent.png": {
+      "source": "authentic source-page browser capture; see source-captures.json",
+      "sha256": "177c0f82f06c6c58d910e22c65717b9a6887e97928ced0fa306d9fc5bfbde560"
+    },
+    "bloom-first-page.png": {
+      "source": "authentic source-page browser capture; see source-captures.json",
+      "sha256": "c0da5e99c5b00fee2c9ce42044888f265c87ddb0ff0e93e6887521d5b455486f"
+    }
+  },
+  "result_scope": {
+    "method": "Q",
+    "K": 1,
+    "anchor": "anchor_uncertainty_language",
+    "scale": "KL-normalized local slope",
+    "interval": "simultaneous_48_low/high; refit-bootstrap max-t fixed 48-coordinate family",
+    "n_conversations": 422,
+    "n_area_chair_groups": 345,
+    "n_eligible_pairs": 2828,
+    "health_coaching_outcomes": false
+  },
+  "paper_sources": {
+    "nature": {
+      "title": "The anatomy of a personal health agent",
+      "authors_short": "A. Ali Heydari, Ken Gu, Vidya Srinivas, Hong Yu, et al.",
+      "journal": "Nature",
+      "published_online": "2026-10-21",
+      "doi": "10.1038/s41586-026-11161-8",
+      "publisher_url": "https://www.nature.com/articles/s41586-026-11161-8",
+      "verified_citation_url": "https://pubmed.ncbi.nlm.nih.gov/42907512/",
+      "coauthor": "Maxwell A. Xu",
+      "preprint_url": "https://arxiv.org/abs/2508.20148",
+      "supported_claim": "The system combines agents for data science, health knowledge, and multi-turn personalized coaching over wearable and health data. Evaluation uses benchmarks and expert/user judgments; it does not establish distal clinical benefit.",
+      "fallback_capture_kind": "Coauthor publication listing from unmodified author-hosted HTML source; official project architecture figure also preserved. Neither is a Nature publisher-page screenshot.",
+      "fallback_html_source": "https://raw.githubusercontent.com/maxxu05/maxxu05.github.io/master/index.html",
+      "fallback_css_source": "https://raw.githubusercontent.com/maxxu05/maxxu05.github.io/master/styles.css",
+      "figure_source": "https://raw.githubusercontent.com/Google-Health/consumer-health-research/main/personal_health_agent/docs/header.png",
+      "access_limitations": "Publisher page/PDF redirected to inaccessible identity endpoint. ArXiv preprint approximately94MB exceeds webPDF limit. No shell download attempted for blocked domains."
+    },
+    "bloom": {
+      "title": "Bloom: Designing for LLM-Augmented Behavior Change Interactions",
+      "authors": [
+        "Matthew Jörke",
+        "Defne Genç",
+        "Valentin Teutschbein",
+        "Shardul Sapkota",
+        "Sarah Chung",
+        "Paul Schmiedmayer",
+        "Maria Ines Campero",
+        "Abby C. King",
+        "Emma Brunskill",
+        "James A. Landay"
+      ],
+      "venue": "Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems",
+      "doi": "10.1145/3772318.3790506",
+      "arxiv": "2510.05449v2",
+      "arxiv_updated": "2026-03-03",
+      "paper_url": "https://arxiv.org/abs/2510.05449",
+      "pdf_url": "https://arxiv.org/pdf/2510.05449",
+      "official_project_page": "https://stanfordhci.github.io/Bloom/",
+      "supported_claim": "An LLM physical-activity coaching app combines conversation with planning, data views, and notifications. Four-week randomized field study,N54, reported psychological shifts; the current abstract describes no short-term activity advantage for the LLM condition.",
+      "fallback_capture_kind": "Official project page rendered from original GitHub-hosted HTML/CSS/images. This is a project-page screenshot, not a paper first-page screenshot.",
+      "local_source_html": "bloom-index.html",
+      "source_root": "https://raw.githubusercontent.com/StanfordHCI/Bloom/main/docs/",
+      "access_limitations": "ArXiv PDF and first page were verified through webconnector; screenshot call returns only text ImageDisplayed without materializable image bytes/path."
+    },
+    "local_source_sha256": {
+      "nature-official-project-header.png": "031b9c43d089b3f729ae14461cbf22dcb7d96e1f5ffa5971f8b9f2422143e441",
+      "max-index.html": "b0c7b35273b848f51cc290c08d79b32963e065d4be9f040f32aa1eaefe68a84a",
+      "bloom-index.html": "f0f7da8996180c09e951db6e39990ed609084160c57ff8296ec919b9500a50a3",
+      "styles.css": "a18aeb659e263d1af8fb132466f6a7dc321b19c419fe70fbff894c33929b8eb4",
+      "static/css/index.css": "18fd88e53f20a3d41de89415eb61d7dcf7c047d848a6881ea89f3873ac0c7b70",
+      "static/css/bulma.min.css": "58b28659220961ead137cb5b346b5759562750ce703094d70fc786e0db467033",
+      "static/css/bulma-slider.min.css": "9bd5f05ad71360d0e87f21dd3d07d94c080486342f335ff041f5394c6aa6dac9",
+      "static/css/fontawesome.all.min.css": "f6237427fc6c2d6b154f306e20edf93636c7e38cc59022d9a69a176d49c2315e",
+      "static/css/bulma-carousel.min.css": "9d586b0d953f9dedc8ff3e8b5d611bc943849afefdb0f18a11bb0fed258b9072",
+      "static/images/bee-left-right.png": "51602d92eccc76abe422a2be9b95a47a0688ae794bead9bc47b75c84ea6ee5dc",
+      "static/images/beehive.png": "0f77d92e566e56e660a93d0f71a4320e7528eec6ab875c20f7af357c4a90778e",
+      "static/images/critter-green-small.png": "28c688f42f8761d79136f46fe090b773894ce29db3cae4de4e59c66ec08124e9",
+      "static/images/critter-yellow.png": "d4db3445445b9d01bb598e890264a39d4f4dfbd5566673f4f3a208ded73348a0",
+      "static/images/teaser.png": "709022096b678f29df0348b0f0329d2ebbb2639d9f1c9a96a6c501cdee768601",
+      "static/images/bee-right-left.png": "9681f0bff6a2caeafb7142d324c2e8ed465c1fc089479a8926e29fbc4e35d285",
+      "static/images/critter-purple.png": "ce797771e900795d50bb7029d3173996215a790c78f8761bb63eff9da829c8ce"
+    }
+  },
+  "capture_manifest": "source-captures.json"
+}

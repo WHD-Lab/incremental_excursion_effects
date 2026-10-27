@@ -1,0 +1,53 @@
+{
+  "source_files_sha256": {
+    "bloom-index.html": "f0f7da8996180c09e951db6e39990ed609084160c57ff8296ec919b9500a50a3",
+    "max-index.html": "b0c7b35273b848f51cc290c08d79b32963e065d4be9f040f32aa1eaefe68a84a",
+    "styles.css": "a18aeb659e263d1af8fb132466f6a7dc321b19c419fe70fbff894c33929b8eb4",
+    "static/css/bulma.min.css": "58b28659220961ead137cb5b346b5759562750ce703094d70fc786e0db467033",
+    "static/css/index.css": "18fd88e53f20a3d41de89415eb61d7dcf7c047d848a6881ea89f3873ac0c7b70"
+  },
+  "captures": {
+    "bloom": {
+      "output": "bloom-first-page.png",
+      "capture_kind": "Title, venue, and author block of official project page; viewport crop of existing DOM",
+      "canonical_source_url": "https://stanfordhci.github.io/Bloom/",
+      "retrieved_html_url": "https://raw.githubusercontent.com/StanfordHCI/Bloom/main/docs/index.html",
+      "source_html_sha256": "f0f7da8996180c09e951db6e39990ed609084160c57ff8296ec919b9500a50a3",
+      "output_sha256": "c0da5e99c5b00fee2c9ce42044888f265c87ddb0ff0e93e6887521d5b455486f",
+      "viewport_css_pixels": {
+        "width": 1400,
+        "height": 1100
+      },
+      "device_scale_factor": 2,
+      "capture_clip_css_pixels": {
+        "x": 208,
+        "y": 100,
+        "width": 984,
+        "height": 315
+      },
+      "treatment": "Original HTML/CSS source content and text preserved. Only an existing-DOM viewport crop was captured; no paper headers were recreated. Network disabled; unavailable remote fonts/scripts omitted by request interception. Not a PDF first-page or publisher-page capture.",
+      "captured_text": "Bloom: Designing for LLM-Augmented\nBehavior Change Interactions\nProceedings of the CHI Conference on Human Factors in Computing Systems (CHI 2026)\nMatthew Jörke\nStanford University\nComputer Science\nDefne Genç\n*\nStanford University\nComputer Science\nValentin Teutschbein\n*\nHasso Plattner Institute\nComputer Science\nShardul Sapkota\nStanford University\nComputer Science\nSarah Chung\nStanford University\nComputer Science\nPaul Schmiedmayer\nStanford University\nMussallem Center for Biodesign\nMaria Ines Campero\nStanford University\nSchool of Medicine\nAbby C. King\nStanford University\nSchool of Medicine\nEmma Brunskill\nStanford University\nComputer Science\nJames A. Landay\nStanford University\nComputer Science\n*Indicates Equal Contribution\nCode\n \narXiv"
+    },
+    "nature": {
+      "output": "nature-health-agent.png",
+      "capture_kind": "Nature-paper publication entry on coauthor Max Xu website; viewport crop of existing paragraph",
+      "canonical_source_url": "https://maxxu05.github.io/",
+      "retrieved_html_url": "https://raw.githubusercontent.com/maxxu05/maxxu05.github.io/master/index.html",
+      "source_html_sha256": "b0c7b35273b848f51cc290c08d79b32963e065d4be9f040f32aa1eaefe68a84a",
+      "output_sha256": "177c0f82f06c6c58d910e22c65717b9a6887e97928ced0fa306d9fc5bfbde560",
+      "viewport_css_pixels": {
+        "width": 560,
+        "height": 1100
+      },
+      "device_scale_factor": 2,
+      "capture_clip_css_pixels": {
+        "x": 16,
+        "y": 483,
+        "width": 528,
+        "height": 135
+      },
+      "treatment": "Original HTML/CSS source content and text preserved. Only an existing-DOM viewport crop was captured; no paper headers were recreated. Network disabled; unavailable remote fonts/scripts omitted by request interception. Not a PDF first-page or publisher-page capture.",
+      "captured_text": "The Anatomy of a Personal Health Agent\nA. Ali Heydari†, Ken Gu†, Vidya Srinivas†, Hong Yu†, ... , Maxwell A Xu, ... , Xin Liu°, Daniel McDuff°, Xuhai \"Orson\" Xu°\nNature, 2026\nPaper DOI Press †Co-first authors °Co-last authors"
+    }
+  }
+}

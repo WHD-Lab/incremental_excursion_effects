@@ -1,0 +1,96 @@
+{
+  "status": "exploratory working-control comparison; no confirmation or feature selection",
+  "n_conversations": 422,
+  "n_AC_groups": 345,
+  "n_pairs": 2857,
+  "n_eligible_pairs": 2828,
+  "K_in_observed_data": 1,
+  "K2_real_data_available": false,
+  "outcome_names": [
+    "Y_ac_quality",
+    "reviewer_ai_usefulness"
+  ],
+  "treatment_anchors_unchanged": true,
+  "cohort_unchanged": true,
+  "existing_Q_point_estimates_reproduced": true,
+  "existing_results_modified": false,
+  "Q_regression": "unchanged fixed Q31, conversation-weighted OLS on observed outcomes",
+  "mu_regression": "23 history-only columns, OLS to pooled actual/replay anchors, equal eligible-turn loss",
+  "C_control": "accumulated earlier actual (anchor minus fitted history mean), times current Q contrast",
+  "F_regression": "same fixed 31 columns; training response is sum of later paired feature/Q covariances",
+  "F_training_targets_are_predictors": false,
+  "working_control_coefficient": 0.5,
+  "sample_splitting": false,
+  "cross_fitting": false,
+  "bootstrap_repetitions": 2000,
+  "bootstrap_seed": 89312,
+  "bootstrap_scope": "whole ACs; refit Q, mu, F, and metric in every draw",
+  "uncertainty": "refit-bootstrap SD Wald and percentile pointwise intervals; bootstrap max-t band across all 48 displayed coordinates",
+  "simultaneous_48_critical_value": 3.032650041193572,
+  "model_correctness_or_efficiency_claimed": false,
+  "conditional_history_feature_mean_correctness_needed_for_sampler_control_validity": false,
+  "full_history_efficient_projection_claimed": false,
+  "source_sha256": {
+    "methods/replay_efficiency/analyze_anchor_controls.py": "de301061cadbfc816b947ee0b5f14dc5fe99b3ef60cac488380af7afc4dca63c",
+    "methods/replay_efficiency/replay_efficiency.py": "53bee5d6f2d4eb808065555b0fe637e67b7148c1f39cef218e49e25120437f5c",
+    "methods/embedding_discovery/history_augmentation_specification.json": "ad61bba3c177b1dad56ec44064a6560221c7c6ac7790ba721ed1ad76e7f54d95",
+    "embedding_discovery/anchor_history_augmented_422_v1/history_augmented_estimates.npz": "58405d5f1b96c71e16d86aeb9174094ee7ba759b55fc8076e216de7f081cf0e1",
+    "counter_factual_exp_jsonl/paired_counterfactual_generations.jsonl": "1cee307b079e99a6ea81c1984ff3bb1fff78d9208058ea2498c837ed84872c82"
+  },
+  "outcomes": {
+    "Y_ac_quality": {
+      "Q": {
+        "median_SE_ratio_to_Q": 1.0,
+        "min_SE_ratio_to_Q": 1.0,
+        "max_SE_ratio_to_Q": 1.0,
+        "pointwise_95_intervals_excluding_zero": [
+          "anchor_uncertainty_language"
+        ],
+        "simultaneous_48_intervals_excluding_zero": []
+      },
+      "Q_plus_C": {
+        "median_SE_ratio_to_Q": 1.0169839515174903,
+        "min_SE_ratio_to_Q": 0.9936682891837858,
+        "max_SE_ratio_to_Q": 1.0355176552757055,
+        "pointwise_95_intervals_excluding_zero": [
+          "anchor_uncertainty_language"
+        ],
+        "simultaneous_48_intervals_excluding_zero": []
+      },
+      "Q_plus_C_plus_F": {
+        "median_SE_ratio_to_Q": 1.0175834591962625,
+        "min_SE_ratio_to_Q": 0.9939536607990738,
+        "max_SE_ratio_to_Q": 1.0357032883803299,
+        "pointwise_95_intervals_excluding_zero": [
+          "anchor_uncertainty_language"
+        ],
+        "simultaneous_48_intervals_excluding_zero": []
+      }
+    },
+    "reviewer_ai_usefulness": {
+      "Q": {
+        "median_SE_ratio_to_Q": 1.0,
+        "min_SE_ratio_to_Q": 1.0,
+        "max_SE_ratio_to_Q": 1.0,
+        "pointwise_95_intervals_excluding_zero": [
+          "anchor_uncertainty_language"
+        ],
+        "simultaneous_48_intervals_excluding_zero": []
+      },
+      "Q_plus_C": {
+        "median_SE_ratio_to_Q": 1.0369827946452126,
+        "min_SE_ratio_to_Q": 1.006765664366102,
+        "max_SE_ratio_to_Q": 1.0877619781158132,
+        "pointwise_95_intervals_excluding_zero": [],
+        "simultaneous_48_intervals_excluding_zero": []
+      },
+      "Q_plus_C_plus_F": {
+        "median_SE_ratio_to_Q": 1.0377472340933065,
+        "min_SE_ratio_to_Q": 1.0064929705650951,
+        "max_SE_ratio_to_Q": 1.0884700951356787,
+        "pointwise_95_intervals_excluding_zero": [],
+        "simultaneous_48_intervals_excluding_zero": []
+      }
+    }
+  }
+}

@@ -1,0 +1,332 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\1}{\mathbf 1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\title{General-action incremental gradients with replay:\\Q, past-score, and future-score decompositions}
+\author{Working extension of the supplied future-path excursion manuscript}
+\date{October 23, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend the manuscript's known-versus-unknown binary randomization
+decomposition to general actions and a statistical experiment with $K$
+independent same-law replays at each actual history. The action-law component
+of the efficiency bound is divided by $K+1$. The efficient control separates
+into a local Q component $L$, a past-score component $C$, and a future-score
+component $F$. We also analyze a distinct sampler-based Q estimator, exactly
+unbiased for arbitrary fixed working regressions. Its $K=1$ form is the
+existing symmetric paired estimator. Adding $C$ and $F$ removes its nonlocal
+control gap, but leaves an explicit finite-replay Monte Carlo penalty.
+An efficient moment-regression estimator can remove this penalty under
+additional nuisance convergence conditions. These are working derivations,
+checked by exact finite-state enumeration; they are not claims of novelty
+or a revision of the existing application results.
+\end{abstract}
+
+\section{The sampling experiment and target}
+Let $O$ be a complete actual trajectory with pre-action histories $H_t$,
+general actions $A_t$, and terminal outcome $Y$. Histories contain the full
+observed past. Work with a fixed finite horizon $T$; a predictable absorbing
+state can represent stopping. Causal interpretation uses consistency,
+sequential randomization given the complete history, and the same observation
+and interference conditions as the original target.
+
+Fix bounded scalar features $f_t(h,a)$. To start an excursion at $\tau$, set
+$f_t=0$ for $t<\tau$. Full text responses are the actions; the scalar feature
+indexes how their distribution is reweighted. Define
+\[
+q_{t,\epsilon}(da\mid h)
+=\frac{\exp\{\epsilon f_t(h,a)\}}{\E_p[\exp\{\epsilon f_t(h,A_t)\}\mid h]}
+ p_t(da\mid h),\qquad
+s_t=f_t(H_t,A_t)-\mu_t(H_t),\quad \mu_t=\E(f_t\mid H_t).
+\]
+Under differentiation and integrability conditions,
+\[
+\theta=\left.\frac{d}{d\epsilon}\E_{q_\epsilon}Y\right|_0
+=\E\left(Y\sum_t s_t\right).
+\]
+In the unknown-law model the intervention is reanchored to each law's own
+action kernels, with the feature functions held fixed.
+
+Candidate zero is the actual action: $A_t^{(0)}=A_t$. The observed augmented
+experiment adds $K\ge1$ replays with contract
+\[
+\mathcal L\{A_t^{(k)}:t\le T,1\le k\le K\mid O\}
+=\prod_{t=1}^T\prod_{k=1}^K p_t(\cdot\mid H_t).
+\]
+This requires independent fresh samples from the actual conditional kernel,
+including any generator state relevant to that kernel. Replays have no
+observed continuation or outcome. The model treats the kernels as unknown
+and shared by actual and replay draws. $K$ is fixed and the same at every
+modeled decision. The clean factor below assumes unrestricted time-specific
+action kernels; additional parameter sharing or restricted kernel models
+require projection onto the corresponding smaller score space. All displayed
+quantities are square integrable. Features and directions are fixed for this
+theory; exploratory feature/direction selection is a separate issue.
+
+\section{General-action efficiency and the value of replay}
+Put $m_t(H_t)=\E(Y\mid H_t)$. In the unrestricted actual-trajectory model the
+canonical gradient is
+\[
+D_U=\sum_t s_t\{Y-m_t(H_t)\}-\theta.
+\]
+Indeed, each summand identifies the expected conditional covariance between
+$f_t$ and $Y$; its canonical gradient is the product of their conditional
+residuals minus its expectation. In the full-history nonparametric model the
+trajectory tangent space contains all these gradients.
+
+The action-law projection at time $t$ is the function
+\[
+h_t(H_t,A_t)=\E(D_U\mid H_t,A_t)-\E(D_U\mid H_t).
+\]
+For general actions its score space consists of all square-integrable
+functions centered conditional on $H_t$. It is not generally the span of
+the selected treatment features. Let
+\[
+D_{\rm known}=D_U-\sum_t h_t(H_t,A_t),\quad
+\mathcal V_{\rm known}=\Var(D_{\rm known}),\quad
+\Delta=\sum_t\E(h_t^2)=\mathcal V_U-\mathcal V_{\rm known}.
+\]
+
+\begin{theorem}[Fixed-$K$ replay experiment]
+The canonical gradient and efficiency bound per actual trajectory are
+\begin{align}
+D^{(K)}&=D_{\rm known}(O)+\frac1{K+1}\sum_t\sum_{k=0}^K h_t(H_t,A_t^{(k)}),\\
+\mathcal V^{(K)}&=\mathcal V_{\rm known}+\frac{\Delta}{K+1}.
+\end{align}
+The $K=0$ expression is the unknown-law bound without replays. The limit as
+$K$ increases is the known-law benchmark, rather than a finite-$K$
+attainment assertion.
+\end{theorem}
+\begin{proof}
+An action-kernel submodel with centered score $a_t(h,a)$ has augmented score
+$\sum_{k=0}^K a_t(H_t,A_t^{(k)})$. Its inner product with the analogous
+$b_t$ score is $(K+1)\E(a_tb_t)$. These score blocks are mutually orthogonal
+over time and orthogonal to the environment score space: the actual
+components are martingale differences, and replay components have zero mean
+conditional on the complete actual trajectory. The parameter's derivative
+in this submodel remains $\E(h_ta_t)$. Dividing the pooled $h_t$ score by
+$K+1$ therefore gives its canonical representer. The environment representer
+is unchanged. Their squared norms give the variance formula.
+\end{proof}
+
+With only one replay, half the unknown-action-law penalty remains; with two,
+one third remains. This does not multiply total variance by these factors.
+If an arbitrary excursion start is used, $h_t$ can be nonzero before that
+start. Such decisions need replays to receive the same reduction; a design
+with no replays there retains their unreduced kernel-score contribution.
+
+\section{The Q, C, and F decomposition}
+Define the full-utility continuation $Q_t(h,a)=\E(Y\mid H_t=h,A_t=a)$,
+the conditional covariance $c_t=\E[s_t(Q_t-m_t)\mid H_t]$, and the earlier
+and later policy scores $G_{<t}=\sum_{u<t}s_u$, $G_{>t}=\sum_{u>t}s_u$.
+Set
+\begin{align}
+L_t&=s_t(Q_t-m_t)-c_t,\\
+C_t&=G_{<t}(Q_t-m_t),\\
+F_t&=\E(YG_{>t}\mid H_t,A_t)-\E(YG_{>t}\mid H_t).
+\end{align}
+Every component is centered conditional on $H_t$. $L$ is obtained from
+ordinary Q modeling and conditional feature moments. $C$ reuses Q with the
+accumulated earlier score. $F$ requires a derivative-continuation regression.
+
+\begin{proposition}[Action-law sensitivity]
+For every modeled decision, including those before the excursion start,
+\[
+h_t=L_t+C_t+F_t.
+\]
+Furthermore,
+\[
+F_t=\E\left[\sum_{u>t}c_u(H_u)\mid H_t,A_t\right]
+     -\E\left[\sum_{u>t}c_u(H_u)\mid H_t\right].
+\]
+\end{proposition}
+\begin{proof}
+Project $D_U$ at time $t$, splitting its sum into earlier, current, and later
+decisions. The earlier features and baselines are $H_t$-measurable, giving
+$G_{<t}(Q_t-m_t)$. The current term gives $s_t(Q_t-m_t)-c_t$.
+For $u>t$, the baseline term has conditional mean zero by iterated
+conditioning, leaving the displayed future-score contrast. Conditioning
+each $Ys_u$ on $H_u$ gives the derivative-continuation version.
+\end{proof}
+
+For binary $A$ and $f_t=g_t(H_t)A_t$, writing $e_t=A_t-p_t$ and
+$\delta_t=Q_t(H_t,1)-Q_t(H_t,0)$ gives
+\[
+L_t=g_t(1-2p_t)\delta_te_t,\qquad
+C_t=G_{<t}\delta_te_t.
+\]
+The future term is the corresponding binary treatment contrast times $e_t$.
+Thus the decomposition recovers the manuscript's $L,C,F$ coefficients.
+The components at a single time need not be orthogonal; removing $C$ alone
+can disrupt cancellation with $F$.
+
+\section{An efficient moment-regression ladder}
+Let $N=K+1$, $\alpha=K/(K+1)$, and write
+$\mathcal D_t(b)=b(H_t,A_t^{(0)})-K^{-1}\sum_{k=1}^K b(H_t,A_t^{(k)})$.
+With the true conditional feature/outcome means, put
+$Z=\sum_t s_t(Y-m_t)$. For any fixed working action function $r_t$, define
+\[
+\psi_r=Z-\alpha\sum_t\mathcal D_t(r_t).
+\]
+Write $r_t^c=r_t-\E(r_t\mid H_t)$.
+\begin{proposition}[Control gap]
+The mean of $\psi_r$ is $\theta$, and
+\[
+\Var(\psi_r)=\mathcal V^{(K)}+
+\alpha\sum_t\E\{(h_t-r_t^c)^2\}.
+\]
+Consequently $r=L$ leaves gap $\alpha\|C+F\|^2$, $r=L+C$ leaves gap
+$\alpha\|F\|^2$, and $r=L+C+F$ attains the bound. Norms sum over times.
+\end{proposition}
+\begin{proof}
+Subtract $D^{(K)}+\theta$. The remainder is
+$\alpha\sum_t\mathcal D_t(h_t-r_t^c)$, orthogonal to the augmented tangent
+space. The time-specific contrasts are orthogonal, with variance
+$(1+1/K)\E\{(h_t-r_t^c)^2\}$. Multiplication by $\alpha^2$ proves the result.
+\end{proof}
+
+For implementation one can instead regress $Z$ directly: taking
+$b_t(h,a)=\E(Z\mid H_t=h,A_t=a)$ yields
+$\psi_b=D^{(K)}+\theta$. The decomposition explains what ordinary Q,
+past-score, and derivative-continuation regressions each contribute.
+
+Replacing $\mu_t,m_t$ by fixed working functions produces bias
+\[
+\E(\psi_{\widetilde\mu,\widetilde m,r})-\theta
+=\sum_t\E\{(\mu_t-\widetilde\mu_t)(m_t-\widetilde m_t)\}.
+\]
+Thus this route needs nuisance consistency and a product remainder
+$o_p(n^{-1/2})$, in addition to empirical-process control. Fixed-dimensional
+correctly specified smooth regressions can permit same-sample inference;
+Donsker membership alone neither removes approximation bias nor establishes
+efficiency. Convergence of the complete controls to the full-history
+projections is needed to attain the unrestricted bound.
+
+\section{A sampler-valid Q ladder extending the current estimator}
+The application currently uses a symmetric one-pair Q control. To generalize
+it efficiently as a Monte Carlo covariance estimate, use all $N$ candidates:
+\[
+\widehat c_t(Q)=\frac1K\sum_{k=0}^K
+ (f_t^{(k)}-\overline f_t)(Q_t^{(k)}-\overline Q_t),\qquad
+\psi_{Q,\rm sam}=\sum_t\left[
+ (Y-Q_t^{(0)})(f_t^{(0)}-\overline f_t')+\widehat c_t(Q)\right],
+\]
+where bars without primes average all $N$ candidates, and prime bars average
+only the $K$ replays. For $K=2$ the covariance includes the replay--replay
+pair as well as the two actual--replay pairs. Simply averaging the existing
+one-pair scores is a different estimator.
+
+\begin{proposition}[Working-regression validity]
+For every fixed integrable working $Q$, $\E(\psi_{Q,\rm sam})=\theta$.
+Any fixed controls $b_t$ can be subtracted as $\sum_t\mathcal D_t(b_t)$
+without changing the mean. For $K=1$,
+\[
+\psi_{Q,\rm sam}=\sum_t
+\left[Y-\frac{Q_t^{(0)}+Q_t^{(1)}}2\right]
+(f_t^{(0)}-f_t^{(1)}),
+\]
+exactly the existing application estimator.
+\end{proposition}
+\begin{proof}
+The first term has conditional expectation
+$\E[s_t(Y-Q_t)\mid H_t]$. The unbiased sample covariance has conditional
+expectation $\Cov(f_t,Q_t\mid H_t)$, which cancels the working-Q term.
+Exchangeability gives $\E\{\mathcal D_t(b_t)\mid H_t\}=0$.
+\end{proof}
+
+At the true Q functions define
+\[
+\psi_{QC,\rm sam}=\psi_{Q,\rm sam}-\alpha\sum_t\mathcal D_t(C_t),\qquad
+\psi_{QCF,\rm sam}=\psi_{Q,\rm sam}-\alpha\sum_t\mathcal D_t(C_t+F_t).
+\]
+These retain working-regression validity when all components are replaced by
+arbitrary fixed working functions. Nevertheless they differ from the
+efficient moment-regression ladder at finite $K$.
+
+\begin{theorem}[Finite-replay Monte Carlo penalty]
+Let $v_{f,t}=\Var(f_t\mid H_t)$, $v_{Q,t}=\Var(Q_t\mid H_t)$, and
+$\tau_t^2=\E[(Y-Q_t)^2\mid H_t]$. At the true regressions put
+\[
+\mathcal R_K=\sum_t\E\left[
+ \frac{v_{f,t}\tau_t^2}{K}
+ +\frac{v_{f,t}v_{Q,t}+c_t^2}{K(K+1)}\right].
+\]
+Then
+\begin{align}
+\Var(\psi_{Q,\rm sam})&=\mathcal V^{(K)}+\mathcal R_K+\alpha\|C+F\|^2,\\
+\Var(\psi_{QC,\rm sam})&=\mathcal V^{(K)}+\mathcal R_K+\alpha\|F\|^2,\\
+\Var(\psi_{QCF,\rm sam})&=\mathcal V^{(K)}+\mathcal R_K.
+\end{align}
+\end{theorem}
+\begin{proof}
+Write $s_k=f_t^{(k)}-\mu_t$, $d_k=Q_t^{(k)}-m_t$, and
+$\epsilon_t=Y-Q_t^{(0)}$. A direct sample-covariance expansion gives
+\[
+\psi_{QCF,\rm sam}-\theta=D^{(K)}+\sum_t W_t,\quad
+W_t=-\epsilon_t\overline s_t'
+ -\frac1{NK}\sum_{j\ne k}s_jd_k.
+\]
+The $W_t$ have zero mean conditional on the complete actual trajectory and
+are conditionally independent across times. They are orthogonal to the
+canonical gradient and to every action--replay contrast. The first term
+has variance $\E(v_{f,t}\tau_t^2)/K$. The second is a degenerate order-two
+U-statistic, with variance
+$\E(v_{f,t}v_{Q,t}+c_t^2)/\{K(K+1)\}$. Its covariance with the first term
+is zero by $\E(\epsilon_t\mid H_t,A_t)=0$. Restoring the omitted $C$ and
+$F$ controls and applying the orthogonal contrast calculation proves the
+three identities.
+\end{proof}
+
+Going from $K=1$ to $K=2$ halves the outcome-residual Monte Carlo component
+and divides the covariance component by three. It also reduces the
+action-law penalty from $\Delta/2$ to $\Delta/3$. The residual $\mathcal R_K$
+is a penalty of this sampler-valid estimator family, not an information
+lower bound for all estimators in the replay experiment.
+
+\section{Fitting, uncertainty, and evaluation scope}
+Fixed smooth finite-dimensional Q, feature-mean, and derivative-continuation
+models permit same-sample estimation under nonsingular limiting regression
+matrices, suitable moments, and stochastic equicontinuity. For the sampler
+ladder, population derivatives with respect to its fixed working-regression
+parameters vanish by the validity identities, so consistent working limits
+suffice for the usual contribution-CLT argument. Finite-sample plug-in bias
+and uncertainty can still matter. Refit-bootstrap checks and simulation
+coverage are reported rather than asserting an efficiency ordering for
+fitted regressions. In the application, whole-AC resampling refits every
+working regression and the normalization.
+
+The real-data comparison uses the unchanged eight anchors, 422 conversations,
+both existing outcomes, Q31 history regression, and one recorded replay.
+The history-only feature-mean regression is used to build a working $C$;
+its correctness is not required for the sampler ladder's mean identity.
+The working $F$ regression predicts the sum of later paired covariance
+pseudo-outcomes using current candidate/history predictors. Future values
+enter its training response only, never its predictors. Current treatment
+scores, cohort, preprocessing, and existing primary estimates are preserved.
+Reported comparisons are exploratory; simultaneous bands cover the displayed
+fixed family, not earlier feature searches. There is no empirical $K=2$
+dataset and no second replay is fabricated.
+
+Synthetic studies use three action values, evolving states, and $n=422$.
+They separate null, C-only, mixed C/F, and a late-start excursion with
+pre-start F and zero C. Oracle calculations enumerate the state/action law;
+fitted estimators receive only sampled actual/replay data. The simulation
+sample size matches the application, but its law is not fitted to either
+survey outcome. Mathematical tests additionally enumerate the entire
+augmented experiment with one and two replays.
+
+For a vector of fixed features, apply the projection argument jointly and
+replace squared norms by covariance matrices. KL-normalized targets require
+the joint influence functions for the numerator and metric followed by the
+delta method, as in the manuscript's normalized-target supplement. The
+present oracle simulation comparisons use raw gradients so that efficiency
+and normalization estimation are not conflated.
+\end{document}

@@ -1,0 +1,3 @@
+# Preserve source snapshots byte for byte for the recorded checksums.
+neurips-sources/* -text
+neurips-sources/*.csv whitespace=cr-at-eol

@@ -1,5 +1,16 @@
 # Current Status
 
+## AI coaching extension added: 2026-10-27
+
+The talk's four-slide LLM ending connects AI coaching to whole-response
+tilts and independent same-history replay, then shows an exploratory
+NeurIPS paper-review result. The full deck is 39 main slides plus eight
+backups with a 40:00 delivery plan. Screenshots identify the Nature health
+agent paper including Maxwell A. Xu and the Bloom paper including Emma
+Brunskill. Aggregate results and provenance are retained beside the figures.
+All displayed simultaneous uncertainty bands include zero. No new analyses
+or manuscript edits were performed. The broader polish pass is next.
+
 ## Talk ready for presentation: 2026-10-26
 
 The current presentation is in `talks/`: 35 main slides plus eight backups,

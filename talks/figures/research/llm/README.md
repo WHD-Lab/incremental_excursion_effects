@@ -1,0 +1,29 @@
+# LLM extension sources
+
+The closing section connects response-policy evaluation to AI coaching and
+uses the uploaded NeurIPS conversation-analysis bundle as a proof of concept.
+
+`nature-health-agent.png` and `bloom-first-page.png` are authentic captures
+of a coauthor publication listing and the official Bloom project page.
+They show the referenced papers; they are not reconstructed PDF pages.
+Their source URLs, capture kinds, and hashes are recorded in `provenance.json`.
+
+`neurips-sources/` contains unchanged aggregate results, a specification, and
+the working mathematical note copied from the uploaded October 27 bundle.
+Only the `Q`, `K=1`, `anchor_uncertainty_language` rows are displayed in the
+main talk. The table uses `KL_gradient` and the `simultaneous_48_low/high`
+columns from `real_K1_anchor_comparison.csv`. These bands use the latest
+extension's whole-area-chair refit bootstrap over a fixed 48-coordinate
+comparison family. They all include zero; earlier feature selection remains
+outside that family. The earlier pipeline report's analytic intervals are
+not substituted for these intervals.
+
+The data concern AI-assisted paper review: 422 matched conversations in
+345 area-chair groups. The observed experiment has one replay per actual
+history. Same-law independent replay and suitable selection/observation
+conditions are working assumptions. Semantic anchors are working response
+measurements. The results motivate confirmation and eventual evaluation in
+coaching; they do not establish a clinical effect.
+
+No supplied analysis code, new simulations, or participant-data analyses
+were run to prepare the slides. The original upload remains outside Git.

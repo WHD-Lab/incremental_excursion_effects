@@ -1,44 +1,48 @@
 slide,headline,section,seconds
 1,Assessing the downstream impact of personalized JITAIs,Opening,30
-2,A mobile intervention makes the same decision many times.,"MRTs, pJITAIs, LS4L",75
-3,An MRT links a randomized prompt to a proximal response.,"MRTs, pJITAIs, LS4L",60
-4,A pJITAI learns how delivery should vary across people.,"MRTs, pJITAIs, LS4L",60
-5,LowSalt4Life brings the question into everyday decisions.,"MRTs, pJITAIs, LS4L",65
-6,LS4L randomizes strategies and individual prompts.,"MRTs, pJITAIs, LS4L",90
-7,The learning reward is app opening within 30 minutes.,"MRTs, pJITAIs, LS4L",60
-8,A Bayesian linear model makes the reward calculation explicit.,Bayesian Thompson sampling,70
-9,A normal prior gives a normal posterior for the coefficients.,Bayesian Thompson sampling,60
-10,Thompson sampling sends when a sampled benefit is positive.,Bayesian Thompson sampling,80
-11,Complexity 1: the prior shapes how personalization starts.,Bayesian Thompson sampling,70
-12,Complexity 2: monitor the randomization.,Bayesian Thompson sampling,80
-13,LS4L shares information and updates the policy in batches.,Bayesian Thompson sampling,50
-14,What is the impact of the pJITAI on distal outcomes?,The scientific question,60
-15,The paper assesses a local change in future delivery.,The scientific question,75
-16,"Specify the outcome, starting time, and direction.",Methods,60
-17,Tilt the odds at every remaining eligible decision.,Methods,85
-18,The target is the slope of value at the trial policy.,Methods,75
-19,Differentiating the product leaves a sum of centered actions.,Methods,100
-20,Each decision can affect the rest of the trajectory.,Methods,55
-21,Known randomization lets us subtract predictable noise.,Methods,90
-22,The Bellman recursion predicts the remaining utility.,Methods,90
+2,A mobile intervention makes the same decision many times.,"MRTs, pJITAIs, LS4L",65
+3,An MRT links a randomized prompt to a proximal response.,"MRTs, pJITAIs, LS4L",50
+4,A pJITAI learns how delivery should vary across people.,"MRTs, pJITAIs, LS4L",50
+5,LowSalt4Life brings the question into everyday decisions.,"MRTs, pJITAIs, LS4L",55
+6,LS4L randomizes strategies and individual prompts.,"MRTs, pJITAIs, LS4L",80
+7,The learning reward is app opening within 30 minutes.,"MRTs, pJITAIs, LS4L",55
+8,A Bayesian linear model makes the reward calculation explicit.,Bayesian Thompson sampling,65
+9,A normal prior gives a normal posterior for the coefficients.,Bayesian Thompson sampling,55
+10,Thompson sampling sends when a sampled benefit is positive.,Bayesian Thompson sampling,75
+11,Complexity 1: the prior shapes how personalization starts.,Bayesian Thompson sampling,65
+12,Complexity 2: monitor the randomization.,Bayesian Thompson sampling,75
+13,LS4L shares information and updates the policy in batches.,Bayesian Thompson sampling,45
+14,What is the impact of the pJITAI on distal outcomes?,The scientific question,55
+15,The paper assesses a local change in future delivery.,The scientific question,70
+16,"Specify the outcome, starting time, and direction.",Methods,55
+17,Tilt the odds at every remaining eligible decision.,Methods,80
+18,The target is the slope of value at the trial policy.,Methods,70
+19,Differentiating the product leaves a sum of centered actions.,Methods,95
+20,Each decision can affect the rest of the trajectory.,Methods,50
+21,Known randomization lets us subtract predictable noise.,Methods,85
+22,The Bellman recursion predicts the remaining utility.,Methods,85
 23,Predicting utility can leave precision unused.,Methods,40
-24,"Fit on other participants, then quantify uncertainty.",Methods,65
-25,An action can have no immediate effect and still help later.,Simulations,70
-26,Continuation regression can recover most available precision.,Simulations,70
-27,The value of extra controls depends on the mechanism.,Simulations,90
-28,Better precision still requires a coverage check.,Simulations,40
-29,The case study evaluates the fixed-policy arm.,Case study,70
-30,"Engagement estimates are positive, with substantial uncertainty.",Case study,85
-31,Uniformly increasing prompts gives imprecise SBP estimates.,Case study,75
-32,SBP estimates depend on the direction of reallocation.,Case study,55
-33,Extra corrections do not consistently improve case-study precision.,Case study,50
-34,Downstream evaluation starts by naming a change we can assess.,Takeaways,60
-35,Preliminary signals point to the potential of pJITAIs.,Takeaways,60
-36,The Gaussian posterior adds prior and data precision.,Backup,0
-37,Complete-utility augmentation keeps the whole response.,Backup,0
-38,"Efficient controls separate local, past, and future terms.",Backup,0
-39,A gradient supports a cautious first-order policy update.,Backup,0
-40,Prior-engagement strata remain too uncertain for a difference claim.,Backup,0
-41,Study source versions describe different endpoint priorities.,Backup,0
-42,The claims trace to the paper and shared aggregate results.,Backup,0
-43,The positive derivative comes entirely from delayed benefit.,Backup,0
+24,"Fit on other participants, then quantify uncertainty.",Methods,60
+25,An action can have no immediate effect and still help later.,Simulations,65
+26,Continuation regression can recover most available precision.,Simulations,60
+27,The value of extra controls depends on the mechanism.,Simulations,85
+28,Better precision still requires a coverage check.,Simulations,35
+29,The case study evaluates the fixed-policy arm.,Case study,65
+30,"Engagement estimates are positive, with substantial uncertainty.",Case study,80
+31,Uniformly increasing prompts gives imprecise SBP estimates.,Case study,70
+32,SBP estimates depend on the direction of reallocation.,Case study,50
+33,Extra corrections do not consistently improve case-study precision.,Case study,45
+34,Downstream evaluation starts by naming a change we can assess.,Takeaways,45
+35,Preliminary signals point to the potential of pJITAIs.,Takeaways,50
+36,AI coaching makes the downstream question richer.,LLMs and AI coaching,45
+37,Tilt whole responses toward a named behavior.,LLMs and AI coaching,50
+38,A replay supplies the reference at the same history.,LLMs and AI coaching,75
+39,The NeurIPS experiment gives an exploratory look inside.,LLMs and AI coaching,70
+40,The Gaussian posterior adds prior and data precision.,Backup,0
+41,Complete-utility augmentation keeps the whole response.,Backup,0
+42,"Efficient controls separate local, past, and future terms.",Backup,0
+43,A gradient supports a cautious first-order policy update.,Backup,0
+44,Prior-engagement strata remain too uncertain for a difference claim.,Backup,0
+45,Study source versions describe different endpoint priorities.,Backup,0
+46,The claims trace to the paper and shared aggregate results.,Backup,0
+47,The positive derivative comes entirely from delayed benefit.,Backup,0

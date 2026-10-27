@@ -1,5 +1,25 @@
 # Handoff
 
+## LLM closing section: 2026-10-27
+
+The talk now adds four closing slides (36–39) on AI coaching, whole-response
+tilts, same-history replay, and an exploratory NeurIPS review-assistance
+result. The full presentation has 39 main slides and eight backups, paced
+at 40:00. Earlier slide content is retained, with tighter delivery timings;
+the LS4L preliminary-results slide now leads into the extension.
+
+The Nature paper including Maxwell A. Xu and Bloom including Emma Brunskill
+are shown using authentic source-page screenshots with citations. The
+NeurIPS result uses the uploaded bundle's latest Q-method aggregate table,
+with simultaneous 48-coordinate intervals (all include zero). The data
+are paper-review conversations, not a coaching trial. Assumptions, source
+hashes, and selected unchanged aggregates are in `talks/figures/research/llm/`.
+No supplied analysis code, new experiments, or manuscript edits were made.
+
+The next requested stage is a broader talk polish pass. Preserve the
+preliminary-evidence qualifications and distinguish coaching motivation
+from the empirical review-assistance example.
+
 ## Talk and GitHub handoff: 2026-10-26
 
 The downstream-impact presentation now lives in `talks/` (formerly `talk/`).

@@ -1,5 +1,14 @@
 # Next Steps
 
+## After the LLM extension: 2026-10-27
+
+Next, polish the complete talk's transitions, repetition, visual consistency,
+and rehearsal pacing. The 40-minute plan includes the four-slide LLM ending;
+the outline also gives exact cuts for a 30-minute delivery. Preserve the
+Bayesian TS explanation, Bellman recursion, preliminary pJITAI qualification,
+and distinction between AI-coaching motivation and NeurIPS review outcomes.
+No new simulations, private-data access, or manuscript changes are pending.
+
 ## After talk transfer: 2026-10-26
 
 Use `talks/_output/jitai-policy-gradients.pdf` for the main talk, the

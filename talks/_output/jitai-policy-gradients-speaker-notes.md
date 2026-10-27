@@ -10,7 +10,7 @@ Source: `jitai-policy-gradients.qmd`
 
 ## 2. A mobile intervention makes the same decision many times.
 
-Slide 2 · 1:15. Start with a person entering a grocery store. The
+Slide 2 · 1:05. Start with a person entering a grocery store. The
 phone has an opportunity to offer support. A micro-randomized trial
 repeatedly randomizes within people to learn when that support helps.
 The MRT is the experimental design. Decision opportunities need not
@@ -20,7 +20,7 @@ manuscript Introduction; supplied LS4L schematic.
 
 ## 3. An MRT links a randomized prompt to a proximal response.
 
-Slide 3 · 1:00. A proximal outcome supplies feedback quickly.
+Slide 3 · 0:50. A proximal outcome supplies feedback quickly.
 Conventional excursion effects compare treatment at one decision or a
 short window, averaging later actions under a reference policy. Distal
 excursion effects also exist; the distinction we will make is one
@@ -31,7 +31,7 @@ Identification.
 
 ## 4. A pJITAI learns how delivery should vary across people.
 
-Slide 4 · 1:00. A shared rule can tailor to context. Personalization
+Slide 4 · 0:50. A shared rule can tailor to context. Personalization
 also uses evidence about the individual, potentially with information
 shared across participants. We will illustrate one specific
 implementation. Keep the design, intervention, and algorithm distinct.
@@ -41,7 +41,7 @@ application.
 
 ## 5. LowSalt4Life brings the question into everyday decisions.
 
-Slide 5 · 1:05. Introduce LowSalt4Life 2, abbreviated LS4L. The
+Slide 5 · 0:55. Introduce LowSalt4Life 2, abbreviated LS4L. The
 intended benefit is clinical; engagement is an intermediate outcome. The
 attached schematic labels urinary sodium as primary, while the later
 published protocol lists two-month SBP as primary. Avoid silently
@@ -52,7 +52,7 @@ Dorsch et al. protocol; main.tex application.
 
 ## 6. LS4L randomizes strategies and individual prompts.
 
-Slide 6 · 1:30. Walk through the design left to right. Initially App
+Slide 6 · 1:20. Walk through the design left to right. Initially App
 Only versus App plus JITAI. At two months, intervention participants
 re-randomize to fixed-probability JITAI or pJITAI. Within the JITAI
 arms, eligible notification opportunities are micro-randomized. The
@@ -64,7 +64,7 @@ trial_design_pJITAI_2mo.pdf; main.tex application.
 
 ## 7. The learning reward is app opening within 30 minutes.
 
-Slide 7 · 1:00. Opening supplies feedback, but is not itself a
+Slide 7 · 0:55. Opening supplies feedback, but is not itself a
 clinical endpoint. Repeated delivery may change attention, burden, and
 future engagement. We therefore care about more than the next response.
 The application later aggregates observed openings over the remaining
@@ -75,7 +75,7 @@ application; Gonzalez algorithm report.
 ## 8. A Bayesian linear model makes the reward calculation
 explicit.
 
-Slide 8 · 1:10. Start from a familiar regression. S is zero for a
+Slide 8 · 1:05. Start from a familiar regression. S is zero for a
 restaurant opportunity and one for a grocery-store opportunity; A is
 zero or one. Alpha describes expected reward without a notification.
 Beta zero is the notification benefit at a restaurant, and beta one is
@@ -91,7 +91,7 @@ al. for the deployed-model distinction.
 
 ## 9. A normal prior gives a normal posterior for the coefficients.
 
-Slide 9 · 1:00. Accumulated data contain contexts, actions, and
+Slide 9 · 0:55. Accumulated data contain contexts, actions, and
 rewards. In the Gaussian model, posterior precision is prior precision
 plus the data information; the posterior mean weights the prior and the
 observed regression information accordingly. Exact matrix formulas are
@@ -107,7 +107,7 @@ arbitrary downstream estimators.
 ## 10. Thompson sampling sends when a sampled benefit is
 positive.
 
-Slide 10 · 1:20. In this teaching example, the current-context
+Slide 10 · 1:15. In this teaching example, the current-context
 benefit has posterior N(.20,.24 squared). Its probability of being
 positive is Phi(.20/.24), approximately .798, so unconstrained
 two-action Thompson sampling sends about80 percent of the time. The
@@ -123,7 +123,7 @@ reward, leaving the downstream evaluation question open.
 ## 11. Complexity 1: the prior shapes how personalization
 starts.
 
-Slide 11 · 1:10. Prior specification is a scientific and operational
+Slide 11 · 1:05. Prior specification is a scientific and operational
 choice. What size of notification effect is plausible? How much do we
 believe effects vary by context or participant? With many context
 interactions and only a few opportunities per week, data alone cannot
@@ -141,7 +141,7 @@ posterior mean toward zero as well as reduce posterior variance.
 ## 12. Complexity 2: monitor the
 randomization.
 
-Slide 12 · 1:20. The learned randomization rule must actually govern
+Slide 12 · 1:15. The learned randomization rule must actually govern
 the software’s action draws. Explain the x axis as intended
 notification-probability bins, the y axis as observed fraction sent, and
 the diagonal as the bin-midpoint reference. The uploaded original PNG is
@@ -162,7 +162,7 @@ Section3.3.1 and Figure2.
 
 ## 13. LS4L shares information and updates the policy in batches.
 
-Slide 13 · 0:50. Return from the teaching model to the study. LS4L
+Slide 13 · 0:45. Return from the teaching model to the study. LS4L
 uses a binary30-minute engagement reward and a hierarchical logistic
 model, with scheduled updates rather than refitting after every
 notification. Context still changes the probability between batches
@@ -178,7 +178,7 @@ al.; current manuscript application.
 ## 14. What is the impact of the pJITAI on distal
 outcomes?
 
-Slide 14 · 1:00. This is the turn into the paper. Pause after asking
+Slide 14 · 0:55. This is the turn into the paper. Pause after asking
 the question. Proximal feedback lets the algorithm learn; the clinical
 aim concerns downstream benefit under a sequence of decisions. The paper
 answers a particular local version of this broader question. State that
@@ -187,7 +187,7 @@ scope explicitly on the next slide.
 
 ## 15. The paper assesses a local change in future delivery.
 
-Slide 15 · 1:15. Strategy randomizations motivate an arm-level
+Slide 15 · 1:10. Strategy randomizations motivate an arm-level
 efficacy question. The paper defines a derivative local to the
 randomized policy. The fixed-arm LS4L application illustrates assessing
 candidate changes relevant to personalization; it does not estimate the
@@ -198,7 +198,7 @@ Source: main.tex Setup, Application, Discussion.
 
 ## 16. Specify the outcome, starting time, and direction.
 
-Slide 16 · 1:00. Define the scientific question before showing a
+Slide 16 · 0:55. Define the scientific question before showing a
 theorem. U might be terminal SBP improvement or future engagement. g
 equal to one increases delivery everywhere; a signed g can increase
 grocery-store delivery while decreasing restaurant delivery. The bounded
@@ -209,7 +209,7 @@ start. Source: main.tex Sections 2 and 4.
 
 ## 17. Tilt the odds at every remaining eligible decision.
 
-Slide 17 · 1:25. Odds multiply by exp(epsilon g). A .1 tilt is not
+Slide 17 · 1:20. Odds multiply by exp(epsilon g). A .1 tilt is not
 ten percentage points. Before t the policy remains unchanged. The
 displayed logit expression applies when p is strictly between zero and
 one; the fraction definition in the paper preserves structural zero/one
@@ -221,7 +221,7 @@ definition.
 ## 18. The target is the slope of value at the trial
 policy.
 
-Slide 18 · 1:15. First read the upper line as the slope of downstream
+Slide 18 · 1:10. First read the upper line as the slope of downstream
 value at the trial policy. Then show the equal weighted representation
 under the observed trial law. Each q/p factor is the probability mass of
 the realized action under the tilted policy divided by its probability
@@ -240,7 +240,7 @@ definition and likelihood-ratio identification theorem.
 ## 19. Differentiating the product leaves a sum of
 centered actions.
 
-Slide 19 · 1:40. Refer directly to the product displayed on slide18.
+Slide 19 · 1:35. Refer directly to the product displayed on slide18.
 At the reference policy each likelihood ratio is one, and the derivative
 of each log ratio is g times A minus p, so differentiating the product
 gives this sum. No product of future importance weights remains in the
@@ -253,7 +253,7 @@ score-identification theorem.
 
 ## 20. Each decision can affect the rest of the trajectory.
 
-Slide 20 · 0:55. Local means close to the trial policy, rather than
+Slide 20 · 0:50. Local means close to the trial policy, rather than
 confined to one decision time. A one-time distal excursion also includes
 downstream effects, but changes one treatment. Our direction changes
 odds across the remaining sequence. Support preservation avoids strict
@@ -264,7 +264,7 @@ Discussion.
 
 ## 21. Known randomization lets us subtract predictable noise.
 
-Slide 21 · 1:30. Given pre-decision history, A minus p has mean zero.
+Slide 21 · 1:25. Given pre-decision history, A minus p has mean zero.
 A predictable function times that centered action is a control with zero
 mean. Independently fitted controls preserve the target; fit quality
 governs precision. Direct score sets b to zero. Continuation regressions
@@ -276,7 +276,7 @@ main.tex Section 5 efficient-control theorem; main.tex estimation.
 ## 22. The Bellman recursion predicts the
 remaining utility.
 
-Slide 22 · 1:30. This is the practical continuation-regression
+Slide 22 · 1:25. This is the practical continuation-regression
 construction, before discussing efficiency. Fix the excursion start t. Q
 predicts the next weighted response plus the continuation value after
 that response. V then averages Q over the two treatment options using
@@ -314,7 +314,7 @@ decomposition and estimator ladder.
 
 ## 24. Fit on other participants, then quantify uncertainty.
 
-Slide 24 · 1:05. Participants are independent units; visits are
+Slide 24 · 1:00. Participants are independent units; visits are
 dependent. Cross-fit the whole procedure. For a fixed start, average
 scores and estimate variance across people. The application pools starts
 with participant-level ratio standard errors. Fixed-horizon asymptotic
@@ -327,7 +327,7 @@ main.tex large-sample theory and application.
 ## 25. An action can have no immediate effect and still
 help later.
 
-Slide 25 · 1:10. Use ordinary language rather than an undefined
+Slide 25 · 1:05. Use ordinary language rather than an undefined
 proximal-excursion-effect term. In this exact teaching example, everyone
 starts in state0. The immediate reward is the same under a prompt and no
 prompt, so the immediate mean reward difference is exactly zero. A
@@ -350,7 +350,7 @@ teaching numbers. A derivation is in backup 43.
 
 ## 26. Continuation regression can recover most available precision.
 
-Slide 26 · 1:10. All recursive methods share ordinary continuation
+Slide 26 · 1:00. All recursive methods share ordinary continuation
 fits and participant folds. Recursive tail variance is about1.03 times
 the known-design bound. Exact finite-state calculations give an oracle
 ratio1.0024, distinct from the empirical Monte Carlo oracle ratio
@@ -362,7 +362,7 @@ section72_structured_20261023/section72_summary.tex.
 
 ## 27. The value of extra controls depends on the mechanism.
 
-Slide 27 · 1:30. This separate design uses T40, start21, p.8, a noisy
+Slide 27 · 1:25. This separate design uses T40, start21, p.8, a noisy
 persistent state and distal endpoint, n100/300, and1,000 replicates per
 cell. Q fits and folds are shared. Small gap: little clear gain.
 State-independent larger effects: C gains16–18 percent and no F gain.
@@ -374,7 +374,7 @@ main.tex7.2; efficiency_ladder_core_20261021_recovered.
 
 ## 28. Better precision still requires a coverage check.
 
-Slide 28 · 0:40. Some settings retain undercoverage. Additional
+Slide 28 · 0:35. Some settings retain undercoverage. Additional
 fitting can cost precision; a narrow estimated standard error alone is
 not a sound selection rule. Use these experiments to understand
 mechanisms. No simulations were run to prepare the talk. Source: current
@@ -383,7 +383,7 @@ main.tex7.2; completed recovered-run coverage summaries.
 
 ## 29. The case study evaluates the fixed-policy arm.
 
-Slide 29 · 1:10. These analyses use fixed App plus JITAI participants
+Slide 29 · 1:05. These analyses use fixed App plus JITAI participants
 and phase-specific eligible starts. Engagement includes recorded
 opportunities with no notification; it is not daily engagement or all
 app use. Positive clinical utility means lower final SBP. Pooled
@@ -395,7 +395,7 @@ day>=120. Source: main.tex application; pooled_paper_20261023.
 ## 30. Engagement estimates are positive, with substantial
 uncertainty.
 
-Slide 30 · 1:25. These derivatives use g1 and are per unit log-odds
+Slide 30 · 1:20. These derivatives use g1 and are per unit log-odds
 tilt, not finite-policy effects. Augmented results: .0584[-.0542,.1710],
 .0558[.0002,.1114], .0178[-.0149,.0506]. First/final intervals include
 zero; the middle barely excludes it. Intervals are pointwise, not
@@ -406,7 +406,7 @@ pooled_paper_20261023/paper/lowsalt4life_table_augmented_direct.tex.
 
 ## 31. Uniformly increasing prompts gives imprecise SBP estimates.
 
-Slide 31 · 1:15. Scope this plot explicitly to the common
+Slide 31 · 1:10. Scope this plot explicitly to the common
 intensification direction g=1: increase future notification odds at
 every eligible opportunity. Utility is (baseline minus final SBP)/10.
 Augmented values are -1.11[-5.55,3.32], -1.46[-4.05,1.13], and
@@ -422,7 +422,7 @@ pooled_paper_20261023/paper/lowsalt4life_table_sbp_augmented_direct.tex.
 ## 32. SBP estimates depend on the direction of
 reallocation.
 
-Slide 32 · 0:55. Here are the signed-direction SBP results omitted by
+Slide 32 · 0:50. Here are the signed-direction SBP results omitted by
 the earlier g=1-only summary. For prior-engagement reallocation, pooled
 augmented derivatives are +1.08[-3.18,5.34] in months0–2,
 +1.21[-1.33,3.74] in months3–4, and -0.44[-1.20,0.31] in months5–6.
@@ -447,7 +447,7 @@ saved aggregate CSV; no reanalysis.
 ## 33. Extra corrections do not consistently improve case-study
 precision.
 
-Slide 33 · 0:50. Connect to simulations: extra controls are not
+Slide 33 · 0:45. Connect to simulations: extra controls are not
 automatically valuable. The current application compares full-utility
 augmentation, C, and post-start F. It does not implement the
 all-time/pre-start pooled-ratio efficiency result of the fixed-start
@@ -458,7 +458,7 @@ comparison.
 
 ## 34. Downstream evaluation starts by naming a change we can assess.
 
-Slide 34 · 1:00. Return to the opening question at the paper’s actual
+Slide 34 · 0:45. Return to the opening question at the paper’s actual
 scope. We can assess a local change around a reference policy. The case
 study has positive engagement estimates and positive SBP point estimates
 for some signed directions, including prior-engagement reallocation
@@ -474,22 +474,24 @@ backup.
 ## 35. Preliminary signals point to the potential of
 pJITAIs.
 
-Slide 35 · 1:00. End on the potential of pJITAIs while preserving the
-status of the evidence. These are the earlier exploratory adaptive-arm
-results, separate from the current fixed-policy analysis just presented.
-The direction amplifies the logged learned policy relative to reference
-probability.8: increase notification odds where the logged probability
-is above.8 and decrease them below.8, using the historical clipped
-direction. The SBP derivative estimates are +17.189[4.560,29.818] in
-months3–4 and +11.356[1.956,20.755] in months5–6. They come from the
-earlier direct-score analysis of baseline-residualized final SBP, scaled
-by-0.1, not the current pooled complete-utility baseline-minus-final
-analysis. The intervals are reported pointwise intervals and are
-descriptive: they do not account for cross-person dependence from the
-pooled adaptive learner. Do not call the results validated statistical
-significance, observed mmHg reductions, a finite replacement-policy
-effect, or a pJITAI-versus-control efficacy contrast. The two phases are
-not independent replications. Say: These exploratory directional signals
+Slide 35 · 0:50. Close the LS4L section on the potential of pJITAIs
+while preserving the status of the evidence, then transition from
+choosing when to prompt to choosing what an AI coach says. These are the
+earlier exploratory adaptive-arm results, separate from the current
+fixed-policy analysis just presented. The direction amplifies the logged
+learned policy relative to reference probability.8: increase
+notification odds where the logged probability is above.8 and decrease
+them below.8, using the historical clipped direction. The SBP derivative
+estimates are +17.189[4.560,29.818] in months3–4 and
++11.356[1.956,20.755] in months5–6. They come from the earlier
+direct-score analysis of baseline-residualized final SBP, scaled by-0.1,
+not the current pooled complete-utility baseline-minus-final analysis.
+The intervals are reported pointwise intervals and are descriptive: they
+do not account for cross-person dependence from the pooled adaptive
+learner. Do not call the results validated statistical significance,
+observed mmHg reductions, a finite replacement-policy effect, or a
+pJITAI-versus-control efficacy contrast. The two phases are not
+independent replications. Say: These exploratory directional signals
 point to the clinical potential of personalized delivery and motivate
 inference that accounts for the adaptive learner, so we can assess
 whether that promise persists. Source: historical
@@ -499,10 +501,108 @@ supplement caption explicitly labeling the intervals descriptive. No
 reanalysis or manuscript changes.
 
 
-## 36. The Gaussian posterior adds prior and data
+## 36. AI coaching makes the downstream
+question richer.
+
+Slide 36 · 0:45. We are moving from notification delivery to AI
+coaching: a system chooses the content of a response at each turn. These
+two papers motivate that setting; their results are separate from our
+NeurIPS proof of concept. Here, peering into the black box means
+assessing observable response behaviors through a specified policy
+change and downstream outcome. It does not mean explaining the model’s
+internal representations. The Nature paper includes Maxwell A. Xu; Bloom
+includes Emma Brunskill. Source screenshots and exact citations are
+documented in figures/research/llm/provenance.json. The Nature
+screenshot is from coauthor Maxwell Xu’s publication listing; the Bloom
+screenshot is from the official project page. Nature citation: Heydari
+et al., The anatomy of a personal health agent, online October 21, 2026,
+DOI 10.1038/s41586-026-11161-8. Bloom citation: Jörke et al., Bloom:
+Designing for LLM-Augmented Behavior Change Interactions,
+arXiv:2510.05449v2, CHI 2026, DOI 10.1145/3772318.3790506.
+
+
+## 37. Tilt whole responses toward a named
+behavior.
+
+Slide 37 · 0:50. This is the same exponential tilt idea, generalized
+from a binary notification to the distribution of whole responses. The
+normalizer is the conditional expectation of the exponential factor
+under p. Hold the feature map phi and direction v fixed for the
+identification result. The downstream derivative is theta_v=d E_q(Y)/d
+epsilon at zero. A tilt toward one coordinate can change correlated
+response attributes; it does not isolate a text edit. The NeurIPS
+analysis uses eight frozen synthetic embedding-anchor contrasts,
+including these three. Their names describe intended constructs, not
+validated human annotations. The feature dictionary was frozen after
+earlier exploratory work, so later intervals do not account for that
+earlier selection. Source: supplied bundle, full pipeline report
+Sections 3–4 and Appendix A; general_action_replay_efficiency.tex,
+sampling experiment and target. No new model fit or experiment.
+
+
+## 38. A replay supplies the reference at the
+same history.
+
+Slide 38 · 1:15. In the binary MRT the reference was a known
+probability p. For a text response, the score is its feature value minus
+the conditional mean feature under the response law. One same-law replay
+gives an unbiased draw of that mean. Given the complete actual
+trajectory, the replay must remain an independent draw from the original
+conditional law at the recorded history; matching the visible prompt
+alone need not guarantee that. Relevant generator state, model and
+settings must agree. Only the actual trajectory needs a terminal
+outcome. We neither assign the actual outcome to a replay trajectory nor
+simulate a future user. The displayed formula is an identification
+identity; working continuation controls can be added for precision. The
+NeurIPS fitted analysis uses a fixed 31-parameter outcome regression, no
+cross-fitting, and whole-area-chair refit bootstrap. It differs from the
+paper’s participant-cross-fitted application procedure. Causal
+interpretation also needs consistency, sequential randomization given
+full history, suitable stopping and observation/selection conditions,
+and appropriate independence across area-chair clusters. The exports do
+not verify these assumptions. Source: supplied full pipeline report
+Appendix A, Theorem 1; general_action_replay_efficiency.tex, sampling
+experiment and target. The real data have one replay per actual history;
+K=2 or more comparisons in the bundle are synthetic.
+
+
+## 39. The NeurIPS experiment gives an
+exploratory look inside.
+
+Slide 39 · 1:10. This proof of concept is AI-assisted paper review,
+not a health-coaching trial. The matched cohort has 422 conversations
+for 400 papers in 345 area-chair groups. There are 2,857 actual/replay
+pairs, of which 2,828 pass the fixed paper-review request gate. Of 534
+exported conversations, 430 have no known pair/log gaps and 422 have
+both terminal outcomes. These restrictions do not establish ignorable
+selection. The quality endpoint is the area chair’s perceived
+final-review quality on a 1–5 scale; usefulness uses the recorded 1–5
+numeric codes, whose questionnaire anchors are absent from the export.
+The table shows the latest replay-efficiency extension’s Q method,
+uncertainty-language anchor: KL-normalized slopes 0.1693766624 and
+0.0926526761, with simultaneous-48 bands [-0.0460994352,0.3848527599]
+and [-0.0486835067,0.2339888589]. These use whole-area-chair
+refit-bootstrap SDs, not the earlier report’s analytic sandwich SEs.
+Pointwise intervals are [0.0301171,0.3086362] and [0.0013089,0.1839965];
+the usefulness percentile interval includes zero. All 48 simultaneous
+intervals include zero. The bands cover the fixed coordinate family and
+do not resolve earlier feature selection, measurement validity or model
+assumptions. They do not establish a finite policy improvement.
+Additional feasible C/F fits provide no consistent precision gain here.
+The takeaway for coaching is a scientific approach: name an observable
+behavior, specify how the response distribution changes, and assess a
+later outcome with uncertainty. This is a proposal to extend evaluation
+to coaching, not evidence that the review result transfers to health.
+Source: uploaded NeurIPS bundle
+replay_efficiency_extension/real_K1_anchor_comparison.csv and
+real_K1_specification_and_summary.json; copied aggregate sources and
+hashes in figures/research/llm/. No new analyses were run.
+
+
+## 40. The Gaussian posterior adds prior and data
 precision.
 
-Slide 36 · 0:00. The teaching model uses an ordinary multivariate
+Slide 40 · 0:00. The teaching model uses an ordinary multivariate
 normal prior on eta. With independent conditional Gaussian innovations
 of known variance and predictable context/action rows, multiplying the
 sequential reward likelihood by that prior gives this normal posterior.
@@ -518,10 +618,10 @@ appropriate posterior calculation. These are teaching formulas, not LS4L
 deployment priors or the hierarchical logistic update.
 
 
-## 37. Complete-utility augmentation keeps the whole
+## 41. Complete-utility augmentation keeps the whole
 response.
 
-Slide 37 · 0:00. m is a working regression of complete U on H,A. Use
+Slide 41 · 0:00. m is a working regression of complete U on H,A. Use
 held-out fits throughout. If the utility prefix is predictable and fits
 are matched, full and tail augmentation agree. The application keeps the
 complete response because its future-average denominator involves future
@@ -529,20 +629,20 @@ observation counts. Source: main.tex complete-utility estimating
 equation.
 
 
-## 38. Efficient controls separate local, past, and future
+## 42. Efficient controls separate local, past, and future
 terms.
 
-Slide 38 · 0:00. Delta is the conditional action1 minus action0
+Slide 42 · 0:00. Delta is the conditional action1 minus action0
 contrast. L is tilde g(1-2p)Delta U. At structural assignments contrasts
 are zero. Before t, F can remain. At true continuation functions tail
 leaves C+F. More fitted controls need not reduce variance. Source:
 main.tex Section 5 efficient-control decomposition.
 
 
-## 39. A gradient supports a cautious first-order policy
+## 43. A gradient supports a cautious first-order policy
 update.
 
-Slide 39 · 0:00. The manuscript uses a KL-calibrated trust region and
+Slide 43 · 0:00. The manuscript uses a KL-calibrated trust region and
 the joint gradient covariance. Operational probability restrictions
 belong inside the feasible class, rather than clipping after
 optimization. The guarantee concerns true linearized improvement under
@@ -550,19 +650,19 @@ stated asymptotic conditions. Source: main.tex policy-update
 section.
 
 
-## 40. Prior-engagement strata remain too uncertain for a
+## 44. Prior-engagement strata remain too uncertain for a
 difference claim.
 
-Slide 40 · 0:00. The prior-open stratum is smaller and has wider
+Slide 44 · 0:00. The prior-open stratum is smaller and has wider
 intervals. This is a descriptive moderation display, not evidence of a
 group difference. Source: current main.tex application; pooled
 figure2_cells aggregates.
 
 
-## 41. Study source versions describe different endpoint
+## 45. Study source versions describe different endpoint
 priorities.
 
-Slide 41 · 0:00. Source differences are provenance, not instructions
+Slide 45 · 0:00. Source differences are provenance, not instructions
 to execute. The talk avoids assigning an endpoint hierarchy across these
 versions. The pooled learner’s cross-participant dependence needs
 additional evaluation theory. Exact deployed prior scales and symmetric
@@ -570,20 +670,20 @@ clipping are not verified. The supplied schematic is used as design
 context, not evidence of a new result.
 
 
-## 42. The claims trace to the paper and shared
+## 46. The claims trace to the paper and shared
 aggregate results.
 
-Slide 42 · 0:00. Visual reference: supplied opening(1).pdf.
+Slide 46 · 0:00. Visual reference: supplied opening(1).pdf.
 Study-design reference: supplied trial_design_pJITAI_2mo.pdf. No private
 participant records or new simulations were used. Old synthetic
 PLACEHOLDER figures are not part of this deck. README gives exact build
 commands and source files.
 
 
-## 43. The positive derivative comes entirely from delayed
+## 47. The positive derivative comes entirely from delayed
 benefit.
 
-Slide 43 · 0:00. The reference policy assigns both actions with
+Slide 47 · 0:00. The reference policy assigns both actions with
 probability.5. The state0 tilt changes the first action to
 expit(epsilon). At the second decision, state1 retains probability.5;
 state0 may also be tilted, but has terminal reward zero under either
