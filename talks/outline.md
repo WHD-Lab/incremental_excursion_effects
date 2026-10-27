@@ -1,8 +1,8 @@
 # Talk outline — 40 minutes
 
-**41 main slides + 8 backup slides.** Timings total 40:00, excluding Q&A. The six-slide final section connects AI coaching to response tilts, replay, and gradients across eight NeurIPS response directions. The opening separates chronic-illness support from the study design used to learn its delivery rule. Slide timings remain unchanged; the closing section stays at four minutes.
+**42 main slides + 8 backup slides.** Timings total 40:00, excluding Q&A. The methods now progress from the complete-utility mean-model augmentation (21), through Bellman fitting (22), to its explicit substitution into the tail-utility augmented score (23), before C/F intuition and cross-fitting. The chronic-illness opening and six-slide LLM ending are retained.
 
-The narrative is chronic-illness support → JITAIs → MRTs → LS4L → Bayesian Thompson sampling → downstream question → methods → simulations → case study → LLM extension. The two new forest plots compare all eight directions for area-chair review quality and recorded reviewer usefulness, with a common scale and the original simultaneous uncertainty bands.
+The narrative is chronic-illness support → JITAIs → MRTs → LS4L → Bayesian Thompson sampling → downstream question → methods → simulations → case study → LLM extension.
 
 ## Timing map
 
@@ -12,12 +12,12 @@ The narrative is chronic-illness support → JITAIs → MRTs → LS4L → Bayesi
 | JITAIs, MRTs, LS4L | 2–7 | 5:55 |
 | Bayesian Thompson sampling | 8–13 | 6:20 |
 | The scientific question | 14–15 | 2:05 |
-| Methods | 16–24 | 10:20 |
-| Simulations | 25–28 | 4:05 |
-| Case study | 29–33 | 5:10 |
-| Takeaways | 34–35 | 1:35 |
-| LLMs and AI coaching | 36–41 | 4:00 |
-| **Total** | **1–41** | **40:00** |
+| Methods | 16–25 | 10:35 |
+| Simulations | 26–29 | 3:50 |
+| Case study | 30–34 | 5:10 |
+| Takeaways | 35–36 | 1:35 |
+| LLMs and AI coaching | 37–42 | 4:00 |
+| **Total** | **1–42** | **40:00** |
 
 ## Headlines and pace
 
@@ -42,40 +42,41 @@ The narrative is chronic-illness support → JITAIs → MRTs → LS4L → Bayesi
 | 17 | Tilt the odds at every remaining eligible decision. | 1:20 |
 | 18 | The target is the slope of value at the trial policy. | 1:10 |
 | 19 | Differentiating the product leaves a sum of centered actions. | 1:35 |
-| 20 | Each decision can affect the rest of the trajectory. | 0:50 |
-| 21 | Known randomization lets us subtract predictable noise. | 1:25 |
-| 22 | The Bellman recursion predicts the remaining utility. | 1:25 |
-| 23 | Predicting utility can leave precision unused. | 0:40 |
-| 24 | Fit on other participants, then quantify uncertainty. | 1:00 |
-| 25 | An action can have no immediate effect and still help later. | 1:05 |
-| 26 | Continuation regression can recover most available precision. | 1:00 |
-| 27 | The value of extra controls depends on the mechanism. | 1:25 |
-| 28 | Better precision still requires a coverage check. | 0:35 |
-| 29 | The case study evaluates the fixed-policy arm. | 1:05 |
-| 30 | Engagement estimates are positive, with substantial uncertainty. | 1:20 |
-| 31 | Uniformly increasing prompts gives imprecise SBP estimates. | 1:10 |
-| 32 | SBP estimates depend on the direction of reallocation. | 0:50 |
-| 33 | Extra corrections do not consistently improve case-study precision. | 0:45 |
-| 34 | Downstream evaluation starts by naming a change we can assess. | 0:45 |
-| 35 | Preliminary signals point to the potential of pJITAIs. | 0:50 |
-| 36 | AI coaching makes the downstream question richer. | 0:35 |
-| 37 | Tilt whole responses toward a named behavior. | 0:40 |
-| 38 | A replay supplies the reference at the same history. | 1:00 |
-| 39 | Review-quality estimates vary across response directions. | 0:40 |
-| 40 | Usefulness estimates show a different directional pattern. | 0:40 |
-| 41 | The NeurIPS experiment gives an exploratory look inside. | 0:25 |
+| 20 | Each decision can affect the rest of the trajectory. | 0:40 |
+| 21 | A mean model augments the randomized score. | 1:10 |
+| 22 | The Bellman recursion predicts the remaining utility. | 1:15 |
+| 23 | Plug the Bellman fits into the augmented score. | 1:00 |
+| 24 | Predicting utility can leave precision unused. | 0:35 |
+| 25 | Fit on other participants, then quantify uncertainty. | 0:55 |
+| 26 | An action can have no immediate effect and still help later. | 1:05 |
+| 27 | Continuation regression can recover most available precision. | 0:50 |
+| 28 | The value of extra controls depends on the mechanism. | 1:25 |
+| 29 | Better precision still requires a coverage check. | 0:30 |
+| 30 | The case study evaluates the fixed-policy arm. | 1:05 |
+| 31 | Engagement estimates are positive, with substantial uncertainty. | 1:20 |
+| 32 | Uniformly increasing prompts gives imprecise SBP estimates. | 1:10 |
+| 33 | SBP estimates depend on the direction of reallocation. | 0:50 |
+| 34 | Extra corrections do not consistently improve case-study precision. | 0:45 |
+| 35 | Downstream evaluation starts by naming a change we can assess. | 0:45 |
+| 36 | Preliminary signals point to the potential of pJITAIs. | 0:50 |
+| 37 | AI coaching makes the downstream question richer. | 0:35 |
+| 38 | Tilt whole responses toward a named behavior. | 0:40 |
+| 39 | A replay supplies the reference at the same history. | 1:00 |
+| 40 | Review-quality estimates vary across response directions. | 0:40 |
+| 41 | Usefulness estimates show a different directional pattern. | 0:40 |
+| 42 | The NeurIPS experiment gives an exploratory look inside. | 0:25 |
 
 ## A 30-minute version
 
-Omit slides 3, 5, 9, 13, 20, 26, 28, and 33, folding their essential points into adjacent slides. Set slides 6, 21, 22, 27, 30, and 31 to 60 seconds; slides 8 and 11 to 50 seconds; slides 10 and 12 to 55 seconds; and slide 40 to 30 seconds. These changes save exactly ten minutes from the timing sheet and preserve both directional-gradient plots.
+Omit slides 3, 5, 9, 13, 20, 27, 29, and 34, folding their essential points into adjacent slides. Set slides 6, 21, 22, 28, 31, and 32 to 60 seconds; slides 8 and 11 to 50 seconds; slides 10 and 12 to 55 seconds; slides 23 and 25 to 45 seconds; slide 24 to 25 seconds; slides 37 and 41 to 30 seconds; and slide 42 to 15 seconds. These changes save exactly ten minutes and retain the full mean-model → Bellman → substitution sequence.
 
 ## A 40-minute version
 
-Use all 41 main slides at the timings above. The earlier 35-slide core remains at 36:00, followed by six LLM slides in 4:00. Explain the two plots at 40 seconds each; the uncertainty-language summary then becomes a brief 25-second conclusion. These are planning timings for rehearsal.
+Use all 42 main slides at the timings above. The new plug-in slide receives one minute; the repeated portions of the methods and simulation commentary are shortened to keep the complete talk at 40:00. The six LLM slides remain four minutes. These are planning timings for rehearsal.
 
 ## Backup slides
 
-42: Gaussian posterior; 43: complete-utility augmentation; 44: efficient controls and C/F; 45: cautious policy update; 46: prior-engagement strata; 47: endpoint source versions; 48: references; 49: exact delayed-benefit derivation.
+43: Gaussian posterior; 44: complete-utility augmentation; 45: efficient controls and C/F; 46: cautious policy update; 47: prior-engagement strata; 48: endpoint source versions; 49: references; 50: exact delayed-benefit derivation.
 
 ## Evidence and interpretation
 
@@ -89,26 +90,31 @@ The current paper's application uses 101 fixed-policy participants and 4,831 eli
 
 ## Zero-immediate-effect example
 
-Slide 25 is an exact two-decision teaching illustration. Everyone starts in state 0; prompting has zero immediate effect there, but changes the probability of reaching responsive state 1 from 0.2 to 0.8. Future prompt odds increase only in state 0, while state 1 delivery remains 0.5. For terminal utility Y3=S2*A2, the future-path derivative is exactly +0.075. This isolates delayed benefit; it does not rely on averaging opposite immediate effects or increasing delivery in state 1. The original paper simulation is unchanged. Backup 49 gives the derivation, and the figure script verifies it by exact rational enumeration.
+Slide 26 is an exact two-decision teaching illustration. Everyone starts in state 0; prompting has zero immediate effect there, but changes the probability of reaching responsive state 1 from 0.2 to 0.8. Future prompt odds increase only in state 0, while state 1 delivery remains 0.5. For terminal utility Y3=S2*A2, the future-path derivative is exactly +0.075. This isolates delayed benefit; it does not rely on averaging opposite immediate effects or increasing delivery in state 1. The original paper simulation is unchanged. Backup 50 gives the derivation, and the figure script verifies it by exact rational enumeration.
 
 ## Bellman recursion and efficiency intuition
 
-Slide 22 shows the Q/V backward recursion and zero terminal boundary for a fixed-weight additive utility. It averages actions under the trial policy and conditions on the full history. The application's random recorded-opportunity denominator is handled separately through complete-utility regressions. Slide 23 introduces C and F only as intuitive explanations for precision ordinary continuation regression can miss. The main talk gives no C/F algebra or additional fitting procedure; technical formulas remain in backup for questions. More corrections are not guaranteed to reduce variance.
+Slide 21 gives the complete-utility mean-model augmented score. Slide 22 shows the Q/V backward recursion and zero terminal boundary for a fixed-weight additive utility. Slide 23 substitutes matched means into that score, leaving the tail residual and Q contrast. It averages actions under the trial policy and conditions on the full history. The application's random recorded-opportunity denominator is handled separately through complete-utility regressions. Slide 24 introduces C and F only as intuitive explanations for precision ordinary continuation regression can miss. The main talk gives no C/F algebra or additional fitting procedure; technical formulas remain in backup for questions. More corrections are not guaranteed to reduce variance.
 
 ## SBP direction matters
 
-Slide 31 is explicitly the g=1 common-intensification analysis. Slide 32 now shows both supplement signed SBP directions and their pointwise intervals. Prior-engagement reallocation has positive early point estimates; context reallocation has a positive late estimate. The earlier general clinical summary omitted these directional patterns. All intervals still include zero, and the prior-engagement reallocation is a delivery direction rather than a subgroup contrast.
+Slide 32 is explicitly the g=1 common-intensification analysis. Slide 33 now shows both supplement signed SBP directions and their pointwise intervals. Prior-engagement reallocation has positive early point estimates; context reallocation has a positive late estimate. The earlier general clinical summary omitted these directional patterns. All intervals still include zero, and the prior-engagement reallocation is a delivery direction rather than a subgroup contrast.
 
 ## Preliminary pJITAI closing slide
 
-The LS4L section’s closing slide 35 now shows the earlier exploratory adaptive-arm logged-policy-amplification SBP derivatives: +17.189 [4.560,29.818] in months 3–4 and +11.356 [1.956,20.755] in months 5–6. It visibly labels these earlier results preliminary and descriptive, identifies the earlier SBP adjustment, and states that the reported intervals omit dependence from pooled learning. They motivate evaluating the clinical potential of personalization; they are not a validated arm-versus-control efficacy finding or observed mmHg changes. The main fixed-policy case-study estimates remain separate on slides 29–33.
+The LS4L section’s closing slide 36 now shows the earlier exploratory adaptive-arm logged-policy-amplification SBP derivatives: +17.189 [4.560,29.818] in months 3–4 and +11.356 [1.956,20.755] in months 5–6. It visibly labels these earlier results preliminary and descriptive, identifies the earlier SBP adjustment, and states that the reported intervals omit dependence from pooled learning. They motivate evaluating the clinical potential of personalization; they are not a validated arm-versus-control efficacy finding or observed mmHg changes. The main fixed-policy case-study estimates remain separate on slides 30–34.
 
 
 ## NeurIPS gradients across directions
 
-Slides 39–40 show all eight Q-method directions, separately for area-chair review quality and recorded reviewer usefulness, with identical axes. The plots include exact rounded points and original simultaneous 48-estimate bands from the supplied aggregate CSV. The family includes eight anchors, two outcomes, and three methods; it has not been recomputed for the displayed subset. All bands include zero. Criticism is the positive pole of critical valence, and agreement refers to the user’s assessment. The estimates do not support prescriptions to remove reasoning or technical detail, disagree with users, or infer isolated edits. Slide 41 retains the uncertainty-language summary as the closing example.
+Slides 40–41 show all eight Q-method directions, separately for area-chair review quality and recorded reviewer usefulness, with identical axes. The plots include exact rounded points and original simultaneous 48-estimate bands from the supplied aggregate CSV. The family includes eight anchors, two outcomes, and three methods; it has not been recomputed for the displayed subset. All bands include zero. Criticism is the positive pole of critical valence, and agreement refers to the user’s assessment. The estimates do not support prescriptions to remove reasoning or technical detail, disagree with users, or infer isolated edits. Slide 42 retains the uncertainty-language summary as the closing example.
 
 
 ## Intervention goal before experimental design
 
 The opening slide carries no duration label. Slide 2 introduces personalized JITAIs as support for daily chronic-illness self-management and identifies the clinical goal, support strategy, and study-planning ingredients. Slide 3 introduces randomization as the MRT research design for learning uncertain delivery times and contexts. A JITAI need not randomize or learn online; slide 4 scopes the added participant-specific learning to LS4L. Sources are Nahum-Shani et al. (2018), DOI 10.1007/s12160-016-9830-8, and Klasnja et al. (2015), DOI 10.1037/hea0000305.
+
+
+## Mean-model augmentation and Bellman substitution
+
+Slide 21 replaces generic fitted controls with an outcome mean model and the residual-plus-modeled-action-contrast equation. Slide 23 constructs matched means as known past utility plus the fitted Bellman continuation, then displays the resulting tail score. The predictable prefix cancels from the residual and contrast. This is exact for matched fits and the stated additive utility; separately fitted complete and tail regressions need not agree. Known assignment probabilities protect the target from working-mean misspecification. This is the familiar doubly robust-style architecture, without claiming protection against incorrect assignment probabilities. The application's random future-average denominator still requires complete-utility regression.

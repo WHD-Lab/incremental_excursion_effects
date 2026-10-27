@@ -1,5 +1,23 @@
 # Handoff
 
+## Mean-model augmentation and Bellman plug-in: 2026-10-27
+
+Slide 21 now defines the complete-utility outcome mean and displays the
+augmented residual-plus-modeled-action-contrast score, replacing generic
+fitted b controls. Bellman remains slide 22. New slide 23 constructs matched
+means as predictable past utility plus the fitted Bellman continuation and
+shows the resulting tail score. The past cancels in both the residual and
+the action contrast. C/F intuition and participant cross-fitting follow on
+slides 24 and 25. All later slide numbers move forward by one.
+
+The exact full/tail equality requires matched fits and a predictable prefix;
+tail weights retain the original excursion start. Known design probabilities
+protect against working-mean misspecification; generic double robustness
+to incorrect assignment probabilities is not claimed. The application with
+a random future-average denominator retains complete-utility regression.
+The deck is 42 main slides plus eight backups, still planned for 40:00.
+No manuscript, analysis code, saved estimates, or experiment was changed.
+
 ## Opening distinguishes intervention from study design: 2026-10-27
 
 The title slide now says RESEARCH TALK without a duration. Slide 2 first

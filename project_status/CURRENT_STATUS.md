@@ -1,5 +1,15 @@
 # Current Status
 
+## Mean-model/Bellman sequence clarified: 2026-10-27
+
+Methods now proceed through complete-utility mean-model augmentation (21),
+Bellman continuation fitting (22), and an explicit matched substitution
+into the tail score (new 23), followed by C/F intuition (24) and cross-fitting
+(25). The generic b-hat display is gone from slide 21. All later slides are
+renumbered, giving 42 main slides and eight backups with a 40:00 plan.
+Predictable-prefix, known-randomization, and application-scope qualifications
+remain explicit in the notes. Scientific results and manuscript files are unchanged.
+
 ## Opening clarified: 2026-10-27
 
 The title has no time label. Slides 2–3 now introduce the chronic-illness

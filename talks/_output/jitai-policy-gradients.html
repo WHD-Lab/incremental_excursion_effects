@@ -30,6 +30,8 @@ section.paper-showcase{padding-top:36px}section.paper-showcase h2{font-size:40px
 section.llm-results:has(>table):has(>.kicker){padding-top:32px}.llm-results .eyebrow{margin-bottom:10px}.compact.llm-results h2{font-size:40px;line-height:1.1;margin-bottom:12px}.compact.llm-results .lede{font-size:26px;line-height:1.25;max-width:1136px}.llm-results .lede p{margin-bottom:12px}.llm-results th,.llm-results td{padding:10px 14px}.compact.llm-results .figure-caption{font-size:20px;line-height:1.25;margin-top:8px}.llm-results .note{font-size:24px;line-height:1.28;padding:16px 24px;margin:10px 0}.llm-results .note .label{margin-bottom:8px}.llm-results .kicker{font-size:16px;line-height:1.25;padding-top:8px}section.backup.compact>ul{font-size:22px;line-height:1.26;margin-top:4px;margin-bottom:10px}section.backup.compact>ul>li{margin-bottom:11px}
 /* Eight-direction forest plots: one outcome per slide. */
 section.llm-gradients{padding-top:36px}section.llm-gradients h2{font-size:40px;line-height:1.1;margin-bottom:14px}.llm-gradients .plate{flex-shrink:0;padding:8px 12px}.llm-gradients .plate img{max-height:430px;max-width:100%;width:auto;height:auto}.llm-gradients .figure-caption{font-size:20px;line-height:1.25;margin-top:10px;max-width:1136px}.gradient-footline{font-size:18px;line-height:1.25;color:var(--soft);margin-top:8px}.gradient-footline p{margin:0}.llm-gradients .note{font-size:20px;line-height:1.25;padding:10px 16px;margin:8px 0}.llm-gradients .note .label{margin-bottom:6px}
+/* Mean-model augmentation and its continuation-regression substitution. */
+section.compact.augmentation-math h2{font-size:40px;line-height:1.1;margin-bottom:18px}.compact.augmentation-math .mathframe{font-size:27px;padding:16px 7px;margin:8px 0 14px}.augmentation-math .gloss{font-size:23px;line-height:1.3;margin-top:14px}.compact.augmentation-math .figure-caption{font-size:20px;line-height:1.3;margin-top:10px}.augmentation-math .note{font-size:22px;line-height:1.3;padding:14px 20px;margin:8px 0}.augmentation-math .mathkey{font-size:20px;gap:24px}
 </style></head><body><main class="stage"><div class="slides"><section id="title-slide" class="slide title-slide"><div class="eyebrow">RESEARCH TALK</div><h1>Assessing the downstream impact of personalized JITAIs</h1><p class="subtitle">Future-path incremental excursion effects</p><p class="author">Walter Dempsey</p><p class="affiliation">Department of Biostatistics · University of Michigan</p><aside class="notes"><p>0:30. Introduce the scientific question: how can we assess the downstream impact of an intervention that learns to personalize its delivery? The talk follows one motivating study from the trial design to the causal target and its evaluation.</p></aside><div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>1</span></div></section>
 <section id="personalized-jitais-support-daily-chronic-illness-care." class="slide level2 compact jitai-overview">
 <h2 class="compact jitai-overview">Personalized JITAIs support daily
@@ -640,7 +642,7 @@ reference policy.</p>
 preserves treatment support.</p>
 </div>
 <aside class="notes">
-<p>Slide 20 · 0:50. Local means close to the trial policy, rather than
+<p>Slide 20 · 0:40. Local means close to the trial policy, rather than
 confined to one decision time. A one-time distal excursion also includes
 downstream effects, but changes one treatment. Our direction changes
 odds across the remaining sequence. Support preservation avoids strict
@@ -650,28 +652,55 @@ Discussion.</p>
 </aside>
 <div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>20</span></div></section>
 
-<section id="known-randomization-lets-us-subtract-predictable-noise." class="slide level2">
-<h2>Known randomization lets us subtract predictable noise.</h2>
+<section id="a-mean-model-augments-the-randomized-score." class="slide level2 compact center-math augmentation-math">
+<h2 class="compact center-math augmentation-math">A mean model augments
+the randomized score.</h2>
+<p>Model the complete utility:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>U</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>H</mi><mi>u</mi></msub><mo>=</mo><mi>h</mi><mo>,</mo><msub><mi>A</mi><mi>u</mi></msub><mo>=</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">m_{t,u}(h,a)=\mathbb E(U_t\mid H_u=h,A_u=a)</annotation></semantics></math>.</p>
 <div class="mathframe">
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mi>t</mi><mi>g</mi></msubsup><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>R</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>−</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>T</mi></munderover><msubsup><mover><mi>b</mi><mo accent="true">̂</mo></mover><mrow><mi>t</mi><mo>,</mo><mi>k</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><msub><mo>ℓ</mo><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>A</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo>−</mo><msub><mi>p</mi><mi>k</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mrow><mi>i</mi><mi>k</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">
-\widehat\theta_t^g=\frac1n\sum_{i=1}^{n}\left[R_{it}-\sum_{k=1}^{T}\widehat b_{t,k}^{(-\ell_i)}(H_{ik})\{A_{ik}-p_k(H_{ik})\}\right]
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msubsup><mover><mi>ϕ</mi><mo accent="true">̂</mo></mover><mi>t</mi><mrow><mi>g</mi><mo>,</mo><mi>m</mi></mrow></msubsup><mo>=</mo><mrow></mrow></mtd><mtd columnalign="left" style="text-align: left"><munderover><mo>∑</mo><mrow><mi>u</mi><mo>=</mo><mi>t</mi></mrow><mi>T</mi></munderover><msub><mi>g</mi><mi>u</mi></msub><mo minsize="1.8" maxsize="1.8" stretchy="false" form="prefix">[</mo><munder><munder><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>u</mi></msub><mo>−</mo><msub><mi>p</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>U</mi><mi>t</mi></msub><mo>−</mo><msub><mover><mi>m</mi><mo accent="true">̂</mo></mover><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo>,</mo><msub><mi>A</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">residual correction</mtext></munder></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mspace width="2.0em"></mspace><mo>+</mo><munder><munder><mrow><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="prefix">{</mo><msub><mover><mi>m</mi><mo accent="true">̂</mo></mover><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mover><mi>m</mi><mo accent="true">̂</mo></mover><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo></mrow><mo accent="true">⏟</mo></munder><mtext mathvariant="normal">modeled action contrast</mtext></munder><mo minsize="1.8" maxsize="1.8" stretchy="false" form="postfix">]</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\widehat\phi_t^{g,m}
+={}&amp;\sum_{u=t}^{T}g_u\Big[
+\underbrace{(A_u-p_u)\{U_t-\widehat m_{t,u}(H_u,A_u)\}}_{\text{residual correction}}\\[0.7em]
+&amp;\qquad+\underbrace{p_u(1-p_u)\{\widehat m_{t,u}(H_u,1)-\widehat m_{t,u}(H_u,0)\}}_{\text{modeled action contrast}}\Big].
+\end{aligned}
 </annotation></semantics></math></p>
 <div class="gloss">
-<p>Start with
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>U</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><msubsup><mi>G</mi><mrow><mi>i</mi><mi>t</mi></mrow><mi>g</mi></msubsup></mrow><annotation encoding="application/x-tex">R_{it}=U_{it}G_{it}^g</annotation></semantics></math>;
-learn controls outside participant
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>’s
-fold.</p>
+<p>Predict utility, correct the residual using known randomization, and
+add the modeled action contrast.</p>
 </div>
+</div>
+<div class="figure-caption">
+<p>Average contributions:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mover><mi>θ</mi><mo accent="true">̂</mo></mover><mi>t</mi><mi>g</mi></msubsup><mo>=</mo><msup><mi>n</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><msub><mo>∑</mo><mi>i</mi></msub><msubsup><mover><mi>ϕ</mi><mo accent="true">̂</mo></mover><mrow><mi>i</mi><mi>t</mi></mrow><mrow><mi>g</mi><mo>,</mo><mi>m</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">\widehat\theta_t^g=n^{-1}\sum_i\widehat\phi_{it}^{g,m}</annotation></semantics></math>.
+Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>u</mi></msub><mo>=</mo><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_u=p_u(H_u)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>u</mi></msub><mo>=</mo><msub><mi>g</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g_u=g_u(H_u)</annotation></semantics></math>.</p>
 </div>
 <aside class="notes">
-<p>Slide 21 · 1:25. Given pre-decision history, A minus p has mean zero.
-A predictable function times that centered action is a control with zero
-mean. Independently fitted controls preserve the target; fit quality
-governs precision. Direct score sets b to zero. Continuation regressions
-supply practical controls. The generic formula can include pre-start
-controls. An arbitrary fitted control need not lower variance. Source:
-main.tex Section 5 efficient-control theorem; main.tex estimation.</p>
+<p>Slide 21 · 1:10. Introduce the outcome mean directly, instead of a
+generic control coefficient. m predicts the complete utility from
+pre-decision history and the action. The first term multiplies its
+prediction residual by the centered randomized action; the second adds
+the model’s action contrast with known design weight p(1-p). Average
+these contributions over participants. Hats denote working fits;
+participant and fold indices are suppressed here and made explicit on
+the cross-fitting slide. This has the familiar doubly robust-style
+residual-plus-model-contrast form. The precise robustness claim here is
+known-design validity: for any integrable fixed working m, the modeled
+terms cancel in expectation because
+E[(A-p)m(H,A)|H]=p(1-p){m(H,1)-m(H,0)}. With independently trained fits
+the same statement holds conditionally on training. Do not claim that a
+correct mean model rescues an incorrect assignment probability: this
+trial-relative derivative also depends on p through p(1-p). The mean
+model need not be correctly specified when p is known, but fitting
+quality affects precision and improvement is not automatic. The next
+slides show how to construct these means through backward continuation
+fitting when utility has a predictable additive prefix. Source: main.tex
+augmented estimation and full-versus-tail discussion; supplement
+Proposition on complete-utility augmentation.</p>
 </aside>
 <div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>21</span></div></section>
 
@@ -702,7 +731,7 @@ actions using the trial’s known probabilities.</p>
 with fixed weights: a future average or a terminal outcome.</p>
 </div>
 <aside class="notes">
-<p>Slide 22 · 1:25. This is the practical continuation-regression
+<p>Slide 22 · 1:15. This is the practical continuation-regression
 construction, before discussing efficiency. Fix the excursion start t. Q
 predicts the next weighted response plus the continuation value after
 that response. V then averages Q over the two treatment options using
@@ -714,13 +743,64 @@ fixed-weight additive utility; a fixed-horizon average takes equal
 weights, and a terminal endpoint takes zero weights except at the final
 time. It does not assert that the application’s recorded-opportunity
 average, whose future denominator is random, has a predictable utility
-prefix. That application uses pooled complete-utility regressions. These
-Q fits supply action contrasts and predictable adjustments for the
-preceding score estimator; participant cross-fitting follows. Source:
-main.tex recursive characterization of tail utility and augmented
-estimation.</p>
+prefix. That application uses pooled complete-utility regressions. The
+next slide substitutes these Q fits into the mean-model augmentation
+just displayed; participant cross-fitting follows. Source: main.tex
+recursive characterization of tail utility and augmented estimation.</p>
 </aside>
 <div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>22</span></div></section>
+
+<section id="plug-the-bellman-fits-into-the-augmented-score." class="slide level2 compact center-math augmentation-math">
+<h2 class="compact center-math augmentation-math">Plug the Bellman fits
+into the augmented score.</h2>
+<div class="mathframe">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mover><mi>m</mi><mo accent="true">̂</mo></mover><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msubsup><mi>U</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi></mrow></msubsup><mo>+</mo><msub><mover><mi>Q</mi><mo accent="true">̂</mo></mover><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msubsup><mover><mi>ϕ</mi><mo accent="true">̂</mo></mover><mi>t</mi><mrow><mi>g</mi><mo>,</mo><mi>Q</mi></mrow></msubsup></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>u</mi><mo>=</mo><mi>t</mi></mrow><mi>T</mi></munderover><msub><mi>g</mi><mi>u</mi></msub><mo minsize="1.8" maxsize="1.8" stretchy="false" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>u</mi></msub><mo>−</mo><msub><mi>p</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="prefix">{</mo><msubsup><mi>U</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">l</mi></mrow></msubsup><mo>−</mo><msub><mover><mi>Q</mi><mo accent="true">̂</mo></mover><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo>,</mo><msub><mi>A</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mspace width="2.0em"></mspace><mo>+</mo><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="prefix">{</mo><msub><mover><mi>Q</mi><mo accent="true">̂</mo></mover><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mover><mi>Q</mi><mo accent="true">̂</mo></mover><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo><mo minsize="1.8" maxsize="1.8" stretchy="false" form="postfix">]</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\widehat m_{t,u}(H_u,a)
+&amp;=U_{t,u-1}^{\mathrm{pre}}+\widehat Q_{t,u}(H_u,a),\\[0.9em]
+\widehat\phi_t^{g,Q}
+&amp;=\sum_{u=t}^{T}g_u\Big[(A_u-p_u)\{U_{t,u}^{\mathrm{tail}}-\widehat Q_{t,u}(H_u,A_u)\}\\[0.4em]
+&amp;\qquad+p_u(1-p_u)\{\widehat Q_{t,u}(H_u,1)-\widehat Q_{t,u}(H_u,0)\}\Big].
+\end{aligned}
+</annotation></semantics></math></p>
+<div class="gloss">
+<p>The known past cancels from both terms:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mover><mi>ϕ</mi><mo accent="true">̂</mo></mover><mi>t</mi><mrow><mi>g</mi><mo>,</mo><mi>Q</mi></mrow></msubsup><mo>=</mo><msubsup><mover><mi>ϕ</mi><mo accent="true">̂</mo></mover><mi>t</mi><mrow><mi>g</mi><mo>,</mo><mi>m</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">\widehat\phi_t^{g,Q}=\widehat\phi_t^{g,m}</annotation></semantics></math>.</p>
+</div>
+</div>
+<div class="figure-caption">
+<p>For the additive utility on the previous slide:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>U</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">l</mi></mrow></msubsup><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>v</mi><mo>=</mo><mi>u</mi></mrow><mi>T</mi></msubsup><msub><mi>c</mi><mrow><mi>t</mi><mo>,</mo><mi>v</mi></mrow></msub><msub><mi>Y</mi><mrow><mi>v</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">U_{t,u}^{\mathrm{tail}}=\sum_{v=u}^{T}c_{t,v}Y_{v+1}</annotation></semantics></math>;
+the prefix is known before decision
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>.</p>
+</div>
+<aside class="notes">
+<p>Slide 23 · 1:00. Make the connection to slide 21 explicit. The
+Bellman recursion fits remaining, or tail, utility, whereas the complete
+mean m predicts all U_t. For the fixed-weight additive utility, split
+U_t into the past prefix Upre_{t,u-1}, known at H_u, plus the remaining
+tail Utail_{t,u}. Deliberately construct the matched working mean
+mhat=Upre+Qhat. Then U_t-mhat(H_u,A_u)=Utail_{t,u}-Qhat(H_u,A_u), and
+mhat(H_u,1)-mhat(H_u,0)=Qhat(H_u,1)-Qhat(H_u,0). Both substitutions are
+exact, even for working Q fits: the same predictable prefix cancels.
+Therefore the displayed tail contribution equals the complete-utility
+contribution on slide 21, and averaging gives the same estimate. This is
+an identity for matched fits, not a promise that separately fitted full
+and tail regressions give the same estimate or variance. Keep the
+original start-t weights in the tail; do not renormalize by the shorter
+remaining horizon. For a purely terminal utility, the prefix is zero
+before the terminal measurement. All regressions in the entire backward
+sequence must be trained outside the held-out participant’s fold. The
+application’s recorded-opportunity average has a random future
+denominator, so its primary analysis retains the complete-utility mean
+form rather than asserting this predictable-prefix simplification.
+Ordinary continuation fitting does not automatically recover the
+efficient derivative score; the next slide introduces C/F intuition for
+remaining precision. Source: main.tex augmented estimation and
+fixed-weight backward-fitting construction; supplement complete-utility
+augmentation and backward-fitting propositions.</p>
+</aside>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>23</span></div></section>
 
 <section id="predicting-utility-can-leave-precision-unused." class="slide level2">
 <h2>Predicting utility can leave precision unused.</h2>
@@ -743,7 +823,7 @@ later treatments.</p>
 The simulations show when it matters.</p>
 </div>
 <aside class="notes">
-<p>Slide 23 · 0:40. Give C and F as intuition only for precision left
+<p>Slide 24 · 0:35. Give C and F as intuition only for precision left
 after ordinary continuation regression. Do not introduce their algebra
 or fitting algorithms in the main talk. C concerns the variation later
 treatment draws leave in earlier score contributions; it can be
@@ -757,7 +837,7 @@ gains, and additional F gains. Formal definitions remain available in
 backup for questions. Source: main.tex Section 5 efficiency
 decomposition and estimator ladder.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>23</span></div></section>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>24</span></div></section>
 
 <section id="fit-on-other-participants-then-quantify-uncertainty." class="slide level2">
 <h2>Fit on other participants, then quantify uncertainty.</h2>
@@ -784,7 +864,7 @@ decomposition and estimator ladder.</p>
 </div>
 </div>
 <aside class="notes">
-<p>Slide 24 · 1:00. Participants are independent units; visits are
+<p>Slide 25 · 0:55. Participants are independent units; visits are
 dependent. Cross-fit the whole procedure. For a fixed start, average
 scores and estimate variance across people. The application pools starts
 with participant-level ratio standard errors. Fixed-horizon asymptotic
@@ -793,7 +873,7 @@ convergence. Known propensities avoid propensity-fitting product-rate
 conditions. This theory does not cover the pooled adaptive arm. Source:
 main.tex large-sample theory and application.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>24</span></div></section>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>25</span></div></section>
 
 <section id="an-action-can-have-no-immediate-effect-and-still-help-later." class="slide level2 compact">
 <h2 class="compact">An action can have no immediate effect and still
@@ -807,7 +887,7 @@ reward
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mn>1</mn></msub><mo>=</mo><msub><mi>Y</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">U_1=Y_3</annotation></semantics></math>.</p>
 </div>
 <aside class="notes">
-<p>Slide 25 · 1:05. Use ordinary language rather than an undefined
+<p>Slide 26 · 1:05. Use ordinary language rather than an undefined
 proximal-excursion-effect term. In this exact teaching example, everyone
 starts in state0. The immediate reward is the same under a prompt and no
 prompt, so the immediate mean reward difference is exactly zero. A
@@ -827,7 +907,7 @@ has small or opposing immediate effects, not a full observed state with
 an identically zero effect. Exact rational enumeration verifies the
 teaching numbers. A derivation is in backup 43.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>25</span></div></section>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>26</span></div></section>
 
 <section id="continuation-regression-can-recover-most-available-precision." class="slide level2">
 <h2>Continuation regression can recover most available precision.</h2>
@@ -872,7 +952,7 @@ teaching numbers. A derivation is in backup 43.</p>
 theoretically removable.</p>
 </div>
 <aside class="notes">
-<p>Slide 26 · 1:00. All recursive methods share ordinary continuation
+<p>Slide 27 · 0:50. All recursive methods share ordinary continuation
 fits and participant folds. Recursive tail variance is about1.03 times
 the known-design bound. Exact finite-state calculations give an oracle
 ratio1.0024, distinct from the empirical Monte Carlo oracle ratio
@@ -881,7 +961,7 @@ negligible further effect. These are setting-specific findings, not
 general efficiency guarantees. Source: main.tex7.2;
 section72_structured_20261023/section72_summary.tex.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>26</span></div></section>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>27</span></div></section>
 
 <section id="the-value-of-extra-controls-depends-on-the-mechanism." class="slide level2">
 <h2>The value of extra controls depends on the mechanism.</h2>
@@ -893,7 +973,7 @@ section72_structured_20261023/section72_summary.tex.</p>
 percentages are not additive.</p>
 </div>
 <aside class="notes">
-<p>Slide 27 · 1:25. This separate design uses T40, start21, p.8, a noisy
+<p>Slide 28 · 1:25. This separate design uses T40, start21, p.8, a noisy
 persistent state and distal endpoint, n100/300, and1,000 replicates per
 cell. Q fits and folds are shared. Small gap: little clear gain.
 State-independent larger effects: C gains16–18 percent and no F gain.
@@ -902,7 +982,7 @@ then all-time F another9–13 percent relative to C. All-time F includes
 pre-start decisions. Illustrative, not engagement-calibrated. Source:
 main.tex7.2; efficiency_ladder_core_20261021_recovered.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>27</span></div></section>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>28</span></div></section>
 
 <section id="better-precision-still-requires-a-coverage-check." class="slide level2">
 <h2>Better precision still requires a coverage check.</h2>
@@ -935,13 +1015,13 @@ nominal 95% interval</td>
 inference.</p>
 </div>
 <aside class="notes">
-<p>Slide 28 · 0:35. Some settings retain undercoverage. Additional
+<p>Slide 29 · 0:30. Some settings retain undercoverage. Additional
 fitting can cost precision; a narrow estimated standard error alone is
 not a sound selection rule. Use these experiments to understand
 mechanisms. No simulations were run to prepare the talk. Source: current
 main.tex7.2; completed recovered-run coverage summaries.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>28</span></div></section>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>29</span></div></section>
 
 <section id="the-case-study-evaluates-the-fixed-policy-arm." class="slide level2">
 <h2>The case study evaluates the fixed-policy arm.</h2>
@@ -963,7 +1043,7 @@ follow-up.</p>
 </div>
 </div>
 <aside class="notes">
-<p>Slide 29 · 1:05. These analyses use fixed App plus JITAI participants
+<p>Slide 30 · 1:05. These analyses use fixed App plus JITAI participants
 and phase-specific eligible starts. Engagement includes recorded
 opportunities with no notification; it is not daily engagement or all
 app use. Positive clinical utility means lower final SBP. Pooled
@@ -971,7 +1051,7 @@ complete-utility regression retains the future observation count inside
 the response. Phase labels summarize day&lt;60, day60–119, and
 day&gt;=120. Source: main.tex application; pooled_paper_20261023.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>29</span></div></section>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>30</span></div></section>
 
 <section id="engagement-estimates-are-positive-with-substantial-uncertainty." class="slide level2">
 <h2>Engagement estimates are positive, with substantial
@@ -984,7 +1064,7 @@ uncertainty.</h2>
 relative to direct score.</p>
 </div>
 <aside class="notes">
-<p>Slide 30 · 1:20. These derivatives use g1 and are per unit log-odds
+<p>Slide 31 · 1:20. These derivatives use g1 and are per unit log-odds
 tilt, not finite-policy effects. Augmented results: .0584[-.0542,.1710],
 .0558[.0002,.1114], .0178[-.0149,.0506]. First/final intervals include
 zero; the middle barely excludes it. Intervals are pointwise, not
@@ -992,7 +1072,7 @@ simultaneous. Do not infer phase differences or a firmly established
 overall engagement benefit. Source:
 pooled_paper_20261023/paper/lowsalt4life_table_augmented_direct.tex.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>30</span></div></section>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>31</span></div></section>
 
 <section id="uniformly-increasing-prompts-gives-imprecise-sbp-estimates." class="slide level2">
 <h2>Uniformly increasing prompts gives imprecise SBP estimates.</h2>
@@ -1006,7 +1086,7 @@ Positive values favor lower final SBP; all three intervals include
 zero.</p>
 </div>
 <aside class="notes">
-<p>Slide 31 · 1:10. Scope this plot explicitly to the common
+<p>Slide 32 · 1:10. Scope this plot explicitly to the common
 intensification direction g=1: increase future notification odds at
 every eligible opportunity. Utility is (baseline minus final SBP)/10.
 Augmented values are -1.11[-5.55,3.32], -1.46[-4.05,1.13], and
@@ -1018,7 +1098,7 @@ prior-engagement reallocation. It is not an overall adaptive-pJITAI arm
 effect. Source:
 pooled_paper_20261023/paper/lowsalt4life_table_sbp_augmented_direct.tex.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>31</span></div></section>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>32</span></div></section>
 
 <section id="sbp-estimates-depend-on-the-direction-of-reallocation." class="slide level2 compact">
 <h2 class="compact">SBP estimates depend on the direction of
@@ -1071,7 +1151,7 @@ opening.</p>
 </div>
 </div>
 <aside class="notes">
-<p>Slide 32 · 0:50. Here are the signed-direction SBP results omitted by
+<p>Slide 33 · 0:50. Here are the signed-direction SBP results omitted by
 the earlier g=1-only summary. For prior-engagement reallocation, pooled
 augmented derivatives are +1.08[-3.18,5.34] in months0–2,
 +1.21[-1.33,3.74] in months3–4, and -0.44[-1.20,0.31] in months5–6.
@@ -1092,7 +1172,7 @@ pooled_paper_20261023/paper/lowsalt4life_table_sbp_signed_directions.tex
 and all_estimates.csv. Values transcribed programmatically from the
 saved aggregate CSV; no reanalysis.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>32</span></div></section>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>33</span></div></section>
 
 <section id="extra-corrections-do-not-consistently-improve-case-study-precision." class="slide level2">
 <h2>Extra corrections do not consistently improve case-study
@@ -1110,7 +1190,7 @@ gives no consistent gain across phases and outcomes.</p>
 13.2%.</p>
 </div>
 <aside class="notes">
-<p>Slide 33 · 0:45. Connect to simulations: extra controls are not
+<p>Slide 34 · 0:45. Connect to simulations: extra controls are not
 automatically valuable. The current application compares full-utility
 augmentation, C, and post-start F. It does not implement the
 all-time/pre-start pooled-ratio efficiency result of the fixed-start
@@ -1118,7 +1198,7 @@ simulations. Avoid calling one lower standard error proof of superior
 inference. Source: current main.tex application and pooled C/F aggregate
 comparison.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>33</span></div></section>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>34</span></div></section>
 
 <section id="downstream-evaluation-starts-by-naming-a-change-we-can-assess." class="slide level2">
 <h2>Downstream evaluation starts by naming a change we can assess.</h2>
@@ -1139,7 +1219,7 @@ benefit.</p>
 </div>
 </div>
 <aside class="notes">
-<p>Slide 34 · 0:45. Return to the opening question at the paper’s actual
+<p>Slide 35 · 0:45. Return to the opening question at the paper’s actual
 scope. We can assess a local change around a reference policy. The case
 study has positive engagement estimates and positive SBP point estimates
 for some signed directions, including prior-engagement reallocation
@@ -1151,7 +1231,7 @@ availability. Present theory uses independent trajectories and
 fixed-horizon asymptotics. Policy updating is a downstream use, in
 backup.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>34</span></div></section>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>35</span></div></section>
 
 <section id="preliminary-signals-point-to-the-potential-of-pjitais." class="slide level2 compact">
 <h2 class="compact">Preliminary signals point to the potential of
@@ -1191,7 +1271,7 @@ learner. These signals motivate further evaluation of personalized
 delivery.</p>
 </div>
 <aside class="notes">
-<p>Slide 35 · 0:50. Close the LS4L section on the potential of pJITAIs
+<p>Slide 36 · 0:50. Close the LS4L section on the potential of pJITAIs
 while preserving the status of the evidence, then transition from
 choosing when to prompt to choosing what an AI coach says. These are the
 earlier exploratory adaptive-arm results, separate from the current
@@ -1217,7 +1297,7 @@ lowsalt4life_all_estimates.csv; historical run manifest and earlier
 supplement caption explicitly labeling the intervals descriptive. No
 reanalysis or manuscript changes.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>35</span></div></section>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>36</span></div></section>
 
 <section id="ai-coaching-makes-the-downstream-question-richer." class="slide level2 paper-showcase compact">
 <h2 class="paper-showcase compact">AI coaching makes the downstream
@@ -1252,7 +1332,7 @@ arXiv:2510.05449</a></p>
 coached?</p>
 </div>
 <aside class="notes">
-<p>Slide 36 · 0:35. We are moving from notification delivery to AI
+<p>Slide 37 · 0:35. We are moving from notification delivery to AI
 coaching: a system chooses the content of a response at each turn. These
 two papers motivate that setting; their results are separate from our
 NeurIPS proof of concept. Here, peering into the black box means
@@ -1268,7 +1348,7 @@ DOI 10.1038/s41586-026-11161-8. Bloom citation: Jörke et al., Bloom:
 Designing for LLM-Augmented Behavior Change Interactions,
 arXiv:2510.05449v2, CHI 2026, DOI 10.1145/3772318.3790506.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>36</span></div></section>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>37</span></div></section>
 
 <section id="tilt-whole-responses-toward-a-named-behavior." class="slide level2 compact center-math">
 <h2 class="compact center-math">Tilt whole responses toward a named
@@ -1307,7 +1387,7 @@ the slope of a later outcome.</p>
 </div>
 </div>
 <aside class="notes">
-<p>Slide 37 · 0:40. This is the same exponential tilt idea, generalized
+<p>Slide 38 · 0:40. This is the same exponential tilt idea, generalized
 from a binary notification to the distribution of whole responses. The
 normalizer is the conditional expectation of the exponential factor
 under p. Hold the feature map phi and direction v fixed for the
@@ -1322,7 +1402,7 @@ earlier selection. Source: supplied bundle, full pipeline report
 Sections 3–4 and Appendix A; general_action_replay_efficiency.tex,
 sampling experiment and target. No new model fit or experiment.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>37</span></div></section>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>38</span></div></section>
 
 <section id="a-replay-supplies-the-reference-at-the-same-history." class="slide level2 compact center-math">
 <h2 class="compact center-math">A replay supplies the reference at the
@@ -1355,7 +1435,7 @@ probabilities need not be evaluated.</p>
 response law at each actual history.</p>
 </div>
 <aside class="notes">
-<p>Slide 38 · 1:00. In the binary MRT the reference was a known
+<p>Slide 39 · 1:00. In the binary MRT the reference was a known
 probability p. For a text response, the score is its feature value minus
 the conditional mean feature under the response law. One same-law replay
 gives an unbiased draw of that mean. Given the complete actual
@@ -1377,7 +1457,7 @@ Appendix A, Theorem 1; general_action_replay_efficiency.tex, sampling
 experiment and target. The real data have one replay per actual history;
 K=2 or more comparisons in the bundle are synthetic.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>38</span></div></section>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>39</span></div></section>
 
 <section id="review-quality-estimates-vary-across-response-directions." class="slide level2 llm-gradients">
 <h2 class="llm-gradients">Review-quality estimates vary across response
@@ -1395,7 +1475,7 @@ family</p>
 higher on the named feature.</p>
 </div>
 <aside class="notes">
-<p>Slide 39 · 0:40. Show the full range of eight fixed response
+<p>Slide 40 · 0:40. Show the full range of eight fixed response
 directions, on the same horizontal scale as the next slide. These are
 the Q method’s KL-normalized local gradients, not estimated finite
 changes in review quality. Point estimates are actionability -0.068,
@@ -1418,7 +1498,7 @@ figures/research/llm/neurips-sources/real_K1_anchor_comparison.csv, Q
 and K=1 rows; gradient-figures.json records exact values and source
 hashes. The plot reads saved aggregates only.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>39</span></div></section>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>40</span></div></section>
 
 <section id="usefulness-estimates-show-a-different-directional-pattern." class="slide level2 llm-gradients">
 <h2 class="llm-gradients">Usefulness estimates show a different
@@ -1436,7 +1516,7 @@ scale</p>
 remains exploratory.</p>
 </div>
 <aside class="notes">
-<p>Slide 40 · 0:40. Compare recorded reviewer usefulness with area-chair
+<p>Slide 41 · 0:40. Compare recorded reviewer usefulness with area-chair
 review quality, keeping the same direction order, axes, estimator,
 cohort and simultaneous-interval construction. Point estimates are
 actionability +0.029, evidence grounding -0.020, uncertainty language
@@ -1455,7 +1535,7 @@ refits of Q and the normalization metric. No new statistical analyses or
 experiments were run. Source: the same aggregate CSV and
 gradient-figures.json as the preceding slide.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>40</span></div></section>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>41</span></div></section>
 
 <section id="the-neurips-experiment-gives-an-exploratory-look-inside." class="slide level2 compact llm-results">
 <h2 class="compact llm-results">The NeurIPS experiment gives an
@@ -1504,7 +1584,7 @@ evaluation in AI coaching.</p>
 consequences. · Questions</p>
 </div>
 <aside class="notes">
-<p>Slide 41 · 0:25. This proof of concept is AI-assisted paper review,
+<p>Slide 42 · 0:25. This proof of concept is AI-assisted paper review,
 not a health-coaching trial. The matched cohort has 422 conversations
 for 400 papers in 345 area-chair groups. There are 2,857 actual/replay
 pairs, of which 2,828 pass the fixed paper-review request gate. Of 534
@@ -1533,7 +1613,7 @@ replay_efficiency_extension/real_K1_anchor_comparison.csv and
 real_K1_specification_and_summary.json; copied aggregate sources and
 hashes in figures/research/llm/. No new analyses were run.</p>
 </aside>
-<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>41</span></div></section>
+<div class="slide-footer"><span>Assessing downstream impact · Walter Dempsey</span><span>42</span></div></section>
 
 <section id="the-gaussian-posterior-adds-prior-and-data-precision." class="slide level2 backup">
 <h2 class="backup">The Gaussian posterior adds prior and data
@@ -1556,7 +1636,7 @@ is known.</p>
 </div>
 </div>
 <aside class="notes">
-<p>Slide 42 · 0:00. The teaching model uses an ordinary multivariate
+<p>Slide 43 · 0:00. The teaching model uses an ordinary multivariate
 normal prior on eta. With independent conditional Gaussian innovations
 of known variance and predictable context/action rows, multiplying the
 sequential reward likelihood by that prior gives this normal posterior.
@@ -1586,7 +1666,7 @@ expectation under independent training.</p>
 </div>
 </div>
 <aside class="notes">
-<p>Slide 43 · 0:00. m is a working regression of complete U on H,A. Use
+<p>Slide 44 · 0:00. m is a working regression of complete U on H,A. Use
 held-out fits throughout. If the utility prefix is predictable and fits
 are matched, full and tail augmentation agree. The application keeps the
 complete response because its future-average denominator involves future
@@ -1608,7 +1688,7 @@ b_{t,k}^*=\Delta_k(U_tG_t^g)=\widetilde g_{t,k}\overline m_{t,k}+L_{t,k}+C_{t,k}
 </div>
 </div>
 <aside class="notes">
-<p>Slide 44 · 0:00. Delta is the conditional action1 minus action0
+<p>Slide 45 · 0:00. Delta is the conditional action1 minus action0
 contrast. L is tilde g(1-2p)Delta U. At structural assignments contrasts
 are zero. Before t, F can remain. At true continuation functions tail
 leaves C+F. More fitted controls need not reduce variance. Source:
@@ -1634,7 +1714,7 @@ simultaneous lower bound on linearized improvement.</p>
 policy replacement.</p>
 </div>
 <aside class="notes">
-<p>Slide 45 · 0:00. The manuscript uses a KL-calibrated trust region and
+<p>Slide 46 · 0:00. The manuscript uses a KL-calibrated trust region and
 the joint gradient covariance. Operational probability restrictions
 belong inside the feasible class, rather than clipping after
 optimization. The guarantee concerns true linearized improvement under
@@ -1654,7 +1734,7 @@ difference claim.</h2>
 formal stratum-contrast test is reported.</p>
 </div>
 <aside class="notes">
-<p>Slide 46 · 0:00. The prior-open stratum is smaller and has wider
+<p>Slide 47 · 0:00. The prior-open stratum is smaller and has wider
 intervals. This is a descriptive moderation display, not evidence of a
 group difference. Source: current main.tex application; pooled
 figure2_cells aggregates.</p>
@@ -1699,7 +1779,7 @@ terminal SBP utilities</td>
 </tbody>
 </table>
 <aside class="notes">
-<p>Slide 47 · 0:00. Source differences are provenance, not instructions
+<p>Slide 48 · 0:00. Source differences are provenance, not instructions
 to execute. The talk avoids assigning an endpoint hierarchy across these
 versions. The pooled learner’s cross-participant dependence needs
 additional evaluation theory. Exact deployed prior scales and symmetric
@@ -1733,7 +1813,7 @@ aggregate tables. Figure provenance is saved beside the figures.</li>
 selected aggregate sources in <code>figures/research/llm/</code>.</li>
 </ul>
 <aside class="notes">
-<p>Slide 48 · 0:00. Visual reference: supplied opening(1).pdf.
+<p>Slide 49 · 0:00. Visual reference: supplied opening(1).pdf.
 Study-design reference: supplied trial_design_pJITAI_2mo.pdf. No private
 participant records or new simulations were used. Old synthetic
 PLACEHOLDER figures are not part of this deck. README gives exact build
@@ -1766,7 +1846,7 @@ and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mn>1</mn></msub><mo>=</mo><msub><mi>Y</mi><mn>3</mn></msub><mo>=</mo><msub><mi>S</mi><mn>2</mn></msub><msub><mi>A</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">U_1=Y_3=S_2A_2</annotation></semantics></math>.</p>
 </div>
 <aside class="notes">
-<p>Slide 49 · 0:00. The reference policy assigns both actions with
+<p>Slide 50 · 0:00. The reference policy assigns both actions with
 probability.5. The state0 tilt changes the first action to
 expit(epsilon). At the second decision, state1 retains probability.5;
 state0 may also be tilted, but has terminal reward zero under either

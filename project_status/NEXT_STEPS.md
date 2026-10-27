@@ -1,5 +1,14 @@
 # Next Steps
 
+## After the mean-model/Bellman revision: 2026-10-27
+
+Preserve the methods sequence during polish: mean-model augmentation,
+Bellman fitting, explicit plug-in, C/F intuition, then participant cross-fitting.
+Keep the exact equality scoped to matched means with a predictable prefix,
+and retain complete-utility regression for the application's random denominator.
+The current deck is 42 main slides plus eight backups; the title still has
+no duration label. No new analyses or manuscript changes are pending.
+
 ## After the opening revision: 2026-10-27
 
 Preserve the opening distinction in subsequent polish: define the support

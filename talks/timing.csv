@@ -18,33 +18,34 @@ slide,headline,section,seconds
 17,Tilt the odds at every remaining eligible decision.,Methods,80
 18,The target is the slope of value at the trial policy.,Methods,70
 19,Differentiating the product leaves a sum of centered actions.,Methods,95
-20,Each decision can affect the rest of the trajectory.,Methods,50
-21,Known randomization lets us subtract predictable noise.,Methods,85
-22,The Bellman recursion predicts the remaining utility.,Methods,85
-23,Predicting utility can leave precision unused.,Methods,40
-24,"Fit on other participants, then quantify uncertainty.",Methods,60
-25,An action can have no immediate effect and still help later.,Simulations,65
-26,Continuation regression can recover most available precision.,Simulations,60
-27,The value of extra controls depends on the mechanism.,Simulations,85
-28,Better precision still requires a coverage check.,Simulations,35
-29,The case study evaluates the fixed-policy arm.,Case study,65
-30,"Engagement estimates are positive, with substantial uncertainty.",Case study,80
-31,Uniformly increasing prompts gives imprecise SBP estimates.,Case study,70
-32,SBP estimates depend on the direction of reallocation.,Case study,50
-33,Extra corrections do not consistently improve case-study precision.,Case study,45
-34,Downstream evaluation starts by naming a change we can assess.,Takeaways,45
-35,Preliminary signals point to the potential of pJITAIs.,Takeaways,50
-36,AI coaching makes the downstream question richer.,LLMs and AI coaching,35
-37,Tilt whole responses toward a named behavior.,LLMs and AI coaching,40
-38,A replay supplies the reference at the same history.,LLMs and AI coaching,60
-39,Review-quality estimates vary across response directions.,LLMs and AI coaching,40
-40,Usefulness estimates show a different directional pattern.,LLMs and AI coaching,40
-41,The NeurIPS experiment gives an exploratory look inside.,LLMs and AI coaching,25
-42,The Gaussian posterior adds prior and data precision.,Backup,0
-43,Complete-utility augmentation keeps the whole response.,Backup,0
-44,"Efficient controls separate local, past, and future terms.",Backup,0
-45,A gradient supports a cautious first-order policy update.,Backup,0
-46,Prior-engagement strata remain too uncertain for a difference claim.,Backup,0
-47,Study source versions describe different endpoint priorities.,Backup,0
-48,The claims trace to the paper and shared aggregate results.,Backup,0
-49,The positive derivative comes entirely from delayed benefit.,Backup,0
+20,Each decision can affect the rest of the trajectory.,Methods,40
+21,A mean model augments the randomized score.,Methods,70
+22,The Bellman recursion predicts the remaining utility.,Methods,75
+23,Plug the Bellman fits into the augmented score.,Methods,60
+24,Predicting utility can leave precision unused.,Methods,35
+25,"Fit on other participants, then quantify uncertainty.",Methods,55
+26,An action can have no immediate effect and still help later.,Simulations,65
+27,Continuation regression can recover most available precision.,Simulations,50
+28,The value of extra controls depends on the mechanism.,Simulations,85
+29,Better precision still requires a coverage check.,Simulations,30
+30,The case study evaluates the fixed-policy arm.,Case study,65
+31,"Engagement estimates are positive, with substantial uncertainty.",Case study,80
+32,Uniformly increasing prompts gives imprecise SBP estimates.,Case study,70
+33,SBP estimates depend on the direction of reallocation.,Case study,50
+34,Extra corrections do not consistently improve case-study precision.,Case study,45
+35,Downstream evaluation starts by naming a change we can assess.,Takeaways,45
+36,Preliminary signals point to the potential of pJITAIs.,Takeaways,50
+37,AI coaching makes the downstream question richer.,LLMs and AI coaching,35
+38,Tilt whole responses toward a named behavior.,LLMs and AI coaching,40
+39,A replay supplies the reference at the same history.,LLMs and AI coaching,60
+40,Review-quality estimates vary across response directions.,LLMs and AI coaching,40
+41,Usefulness estimates show a different directional pattern.,LLMs and AI coaching,40
+42,The NeurIPS experiment gives an exploratory look inside.,LLMs and AI coaching,25
+43,The Gaussian posterior adds prior and data precision.,Backup,0
+44,Complete-utility augmentation keeps the whole response.,Backup,0
+45,"Efficient controls separate local, past, and future terms.",Backup,0
+46,A gradient supports a cautious first-order policy update.,Backup,0
+47,Prior-engagement strata remain too uncertain for a difference claim.,Backup,0
+48,Study source versions describe different endpoint priorities.,Backup,0
+49,The claims trace to the paper and shared aggregate results.,Backup,0
+50,The positive derivative comes entirely from delayed benefit.,Backup,0
