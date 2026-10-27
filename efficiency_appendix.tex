@@ -358,7 +358,7 @@ With integrable controls, this complete score has mean $\theta_t^g$, also condit
 Substitute \eqref{eq:mc-split-appendix} into \eqref{eq:mc-form-appendix} and exchange the finite sums. Each transition residual at $j$ receives the accumulated weight $\sum_{k=t}^jg_ke_k=G_{t,j}^g$. Each later action residual at $j$ receives $\sum_{k=t}^{j-1}g_ke_k=G_{t,j-1}^g$, producing $\widetilde{\mathcal Z}_t$. The augmentation has mean $\theta_t^g$ and every past-score control summand has mean zero by conditioning on $H_j$.
 \end{proof}
 
-This is main-text \eqref{eq:td-form}. Read forward from a decision, its Monte Carlo residual includes the effects of later treatment draws. Read backward from a later draw, its weights from earlier decisions add up to the accumulated past score. Subtracting the past-score control removes those action residuals and leaves the accumulated-score-weighted transition residuals, together with the local contrast terms. For an additive utility with a predictable prefix,
+Equation~\eqref{eq:trajcv-rearrangement-appendix} gives the one-step form of the past-score-corrected estimator. Read forward from a decision, a Monte Carlo residual includes the effects of later treatment draws. Read backward from a later draw, its weights from earlier decisions add up to the accumulated past score. Subtracting the past-score control removes those action residuals and leaves the accumulated-score-weighted transition residuals, together with the local contrast terms. For an additive utility with a predictable prefix,
 \[
 \varepsilon_{t,k}^{\mathrm{TD}}
 =c_{t,k}Y_{k+1}+\widetilde V_{t,k+1}^{\mathrm{tail}}-\widetilde Q_{t,k}(H_k,A_k).
