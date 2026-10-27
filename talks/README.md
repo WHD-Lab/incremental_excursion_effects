@@ -66,6 +66,8 @@ Old `figures/PLACEHOLDER-*.png` files and their historical generator remain for 
 
 ## Expanded Thompson sampling section
 
+Slide 4 frames Thompson sampling as the algorithm chosen for LS4L, with RLSVI as another possible RL approach for building pJITAIs. The intervention, study design, and algorithm remain distinct; the talk does not imply RLSVI was deployed in LS4L or that Thompson sampling is limited to contextual bandits.
+
 Slides 8–13 now include a simple Gaussian linear reward model, normal prior/posterior, an analytic 80% action-probability example, and two practical complexities: prior specification and fidelity of delivered randomization. Backup 47 provides exact posterior mean/precision formulas. `scripts/make_linear_ts_figure.py` reproduces the analytic teaching plot in `figures/research/linear-ts.*`; it fits no model and creates no simulation sample.
 
 The user confirmed that the intended Gonzalez plot is the observed-versus-intended randomization diagnostic, public Figure 2 in §3.3.1. Its exact source is [the original image](https://arxiv.org/html/2511.08719v1/Figures/calibration_plot.png). The user supplied the original calibration image, now embedded unchanged on slide 12 as `figures/research/gonzalez-calibration.png`. Its transparency is preserved and it renders over white. `gonzalez-calibration.json` records source, dimensions, interpretation, and SHA-256. No points were reconstructed. The dashed reference follows bin midpoints, and red intervals are monitoring flags rather than proof of implementation failure.

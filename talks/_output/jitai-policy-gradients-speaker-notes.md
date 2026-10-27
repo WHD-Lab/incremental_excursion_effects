@@ -72,11 +72,20 @@ already adapt to a person’s changing context. Here pJITAI denotes an
 intervention whose participant-specific delivery rule is updated from
 accumulating evidence, potentially sharing information across
 participants. This is one study’s implementation, not a claim that every
-JITAI or all personalization requires an online learner. Thompson
-sampling is the learning and assignment algorithm within this
-personalized arm; an MRT need not use Thompson sampling, and a JITAI
-need not be randomized. Source: Nahum-Shani et al. (2018); Gonzalez et
-al., Practical considerations; current manuscript application.
+JITAI or all personalization requires an online learner. A pJITAI does
+not prescribe a particular learning algorithm. Thompson sampling is the
+learning and assignment algorithm within the LS4L personalized arm;
+alternatives include broader reinforcement-learning approaches such as
+randomized least-squares value iteration (RLSVI), which learns
+randomized action-value functions incorporating future rewards. RLSVI is
+an example of another algorithmic choice, not a method deployed or
+evaluated in LS4L. Thompson sampling can also be used within sequential
+RL; the distinction here concerns the particular near-term reward and
+model in this deployment, not a universal limitation of Thompson
+sampling. An MRT need not use Thompson sampling, and a JITAI need not be
+randomized. Source for the study-specific implementation: Nahum-Shani et
+al. (2018); Gonzalez et al., Practical considerations; current
+manuscript application.
 
 
 ## 5. LowSalt4Life brings the question into everyday decisions.
