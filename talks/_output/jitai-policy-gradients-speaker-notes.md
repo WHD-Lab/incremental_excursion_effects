@@ -229,11 +229,23 @@ scope explicitly on the next slide.
 
 Slide 15 · 1:10. Strategy randomizations motivate an arm-level
 efficacy question. The paper defines a derivative local to the
-randomized policy. The fixed-arm LS4L application illustrates assessing
-candidate changes relevant to personalization; it does not estimate the
-overall clinical effect of the pooled adaptive learner. A derivative is
-the initial slope of value, not the value of replacing the whole policy.
-Source: main.tex Setup, Application, Discussion.
+randomized policy. A central requirement is to avoid strong assumptions
+about health dynamics: engagement, burden, context, and treatment
+effects can depend on the full observed past and evolve over time. A
+low-dimensional state summary that is Markov, or a time-homogeneous
+transition model, can be difficult to justify in mHealth and broader
+health applications. We therefore condition on the full observed history
+without requiring those restrictions. This is not assumption-free
+inference: known sequential randomization and the stated consistency,
+observation, moment, and independent-trajectory assumptions still
+matter. Working continuation regressions need not correctly specify a
+transition model for the target to remain valid under the stated
+inference conditions. The fixed-arm LS4L application illustrates
+assessing candidate changes relevant to personalization; it does not
+estimate the overall clinical effect of the pooled adaptive learner. A
+derivative is the initial slope of value, not the value of replacing the
+whole policy. Source: main.tex Setup, future-path score representation,
+Application, Discussion.
 
 
 ## 16. Specify the outcome, starting time, and direction.
