@@ -79,6 +79,17 @@ The [verified full simulation rerun](simulation_study/output/refactor_20261027/R
 and [simulation manifest](simulation_study/manifest.json) identify the latest results
 and their preserved historical baselines.
 
+The large execution checkpoint is stored as a lossless gzip archive. If a
+detailed integrity check needs the raw checkpoint after cloning, restore it with:
+
+```bash
+gzip -dk simulation_study/output/refactor_20261027/efficiency_ladder/checkpoint.jsonl.gz
+```
+
+The raw file stays ignored by Git. The saved run manifest contains hashes of all
+artifacts; the execution-time `verify_bundle.py` also refreshes `integrity.json`,
+so run that script in a separate checkout when preserving the frozen evidence.
+
 Paper-facing simulation scripts live in `simulation_study/` and
 `aim1_simulation_example/`. Generated outputs include CSV summaries, LaTeX
 tables/captions, figures, and run manifests with seeds and run settings. The

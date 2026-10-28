@@ -84,9 +84,9 @@
 in Sequentially Randomized Trials''}
 
 \medskip
-W. Dempsey and Collaborators
-
-Department of Biostatistics, University of Michigan, Ann Arbor, U.S.A.
+W. Dempsey$^1$, Edward Kennedy$^2$, and collaborators\\[0.4em]
+$^1$Department of Biostatistics, University of Michigan, Ann Arbor, U.S.A.\\
+$^2$Department of Statistics and Data Science, Carnegie Mellon University, Pittsburgh, U.S.A.
 \end{center}
 \medskip
 
@@ -459,7 +459,7 @@ Substituting this identity into Theorem \ref{thm:score} and summing over $u=t,\l
 \label{app:covariance-scales}
 \label{sec:weighted}
 
-Average derivative effects can be interpreted through conditional covariances and ratio-of-covariances summaries of least-squares projections \citep{hines2026average,neugebauer2007nonparametric,chambaz2012estimation}. Proposition~\ref{prop:cov-un} gives the future-path analogue: the derivative is a sum of direction-weighted conditional covariances across future decision times.
+Projection-defined causal summaries provide interpretable targets without requiring a correctly specified working model \citep{neugebauer2007nonparametric,chambaz2012estimation}. For average derivative effects, \citet{hines2026average} develop conditional-covariance and least-squares representations. Proposition~\ref{prop:cov-un} gives the future-path covariance representation, while Proposition~\ref{prop:ratio} describes the corresponding ratio standardization.
 
 \begin{proposition}[Covariance representation]
 \label{prop:cov-un}
@@ -607,7 +607,7 @@ Hence the signed ratio standardization is a directional future-path extension of
 \frac{\E\{\Cov(A,Y \given X)\}}
 {\E\{\Var(A \given X)\}}.
 \]
-When the horizon reduces to one decision time and the utility reduces to the immediate outcome, the ratio is the corresponding $g_t(H_t)p_t(H_t)\{1-p_t(H_t)\}$-weighted average conditional treatment contrast. It equals an unweighted average treatment effect only under additional conditions, such as constant treatment effects or constant effective weights.
+When the horizon reduces to one decision time and the utility reduces to the immediate outcome, the ratio is the corresponding $g_t(H_t)p_t(H_t)\{1-p_t(H_t)\}$-weighted average conditional treatment contrast. For $g_t\equiv1$, this is the marginal interventional effect associated with the log-odds intervention of \citet{zhou2025marginalinterventionaleffects}. It equals an unweighted average treatment effect only under additional conditions, such as constant treatment effects or constant effective weights.
 \end{proposition}
 
 \begin{theorem}[Overlap-weighted representation for nonnegative directions]

@@ -1,5 +1,17 @@
 # Next Steps
 
+## GitHub integration and paper rebuild: 2026-10-27
+
+The simulation refactor, all 13 rerun families, and updated paper inputs are
+integrated with GitHub main through `7af9549`. The newer coauthor manuscript,
+bibliography, and talk changes are preserved. Rebuilt `main.pdf` has 34 pages;
+`supplement.pdf` has 82 pages. All 15 fresh simulation inputs were consumed and
+all 429 inline table values match the rerun. References and citations resolve.
+`paper_build_20261027.json` records the merged build and source hashes.
+The frozen result bundle is unchanged; logs and the lossless compressed
+checkpoint are included for transfer. Root README explains checkpoint recovery.
+This handoff supersedes earlier local-only and 39-page build notes.
+
 ## After the updated paper build: 2026-10-27
 
 The requested paper update is complete. Use `main.pdf` and `supplement.pdf` for

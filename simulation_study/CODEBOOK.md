@@ -283,4 +283,3 @@ The shared-core tests now exercise estimator algebra, arbitrary observed-history
 | Reporting | `render_section73_augmented.py`, generated TeX/captions and manifests; reporting/recovery checks above |
 
 Primary orientation sources: [simulation README](https://github.com/WHD-Lab/incremental_excursion_effects/blob/a7bbef6b40b23005afcdfc26fd2d11bb4e5f1eec/simulation_study/README.md), [current manuscript](https://github.com/WHD-Lab/incremental_excursion_effects/blob/a7bbef6b40b23005afcdfc26fd2d11bb4e5f1eec/main.tex#L855), [supplement](https://github.com/WHD-Lab/incremental_excursion_effects/blob/a7bbef6b40b23005afcdfc26fd2d11bb4e5f1eec/supplement.tex#L2228), and [efficiency benchmarks](https://github.com/WHD-Lab/incremental_excursion_effects/blob/a7bbef6b40b23005afcdfc26fd2d11bb4e5f1eec/efficiency_benchmarks.tex).
-

@@ -1,5 +1,17 @@
 # Current Status
 
+## GitHub integration and paper rebuild: 2026-10-27
+
+The simulation refactor, all 13 rerun families, and updated paper inputs are
+integrated with GitHub main through `7af9549`. The newer coauthor manuscript,
+bibliography, and talk changes are preserved. Rebuilt `main.pdf` has 34 pages;
+`supplement.pdf` has 82 pages. All 15 fresh simulation inputs were consumed and
+all 429 inline table values match the rerun. References and citations resolve.
+`paper_build_20261027.json` records the merged build and source hashes.
+The frozen result bundle is unchanged; logs and the lossless compressed
+checkpoint are included for transfer. Root README explains checkpoint recovery.
+This handoff supersedes earlier local-only and 39-page build notes.
+
 ## Updated paper compiled: 2026-10-27
 
 The current `main.pdf` and `supplement.pdf` contain 39 and 82 pages and use
@@ -29,6 +41,45 @@ short simulation README are the entry points; detailed history is separate.
 Four review defects are repaired in code, with historical results preserved.
 660 tests passed and 44 deterministic before/after comparisons matched exactly.
 No simulation studies or private-data analyses were run; changes remain local.
+
+## Downstream motivation and results streamlined: 2026-10-27
+
+The opening now explicitly evaluates both engagement and downstream health.
+The delayed-benefit illustration is slide 15, before the paper scope on 16.
+The separate continuation-precision table and paper synthesis were dropped.
+The C/F case-study finding is one upfront bullet on cohort slide 30.
+The simulation story now uses the mechanism comparison (28) and coverage
+check (29). There are 43 main slides and eight backups, with 38:20 and
+30:00 rehearsal plans. All saved estimates and figures remain unchanged.
+
+## Normalization moved before results: 2026-10-27
+
+The single normalization slide is now 20, immediately after the raw score
+identity. It uses the binary randomized-design metric and explicitly says
+clinical results retain raw derivatives while later AI plots use KL scaling.
+SBP divided by 10 is outcome-unit scaling, not direction normalization.
+The clinical captions now say raw; no values or intervals changed. Replay
+slide 42 supplies the paired general-response metric, and gradients remain
+44–45. Counts remain 46 main slides plus eight backups, with a 40:00 plan.
+
+## KL normalization explained in the talk: 2026-10-27
+
+New slide 43 explains the local policy-movement scale before the NeurIPS
+gradients (44–45); the conclusion is 46 and backups are 47–54. The scale
+is half the mean conversation sum of squared paired feature differences.
+The normalized slope is theta_v/sqrt(J_v), with local KL approximately
+epsilon^2 J_v/2. It is not a z-score or finite-policy benefit. The deck has
+46 main slides and eight backups, with 40:00 and 30:00 rehearsal options.
+No estimates, figures, manuscript files or statistical analyses changed.
+
+## Continual-learning conclusion drafted: 2026-10-27
+
+New slide 45 closes with “Continual learning requires continual evaluation.”
+Controlled experimentation and learning from systems in use feed a shared
+policy-change/evaluation cycle. The prior redundant result summary remains
+removed. The talk has 45 main slides and eight backups, with a 40:00 plan.
+This is a draft for the user to review; no empirical results, manuscript
+files or analysis code changed.
 
 ## Redundant closing result removed: 2026-10-27
 
