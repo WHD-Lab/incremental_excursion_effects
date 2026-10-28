@@ -1,5 +1,16 @@
 # Handoff
 
+## Latest GitHub manuscript retained: 2026-10-27
+
+Integrated the concurrent `159fda9` supplement-shortening revision before
+publishing the simulation work. Current PDFs are 34 pages (main) and 67 pages
+(supplement), both rebuilt from merged sources. All 15 generated inputs use
+the verified rerun; the 3 retained inline tables contain 77 checked numerical
+cells. The five tables removed by the manuscript revision stay removed; their
+underlying simulation results remain available in the frozen full rerun bundle.
+No references or citations are unresolved. The build record reflects this
+latest source, superseding earlier 39/82-page and 429-current-cell notes.
+
 ## GitHub integration and paper rebuild: 2026-10-27
 
 The simulation refactor, all 13 rerun families, and updated paper inputs are
@@ -57,6 +68,30 @@ the final CLI update; 44 fixed-array comparisons with pre-refactor code matched
 exactly. Changes are local/uncommitted. Local HEAD remains `ab4a1b8`; manuscript
 context was read at remote `a7bbef6`, whose simulation sources matched locally
 before this refactor. No manuscript or private-data changes were made.
+
+## Section 13 shortened for author review: 2026-10-27
+
+The supplement now keeps the efficiency decomposition, concise working-fit
+discussion, C/F implementation, and the matched three-regime benchmarks.
+S13.1 is unchanged. The cancellation example follows implementation; the
+standalone persistent-state and noisy-observation developments and historical
+benchmark tables were removed. The current continuous-state benchmarks still
+illustrate potential gains; the MRT case study remains the application check.
+Both primary benchmark tables and all their numerical results are unchanged.
+Main-text references and discussion were aligned with the revised supplement,
+preserving the newer author revisions from GitHub.
+
+Both PDFs were rebuilt and the changed pages visually checked. The supplement
+is 67 pages (previously 82); S13 starts on page 29, the retained benchmarks are
+S13.6 on page 39, and S14 starts on page 42. There are no undefined references,
+citations, or overfull boxes. The supplement's existing rerun-label warning
+persists with stable auxiliary files. No simulations or analysis code changed.
+The revision is ready for the author's next pass.
+
+The GitHub integration preserves all nine incoming commits, including the
+author's shorter main-paper text, bibliography and authorship updates, and
+talk revisions. Both PDFs were regenerated from the resolved sources; the
+main paper is 34 pages and the supplement remains 67 pages.
 
 ## Downstream motivation and results streamlined: 2026-10-27
 

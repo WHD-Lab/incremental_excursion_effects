@@ -1,5 +1,16 @@
 # Current Status
 
+## Latest GitHub manuscript retained: 2026-10-27
+
+Integrated the concurrent `159fda9` supplement-shortening revision before
+publishing the simulation work. Current PDFs are 34 pages (main) and 67 pages
+(supplement), both rebuilt from merged sources. All 15 generated inputs use
+the verified rerun; the 3 retained inline tables contain 77 checked numerical
+cells. The five tables removed by the manuscript revision stay removed; their
+underlying simulation results remain available in the frozen full rerun bundle.
+No references or citations are unresolved. The build record reflects this
+latest source, superseding earlier 39/82-page and 429-current-cell notes.
+
 ## GitHub integration and paper rebuild: 2026-10-27
 
 The simulation refactor, all 13 rerun families, and updated paper inputs are
@@ -41,6 +52,28 @@ short simulation README are the entry points; detailed history is separate.
 Four review defects are repaired in code, with historical results preserved.
 660 tests passed and 44 deterministic before/after comparisons matched exactly.
 No simulation studies or private-data analyses were run; changes remain local.
+
+## Section 13 ready for author review: 2026-10-27
+
+Section 13 has been shortened around the efficiency gap, C/F implementation,
+and the existing matched continuous-state benchmarks. S13.1 and both primary
+benchmark tables are unchanged. The cancellation example now follows the
+implementation discussion. The separate persistent-state/noisy-observation
+developments and older benchmark families have been removed; main-text
+references and discussion were updated accordingly.
+
+The rebuilt supplement is 67 pages, down from 82. S13 begins on page 29,
+benchmarks are now S13.6 on page 39, and S14 begins on page 42. Both documents
+compile without undefined references, citations, or overfull boxes; the
+supplement retains its pre-existing rerun-label warning with stable auxiliary
+files. Numerical tables were checked against the original, and revised PDF
+pages were inspected. No simulations or analysis code changed. The revision is ready
+for the author's review.
+
+The GitHub integration preserves all nine incoming commits, including the
+author's shorter main-paper text, bibliography and authorship updates, and
+talk revisions. Both PDFs were regenerated from the resolved sources; the
+main paper is 34 pages and the supplement remains 67 pages.
 
 ## Downstream motivation and results streamlined: 2026-10-27
 

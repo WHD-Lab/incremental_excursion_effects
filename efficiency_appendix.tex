@@ -1,7 +1,7 @@
 \section{Tail-score efficiency and structured refinements}
 \label{app:tail-efficiency}
 
-This section distinguishes the efficiency of an estimating equation with true continuation means from the accuracy with which those means are learned. It also distinguishes both questions from the comparison between known and unknown randomization laws. The distinction matters because the tail estimating equation need not be efficient even when every continuation regression is correct.
+The tail estimating equation can be inefficient even when its continuation regressions are correct. We derive the remaining gap, describe the past-score and future-score corrections, and give benchmarks showing when each correction improves precision.
 
 \subsection{The intrinsic gap with true continuation means}
 \label{app:tail-gap-proof}
@@ -101,80 +101,40 @@ Each remaining summand belongs to its time-specific treatment-score space and is
 For the final assertion of main-text Proposition~\ref{thm:tail-efficiency}, the unrestricted gradient differs from $\phi_t^0-\theta_t^g$ by $\sum_kL_{t,k}e_k$, as shown in Proposition~\ref{prop:control-decomposition}. It is therefore identical when all $L_{t,k}$ vanish, in particular under balanced randomization.
 \end{proof}
 
-\subsection{Working regressions and the comparison of statistical models}
+\subsection{Working regressions and precision}
 \label{app:working-tail-gap}
 
-The true conditional means are not, in general, the variance-minimizing working regressions for the tail equation. To see this precisely, take any fixed working full-utility regressions $\widetilde m_{t,k}$ and define
+Predicting the continuation mean accurately and estimating the derivative efficiently are different goals. For fixed working full-utility regressions $\widetilde m_{t,k}$, define
 \[
 a_{t,k}(\widetilde m)
 =\widetilde g_{t,k}
-\{(1-p_k)\widetilde m_{t,k}(H_k,1)
-+p_k\widetilde m_{t,k}(H_k,0)\},
+\{(1-p_k)\widetilde m_{t,k}(H_k,1)+p_k\widetilde m_{t,k}(H_k,0)\},
 \qquad
 h_{t,k}=a_{t,k}(\widetilde m)-a_{t,k}^0.
 \]
-A working additive-tail regression is included by setting
+Under a predictable utility prefix, a working tail regression gives
 $\widetilde m_{t,k}=U_{t,k-1}^{\mathrm{pre}}+\widetilde Q_{t,k}$.
-The same binary identity and orthogonality argument yield
+The binary identity and orthogonality argument above give
 \begin{align}
 \phi_t(\widetilde m)-\theta_t^g
 &=D_t^*+\sum_{k=1}^T(C_{t,k}+F_{t,k}-h_{t,k})e_k,\nonumber\\
-\Var\{\phi_t(\widetilde m)\}-\mathcal V_K(\theta_t^g)
-&=\sum_{k=1}^T
-\E\!\left[\sigma_k^2(C_{t,k}+F_{t,k}-h_{t,k})^2\right].
+\Var\{\phi_t(\widetilde m)\}-\mathcal V_K
+&=\sum_{k=1}^T\E\!\left[\sigma_k^2(C_{t,k}+F_{t,k}-h_{t,k})^2\right].
 \label{eq:working-tail-gap-appendix}
 \end{align}
-In particular, the variance difference relative to the true-continuation tail score is
-$\sum_k\E[\sigma_k^2\{h_{t,k}^2-2h_{t,k}(C_{t,k}+F_{t,k})\}]$,
-which need not be nonnegative. This explains why good prediction of the continuation mean and efficient estimation of the derivative are related but distinct goals. It also prevents interpreting every feasible-versus-oracle-tail difference as a pure learning penalty. Equation~\eqref{eq:working-tail-gap-appendix} describes fixed working functions, or deterministic limits of fitted functions; finite-sample cross-fitting and calibration add estimation variability.
+A working regression can therefore have lower variance than the true-continuation tail score if $h$ offsets part of $C+F$. A feasible-versus-oracle-tail comparison need not measure only the cost of learning the regressions. These identities describe fixed functions, including functions conditioned on independent training, or deterministic fitted limits. They do not give the exact variance of a finite cross-fitted average.
 
-The same calculation describes error in a fitted past-score correction. Let $\check\delta_{t,k}(H_k)$ be predictable contrasts, either from the working continuation regressions or fitted separately, and write
-\[
-\phi_t^{\mathrm{check}}=\phi_t(\widetilde m)-\sum_kG_{t,k-1}^g\check\delta_{t,k}e_k.
-\]
-This correction replaces $C_{t,k}$ by the accumulated score times the contrast error:
-\begin{align}
-\phi_t^{\mathrm{check}}-\theta_t^g
-&=D_t^*+\sum_{k=1}^T\bigl\{G_{t,k-1}^g(\delta_{t,k}-\check\delta_{t,k})+F_{t,k}-h_{t,k}\bigr\}e_k,\nonumber\\
-\Var(\phi_t^{\mathrm{check}})-\mathcal V_K
-&=\sum_{k=1}^T\E\Bigl[\sigma_k^2\bigl\{G_{t,k-1}^g(\delta_{t,k}-\check\delta_{t,k})+F_{t,k}-h_{t,k}\bigr\}^2\Bigr].
-\label{eq:fitted-prefix-gap-appendix}
-\end{align}
-The first equality uses $C_{t,k}=G_{t,k-1}^g\delta_{t,k}$; orthogonality of the time-specific treatment controls gives the second. For example, if the starting score uses true regressions ($h=0$) and $F=0$, the correction lowers variance exactly when
-\[
-\sum_k\E\{\sigma_k^2(G_{t,k-1}^g)^2(\delta_{t,k}-\check\delta_{t,k})^2\}
-<\sum_k\E(\sigma_k^2(G_{t,k-1}^g)^2\delta_{t,k}^2).
-\]
-Thus the contrast must be learned more accurately than the zero contrast in this weighted mean square. Accumulated scores can magnify contrast errors, but the contribution at each time also depends on the randomization variance, the contrast error, and their dependence; later decisions need not dominate. This motivates considering partial or zero subtraction, not a guarantee that an estimated calibration improves precision. Any integrable predictable contrast preserves the marginal target. The simple temporal-difference identity in Section~\ref{app:mc-td}, however, uses the contrasts from the same working continuation regressions. These variance identities concern fixed working functions or deterministic fitted limits, not the exact variance of a finite cross-fitted sample average.
+The comparison between known and unknown assignment laws concerns a separate change in the statistical model. Section~\ref{app:efficiency-details} gives that comparison and its proof.
 
-The model comparison in Theorem~\ref{thm:efficiency} addresses a different question. When the incremental policy is reanchored to an unknown assignment law, its efficient gradient $D_t^U$ satisfies
-\[
-D_t^U
-=D_t^*+\sum_{k=1}^T
-\{C_{t,k}+F_{t,k}
-+\widetilde g_{t,k}(1-2p_k)\delta_{t,k}\}e_k.
-\]
-Its variance gap is therefore
-\begin{equation}
-\mathcal V_U-\mathcal V_K
-=\sum_{k=1}^T\E\!\left[
-\sigma_k^2
-\{C_{t,k}+F_{t,k}
-+\widetilde g_{t,k}(1-2p_k)\delta_{t,k}\}^2
-\right].
-\label{eq:three-gap-distinction-appendix}
-\end{equation}
-This compares two statistical models and their respective efficient gradients; it does not compare a feasible estimator with its oracle version. With balanced randomization throughout, \eqref{eq:three-gap-distinction-appendix} coincides numerically with \eqref{eq:tail-gap-appendix}. They need not coincide under unbalanced randomization. Section~\ref{app:efficiency-details} gives the model definitions, proof, and extensions.
-
-\subsection{Past-score correction, cancellation, and scalar calibration}
+\subsection{Past-score correction and implementation}
 \label{app:prefix-refinement}
 
-The past-score part of the gap can be estimated using the same continuation contrasts already needed for the tail pseudo-outcome. Define
+Past-score correction uses the treatment contrasts already fitted for the tail pseudo-outcome. At the true continuation means, define
 \[
 \mathcal Z_t=\sum_{k=1}^TC_{t,k}e_k,\qquad
 \phi_t^{C,0}=\phi_t^0-\mathcal Z_t.
 \]
-There is no additional conditional-mean regression in this unit-coefficient correction. It follows directly from Proposition~\ref{prop:tail-gap-appendix} that
+Proposition~\ref{prop:tail-gap-appendix} gives
 \begin{align}
 \phi_t^{C,0}-\theta_t^g
 &=D_t^*+\sum_{k=1}^TF_{t,k}e_k,\nonumber\\
@@ -184,37 +144,33 @@ There is no additional conditional-mean regression in this unit-coefficient corr
 &=\sum_{k=1}^T\E\{\sigma_k^2(C_{t,k}^2+2C_{t,k}F_{t,k})\}.
 \label{eq:prefix-gain-appendix}
 \end{align}
-Thus $F=0$ is a sufficient condition for the oracle past-score correction to attain the known-design bound. Without this condition, removing $C$ can disrupt cancellation between $C$ and $F$ and increase variance.
+Thus $C$ alone attains the bound when $F=0$. Otherwise, subtracting $C$ can increase variance by disrupting cancellation with $F$.
 
-Section~\ref{app:mc-td} derives the equivalent temporal-difference form and explains why removing a later-treatment component need not reduce the variance of the complete score. Section~\ref{app:policy-gradient-efficiency-map} gives the additional derivative-continuation correction.
+\noindent\textit{Fitted correction.}
+Split participants into outer folds and fit the complete continuation recursion on each training set. For each held-out participant, compute
+\[
+\widehat{\mathcal Z}_{it}
+=\sum_{k=t+1}^TG_{it,k-1}^g
+\{\widehat Q_{t,k}(H_{ik},1)-\widehat Q_{t,k}(H_{ik},0)\}e_{ik}
+\]
+and subtract it from the tail pseudo-outcome based on the same fits. Average these corrected contributions over participants. The correction has mean zero conditional on training because its coefficient at decision $k$ is known before $A_{ik}$ is drawn. Full-utility fits use their action contrasts in the same way.
 
-For example, take $T=3$, $t=1$, $g_k=1$, independent $A_k\sim\mathrm{Bernoulli}(1/2)$, and $z_k=2A_k-1$. Let the terminal binary utility be
-\[
-U=\1(z_2=z_3=-z_1)
-=\frac{1+z_2z_3-z_1z_3-z_1z_2}{4}.
-\]
-Direct conditional expectations give
-\[
-\theta=0,\quad
-(C_1,C_2,C_3)=(0,-1/4,0),\quad
-(F_1,F_2,F_3)=(-1/2,1/4,0).
-\]
-There is no baseline variation or stochastic outcome variation conditional on the actions, so $D^*=0$. Consequently,
-\[
-\phi^0=-z_1/4,\qquad
-\mathcal Z=-z_2/8,\qquad
-\phi^{C,0}=-z_1/4+z_2/8.
-\]
-Unit correction increases variance from $1/16$ to $5/64$. The same ordering holds after adding independent mean-zero terminal noise to $U$: this adds
-$3\Var(\text{noise})/4$ to both variances. The counterexample therefore does not require a zero efficiency bound.
+Precision depends on the fitted contrast. For a fixed predictable contrast $\check\delta_{t,k}$, write
+$\phi_t^{\mathrm{check}}=\phi_t(\widetilde m)-\sum_kG_{t,k-1}^g\check\delta_{t,k}e_k$.
+Substitution into \eqref{eq:working-tail-gap-appendix} gives
+\begin{equation}
+\Var(\phi_t^{\mathrm{check}})-\mathcal V_K
+=\sum_k\E\!\left[\sigma_k^2
+\{G_{t,k-1}^g(\delta_{t,k}-\check\delta_{t,k})+F_{t,k}-h_{t,k}\}^2\right].
+\label{eq:fitted-prefix-gap-appendix}
+\end{equation}
+When $h=F=0$, subtraction helps exactly when the fitted contrast improves on zero in the mean-square norm weighted by $\sigma_k^2(G_{t,k-1}^g)^2$. Accumulated scores can amplify contrast error even though the correction preserves the target.
 
-For the scalar family $\phi_t^0-\lambda\mathcal Z_t$, write
-\[
-\mathcal C_2=\sum_k\E(\sigma_k^2C_{t,k}^2),
-\qquad
-\mathcal C_F=\sum_k\E(\sigma_k^2C_{t,k}F_{t,k}).
-\]
-If $\mathcal C_2>0$, the unconstrained population optimum and its constrained version are
+\noindent\textit{Optional scalar calibration.}
+Partial subtraction uses $\phi_t^0-\lambda\mathcal Z_t$. Define
+$\mathcal C_2=\sum_k\E(\sigma_k^2C_{t,k}^2)$ and
+$\mathcal C_F=\sum_k\E(\sigma_k^2C_{t,k}F_{t,k})$.
+For $\mathcal C_2>0$, minimizing variance gives
 \begin{equation}
 \lambda_{\mathrm{pop}}
 =\frac{\Cov(\phi_t^0,\mathcal Z_t)}{\Var(\mathcal Z_t)}
@@ -223,82 +179,69 @@ If $\mathcal C_2>0$, the unconstrained population optimum and its constrained ve
 \lambda_{[0,1]}=\min\{1,\max(0,\lambda_{\mathrm{pop}})\}.
 \label{eq:prefix-calibration-appendix}
 \end{equation}
-When $\mathcal C_2=0$, the control is zero almost surely and its coefficient can be set to zero. The covariance formula follows from the mutually orthogonal decomposition above; minimizing the resulting quadratic proves the clipping formula. In the counterexample $\lambda_{\mathrm{pop}}=0$. For any fixed working pair $(\phi,\mathcal Z)$ with $\Var(\mathcal Z)>0$, the first covariance ratio in \eqref{eq:prefix-calibration-appendix} remains the unconstrained variance-minimizing coefficient. Its population optimum over $[0,1]$ is no worse than either endpoint for that same pair. An estimated coefficient has no such finite-sample guarantee, and the interval $[0,1]$ excludes potentially useful coefficients greater than one.
+Set $\lambda=0$ when the control has zero variance. The covariance ratio also minimizes variance for any fixed working score and control. Restricting it to $[0,1]$ permits partial or zero subtraction but excludes coefficients above one.
 
-\noindent\textit{Implementation with participant-level cross-fitting.}
-Within each outer training set, the implemented procedure is:
-\begin{enumerate}
-\item Split the training participants into inner folds. Fit the entire continuation recursion within each inner training set and evaluate its tail pseudo-outcome and
-\[
-\widehat{\mathcal Z}_{it}
-=\sum_{k=t}^T
-G_{it,k-1}^g
-\{\widehat Q_{t,k}(H_{ik},1)-\widehat Q_{t,k}(H_{ik},0)\}
-e_{ik}
-\]
-on the corresponding inner validation participants.
-\item Estimate the covariance-to-variance ratio from these paired inner out-of-fold values, centering both variables as in a regression with an intercept. Clip the coefficient to the prespecified interval $[0,1]$; use zero when the control has zero empirical variance.
-\item Refit the complete continuation recursion using the outer training set. On its validation set evaluate the plain, unit past-score, and calibrated past-score contributions using this same fitted recursion.
-\item Average the validation contributions across participants and use their empirical variance for the standard-error estimate under the convergence conditions below.
-\end{enumerate}
-The validation correction is $\widehat\lambda\,\widehat{\mathcal Z}_{it}$, without subtracting an estimated training mean from $\widehat{\mathcal Z}_{it}$. Predictability and known randomization give its conditional mean zero. Both the continuation fits and the calibration coefficient must be trained independently of the outer validation participants. Reusing inner predictions trained partly on an outer validation participant would not satisfy this requirement.
+To estimate this coefficient, split each outer training set into inner participant folds. Fit the entire recursion on each inner training set and evaluate paired tail scores and controls on its held-out participants. Estimate their covariance-to-variance ratio, center both variables for this calculation, and clip the ratio to $[0,1]$; use zero if the empirical control variance is zero. Refit the recursion on the full outer training set and apply $\widehat\lambda\widehat{\mathcal Z}_{it}$ to outer validation participants, without centering their controls. Inner and final fits use different sample sizes, so an estimated coefficient need not improve precision.
 
 \begin{proposition}[Validity of fitted past-score corrections]
 \label{prop:fitted-prefix-appendix}
 \leavevmode\par
-Use a fixed number of data-independent outer folds whose proportions converge to positive limits. Suppose the complete fitted procedure on each outer training set gives validation contributions
-$\widehat\psi_t^{(-\ell)}
-=\phi_t(\widehat Q_t^{(-\ell)})
--\widehat\lambda^{(-\ell)}\widehat{\mathcal Z}_t^{(-\ell)}$
-with $\widehat\lambda^{(-\ell)}\in[0,1]$. Assume each time-specific augmented term and each centered-score control term has finite absolute expectation. Then their averaged estimator is unbiased under independent participant sampling. If, additionally, for a deterministic square-integrable function $\psi_t^\circ$,
+Use a fixed number of data-independent outer folds whose proportions converge to positive limits. Let
+$\widehat\psi_t^{(-\ell)}=\phi_t(\widehat Q_t^{(-\ell)})
+-\widehat\lambda^{(-\ell)}\widehat{\mathcal Z}_t^{(-\ell)}$,
+where all fits and $\widehat\lambda^{(-\ell)}\in[0,1]$ use only the outer training participants. If each augmented term and control term is integrable, the averaged estimator is unbiased under independent participant sampling. If, in addition, for a deterministic square-integrable $\psi_t^\circ$,
 \[
 \|\widehat\psi_t^{(-\ell)}-\psi_t^\circ\|_{P,2}=o_p(1)
-\quad\hbox{for every fold},\qquad
+\quad\text{for every fold},\qquad
 \E(\psi_t^\circ)=\theta_t^g,
 \]
-then the estimator is asymptotically linear with influence function
-$\psi_t^\circ-\theta_t^g$, and its empirical contribution variance is consistent. Wald inference follows when $\Var(\psi_t^\circ)>0$.
+then the estimator is asymptotically linear with influence function $\psi_t^\circ-\theta_t^g$, and its empirical contribution variance is consistent. Wald inference follows when $\Var(\psi_t^\circ)>0$.
 \end{proposition}
 
 \begin{proof}
-Conditional on an outer training sample, its fitted functions and coefficient are fixed. The augmentation identity gives
-$\E\{\phi_t(\widehat Q_t^{(-\ell)})\given\text{training}\}=\theta_t^g$.
-For each $k$, the fitted contrast and $G_{t,k-1}^g$ are $H_k$-measurable on a validation trajectory, so
-$\E(\widehat{\mathcal Z}_t^{(-\ell)}\given\text{training})=0$.
-This proves unbiasedness, including for a training-dependent calibration coefficient. For asymptotic linearity, subtract $\psi_t^\circ$ within each fold. The conditional mean of this difference is zero, and its conditional variance tends to zero by the assumed $L_2(P)$ convergence. Conditional Chebyshev's inequality and a sum over the fixed number of folds make its averaged contribution $o_p(n^{-1/2})$. The i.i.d.\ central limit theorem applies to $\psi_t^\circ$. Finally, Cauchy--Schwarz bounds the conditional expectation of the difference of squared contributions by
-$\|\widehat\psi_t^{(-\ell)}-\psi_t^\circ\|_{P,2}
-(\|\widehat\psi_t^{(-\ell)}\|_{P,2}+\|\psi_t^\circ\|_{P,2})=o_p(1)$.
-Conditional Markov's inequality, the law of large numbers, and consistency of the mean prove variance consistency.
+Conditional on an outer training sample, augmentation has mean $\theta_t^g$ and each fitted control has mean zero by conditioning on $H_k$. This proves unbiasedness. The difference $\widehat\psi_t^{(-\ell)}-\psi_t^\circ$ also has conditional mean zero, with variance tending to zero by the assumed $L_2(P)$ convergence. Conditional Chebyshev's inequality and the fixed number of folds make its averaged contribution $o_p(n^{-1/2})$. The i.i.d.\ central limit theorem applies to $\psi_t^\circ$. For variance consistency, Cauchy--Schwarz bounds the conditional expected absolute difference of squared contributions by
+\[
+\|\widehat\psi_t^{(-\ell)}-\psi_t^\circ\|_{P,2}
+\bigl(\|\widehat\psi_t^{(-\ell)}\|_{P,2}+\|\psi_t^\circ\|_{P,2}\bigr)=o_p(1).
+\]
+Conditional Markov's inequality and the law of large numbers complete the argument.
 \end{proof}
 
-This proposition establishes validity, not an efficiency ranking. In particular, the inner-fold controls used to estimate the coefficient are fitted on smaller samples than the final outer-training controls. Their finite-sample joint distributions can differ. Stability of both nuisance and calibration limits is needed for a population projection argument to describe the final estimator.
+\noindent\textit{Example: cancellation between $C$ and $F$.}
+Take $T=3$, $t=1$, $g_k=1$, independent $A_k\sim\mathrm{Bernoulli}(1/2)$, and $z_k=2A_k-1$. For
+\[
+U=\1(z_2=z_3=-z_1)=\frac{1+z_2z_3-z_1z_3-z_1z_2}{4},
+\]
+direct conditioning gives $\theta=0$, $D^*=0$, and
+\[
+(C_1,C_2,C_3)=(0,-1/4,0),\qquad
+(F_1,F_2,F_3)=(-1/2,1/4,0).
+\]
+Here $\phi^0=-z_1/4$ and $\mathcal Z=-z_2/8$. Unit subtraction increases variance from $1/16$ to $5/64$, while \eqref{eq:prefix-calibration-appendix} gives $\lambda_{\mathrm{pop}}=0$. Adding independent mean-zero terminal noise adds $3\Var(\text{noise})/4$ to both variances, preserving the ordering with a positive efficiency bound.
 
-\subsection{Monte Carlo and temporal-difference forms of the past-score correction}
+\subsection{A temporal-difference form of the correction}
 \label{app:mc-td}
 
-With true continuation means, a remaining-utility residual contains two sources of noise: later treatment draws and the transitions between decisions. The unit-past-score correction removes the later-treatment component. The algebraic rearrangement also holds for working regressions, but its orthogonal noise interpretation requires the true full-history means.
+Past-score correction replaces prediction errors relative to the final utility with errors relative to the next decision's value. The resulting one-step representation is given in Proposition~\ref{prop:mc-td-appendix} below.
 
-Use fixed working full-utility regressions $\widetilde m_{t,k}(H_k,a)$, their action contrasts $\widetilde\delta_{t,k}$, and their design averages
+For fixed working full-utility regressions $\widetilde m_{t,k}$, let $\widetilde\delta_{t,k}$ be their action contrasts and define their design averages by
 \[
 \widetilde V_{t,k}=(1-p_k)\widetilde m_{t,k}(H_k,0)+p_k\widetilde m_{t,k}(H_k,1),
 \qquad \widetilde V_{t,T+1}=U_t.
 \]
-Under a predictable utility prefix, setting $\widetilde m_{t,k}=U_{t,k-1}^{\mathrm{pre}}+\widetilde Q_{t,k}$ gives the corresponding tail construction. Without that condition, the formulas below describe full-utility augmentation. The moment and full-history assumptions in Section~\ref{app:tail-gap-proof} apply. All pointwise identities also hold conditional on independent training, provided the same fitted action values supply the displayed averages and contrasts.
+Use $\widetilde m_{t,k}=U_{t,k-1}^{\mathrm{pre}}+\widetilde Q_{t,k}$ for tail fits with a predictable utility prefix. All averages and contrasts below must come from the same action-value functions. The moment and history assumptions of Section~\ref{app:tail-gap-proof} apply.
 
-Write
-\[
-G_{t,k}^g=\sum_{u\le k}\widetilde g_{t,u}e_u,
-\qquad
-\widetilde{\mathcal Z}_t=\sum_{k=t+1}^TG_{t,k-1}^g\widetilde\delta_{t,k}e_k.
-\]
-Thus $G_{t,k}^g=0$ for $k<t$ and $G_{t,T}^g=G_t^g$. Define the Monte Carlo and temporal-difference residuals by
+Write $G_{t,k}^g=\sum_{u\le k}\widetilde g_{t,u}e_u$ and
+$\widetilde{\mathcal Z}_t=\sum_{k=t+1}^TG_{t,k-1}^g\widetilde\delta_{t,k}e_k$.
+Define the Monte Carlo and temporal-difference residuals by
 \begin{equation}
-\varepsilon_{t,k}^{\mathrm{MC}}=U_t-\widetilde m_{t,k}(H_k,A_k),
-\qquad
-\varepsilon_{t,k}^{\mathrm{TD}}=\widetilde V_{t,k+1}(H_{k+1})-\widetilde m_{t,k}(H_k,A_k).
+\begin{aligned}
+\varepsilon_{t,k}^{\mathrm{MC}}&=U_t-\widetilde m_{t,k}(H_k,A_k),\\
+\varepsilon_{t,k}^{\mathrm{TD}}&=\widetilde V_{t,k+1}(H_{k+1})-\widetilde m_{t,k}(H_k,A_k).
+\end{aligned}
 \label{eq:mc-td-residuals-appendix}
 \end{equation}
-The first compares an action value with the realized utility; the second compares it with the next value. At the terminal decision both use $U_t$. Binary treatment gives the pointwise action-residual identity
+Both use $U_t$ at the terminal decision. Binary treatment gives
 \begin{equation}
 \widetilde m_{t,k}(H_k,A_k)-\widetilde V_{t,k}(H_k)=e_k\widetilde\delta_{t,k}.
 \label{eq:action-residual-appendix}
@@ -314,9 +257,8 @@ For fixed working regressions,
 \end{equation}
 \end{lemma}
 \begin{proof}
-Expand $\phi_t(\widetilde m)=R_t-\sum_ka_{t,k}(\widetilde m)e_k$ and apply the binary augmentation identity from the proof of Proposition~\ref{prop:tail-gap-appendix} to each term, with $m^0$ replaced by $\widetilde m$.
+Expand $\phi_t(\widetilde m)=R_t-\sum_ka_{t,k}(\widetilde m)e_k$ and apply the binary augmentation identity from Proposition~\ref{prop:tail-gap-appendix} with $m^0$ replaced by $\widetilde m$.
 \end{proof}
-Each remaining-utility residual is weighted by its own treatment score. At the true regressions, the residual has conditional mean zero given $(H_k,A_k)$, and the sum of local contrast terms has mean $\theta_t^g$.
 
 \begin{lemma}[Two components of a remaining-utility residual]
 \label{lem:mc-split-appendix}
@@ -327,7 +269,7 @@ For each $k$ and fixed working regressions,
 +\sum_{j=k+1}^Te_j\widetilde\delta_{t,j}.
 \label{eq:mc-split-appendix}
 \end{equation}
-At the true full-history continuations, these summands are conditionally orthogonal given $(H_k,A_k)$, and
+With true full-history continuations, the summands are orthogonal conditional on $(H_k,A_k)$, giving
 \begin{equation}
 \E\{(\varepsilon_{t,k}^{\mathrm{MC}})^2\given H_k,A_k\}
 =\sum_{j=k}^T\E\{(\varepsilon_{t,j}^{\mathrm{TD}})^2\given H_k,A_k\}
@@ -336,13 +278,14 @@ At the true full-history continuations, these summands are conditionally orthogo
 \end{equation}
 \end{lemma}
 \begin{proof}
-Substituting \eqref{eq:action-residual-appendix} into the right side of \eqref{eq:mc-split-appendix} cancels every intermediate value, leaving $U_t-\widetilde m_{t,k}(H_k,A_k)$. For true continuations, iterated expectation gives $\E(\varepsilon_{t,j}^{\mathrm{TD}}\given H_j,A_j)=0$, while $\E(e_j\delta_{t,j}\given H_j)=0$. Ordered as
-$\varepsilon_{t,k}^{\mathrm{TD}},e_{k+1}\delta_{t,k+1},\varepsilon_{t,k+1}^{\mathrm{TD}},\ldots$,
-they are martingale differences for
+Substitution of \eqref{eq:action-residual-appendix} cancels the intermediate values in \eqref{eq:mc-split-appendix}. At the true continuations,
+$\E(\varepsilon_{t,j}^{\mathrm{TD}}\given H_j,A_j)=0$ and $\E(e_j\delta_{t,j}\given H_j)=0$.
+Ordered as $\varepsilon_{t,k}^{\mathrm{TD}},e_{k+1}\delta_{t,k+1},\varepsilon_{t,k+1}^{\mathrm{TD}},\ldots$, these are martingale differences for
 $\mathcal H_k^A\subset\mathcal H_{k+1}\subset\mathcal H_{k+1}^A\subset\cdots\subset\mathcal H_{T+1}$.
-Successive conditioning makes each cross product zero conditional on $\mathcal H_k^A$. Finally, $\E(e_j^2\given H_j)=\sigma_j^2$ gives \eqref{eq:mc-variance-split-appendix}.
+Successive conditioning removes every cross product, and $\E(e_j^2\given H_j)=\sigma_j^2$ gives the variance identity.
 \end{proof}
-The two variance sums describe transitions to the next history and later treatment draws, respectively. This orthogonal split requires true full-history continuations; it does not generally hold for the best regressions within a restricted feature set.
+
+The two components reflect transitions between decisions and later treatment draws. Their orthogonality requires true full-history means; the algebraic identity holds for working regressions as well.
 
 \begin{proposition}[Temporal-difference form of the past-score correction]
 \label{prop:mc-td-appendix}
@@ -352,224 +295,82 @@ For fixed working regressions,
 =\sum_{k=t}^T\{G_{t,k}^g\varepsilon_{t,k}^{\mathrm{TD}}+g_k\sigma_k^2\widetilde\delta_{t,k}\}.
 \label{eq:trajcv-rearrangement-appendix}
 \end{equation}
-With integrable controls, this complete score has mean $\theta_t^g$, also conditional on independent training.
+With integrable controls, this score has mean $\theta_t^g$, also conditional on independent training.
 \end{proposition}
 \begin{proof}
-Substitute \eqref{eq:mc-split-appendix} into \eqref{eq:mc-form-appendix} and exchange the finite sums. Each transition residual at $j$ receives the accumulated weight $\sum_{k=t}^jg_ke_k=G_{t,j}^g$. Each later action residual at $j$ receives $\sum_{k=t}^{j-1}g_ke_k=G_{t,j-1}^g$, producing $\widetilde{\mathcal Z}_t$. The augmentation has mean $\theta_t^g$ and every past-score control summand has mean zero by conditioning on $H_j$.
+Substitute \eqref{eq:mc-split-appendix} into \eqref{eq:mc-form-appendix} and exchange the finite sums. The transition residual at $j$ receives weight $\sum_{k=t}^jg_ke_k=G_{t,j}^g$. The later action residual receives weight $G_{t,j-1}^g$, giving $\widetilde{\mathcal Z}_t$. Each control has mean zero by conditioning on $H_j$.
 \end{proof}
 
-Equation~\eqref{eq:trajcv-rearrangement-appendix} gives the one-step form of the past-score-corrected estimator. Read forward from a decision, a Monte Carlo residual includes the effects of later treatment draws. Read backward from a later draw, its weights from earlier decisions add up to the accumulated past score. Subtracting the past-score control removes those action residuals and leaves the accumulated-score-weighted transition residuals, together with the local contrast terms. For an additive utility with a predictable prefix,
-\[
-\varepsilon_{t,k}^{\mathrm{TD}}
-=c_{t,k}Y_{k+1}+\widetilde V_{t,k+1}^{\mathrm{tail}}-\widetilde Q_{t,k}(H_k,A_k).
-\]
+For an additive utility with a predictable prefix,
+$\varepsilon_{t,k}^{\mathrm{TD}}=c_{t,k}Y_{k+1}+\widetilde V_{t,k+1}^{\mathrm{tail}}-\widetilde Q_{t,k}(H_k,A_k)$.
+Averaging the next action value under its known design law is the Expected Sarsa construction \citep{vanseijen2009expected}; for $k<T$, using the realized next action instead adds $e_{k+1}\widetilde\delta_{t,k+1}$ to the residual. Working TD residuals need not have conditional mean zero, but the complete corrected score remains unbiased under independent training.
 
-\noindent\textit{Relation to expected updates.}
-For $j<T$, using the realized next action value instead gives
-\[
-\widetilde m_{t,j+1}(H_{j+1},A_{j+1})-\widetilde m_{t,j}(H_j,A_j)
-=\varepsilon_{t,j}^{\mathrm{TD}}+e_{j+1}\widetilde\delta_{t,j+1}.
-\]
-The terminal residual is $U_t-\widetilde m_{t,T}(H_T,A_T)$. Averaging the next action value using its known design law removes the last action residual. This is the Expected Sarsa construction applied to the full utility as a terminal reward \citep{vanseijen2009expected}. It removes variation from the next action draw in that one-step response; it does not imply a variance ranking for the complete gradient scores.
-
-\noindent\textit{Why the complete correction remains unbiased.}
-With working regressions, the individual transition residuals need not have conditional mean zero. Equation~\eqref{eq:trajcv-rearrangement-appendix} nevertheless remains an exact augmented score minus a mean-zero treatment control. Under independent training, both complete scores preserve the marginal target; their variance includes the cost of fitting their controls. This argument does not validate arbitrary bootstrapped temporal-difference targets or controls selected using validation outcomes.
-
-\noindent\textit{What remains after past-score correction.}
-At the true continuations, put
-\[
-J_t=\sum_{k=t}^Tg_k\sigma_k^2\delta_{t,k},\qquad
-\mathcal R_t^{\mathrm{TD}}=\sum_{k=t}^TG_{t,k}^g\varepsilon_{t,k}^{\mathrm{TD}}.
-\]
-Then $\phi_t^{C,0}=\mathcal R_t^{\mathrm{TD}}+J_t$ and
-$\phi_t^{C,0}-\theta_t^g=D_t^*+\sum_{k=1}^TF_{t,k}e_k$.
-The past-score control $\mathcal Z_t$ is orthogonal to every summand of $\mathcal R_t^{\mathrm{TD}}$. To see this, consider $C_{t,j}e_j$ and $G_{t,k}^g\varepsilon_{t,k}^{\mathrm{TD}}$. If $j\le k$, the first is $\mathcal H_k^A$-measurable and the second centers given $\mathcal H_k^A$. If $j>k$, the second is already $\mathcal H_j$-measurable and the first centers given $\mathcal H_j$. Thus their product has expectation zero in either case.
-
-For every $k$, $\Delta_kJ_t=F_{t,k}$: the local contrast terms at times $u\le k$ are $H_k$-measurable, and iterated expectation identifies the contrast of the later terms as $F_{t,k}$. Consequently,
+To see what remains, put $J_t=\sum_{k=t}^Tg_k\sigma_k^2\delta_{t,k}$ at the true continuations. Its time-$k$ action contrast is $F_{t,k}$: terms through $k$ are already $H_k$-measurable, and iterated expectation identifies the contrast of the later terms. The control $\mathcal Z_t$ is orthogonal to the TD residual sum by successive conditioning. Hence
 \[
 \Cov(\mathcal Z_t,\phi_t^{C,0})
 =\Cov(\mathcal Z_t,J_t)
-=\sum_{k=1}^T\E(\sigma_k^2C_{t,k}F_{t,k})=\mathcal C_F.
+=\sum_k\E(\sigma_k^2C_{t,k}F_{t,k})=\mathcal C_F.
 \]
-This recovers the population coefficient in \eqref{eq:prefix-calibration-appendix}. It also explains why removing a component of each Monte Carlo residual need not lower the variance of the complete score: the control can cancel variation in the local contrast sum. The argument includes $t>1$; $C$ vanishes before the excursion, whereas $F$ can still reflect those earlier treatments. The orthogonality and covariance conclusions are statements about true full-history continuations, not arbitrary working fits.
+Removing later-treatment noise can therefore disturb cancellation with $J_t$. Learning its remaining $F$ controls requires the additional regressions below.
 
-The remaining treatment-score variation lies in the local contrast sum $J_t$, whose later terms change with earlier treatments. A derivative-continuation recursion is one structured way to learn its $F$ controls; a suitable direct contrast regression is another. The complete derivative construction replaces $J_t$ by an initial derivative value plus derivative one-step residuals, as shown in \eqref{eq:working-derivative-telescoping} below.
-
-\subsection{Relation to policy-gradient estimators}
+\subsection{Learning the future-score correction}
 \label{app:policy-gradient-efficiency-map}
 
-The following correspondence connects the fixed-direction excursion target and its practical estimators to established policy-gradient efficiency and control-variate constructions. The non-Markov model in \citet[Theorem~3 and Section~3.2, Example~1]{kallus2020policygradient} permits full histories. At the trial policy, its likelihood ratios equal one and their derivatives are the accumulated treatment scores.
-
-To make the correspondence explicit, temporarily write
+A second backward pass predicts the derivative of the remaining utility under the tilt. Its treatment contrast supplies $F$. Write
 $Q_k^\varepsilon=\E_{q_\varepsilon^g}(U_t\given H_k,A_k)$ and
-$V_k^\varepsilon=\E_{q_\varepsilon^g}(U_t\given H_k)$, holding the baseline policy functions fixed when varying the environment law. Set $V_{T+1}^\varepsilon=U_t$ and use a dot for differentiation at zero. Then
+$V_k^\varepsilon=\E_{q_\varepsilon^g}(U_t\given H_k)$, with $V_{T+1}^\varepsilon=U_t$.
+The policy functions are held fixed when varying the environment law. A dot denotes differentiation at $\varepsilon=0$, so
 \[
 Q_k^0=m_{t,k}^0,\qquad
 \dot Q_k=\E\!\left(U_t\sum_{u>k}\widetilde g_{t,u}e_u\given H_k,A_k\right),
 \qquad
-\dot Q_k(H_k,1)-\dot Q_k(H_k,0)=F_{t,k}.
+\Delta_k\dot Q_k=F_{t,k},
 \]
-The derivative values admit a second backward pass:
+where $\Delta_k\dot Q_k=\dot Q_k(H_k,1)-\dot Q_k(H_k,0)$.
+Differentiating the continuation recursion gives
 \begin{align}
 \dot V_{T+1}&=0,\nonumber\\
-\dot Q_k(H_k,A_k)
-&=\E\{\dot V_{k+1}(H_{k+1})\given H_k,A_k\},\nonumber\\
-\dot V_k(H_k)
-&=p_k\dot Q_k(H_k,1)+(1-p_k)\dot Q_k(H_k,0)
+\dot Q_k(H_k,A_k)&=\E\{\dot V_{k+1}(H_{k+1})\given H_k,A_k\},\nonumber\\
+\dot V_k(H_k)&=p_k\dot Q_k(H_k,1)+(1-p_k)\dot Q_k(H_k,0)
 +\widetilde g_{t,k}\sigma_k^2\delta_{t,k}.
 \label{eq:derivative-continuation-recursion-appendix}
 \end{align}
-These equations follow by differentiating the continuation recursion, since the environment transitions are fixed by the policy perturbation. They identify the additional nuisance regressions needed to learn $F$. The recursion continues before $t$: its local source term is then zero, but future derivative values can still depend on those earlier treatments and histories.
-The on-policy efficient-gradient expression becomes
+Within each participant training fold, regress the fitted next derivative value on current history and treatment. The action contrast estimates $F$. Average the two action predictions using the design probabilities and add the local source term to form the current derivative value. The contrast targets strictly future contributions, giving $F_{t,T}=0$. Continue the recursion before $t$: the local source term is then zero, but earlier treatments can still change future derivative values.
+
+\noindent\textit{Connection to the efficient policy gradient.}
+The full-history policy-gradient construction of \citet[Theorem~3 and Section~3.2, Example~1]{kallus2020policygradient} applies here. At the trial policy, likelihood ratios equal one and their derivatives are the accumulated treatment scores. Its efficient gradient becomes
 \begin{equation}
 \dot V_1-\theta_t^g
-+\sum_{k=1}^T
-\left[
-G_{t,k}^g\{V_{k+1}^0-Q_k^0\}
-+\dot V_{k+1}-\dot Q_k
-\right],
-\qquad
-G_{t,k}^g=\sum_{u\le k}\widetilde g_{t,u}e_u.
++\sum_{k=1}^T\left[G_{t,k}^g\{V_{k+1}^0-Q_k^0\}+\dot V_{k+1}-\dot Q_k\right].
 \label{eq:policy-gradient-map-appendix}
 \end{equation}
-Indeed,
-$\dot V_k=\widetilde g_{t,k}\sigma_k^2\delta_{t,k}
-+\E(\dot Q_k\given H_k)$ and
-$\dot Q_k-\E(\dot Q_k\given H_k)=F_{t,k}e_k$.
-Telescoping \eqref{eq:policy-gradient-map-appendix}, with
-$Q_k^0-\overline m_{t,k}^0=e_k\delta_{t,k}$ and the binary identity used above, gives
-$R_t-\theta_t^g-\sum_k(a_{t,k}^0+C_{t,k}+F_{t,k})e_k=D_t^*$.
-This also accounts for pre-start times: $G_{t,k}^g=0$ when $k<t$, but the derivative-value terms can remain.
+Using $Q_k^0-\overline m_{t,k}^0=e_k\delta_{t,k}$ and
+$\dot V_k-\dot Q_k=\widetilde g_{t,k}\sigma_k^2\delta_{t,k}-F_{t,k}e_k$,
+telescoping gives $R_t-\theta_t^g-\sum_k(a_{t,k}^0+C_{t,k}+F_{t,k})e_k=D_t^*$.
+Before $t$, $G_{t,k}^g=0$ but the derivative residuals can remain.
 
-The derivative correction has a corresponding working-regression identity. Let $\widetilde{\dot Q}_k$ be arbitrary predictable action-value functions, put $\widetilde F_k=\widetilde{\dot Q}_k(H_k,1)-\widetilde{\dot Q}_k(H_k,0)$, and enforce
+\noindent\textit{Working derivative regressions.}
+Let $\widetilde{\dot Q}_k$ be predictable working action-value functions and set
+$\widetilde F_k=\widetilde{\dot Q}_k(H_k,1)-\widetilde{\dot Q}_k(H_k,0)$.
+Enforce the design-average recursion
 \[
 \widetilde{\dot V}_{T+1}=0,\qquad
 \widetilde{\dot V}_k=\E_p(\widetilde{\dot Q}_k\given H_k)
 +\widetilde g_{t,k}\sigma_k^2\widetilde\delta_{t,k}.
 \]
-Let $\widetilde\phi_t^{C}=\phi_t(\widetilde m)-\sum_kG_{t,k-1}^g\widetilde\delta_{t,k}e_k$ be the past-score-corrected score in \eqref{eq:trajcv-rearrangement-appendix}. Then
+For $\widetilde\phi_t^C=\phi_t(\widetilde m)-\sum_kG_{t,k-1}^g\widetilde\delta_{t,k}e_k$,
 \begin{equation}
-\widetilde\phi_t^{C}-\sum_{k=1}^T\widetilde F_ke_k
+\widetilde\phi_t^C-\sum_{k=1}^T\widetilde F_ke_k
 =\widetilde{\dot V}_1+\sum_{k=1}^T
 \left[G_{t,k}^g\{\widetilde V_{t,k+1}-\widetilde m_{t,k}(H_k,A_k)\}
 +\widetilde{\dot V}_{k+1}-\widetilde{\dot Q}_k(H_k,A_k)\right].
 \label{eq:working-derivative-telescoping}
 \end{equation}
-Indeed, $\widetilde{\dot V}_k-\widetilde{\dot Q}_k(H_k,A_k)=\widetilde g_{t,k}\sigma_k^2\widetilde\delta_{t,k}-\widetilde F_ke_k$; summing and telescoping the derivative values proves the identity. Pre-start residuals remain because $\widetilde F_k$ can be nonzero when $k<t$. The working derivative regressions need not literally be derivatives of the fitted ordinary regressions. Both design-average identities must hold, however; fitting the value functions separately without enforcing them generally breaks the equivalence. With square-integrable controls, independent training preserves the target. Efficiency additionally requires convergence of the complete controls to the efficient ones.
+This follows by summing
+$\widetilde{\dot V}_k-\widetilde{\dot Q}_k(H_k,A_k)
+=\widetilde g_{t,k}\sigma_k^2\widetilde\delta_{t,k}-\widetilde F_ke_k$
+and telescoping. Ordinary and derivative regressions can be fitted separately, but their respective design-average identities must hold. Independent training preserves the target with square-integrable controls. Efficiency also requires the complete controls to converge to the efficient ones.
 
-The past-score correction corresponds to the trajectory-wise control-variate construction of \citet[Eq.~(11)]{cheng2019trajcv}. In the policy-gradient formulation of \citet[Eq.~(11) and Remark~5]{huang2020drpolicygradient}, the continuation and derivative-continuation approximations can be chosen separately; setting the derivative approximation to zero yields the same trajectory control. Their Theorem~6, Eq.~(12), supplies the corresponding conditional action-covariance variance decomposition. Thus \eqref{eq:tail-gap-appendix} and \eqref{eq:prefix-gain-appendix} provide an explicit binary-treatment interpretation of that existing structure. A full efficient correction also involves the derivative-continuation contrast $F$, rather than only the ordinary continuation contrast used by the past-score term.
-
-The unknown-assignment calculation has a separate target-extension issue: the policy family is reanchored as the observed assignment law varies. Natural-policy evaluation likewise studies policies that depend on the behavior law \citep{kallus2020naturalpolicy}. Here the calculation in Section~\ref{app:efficiency-details} directly treats the prescribed history-dependent directions. The fixed-family gradient calculation above and the reanchored comparison should not be conflated.
-
-\subsection{An interpretable persistent-state mechanism}
-\label{app:persistent-prefix-mechanism}
-
-Consider $t=1$, $g_k=1$, constant $p\in(0,1)$, and $T$ randomized practice or treatment opportunities. A continuous state $L_k$ follows
-\begin{equation}
-L_1\sim N(0,1),\qquad
-L_{k+1}=\rho L_k+b(A_k-p)+\eta_k,\qquad
-U=L_{T+1}+\epsilon,
-\label{eq:persistent-mechanism-appendix}
-\end{equation}
-where $0\le\rho\le1$, $A_k$ are independent $\mathrm{Bernoulli}(p)$ variables,
-$\eta_k\sim N(0,\sigma_w^2)$, and $\epsilon\sim N(0,\sigma_m^2)$.
-All exogenous variables are mutually independent. The centering constant $p$ in the transition is fixed under a policy perturbation. Initially suppose each predecision $L_k$ is observed; the final state is observed only through $U$.
-This is an illustrative mechanism with persistent session effects and terminal variation, not an empirical calibration to a particular intervention.
-
-Put $v=p(1-p)$, $d_k=\rho^{T-k}$, and $G_{1,k}^g=\sum_{j\le k}(A_j-p)$.
-Conditional expectation gives
-\[
-Q_k^0=\rho d_kL_k+bd_ke_k,\qquad
-\delta_k=bd_k,\qquad
-\theta=vb\sum_{k=1}^Td_k,\qquad
-C_k=bd_kG_{1,k-1}^g,\qquad F_k=0.
-\]
-The last equality follows because the expected contribution of the future treatment scores is the deterministic quantity $vb\sum_{j>k}d_j$.
-The efficient influence function and the oracle gap are
-\begin{align}
-D^*&=\sum_{k=1}^Td_kG_{1,k}^g\eta_k+G_{1,T}^g\epsilon,\nonumber\\
-\mathcal V_K
-&=v\left\{\sigma_w^2\sum_{k=1}^Tkd_k^2+T\sigma_m^2\right\},\nonumber\\
-\mathcal C_2
-&=v^2b^2\sum_{k=1}^T(k-1)d_k^2,\qquad
-\Var(\phi^0)=\mathcal V_K+\mathcal C_2,\qquad
-\Var(\phi^{C,0})=\mathcal V_K.
-\label{eq:persistent-gap-appendix}
-\end{align}
-For the first line, successive outcome-state residuals are $d_kG_{1,k}^g\eta_k$, with terminal residual $G_{1,T}^g\epsilon$; the baseline term is zero because the conditional expected gradient given $L_1$ equals $\theta$.
-Independence and $\E((G_{1,k}^g)^2)=kv$ prove the variance formula. Orthogonality of $G_{1,k-1}^g e_k$ across $k$ gives the formula for $\mathcal C_2$.
-
-\subsubsection{Implications for mobile-health trials}
-\label{sec:efficiency-mhealth}
-
-This homogeneous mechanism makes explicit when refinements beyond tail augmentation could be useful. For a positive bound, let $r=\mathcal C_2/\mathcal V_K$ be the excess tail variance relative to that bound. The removable fraction of tail variance is $r/(1+r)$, and oracle past-score correction recovers this entire gap because $F=0$. Write $A_T=\sum_kd_k^2$ and $B_T=\sum_kkd_k^2$. If $\sigma_w>0$, then
-\[
-r=\frac{vb^2}{\sigma_w^2}
-\frac{1-A_T/B_T}{1+T\sigma_m^2/(\sigma_w^2B_T)}.
-\]
-Thus $r\approx p(1-p)(b/\sigma_w)^2$ requires both $A_T/B_T$ and $T\sigma_m^2/(\sigma_w^2B_T)$ to be small: the weighted horizon must be long and accumulated state noise must dominate terminal measurement noise. In particular, for fixed $0\le\rho<1$, as $T\to\infty$,
-\[
-r\longrightarrow\frac{vb^2}{\sigma_w^2+(1-\rho^2)\sigma_m^2}.
-\]
-For $\rho=1$, the finite-horizon expression is $r=vb^2(T-1)/\{\sigma_w^2(T+1)+2\sigma_m^2\}$. These formulas distinguish a long horizon from negligible terminal measurement noise.
-
-The gain depends on accumulated treatment effects relative to outcome-state and terminal variation; persistence alone does not ensure a large gain. Future-score correction becomes relevant when treatment also changes the histories that determine later treatment effects, assignment probabilities, or directions. If $\sigma_w=\sigma_m=0$, the oracle corrected contribution equals the constant $\theta$, even though randomization still gives the tail score positive variance when $\mathcal C_2>0$. This is a limit of this homogeneous, fully observed mechanism, not a general claim that deterministic dynamics imply a zero bound. Baseline effect heterogeneity or incomplete state observation can leave variation. Ordinary positive-variance Wald approximations and ratios to a zero efficiency bound do not apply in that limit.
-
-The completed binary benchmarks illustrate a different regime: oracle past-score correction removes about $0.2$--$0.5\%$ of tail variance in those designs, leaving little additional precision beyond continuation regression. This is evidence about the studied mechanisms, not a bound implied by small immediate treatment effects or by binary outcomes. Carryover, effect modification, and history-dependent treatment directions can change the conclusion. More precisely measured, persistent outcomes may offer greater opportunities when each treatment moves the process by a substantial fraction of its innovation noise. Repeated physiological measurements and interventions intended to build a skill or habit are settings in which to examine that mechanism; measurement precision alone does not establish a large gain.
-
-Estimated controls can provide exploratory diagnostics of the remaining gap, but their squared norms also reflect regression error. Products from separate fits do not generally remove regression bias, and ordinary cross-fitting uses overlapping training samples. Such diagnostics require uncertainty assessment and do not guarantee gains from a fitted refinement.
-
-\subsection{Noisy observations and the efficiency bound}
-\label{app:noisy-prefix-mechanism}
-
-Now let the available measurement be $W_k=L_k+\zeta_k$, with independent
-$\zeta_k\sim N(0,\sigma_o^2)$ at every decision, including baseline.
-The observed history contains $W_1,A_1,\ldots,W_k$; no latent states are supplied to an estimator. Define
-$m_k^o=\E(L_k\given H_k^{\mathrm{obs}})$ and
-$P_k=\Var(L_k\given H_k^{\mathrm{obs}})$.
-Gaussian conditioning gives
-\[
-m_1^o=\frac{W_1}{1+\sigma_o^2},\qquad
-P_1=\frac{\sigma_o^2}{1+\sigma_o^2}.
-\]
-For $k<T$, set
-\begin{align*}
-P_{k+1}^-&=\rho^2P_k+\sigma_w^2,&
-K_{k+1}&=\frac{P_{k+1}^-}{P_{k+1}^-+\sigma_o^2},\\
-P_{k+1}&=(1-K_{k+1})P_{k+1}^-.
-\end{align*}
-\[
-m_{k+1}^o
-=\rho m_k^o+be_k
-+K_{k+1}\{W_{k+1}-\rho m_k^o-be_k\}.
-\]
-Exact observations use $K_{k+1}=1$ and $P_{k+1}=0$, including degenerate zero-noise transitions.
-The conditional mean is now
-$Q_k^0=\rho d_km_k^o+bd_ke_k$. Thus $\theta$, $\delta_k$, $C_k$, $F_k=0$, and $\mathcal C_2$ remain unchanged, but the observed-history efficient variance changes.
-
-Let $J_{k+1}=m_{k+1}^o-\rho m_k^o-be_k$ and
-$r_T=U-\rho m_T^o-be_T$. The efficient influence function is
-\[
-D_{\mathrm{obs}}^*
-=\sum_{k<T}d_kG_{1,k}^gJ_{k+1}+G_{1,T}^gr_T.
-\]
-The filter innovations have variance
-$\Var(J_{k+1}\given H_k^{\mathrm{obs}},A_k)=P_{k+1}^--P_{k+1}$;
-the terminal residual has conditional variance
-$\rho^2P_T+\sigma_w^2+\sigma_m^2$.
-These are martingale residuals with deterministic conditional variances and are orthogonal across times. The same conditioning argument therefore proves
-\begin{equation}
-\mathcal V_K^{\mathrm{obs}}
-=v\left\{
-\sum_{k<T}kd_k^2(P_{k+1}^--P_{k+1})
-+T(\rho^2P_T+\sigma_w^2+\sigma_m^2)
-\right\}.
-\label{eq:noisy-observed-bound-appendix}
-\end{equation}
-There is again no baseline term: the expected gradient conditional on $W_1$ is constant. The oracle tail and past-score-corrected variances are respectively
-$\mathcal V_K^{\mathrm{obs}}+\mathcal C_2$ and
-$\mathcal V_K^{\mathrm{obs}}$. In particular, measurement noise does not itself change the oracle optimal past-score coefficient from one.
-
-These are bounds in the unrestricted model for the complete observed history, evaluated at the stated data-generating law. They are not bounds under a parametric restriction that the linear-Gaussian dynamics or measurement parameters are known. Known-parameter filtering is used only to compute oracle diagnostics; the fitted regressions in the benchmark receive observed measurements and prespecified history summaries. With noisy measurements, those summaries generally fail to recover the full-history conditional mean. The resulting estimator can remain valid under known randomization while losing precision through history approximation. Gaussian outcomes satisfy the square-integrability conditions used here; bounded utility is not assumed for this mechanism.
+The past-score correction is the trajectory-wise control variate of \citet[Eq.~(11)]{cheng2019trajcv}. In \citet[Eq.~(11) and Remark~5]{huang2020drpolicygradient}, setting the derivative-continuation approximation to zero gives this same correction; their Theorem~6 gives the corresponding conditional action-covariance decomposition. Equations~\eqref{eq:prefix-gain-appendix} and~\eqref{eq:working-derivative-telescoping} express these connections for binary treatments and show which additional regression supplies $F$.
 
 \input{efficiency_benchmarks}

@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "status": "compiled_and_checked",
-  "completed_at": "2026-10-27T20:21:31.717026-04:00",
-  "scope": "Main paper and supplement rebuilt after preserving newer GitHub manuscript edits and integrating verified simulation rerun results.",
+  "completed_at": "2026-10-27T20:24:09.647646-04:00",
+  "scope": "Main paper and shortened supplement rebuilt after preserving newer GitHub manuscript edits and integrating verified simulation rerun results.",
   "rerun_manifest": "simulation_study/output/refactor_20261027/run_manifest.json",
   "rerun_manifest_sha256": "eb69d0d38ab7bf3a5dcad3ede68b81fea6b440b788d75ec6afe146e5d8078fa9",
   "rerun_artifacts_unchanged": 270,
   "paper_input_mapping": "simulation_study/output/refactor_20261027/paper_inputs.json",
-  "paper_input_mapping_note": "This preserved rerun-time mapping predates the manuscript update; its 15 new_path entries are now consumed by the compiler.",
+  "paper_input_mapping_note": "Preserved rerun-time mapping predates manuscript revisions; all 15 new_path entries are consumed. Five old inline tables were removed by remote159fda9; the three retained tables were rechecked.",
   "engine": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)",
   "latexmk": "Latexmk, John Collins, 11 Dec. 2024. Version 4.86",
   "local_tex_environment": {
@@ -40,8 +40,8 @@
         "main.tex"
       ],
       "exit_code": 0,
-      "started_at": "2026-10-28T00:20:00.496934+00:00",
-      "completed_at": "2026-10-28T00:20:04.455097+00:00"
+      "started_at": "2026-10-28T00:22:55.672445+00:00",
+      "completed_at": "2026-10-28T00:22:57.030994+00:00"
     },
     {
       "command": [
@@ -53,8 +53,8 @@
         "supplement.tex"
       ],
       "exit_code": 0,
-      "started_at": "2026-10-28T00:20:04.455394+00:00",
-      "completed_at": "2026-10-28T00:20:09.234051+00:00"
+      "started_at": "2026-10-28T00:22:57.031285+00:00",
+      "completed_at": "2026-10-28T00:23:01.697502+00:00"
     },
     {
       "command": [
@@ -66,8 +66,8 @@
         "main.tex"
       ],
       "exit_code": 0,
-      "started_at": "2026-10-28T00:20:09.234552+00:00",
-      "completed_at": "2026-10-28T00:20:10.608188+00:00"
+      "started_at": "2026-10-28T00:23:01.698161+00:00",
+      "completed_at": "2026-10-28T00:23:03.560124+00:00"
     },
     {
       "command": [
@@ -79,28 +79,28 @@
         "supplement.tex"
       ],
       "exit_code": 0,
-      "started_at": "2026-10-28T00:20:10.608466+00:00",
-      "completed_at": "2026-10-28T00:20:10.716478+00:00"
+      "started_at": "2026-10-28T00:23:03.561547+00:00",
+      "completed_at": "2026-10-28T00:23:03.687446+00:00"
     }
   ],
   "cross_document_auxiliary_files_stable": true,
   "documents": {
     "main.pdf": {
       "pages": 34,
-      "bytes": 306061,
-      "sha256": "86e9df7fd560e0f9571af10c637f7e86a21bfc5f53430738164c86ed5c443fc4",
+      "bytes": 305742,
+      "sha256": "71fa19e0e6361d540913a5aae27b70ddcf60796ffe989d2fb4b0de8a5ba69eeb",
       "fresh_simulation_inputs_consumed": 8,
       "undefined_references_or_citations": 0,
       "missing_characters": 0,
       "overfull_boxes": 0,
       "warnings": [],
       "aux_sha256": "339cfc6fc5efd4afc0ffff474377fa7b92dddbeecc498289a93d352f8b4104a5",
-      "log_sha256": "96e41852df2987a8e9ef7ca3a2712151aa306cb9cfd0dd5b30b709d255acc565"
+      "log_sha256": "859c40984edecf9db3737d016626f477288b24ceaf3010889191284df0f4471f"
     },
     "supplement.pdf": {
-      "pages": 82,
-      "bytes": 453288,
-      "sha256": "0a882113efcd0fd195064b2dc4ca257e7d55b8b91893fd686702ff6bfe12e80a",
+      "pages": 67,
+      "bytes": 410230,
+      "sha256": "34bc4a007da706a8a2a7ef3d9c8577f0346d18754eca0d1fd93cd9a34b8841b7",
       "fresh_simulation_inputs_consumed": 7,
       "undefined_references_or_citations": 0,
       "missing_characters": 0,
@@ -108,13 +108,13 @@
       "warnings": [
         "LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right."
       ],
-      "aux_sha256": "eade96804167e7b0c8db97e24ab66a2eb97c915dcad8231fc333ae5686bf93de",
-      "log_sha256": "d906e0e88c8a55318c8fa102c2ae45ba7f7c1124e61600eb622e91af0c443574"
+      "aux_sha256": "3a2d4732c8c2591b5ff6e14fe97df45cfc8476bc7f64393c24f71ee296b79c3a",
+      "log_sha256": "330d9fcca5330e7999a20c19fcb2b67c2776e26a099e26137e10b06f9e6d118c"
     }
   },
   "inline_table_validation": {
-    "tables": 8,
-    "numeric_cells": 429,
+    "tables": 3,
+    "numeric_cells": 77,
     "all_match": true,
     "details": [
       {
@@ -132,59 +132,25 @@
         "discrepancies": []
       },
       {
-        "label": "tab:core-efficiency-secondary",
-        "rows": 4,
-        "numeric_cells_checked": 24,
-        "matches": true,
-        "discrepancies": []
-      },
-      {
-        "label": "tab:prefix-small-gap",
-        "rows": 8,
-        "numeric_cells_checked": 52,
-        "matches": true,
-        "discrepancies": []
-      },
-      {
-        "label": "tab:prefix-persistent",
-        "rows": 3,
-        "numeric_cells_checked": 36,
-        "matches": true,
-        "discrepancies": []
-      },
-      {
-        "label": "tab:prefix-noisy",
-        "rows": 12,
-        "numeric_cells_checked": 132,
-        "matches": true,
-        "discrepancies": []
-      },
-      {
-        "label": "tab:prefix-noisy-inference",
-        "rows": 12,
-        "numeric_cells_checked": 108,
-        "matches": true,
-        "discrepancies": []
-      },
-      {
         "label": "tab:finite-tilt-check",
         "rows": 1,
         "numeric_cells_checked": 5,
         "matches": true,
         "discrepancies": []
       }
+    ],
+    "labels_removed_by_github_revision_159fda9": [
+      "tab:core-efficiency-secondary",
+      "tab:prefix-small-gap",
+      "tab:prefix-persistent",
+      "tab:prefix-noisy",
+      "tab:prefix-noisy-inference"
     ]
   },
   "inline_table_source_sha256": {
     "simulation_study/output/refactor_20261027/appendix_utilities_tilts/appendix_direction_summary.csv": "7f4df9d4cc332abf49e46a12abbfed33108f05455b4b4f9ed5c1649341c1751d",
-    "simulation_study/output/refactor_20261027/binary_past_score/paired_comparisons.csv": "290b1c181caa3639c5758a960039a6e3f4aea2447665fe9b39aaaca31f247b90",
-    "simulation_study/output/refactor_20261027/binary_past_score/summary.csv": "68ee80c12c6f3a2efe8317b60e52e2c1201600278f27d7ec68079236419fb43b",
     "simulation_study/output/refactor_20261027/efficiency_ladder/paired_comparisons.csv": "d44971127f96796a9557d6f1faf3e1af74eaaf613f0624e58c948e04f4eab89d",
-    "simulation_study/output/refactor_20261027/efficiency_ladder/summary.csv": "c9216667db487fc8e7fb6a59bbf36de53e79a6d435f3c805dc14b0c6e23d84ea",
-    "simulation_study/output/refactor_20261027/noisy_past_score/paired_comparisons.csv": "b5ed3921a1cc467e8b5a9905095b064168462bd319c9ade656d9bce1846c3d2a",
-    "simulation_study/output/refactor_20261027/noisy_past_score/summary.csv": "2ba1e22422affe465fe653a808188e81229b25f704e09b4e3df189b178404316",
-    "simulation_study/output/refactor_20261027/persistent_past_score/oracle_diagnostics.csv": "6bf7537e43e85f54cf190d67497e86de3e411aec3960dd7d1ff160a33999f37b",
-    "simulation_study/output/refactor_20261027/persistent_past_score/paired_comparisons.csv": "d8e382c381906f3e99449c12e957e4d948940bacb8e8d4f3ac5a5fa0e91440e7"
+    "simulation_study/output/refactor_20261027/efficiency_ladder/summary.csv": "c9216667db487fc8e7fb6a59bbf36de53e79a6d435f3c805dc14b0c6e23d84ea"
   },
   "compiler_inputs_sha256": {
     "application_lowsalt4life/output/activation_policy_20261023/paper_summary/adaptive_plugin_candidates.tex": "d9a49a049f06736824783bddcf5440d97f59f1b52210db74ebc2dd1d5ac77b9c",
@@ -195,10 +161,10 @@
     "application_lowsalt4life/output/pooled_paper_20261023/paper/lowsalt4life_table_augmented_direct.tex": "e36dd0173d7442008242eaf8d85c726ff8b6f2eb2f31cca8260e9345fdd2b63f",
     "application_lowsalt4life/output/pooled_paper_20261023/paper/lowsalt4life_table_efficiency_comparison.tex": "60d8bf0bd4bcbd93e9ed570214c41566deb4ab7032d2bfe7a8537820dd36c85b",
     "application_lowsalt4life/output/pooled_paper_20261023/paper/lowsalt4life_table_signed_directions.tex": "1c7344681cbeca70bd2ee6f652a2d4b6fae56f864e150128e37898c169558294",
-    "efficiency_appendix.tex": "d2bb6b3c53946530d02f2833065829599626dd06dc69134edd71f22e9451c967",
-    "efficiency_benchmarks.tex": "3d23fdcbacd684541f22aaf03bb783d87c7521e1a75589805cab9f94499bcc4a",
+    "efficiency_appendix.tex": "afe11f1110a477e6e9619ebcac242153a2852c7883f5e759930f9337c69b828a",
+    "efficiency_benchmarks.tex": "e6379a0af5d8e7ebcfe57233dc5042bc6660afb23d598fe7cd5cb74699c2826f",
     "main.bib": "4b83e9965d3352eeec0b112491c916e849fe49ad201da01819308436ce2f80bd",
-    "main.tex": "e34eaf2d15a515718e5b462b3be1c3b0cc97e8fb9d66b428f85e9a08aa3b8619",
+    "main.tex": "68a1ee8193705ddfcc7af12a6cf9579a6ff1f033ed9f2d77e9721311c9a85026",
     "simulation_study/output/refactor_20261027/appendix_utilities_tilts/appendix_direction_summary.tex": "82879a02529c5eacda0707d0ba8640f8a87d32c68decd2aefc028eae83e2ffd5",
     "simulation_study/output/refactor_20261027/appendix_utilities_tilts/appendix_horizon_start_summary.tex": "2c5a40d8b645100b35f997f8060a2b10e152c208c0d2e6943da97d107d1a1f4a",
     "simulation_study/output/refactor_20261027/appendix_utilities_tilts/appendix_utility_summary.tex": "435fe9d285e1f9f0a2b02a19261036056fe2487811969d3a55022f1c7831d208",
@@ -224,15 +190,11 @@
       25
     ],
     "supplement.pdf": [
-      20,
-      21,
-      49,
-      54,
-      78,
-      79,
-      80
+      41,
+      42,
+      63
     ],
-    "result": "Merged main simulation pages visually rechecked; supplement display sources unchanged from prior reviewed build."
+    "result": "Retained simulation tables, figure, and provenance paths checked after merging the shortened supplement; no clipping observed."
   },
   "supplement_label_warning": {
     "status": "diagnosed_metadata_only",
@@ -255,11 +217,6 @@
         "only_change": "underscore catcode8 to catcode12 in caption text; label number, page, anchor and characters unchanged"
       },
       {
-        "label": "tab:prefix-noisy",
-        "changed_tokens": 2,
-        "only_change": "underscore catcode8 to catcode12 in caption text; label number, page, anchor and characters unchanged"
-      },
-      {
         "label": "tab:finite-tilt-check",
         "changed_tokens": 4,
         "only_change": "underscore catcode8 to catcode12 in caption text; label number, page, anchor and characters unchanged"
@@ -271,13 +228,13 @@
       }
     ],
     "aux_hashes": {
-      "/workspace/incremental_excursion_effects/supplement.aux": "eade96804167e7b0c8db97e24ab66a2eb97c915dcad8231fc333ae5686bf93de",
-      "/tmp/paper-tex-deps/label-diagnostic/supplement.aux": "eade96804167e7b0c8db97e24ab66a2eb97c915dcad8231fc333ae5686bf93de"
+      "/workspace/incremental_excursion_effects/supplement.aux": "3a2d4732c8c2591b5ff6e14fe97df45cfc8476bc7f64393c24f71ee296b79c3a",
+      "/tmp/paper-tex-deps/label-diagnostic/supplement.aux": "3a2d4732c8c2591b5ff6e14fe97df45cfc8476bc7f64393c24f71ee296b79c3a"
     },
     "aux_files_byte_identical": true,
-    "conclusion": "Persistent warning arises only from differing underscore token category codes when six caption label texts are reread. No label numbers, pages, anchors or characters change; additional unmodified reruns do not resolve this tokenization difference.",
+    "conclusion": "Persistent warning arises only from differing underscore token category codes when 5 caption label texts are reread. No label numbers, pages, anchors or characters change; additional unmodified reruns do not resolve this tokenization difference.",
     "instrumented_source": "/tmp/paper-tex-deps/label-diagnostic/instrumented.tex",
     "instrumented_log": "/tmp/paper-tex-deps/label-diagnostic/supplement.log"
   },
-  "integrated_github_main": "7af9549c8d79fbd7533c25cefbece4a3402a9d7b"
+  "integrated_github_main": "159fda9c65ddc87ef2f972eb7d48bd08b33fe928"
 }

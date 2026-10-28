@@ -1,41 +1,42 @@
 % Numerical sources: saved summary.csv, paired_comparisons.csv, oracle
-% diagnostics and run_manifest.json in the four output directories named below.
-% All table entries were checked against the full refactor_20261027 rerun.
+% diagnostics and run_manifest.json in refactor_20261027/efficiency_ladder.
+% All retained table entries were checked against the full refactor_20261027 rerun.
 \subsection{Efficiency benchmarks}
 \label{app:efficiency-benchmarks}
 
-The main experiment separates three possibilities: little remains after tail augmentation; past-score correction captures the useful gain; or the future-score term adds a further gain. We use the same state model and fitting procedure across these comparisons, then retain the earlier binary, persistent-state, and noisy-measurement experiments as supporting checks. The designs illustrate mechanisms rather than estimate how often each possibility occurs in practice.
+These benchmarks illustrate three possibilities: tail augmentation leaves little room for improvement, past-score correction captures the useful gain, or learning the future-score term adds precision. We vary treatment effects within one continuous-state model while holding the fitting procedure fixed.
 
-\subsubsection{A matched comparison of tail, past-score, and future-score correction}
+\subsubsection{Design and estimators}
 \label{app:core-efficiency-design}
 
-For $T=40$, let $L_1\sim N(0,1)$ and generate independent assignments $A_k\sim\mathrm{Bernoulli}(p)$, with $p=0.8$, according to
+For $T=40$, let $L_1\sim N(0,1)$ and assign $A_k\sim\mathrm{Bernoulli}(p)$ independently, with $p=0.8$. The state and distal utility are
 \begin{equation}
  L_{k+1}=\rho L_k+(b+\kappa L_k)(A_k-p)+\eta_k,
  \qquad U=L_{T+1}+\epsilon,
  \label{eq:core-efficiency-mechanism}
 \end{equation}
-where $\rho=0.98$, $\eta_k\sim N(0,0.1^2)$, and $\epsilon\sim N(0,1)$ are independent of one another, the initial state, and the randomizations. The observed history contains the predecision states $L_1,\ldots,L_k$; the terminal state $L_{T+1}$ is not separately observed alongside $U$. We target the marginal upward log-odds derivative starting at $t=21$, with $g_k=1$ for $k\ge t$. Thus tail and full-utility augmentation coincide for the same continuation fits, and the utility-prefix condition causes no distinction in this experiment.
+where $\rho=0.98$, $\eta_k\sim N(0,0.1^2)$, and $\epsilon\sim N(0,1)$; all exogenous variables are mutually independent. The observed history contains $L_1,\ldots,L_k$, and the terminal state is observed only through $U$. We target the marginal upward log-odds derivative starting at $t=21$, with $g_k=1$ for $k\ge t$. For this distal utility, tail and full-utility augmentation coincide for the same continuation fits.
 
-The three regimes use $(b,\kappa)=(0.10,0)$, $(0.50,0)$, and $(0.50,-0.30)$. The first has a small efficiency gap. In the second, a larger treatment-induced state shift makes past-score correction useful while $F=0$. In the third, treatment changes the state on which later treatment effects depend, giving a nonzero $F$ even before the excursion starts. All regimes include state and outcome noise. This is an exploratory, continuous-outcome model selected using oracle diagnostics and pilot work, not a model calibrated to app engagement. In particular, the Gaussian state allows $b+\kappa L_k$ to change sign; it is not a globally saturating treatment-response model.
+The three regimes use $(b,\kappa)=(0.10,0)$, $(0.50,0)$, and $(0.50,-0.30)$. The first has a small efficiency gap. In the second, a stronger treatment-induced state shift makes $C$ useful while $F=0$. In the third, treatment changes the state on which later treatment effects depend, so $F$ is nonzero, including before $t$. Persistence is the same across regimes: the available gain depends on treatment-induced changes relative to state and outcome noise.
 
-Exact finite-horizon moment recursions give the targets and the known-design bound. The true continuation contrast is $\delta_{t,k}=\rho^{T-k}(b+\kappa L_k)$, and, for $k<T$,
+Exact finite-horizon moment recursions give the targets and known-design bound. The true continuation contrast is $\delta_{t,k}=\rho^{T-k}(b+\kappa L_k)$, and, for $k<T$,
 \[
  F_{t,k}=p(1-p)\kappa\rho^{T-k-1}
- \{T-\max(k,t-1)\}(b+\kappa L_k),\qquad F_{t,T}=0.
+ \{T-\max(k,t-1)\}(b+\kappa L_k),
+ \qquad F_{t,T}=0.
 \]
-The oracle tail variance divided by the bound is $1.011$, $1.280$, and $2.109$ in the three regimes. Unit past-score subtraction reaches the bound in the first two and leaves a ratio of $1.146$ in the third. There, learning $F$ can remove a further $12.8\%$ of the variance remaining after unit past-score subtraction; about $63\%$ of this residual gap comes from decisions before $t$. These are oracle comparisons, not promises for fitted estimators.
+Oracle tail variance divided by the bound is $1.011$, $1.280$, and $2.109$, respectively. Unit past-score correction reaches the bound in the first two regimes and leaves a ratio of $1.146$ in the third. There, removing $F$ can eliminate a further $12.8\%$ of the remaining variance; about $63\%$ of this residual gap comes from decisions before $t$.
 
-Each regime is evaluated at $n=100$ and $n=300$, with $1000$ Monte Carlo replicates per cell. All eight estimators share participants, five outer folds, and final continuation fits. The primary estimators are tail, tail minus the fitted past-score control
+Each regime uses $n=100$ and $300$, with $1000$ Monte Carlo replicates per cell. We compare tail augmentation, tail minus the fitted past-score control
 \[
  \widehat Z_i=\sum_{k=1}^T
  G_{t,k-1,i}^g\widehat\delta_{t,k}(H_{ik})(A_{ik}-p),
 \]
-and that estimator minus $\sum_{k=1}^T\widehat F_{t,k}(H_{ik})(A_{ik}-p)$. Backward ordinary least squares for $Q$ and the separate derivative pass for $F$ use $(1,L_k,A_k,L_kA_k)$ at each decision. The derivative pass continues before $t$. Both bases can represent the true regressions in this model. All fits use only outer-training participants, and controls are evaluated raw on held-out participants.
+and that estimator minus $\sum_{k=1}^T\widehat F_{t,k}(H_{ik})(A_{ik}-p)$. We denote the corrected estimators by $C$ and $C+F$. The estimators share participants, five participant-level outer folds, and final continuation fits. Backward ordinary least squares for $Q$ and the separate derivative pass for $F$ use $(1,L_k,A_k,L_kA_k)$ at each decision, which can represent the true regressions. The derivative pass continues before $t$. Fits use only outer-training participants; controls are evaluated without recentering on held-out participants.
 
-Secondary estimators subtract $F$ only at $k\ge t$, omit $L_kA_k$ only from the $F$ regression, or calibrate the past-score control. The first two keep the final $Q$ fits exactly unchanged. The restricted $F$ fit can learn a nonzero contrast, but cannot let it vary with $L_k$. Calibration uses three inner participant folds, estimates the covariance of the tail pseudo-outcome and its control divided by control variance, and clips the coefficient to $[0,1]$; it then uses the shared final $Q$ fits. Direct-score and value-baseline estimators are retained as references in the saved outputs. The generic ridge comparator from the earlier experiments is not refitted here.
+Standard errors are empirical participant-contribution standard deviations divided by $\sqrt n$, with nominal $95\%$ normal intervals. Bias Monte Carlo standard errors are replicate standard deviations divided by $\sqrt{1000}$. Variance comparisons use approximate pointwise $95\%$ paired log-delta intervals. All $6000$ planned replicate jobs completed, without trimming contributions.
 
-Standard errors are the empirical standard deviations of participant contributions divided by $\sqrt n$, with nominal $95\%$ normal intervals. Bias Monte Carlo standard errors are sampling standard deviations across replicates divided by $\sqrt{1000}$. Comparison intervals in Tables~\ref{tab:core-efficiency-gains} and~\ref{tab:core-efficiency-secondary} are approximate pointwise $95\%$ paired log-delta intervals, using the same replicate identifiers for both methods. They describe Monte Carlo uncertainty and are not simultaneous across comparisons. No estimator failed; all $6000$ planned replicate jobs are included, without trimming large contributions.
+\subsubsection{Precision and inference}
 
 \begin{table}[htbp]
 \centering
@@ -57,7 +58,7 @@ Future-score adds value & 100 & 40.07 (33.64, 45.88) & 8.72 (4.67, 12.60) \\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:core-efficiency-gains} follows the intended three-part story. Tail is sufficient in the small-gap regime, in the sense that neither refinement has a detectable gain. Past-score correction helps when treatment has a stronger persistent effect, with no useful gain from fitting a truly zero $F$. When today's treatment also changes later treatment effects, past-score correction still removes most of the available variation, but the separate future-score fit adds a clear gain. Mean squared error comparisons give the same conclusions; in the last regime, adding $F$ reduces mean squared error by $8.8\%$ and $12.9\%$ relative to unit past-score correction.
+Table~\ref{tab:core-efficiency-gains} shows no detectable improvement in the small-gap regime. With a stronger state-independent effect, $C$ reduces variance by $16$--$18\%$ and fitting $F$ adds essentially nothing. With state-dependent effects, $C$ reduces variance by $40$--$48\%$ and $F$ supplies a further $9$--$13\%$ reduction. Mean squared error gives the same conclusions; the incremental $F$ reductions in the third regime are $8.8\%$ and $12.9\%$.
 
 \begin{table}[htbp]
 \centering
@@ -81,165 +82,10 @@ Future-score adds value & 100 & 92.9 & 93.4 & 93.6 & 1.235 \\
 \end{tabular}
 \end{table}
 
-The efficiency gains do not remove the finite-sample inference caveat (Table~\ref{tab:core-efficiency-coverage}). In the future-score regime, tail coverage is only $92.9\%$ and $92.4\%$, and its mean estimated standard error is $0.924$ and $0.942$ times its Monte Carlo standard deviation. Both corrections improve coverage, but at $n=100$ even the estimator using both has coverage $93.6\%$; coverage Monte Carlo standard errors are about $0.7$--$0.8$ percentage points. Its empirical variance is close to the bound at $n=300$, but is $23.5\%$ above it at $n=100$. Large participant contributions remain possible in this model: the largest $1\%$ account on average for about $30$--$37\%$ of within-replicate tail variation and $19$--$20\%$ after both corrections. No clear bias was detected: across all eight estimators and six cells, estimated biases were below $1.76$ Monte Carlo standard errors in magnitude.
+Precision gains do not ensure nominal coverage (Table~\ref{tab:core-efficiency-coverage}). In the nonzero-$F$ regime, both corrections improve coverage, but $C+F$ still covers only $93.6\%$ at $n=100$ and has variance $23.5\%$ above the bound. At $n=300$, its coverage is $95.3\%$ and its variance is close to the bound. Coverage Monte Carlo standard errors are about $0.7$--$0.8$ percentage points. No clear bias was detected: absolute bias was below $1.76$ Monte Carlo standard errors for every saved estimator and cell.
 
-\begin{table}[htbp]
-\centering
-\small
-\setlength{\tabcolsep}{5pt}
-\caption{Secondary comparisons in the future-score regime. Entries are ratios of sampling variances, with paired Monte Carlo intervals; values below one favor the first estimator. Each comparison keeps the ordinary continuation fits fixed. ``Post-start'' subtracts $F$ only at $k\ge t$; ``all-time'' includes $k<t$.}
-\label{tab:core-efficiency-secondary}
-\begin{tabular}{lll}
-\toprule
-Variance ratio & $n=100$ & $n=300$ \\
-\midrule
-Post-start $F$ / unit $C$ & 0.982 (0.957, 1.008) & 0.947 (0.924, 0.971) \\
-All-time $F$ / post-start $F$ & 0.929 (0.897, 0.962) & 0.918 (0.885, 0.952) \\
-Restricted $F$ / full $F$ & 1.022 (0.996, 1.049) & 1.048 (1.021, 1.075) \\
-Calibrated $C$ / unit $C$ & 1.155 (1.088, 1.226) & 1.070 (1.038, 1.103) \\
-\bottomrule
-\end{tabular}
-\end{table}
+Pre-start decisions contribute to the fitted gain as well. Keeping the same $Q$ fits, subtracting $F$ at all decisions rather than only at $k\ge t$ gives variance ratios $0.929$ ($0.897$, $0.962$) at $n=100$ and $0.918$ ($0.885$, $0.952$) at $n=300$. This comparison concerns the fixed-start marginal derivative; pre-start controls cannot generally be transferred unchanged to a moderator-specific target.
 
-Table~\ref{tab:core-efficiency-secondary} explains where the additional gain comes from. Restricting $F$ subtraction to post-start decisions leaves useful variation behind: including pre-start decisions reduces variance by a further $7.1\%$ and $8.2\%$. Omitting the interaction only from the $F$ fit loses part of the gain, increasing variance by $2.2\%$ and $4.8\%$ relative to the full $F$ basis. Scalar calibration does not substitute for that fit here: its variance exceeds unit past-score subtraction by $15.5\%$ and $7.0\%$. The unrestricted oracle coefficient is $1.073$, outside the fitted comparator's interval, and even that oracle scalar leaves a residual variance ratio of $1.142$ to the bound. These results concern this specified calibration rule and this form of $F$ misspecification; they do not show that $F$ can be estimated reliably under noisy state measurement or arbitrary model error. Pre-start subtraction here targets a fixed-start marginal derivative, not a moderator-specific or random-start application target.
+The complete results are saved under \path{simulation_study/output/refactor_20261027/} in \path{efficiency_ladder/}, with seed $20261021$. Replicate records, summaries, paired comparisons, oracle diagnostics, and source/output manifests retain all eight fitted estimators and all six cells.
 
-\subsubsection{Supporting experiments: estimators and reporting}
-
-The following earlier experiments use $t=1$, $g_k\equiv1$, $n=300$, $1000$ replicates, and five participant-level outer folds, with common data and folds across estimators. The binary mechanisms have small oracle gaps. Their generic refinement targets the remaining treatment-score variation, which is $C+F$ at true continuation means. The continuous persistent-state and noisy-measurement mechanisms have $F=0$, so their robustness checks concern past-score correction rather than the separate future-score fit.
-
-These experiments compare plain tail augmentation, a generic ridge control-variate refinement, unit past-score subtraction, and calibrated past-score subtraction. The three tail-based estimators share the final outer-fold continuation fits, using the same three-inner-fold calibration rule described above. Inner and final fits differ, so inner-sample variance minimization does not guarantee a finite-sample improvement on outer validation data.
-
-Continuation regressions use backward ordinary least squares, separately at each time, with an intercept, the three specified history summaries, treatment, and their treatment interactions. A time column is redundant within each separate regression; least squares handles deficient rank. The generic comparator regresses the training tail pseudo-outcome on these same features at each time, with ridge penalty $25$ and an unpenalized intercept, then subtracts the fitted treatment contrasts multiplied by centered assignments on validation participants. It uses the outer-training pseudo-outcomes rather than the additional inner cross-fitting used for scalar calibration.
-
-Inference uses the same participant standard errors and normal intervals as above. The following historical tables retain their original pointwise $95\%$ percentile intervals from $2000$ paired bootstrap resamples of Monte Carlo replicate identifiers, rather than the log-delta intervals used for the matched experiment. A feasible variance reduction is $100(1-\widehat V_{\rm method}/\widehat V_{\rm tail})$, using the plain-tail sampling variance in the same setting. Oracle reductions instead compare true-nuisance participant variances and have a different denominator.
-
-\subsubsection{Supporting binary benchmarks}
-
-The first experiment uses $T=100$ and the baseline design of Section~\ref{app:sim-estimators}, with utility $T^{-1}\sum_kY_k$. A second design retains its initial distribution and history summaries but strengthens state persistence: for binary current state $S$, lagged outcome $L$, and action $A$,
-\[
- p(H)=0.75+0.10S,\qquad
- \P(Y=1\given H,A)=0.10+0.70S+0.05L+0.02A.
-\]
-The next-state success probability is $0.005+0.03A$ from state zero and $0.985+0.01A$ from state one. Exact finite-state recursions give targets $0.007412$ and $0.043119$. Oracle unit past-score subtraction reduces oracle-tail variance by only $0.239\%$ and $0.503\%$, respectively; persistence alone does not ensure a large gap.
-
-\begin{table}[htbp]
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\caption{Small-gap binary benchmarks. Bias, its Monte Carlo standard error in parentheses, and Monte Carlo standard deviation (SD) are multiplied by $10^3$. Coverage is a percentage. Variance ratios use feasible plain tail within each setting; parentheses give paired Monte Carlo intervals.}
-\label{tab:prefix-small-gap}
-\begin{tabular}{llrrrl}
-\toprule
-Setting & Estimator & Bias (MCSE) & SD & Coverage & Variance ratio \\
-\midrule
-Baseline & Plain tail & $-0.20$ (0.37) & 11.85 & 94.8 & 1.000 \\
- & Ridge CV & $-0.30$ (0.44) & 13.86 & 95.5 & 1.368 (1.276, 1.463) \\
- & \shortstack[l]{Unit\\past-score} & $-0.24$ (0.38) & 11.92 & 94.4 & 1.011 (0.992, 1.030) \\
- & \shortstack[l]{Calibrated\\past-score} & $-0.22$ (0.37) & 11.84 & 94.4 & 0.998 (0.990, 1.005) \\
-\addlinespace
-Persistent binary & Plain tail & 0.81 (0.82) & 25.81 & 94.6 & 1.000 \\
- & Ridge CV & 1.13 (0.94) & 29.83 & 94.9 & 1.336 (1.251, 1.417) \\
- & \shortstack[l]{Unit\\past-score} & 0.80 (0.82) & 26.05 & 95.1 & 1.019 (0.997, 1.040) \\
- & \shortstack[l]{Calibrated\\past-score} & 0.87 (0.82) & 25.84 & 95.1 & 1.002 (0.992, 1.013) \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Table~\ref{tab:prefix-small-gap} shows no detectable improvement over plain tail from either past-score estimator. Scalar calibration avoids most of the additional variation incurred by the ridge comparator, whose sampling variance is $34$--$37\%$ higher than plain tail. Mean calibration coefficients are $0.247$ and $0.256$, with zero selected in $42.5\%$ and $45.2\%$ of outer folds. Across all six estimators, absolute bias is at most $1.20$ Monte Carlo standard errors.
-
-\subsubsection{Supporting persistent-state benchmarks with \texorpdfstring{$F=0$}{F=0}}
-
-To exhibit a larger gap, we simulate the persistent-response mechanism in \eqref{eq:persistent-mechanism-appendix}, using the exact oracle variances in \eqref{eq:persistent-gap-appendix}. All feasible methods use current $L_k$, the accumulated predecision score $G_{1,k-1}^g$, and baseline $L_1$, with the treatment interactions described above. Thus the generic ridge comparator also has features that can represent the past-score control.
-
-The mechanism was selected after the small-gap experiment using analytic population diagnostics. A complete $36$-setting grid varies $b\in\{0.10,0.25,0.50\}$, $\rho\in\{0.80,0.95,0.99\}$, $\sigma_w\in\{0.10,0.25\}$, and $\sigma_m\in\{0.50,1.00\}$ at $T=40$, $p=0.5$. Its oracle reductions range from $0.55\%$ to $70.06\%$. Before fitting estimators, we selected all three strengths at $\rho=0.95$, $\sigma_w=0.10$, $\sigma_m=0.50$. The selection is exploratory rather than empirically calibrated.
-
-\begin{table}[htbp]
-\centering
-\small
-\setlength{\tabcolsep}{3pt}
-\caption{Persistent distal-outcome benchmarks. Oracle reductions compare the oracle past-score-corrected estimator with oracle tail. The three feasible columns report percentage variance reductions relative to feasible plain tail, with paired Monte Carlo intervals. Negative reductions indicate increased variance.}
-\label{tab:prefix-persistent}
-\begin{tabular}{rrrlll}
-\toprule
-$b$ & $\theta_1$ & \shortstack{Oracle\\reduction} & Ridge CV & \shortstack[l]{Unit\\past-score} & \shortstack{Calibrated\\past-score} \\
-\midrule
-0.10 & 0.4357 & 5.50 & $-35.89$ ($-46.51$, $-26.26$) & 0.31 ($-3.21$, 3.94) & 1.34 ($-0.88$, 3.62) \\
-0.25 & 1.0894 & 26.69 & $-14.81$ ($-25.34$, $-5.22$) & 24.90 (19.96, 29.72) & 24.00 (19.81, 28.27) \\
-0.50 & 2.1787 & 59.28 & 19.72 (9.90, 27.94) & 58.67 (54.34, 62.53) & 57.98 (53.74, 61.60) \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The unit and calibrated corrections recover substantial feasible gains in the moderate and strong settings (Table~\ref{tab:prefix-persistent}). Unit subtraction has slightly lower sampling variance in both; the oracle-optimal coefficient is one. Mean fitted coefficients are $0.529$, $0.860$, and $0.947$. Unit past-score coverage is $94.5\%$, $93.9\%$, and $94.5\%$, and calibrated past-score coverage is $95.0\%$, $94.0\%$, and $93.8\%$, compared with $95.0\%$, $94.0\%$, and $94.5\%$ for plain tail. Across all six estimators, absolute bias is below $1.50$ Monte Carlo standard errors. Coverage Monte Carlo standard errors are about $0.7$--$0.8$ percentage points.
-
-\subsubsection{Noisy measurements and restricted continuation models}
-
-The final experiment uses the noisy observations of Section~\ref{app:noisy-prefix-mechanism} at $b\in\{0.25,0.50\}$, retaining the other Monte Carlo parameters above. Writing $\tau=\sigma_o$ for the measurement-noise standard deviation, we cross $\tau\in\{0,0.30,0.60\}$ with two working feature sets: $(W_k,G_{1,k-1}^g,W_1)$, termed the current-proxy model, and $(G_{1,k-1}^g,W_1)$ with current $W_k$ omitted. Treatment interactions remain available. When $\tau>0$, even the current-proxy model generally omits predictive information from the full observed history. No feasible estimator receives latent states or filtered beliefs. This experiment addresses independent measurement error and history compression rather than arbitrary nonlinear misspecification.
-
-All $12$ cells were fixed before this experiment's fitted results were examined. Within each treatment strength and replicate, noise variants share latent trajectories and standardized measurement errors; methods and working models share data and folds. The target is unchanged. Oracle continuation means use known-parameter filtering of the complete observed history, and comparisons use the observed-history bound in \eqref{eq:noisy-observed-bound-appendix}. As established there, the oracle-optimal past-score coefficient remains one despite the measurement noise.
-
-\begin{table}[htbp]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\caption{Complete noisy-measurement factorial. Unit and calibrated columns give percentage variance reductions relative to feasible plain tail within the cell. The last column directly compares calibrated with unit past-score variance; values above one favor unit subtraction. Every parenthesized interval is a pointwise paired Monte Carlo interval. ``Omitted'' retains baseline $W_1$ and the predecision score but omits current $W_k$.}
-\label{tab:prefix-noisy}
-\begin{tabular}{rrllll}
-\toprule
-$b$ & $\tau$ & Working model & Unit reduction & Calibrated reduction & Calibrated/unit ratio \\
-\midrule
-0.25 & 0.0 & Proxy & 24.63 (19.62, 29.39) & 22.77 (18.52, 26.95) & 1.025 (1.008, 1.041) \\
-0.25 & 0.3 & Proxy & 14.56 (9.94, 18.92) & 12.73 (9.13, 16.30) & 1.021 (1.004, 1.039) \\
-0.25 & 0.6 & Proxy & 12.35 (8.06, 16.64) & 10.54 (7.16, 13.95) & 1.021 (1.003, 1.041) \\
-0.25 & 0.0 & Omitted & 11.54 (6.90, 16.11) & 9.83 (6.17, 13.65) & 1.019 (1.002, 1.039) \\
-0.25 & 0.3 & Omitted & 11.54 (7.18, 15.72) & 9.97 (6.38, 13.31) & 1.018 (1.001, 1.036) \\
-0.25 & 0.6 & Omitted & 11.37 (7.01, 15.43) & 9.90 (6.28, 13.35) & 1.016 (0.999, 1.034) \\
-\addlinespace
-0.50 & 0.0 & Proxy & 54.92 (50.35, 59.06) & 54.87 (50.46, 58.94) & 1.001 (0.988, 1.015) \\
-0.50 & 0.3 & Proxy & 40.04 (34.71, 44.84) & 39.68 (34.76, 44.21) & 1.006 (0.994, 1.018) \\
-0.50 & 0.6 & Proxy & 33.88 (28.43, 39.09) & 33.51 (28.59, 38.22) & 1.006 (0.992, 1.021) \\
-0.50 & 0.0 & Omitted & 30.54 (25.12, 35.99) & 30.44 (25.65, 35.25) & 1.001 (0.987, 1.016) \\
-0.50 & 0.3 & Omitted & 30.57 (24.77, 35.49) & 30.46 (25.29, 34.84) & 1.001 (0.987, 1.017) \\
-0.50 & 0.6 & Omitted & 30.49 (25.04, 35.63) & 30.39 (25.55, 35.01) & 1.001 (0.988, 1.016) \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Both past-score corrections retain gains over plain tail in every cell (Table~\ref{tab:prefix-noisy}). Calibration does not improve on unit subtraction: all $12$ variance and mean squared error point estimates favor unit subtraction. For $b=0.25$, calibration adds $1.65$--$2.47\%$ variance, with five of six pointwise intervals excluding equality. For $b=0.50$, the costs are $0.12$--$0.60\%$ and are not distinguishable from Monte Carlo uncertainty. These comparisons support the unit correction in this mechanism, rather than a universal ordering of the two methods. Inner-fold and final fitted controls differ, and a coefficient constrained to $[0,1]$ cannot enlarge an attenuated treatment contrast.
-
-\begin{table}[htbp]
-\centering
-\small
-\setlength{\tabcolsep}{3pt}
-\caption{Bias and coverage for all noisy-measurement settings. Bias and its Monte Carlo standard error are multiplied by $10^3$. Coverage columns are percentages for nominal $95\%$ intervals. Working features and settings match Table~\ref{tab:prefix-noisy}.}
-\label{tab:prefix-noisy-inference}
-\begin{tabular}{rrlrrrrr}
-\toprule
- & & & \multicolumn{2}{c}{Bias (MCSE)} & \multicolumn{3}{c}{Coverage} \\
-\cmidrule(lr){4-5}\cmidrule(lr){6-8}
-$b$ & $\tau$ & Working model & Unit & Calibrated & Tail & Unit & Calibrated \\
-\midrule
-0.25 & 0.0 & Proxy & 3.21 (3.24) & 3.23 (3.28) & 94.7 & 95.5 & 94.9 \\
-0.25 & 0.3 & Proxy & 2.95 (3.51) & 3.08 (3.55) & 95.6 & 94.4 & 94.5 \\
-0.25 & 0.6 & Proxy & 3.18 (3.59) & 3.37 (3.62) & 95.3 & 94.1 & 94.8 \\
-0.25 & 0.0 & Omitted & 3.37 (3.56) & 3.49 (3.60) & 95.7 & 94.4 & 94.3 \\
-0.25 & 0.3 & Omitted & 3.36 (3.58) & 3.53 (3.61) & 95.6 & 94.5 & 94.2 \\
-0.25 & 0.6 & Omitted & 3.53 (3.61) & 3.72 (3.64) & 95.7 & 94.1 & 94.0 \\
-\addlinespace
-0.50 & 0.0 & Proxy & $-0.58$ (3.50) & $-0.18$ (3.50) & 94.8 & 94.3 & 94.3 \\
-0.50 & 0.3 & Proxy & 1.36 (3.92) & 1.65 (3.93) & 94.3 & 94.8 & 95.1 \\
-0.50 & 0.6 & Proxy & 1.75 (4.10) & 2.19 (4.11) & 94.6 & 95.0 & 95.1 \\
-0.50 & 0.0 & Omitted & 0.87 (4.18) & 1.36 (4.18) & 94.7 & 94.7 & 94.8 \\
-0.50 & 0.3 & Omitted & 1.20 (4.18) & 1.67 (4.18) & 94.6 & 94.3 & 94.6 \\
-0.50 & 0.6 & Omitted & 1.61 (4.19) & 2.07 (4.20) & 94.6 & 94.5 & 95.0 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Table~\ref{tab:prefix-noisy-inference} reports the accompanying inference results. Across all six methods and all cells, absolute bias is below $1.86$ Monte Carlo standard errors. Direct mean squared error comparisons give the same conclusions as the variance comparisons. Nevertheless, measurement noise matters: increasing $\tau$ from zero to $0.6$ raises calibrated sampling variance under the current-proxy model by $22.1\%$ and $37.9\%$ for moderate and strong effects, while $\mathcal V_K^{\rm obs}$ increases by only $3.04\%$. At $\tau=0.6$, calibrated variance is approximately $1.16$ and $1.49$ times $\mathcal V_K^{\rm obs}/n$ with current proxies and $1.17$ and $1.56$ times that bound when current measurements are omitted. Most of the additional variance therefore exceeds the increase in the observed-history bound. The comparison points to costs of learning the continuation models and using compressed histories, but does not separate approximation error, fitting variability, and calibration cost. Scalar calibration alone cannot recover predictive information omitted from the continuation model.
-
-\subsubsection{Saved results and scope}
-
-The tables report the principal comparisons; the reproducibility files retain every method and setting, with bias, Monte Carlo standard deviation, mean squared error, mean estimated standard error, coverage, and comparison uncertainty. Under \path{simulation_study/output/refactor_20261027/}, the matched experiment is saved in \path{efficiency_ladder/}, with seed $20261021$, all eight fitted estimators, and exact oracle diagnostics. Its completed manifest covers all $6000$ replicate jobs. The supporting experiments are saved in \path{binary_past_score/}, \path{persistent_past_score/}, and \path{noisy_past_score/}, using seeds $20261020$, $20261021$, and $20261022$; each retains six estimators, including oracle tail and oracle unit past-score diagnostics. The directories contain \path{replicates.csv}, \path{summary.csv}, \path{paired_comparisons.csv}, calibration diagnostics, exact oracle quantities, and source/output hash manifests. The persistent-response directory additionally contains the full \path{complete_oracle_grid.csv}.
-
-The earlier additive continuous-state examples isolate constant treatment contrasts; the matched experiment adds state-dependent effects to expose the role of $F$. Neither establishes that large gains are typical of app notifications or that a refinement improves precision under general misspecification. Exact moment checks, observed-history filtering checks for the earlier noisy model, and independent aggregation of saved replicate records support the reported calculations; they do not turn finite Monte Carlo coverage into an exact inference guarantee. The LowSalt4Life application uses full-utility augmentation without removing a utility prefix; these benchmarks do not establish its observation-process assumptions or efficiency for the phase-pooled ratio target.
+These regimes were selected using oracle diagnostics and pilot work to illustrate potential gains. They are not calibrated to app engagement: the Gaussian state permits $b+\kappa L_k$ to change sign. The comparisons complement the MRT simulation and case study, without establishing how common these gains are or their size for the application's phase-pooled target.

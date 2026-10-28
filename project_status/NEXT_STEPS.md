@@ -1,5 +1,16 @@
 # Next Steps
 
+## Latest GitHub manuscript retained: 2026-10-27
+
+Integrated the concurrent `159fda9` supplement-shortening revision before
+publishing the simulation work. Current PDFs are 34 pages (main) and 67 pages
+(supplement), both rebuilt from merged sources. All 15 generated inputs use
+the verified rerun; the 3 retained inline tables contain 77 checked numerical
+cells. The five tables removed by the manuscript revision stay removed; their
+underlying simulation results remain available in the frozen full rerun bundle.
+No references or citations are unresolved. The build record reflects this
+latest source, superseding earlier 39/82-page and 429-current-cell notes.
+
 ## GitHub integration and paper rebuild: 2026-10-27
 
 The simulation refactor, all 13 rerun families, and updated paper inputs are
