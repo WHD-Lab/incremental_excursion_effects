@@ -1,5 +1,29 @@
 # Handoff
 
+## Section 13 shortened for author review: 2026-10-27
+
+The supplement now keeps the efficiency decomposition, concise working-fit
+discussion, C/F implementation, and the matched three-regime benchmarks.
+S13.1 is unchanged. The cancellation example follows implementation; the
+standalone persistent-state and noisy-observation developments and historical
+benchmark tables were removed. The current continuous-state benchmarks still
+illustrate potential gains; the MRT case study remains the application check.
+Both primary benchmark tables and all their numerical results are unchanged.
+Main-text references and discussion were aligned with the revised supplement,
+preserving the newer author revisions from GitHub.
+
+Both PDFs were rebuilt and the changed pages visually checked. The supplement
+is 67 pages (previously 82); S13 starts on page 29, the retained benchmarks are
+S13.6 on page 39, and S14 starts on page 42. There are no undefined references,
+citations, or overfull boxes. The supplement's existing rerun-label warning
+persists with stable auxiliary files. No simulations or analysis code changed.
+The revision is ready for the author's next pass.
+
+The GitHub integration preserves all nine incoming commits, including the
+author's shorter main-paper text, bibliography and authorship updates, and
+talk revisions. Both PDFs were regenerated from the resolved sources; the
+main paper is 34 pages and the supplement remains 67 pages.
+
 ## Downstream motivation and results streamlined: 2026-10-27
 
 The opening now explicitly evaluates both engagement and downstream health.

@@ -1,5 +1,27 @@
 # Current Status
 
+## Section 13 ready for author review: 2026-10-27
+
+Section 13 has been shortened around the efficiency gap, C/F implementation,
+and the existing matched continuous-state benchmarks. S13.1 and both primary
+benchmark tables are unchanged. The cancellation example now follows the
+implementation discussion. The separate persistent-state/noisy-observation
+developments and older benchmark families have been removed; main-text
+references and discussion were updated accordingly.
+
+The rebuilt supplement is 67 pages, down from 82. S13 begins on page 29,
+benchmarks are now S13.6 on page 39, and S14 begins on page 42. Both documents
+compile without undefined references, citations, or overfull boxes; the
+supplement retains its pre-existing rerun-label warning with stable auxiliary
+files. Numerical tables were checked against the original, and revised PDF
+pages were inspected. No simulations or analysis code changed. The revision is ready
+for the author's review.
+
+The GitHub integration preserves all nine incoming commits, including the
+author's shorter main-paper text, bibliography and authorship updates, and
+talk revisions. Both PDFs were regenerated from the resolved sources; the
+main paper is 34 pages and the supplement remains 67 pages.
+
 ## Downstream motivation and results streamlined: 2026-10-27
 
 The opening now explicitly evaluates both engagement and downstream health.
