@@ -1,0 +1,186 @@
+{
+  "family": "efficiency_ladder_exact",
+  "validated_at": "2026-10-27T20:24:31.149855+00:00",
+  "status": "validated",
+  "receipt_status": "completed",
+  "new_directory": "simulation_study/output/refactor_20261027/efficiency_ladder_exact",
+  "historical_directory": "simulation_study/output/efficiency_ladder_design_20261020",
+  "comparison_tolerance": {
+    "absolute": 1e-10,
+    "relative": 1e-09,
+    "finite_difference_absolute": 5e-09
+  },
+  "completeness_checks": {
+    "recorded_main_configs_match": true,
+    "eighteen_unique_exact_configs": true
+  },
+  "settings": {
+    "main_configs": {
+      "small_gap": {
+        "horizon": 40,
+        "start": 21,
+        "p": 0.8,
+        "b": 0.1,
+        "kappa": 0.0,
+        "rho": 0.98,
+        "state_noise_sd": 0.1,
+        "measurement_noise_sd": 1.0,
+        "initial_state_sd": 1.0
+      },
+      "prefix_sufficient": {
+        "horizon": 40,
+        "start": 21,
+        "p": 0.8,
+        "b": 0.5,
+        "kappa": 0.0,
+        "rho": 0.98,
+        "state_noise_sd": 0.1,
+        "measurement_noise_sd": 1.0,
+        "initial_state_sd": 1.0
+      },
+      "future_correction": {
+        "horizon": 40,
+        "start": 21,
+        "p": 0.8,
+        "b": 0.5,
+        "kappa": -0.3,
+        "rho": 0.98,
+        "state_noise_sd": 0.1,
+        "measurement_noise_sd": 1.0,
+        "initial_state_sd": 1.0
+      },
+      "balanced": {
+        "horizon": 40,
+        "start": 21,
+        "p": 0.5,
+        "b": 0.5,
+        "kappa": -0.3,
+        "rho": 0.98,
+        "state_noise_sd": 0.1,
+        "measurement_noise_sd": 1.0,
+        "initial_state_sd": 1.0
+      },
+      "cancellation": {
+        "horizon": 40,
+        "start": 21,
+        "p": 0.8,
+        "b": 0.5,
+        "kappa": 0.3,
+        "rho": 0.98,
+        "state_noise_sd": 0.1,
+        "measurement_noise_sd": 1.0,
+        "initial_state_sd": 1.0
+      },
+      "start_at_one": {
+        "horizon": 40,
+        "start": 1,
+        "p": 0.8,
+        "b": 0.5,
+        "kappa": -0.3,
+        "rho": 0.98,
+        "state_noise_sd": 0.1,
+        "measurement_noise_sd": 1.0,
+        "initial_state_sd": 1.0
+      }
+    },
+    "exact_configurations_computed": 18
+  },
+  "run_manifest_outputs_match": {
+    "oracle_design.csv": true,
+    "rho_design_comparison.csv": true
+  },
+  "receipt_outputs_match": {
+    "design_record.json": true,
+    "oracle_design.csv": true,
+    "rho_design_comparison.csv": true
+  },
+  "tables": [
+    {
+      "file": "oracle_design.csv",
+      "keys": [
+        "scenario"
+      ],
+      "old_rows": 6,
+      "new_rows": 6,
+      "expected_rows": 6,
+      "row_count_ok": true,
+      "columns_equal": true,
+      "duplicate_keys": 0,
+      "file_bytes_equal": false,
+      "identity_set_equal": true,
+      "column_differences": {
+        "pre_start_future_fraction": {
+          "max_abs_difference": 2.220446049250313e-16,
+          "different_at_tolerance": 0,
+          "absolute_tolerance": 1e-10,
+          "rounded_4_decimal_changes": 0,
+          "examples": []
+        },
+        "oracle_calibrated_unconstrained_ratio": {
+          "max_abs_difference": 2.220446049250313e-16,
+          "different_at_tolerance": 0,
+          "absolute_tolerance": 1e-10,
+          "rounded_4_decimal_changes": 0,
+          "examples": []
+        },
+        "oracle_calibrated_clipped_ratio": {
+          "max_abs_difference": 2.220446049250313e-16,
+          "different_at_tolerance": 0,
+          "absolute_tolerance": 1e-10,
+          "rounded_4_decimal_changes": 0,
+          "examples": []
+        }
+      },
+      "maximum_absolute_numeric_difference": 2.220446049250313e-16,
+      "cells_different_at_tolerance": 0
+    },
+    {
+      "file": "rho_design_comparison.csv",
+      "keys": [
+        "scenario",
+        "rho"
+      ],
+      "old_rows": 18,
+      "new_rows": 18,
+      "expected_rows": 18,
+      "row_count_ok": true,
+      "columns_equal": true,
+      "duplicate_keys": 0,
+      "file_bytes_equal": false,
+      "identity_set_equal": true,
+      "column_differences": {
+        "pre_start_future_fraction": {
+          "max_abs_difference": 2.220446049250313e-16,
+          "different_at_tolerance": 0,
+          "absolute_tolerance": 1e-10,
+          "rounded_4_decimal_changes": 0,
+          "examples": []
+        },
+        "oracle_calibrated_unconstrained_ratio": {
+          "max_abs_difference": 2.220446049250313e-16,
+          "different_at_tolerance": 0,
+          "absolute_tolerance": 1e-10,
+          "rounded_4_decimal_changes": 0,
+          "examples": []
+        },
+        "oracle_calibrated_clipped_ratio": {
+          "max_abs_difference": 2.220446049250313e-16,
+          "different_at_tolerance": 0,
+          "absolute_tolerance": 1e-10,
+          "rounded_4_decimal_changes": 0,
+          "examples": []
+        }
+      },
+      "maximum_absolute_numeric_difference": 2.220446049250313e-16,
+      "cells_different_at_tolerance": 0
+    }
+  ],
+  "paper_outputs": [],
+  "paper_pdf_hashes_equal": {},
+  "cells_different_at_tolerance": 0,
+  "all_paper_tex_unchanged": null,
+  "all_paper_table_numbers_unchanged": null,
+  "notes": [
+    "No simulation was executed by this comparison helper; historical artifacts and frozen source were not modified."
+  ]
+}

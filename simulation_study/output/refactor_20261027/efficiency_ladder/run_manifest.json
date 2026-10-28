@@ -1,0 +1,312 @@
+{
+  "status": "complete",
+  "cells": [
+    {
+      "scenario": "small_gap",
+      "n": 100,
+      "config": {
+        "horizon": 40,
+        "start": 21,
+        "p": 0.8,
+        "b": 0.1,
+        "kappa": 0.0,
+        "rho": 0.98,
+        "state_noise_sd": 0.1,
+        "measurement_noise_sd": 1.0,
+        "initial_state_sd": 1.0
+      }
+    },
+    {
+      "scenario": "small_gap",
+      "n": 300,
+      "config": {
+        "horizon": 40,
+        "start": 21,
+        "p": 0.8,
+        "b": 0.1,
+        "kappa": 0.0,
+        "rho": 0.98,
+        "state_noise_sd": 0.1,
+        "measurement_noise_sd": 1.0,
+        "initial_state_sd": 1.0
+      }
+    },
+    {
+      "scenario": "prefix_sufficient",
+      "n": 100,
+      "config": {
+        "horizon": 40,
+        "start": 21,
+        "p": 0.8,
+        "b": 0.5,
+        "kappa": 0.0,
+        "rho": 0.98,
+        "state_noise_sd": 0.1,
+        "measurement_noise_sd": 1.0,
+        "initial_state_sd": 1.0
+      }
+    },
+    {
+      "scenario": "prefix_sufficient",
+      "n": 300,
+      "config": {
+        "horizon": 40,
+        "start": 21,
+        "p": 0.8,
+        "b": 0.5,
+        "kappa": 0.0,
+        "rho": 0.98,
+        "state_noise_sd": 0.1,
+        "measurement_noise_sd": 1.0,
+        "initial_state_sd": 1.0
+      }
+    },
+    {
+      "scenario": "future_correction",
+      "n": 100,
+      "config": {
+        "horizon": 40,
+        "start": 21,
+        "p": 0.8,
+        "b": 0.5,
+        "kappa": -0.3,
+        "rho": 0.98,
+        "state_noise_sd": 0.1,
+        "measurement_noise_sd": 1.0,
+        "initial_state_sd": 1.0
+      }
+    },
+    {
+      "scenario": "future_correction",
+      "n": 300,
+      "config": {
+        "horizon": 40,
+        "start": 21,
+        "p": 0.8,
+        "b": 0.5,
+        "kappa": -0.3,
+        "rho": 0.98,
+        "state_noise_sd": 0.1,
+        "measurement_noise_sd": 1.0,
+        "initial_state_sd": 1.0
+      }
+    }
+  ],
+  "replicates_per_cell": 1000,
+  "planned_replicate_jobs": 6000,
+  "seed": 20261021,
+  "outer_folds": 5,
+  "inner_folds": 3,
+  "primary_methods": [
+    "tail",
+    "prefix",
+    "full"
+  ],
+  "reference_methods": [
+    "direct",
+    "value_baseline"
+  ],
+  "secondary_methods": [
+    "full_post",
+    "full_restricted_f",
+    "prefix_calibrated"
+  ],
+  "output_directory_if_executed": "simulation_study/output/refactor_20261027/efficiency_ladder",
+  "execution": "Explicit --run and --out NEW_OR_EMPTY_DIRECTORY required; sequential, fail fast with failure rows retained.",
+  "shared_fit": "One set of ordinary Q fits per outer split; all primary and secondary validation scores use those fits. F-only restriction refits only the derivative recursion.",
+  "calibration": "Each outer training set uses independent 3-fold inner cross-fitting; Cov(tail,prefix_control)/Var(prefix_control), clipped to [0,1]. Outer validation scores and controls never select the coefficient.",
+  "inference": "Participant empirical-score standard errors, normal 95% intervals; empirical coverage and paired pointwise log-delta Monte Carlo intervals will assess behavior, not guarantee it.",
+  "timing": "Q fit, F fit, prefix evaluation, restricted F, and nested calibration recorded separately. Calibration currently computes complete inner two-pass fits, so its measured cost includes their unused derivative scores.",
+  "deferred": [
+    "generic ridge control-variate benchmark",
+    "additional parameter or noisy-state cells",
+    "parallel production execution"
+  ],
+  "existing_evidence": {
+    "manifests": [
+      "simulation_study/output/prefix_benchmark_20261020/run_manifest.json",
+      "simulation_study/output/persistent_prefix_20261020/run_manifest.json",
+      "simulation_study/output/noisy_prefix_20261020/run_manifest.json"
+    ],
+    "exact_design_record": "simulation_study/output/efficiency_ladder_design_20261020/design_record.json",
+    "reuse": "References only; these studies will not be rerun or pooled with new cells."
+  },
+  "provenance": "Exploratory design selected after earlier pilots and exact-moment comparisons; this preparation is not a completed experiment or retrospective prespecification.",
+  "scope": "Stylized continuous-state, fixed-horizon distal outcome with known constant p and g=1 from t onward. No calibrated engagement mechanism, no proxy-state efficiency claim, no private data.",
+  "created_utc": "2026-10-27T20:18:38.191724+00:00",
+  "sources": [
+    {
+      "path": "simulation_study/benchmark_efficiency_ladder.py",
+      "sha256": "a15e7dc81d0a6237f088f501ee4ec471011c2c504983378c8fd2a5ba6d0c7b57"
+    },
+    {
+      "path": "simulation_study/efficiency_ladder_reporting.py",
+      "sha256": "5059397f4cf6d1ccecf7b78a4a37aec9b0825aea6c36486b4422b69d4747c159"
+    },
+    {
+      "path": "simulation_study/efficiency_ladder_design.py",
+      "sha256": "e6bfaae593f24ee57086febee368df7636af6a27d52c7471b64c27944d11eab3"
+    },
+    {
+      "path": "simulation_study/efficiency_ladder_estimation.py",
+      "sha256": "5229286ca439f7098c45dad50ff06a77249d3a86dd697efcd308775ae04cbd76"
+    },
+    {
+      "path": "simulation_study/prefix_control.py",
+      "sha256": "0bfa2dfdc5ad01a65878d4b2348d4db68d904f2733b912e7641e045794e15eef"
+    },
+    {
+      "path": "simulation_study/section72_73_common.py",
+      "sha256": "30610ee9754fad7490e8205e485d8a35756321c276f36332006e3769256a65f5"
+    },
+    {
+      "path": "tests/test_efficiency_ladder_benchmark.py",
+      "sha256": "ec1838bd785f7dac781f10020f7afa15492153803e86e08d1454cc62a5ae8686"
+    },
+    {
+      "path": "tests/test_efficiency_ladder_design.py",
+      "sha256": "a1e135095d77c84a280d607f4676833bf3042498fa63c2accf56a1068ac6fc57"
+    },
+    {
+      "path": "tests/test_efficiency_ladder_estimation.py",
+      "sha256": "26416172b258b75148b1b3a06a5851d31d3b161c2f0b2e70a1dbe080a56819c0"
+    },
+    {
+      "path": "incremental_effects/__init__.py",
+      "sha256": "b853adc0cede7f7a6d081a63991f16bb2b061f6154e30c1762ede12fd45bc745"
+    },
+    {
+      "path": "incremental_effects/continuation.py",
+      "sha256": "7da2dadfed5540e7e99582e737797117f8a9caa6a5dd3013fe6fc96690e2681d"
+    },
+    {
+      "path": "incremental_effects/inference.py",
+      "sha256": "7492181ff6fb39ca744542d66274afbfa401d5edab49d44aa4ec1f66d6f0ef5a"
+    },
+    {
+      "path": "incremental_effects/scores.py",
+      "sha256": "f697bd8ef464c9b6258fbc38e6d45f9c5bff7f56542d0a927b638cc12f842eff"
+    }
+  ],
+  "historical_evidence": [
+    {
+      "path": "simulation_study/output/prefix_benchmark_20261020/run_manifest.json",
+      "sha256": "540b30ea1c6a0a9a4a0cfee1712439042edb9318c8bc6af0d937f9f2623181f1",
+      "status": "reference_only_not_rerun"
+    },
+    {
+      "path": "simulation_study/output/persistent_prefix_20261020/run_manifest.json",
+      "sha256": "1d031ea5c32480b34a535c1534f91d514c3be12e0bde5704ceb0f2135836182d",
+      "status": "reference_only_not_rerun"
+    },
+    {
+      "path": "simulation_study/output/noisy_prefix_20261020/run_manifest.json",
+      "sha256": "3db39974432a929b1db2ce919528c717c3ed341ed330971a11449dba556ed93b",
+      "status": "reference_only_not_rerun"
+    },
+    {
+      "path": "simulation_study/output/efficiency_ladder_design_20261020/design_record.json",
+      "sha256": "4181707b833911af1b8224d589cd1d4c2aa5d00e1a7b0b3f9e84c195522e3f7a",
+      "status": "reference_only_not_rerun"
+    }
+  ],
+  "runtime": {
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "numpy": "2.5.0",
+    "platform": "Linux-6.18.55-x86_64-with-glibc2.41"
+  },
+  "seed_recipe": "SeedSequence([seed, scenario_code, n, zero_based_replicate, stream, outer_fold]); streams 0=data,1=outer folds,2=inner folds.",
+  "successful_jobs": 6000,
+  "failed_jobs": 0,
+  "unattempted_jobs": 0,
+  "cell_progress": {
+    "small_gap:100": {
+      "planned_replicates": 1000,
+      "successful_replicates": 1000,
+      "failed_replicates": 0,
+      "unattempted_replicates": 0,
+      "status": "complete"
+    },
+    "small_gap:300": {
+      "planned_replicates": 1000,
+      "successful_replicates": 1000,
+      "failed_replicates": 0,
+      "unattempted_replicates": 0,
+      "status": "complete"
+    },
+    "prefix_sufficient:100": {
+      "planned_replicates": 1000,
+      "successful_replicates": 1000,
+      "failed_replicates": 0,
+      "unattempted_replicates": 0,
+      "status": "complete"
+    },
+    "prefix_sufficient:300": {
+      "planned_replicates": 1000,
+      "successful_replicates": 1000,
+      "failed_replicates": 0,
+      "unattempted_replicates": 0,
+      "status": "complete"
+    },
+    "future_correction:100": {
+      "planned_replicates": 1000,
+      "successful_replicates": 1000,
+      "failed_replicates": 0,
+      "unattempted_replicates": 0,
+      "status": "complete"
+    },
+    "future_correction:300": {
+      "planned_replicates": 1000,
+      "successful_replicates": 1000,
+      "failed_replicates": 0,
+      "unattempted_replicates": 0,
+      "status": "complete"
+    }
+  },
+  "failure_policy": "Fail fast, retain one failure row for every method in the failed job; no complete-case performance summary for its incomplete cell. Unattempted cells remain explicit in manifest cells.",
+  "output_directory": "/workspace/incremental_excursion_effects/simulation_study/output/refactor_20261027/efficiency_ladder",
+  "last_attempted_job": {
+    "scenario": "future_correction",
+    "n": 300,
+    "replicate": 999
+  },
+  "completed_utc": "2026-10-27T21:04:40.890544+00:00",
+  "output_hashes": [
+    {
+      "path": ".efficiency_ladder_run_claim",
+      "sha256": "5ac81b7fd27adad64c094743b590d856f0f21e55cf168fe5d6103db6cd1b1831"
+    },
+    {
+      "path": "checkpoint.jsonl",
+      "sha256": "58d504095adf8229a4ecfe072a2addca9ed34cb55e45f586664e17e135a7e8db"
+    },
+    {
+      "path": "computation.csv",
+      "sha256": "e858158cd04813f8ccd31a12e23e411aa4d12d506b53cb886bf4b5a77d08ad5d"
+    },
+    {
+      "path": "computation_summary.csv",
+      "sha256": "f64456e0013279d30c7ff8b80ec974a3e02a56d3474fff7a340b515cfbaa53f6"
+    },
+    {
+      "path": "fold_diagnostics.csv",
+      "sha256": "ff089df4c9778095916819ef9567a60645d639f24307b7591331e0b1f9f21375"
+    },
+    {
+      "path": "oracle_design.json",
+      "sha256": "8eb8e301961dddcf896a7b79401c3966e8391d21e040e5561623b5b878ea4fe8"
+    },
+    {
+      "path": "paired_comparisons.csv",
+      "sha256": "d44971127f96796a9557d6f1faf3e1af74eaaf613f0624e58c948e04f4eab89d"
+    },
+    {
+      "path": "replicates.csv",
+      "sha256": "cc2df3dbecd6ab1da689cf32172026585101992da48050a9d306634f5e0ef930"
+    },
+    {
+      "path": "summary.csv",
+      "sha256": "c9216667db487fc8e7fb6a59bbf36de53e79a6d435f3c805dc14b0c6e23d84ea"
+    }
+  ]
+}

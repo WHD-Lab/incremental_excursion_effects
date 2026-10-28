@@ -20,6 +20,9 @@ from simulation_study.section74_evaluation import (
     crossfit_gradient_contributions,
     value_under_eta,
 )
+from simulation_study.simulate_section74_pessimistic_policy_improvement import (
+    reference_candidates,
+)
 
 
 def slow_value_under_eta(
@@ -143,3 +146,26 @@ def test_pessimistic_update_returns_positive_lcb_when_uncertainty_is_zero():
     np.testing.assert_allclose(eta, np.array([0.2, 0.0]), atol=1e-8, rtol=0.0)
     assert metric_norm(eta, metric) == pytest.approx(0.04)
     assert 0.199 < lcb < 0.2
+
+
+@pytest.mark.parametrize(
+    "gamma,c_val,expected_recommend",
+    [
+        (np.zeros(2), 0.04, 0.0),
+        (np.array([1.0, 0.0]), 0.0, 0.0),
+        (np.array([1.0, 0.0]), 0.04, 1.0),
+    ],
+)
+def test_oracle_recommends_only_a_nonzero_improving_update(
+    gamma, c_val, expected_recommend,
+):
+    candidates = reference_candidates(gamma, np.eye(2), c_val)
+    no_update, oracle = candidates
+
+    assert no_update[0] == "no_update" and no_update[2] == 0.0
+    np.testing.assert_array_equal(no_update[1], np.zeros(2))
+    assert oracle[0] == "oracle" and oracle[2] == expected_recommend
+    if expected_recommend:
+        assert oracle[1] @ gamma > 0
+    else:
+        np.testing.assert_array_equal(oracle[1], np.zeros(2))

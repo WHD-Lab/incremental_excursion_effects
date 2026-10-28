@@ -1,0 +1,191 @@
+{
+  "family": "section71_future_path",
+  "validated_at": "2026-10-27T20:24:30.922876+00:00",
+  "status": "validated",
+  "receipt_status": "completed",
+  "new_directory": "simulation_study/output/refactor_20261027/section71_future_path",
+  "historical_directory": "aim1_simulation_example/paper_run/future_path",
+  "comparison_tolerance": {
+    "absolute": 1e-10,
+    "relative": 1e-09,
+    "finite_difference_absolute": 5e-09
+  },
+  "completeness_checks": {
+    "recorded_config_matches": true,
+    "directions_match": true,
+    "replicate_ids_1_through_1000": true,
+    "summaries_recomputed_from_replicates": true,
+    "finite_difference_errors_below_1e_7": true
+  },
+  "settings": {
+    "config": {
+      "n": 300,
+      "horizon": 100,
+      "replicates": 1000,
+      "seed": 20260630,
+      "b0": 0.3,
+      "b1": 0.5,
+      "delta0": 0.05,
+      "delta1": 0.18,
+      "ti": -1.2,
+      "tz": 1.6,
+      "ta": 0.55,
+      "tax": 0.2,
+      "policy0": 0.65,
+      "policy1": 0.35
+    },
+    "directions": {
+      "common": "g_u(X,Z_u)=1",
+      "personalized": "g_u(X,Z_u)=X"
+    },
+    "finite_difference_errors": {
+      "common": 3.047605570682954e-12,
+      "personalized": 9.976252463017588e-12
+    }
+  },
+  "run_manifest_outputs_match": {
+    "tables/sim_summary.csv": true,
+    "tables/sim_summary.tex": true,
+    "tables/sim_table_caption.tex": true,
+    "tables/sim_figure_caption.tex": true,
+    "tables/sim_replicates.csv": true,
+    "tables/sim_time_series_summary.csv": true,
+    "figures/sim_future_path_effects.pdf": true
+  },
+  "receipt_outputs_match": {
+    "figures/sim_future_path_effects.pdf": true,
+    "run_manifest.json": true,
+    "tables/sim_figure_caption.tex": true,
+    "tables/sim_replicates.csv": true,
+    "tables/sim_summary.csv": true,
+    "tables/sim_summary.tex": true,
+    "tables/sim_table_caption.tex": true,
+    "tables/sim_time_series_summary.csv": true
+  },
+  "tables": [
+    {
+      "file": "tables/sim_replicates.csv",
+      "keys": [
+        "replicate"
+      ],
+      "old_rows": 1000,
+      "new_rows": 1000,
+      "expected_rows": 1000,
+      "row_count_ok": true,
+      "columns_equal": true,
+      "duplicate_keys": 0,
+      "file_bytes_equal": true,
+      "identity_set_equal": true,
+      "column_differences": {},
+      "maximum_absolute_numeric_difference": 0.0,
+      "cells_different_at_tolerance": 0
+    },
+    {
+      "file": "tables/sim_summary.csv",
+      "keys": [
+        "key"
+      ],
+      "old_rows": 5,
+      "new_rows": 5,
+      "expected_rows": 5,
+      "row_count_ok": true,
+      "columns_equal": true,
+      "duplicate_keys": 0,
+      "file_bytes_equal": true,
+      "identity_set_equal": true,
+      "column_differences": {},
+      "maximum_absolute_numeric_difference": 0.0,
+      "cells_different_at_tolerance": 0
+    },
+    {
+      "file": "tables/sim_time_series_summary.csv",
+      "keys": [
+        "time"
+      ],
+      "old_rows": 100,
+      "new_rows": 100,
+      "expected_rows": 100,
+      "row_count_ok": true,
+      "columns_equal": true,
+      "duplicate_keys": 0,
+      "file_bytes_equal": false,
+      "identity_set_equal": true,
+      "column_differences": {
+        "common_truth": {
+          "max_abs_difference": 3.469446951953614e-18,
+          "different_at_tolerance": 0,
+          "absolute_tolerance": 1e-10,
+          "rounded_4_decimal_changes": 0,
+          "examples": []
+        },
+        "personalized_truth": {
+          "max_abs_difference": 3.469446951953614e-18,
+          "different_at_tolerance": 0,
+          "absolute_tolerance": 1e-10,
+          "rounded_4_decimal_changes": 0,
+          "examples": []
+        }
+      },
+      "maximum_absolute_numeric_difference": 3.469446951953614e-18,
+      "cells_different_at_tolerance": 0
+    }
+  ],
+  "paper_outputs": [
+    {
+      "file": "tables/sim_figure_caption.tex",
+      "text_equal": false,
+      "numeric_table_cells_equal": null,
+      "numeric_table_cell_count": 0,
+      "diff": [
+        "--- old",
+        "+++ new",
+        "@@ -1 +1 @@",
+        "-\\newcommand{\\SimMotivationFigureCaption}{Future-path derivatives $\\theta_t^g$ under common and type-personalized tilts. Solid lines are Monte Carlo means, dashed lines exact population derivatives, and shaded bands pointwise means $\\pm 1.96$ Monte Carlo standard deviations across replicates.}",
+        "+\\newcommand{\\SimMotivationFigureCaption}{Time-varying derivatives of the remaining average utility under common and personalized future-path tilts. Solid lines are Monte Carlo means of replicate-specific averages, dashed lines are exact population derivatives from the finite-state recursion, and shaded regions are pointwise means plus or minus $1.96$ Monte Carlo standard deviations across replicates. They are variability bands, not standard errors for the Monte Carlo mean.}"
+      ]
+    },
+    {
+      "file": "tables/sim_summary.tex",
+      "text_equal": false,
+      "numeric_table_cells_equal": true,
+      "numeric_table_cell_count": 10,
+      "diff": [
+        "--- old",
+        "+++ new",
+        "@@ -4,8 +4,8 @@",
+        " \\hline",
+        " State 0 proximal excursion effect & 0.0500 & 0.0070 & Homogeneous proximal benefit \\\\",
+        " State 1 proximal excursion effect & 0.0134 & 0.0136 & Attenuated by mixing types \\\\",
+        "-Long-run derivative at $t=1$, common $g_u\\equiv 1$ & 0.0149 & 0.0014 & Common upward tilt \\\\",
+        "-Long-run derivative at $t=1$, personalized $g_u=X$ & 0.0232 & 0.0009 & Type-adaptive tilt \\\\",
+        "+Long-run derivative at $t=1$, common $g=1$ & 0.0149 & 0.0014 & Common upward tilt \\\\",
+        "+Long-run derivative at $t=1$, personalized $g=X$ & 0.0232 & 0.0009 & Type-adaptive tilt \\\\",
+        " Long-run value gain over the $0.5$ policy & 0.0031 & 0.0042 & Behavior-policy contrast \\\\",
+        " \\hline",
+        " \\end{tabular}"
+      ]
+    },
+    {
+      "file": "tables/sim_table_caption.tex",
+      "text_equal": false,
+      "numeric_table_cells_equal": null,
+      "numeric_table_cell_count": 0,
+      "diff": [
+        "--- old",
+        "+++ new",
+        "@@ -1 +1 @@",
+        "-\\newcommand{\\SimMotivationTableCaption}{Monte Carlo summaries ($n=300$, $T=100$, $1000$ replicates): state-specific proximal contrasts in $Y_{u+1}$ and long-run derivatives $\\theta_1^g$ under common and type-personalized tilts.}",
+        "+\\newcommand{\\SimMotivationTableCaption}{Monte Carlo summaries for the motivating personalized-policy example, based on 1000 Monte Carlo replicates.}"
+      ]
+    }
+  ],
+  "paper_pdf_hashes_equal": {
+    "figures/sim_future_path_effects.pdf": true
+  },
+  "cells_different_at_tolerance": 0,
+  "all_paper_tex_unchanged": false,
+  "all_paper_table_numbers_unchanged": true,
+  "notes": [
+    "No simulation was executed by this comparison helper; historical artifacts and frozen source were not modified."
+  ]
+}

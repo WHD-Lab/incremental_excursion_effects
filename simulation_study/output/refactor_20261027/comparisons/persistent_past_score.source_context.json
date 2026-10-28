@@ -1,0 +1,69 @@
+{
+  "id": "persistent_past_score",
+  "recorded_at_utc": "2026-10-27T21:14:42.526569+00:00",
+  "source_snapshot": "source_snapshot.tar.gz",
+  "archive_sha256": "1362b94a9551b21c1e1993ae8b3c9a0e5a4985790cb1101fa29d56f49bdb6b66",
+  "source_index": "sources.json",
+  "snapshot_change_paths": [
+    "simulation_study/simulate_product_weight_variance.py",
+    "tests/test_product_weight_variance.py"
+  ],
+  "run_dependency_checks": {
+    "simulation_study/benchmark_persistent_prefix.py": {
+      "run_source_sha256": "7ba6f8668db8ffb559e91e6c5edd3f0c912ccd3d55873b5eee687d3bbbbdc9a5",
+      "matches_selected_snapshot": true,
+      "matches_original_snapshot": true,
+      "matches_current_workspace": true
+    },
+    "simulation_study/persistent_state_design.py": {
+      "run_source_sha256": "51dbd6ec7c6b929febda5f98e8b5346254d01f8a971f80c792a32c8854d213b1",
+      "matches_selected_snapshot": true,
+      "matches_original_snapshot": true,
+      "matches_current_workspace": true
+    },
+    "simulation_study/prefix_control.py": {
+      "run_source_sha256": "0bfa2dfdc5ad01a65878d4b2348d4db68d904f2733b912e7641e045794e15eef",
+      "matches_selected_snapshot": true,
+      "matches_original_snapshot": true,
+      "matches_current_workspace": true
+    },
+    "simulation_study/section72_73_common.py": {
+      "run_source_sha256": "30610ee9754fad7490e8205e485d8a35756321c276f36332006e3769256a65f5",
+      "matches_selected_snapshot": true,
+      "matches_original_snapshot": true,
+      "matches_current_workspace": true
+    },
+    "simulation_study/benchmark_prefix_control.py": {
+      "run_source_sha256": "8f60b39bc015dccdd154dcf269449d1b89e7750f3841ce7ef94fe8299e6a719b",
+      "matches_selected_snapshot": true,
+      "matches_original_snapshot": true,
+      "matches_current_workspace": true
+    },
+    "incremental_effects/__init__.py": {
+      "run_source_sha256": "b853adc0cede7f7a6d081a63991f16bb2b061f6154e30c1762ede12fd45bc745",
+      "matches_selected_snapshot": true,
+      "matches_original_snapshot": true,
+      "matches_current_workspace": true
+    },
+    "incremental_effects/continuation.py": {
+      "run_source_sha256": "7da2dadfed5540e7e99582e737797117f8a9caa6a5dd3013fe6fc96690e2681d",
+      "matches_selected_snapshot": true,
+      "matches_original_snapshot": true,
+      "matches_current_workspace": true
+    },
+    "incremental_effects/inference.py": {
+      "run_source_sha256": "7492181ff6fb39ca744542d66274afbfa401d5edab49d44aa4ec1f66d6f0ef5a",
+      "matches_selected_snapshot": true,
+      "matches_original_snapshot": true,
+      "matches_current_workspace": true
+    },
+    "incremental_effects/scores.py": {
+      "run_source_sha256": "f697bd8ef464c9b6258fbc38e6d45f9c5bff7f56542d0a927b638cc12f842eff",
+      "matches_selected_snapshot": true,
+      "matches_original_snapshot": true,
+      "matches_current_workspace": true
+    }
+  },
+  "all_run_dependencies_unchanged_between_snapshots": true,
+  "all_run_dependencies_match_workspace": true
+}

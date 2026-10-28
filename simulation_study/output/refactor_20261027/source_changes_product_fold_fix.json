@@ -1,0 +1,18 @@
+{
+  "frozen_at": "2026-10-27T21:13:31.767905+00:00",
+  "archive": "source_snapshot_product_fold_fix.tar.gz",
+  "sha256": "6ad7b38515ba08af6176e60ba5a6379e02aa2658c452273bff462837b42ee69d",
+  "source_file_count": 98,
+  "changed_files": {
+    "simulation_study/simulate_product_weight_variance.py": {
+      "before": "c22cb285a6b530c4d41243ae127b8877345ca7d9aba3dda15bd85e60ba612383",
+      "after": "a74fb455c4f5616bfd5adb65d0714c80a063c69f79c6f4eb1e2d7ae6f712c713"
+    },
+    "tests/test_product_weight_variance.py": {
+      "before": "d66fd63a68b2e7642c64e9de006faa45bde7bf5b5f25a8fcbab5fe8a14fad16f",
+      "after": "623b7a3c54f0c5420506a38aa429b7448939ec813a5e114812595859cfd128c6"
+    }
+  },
+  "reason": "Restore original product-study fixed-seed fold assignment, changed in pre-existing commit927beb0. Shared estimation/inference and all other study source files unchanged.",
+  "causality_report": "comparisons/product_weight_variance_causality.json"
+}

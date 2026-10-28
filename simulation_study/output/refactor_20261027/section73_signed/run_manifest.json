@@ -1,0 +1,44 @@
+{
+  "script": "simulation_study/simulate_section73_long_horizon.py",
+  "script_sha256": "7cd10070a0cb2b2681fcfacca0fd1346d64895120b75115f6d7db871c58babe6",
+  "shared_estimation_sources": {
+    "incremental_effects/__init__.py": "b853adc0cede7f7a6d081a63991f16bb2b061f6154e30c1762ede12fd45bc745",
+    "incremental_effects/continuation.py": "7da2dadfed5540e7e99582e737797117f8a9caa6a5dd3013fe6fc96690e2681d",
+    "incremental_effects/inference.py": "7492181ff6fb39ca744542d66274afbfa401d5edab49d44aa4ec1f66d6f0ef5a",
+    "incremental_effects/scores.py": "f697bd8ef464c9b6258fbc38e6d45f9c5bff7f56542d0a927b638cc12f842eff"
+  },
+  "command": "uv run python simulation_study/simulate_section73_long_horizon.py --r 1000 --n 300 --folds 5 --seed 20260511 --out simulation_study/output/refactor_20261027/section73_signed",
+  "git_commit_at_generation": "ab4a1b8d149853a6e7b3f3fcb86ea0b61ab62ff3",
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.5.0",
+    "platform": "Linux-6.18.55-x86_64-with-glibc2.41"
+  },
+  "parameters": {
+    "n": 300,
+    "replicates": 1000,
+    "seed": 20260511,
+    "folds": 5,
+    "horizon": 100
+  },
+  "scientific_design": {
+    "utility": "geometrically weighted full-horizon outcome average, gamma=0.98",
+    "directions": {
+      "g_s2": "signed state-dependent direction 2*S2-1 for a genuine omitted heterogeneity state",
+      "g_s3": "signed state-dependent direction 2*S3-1 for a null state"
+    },
+    "nuisance_estimation": "individual-level cross-fitting of the complete backward recursion",
+    "oracle_role": "benchmark only"
+  },
+  "outputs": {
+    "section73_truth.csv": "226d7cde6b5b687a84f350c681e50b6dc283aae410c3e29f110bd2348e571545",
+    "section73_standardization.csv": "226d7cde6b5b687a84f350c681e50b6dc283aae410c3e29f110bd2348e571545",
+    "section73_replicates.csv": "b6a0af4e79bf333d62b77072e7ad3b4b8e210924adeacaab0daa7fa03aa67c9d",
+    "section73_summary.csv": "9786cd1557730c89494bcb8d11497531e07246b39786331ec64cbbf2b6b88482",
+    "section73_summary.tex": "bffaabfc7a85393565b518f29e6425f76406087a7f83de8120f3fe10d5a7bae9",
+    "section73_standardization.tex": "60abcecfca74142ed8688837741013bdb7b9f82a3a3e969e9a428731e7ae2a57",
+    "section73_standardized_summary.csv": "98b5e4d66a18e06d310707bee8402f4aa7d67f64b490165614e79b5024520a95",
+    "section73_standardized_summary.tex": "dd8d7655a7ae2691705aeb95cfc6611f0802778184d9aaf16f716590679a35d8",
+    "section73_caption.tex": "4279aa1abefe5122d0c96c39d8aad2f218705361ce6e30cb23a77feda9f450cd"
+  }
+}

@@ -18,6 +18,10 @@ import time
 
 import numpy as np
 
+from incremental_effects.inference import interval_covers, standard_error
+
+from .provenance import shared_source_hashes
+
 from .benchmark_prefix_control import METHODS, summarize
 from .noisy_prefix_design import (
     NoisyStateConfig, as_sim_config, exact_diagnostics, oracle_contributions,
@@ -27,7 +31,7 @@ from .noisy_prefix_reporting import paired_comparisons, plot_comparisons
 from .prefix_control import estimator_tail_prefix_crossfit
 from .section72_73_common import (
     estimator_tail_control_variate_crossfit, file_sha256, make_fold_ids,
-    se_from_contrib, write_csv, write_run_manifest,
+    write_csv, write_run_manifest,
 )
 
 LEARNERS = ("current_proxy", "omit_current")
@@ -87,13 +91,13 @@ def run_replicate(job: tuple[str, int]) -> tuple[list[dict], list[dict]]:
         }
         for method in METHODS:
             values = contributions[method]
-            estimate, se = float(np.mean(values)), se_from_contrib(values)
+            estimate, se = float(np.mean(values)), standard_error(values)
             rows.append({
                 **metadata, "data_seed": int(seeds[0]),
                 "observation_seed": int(seeds[1]), "fold_seed": int(seeds[2]),
                 "calibration_seed": int(seeds[3]), "estimator": method,
                 "truth": truth, "estimate": estimate, "se": se,
-                "covered": int(abs(estimate - truth) <= 1.96 * se),
+                "covered": int(interval_covers(estimate, se, truth, critical_value=1.96)),
             })
         diagnostics.extend({**metadata, **entry} for entry in bundle["fold_diagnostics"])
     return rows, diagnostics
@@ -163,7 +167,8 @@ def design_record(configs: dict, args: argparse.Namespace) -> dict:
         "configs": {name: asdict(cfg) for name, cfg in configs.items()},
         "learners": list(LEARNERS),
         "parameters": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
-        "source_hashes": {str(p.relative_to(Path.cwd())): file_sha256(p) for p in paths},
+        "source_hashes": {**{str(p.relative_to(Path.cwd())): file_sha256(p) for p in paths},
+                          **shared_source_hashes()},
     }
 
 

@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "requested_scope": "Full rerun of all 13 simulation/calculation families after shared-core refactor; no private application analysis",
+  "started_at": "2026-10-27T20:18:22.183381+00:00",
+  "git_head": "ab4a1b8d149853a6e7b3f3fcb86ea0b61ab62ff3",
+  "working_tree_is_dirty": true,
+  "source_snapshot_sha256": "1362b94a9551b21c1e1993ae8b3c9a0e5a4985790cb1101fa29d56f49bdb6b66",
+  "source_file_count": 98,
+  "runtime": "{\"python\": \"3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]\", \"numpy\": \"2.5.0\", \"platform\": \"Linux-6.18.55-x86_64-with-glibc2.41\"}",
+  "thread_limits": {
+    "OPENBLAS_NUM_THREADS": 1,
+    "OMP_NUM_THREADS": 1,
+    "MKL_NUM_THREADS": 1
+  },
+  "families": [
+    {
+      "id": "section71_future_path",
+      "title": "Section 7.1: future-path illustration",
+      "status": "completed",
+      "output_class": "oracle_monte_carlo",
+      "target": "Conditional remaining-average derivatives for common/personalized directions, alongside distinct proximal and policy-value contrasts.",
+      "entrypoint": "aim1_simulation_example/simulate_future_path_motivation.py",
+      "generator": "aim1_simulation_example/simulate_future_path_motivation.py:paths",
+      "estimation_engine": "oracle",
+      "estimation_sources": [
+        "aim1_simulation_example/simulate_future_path_motivation.py"
+      ],
+      "inference_engine": "mc_spread",
+      "settings_source": "aim1_simulation_example/paper_run/future_path/run_manifest.json",
+      "output_directory": "aim1_simulation_example/paper_run/future_path",
+      "artifacts": [
+        "tables/sim_summary.csv",
+        "tables/sim_time_series_summary.csv"
+      ],
+      "previous_output_directory": "aim1_simulation_example/paper_run/future_path",
+      "new_output_directory": "simulation_study/output/refactor_20261027/section71_future_path",
+      "execution_receipt": "receipts/section71_future_path.json",
+      "comparison": "comparisons/section71_future_path.json",
+      "source_snapshot": "initial"
+    },
+    {
+      "id": "section72_structured",
+      "title": "Section 7.2: structured estimator comparison",
+      "status": "completed",
+      "output_class": "fitted_monte_carlo",
+      "target": "Common upward derivative of the uniform full-horizon average in the binary-state model.",
+      "entrypoint": "simulation_study/section72_structured_comparison.py",
+      "generator": "simulation_study/section72_73_common.py:simulate_dataset",
+      "estimation_engine": "shared_incremental",
+      "estimation_sources": [
+        "simulation_study/section72_73_common.py",
+        "simulation_study/section72_structured_comparison.py",
+        "simulation_study/prefix_control.py"
+      ],
+      "inference_engine": "participant_wald",
+      "settings_source": "simulation_study/output/section72_structured_20261023/run_manifest.json",
+      "output_directory": "simulation_study/output/section72_structured_20261023",
+      "artifacts": [
+        "section72_summary.csv",
+        "section72_replicates.csv",
+        "section72_paired_comparisons.csv",
+        "section72_truth.csv"
+      ],
+      "previous_output_directory": "simulation_study/output/section72_structured_20261023",
+      "new_output_directory": "simulation_study/output/refactor_20261027/section72_structured",
+      "execution_receipt": "receipts/section72_structured.json",
+      "comparison": "comparisons/section72_structured.json",
+      "source_snapshot": "initial"
+    },
+    {
+      "id": "section73_signed",
+      "title": "Section 7.3: signed directions",
+      "status": "completed",
+      "output_class": "fitted_monte_carlo",
+      "target": "Discounted-average derivatives along S2 and null S3 directions, with exact design standardization constants.",
+      "entrypoint": "simulation_study/simulate_section73_long_horizon.py",
+      "generator": "simulation_study/simulate_section73_long_horizon.py:simulate_dataset",
+      "estimation_engine": "shared_incremental",
+      "estimation_sources": [
+        "simulation_study/simulate_section73_long_horizon.py"
+      ],
+      "inference_engine": "participant_wald",
+      "settings_source": "simulation_study/output/section73_final/run_manifest.json",
+      "output_directory": "simulation_study/output/section73_final",
+      "artifacts": [
+        "section73_summary.csv",
+        "section73_replicates.csv",
+        "section73_standardized_summary.csv",
+        "section73_truth.csv"
+      ],
+      "previous_output_directory": "simulation_study/output/section73_final",
+      "new_output_directory": "simulation_study/output/refactor_20261027/section73_signed",
+      "execution_receipt": "receipts/section73_signed.json",
+      "comparison": "comparisons/section73_signed.json",
+      "source_snapshot": "initial"
+    },
+    {
+      "id": "efficiency_ladder",
+      "title": "Tail/C/F efficiency ladder",
+      "status": "completed",
+      "output_class": "fitted_monte_carlo",
+      "target": "Fixed-start marginal derivative of a distal continuous outcome; three regimes at n=100 and n=300.",
+      "entrypoint": "simulation_study/benchmark_efficiency_ladder.py",
+      "generator": "simulation_study/benchmark_efficiency_ladder.py:generate_dataset",
+      "estimation_engine": "shared_incremental",
+      "estimation_sources": [
+        "simulation_study/efficiency_ladder_estimation.py",
+        "simulation_study/prefix_control.py"
+      ],
+      "inference_engine": "participant_wald",
+      "settings_source": "simulation_study/output/efficiency_ladder_core_20261021_recovered/run_manifest.json",
+      "output_directory": "simulation_study/output/efficiency_ladder_core_20261021_recovered",
+      "artifacts": [
+        "summary.csv",
+        "replicates.csv",
+        "paired_comparisons.csv",
+        "oracle_design.json"
+      ],
+      "notes": "The recovered directory is authoritative. efficiency_ladder_core_20261021 is its interrupted checkpoint, not an additional family. Recovery hashes document the original run.",
+      "previous_output_directory": "simulation_study/output/efficiency_ladder_core_20261021_recovered",
+      "new_output_directory": "simulation_study/output/refactor_20261027/efficiency_ladder",
+      "execution_receipt": "receipts/efficiency_ladder.json",
+      "comparison": "comparisons/efficiency_ladder.json",
+      "source_snapshot": "initial"
+    },
+    {
+      "id": "efficiency_ladder_exact",
+      "title": "Exact ladder design",
+      "status": "completed",
+      "output_class": "exact_calculation",
+      "target": "Analytic truth and contribution-variance comparisons for the ladder design.",
+      "entrypoint": "simulation_study/efficiency_ladder_design.py",
+      "generator": null,
+      "estimation_engine": "exact",
+      "estimation_sources": [
+        "simulation_study/efficiency_ladder_design.py"
+      ],
+      "inference_engine": "none",
+      "settings_source": "simulation_study/output/efficiency_ladder_design_20261020/design_record.json",
+      "output_directory": "simulation_study/output/efficiency_ladder_design_20261020",
+      "artifacts": [
+        "oracle_design.csv",
+        "rho_design_comparison.csv"
+      ],
+      "notes": "Library entrypoint exact_ladder_diagnostics; no Monte Carlo runner.",
+      "previous_output_directory": "simulation_study/output/efficiency_ladder_design_20261020",
+      "new_output_directory": "simulation_study/output/refactor_20261027/efficiency_ladder_exact",
+      "execution_receipt": "receipts/efficiency_ladder_exact.json",
+      "comparison": "comparisons/efficiency_ladder_exact.json",
+      "source_snapshot": "initial"
+    },
+    {
+      "id": "binary_past_score",
+      "title": "Binary-state C benchmark",
+      "status": "completed",
+      "output_class": "fitted_monte_carlo",
+      "target": "Past-score correction and calibration in baseline and strong-carryover binary models.",
+      "entrypoint": "simulation_study/benchmark_prefix_control.py",
+      "generator": "simulation_study/prefix_benchmark_design.py:simulate_dataset",
+      "estimation_engine": "shared_incremental",
+      "estimation_sources": [
+        "simulation_study/prefix_control.py",
+        "simulation_study/section72_73_common.py"
+      ],
+      "inference_engine": "participant_wald",
+      "settings_source": "simulation_study/output/prefix_benchmark_20261020/run_manifest.json",
+      "output_directory": "simulation_study/output/prefix_benchmark_20261020",
+      "artifacts": [
+        "summary.csv",
+        "replicates.csv",
+        "paired_comparisons.csv",
+        "oracle_diagnostics.csv"
+      ],
+      "previous_output_directory": "simulation_study/output/prefix_benchmark_20261020",
+      "new_output_directory": "simulation_study/output/refactor_20261027/binary_past_score",
+      "execution_receipt": "comparisons/binary_past_score.execution.json",
+      "comparison": "comparisons/binary_past_score.json",
+      "source_snapshot": "initial"
+    },
+    {
+      "id": "persistent_past_score",
+      "title": "Persistent-state C benchmark",
+      "status": "completed",
+      "output_class": "fitted_monte_carlo",
+      "target": "Distal-outcome derivative under persistent continuous-state carryover; F is zero.",
+      "entrypoint": "simulation_study/benchmark_persistent_prefix.py",
+      "generator": "simulation_study/persistent_state_design.py:simulate",
+      "estimation_engine": "shared_incremental",
+      "estimation_sources": [
+        "simulation_study/prefix_control.py",
+        "simulation_study/section72_73_common.py"
+      ],
+      "inference_engine": "participant_wald",
+      "settings_source": "simulation_study/output/persistent_prefix_20261020/run_manifest.json",
+      "output_directory": "simulation_study/output/persistent_prefix_20261020",
+      "artifacts": [
+        "summary.csv",
+        "replicates.csv",
+        "paired_comparisons.csv",
+        "design_freeze.json"
+      ],
+      "previous_output_directory": "simulation_study/output/persistent_prefix_20261020",
+      "new_output_directory": "simulation_study/output/refactor_20261027/persistent_past_score",
+      "execution_receipt": "comparisons/persistent_past_score.execution.json",
+      "source_snapshot": "initial",
+      "comparison": "comparisons/persistent_past_score.json"
+    },
+    {
+      "id": "noisy_past_score",
+      "title": "Noisy-state C benchmark",
+      "status": "completed",
+      "output_class": "fitted_monte_carlo",
+      "target": "Distal-outcome derivative using observed proxies, with full-history filtering oracle and restricted learners; F is zero.",
+      "entrypoint": "simulation_study/benchmark_noisy_prefix.py",
+      "generator": "simulation_study/noisy_prefix_design.py:simulate",
+      "estimation_engine": "shared_incremental",
+      "estimation_sources": [
+        "simulation_study/prefix_control.py",
+        "simulation_study/section72_73_common.py",
+        "simulation_study/noisy_prefix_design.py"
+      ],
+      "inference_engine": "participant_wald",
+      "settings_source": "simulation_study/output/noisy_prefix_20261020/run_manifest.json",
+      "output_directory": "simulation_study/output/noisy_prefix_20261020",
+      "artifacts": [
+        "summary.csv",
+        "replicates.csv",
+        "paired_comparisons.csv",
+        "design_freeze.json"
+      ],
+      "notes": "Twelve analysis cells share trajectories and folds across proxy/learner variants.",
+      "previous_output_directory": "simulation_study/output/noisy_prefix_20261020",
+      "new_output_directory": "simulation_study/output/refactor_20261027/noisy_past_score",
+      "source_snapshot": "product_fold_fix",
+      "execution_receipt": "comparisons/noisy_past_score.execution.json",
+      "comparison": "comparisons/noisy_past_score.json"
+    },
+    {
+      "id": "product_weight_variance",
+      "title": "Product-weight diagnostic",
+      "status": "completed",
+      "output_class": "mixed_target_monte_carlo",
+      "target": "Finite-policy value from product weights versus a local signed derivative; bias uses each estimator's own truth.",
+      "entrypoint": "simulation_study/simulate_product_weight_variance.py",
+      "generator": "simulation_study/section72_73_common.py:simulate_dataset",
+      "estimation_engine": "mixed_product_derivative",
+      "estimation_sources": [
+        "simulation_study/simulate_product_weight_variance.py",
+        "simulation_study/section72_73_common.py"
+      ],
+      "inference_engine": "participant_wald",
+      "settings_source": "simulation_study/output/product_weight_variance/run_manifest.json",
+      "output_directory": "simulation_study/output/product_weight_variance",
+      "artifacts": [
+        "product_weight_variance_summary.csv",
+        "product_weight_variance_replicates.csv",
+        "product_weight_variance_truths.csv",
+        "product_weight_diagnostics_summary.csv"
+      ],
+      "previous_output_directory": "simulation_study/output/product_weight_variance",
+      "new_output_directory": "simulation_study/output/refactor_20261027/product_weight_variance",
+      "execution_receipt": "receipts/product_weight_variance.json",
+      "source_snapshot": "product_fold_fix",
+      "previous_attempt": "attempts/product_weight_variance_prior_fold_order",
+      "comparison": "comparisons/product_weight_variance.json"
+    },
+    {
+      "id": "appendix_utilities_tilts",
+      "title": "Exact utility and finite-tilt checks",
+      "status": "completed",
+      "output_class": "exact_calculation",
+      "target": "Exact derivatives, finite differences, and finite-policy values across six utilities and ten directions.",
+      "entrypoint": "simulation_study/simulate_appendix_utilities_tilts.py",
+      "generator": null,
+      "estimation_engine": "exact",
+      "estimation_sources": [
+        "simulation_study/simulate_appendix_utilities_tilts.py"
+      ],
+      "inference_engine": "none",
+      "settings_source": "simulation_study/output/appendix_tilts/run_manifest.json",
+      "output_directory": "simulation_study/output/appendix_tilts",
+      "artifacts": [
+        "appendix_utility_summary.csv",
+        "appendix_direction_summary.csv",
+        "appendix_horizon_start_summary.csv",
+        "appendix_value_curves.csv"
+      ],
+      "previous_output_directory": "simulation_study/output/appendix_tilts",
+      "new_output_directory": "simulation_study/output/refactor_20261027/appendix_utilities_tilts",
+      "execution_receipt": "receipts/appendix_utilities_tilts.json",
+      "comparison": "comparisons/appendix_utilities_tilts.json",
+      "source_snapshot": "initial"
+    },
+    {
+      "id": "retained_policy",
+      "title": "Retained policy study (former Section 7.4)",
+      "status": "completed",
+      "output_class": "policy_monte_carlo",
+      "target": "Pessimistic linearized improvement under a squared metric budget, with separate exact finite-value evaluation.",
+      "entrypoint": "simulation_study/simulate_section74_pessimistic_policy_improvement.py",
+      "generator": "simulation_study/section72_73_common.py:simulate_dataset",
+      "estimation_engine": "shared_incremental",
+      "estimation_sources": [
+        "simulation_study/section74_evaluation.py",
+        "simulation_study/section74_policy.py",
+        "simulation_study/section72_73_common.py"
+      ],
+      "inference_engine": "policy_covariance",
+      "settings_source": "simulation_study/output/section74_final/run_manifest.json",
+      "output_directory": "simulation_study/output/section74_final",
+      "artifacts": [
+        "section74_summary.csv",
+        "section74_replicates.csv",
+        "section74_truth.csv"
+      ],
+      "notes": "Not in the current manuscript; bad_recommend_rate concerns true linearized improvement, not finite-value harm.",
+      "previous_output_directory": "simulation_study/output/section74_final",
+      "new_output_directory": "simulation_study/output/refactor_20261027/retained_policy",
+      "execution_receipt": "receipts/retained_policy.json",
+      "source_snapshot": "initial",
+      "comparison": "comparisons/retained_policy.json"
+    },
+    {
+      "id": "historical_section72",
+      "title": "Historical Section 7.2: generic ridge control",
+      "status": "completed",
+      "output_class": "fitted_monte_carlo",
+      "target": "Common upward derivative; generic ridge control predecessor to structured C/C+F.",
+      "entrypoint": "simulation_study/simulate_section72_estimators.py",
+      "generator": "simulation_study/section72_73_common.py:simulate_dataset",
+      "estimation_engine": "shared_incremental",
+      "estimation_sources": [
+        "simulation_study/section72_73_common.py"
+      ],
+      "inference_engine": "participant_wald",
+      "settings_source": "simulation_study/output/section72_final/run_manifest.json",
+      "output_directory": "simulation_study/output/section72_final",
+      "artifacts": [
+        "section72_summary.csv",
+        "section72_replicates.csv",
+        "section72_truth.csv"
+      ],
+      "notes": "Current source reaches the shared core; saved results retain their original implementation provenance.",
+      "previous_output_directory": "simulation_study/output/section72_final",
+      "new_output_directory": "simulation_study/output/refactor_20261027/historical_section72",
+      "execution_receipt": "receipts/historical_section72.json",
+      "comparison": "comparisons/historical_section72.json",
+      "source_snapshot": "initial"
+    },
+    {
+      "id": "historical_thompson",
+      "title": "Historical one-step/Thompson prototype",
+      "status": "completed",
+      "output_class": "historical_monte_carlo",
+      "target": "One-step excursion/incremental summaries and Thompson-policy comparisons; not current Section 7.1.",
+      "entrypoint": "aim1_simulation_example/simulate_cee_vs_incremental.py",
+      "generator": "aim1_simulation_example/simulate_cee_vs_incremental.py:run_one_replicate",
+      "estimation_engine": "historical_standalone",
+      "estimation_sources": [
+        "aim1_simulation_example/simulate_cee_vs_incremental.py"
+      ],
+      "inference_engine": "historical_summary",
+      "settings_source": null,
+      "output_directory": "aim1_simulation_example/paper_run",
+      "artifacts": [
+        "tables/sim_summary.csv",
+        "tables/sim_time_series_summary.csv"
+      ],
+      "notes": "No saved run manifest was found. Source defaults are not evidence of the settings used for these historical outputs.",
+      "previous_output_directory": "aim1_simulation_example/paper_run",
+      "new_output_directory": "simulation_study/output/refactor_20261027/historical_thompson",
+      "execution_receipt": "receipts/historical_thompson.json",
+      "comparison": "comparisons/historical_thompson.json",
+      "source_snapshot": "initial"
+    }
+  ],
+  "last_checked_at": "2026-10-27T21:56:07.515429+00:00",
+  "environment_record": "environment.json",
+  "effective_cpu_limit": 4,
+  "source_snapshots": {
+    "initial": {
+      "archive": "source_snapshot.tar.gz",
+      "sources": "sources.json",
+      "sha256": "1362b94a9551b21c1e1993ae8b3c9a0e5a4985790cb1101fa29d56f49bdb6b66"
+    },
+    "product_fold_fix": {
+      "archive": "source_snapshot_product_fold_fix.tar.gz",
+      "sources": "sources_product_fold_fix.json",
+      "sha256": "6ad7b38515ba08af6176e60ba5a6379e02aa2658c452273bff462837b42ee69d",
+      "change_record": "source_changes_product_fold_fix.json"
+    }
+  },
+  "completed_at": "2026-10-27T21:56:51.006653+00:00",
+  "initial_plan_worker_processes_per_family": 1,
+  "worker_processes_by_family": {
+    "section71_future_path": 1,
+    "section72_structured": 1,
+    "section73_signed": 1,
+    "efficiency_ladder": 1,
+    "efficiency_ladder_exact": 1,
+    "binary_past_score": 1,
+    "persistent_past_score": 1,
+    "noisy_past_score": 2,
+    "product_weight_variance": 1,
+    "appendix_utilities_tilts": 1,
+    "retained_policy": 1,
+    "historical_section72": 1,
+    "historical_thompson": 1
+  }
+}

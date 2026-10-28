@@ -2,6 +2,9 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
+import json
+import shlex
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -28,6 +31,13 @@ else:
         write_run_manifest,
     )
 
+from incremental_effects.continuation import crossfit_continuation
+from incremental_effects.inference import interval_covers
+from incremental_effects.scores import (
+    augmented_contributions,
+    direct_contributions,
+    tail_utilities,
+)
 
 @dataclass(frozen=True)
 class OmittedModeratorConfig:
@@ -287,16 +297,6 @@ def full_utility(outcomes: np.ndarray, weights: np.ndarray) -> np.ndarray:
     return outcomes @ weights
 
 
-def tail_utilities(outcomes: np.ndarray, weights: np.ndarray) -> np.ndarray:
-    n, t_horizon = outcomes.shape
-    tails = np.zeros((n, t_horizon), dtype=float)
-    running = np.zeros(n, dtype=float)
-    for u in range(t_horizon - 1, -1, -1):
-        running = running + weights[u] * outcomes[:, u]
-        tails[:, u] = running
-    return tails
-
-
 def direction_values(states: np.ndarray, direction: str) -> np.ndarray:
     if direction not in {"g_s2", "g_s3"}:
         raise ValueError("direction must be one of {'g_s2', 'g_s3'}")
@@ -361,11 +361,9 @@ def estimator_direct(
     direction: str,
 ) -> tuple[float, np.ndarray]:
     utility = full_utility(dataset["outcomes"], weights)
-    scores = np.zeros(dataset["actions"].shape[0], dtype=float)
-    for u in range(dataset["actions"].shape[1]):
-        g_u = direction_values(dataset["states"][:, u, :], direction)
-        scores += g_u * (dataset["actions"][:, u] - dataset["probs"][:, u])
-    contrib = utility * scores
+    g = np.column_stack([direction_values(dataset["states"][:, u], direction)
+                         for u in range(dataset["actions"].shape[1])])
+    contrib = direct_contributions(dataset["actions"], dataset["probs"], utility, g)
     return float(np.mean(contrib)), contrib
 
 
@@ -375,47 +373,12 @@ def crossfit_tail_predictions(
     cfg: OmittedModeratorConfig,
     fold_ids: np.ndarray,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    n = dataset["states"].shape[0]
-    q_obs = np.zeros((n, cfg.horizon), dtype=float)
-    q0 = np.zeros((n, cfg.horizon), dtype=float)
-    q1 = np.zeros((n, cfg.horizon), dtype=float)
-    for fold in np.unique(fold_ids):
-        train = fold_ids != fold
-        valid = fold_ids == fold
-        n_train = int(np.sum(train))
-        n_valid = int(np.sum(valid))
-        v_next_train = np.zeros(n_train, dtype=float)
-        for u in range(cfg.horizon - 1, -1, -1):
-            time_idx = u + 1
-            states_train = dataset["states"][train, u, :]
-            actions_train = dataset["actions"][train, u]
-            probs_train = dataset["probs"][train, u]
-            z_train = weights[u] * dataset["outcomes"][train, u] + v_next_train
-            coef = fit_ols(
-                feature_matrix(states_train, actions_train, time_idx, cfg.horizon),
-                z_train,
-            )
-
-            states_valid = dataset["states"][valid, u, :]
-            actions_valid = dataset["actions"][valid, u]
-            q_obs[valid, u] = predict_ols(
-                states_valid, actions_valid, time_idx, cfg.horizon, coef
-            )
-            q0[valid, u] = predict_ols(
-                states_valid, np.zeros(n_valid, dtype=int), time_idx, cfg.horizon, coef
-            )
-            q1[valid, u] = predict_ols(
-                states_valid, np.ones(n_valid, dtype=int), time_idx, cfg.horizon, coef
-            )
-
-            q0_train = predict_ols(
-                states_train, np.zeros(n_train, dtype=int), time_idx, cfg.horizon, coef
-            )
-            q1_train = predict_ols(
-                states_train, np.ones(n_train, dtype=int), time_idx, cfg.horizon, coef
-            )
-            v_next_train = probs_train * q1_train + (1 - probs_train) * q0_train
-    return q_obs, q0, q1
+    return crossfit_continuation(
+        dataset["states"], dataset["actions"], dataset["probs"], fold_ids,
+        lambda states, actions, time: feature_matrix(states, actions, time + 1, cfg.horizon),
+        rewards=dataset["outcomes"] * weights,
+        fit_fn=fit_ols,
+    )
 
 
 def estimator_aug_tail_crossfit(
@@ -432,14 +395,8 @@ def estimator_aug_tail_crossfit(
             for u in range(dataset["states"].shape[1])
         ]
     )
-    contrib_total = np.sum(
-        g
-        * (
-            (dataset["actions"] - dataset["probs"]) * (tails - q_obs)
-            + dataset["probs"] * (1 - dataset["probs"]) * (q1 - q0)
-        ),
-        axis=1,
-    )
+    contrib_total = augmented_contributions(
+        dataset["actions"], dataset["probs"], tails, q_obs, q0, q1, g)
     return float(np.mean(contrib_total)), contrib_total
 
 
@@ -455,13 +412,8 @@ def estimator_aug_tail_oracle(
     g = np.column_stack(
         [direction_values(dataset["states"][:, u, :], direction) for u in range(cfg.horizon)]
     )
-    contrib = np.sum(
-        g * (
-            (dataset["actions"] - dataset["probs"]) * (tails - q_obs)
-            + dataset["probs"] * (1 - dataset["probs"]) * (q1 - q0)
-        ),
-        axis=1,
-    )
+    contrib = augmented_contributions(
+        dataset["actions"], dataset["probs"], tails, q_obs, q0, q1, g)
     return float(np.mean(contrib)), contrib
 
 
@@ -574,7 +526,7 @@ def summarise_standardized_records(
                     ],
                     dtype=float,
                 )
-                covered = np.abs(vals - truth) <= 1.96 * ses
+                covered = interval_covers(vals, ses, truth, critical_value=1.96)
                 rel_eff = float("nan")
                 if np.isfinite(direct_var) and direct_var > 0 and vals.size > 1:
                     rel_eff = direct_var / float(np.var(vals, ddof=1))
@@ -629,7 +581,8 @@ def run_mc(
                         "estimator": estimator,
                         "estimate": float(estimate),
                         "se": se,
-                        "covered": float(abs(estimate - exact["truths"][target]) <= 1.96 * se),
+                        "covered": float(interval_covers(estimate, se, exact["truths"][target],
+                                                          critical_value=1.96)),
                     }
                 )
     return exact, records
@@ -799,35 +752,87 @@ def truth_rows_from_exact(
     ]
 
 
+def render_saved_standardization(out: Path) -> None:
+    """Derive reports from a saved run without changing its truth or manifest.
+
+    CLI simulation defaults are deliberately ignored. A separate derivation
+    manifest records the original run, input bytes, and derived output hashes.
+    """
+    out = Path(out)
+    manifest_path = out / "run_manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    parameters = manifest["parameters"]
+    for name in ("n", "replicates", "seed", "folds", "horizon"):
+        value = parameters.get(name)
+        if isinstance(value, bool) or not isinstance(value, int) or value < (0 if name == "seed" else 1):
+            raise ValueError(f"saved manifest needs valid integer {name}")
+    if not 2 <= parameters["folds"] <= parameters["n"]:
+        raise ValueError("saved participant folds must be between 2 and n")
+    truth_path, replicates_path = out / "section73_truth.csv", out / "section73_replicates.csv"
+    saved_truth = read_records_csv(truth_path)
+    if len(saved_truth) != 2 or {row["target"] for row in saved_truth} != {"g_s2", "g_s3"}:
+        raise ValueError("saved truth must contain exactly both signed directions")
+    first = saved_truth[0]
+    cfg = OmittedModeratorConfig(horizon=parameters["horizon"],
+        burden_max=int(first["burden_max"]), utility_gamma=float(first["utility_gamma"]))
+    if cfg.burden_max < 1 or not np.isfinite(cfg.utility_gamma) or not 0 < cfg.utility_gamma <= 1:
+        raise ValueError("invalid saved design settings")
+    expected = {"n": parameters["n"], "r": parameters["replicates"],
+                "seed": parameters["seed"], "folds": parameters["folds"],
+                "horizon": cfg.horizon, "burden_max": cfg.burden_max}
+    for row in saved_truth:
+        if (any(int(row[key]) != value for key, value in expected.items())
+                or row["config"] != cfg.name or float(row["utility_gamma"]) != cfg.utility_gamma):
+            raise ValueError("saved truth metadata disagrees with the original run")
+    digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+    replicate_hash = digest(replicates_path)
+    if replicate_hash != manifest["outputs"].get(replicates_path.name):
+        raise ValueError("saved replicate hash does not match the original run manifest")
+    exact = exact_recursions(cfg)
+    if any(not np.isclose(float(row["theta_true"]), exact["truths"][row["target"]],
+                          rtol=1e-10, atol=1e-12) for row in saved_truth):
+        raise ValueError("saved truth disagrees with the recorded design")
+    records = read_records_csv(replicates_path)
+    methods = {"direct", "aug_tail_crossfit", "aug_tail_oracle"}
+    identities = {(int(row["replicate"]), row["target"], row["estimator"]) for row in records}
+    planned = {(rep, target, method) for rep in range(1, parameters["replicates"] + 1)
+               for target in exact["truths"] for method in methods}
+    if len(records) != len(planned) or identities != planned:
+        raise ValueError("saved replicate rows must be complete, unique and paired")
+    if any(not np.isfinite(float(row[key])) for row in records for key in ("estimate", "se")):
+        raise ValueError("saved replicate estimates and SEs must be finite")
+    if any(float(row["se"]) < 0 for row in records):
+        raise ValueError("saved standard errors must be nonnegative")
+    saved_args = argparse.Namespace(n=parameters["n"], r=parameters["replicates"],
+                                   seed=parameters["seed"], folds=parameters["folds"])
+    truth_rows = truth_rows_from_exact(exact, cfg, saved_args)
+    summary = summarise_standardized_records(records, exact["truths"], exact["standardizations"])
+    paths = [out / name for name in ("section73_standardization.csv", "section73_standardization.tex",
+             "section73_standardized_summary.csv", "section73_standardized_summary.tex")]
+    write_csv(paths[0], truth_rows)
+    write_standardization_table(paths[1], truth_rows)
+    write_csv(paths[2], summary)
+    write_standardized_tex_table(paths[3], summary, parameters["folds"])
+    # The old reporting path already changed the committed truth file. Record
+    # that fact honestly rather than modifying the original generation record.
+    write_run_manifest(out / "standardization_manifest.json", script_path=Path(__file__).resolve(),
+        command=shlex.join(["python", "-m", "simulation_study.simulate_section73_long_horizon",
+                            "--standardization-only", "--out", str(out)]),
+        parameters=parameters,
+        scientific_design={"operation": "derive exact scales from the saved run; no simulation",
+            "original_manifest_sha256": digest(manifest_path),
+            "inputs": {truth_path.name: digest(truth_path), replicates_path.name: replicate_hash},
+            "original_truth_sha256": manifest["outputs"].get(truth_path.name),
+            "original_truth_hash_matches": digest(truth_path) == manifest["outputs"].get(truth_path.name)},
+        outputs=paths)
+
+
 def main() -> None:
     args = parse_args()
-    cfg = OmittedModeratorConfig()
     if args.standardization_only:
-        exact = exact_recursions(cfg)
-        truth_rows = truth_rows_from_exact(exact, cfg, args)
-        truth_path = args.out / "section73_truth.csv"
-        standardization_path = args.out / "section73_standardization.csv"
-        standardization_tex = args.out / "section73_standardization.tex"
-        standardized_summary_path = args.out / "section73_standardized_summary.csv"
-        standardized_table_path = args.out / "section73_standardized_summary.tex"
-        write_csv(truth_path, truth_rows)
-        write_csv(standardization_path, truth_rows)
-        write_standardization_table(standardization_tex, truth_rows)
-        replicates_path = args.out / "section73_replicates.csv"
-        if replicates_path.exists():
-            records = read_records_csv(replicates_path)
-            standardized_summary = summarise_standardized_records(
-                records,
-                exact["truths"],
-                exact["standardizations"],
-            )
-            write_csv(standardized_summary_path, standardized_summary)
-            write_standardized_tex_table(
-                standardized_table_path,
-                standardized_summary,
-                args.folds,
-            )
+        render_saved_standardization(args.out)
         return
+    cfg = OmittedModeratorConfig()
 
     exact, records = run_mc(
         n=args.n,

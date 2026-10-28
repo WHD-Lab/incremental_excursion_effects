@@ -1,0 +1,61 @@
+{
+  "archived_driver_sha256": "d03cd7c486359df0716de1a89ef197d0ebfc1859961da3bc10937d45a0a43abf",
+  "generation_commit": "b0a81af3fc7dffe045101699928cc4cdcda238a3",
+  "commits": {
+    "01c563b": {
+      "driver_sha256": "d03cd7c486359df0716de1a89ef197d0ebfc1859961da3bc10937d45a0a43abf",
+      "imports_common_make_fold_ids": true,
+      "local_fold_generator": false,
+      "make_fold_ids_ast_sha256": "8276ac403f2cca650d85ddb0cae76ab6e8930f5e1421820bb932e8b424ab15fd",
+      "simulate_dataset_ast_sha256": "7df2983636bdab6c20122777030678897e895d0ec3f8b82a93de7a0a21f4a199",
+      "baseline_config_ast_sha256": "412d682d343f9785c8e6856d68586e85e4dc08c041567cc6cac4d08071a75c9e",
+      "null_gradient_config_ast_sha256": "9eb8cf225844b6aa5a32268d21c12780475be5d727dd89a2202dc828ae4d35fd",
+      "baseline_config_semantic_ast_sha256": "412d682d343f9785c8e6856d68586e85e4dc08c041567cc6cac4d08071a75c9e",
+      "null_gradient_config_semantic_ast_sha256": "d9a8519fee90b53d86b7c4b3b583fda217a35f56ce3658a5761d252b20bcfadc",
+      "simulate_dataset_semantic_ast_sha256": "7df2983636bdab6c20122777030678897e895d0ec3f8b82a93de7a0a21f4a199",
+      "make_fold_ids_semantic_ast_sha256": "8276ac403f2cca650d85ddb0cae76ab6e8930f5e1421820bb932e8b424ab15fd",
+      "rng_and_protocol_calls": [
+        "np.random.default_rng(args.seed)",
+        "np.random.default_rng(rng.integers(1, 2 ** 31 - 1))",
+        "simulate_dataset(n, cfg, rep_rng)",
+        "make_fold_ids(n, args.folds, rep_rng)",
+        "rng.integers(1, 2 ** 31 - 1)"
+      ]
+    },
+    "HEAD": {
+      "driver_sha256": "89fd5e90f92d8688de271c831f5a15d9530d03dca8fa1ef4e8155d04ebb4b853",
+      "imports_common_make_fold_ids": true,
+      "local_fold_generator": false,
+      "make_fold_ids_ast_sha256": "8276ac403f2cca650d85ddb0cae76ab6e8930f5e1421820bb932e8b424ab15fd",
+      "simulate_dataset_ast_sha256": "7df2983636bdab6c20122777030678897e895d0ec3f8b82a93de7a0a21f4a199",
+      "baseline_config_ast_sha256": "412d682d343f9785c8e6856d68586e85e4dc08c041567cc6cac4d08071a75c9e",
+      "null_gradient_config_ast_sha256": "aebe66354a522556ca3b971b182ce51b7791360d56d1040bec0e01d265cac94e",
+      "baseline_config_semantic_ast_sha256": "412d682d343f9785c8e6856d68586e85e4dc08c041567cc6cac4d08071a75c9e",
+      "null_gradient_config_semantic_ast_sha256": "d9a8519fee90b53d86b7c4b3b583fda217a35f56ce3658a5761d252b20bcfadc",
+      "simulate_dataset_semantic_ast_sha256": "7df2983636bdab6c20122777030678897e895d0ec3f8b82a93de7a0a21f4a199",
+      "make_fold_ids_semantic_ast_sha256": "8276ac403f2cca650d85ddb0cae76ab6e8930f5e1421820bb932e8b424ab15fd",
+      "rng_and_protocol_calls": [
+        "np.random.default_rng(args.seed)",
+        "np.random.default_rng(rng.integers(1, 2 ** 31 - 1))",
+        "simulate_dataset(n, cfg, rep_rng)",
+        "make_fold_ids(n, args.folds, rep_rng)",
+        "rng.integers(1, 2 ** 31 - 1)"
+      ]
+    }
+  },
+  "original_driver_matches_archive": true,
+  "matched_protocol_functions": {
+    "make_fold_ids": true,
+    "simulate_dataset": true,
+    "baseline_config": true,
+    "null_gradient_config": false
+  },
+  "matched_protocol_functions_ignoring_docstrings": {
+    "make_fold_ids": true,
+    "simulate_dataset": true,
+    "baseline_config": true,
+    "null_gradient_config": true
+  },
+  "rng_and_protocol_calls_match": true,
+  "note": "null_gradient_config differs only in documentation Section 6.4\u21927.4; its executable AST matches. Original 01c563b driver imports the same common make_fold_ids used before and after this refactor."
+}

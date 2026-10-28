@@ -18,7 +18,12 @@ from time import perf_counter
 
 import numpy as np
 
-from .efficiency_ladder_design import METHODS
+from incremental_effects.continuation import fit_continuation, participant_splits, least_squares
+from incremental_effects import scores as shared_scores
+from incremental_effects.inference import standard_error
+
+
+METHODS = ("direct", "value_baseline", "tail", "prefix", "full")
 
 
 ESTIMATION_METHODS = (*METHODS[:-1], "full_post", METHODS[-1])
@@ -100,13 +105,7 @@ def _mean_and_contrast(state, coefficients, p):
 
 def _linear_fit(features, response):
     constant = bool(np.all(response == response[0]))
-    if constant:
-        # Preserve exact algebra for zero/constant derivative continuations.
-        # This is a least-squares solution, including rank-deficient designs.
-        coefficients = np.zeros(features.shape[1])
-        coefficients[0] = response[0]
-    else:
-        coefficients = np.linalg.lstsq(features, response, rcond=None)[0]
+    coefficients = least_squares(features, response, preserve_constant=True)
     if not np.all(np.isfinite(coefficients)):
         raise ArithmeticError("nonfinite working-regression coefficients")
     return coefficients, constant
@@ -130,19 +129,19 @@ def fit_two_pass(observed_states, actions, utility, *, p, start, model="full",
     derivative_model = model if derivative_model is None else derivative_model
     _validate_settings(p, start, horizon, derivative_model)
     q_started = perf_counter()
-    feature_matrices = [working_features(states[:, k], actions[:, k], model)
-                        for k in range(horizon)]
-    ranks = tuple(int(np.linalg.matrix_rank(x)) for x in feature_matrices)
-    width = feature_matrices[0].shape[1]
-    q = np.zeros((horizon, width))
-    q_constant = [False] * horizon
-    next_value = utility.copy()
-    for k in range(horizon - 1, -1, -1):
-        q[k], q_constant[k] = _linear_fit(feature_matrices[k], next_value)
-        next_value, _, _ = _mean_and_contrast(states[:, k], q[k], p)
+    ordinary = fit_continuation(
+        states, actions, p,
+        lambda state, action, k: working_features(state, action, model),
+        terminal=utility, fit_fn=lambda x, y: _linear_fit(x, y)[0],
+        predict_fn=lambda state, action, k, coef: (
+            _mean_and_contrast(state, coef, p)[2] + action * _mean_and_contrast(state, coef, p)[1]),
+        design_mean_fn=lambda state, probability, k, coef: _mean_and_contrast(state, coef, p)[0],
+        calculate_ranks=True,
+    )
+    q = np.stack(ordinary.coefficients)
     fitted = TwoPassFit(
-        float(p), int(start), model, q, np.zeros((horizon, width)), ranks,
-        tuple(q_constant), (), q_fit_seconds=perf_counter() - q_started,
+        float(p), int(start), model, q, np.zeros_like(q), ordinary.design_ranks,
+        ordinary.constant_responses, (), q_fit_seconds=perf_counter() - q_started,
     )
     return fit_derivative_pass(states, actions, fitted, derivative_model=derivative_model)
 
@@ -166,20 +165,23 @@ def fit_derivative_pass(observed_states, actions, fitted: TwoPassFit, *,
     _validate_settings(fitted.p, fitted.start, fitted.horizon, derivative_model)
     started = perf_counter()
     horizon, p, start = fitted.horizon, fitted.p, fitted.start
-    features = [working_features(states[:, k], actions[:, k], derivative_model)
-                for k in range(horizon)]
-    ranks = tuple(int(np.linalg.matrix_rank(x)) for x in features)
-    derivative = np.zeros((horizon, features[0].shape[1]))
-    derivative_constant = [False] * horizon
-    next_derivative = np.zeros(len(states))
-    for k in range(horizon - 1, -1, -1):
-        derivative[k], derivative_constant[k] = _linear_fit(
-            features[k], next_derivative
-        )
-        next_derivative, _, _ = _mean_and_contrast(states[:, k], derivative[k], p)
+    local = np.zeros_like(states)
+    for k in range(horizon):
         if k + 1 >= start:
             _, delta, _ = _mean_and_contrast(states[:, k], fitted.q_coefficients[k], p)
-            next_derivative = next_derivative + p * (1 - p) * delta
+            local[:, k] = p * (1 - p) * delta
+    derivative_fit = fit_continuation(
+        states, actions, p,
+        lambda state, action, k: working_features(state, action, derivative_model),
+        post_fit_additions=local, fit_fn=lambda x, y: _linear_fit(x, y)[0],
+        predict_fn=lambda state, action, k, coef: (
+            _mean_and_contrast(state, coef, p)[2] + action * _mean_and_contrast(state, coef, p)[1]),
+        design_mean_fn=lambda state, probability, k, coef: _mean_and_contrast(state, coef, p)[0],
+        calculate_ranks=True,
+    )
+    derivative = np.stack(derivative_fit.coefficients)
+    ranks = derivative_fit.design_ranks
+    derivative_constant = derivative_fit.constant_responses
     return replace(
         fitted, derivative_coefficients=derivative,
         constant_derivative_responses=tuple(derivative_constant),
@@ -218,16 +220,17 @@ def evaluate_two_pass(observed_states, actions, utility, fitted: TwoPassFit) -> 
     prefix_started = perf_counter()
     prefix_score = np.zeros(shape)
     prefix_score[:, 1:] = np.cumsum(tilted_score[:, :-1], axis=1)
-    prefix_control = np.sum(prefix_score * deltas * e, axis=1)
+    prefix_control = shared_scores.past_score_control(
+        actions, fitted.p, q0, q1, directions=active, contrasts=deltas)
     prefix_evaluation_seconds = perf_counter() - prefix_started
     derivative_started = perf_counter()
     for k in range(fitted.horizon):
         _, future[:, k], _ = _mean_and_contrast(
             states[:, k], fitted.derivative_coefficients[k], fitted.p
         )
-    future_control = np.sum(future * e, axis=1)
-    pre_start_future = np.sum((~active) * future * e, axis=1)
-    post_start_future = np.sum(active * future * e, axis=1)
+    future_control = shared_scores.future_score_control(actions, fitted.p, future)
+    pre_start_future = shared_scores.future_score_control(actions, fitted.p, (~active) * future)
+    post_start_future = shared_scores.future_score_control(actions, fitted.p, active * future)
     derivative_evaluation_seconds = perf_counter() - derivative_started
     controls = {
         "value": np.sum(active * means * e, axis=1),
@@ -237,7 +240,7 @@ def evaluate_two_pass(observed_states, actions, utility, fitted: TwoPassFit) -> 
         "pre_start_future": pre_start_future,
         "post_start_future": post_start_future,
     }
-    contributions = {"direct": utility * tilted_score.sum(axis=1)}
+    contributions = {"direct": shared_scores.direct_contributions(actions, fitted.p, utility, active)}
     contributions["value_baseline"] = contributions["direct"] - controls["value"]
     contributions["tail"] = contributions["value_baseline"] - controls["imbalance"]
     contributions["prefix"] = contributions["tail"] - controls["prefix"]
@@ -278,9 +281,7 @@ def crossfit_two_pass(observed_states, actions, utility, fold_ids, *, p, start,
     predictions = {name: np.zeros(states.shape)
                    for name in ("q0", "q1", "delta", "design_average", "future")}
     fits, diagnostics = {}, []
-    for label in labels:
-        valid = folds == label
-        train = ~valid
+    for label, train, valid in participant_splits(folds, len(states)):
         fitted = fit_two_pass(states[train], actions[train], utility[train],
                               p=p, start=start, model=model, derivative_model=derivative_model)
         evaluated = evaluate_two_pass(states[valid], actions[valid], utility[valid], fitted)
@@ -314,7 +315,7 @@ def crossfit_two_pass(observed_states, actions, utility, fold_ids, *, p, start,
     return {
         "contributions": contributions, "controls": controls, "predictions": predictions,
         "estimates": {name: float(values.mean()) for name, values in contributions.items()},
-        "standard_errors": {name: float(values.std(ddof=1) / np.sqrt(len(states)))
+        "standard_errors": {name: float(standard_error(values))
                             for name, values in contributions.items()},
         "fold_fits": fits, "fold_diagnostics": diagnostics,
         "timings": {name: sum(row[name] for row in diagnostics) for name in (

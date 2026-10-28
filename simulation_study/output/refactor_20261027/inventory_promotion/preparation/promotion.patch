@@ -1,0 +1,692 @@
+--- a/simulation_study/manifest.json
++++ b/simulation_study/manifest.json
+@@ -1,26 +1,69 @@
+ {
+   "schema_version": 1,
+   "scope": "All 13 simulation families; application analyses are excluded.",
+-  "provenance": "Saved manifests describe the original runs. Current source implements the engines below; historical source hashes are not assertions that saved outputs were regenerated after refactoring.",
++  "provenance": "Current pointers identify the fully rerun and independently verified refactored outputs. Baseline pointers retain the original saved evidence and its generation hashes; native manifests and both frozen source snapshots remain unchanged. Verification reports document numerical comparisons and the prototype seed limitation.",
+   "engines": {
+     "shared_incremental": {
+       "role": "estimation",
+       "description": "Family-specific regressors and folds use common continuation and incremental-score primitives.",
+-      "sources": ["incremental_effects/continuation.py", "incremental_effects/scores.py"]
++      "sources": [
++        "incremental_effects/continuation.py",
++        "incremental_effects/scores.py"
++      ]
+     },
+     "mixed_product_derivative": {
+       "role": "estimation",
+       "description": "Product-weight controls retain their finite-value algorithm; local derivative scores use the shared incremental primitives.",
+-      "sources": ["incremental_effects/continuation.py", "incremental_effects/scores.py"]
+-    },
+-    "oracle": {"role": "estimation", "description": "Exact model recursions; no fitted nuisance regression.", "sources": []},
+-    "exact": {"role": "estimation", "description": "Deterministic moments or finite-state recursion; no sampled estimator experiment.", "sources": []},
+-    "historical_standalone": {"role": "estimation", "description": "Retained one-step/Thompson prototype outside the shared fitted pipeline.", "sources": []},
+-    "participant_wald": {"role": "inference", "description": "Independent participant contributions, sample variance divided by n, and normal intervals.", "sources": ["incremental_effects/inference.py"]},
+-    "policy_covariance": {"role": "inference", "description": "Participant gradient covariance feeds the family-specific chi-square pessimistic policy criterion.", "sources": ["incremental_effects/inference.py", "simulation_study/section74_policy.py"]},
+-    "mc_spread": {"role": "inference", "description": "Monte Carlo spread of oracle summaries; displayed SD bands are not confidence intervals for the Monte Carlo mean.", "sources": []},
+-    "none": {"role": "inference", "description": "Exact calculations; no sampling interval.", "sources": []},
+-    "historical_summary": {"role": "inference", "description": "Prototype-specific replicate summaries and bands; consult its source.", "sources": []}
++      "sources": [
++        "incremental_effects/continuation.py",
++        "incremental_effects/scores.py"
++      ]
++    },
++    "oracle": {
++      "role": "estimation",
++      "description": "Exact model recursions; no fitted nuisance regression.",
++      "sources": []
++    },
++    "exact": {
++      "role": "estimation",
++      "description": "Deterministic moments or finite-state recursion; no sampled estimator experiment.",
++      "sources": []
++    },
++    "historical_standalone": {
++      "role": "estimation",
++      "description": "Retained one-step/Thompson prototype outside the shared fitted pipeline.",
++      "sources": []
++    },
++    "participant_wald": {
++      "role": "inference",
++      "description": "Independent participant contributions, sample variance divided by n, and normal intervals.",
++      "sources": [
++        "incremental_effects/inference.py"
++      ]
++    },
++    "policy_covariance": {
++      "role": "inference",
++      "description": "Participant gradient covariance feeds the family-specific chi-square pessimistic policy criterion.",
++      "sources": [
++        "incremental_effects/inference.py",
++        "simulation_study/section74_policy.py"
++      ]
++    },
++    "mc_spread": {
++      "role": "inference",
++      "description": "Monte Carlo spread of oracle summaries; displayed SD bands are not confidence intervals for the Monte Carlo mean.",
++      "sources": []
++    },
++    "none": {
++      "role": "inference",
++      "description": "Exact calculations; no sampling interval.",
++      "sources": []
++    },
++    "historical_summary": {
++      "role": "inference",
++      "description": "Prototype-specific replicate summaries and bands; consult its source.",
++      "sources": []
++    }
+   },
+   "families": [
+     {
+@@ -32,11 +75,20 @@
+       "entrypoint": "aim1_simulation_example/simulate_future_path_motivation.py",
+       "generator": "aim1_simulation_example/simulate_future_path_motivation.py:paths",
+       "estimation_engine": "oracle",
+-      "estimation_sources": ["aim1_simulation_example/simulate_future_path_motivation.py"],
++      "estimation_sources": [
++        "aim1_simulation_example/simulate_future_path_motivation.py"
++      ],
+       "inference_engine": "mc_spread",
+-      "settings_source": "aim1_simulation_example/paper_run/future_path/run_manifest.json",
+-      "output_directory": "aim1_simulation_example/paper_run/future_path",
+-      "artifacts": ["tables/sim_summary.csv", "tables/sim_time_series_summary.csv"]
++      "settings_source": "simulation_study/output/refactor_20261027/section71_future_path/run_manifest.json",
++      "output_directory": "simulation_study/output/refactor_20261027/section71_future_path",
++      "artifacts": [
++        "tables/sim_summary.csv",
++        "tables/sim_time_series_summary.csv"
++      ],
++      "baseline_output_directory": "aim1_simulation_example/paper_run/future_path",
++      "baseline_settings_source": "aim1_simulation_example/paper_run/future_path/run_manifest.json",
++      "verification_report": "simulation_study/output/refactor_20261027/comparisons/section71_future_path.json",
++      "execution_receipt": "simulation_study/output/refactor_20261027/receipts/section71_future_path.json"
+     },
+     {
+       "id": "section72_structured",
+@@ -47,11 +99,24 @@
+       "entrypoint": "simulation_study/section72_structured_comparison.py",
+       "generator": "simulation_study/section72_73_common.py:simulate_dataset",
+       "estimation_engine": "shared_incremental",
+-      "estimation_sources": ["simulation_study/section72_73_common.py", "simulation_study/section72_structured_comparison.py", "simulation_study/prefix_control.py"],
+-      "inference_engine": "participant_wald",
+-      "settings_source": "simulation_study/output/section72_structured_20261023/run_manifest.json",
+-      "output_directory": "simulation_study/output/section72_structured_20261023",
+-      "artifacts": ["section72_summary.csv", "section72_replicates.csv", "section72_paired_comparisons.csv", "section72_truth.csv"]
++      "estimation_sources": [
++        "simulation_study/section72_73_common.py",
++        "simulation_study/section72_structured_comparison.py",
++        "simulation_study/prefix_control.py"
++      ],
++      "inference_engine": "participant_wald",
++      "settings_source": "simulation_study/output/refactor_20261027/section72_structured/run_manifest.json",
++      "output_directory": "simulation_study/output/refactor_20261027/section72_structured",
++      "artifacts": [
++        "section72_summary.csv",
++        "section72_replicates.csv",
++        "section72_paired_comparisons.csv",
++        "section72_truth.csv"
++      ],
++      "baseline_output_directory": "simulation_study/output/section72_structured_20261023",
++      "baseline_settings_source": "simulation_study/output/section72_structured_20261023/run_manifest.json",
++      "verification_report": "simulation_study/output/refactor_20261027/comparisons/section72_structured.json",
++      "execution_receipt": "simulation_study/output/refactor_20261027/receipts/section72_structured.json"
+     },
+     {
+       "id": "section73_signed",
+@@ -62,11 +127,22 @@
+       "entrypoint": "simulation_study/simulate_section73_long_horizon.py",
+       "generator": "simulation_study/simulate_section73_long_horizon.py:simulate_dataset",
+       "estimation_engine": "shared_incremental",
+-      "estimation_sources": ["simulation_study/simulate_section73_long_horizon.py"],
+-      "inference_engine": "participant_wald",
+-      "settings_source": "simulation_study/output/section73_final/run_manifest.json",
+-      "output_directory": "simulation_study/output/section73_final",
+-      "artifacts": ["section73_summary.csv", "section73_replicates.csv", "section73_standardized_summary.csv", "section73_truth.csv"]
++      "estimation_sources": [
++        "simulation_study/simulate_section73_long_horizon.py"
++      ],
++      "inference_engine": "participant_wald",
++      "settings_source": "simulation_study/output/refactor_20261027/section73_signed/run_manifest.json",
++      "output_directory": "simulation_study/output/refactor_20261027/section73_signed",
++      "artifacts": [
++        "section73_summary.csv",
++        "section73_replicates.csv",
++        "section73_standardized_summary.csv",
++        "section73_truth.csv"
++      ],
++      "baseline_output_directory": "simulation_study/output/section73_final",
++      "baseline_settings_source": "simulation_study/output/section73_final/run_manifest.json",
++      "verification_report": "simulation_study/output/refactor_20261027/comparisons/section73_signed.json",
++      "execution_receipt": "simulation_study/output/refactor_20261027/receipts/section73_signed.json"
+     },
+     {
+       "id": "efficiency_ladder",
+@@ -77,12 +153,24 @@
+       "entrypoint": "simulation_study/benchmark_efficiency_ladder.py",
+       "generator": "simulation_study/benchmark_efficiency_ladder.py:generate_dataset",
+       "estimation_engine": "shared_incremental",
+-      "estimation_sources": ["simulation_study/efficiency_ladder_estimation.py", "simulation_study/prefix_control.py"],
+-      "inference_engine": "participant_wald",
+-      "settings_source": "simulation_study/output/efficiency_ladder_core_20261021_recovered/run_manifest.json",
+-      "output_directory": "simulation_study/output/efficiency_ladder_core_20261021_recovered",
+-      "artifacts": ["summary.csv", "replicates.csv", "paired_comparisons.csv", "oracle_design.json"],
+-      "notes": "The recovered directory is authoritative. efficiency_ladder_core_20261021 is its interrupted checkpoint, not an additional family. Recovery hashes document the original run."
++      "estimation_sources": [
++        "simulation_study/efficiency_ladder_estimation.py",
++        "simulation_study/prefix_control.py"
++      ],
++      "inference_engine": "participant_wald",
++      "settings_source": "simulation_study/output/refactor_20261027/efficiency_ladder/run_manifest.json",
++      "output_directory": "simulation_study/output/refactor_20261027/efficiency_ladder",
++      "artifacts": [
++        "summary.csv",
++        "replicates.csv",
++        "paired_comparisons.csv",
++        "oracle_design.json"
++      ],
++      "notes": "Fresh full run is authoritative for the refactored implementation. Its historical baseline is efficiency_ladder_core_20261021_recovered; efficiency_ladder_core_20261021 is the interrupted checkpoint of that same baseline study, not an additional family. Historical recovery provenance is preserved.",
++      "baseline_output_directory": "simulation_study/output/efficiency_ladder_core_20261021_recovered",
++      "baseline_settings_source": "simulation_study/output/efficiency_ladder_core_20261021_recovered/run_manifest.json",
++      "verification_report": "simulation_study/output/refactor_20261027/comparisons/efficiency_ladder.json",
++      "execution_receipt": "simulation_study/output/refactor_20261027/receipts/efficiency_ladder.json"
+     },
+     {
+       "id": "efficiency_ladder_exact",
+@@ -93,12 +181,21 @@
+       "entrypoint": "simulation_study/efficiency_ladder_design.py",
+       "generator": null,
+       "estimation_engine": "exact",
+-      "estimation_sources": ["simulation_study/efficiency_ladder_design.py"],
++      "estimation_sources": [
++        "simulation_study/efficiency_ladder_design.py"
++      ],
+       "inference_engine": "none",
+-      "settings_source": "simulation_study/output/efficiency_ladder_design_20261020/design_record.json",
+-      "output_directory": "simulation_study/output/efficiency_ladder_design_20261020",
+-      "artifacts": ["oracle_design.csv", "rho_design_comparison.csv"],
+-      "notes": "Library entrypoint exact_ladder_diagnostics; no Monte Carlo runner."
++      "settings_source": "simulation_study/output/refactor_20261027/efficiency_ladder_exact/design_record.json",
++      "output_directory": "simulation_study/output/refactor_20261027/efficiency_ladder_exact",
++      "artifacts": [
++        "oracle_design.csv",
++        "rho_design_comparison.csv"
++      ],
++      "notes": "Library entrypoint exact_ladder_diagnostics; no Monte Carlo runner.",
++      "baseline_output_directory": "simulation_study/output/efficiency_ladder_design_20261020",
++      "baseline_settings_source": "simulation_study/output/efficiency_ladder_design_20261020/design_record.json",
++      "verification_report": "simulation_study/output/refactor_20261027/comparisons/efficiency_ladder_exact.json",
++      "execution_receipt": "simulation_study/output/refactor_20261027/receipts/efficiency_ladder_exact.json"
+     },
+     {
+       "id": "binary_past_score",
+@@ -109,11 +206,23 @@
+       "entrypoint": "simulation_study/benchmark_prefix_control.py",
+       "generator": "simulation_study/prefix_benchmark_design.py:simulate_dataset",
+       "estimation_engine": "shared_incremental",
+-      "estimation_sources": ["simulation_study/prefix_control.py", "simulation_study/section72_73_common.py"],
+-      "inference_engine": "participant_wald",
+-      "settings_source": "simulation_study/output/prefix_benchmark_20261020/run_manifest.json",
+-      "output_directory": "simulation_study/output/prefix_benchmark_20261020",
+-      "artifacts": ["summary.csv", "replicates.csv", "paired_comparisons.csv", "oracle_diagnostics.csv"]
++      "estimation_sources": [
++        "simulation_study/prefix_control.py",
++        "simulation_study/section72_73_common.py"
++      ],
++      "inference_engine": "participant_wald",
++      "settings_source": "simulation_study/output/refactor_20261027/binary_past_score/run_manifest.json",
++      "output_directory": "simulation_study/output/refactor_20261027/binary_past_score",
++      "artifacts": [
++        "summary.csv",
++        "replicates.csv",
++        "paired_comparisons.csv",
++        "oracle_diagnostics.csv"
++      ],
++      "baseline_output_directory": "simulation_study/output/prefix_benchmark_20261020",
++      "baseline_settings_source": "simulation_study/output/prefix_benchmark_20261020/run_manifest.json",
++      "verification_report": "simulation_study/output/refactor_20261027/comparisons/binary_past_score.json",
++      "execution_receipt": "simulation_study/output/refactor_20261027/comparisons/binary_past_score.execution.json"
+     },
+     {
+       "id": "persistent_past_score",
+@@ -124,11 +233,23 @@
+       "entrypoint": "simulation_study/benchmark_persistent_prefix.py",
+       "generator": "simulation_study/persistent_state_design.py:simulate",
+       "estimation_engine": "shared_incremental",
+-      "estimation_sources": ["simulation_study/prefix_control.py", "simulation_study/section72_73_common.py"],
+-      "inference_engine": "participant_wald",
+-      "settings_source": "simulation_study/output/persistent_prefix_20261020/run_manifest.json",
+-      "output_directory": "simulation_study/output/persistent_prefix_20261020",
+-      "artifacts": ["summary.csv", "replicates.csv", "paired_comparisons.csv", "design_freeze.json"]
++      "estimation_sources": [
++        "simulation_study/prefix_control.py",
++        "simulation_study/section72_73_common.py"
++      ],
++      "inference_engine": "participant_wald",
++      "settings_source": "simulation_study/output/refactor_20261027/persistent_past_score/run_manifest.json",
++      "output_directory": "simulation_study/output/refactor_20261027/persistent_past_score",
++      "artifacts": [
++        "summary.csv",
++        "replicates.csv",
++        "paired_comparisons.csv",
++        "design_freeze.json"
++      ],
++      "baseline_output_directory": "simulation_study/output/persistent_prefix_20261020",
++      "baseline_settings_source": "simulation_study/output/persistent_prefix_20261020/run_manifest.json",
++      "verification_report": "simulation_study/output/refactor_20261027/comparisons/persistent_past_score.json",
++      "execution_receipt": "simulation_study/output/refactor_20261027/comparisons/persistent_past_score.execution.json"
+     },
+     {
+       "id": "noisy_past_score",
+@@ -139,12 +260,25 @@
+       "entrypoint": "simulation_study/benchmark_noisy_prefix.py",
+       "generator": "simulation_study/noisy_prefix_design.py:simulate",
+       "estimation_engine": "shared_incremental",
+-      "estimation_sources": ["simulation_study/prefix_control.py", "simulation_study/section72_73_common.py", "simulation_study/noisy_prefix_design.py"],
+-      "inference_engine": "participant_wald",
+-      "settings_source": "simulation_study/output/noisy_prefix_20261020/run_manifest.json",
+-      "output_directory": "simulation_study/output/noisy_prefix_20261020",
+-      "artifacts": ["summary.csv", "replicates.csv", "paired_comparisons.csv", "design_freeze.json"],
+-      "notes": "Twelve analysis cells share trajectories and folds across proxy/learner variants."
++      "estimation_sources": [
++        "simulation_study/prefix_control.py",
++        "simulation_study/section72_73_common.py",
++        "simulation_study/noisy_prefix_design.py"
++      ],
++      "inference_engine": "participant_wald",
++      "settings_source": "simulation_study/output/refactor_20261027/noisy_past_score/run_manifest.json",
++      "output_directory": "simulation_study/output/refactor_20261027/noisy_past_score",
++      "artifacts": [
++        "summary.csv",
++        "replicates.csv",
++        "paired_comparisons.csv",
++        "design_freeze.json"
++      ],
++      "notes": "Twelve analysis cells share trajectories and folds across proxy/learner variants.",
++      "baseline_output_directory": "simulation_study/output/noisy_prefix_20261020",
++      "baseline_settings_source": "simulation_study/output/noisy_prefix_20261020/run_manifest.json",
++      "verification_report": "simulation_study/output/refactor_20261027/comparisons/noisy_past_score.json",
++      "execution_receipt": "simulation_study/output/refactor_20261027/comparisons/noisy_past_score.execution.json"
+     },
+     {
+       "id": "product_weight_variance",
+@@ -155,11 +289,24 @@
+       "entrypoint": "simulation_study/simulate_product_weight_variance.py",
+       "generator": "simulation_study/section72_73_common.py:simulate_dataset",
+       "estimation_engine": "mixed_product_derivative",
+-      "estimation_sources": ["simulation_study/simulate_product_weight_variance.py", "simulation_study/section72_73_common.py"],
+-      "inference_engine": "participant_wald",
+-      "settings_source": "simulation_study/output/product_weight_variance/run_manifest.json",
+-      "output_directory": "simulation_study/output/product_weight_variance",
+-      "artifacts": ["product_weight_variance_summary.csv", "product_weight_variance_replicates.csv", "product_weight_variance_truths.csv", "product_weight_diagnostics_summary.csv"]
++      "estimation_sources": [
++        "simulation_study/simulate_product_weight_variance.py",
++        "simulation_study/section72_73_common.py"
++      ],
++      "inference_engine": "participant_wald",
++      "settings_source": "simulation_study/output/refactor_20261027/product_weight_variance/run_manifest.json",
++      "output_directory": "simulation_study/output/refactor_20261027/product_weight_variance",
++      "artifacts": [
++        "product_weight_variance_summary.csv",
++        "product_weight_variance_replicates.csv",
++        "product_weight_variance_truths.csv",
++        "product_weight_diagnostics_summary.csv"
++      ],
++      "baseline_output_directory": "simulation_study/output/product_weight_variance",
++      "baseline_settings_source": "simulation_study/output/product_weight_variance/run_manifest.json",
++      "verification_report": "simulation_study/output/refactor_20261027/comparisons/product_weight_variance.json",
++      "execution_receipt": "simulation_study/output/refactor_20261027/receipts/product_weight_variance.json",
++      "notes": "The historical fixed-seed fold protocol was restored; see simulation_study/output/refactor_20261027/comparisons/product_weight_variance_causality.json. The paper instability table is byte-identical. The final comparison retains 31 strict numeric flags involving 12 horizon-50 product_cv replicates and derived summaries. Ill-conditioned solves (condition numbers up to 2.31e26) explain the cross-runtime residuals: historical a73cb6c and corrected implementations produce bit-identical contributions for every affected replicate on the current runtime. This matched-check scope and evidence are recorded in simulation_study/output/refactor_20261027/comparisons/product_weight_variance_numeric_residuals.json."
+     },
+     {
+       "id": "appendix_utilities_tilts",
+@@ -170,11 +317,22 @@
+       "entrypoint": "simulation_study/simulate_appendix_utilities_tilts.py",
+       "generator": null,
+       "estimation_engine": "exact",
+-      "estimation_sources": ["simulation_study/simulate_appendix_utilities_tilts.py"],
++      "estimation_sources": [
++        "simulation_study/simulate_appendix_utilities_tilts.py"
++      ],
+       "inference_engine": "none",
+-      "settings_source": "simulation_study/output/appendix_tilts/run_manifest.json",
+-      "output_directory": "simulation_study/output/appendix_tilts",
+-      "artifacts": ["appendix_utility_summary.csv", "appendix_direction_summary.csv", "appendix_horizon_start_summary.csv", "appendix_value_curves.csv"]
++      "settings_source": "simulation_study/output/refactor_20261027/appendix_utilities_tilts/run_manifest.json",
++      "output_directory": "simulation_study/output/refactor_20261027/appendix_utilities_tilts",
++      "artifacts": [
++        "appendix_utility_summary.csv",
++        "appendix_direction_summary.csv",
++        "appendix_horizon_start_summary.csv",
++        "appendix_value_curves.csv"
++      ],
++      "baseline_output_directory": "simulation_study/output/appendix_tilts",
++      "baseline_settings_source": "simulation_study/output/appendix_tilts/run_manifest.json",
++      "verification_report": "simulation_study/output/refactor_20261027/comparisons/appendix_utilities_tilts.json",
++      "execution_receipt": "simulation_study/output/refactor_20261027/receipts/appendix_utilities_tilts.json"
+     },
+     {
+       "id": "retained_policy",
+@@ -185,12 +343,24 @@
+       "entrypoint": "simulation_study/simulate_section74_pessimistic_policy_improvement.py",
+       "generator": "simulation_study/section72_73_common.py:simulate_dataset",
+       "estimation_engine": "shared_incremental",
+-      "estimation_sources": ["simulation_study/section74_evaluation.py", "simulation_study/section74_policy.py", "simulation_study/section72_73_common.py"],
++      "estimation_sources": [
++        "simulation_study/section74_evaluation.py",
++        "simulation_study/section74_policy.py",
++        "simulation_study/section72_73_common.py"
++      ],
+       "inference_engine": "policy_covariance",
+-      "settings_source": "simulation_study/output/section74_final/run_manifest.json",
+-      "output_directory": "simulation_study/output/section74_final",
+-      "artifacts": ["section74_summary.csv", "section74_replicates.csv", "section74_truth.csv"],
+-      "notes": "Not in the current manuscript; bad_recommend_rate concerns true linearized improvement, not finite-value harm."
++      "settings_source": "simulation_study/output/refactor_20261027/retained_policy/run_manifest.json",
++      "output_directory": "simulation_study/output/refactor_20261027/retained_policy",
++      "artifacts": [
++        "section74_summary.csv",
++        "section74_replicates.csv",
++        "section74_truth.csv"
++      ],
++      "notes": "Not in the current manuscript; bad_recommend_rate concerns true linearized improvement, not finite-value harm.",
++      "baseline_output_directory": "simulation_study/output/section74_final",
++      "baseline_settings_source": "simulation_study/output/section74_final/run_manifest.json",
++      "verification_report": "simulation_study/output/refactor_20261027/comparisons/retained_policy.json",
++      "execution_receipt": "simulation_study/output/refactor_20261027/receipts/retained_policy.json"
+     },
+     {
+       "id": "historical_section72",
+@@ -201,12 +371,22 @@
+       "entrypoint": "simulation_study/simulate_section72_estimators.py",
+       "generator": "simulation_study/section72_73_common.py:simulate_dataset",
+       "estimation_engine": "shared_incremental",
+-      "estimation_sources": ["simulation_study/section72_73_common.py"],
+-      "inference_engine": "participant_wald",
+-      "settings_source": "simulation_study/output/section72_final/run_manifest.json",
+-      "output_directory": "simulation_study/output/section72_final",
+-      "artifacts": ["section72_summary.csv", "section72_replicates.csv", "section72_truth.csv"],
+-      "notes": "Current source reaches the shared core; saved results retain their original implementation provenance."
++      "estimation_sources": [
++        "simulation_study/section72_73_common.py"
++      ],
++      "inference_engine": "participant_wald",
++      "settings_source": "simulation_study/output/refactor_20261027/historical_section72/run_manifest.json",
++      "output_directory": "simulation_study/output/refactor_20261027/historical_section72",
++      "artifacts": [
++        "section72_summary.csv",
++        "section72_replicates.csv",
++        "section72_truth.csv"
++      ],
++      "notes": "Fresh full run uses the shared core. The baseline retains original implementation provenance; this predecessor remains scientifically historical.",
++      "baseline_output_directory": "simulation_study/output/section72_final",
++      "baseline_settings_source": "simulation_study/output/section72_final/run_manifest.json",
++      "verification_report": "simulation_study/output/refactor_20261027/comparisons/historical_section72.json",
++      "execution_receipt": "simulation_study/output/refactor_20261027/receipts/historical_section72.json"
+     },
+     {
+       "id": "historical_thompson",
+@@ -217,12 +397,43 @@
+       "entrypoint": "aim1_simulation_example/simulate_cee_vs_incremental.py",
+       "generator": "aim1_simulation_example/simulate_cee_vs_incremental.py:run_one_replicate",
+       "estimation_engine": "historical_standalone",
+-      "estimation_sources": ["aim1_simulation_example/simulate_cee_vs_incremental.py"],
++      "estimation_sources": [
++        "aim1_simulation_example/simulate_cee_vs_incremental.py"
++      ],
+       "inference_engine": "historical_summary",
+-      "settings_source": null,
+-      "output_directory": "aim1_simulation_example/paper_run",
+-      "artifacts": ["tables/sim_summary.csv", "tables/sim_time_series_summary.csv"],
+-      "notes": "No saved run manifest was found. Source defaults are not evidence of the settings used for these historical outputs."
++      "settings_source": "simulation_study/output/refactor_20261027/historical_thompson/run_manifest.json",
++      "output_directory": "simulation_study/output/refactor_20261027/historical_thompson",
++      "artifacts": [
++        "tables/sim_summary.csv",
++        "tables/sim_time_series_summary.csv"
++      ],
++      "notes": "Fresh full run has recorded n=300, T=100, R=1000, seed=20260423. All archived CSV values were empirically reproduced exactly with this selected seed. The original prototype seed remains unverified: no baseline run manifest exists, and the fresh seed was selected from the historical source default.",
++      "baseline_output_directory": "aim1_simulation_example/paper_run",
++      "baseline_settings_source": null,
++      "verification_report": "simulation_study/output/refactor_20261027/comparisons/historical_thompson.json",
++      "execution_receipt": "simulation_study/output/refactor_20261027/receipts/historical_thompson.json"
+     }
+-  ]
++  ],
++  "latest_run": {
++    "id": "refactor_20261027",
++    "date": "2026-10-27",
++    "status": "verified",
++    "family_count": 13,
++    "bundle_directory": "simulation_study/output/refactor_20261027",
++    "run_manifest": "simulation_study/output/refactor_20261027/run_manifest.json",
++    "verification_report": "simulation_study/output/refactor_20261027/integrity.json",
++    "source_snapshots": {
++      "initial": {
++        "sources": "simulation_study/output/refactor_20261027/sources.json",
++        "archive": "simulation_study/output/refactor_20261027/source_snapshot.tar.gz",
++        "sha256": "1362b94a9551b21c1e1993ae8b3c9a0e5a4985790cb1101fa29d56f49bdb6b66"
++      },
++      "product_fold_fix": {
++        "sources": "simulation_study/output/refactor_20261027/sources_product_fold_fix.json",
++        "archive": "simulation_study/output/refactor_20261027/source_snapshot_product_fold_fix.tar.gz",
++        "sha256": "6ad7b38515ba08af6176e60ba5a6379e02aa2658c452273bff462837b42ee69d"
++      }
++    },
++    "notes": "Shared estimation/inference sources are identical across snapshots. The product-specific correction restores original fixed-seed fold assignment; its driver and regression test are the only scientific source changes between snapshots. Inventory promotion occurs after validation and does not rewrite run provenance."
++  }
+ }
+--- a/simulation_study/manifest.py
++++ b/simulation_study/manifest.py
+@@ -31,7 +31,8 @@
+     """Return reference/schema errors without importing or running any study.
+ 
+     Checks the declared source files and generator symbols, settings JSON,
+-    output directories, and selected saved artifacts. Engine declarations are
++    output directories, selected saved artifacts, and optional baseline and
++    verification references. Engine declarations are
+     an inventory, not a proof of runtime call paths or numerical equivalence.
+     """
+     errors: list[str] = []
+@@ -152,6 +153,52 @@
+                 relative = path_for(artifact, f"{name} artifact")
+                 if relative is not None:
+                     file_for(str(output.relative_to(root) / artifact), f"{name} artifact")
++        baseline_fields = {"baseline_output_directory", "baseline_settings_source"}
++        if baseline_fields & family.keys():
++            if not baseline_fields <= family.keys():
++                errors.append(f"{name}: baseline output and settings fields must appear together")
++            baseline = path_for(family.get("baseline_output_directory"), f"{name} baseline output")
++            if baseline is not None and not baseline.is_dir():
++                errors.append(f"{name}: missing baseline output directory")
++            settings = family.get("baseline_settings_source")
++            if settings is not None:
++                file_for(settings, f"{name} baseline settings")
++            elif not family.get("notes"):
++                errors.append(f"{name}: missing baseline settings must be explained in notes")
++        for field in ("verification_report", "execution_receipt"):
++            if field in family:
++                file_for(family[field], f"{name} {field}")
++    latest = manifest.get("latest_run")
++    if "latest_run" in manifest:
++        if not isinstance(latest, dict):
++            errors.append("latest_run: expected an object")
++        else:
++            if not isinstance(latest.get("id"), str) or not latest["id"]:
++                errors.append("latest_run: missing id")
++            if latest.get("status") != "verified":
++                errors.append("latest_run: status must be verified")
++            if latest.get("family_count") != len(families):
++                errors.append("latest_run: family_count must match the inventory")
++            directory = path_for(latest.get("bundle_directory"), "latest_run bundle")
++            if directory is not None and not directory.is_dir():
++                errors.append("latest_run: missing bundle directory")
++            for field in ("run_manifest", "verification_report"):
++                file_for(latest.get(field), f"latest_run {field}")
++            snapshots = latest.get("source_snapshots", {})
++            if not isinstance(snapshots, dict):
++                errors.append("latest_run: source_snapshots must be an object")
++            else:
++                for variant, snapshot in snapshots.items():
++                    label = f"latest_run snapshot {variant}"
++                    if not isinstance(snapshot, dict):
++                        errors.append(f"{label}: expected an object")
++                        continue
++                    for field in ("sources", "archive"):
++                        file_for(snapshot.get(field), f"{label} {field}")
++                    digest = snapshot.get("sha256")
++                    if (not isinstance(digest, str) or len(digest) != 64
++                            or any(character not in "0123456789abcdef" for character in digest)):
++                        errors.append(f"{label}: expected a lowercase SHA256 digest")
+     return errors
+ 
+ 
+@@ -159,6 +206,13 @@
+     """Show the scientific and code pipeline for every registered family."""
+     families = manifest["families"]
+     lines = [f"Simulation inventory: {len(families)} families", manifest["scope"], ""]
++    latest = manifest.get("latest_run")
++    if latest:
++        lines.extend([
++            f"Latest run: {latest['id']} ({latest['status']}; {latest['family_count']} families)",
++            f"  Verification: {latest['verification_report']}",
++            f"  Run manifest: {latest['run_manifest']}", "",
++        ])
+     for family in families:
+         lines.extend([
+             f"[{family['status']}] {family['id']} — {family['title']}",
+@@ -170,6 +224,13 @@
+             f"  Settings: {family['settings_source'] or 'not recorded in a saved manifest'}",
+             f"  Results: {family['output_directory']}/ ({', '.join(family['artifacts'])})",
+         ])
++        if "baseline_output_directory" in family:
++            lines.append(f"  Baseline results: {family['baseline_output_directory']}/")
++            lines.append(f"  Baseline settings: {family.get('baseline_settings_source') or 'not recorded in a saved manifest'}")
++        if family.get("verification_report"):
++            lines.append(f"  Verification: {family['verification_report']}")
++        if family.get("execution_receipt"):
++            lines.append(f"  Execution: {family['execution_receipt']}")
+         if family.get("notes"):
+             lines.append(f"  Note: {family['notes']}")
+         lines.append("")
+--- a/tests/test_simulation_manifest.py
++++ b/tests/test_simulation_manifest.py
+@@ -51,8 +51,15 @@
+     assert families["section71_future_path"]["estimation_engine"] == "oracle"
+     assert families["product_weight_variance"]["estimation_engine"] == "mixed_product_derivative"
+     assert families["efficiency_ladder_exact"]["inference_engine"] == "none"
+-    assert families["historical_thompson"]["settings_source"] is None
+-    assert families["efficiency_ladder"]["output_directory"].endswith("_recovered")
++    assert families["historical_thompson"]["baseline_settings_source"] is None
++    assert families["historical_thompson"]["settings_source"].endswith("historical_thompson/run_manifest.json")
++    assert "original prototype seed remains unverified" in families["historical_thompson"]["notes"]
++    assert families["efficiency_ladder"]["baseline_output_directory"].endswith("_recovered")
++    assert data["latest_run"]["status"] == "verified"
++    for family in families.values():
++        assert family["output_directory"].endswith(f"refactor_20261027/{family['id']}")
++        assert family["output_directory"] != family["baseline_output_directory"]
++        assert family["verification_report"].endswith(f"comparisons/{family['id']}.json")
+ 
+ 
+ def test_check_is_read_only_does_not_import_study_or_compare_frozen_hashes(small_inventory, monkeypatch):
+@@ -126,3 +133,97 @@
+     (root / "saved/summary.csv").unlink()
+     assert manifest.main(["--check"]) == 1
+     assert "missing file" in capsys.readouterr().out
++
++
++@pytest.fixture
++def inventory_with_run_metadata(small_inventory):
++    root, data = small_inventory
++    baseline = root / "baseline"
++    baseline.mkdir()
++    (baseline / "settings.json").write_text('{"seed": 3}')
++    evidence = root / "evidence"
++    evidence.mkdir()
++    for name in ("comparison", "receipt", "integrity", "run_manifest", "sources"):
++        (evidence / f"{name}.json").write_text('{}')
++    (evidence / "sources.tar.gz").write_bytes(b"fixture archive")
++    data["families"][0].update(
++        baseline_output_directory="baseline",
++        baseline_settings_source="baseline/settings.json",
++        verification_report="evidence/comparison.json",
++        execution_receipt="evidence/receipt.json",
++    )
++    data["latest_run"] = {
++        "id": "fixture_run", "status": "verified", "family_count": 1,
++        "bundle_directory": "evidence", "run_manifest": "evidence/run_manifest.json",
++        "verification_report": "evidence/integrity.json",
++        "source_snapshots": {"initial": {"sources": "evidence/sources.json",
++            "archive": "evidence/sources.tar.gz", "sha256": "a" * 64}},
++    }
++    return root, data
++
++
++def test_optional_run_metadata_is_read_only_and_preserves_unknown_baseline(inventory_with_run_metadata, monkeypatch):
++    root, data = inventory_with_run_metadata
++    data["families"][0].update(baseline_settings_source=None, notes="Original seed was not recorded.")
++    before = {p.relative_to(root): p.read_bytes() for p in root.rglob("*") if p.is_file()}
++    def forbidden(*args, **kwargs):
++        raise AssertionError("metadata checks must not write")
++    monkeypatch.setattr(Path, "write_text", forbidden)
++    monkeypatch.setattr(Path, "write_bytes", forbidden)
++    assert manifest.check_manifest(data, root) == []
++    assert {p.relative_to(root): p.read_bytes() for p in root.rglob("*") if p.is_file()} == before
++    details = manifest.render_inventory(data)
++    assert "Latest run: fixture_run (verified; 1 families)" in details
++    assert "Baseline results: baseline/" in details
++    assert "Baseline settings: not recorded" in details
++    assert "Verification: evidence/comparison.json" in details
++
++
++@pytest.mark.parametrize("field,value,message", [
++    ("baseline_output_directory", "../elsewhere", "repository-relative path"),
++    ("baseline_output_directory", "missing", "missing baseline output directory"),
++    ("baseline_settings_source", "absent.json", "missing file"),
++    ("verification_report", "absent.json", "missing file"),
++    ("execution_receipt", "../receipt.json", "repository-relative path"),
++])
++def test_invalid_optional_family_references_are_reported(inventory_with_run_metadata, field, value, message):
++    root, data = inventory_with_run_metadata
++    data["families"][0][field] = value
++    assert any(message in error for error in manifest.check_manifest(data, root))
++
++
++def test_partial_baseline_metadata_is_rejected(inventory_with_run_metadata):
++    root, data = inventory_with_run_metadata
++    del data["families"][0]["baseline_settings_source"]
++    assert any("must appear together" in error for error in manifest.check_manifest(data, root))
++
++
++@pytest.mark.parametrize("field,value,message", [
++    ("family_count", 13, "family_count must match"),
++    ("status", "running", "status must be verified"),
++    ("verification_report", "absent.json", "missing file"),
++    ("bundle_directory", "absent", "missing bundle directory"),
++    ("source_snapshots", [], "source_snapshots must be an object"),
++])
++def test_invalid_latest_run_is_reported(inventory_with_run_metadata, field, value, message):
++    root, data = inventory_with_run_metadata
++    data["latest_run"][field] = value
++    assert any(message in error for error in manifest.check_manifest(data, root))
++
++
++def test_invalid_snapshot_digest_and_json_are_reported(inventory_with_run_metadata):
++    root, data = inventory_with_run_metadata
++    data["latest_run"]["source_snapshots"]["initial"]["sha256"] = "not a digest"
++    (root / "evidence/comparison.json").write_text("unfinished {")
++    errors = manifest.check_manifest(data, root)
++    assert any("SHA256 digest" in error for error in errors)
++    assert any("cannot read saved JSON" in error for error in errors)
++
++
++def test_run_metadata_does_not_expand_default_cli(inventory_with_run_metadata, monkeypatch, capsys):
++    _, data = inventory_with_run_metadata
++    monkeypatch.setattr(manifest, "load_manifest", lambda: data)
++    assert manifest.main([]) == 0
++    output = capsys.readouterr().out
++    assert len(output.splitlines()) <= 6
++    assert "Baseline results" not in output and "Latest run:" not in output

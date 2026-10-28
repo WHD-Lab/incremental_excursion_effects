@@ -1,0 +1,25 @@
+{
+  "family": "efficiency_ladder_exact",
+  "status": "completed",
+  "started_at": "2026-10-27T20:23:58.353872+00:00",
+  "command_argv": [
+    "/workspace/incremental_excursion_effects/.venv/bin/python",
+    "-u",
+    "/workspace/incremental_excursion_effects/simulation_study/output/refactor_20261027/run_exact_ladder.py",
+    "--source-root",
+    "/workspace/incremental_excursion_effects",
+    "--out",
+    "/workspace/incremental_excursion_effects/simulation_study/output/refactor_20261027/efficiency_ladder_exact"
+  ],
+  "output_directory": "simulation_study/output/refactor_20261027/efficiency_ladder_exact",
+  "source_snapshot_sha256": "1362b94a9551b21c1e1993ae8b3c9a0e5a4985790cb1101fa29d56f49bdb6b66",
+  "pid": 4042,
+  "exit_code": 0,
+  "finished_at": "2026-10-27T20:23:59.162979+00:00",
+  "elapsed_seconds": 0.8084948530004112,
+  "outputs": {
+    "design_record.json": "8487e54bf5f5f062ba1a4b46868e2315839a97fa2c8e646b6d8dbf9c414e04ed",
+    "oracle_design.csv": "be91922b41244558ec2edd406125db02d9781d55aac17304e300875ddda57768",
+    "rho_design_comparison.csv": "10670185747549bd9e51f23e9983f31556f8c579a93a67d2093cf7c775dc06c6"
+  }
+}

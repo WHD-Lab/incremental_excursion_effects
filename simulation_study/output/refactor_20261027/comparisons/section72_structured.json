@@ -1,0 +1,253 @@
+{
+  "study_id": "section72_structured",
+  "validation_at_utc": "2026-10-27T20:32:54.085979+00:00",
+  "expected_replicates_per_cell": 1000,
+  "replicate_records": 6000,
+  "complete_unique_replicates": true,
+  "finite_estimates_and_se": true,
+  "settings": {
+    "n": 300,
+    "replicates": 1000,
+    "seed": 20260511,
+    "folds": 5,
+    "workers": 1,
+    "horizon": 100
+  },
+  "manifest_output_hashes_match": {
+    "section72_replicates.csv": true,
+    "section72_summary.csv": true,
+    "section72_paired_comparisons.csv": true,
+    "section72_fold_diagnostics.csv": true,
+    "section72_timings.csv": true,
+    "section72_truth.csv": true,
+    "section72_summary.tex": true,
+    "section72_caption.tex": true,
+    "run_status.json": true
+  },
+  "summary": {
+    "old_path": "/workspace/incremental_excursion_effects/simulation_study/output/section72_structured_20261023/section72_summary.csv",
+    "new_path": "/workspace/incremental_excursion_effects/simulation_study/output/refactor_20261027/section72_structured/section72_summary.csv",
+    "old_sha256": "cb6e57c2ce369ff78a4a7141fd0991b229b6cc80802cbcb52603a0c9d2c5132f",
+    "new_sha256": "9414072645cf0984afc5b3896cef7b92d6becd574f77ede518ae513c0c8cd4a3",
+    "byte_identical": false,
+    "old_rows": 6,
+    "new_rows": 6,
+    "keys": [
+      "estimator"
+    ],
+    "old_unique_keys": 6,
+    "new_unique_keys": 6,
+    "missing_new_keys": [],
+    "extra_new_keys": [],
+    "columns": {
+      "bias": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "bias_mcse": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "coverage": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "coverage_mcse": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "eff_bound_se": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "empirical_sd": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "empirical_variance_ratio_to_bound": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "empirical_variance_times_n": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "estimator": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": null,
+        "beyond_tolerance": 0
+      },
+      "failed_or_invalid_replicates": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "mc_sd": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "mean_estimate": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "mean_se": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "mean_se_mcse": {
+        "exact_mismatches": 1,
+        "max_absolute_difference": 6.776263578034403e-21,
+        "beyond_tolerance": 0
+      },
+      "mean_se_over_sd": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "missing_replicates": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "mse": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "mse_mcse": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "mse_ratio_to_bound": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "mse_times_n": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "n": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "oracle_efficient_variance": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "planned_replicates": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "rel_eff_vs_direct": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "rmse": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "scenario": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": null,
+        "beyond_tolerance": 0
+      },
+      "status": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": null,
+        "beyond_tolerance": 0
+      },
+      "successful_replicates": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "truth": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "var_ratio_vs_eff_bound": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      }
+    }
+  },
+  "replicates": {
+    "old_path": "/workspace/incremental_excursion_effects/simulation_study/output/section72_structured_20261023/section72_replicates.csv",
+    "new_path": "/workspace/incremental_excursion_effects/simulation_study/output/refactor_20261027/section72_structured/section72_replicates.csv",
+    "old_sha256": "d5a6616358b9d8dfab508e924df0116cb7d5857a4bad1e6c7e4ea3bc3c5a433b",
+    "new_sha256": "3ddf9fbfb0417dc056747383aec3f3a1e190a357c8f4a6a795803a331aad7661",
+    "byte_identical": false,
+    "old_rows": 6000,
+    "new_rows": 6000,
+    "keys": [
+      "replicate",
+      "estimator"
+    ],
+    "old_unique_keys": 6000,
+    "new_unique_keys": 6000,
+    "missing_new_keys": [],
+    "extra_new_keys": [],
+    "columns": {
+      "covered": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "estimate": {
+        "exact_mismatches": 819,
+        "max_absolute_difference": 2.0816681711721685e-17,
+        "beyond_tolerance": 0
+      },
+      "estimator": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": null,
+        "beyond_tolerance": 0
+      },
+      "replicate": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "se": {
+        "exact_mismatches": 244,
+        "max_absolute_difference": 3.469446951953614e-18,
+        "beyond_tolerance": 0
+      }
+    }
+  },
+  "tables": {
+    "section72_caption.tex": {
+      "byte_identical": true,
+      "text_identical": true,
+      "old_sha256": "b72f7fda9d50f64699d539ba01590ad131c00b4c7fb04fb97cf543ea57f7e6c3",
+      "new_sha256": "b72f7fda9d50f64699d539ba01590ad131c00b4c7fb04fb97cf543ea57f7e6c3"
+    },
+    "section72_summary.tex": {
+      "byte_identical": true,
+      "text_identical": true,
+      "old_sha256": "7549eee9764c62d516ebc861b45bab34286dbd35a8e8cc6a25c5f7582fc17f1b",
+      "new_sha256": "7549eee9764c62d516ebc861b45bab34286dbd35a8e8cc6a25c5f7582fc17f1b"
+    }
+  }
+}

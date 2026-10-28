@@ -1,0 +1,12 @@
+\begin{tabular}{llcccccc}
+\hline
+Target & Estimator & Truth & Bias & MC s.d. & RMSE & Coverage & Rel. eff. \\
+\hline
+$g^{(2)}$ & Direct score & 0.0112 & 0.0013 & 0.1176 & 0.1175 & 0.943 & 1.00 \\
+$g^{(2)}$ & Augmented, tail (5-fold) & 0.0112 & $-0.0003$ & 0.0088 & 0.0088 & 0.950 & 177.98 \\
+$g^{(2)}$ & Oracle tail regression & 0.0112 & $-0.0002$ & 0.0088 & 0.0088 & 0.951 & 179.03 \\
+$g^{(3)}$ & Direct score & 0.0000 & 0.0045 & 0.1150 & 0.1150 & 0.955 & 1.00 \\
+$g^{(3)}$ & Augmented, tail (5-fold) & 0.0000 & 0.0001 & 0.0089 & 0.0089 & 0.947 & 165.99 \\
+$g^{(3)}$ & Oracle tail regression & 0.0000 & 0.0002 & 0.0089 & 0.0089 & 0.947 & 165.48 \\
+\hline
+\end{tabular}

@@ -1,0 +1,31 @@
+{
+  "id": "tests",
+  "status": "completed",
+  "command_argv": [
+    "/workspace/incremental_excursion_effects/.venv/bin/python",
+    "-m",
+    "pytest"
+  ],
+  "cwd": "/workspace/incremental_excursion_effects",
+  "started_at": "2026-10-27T20:27:12.030823+00:00",
+  "environment_overrides": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "source_snapshot_sha256": "1362b94a9551b21c1e1993ae8b3c9a0e5a4985790cb1101fa29d56f49bdb6b66",
+  "source_file_count": 98,
+  "log": "simulation_study/output/refactor_20261027/logs/tests.log",
+  "pid": 4297,
+  "exit_code": 0,
+  "finished_at": "2026-10-27T20:29:04.057377+00:00",
+  "elapsed_seconds": 112.02147244099979,
+  "summary": "======================= 660 passed in 110.80s (0:01:50) ========================",
+  "test_counts": {
+    "passed": 660
+  },
+  "source_hashes_unchanged": true,
+  "changed_sources": [],
+  "log_sha256": "139582af5bc0fe13949da8aaab6e437a248427d4e72fb3780ff65cdee6254fae"
+}

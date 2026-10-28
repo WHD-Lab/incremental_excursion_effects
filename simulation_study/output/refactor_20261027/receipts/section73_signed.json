@@ -1,0 +1,73 @@
+{
+  "study_id": "section73_signed",
+  "command": "uv run --locked python -m simulation_study.simulate_section73_long_horizon --n 300 --r 1000 --seed 20260511 --folds 5 --out simulation_study/output/refactor_20261027/section73_signed",
+  "argv": [
+    "uv",
+    "run",
+    "--locked",
+    "python",
+    "-m",
+    "simulation_study.simulate_section73_long_horizon",
+    "--n",
+    "300",
+    "--r",
+    "1000",
+    "--seed",
+    "20260511",
+    "--folds",
+    "5",
+    "--out",
+    "simulation_study/output/refactor_20261027/section73_signed"
+  ],
+  "cwd": "/workspace/incremental_excursion_effects",
+  "started_at_utc": "2026-10-27T20:32:54.169798+00:00",
+  "status": "complete",
+  "environment_overrides": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "PYTHONUNBUFFERED": "1",
+    "UV_CACHE_DIR": "/tmp/core-rerun-uv-cache"
+  },
+  "log": "/workspace/incremental_excursion_effects/simulation_study/output/refactor_20261027/logs/section73_signed.log",
+  "pid": 4903,
+  "ended_at_utc": "2026-10-27T20:43:00.476594+00:00",
+  "runtime_seconds": 606.3065434599998,
+  "exit_code": 0,
+  "source_snapshot_archive_sha256": "1362b94a9551b21c1e1993ae8b3c9a0e5a4985790cb1101fa29d56f49bdb6b66",
+  "additional_commands": [
+    {
+      "study_id": "section73_signed",
+      "command": "uv run --locked python -m simulation_study.render_section73_augmented --source simulation_study/output/refactor_20261027/section73_signed --out simulation_study/output/refactor_20261027/section73_signed",
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "python",
+        "-m",
+        "simulation_study.render_section73_augmented",
+        "--source",
+        "simulation_study/output/refactor_20261027/section73_signed",
+        "--out",
+        "simulation_study/output/refactor_20261027/section73_signed"
+      ],
+      "cwd": "/workspace/incremental_excursion_effects",
+      "started_at_utc": "2026-10-27T20:43:00.477514+00:00",
+      "status": "complete",
+      "environment_overrides": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "PYTHONUNBUFFERED": "1",
+        "UV_CACHE_DIR": "/tmp/core-rerun-uv-cache"
+      },
+      "log": "/workspace/incremental_excursion_effects/simulation_study/output/refactor_20261027/logs/section73_signed.render.log",
+      "pid": 5358,
+      "ended_at_utc": "2026-10-27T20:43:00.574709+00:00",
+      "runtime_seconds": 0.0968282779999754,
+      "exit_code": 0
+    }
+  ]
+}

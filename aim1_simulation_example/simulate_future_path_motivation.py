@@ -1,5 +1,5 @@
 """Generate the Section 7.1 long-run simulation table, figure, and manifest."""
-import argparse, csv, hashlib, json, subprocess
+import argparse, csv, hashlib, json, shlex, subprocess
 from pathlib import Path
 import numpy as np
 
@@ -153,6 +153,21 @@ def parse_names(raw):
     if bad: raise argparse.ArgumentTypeError(f"Unknown direction(s): {', '.join(bad)}; choose from {', '.join(NAMES)}")
     return names
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def reproduction_argv(args):
+    """Record normalized arguments without losing output paths or plot options."""
+    argv = [
+        "python3", "aim1_simulation_example/simulate_future_path_motivation.py",
+        "--n", str(args.n), "--t", str(args.horizon),
+        "--r", str(args.replicates), "--seed", str(args.seed),
+        "--directions", ",".join(args.directions), "--out", str(args.out),
+    ]
+    if args.skip_plots:
+        argv.append("--skip-plots")
+    return argv
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__); p.add_argument("--n",type=int,default=CFG["n"]); p.add_argument("--t",type=int,dest="horizon",default=CFG["horizon"]); p.add_argument("--r",type=int,dest="replicates",default=CFG["replicates"]); p.add_argument("--seed",type=int,default=CFG["seed"]); p.add_argument("--directions",type=parse_names,default=list(NAMES)); p.add_argument("--out",type=Path,default=Path("aim1_simulation_example/paper_run/future_path")); p.add_argument("--skip-plots",action="store_true"); a=p.parse_args()
     if set(a.directions)!=set(NAMES): raise ValueError("Paper-facing outputs require common and personalized directions")
@@ -171,7 +186,8 @@ def main():
     if not a.skip_plots: files.append(out/"figures"/"sim_future_path_effects.pdf")
     try: commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True,stderr=subprocess.DEVNULL).strip()
     except Exception: commit=None
-    cmd=f"python3 aim1_simulation_example/simulate_future_path_motivation.py --n {a.n} --t {a.horizon} --r {a.replicates} --seed {a.seed} --directions common,personalized --out aim1_simulation_example/paper_run/future_path"
-    manifest=dict(script="aim1_simulation_example/simulate_future_path_motivation.py",script_sha256=digest(Path(__file__).resolve()),command=cmd,git_commit_at_generation=commit,config=c,utility="U_t=(T-t+1)^{-1} sum_{v=t}^T Y_{v+1}",directions=dict(common="g_u(X,Z_u)=1",personalized="g_u(X,Z_u)=X"),finite_difference_check=dict(epsilon=eps,central_differences=checks,recursion_derivatives={name:float(e["truth"][name][0]) for name in a.directions}),band_definition="pointwise mean plus/minus 1.96 Monte Carlo standard deviations",outputs={str(x.relative_to(out)):digest(x) for x in files}); (out/"run_manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
+    command_argv = reproduction_argv(a)
+    cmd = shlex.join(command_argv)
+    manifest=dict(script="aim1_simulation_example/simulate_future_path_motivation.py",script_sha256=digest(Path(__file__).resolve()),command=cmd,command_argv=command_argv,git_commit_at_generation=commit,config=c,utility="U_t=(T-t+1)^{-1} sum_{v=t}^T Y_{v+1}",directions=dict(common="g_u(X,Z_u)=1",personalized="g_u(X,Z_u)=X"),finite_difference_check=dict(epsilon=eps,central_differences=checks,recursion_derivatives={name:float(e["truth"][name][0]) for name in a.directions}),band_definition="pointwise mean plus/minus 1.96 Monte Carlo standard deviations",outputs={str(x.relative_to(out)):digest(x) for x in files}); (out/"run_manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
     print(json.dumps({k:stats(v) for k,v in metrics.items()},indent=2))
 if __name__=="__main__": main()

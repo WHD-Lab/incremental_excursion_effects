@@ -1,14 +1,27 @@
+import copy
+import hashlib
+from dataclasses import replace
+
 import numpy as np
 import pytest
 
-from simulation_study.section72_73_common import SimConfig
+from simulation_study.section72_73_common import (
+    SimConfig,
+    baseline_config,
+    make_fold_ids as common_fold_ids,
+    simulate_dataset,
+)
 from simulation_study.simulate_product_weight_variance import (
     effective_sample_size,
     exact_baseline_weight_moments,
     exact_boundary_policy_value,
     exact_product_weighted_utility_variance,
+    make_fold_ids,
     product_controls,
+    product_estimators,
     product_weight,
+    se_from_contrib,
+    signed_tail_regression_estimator,
 )
 
 
@@ -98,3 +111,31 @@ def test_product_controls_have_zero_population_mean_for_one_step_histories():
         atol=1e-15,
         rtol=0.0,
     )
+
+
+def test_archived_first_production_replicate_preserves_fold_order_and_estimates():
+    # Archived product-weight run: seed 20260702, n=300, horizon=5, replicate=1.
+    # These golden values come from the original a73cb6c driver and saved CSV,
+    # whose manifest script hash is d0a52eda1abc3b4487586106fad98b56cd8ac68f42a7ff16970978993ba934fe.
+    seed = np.random.default_rng(20260702).integers(1, 2**63 - 1)
+    rng = np.random.default_rng(seed)
+    cfg = replace(baseline_config(), horizon=5)
+    data = simulate_dataset(300, cfg, rng)
+    other_rng = copy.deepcopy(rng)
+    folds = make_fold_ids(300, 5, rng)
+
+    assert hashlib.sha256(folds.astype("<i8").tobytes()).hexdigest() == (
+        "b1d9a46b3d95a27a867d5aeb1cf5f7746af67ea3c0420d54340e50d9f00565b7"
+    )
+    np.testing.assert_array_equal(np.bincount(folds), np.full(5, 60))
+    assert np.count_nonzero(folds != common_fold_ids(300, 5, other_rng)) == 248
+
+    _, contributions, _ = product_estimators(data, cfg, .95, .05, folds, 1e-8)
+    contributions["derivative_tail"] = signed_tail_regression_estimator(data, cfg, folds)
+    expected = {
+        "product_cv": (0.3074096683621313, 0.0514767409445377),
+        "derivative_tail": (0.0178935932211113, 0.0112453305945517),
+    }
+    for estimator, (estimate, se) in expected.items():
+        np.testing.assert_allclose(contributions[estimator].mean(), estimate, atol=1e-12, rtol=1e-10)
+        np.testing.assert_allclose(se_from_contrib(contributions[estimator]), se, atol=1e-12, rtol=1e-10)

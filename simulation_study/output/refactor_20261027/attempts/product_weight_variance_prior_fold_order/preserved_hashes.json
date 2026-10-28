@@ -1,0 +1,16 @@
+{
+  "receipt.json": "5fb62246dfb409221c4649e67e68aac51979636be58aec4671f4f6d4b74b0227",
+  "run.log": "d6bfe3fdef4bdf3886fa56f0881601beae2304540125b1488c17a4e1c23122a3",
+  "runner.py": "0601a9cd5299d220bac6ef86c7e797998f3a3a19b268edede4b123121cf39e87",
+  "comparison.json": "74c55371a537aa368cb85d7c33a7a7e645a85900ee0aa102122de9e922d188c9",
+  "outputs/product_weight_variance_summary.tex": "0cd925a7da00bfeda77a911c991ccbe92396bb5f26e8422f14bb6bd1a619597d",
+  "outputs/run_manifest.json": "56556e1270469ea7b06dddd64af4631802d4a8c4f406f95dde02a74b0068ea88",
+  "outputs/product_weight_instability_summary.tex": "1dcc6943f2d32fa95faa0a800dd6543c231f0e1275fc4c221938802293315999",
+  "outputs/product_weight_variance_truths.csv": "802c8109f7ffdc60165617c86149937f5a8fe7fdaf715ffab74c2cc31119f885",
+  "outputs/product_weight_diagnostics_summary.csv": "94f071d2347547e8860402b2276d09149548d74ca6916ca172cdf4e43a371440",
+  "outputs/product_weight_variance_summary.csv": "d35d88fad99648f3a1c6b62c0646b29f34c8317c4b7c8a23798d311907b0f399",
+  "outputs/product_weight_diagnostics_replicates.csv": "68dcfbb93dd1d240c1a65a97e7a8f1d75174e3c284a9707f44aebde7910abf4e",
+  "outputs/product_weight_variance_replicates.csv": "3c24fb595fae868d5b287f4b84caa6a61e2716f13b5a159bb578dabc04b40d46",
+  "outputs/runner_claim.json": "a319a37982722b47f7f640fda7ace9feda7cacdf86ea3bcdf8182d9a4bed251f",
+  "outputs/product_weight_variance_caption.tex": "c5ad2dbf2422a802fd5142b43ff782e8a8ab2296f0461972522396240419c16f"
+}

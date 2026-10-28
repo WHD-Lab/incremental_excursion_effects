@@ -1,0 +1,184 @@
+{
+  "study_id": "section73_signed",
+  "validation_at_utc": "2026-10-27T20:43:00.596676+00:00",
+  "expected_replicates_per_cell": 1000,
+  "replicate_records": 6000,
+  "complete_unique_replicates": true,
+  "finite_estimates_and_se": true,
+  "settings": {
+    "n": 300,
+    "replicates": 1000,
+    "seed": 20260511,
+    "folds": 5,
+    "horizon": 100
+  },
+  "manifest_output_hashes_match": {
+    "section73_truth.csv": true,
+    "section73_standardization.csv": true,
+    "section73_replicates.csv": true,
+    "section73_summary.csv": true,
+    "section73_summary.tex": true,
+    "section73_standardization.tex": true,
+    "section73_standardized_summary.csv": true,
+    "section73_standardized_summary.tex": true,
+    "section73_caption.tex": true
+  },
+  "summary": {
+    "old_path": "/workspace/incremental_excursion_effects/simulation_study/output/section73_final/section73_summary.csv",
+    "new_path": "/workspace/incremental_excursion_effects/simulation_study/output/refactor_20261027/section73_signed/section73_summary.csv",
+    "old_sha256": "9f0403210269f47910c1963346982507c274130aa7d81f7efd7813247b1d298a",
+    "new_sha256": "9786cd1557730c89494bcb8d11497531e07246b39786331ec64cbbf2b6b88482",
+    "byte_identical": false,
+    "old_rows": 6,
+    "new_rows": 6,
+    "keys": [
+      "target",
+      "estimator"
+    ],
+    "old_unique_keys": 6,
+    "new_unique_keys": 6,
+    "missing_new_keys": [],
+    "extra_new_keys": [],
+    "columns": {
+      "bias": {
+        "exact_mismatches": 5,
+        "max_absolute_difference": 7.979727989493313e-17,
+        "beyond_tolerance": 0
+      },
+      "coverage": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "estimator": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": null,
+        "beyond_tolerance": 0
+      },
+      "mc_sd": {
+        "exact_mismatches": 1,
+        "max_absolute_difference": 1.734723475976807e-18,
+        "beyond_tolerance": 0
+      },
+      "mean_estimate": {
+        "exact_mismatches": 2,
+        "max_absolute_difference": 5.377642775528102e-17,
+        "beyond_tolerance": 0
+      },
+      "mean_se": {
+        "exact_mismatches": 2,
+        "max_absolute_difference": 1.734723475976807e-18,
+        "beyond_tolerance": 0
+      },
+      "rel_eff_vs_direct": {
+        "exact_mismatches": 1,
+        "max_absolute_difference": 1.1368683772161603e-13,
+        "beyond_tolerance": 0
+      },
+      "rmse": {
+        "exact_mismatches": 3,
+        "max_absolute_difference": 1.3877787807814457e-17,
+        "beyond_tolerance": 0
+      },
+      "target": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": null,
+        "beyond_tolerance": 0
+      },
+      "truth": {
+        "exact_mismatches": 6,
+        "max_absolute_difference": 2.6020852139652106e-17,
+        "beyond_tolerance": 0
+      }
+    }
+  },
+  "replicates": {
+    "old_path": "/workspace/incremental_excursion_effects/simulation_study/output/section73_final/section73_replicates.csv",
+    "new_path": "/workspace/incremental_excursion_effects/simulation_study/output/refactor_20261027/section73_signed/section73_replicates.csv",
+    "old_sha256": "f149817415e427a59c5ae7a2e1bba783edae320f892a9ba2ff3aea36850e67b0",
+    "new_sha256": "b6a0af4e79bf333d62b77072e7ad3b4b8e210924adeacaab0daa7fa03aa67c9d",
+    "byte_identical": false,
+    "old_rows": 6000,
+    "new_rows": 6000,
+    "keys": [
+      "replicate",
+      "target",
+      "estimator"
+    ],
+    "old_unique_keys": 6000,
+    "new_unique_keys": 6000,
+    "missing_new_keys": [],
+    "extra_new_keys": [],
+    "columns": {
+      "covered": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "estimate": {
+        "exact_mismatches": 5357,
+        "max_absolute_difference": 5.429684479807406e-16,
+        "beyond_tolerance": 0
+      },
+      "estimator": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": null,
+        "beyond_tolerance": 0
+      },
+      "replicate": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "beyond_tolerance": 0
+      },
+      "se": {
+        "exact_mismatches": 2802,
+        "max_absolute_difference": 6.245004513516506e-17,
+        "beyond_tolerance": 0
+      },
+      "target": {
+        "exact_mismatches": 0,
+        "max_absolute_difference": null,
+        "beyond_tolerance": 0
+      }
+    }
+  },
+  "tables": {
+    "section73_augmented_caption.tex": {
+      "byte_identical": true,
+      "text_identical": true,
+      "old_sha256": "0b5619c8c038db9f193dc098b2fe213570ab4859b45903b1cd4f15cb5234f333",
+      "new_sha256": "0b5619c8c038db9f193dc098b2fe213570ab4859b45903b1cd4f15cb5234f333"
+    },
+    "section73_augmented_summary.tex": {
+      "byte_identical": true,
+      "text_identical": true,
+      "old_sha256": "58d060d1874f4a45bbed5280227722b0edc657affc6a5d6da0ea7bd4c069ec77",
+      "new_sha256": "58d060d1874f4a45bbed5280227722b0edc657affc6a5d6da0ea7bd4c069ec77"
+    },
+    "section73_caption.tex": {
+      "byte_identical": true,
+      "text_identical": true,
+      "old_sha256": "4279aa1abefe5122d0c96c39d8aad2f218705361ce6e30cb23a77feda9f450cd",
+      "new_sha256": "4279aa1abefe5122d0c96c39d8aad2f218705361ce6e30cb23a77feda9f450cd"
+    },
+    "section73_standardization.tex": {
+      "byte_identical": false,
+      "text_identical": false,
+      "old_sha256": "d79e673f3f5a6df3a871898600f4defe1a206654ad41fb0db110dd27bf246329",
+      "new_sha256": "60abcecfca74142ed8688837741013bdb7b9f82a3a3e969e9a428731e7ae2a57",
+      "difference_note": "Only g_s3 D_net rendering differs: historical 0.0000 versus rerun -0.0000, from floating-point signed near-zero denominator; all other lines equal."
+    },
+    "section73_standardized_summary.tex": {
+      "byte_identical": true,
+      "text_identical": true,
+      "old_sha256": "dd8d7655a7ae2691705aeb95cfc6611f0802778184d9aaf16f716590679a35d8",
+      "new_sha256": "dd8d7655a7ae2691705aeb95cfc6611f0802778184d9aaf16f716590679a35d8"
+    },
+    "section73_summary.tex": {
+      "byte_identical": true,
+      "text_identical": true,
+      "old_sha256": "bffaabfc7a85393565b518f29e6425f76406087a7f83de8120f3fe10d5a7bae9",
+      "new_sha256": "bffaabfc7a85393565b518f29e6425f76406087a7f83de8120f3fe10d5a7bae9"
+    }
+  }
+}

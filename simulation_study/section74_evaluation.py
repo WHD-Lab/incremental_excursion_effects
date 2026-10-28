@@ -37,6 +37,9 @@ else:
     )
 
 
+from incremental_effects.scores import augmented_contributions, direct_contributions
+
+
 def exact_gradient_metric(
     exact: dict[str, object], cfg: SimConfig
 ) -> tuple[np.ndarray, np.ndarray]:
@@ -146,64 +149,30 @@ def oracle_q_for_dataset(
     return q_obs, q0, q1
 
 
-def gradient_contributions(
-    dataset: dict[str, np.ndarray], exact: dict[str, object], cfg: SimConfig
-) -> np.ndarray:
+def gradient_contributions(dataset, exact, cfg):
     """Oracle-tail individual gradient pseudo-outcomes."""
-    n = dataset["states"].shape[0]
-    weights = exact["weights"]
-    tails = tail_utilities(dataset["outcomes"], weights)
-    q_obs, q0, q1 = oracle_q_for_dataset(dataset, exact, cfg)
-    contrib = np.zeros((n, 5), dtype=float)
-    for u in range(cfg.horizon):
-        time_idx = u + 1
-        feats = policy_features(dataset["states"][:, u, :], time_idx, cfg)
-        a = dataset["actions"][:, u]
-        p = dataset["probs"][:, u]
-        term = (a - p) * (tails[:, u] - q_obs[:, u]) + p * (1 - p) * (
-            q1[:, u] - q0[:, u]
-        )
-        contrib += feats * term[:, None]
-    return contrib
+    directions = np.stack([policy_features(dataset["states"][:, k], k + 1, cfg)
+                           for k in range(cfg.horizon)], axis=1)
+    return augmented_contributions(
+        dataset["actions"], dataset["probs"], tail_utilities(dataset["outcomes"], exact["weights"]),
+        *oracle_q_for_dataset(dataset, exact, cfg), directions=directions)
 
 
-def crossfit_gradient_contributions(
-    dataset: dict[str, np.ndarray],
-    cfg: SimConfig,
-    weights: np.ndarray,
-    fold_ids: np.ndarray,
-) -> np.ndarray:
+def crossfit_gradient_contributions(dataset, cfg, weights, fold_ids):
     """Cross-fitted tail-regression individual gradient pseudo-outcomes."""
-    tails = tail_utilities(dataset["outcomes"], weights)
-    q_obs, q0, q1 = crossfit_tail_predictions(
-        dataset,
-        weights,
-        cfg,
-        fold_ids,
-    )
-    contrib = np.zeros((dataset["states"].shape[0], 5), dtype=float)
-    for u in range(cfg.horizon):
-        feats = policy_features(dataset["states"][:, u, :], u + 1, cfg)
-        a = dataset["actions"][:, u]
-        p = dataset["probs"][:, u]
-        scalar = (a - p) * (tails[:, u] - q_obs[:, u]) + p * (1 - p) * (
-            q1[:, u] - q0[:, u]
-        )
-        contrib += feats * scalar[:, None]
-    return contrib
+    directions = np.stack([policy_features(dataset["states"][:, k], k + 1, cfg)
+                           for k in range(cfg.horizon)], axis=1)
+    return augmented_contributions(
+        dataset["actions"], dataset["probs"], tail_utilities(dataset["outcomes"], weights),
+        *crossfit_tail_predictions(dataset, weights, cfg, fold_ids), directions=directions)
 
 
-def direct_gradient_contributions(
-    dataset: dict[str, np.ndarray], cfg: SimConfig, weights: np.ndarray
-) -> np.ndarray:
+def direct_gradient_contributions(dataset, cfg, weights):
     """Direct-score individual gradient contributions."""
-    n = dataset["states"].shape[0]
-    utility = full_utility(dataset["outcomes"], weights)
-    score = np.zeros((n, 5), dtype=float)
-    for u in range(cfg.horizon):
-        feats = policy_features(dataset["states"][:, u, :], u + 1, cfg)
-        score += feats * (dataset["actions"][:, u] - dataset["probs"][:, u])[:, None]
-    return utility[:, None] * score
+    directions = np.stack([policy_features(dataset["states"][:, k], k + 1, cfg)
+                           for k in range(cfg.horizon)], axis=1)
+    return direct_contributions(dataset["actions"], dataset["probs"],
+                                full_utility(dataset["outcomes"], weights), directions)
 
 
 def estimate_metric(dataset: dict[str, np.ndarray], cfg: SimConfig) -> np.ndarray:

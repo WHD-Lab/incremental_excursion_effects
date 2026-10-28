@@ -17,6 +17,10 @@ import time
 
 import numpy as np
 
+from incremental_effects.inference import interval_covers, standard_error
+
+from .provenance import shared_source_hashes
+
 from .prefix_benchmark_design import (
     exact_prefix_diagnostics,
     oracle_prefix_contributions,
@@ -30,7 +34,6 @@ from .section72_73_common import (
     exact_recursions,
     file_sha256,
     make_fold_ids,
-    se_from_contrib,
     write_csv,
     write_run_manifest,
 )
@@ -86,7 +89,7 @@ def run_replicate(job: tuple[str, int]) -> tuple[list[dict], list[dict]]:
     for method in METHODS:
         values = contributions[method]
         estimate = float(np.mean(values))
-        se = se_from_contrib(values)
+        se = standard_error(values)
         rows.append(
             {
                 "scenario": scenario,
@@ -98,7 +101,7 @@ def run_replicate(job: tuple[str, int]) -> tuple[list[dict], list[dict]]:
                 "truth": float(exact["theta"]),
                 "estimate": estimate,
                 "se": se,
-                "covered": int(abs(estimate - exact["theta"]) <= 1.96 * se),
+                "covered": int(interval_covers(estimate, se, exact["theta"], critical_value=1.96)),
             }
         )
     diagnostics = [
@@ -131,7 +134,7 @@ def summarize(records: list[dict], oracle: dict, n: int) -> list[dict]:
                     "truth": truth,
                     "mean_estimate": float(np.mean(estimates)),
                     "bias": float(np.mean(error)),
-                    "bias_mcse": float(np.sqrt(variance / r)),
+                    "bias_mcse": standard_error(estimates),
                     "mc_sd": float(np.sqrt(variance)),
                     "mc_variance": variance,
                     "rmse": float(np.sqrt(np.mean(error**2))),
@@ -196,13 +199,9 @@ def paired_comparisons(
                     "variance_ratio_ci_upper": float(upper),
                     "variance_reduction_percent": 100 * (1 - variance / base_var),
                     "paired_mse_difference": float(np.mean(mse_diff)),
-                    "paired_mse_difference_mcse": float(
-                        np.std(mse_diff, ddof=1) / np.sqrt(len(ids))
-                    ),
+                    "paired_mse_difference_mcse": standard_error(mse_diff),
                     "paired_estimate_difference": float(np.mean(values - base)),
-                    "paired_estimate_difference_mcse": float(
-                        np.std(values - base, ddof=1) / np.sqrt(len(ids))
-                    ),
+                    "paired_estimate_difference_mcse": standard_error(values - base),
                     "bootstrap_replicates": bootstrap_reps,
                     "usable_bootstrap_replicates": int(usable_bootstrap.sum()),
                 }
@@ -377,8 +376,8 @@ def main() -> None:
         "comparison": "Identical trajectories and outer folds for all methods.",
         "uncertainty": "Paired percentile bootstrap over Monte Carlo replicate IDs.",
         "oracle_rows": "Diagnostics only; true nuisance functions are unavailable in practice.",
-        "source_hashes": {str(path.relative_to(Path.cwd())): file_sha256(path)
-                          for path in code_paths},
+        "source_hashes": {**{str(path.relative_to(Path.cwd())): file_sha256(path)
+                            for path in code_paths}, **shared_source_hashes()},
     }
     write_run_manifest(
         args.out / "run_manifest.json", script_path=Path(__file__),

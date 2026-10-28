@@ -1,0 +1,46 @@
+{
+  "created_at_utc": "2026-10-27T20:25:48.954895+00:00",
+  "reason": "Coordinate pending families within four effective CPU cores; current binary run remains untouched.",
+  "current_binary_session": 29581,
+  "current_binary_uv_pid": 3495,
+  "current_binary_python_pid": 3498,
+  "original_orchestration": "run_c_benchmarks_20261027.original.py",
+  "original_orchestration_sha256": "3848535fe3bcdfa576f15f7730b36a94ffe782dcc7b99c4ab6f3f65d65c9358e",
+  "hold_marker": "persistent_past_score/ORCHESTRATION_HOLD.txt",
+  "pending_scheduler": "run_pending_c_benchmarks.py",
+  "allocation_file": "c_benchmark_workers.json",
+  "pending_allocations": {
+    "persistent_past_score": 1,
+    "noisy_past_score": 2
+  },
+  "scientific_source_changes": false,
+  "expected_original_scheduler_exit": "After binary receipt and validation, it refuses nonempty held persistent directory before launching another process. This is a scheduler stop, not a failed study.",
+  "pending_scheduler_sha256": "44f42847d4ae2aab40416c728d7b99e8bc8a5a3ae01f73562ea20a6efd95051a",
+  "binary_completed_at_utc": "2026-10-27T20:56:03.104983+00:00",
+  "hold_removed_at_utc": "2026-10-27T20:56:38.467763+00:00",
+  "allocation_authority": "Root authorized persistent workers=1 after binary validation, then noisy workers=2 after corrected snapshot readiness.",
+  "persistent_preflight_retry": {
+    "recorded_at_utc": "2026-10-27T20:57:05.809273+00:00",
+    "cause": "Driver requires nonexistent output directory; marker removal left an empty directory. Failure occurred at mkdir before data generation.",
+    "failed_attempt_receipt": "comparisons/persistent_past_score.preflight_empty_directory.execution.json",
+    "resolution": "Preserved failed receipt/log and removed only the empty former hold directory; retry uses identical authorized command."
+  },
+  "noisy_launch_allocation": {
+    "authorized_at_utc": "2026-10-27T21:14:00.916130+00:00",
+    "workers": 2,
+    "authority": "Root confirmed corrected snapshot ready and authorized full noisy run with two workers.",
+    "source_snapshot": {
+      "archive": "source_snapshot_product_fold_fix.tar.gz",
+      "archive_sha256": "6ad7b38515ba08af6176e60ba5a6379e02aa2658c452273bff462837b42ee69d",
+      "source_index": "sources_product_fold_fix.json",
+      "source_index_sha256": "3c06d1e2fcb137448099e9e28aa172e85431af878c652802e097ce4594d28997",
+      "context": "Corrected snapshot changes only unrelated product driver and its regression test; noisy benchmark and shared scientific core unchanged."
+    }
+  },
+  "pending_scheduler_before_snapshot_metadata": {
+    "file": "run_pending_c_benchmarks.pre_product_fold_snapshot.py",
+    "sha256": "3faf7f4be3e65d0efab41d5e984bb3b9f7e7565c5ad2ca45d67ef45d33b38dcf"
+  },
+  "completed_at_utc": "2026-10-27T21:56:03.360101+00:00",
+  "all_three_runs_complete_and_validated": true
+}

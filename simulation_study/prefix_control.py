@@ -12,6 +12,8 @@ from typing import TypedDict
 
 import numpy as np
 
+from incremental_effects.scores import calibrate_control, past_score_control
+
 from simulation_study.section72_73_common import (
     SimConfig,
     _tail_predictions_for_split,
@@ -27,67 +29,13 @@ class PrefixResult(TypedDict):
     fold_diagnostics: list[dict[str, int | float | bool]]
 
 
-def prefix_control_contribution(
-    actions: np.ndarray,
-    probabilities: np.ndarray,
-    q0: np.ndarray,
-    q1: np.ndarray,
-) -> np.ndarray:
-    """Return sum_k G_{k-1} (Q_k(1)-Q_k(0)) (A_k-p_k) per person.
-
-    This helper assumes start time one and g_k=1 throughout. The cumulative
-    score excludes the current decision. Q must be trained independently of
-    the evaluated trajectory for the fitted control to retain conditional
-    mean zero under the known design.
-    """
-    arrays = [np.asarray(value, dtype=float) for value in (actions, probabilities, q0, q1)]
-    if arrays[0].ndim != 2 or any(value.shape != arrays[0].shape for value in arrays):
-        raise ValueError("actions, probabilities, q0 and q1 must share shape (n, T)")
-    residual = arrays[0] - arrays[1]
-    prefix = np.zeros_like(residual)
-    prefix[:, 1:] = np.cumsum(residual[:, :-1], axis=1)
-    return np.sum(prefix * (arrays[3] - arrays[2]) * residual, axis=1)
+def prefix_control_contribution(actions, probabilities, q0, q1):
+    """Historical upward-direction adapter for the shared past-score control."""
+    return past_score_control(actions, probabilities, q0, q1)
 
 
-def _calibrate_prefix(
-    pseudooutcome: np.ndarray,
-    control: np.ndarray,
-    coefficient_bounds: tuple[float, float],
-) -> dict[str, float | bool]:
-    """Fit an intercept and scalar slope, retaining only the bounded slope."""
-    phi = np.asarray(pseudooutcome, dtype=float)
-    z = np.asarray(control, dtype=float)
-    if phi.ndim != 1 or phi.shape != z.shape or phi.size < 2:
-        raise ValueError("calibration requires at least two paired scalar observations")
-    if not np.all(np.isfinite(phi)) or not np.all(np.isfinite(z)):
-        raise ValueError("calibration pseudo-outcomes and controls must be finite")
-    phi_centered = phi - phi.mean()
-    z_centered = z - z.mean()
-    variance = float(np.mean(z_centered**2))
-    covariance = float(np.mean(z_centered * phi_centered))
-    # A relative check also catches numerical variance around a nonzero constant
-    # without treating an otherwise well-scaled, small-unit control as constant.
-    tolerance = max(
-        np.finfo(float).tiny,
-        100 * np.finfo(float).eps * float(np.mean(z**2)),
-    )
-    zero_variance = variance <= tolerance
-    raw_coefficient = 0.0 if zero_variance else covariance / variance
-    coefficient = float(np.clip(raw_coefficient, *coefficient_bounds))
-    return {
-        "lambda": coefficient,
-        "raw_lambda": raw_coefficient,
-        "calibration_variance": variance,
-        "calibration_covariance": covariance,
-        "calibration_intercept": float(phi.mean() - coefficient * z.mean()),
-        "calibration_control_mean": float(z.mean()),
-        "calibration_phi_mean": float(phi.mean()),
-        "calibration_variance_plain": float(np.mean(phi_centered**2)),
-        "calibration_variance_adjusted": float(
-            np.mean((phi_centered - coefficient * z_centered) ** 2)
-        ),
-        "zero_variance": bool(zero_variance),
-    }
+def _calibrate_prefix(pseudooutcome, control, coefficient_bounds):
+    return calibrate_control(pseudooutcome, control, coefficient_bounds)
 
 
 def estimator_tail_prefix_crossfit(

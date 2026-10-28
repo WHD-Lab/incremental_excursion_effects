@@ -58,12 +58,12 @@ from pathlib import Path
 import numpy as np
 
 if __package__:
+    from .provenance import shared_source_hashes
     from .section72_73_common import (
         SimConfig,
         baseline_config,
         crossfit_tail_predictions,
         exact_recursions,
-        make_fold_ids,
         next_burden,
         next_state_prob_scalar,
         reward_prob,
@@ -74,12 +74,12 @@ if __package__:
         utility_weights,
     )
 else:
+    from provenance import shared_source_hashes
     from section72_73_common import (
         SimConfig,
         baseline_config,
         crossfit_tail_predictions,
         exact_recursions,
-        make_fold_ids,
         next_burden,
         next_state_prob_scalar,
         reward_prob,
@@ -89,6 +89,10 @@ else:
         treatment_prob,
         utility_weights,
     )
+
+
+from incremental_effects.inference import standard_error
+from incremental_effects.scores import augmented_contributions
 
 
 def parse_int_grid(raw: str) -> list[int]:
@@ -132,6 +136,18 @@ def effective_sample_size(weights: np.ndarray) -> float:
     if denom == 0.0:
         return 0.0
     return float(np.sum(weights) ** 2 / denom)
+
+
+def make_fold_ids(n: int, folds: int, rng: np.random.Generator) -> np.ndarray:
+    """Preserve this study's archived shuffle of balanced participant labels."""
+    if folds < 2:
+        raise ValueError("folds must be at least 2.")
+    if n < folds:
+        raise ValueError("n must be at least as large as folds.")
+    # The common helper assigns labels through the inverse permutation. Both
+    # give balanced folds, but only this ordering reproduces the archived run.
+    labels = np.arange(n) % folds
+    return labels[rng.permutation(n)]
 
 
 def exact_boundary_policy_value(cfg: SimConfig, q_high: float, q_low: float) -> float:
@@ -395,20 +411,12 @@ def signed_tail_regression_estimator(
     tails = tail_utilities(data["outcomes"], weights)
     q_obs, q0, q1 = crossfit_tail_predictions(data, weights, cfg, fold_ids)
     g = signed_state_direction(data["states"][:, :, 0])
-    contrib = np.sum(
-        g
-        * (
-            (data["actions"] - data["probs"]) * (tails - q_obs)
-            + data["probs"] * (1.0 - data["probs"]) * (q1 - q0)
-        ),
-        axis=1,
-    )
-    return contrib
+    return augmented_contributions(data["actions"], data["probs"], tails, q_obs, q0, q1, g)
 
 
 def se_from_contrib(contrib: np.ndarray) -> float:
     """Estimated standard error from individual-level contributions."""
-    return float(np.std(contrib, ddof=1) / math.sqrt(contrib.shape[0]))
+    return standard_error(contrib)
 
 
 def replicate_records(
@@ -847,6 +855,7 @@ def main() -> None:
         out / "product_weight_variance_caption.tex",
     ]
     manifest = {
+        "shared_estimation_sources": shared_source_hashes(),
         "script": "simulation_study/simulate_product_weight_variance.py",
         "script_sha256": sha256(Path(__file__).resolve()),
         "command": " ".join(["python3", *sys.argv]),

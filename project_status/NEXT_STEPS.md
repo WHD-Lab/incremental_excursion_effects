@@ -1,5 +1,32 @@
 # Next Steps
 
+## After the updated paper build: 2026-10-27
+
+The requested paper update is complete. Use `main.pdf` and `supplement.pdf` for
+review; both consume the verified rerun inputs. Rebuild both documents twice
+with the commands in the root README when changing cross-document references.
+Keep the simulation bundle frozen; the separate paper build record documents
+this later manuscript update. Changes remain local and uncommitted.
+
+## After the verified full rerun: 2026-10-27
+
+All 13 requested families are complete. Use the fresh pointers in the simulation
+manifest for subsequent work; keep baseline outputs and snapshot provenance.
+The result bundle records paper-table equivalence, the product-fold correction,
+qualified numerical residuals, and corrected historical abstention flags.
+Manuscript files retain their original input paths; their numerical table values
+reproduce. No simulation execution or private application analysis remains
+pending in this task.
+
+## After the shared simulation refactor: 2026-10-27
+
+Use `simulation_study/manifest.json` to navigate the studies and
+`incremental_effects/` for future estimator/inference changes. Keep generators,
+oracle truth and feature choices in study adapters. Preserve historical run
+identities; any corrected reports must identify their original inputs and new
+derivation rather than rewriting original provenance. Full tests pass. No new
+Monte Carlo studies or application-method migration are pending in this scope.
+
 ## After the coaching/conversation revision: 2026-10-27
 
 Preserve the generic-to-application order in the final section: future

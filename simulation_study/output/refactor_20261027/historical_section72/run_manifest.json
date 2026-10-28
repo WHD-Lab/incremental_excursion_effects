@@ -1,0 +1,38 @@
+{
+  "script": "simulation_study/simulate_section72_estimators.py",
+  "script_sha256": "5a1c66a37adc2af0d126428beec870e086cb89bd325e7cef47f95cb5f94f5d20",
+  "shared_estimation_sources": {
+    "incremental_effects/__init__.py": "b853adc0cede7f7a6d081a63991f16bb2b061f6154e30c1762ede12fd45bc745",
+    "incremental_effects/continuation.py": "7da2dadfed5540e7e99582e737797117f8a9caa6a5dd3013fe6fc96690e2681d",
+    "incremental_effects/inference.py": "7492181ff6fb39ca744542d66274afbfa401d5edab49d44aa4ec1f66d6f0ef5a",
+    "incremental_effects/scores.py": "f697bd8ef464c9b6258fbc38e6d45f9c5bff7f56542d0a927b638cc12f842eff"
+  },
+  "command": "uv run python simulation_study/simulate_section72_estimators.py --r 1000 --n 300 --folds 5 --seed 20260511 --out simulation_study/output/refactor_20261027/historical_section72",
+  "git_commit_at_generation": "ab4a1b8d149853a6e7b3f3fcb86ea0b61ab62ff3",
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.5.0",
+    "platform": "Linux-6.18.55-x86_64-with-glibc2.41"
+  },
+  "parameters": {
+    "n": 300,
+    "replicates": 1000,
+    "seed": 20260511,
+    "folds": 5,
+    "horizon": 100
+  },
+  "scientific_design": {
+    "utility": "uniform average of outcomes over the full horizon",
+    "direction": "common future-path log-odds tilt g_u(H_u)=1",
+    "nuisance_estimation": "individual-level cross-fitting of the complete backward recursion",
+    "control_variate_refinement": "ridge-stabilized centered treatment-score control variates fit to the cross-fitted tail pseudo-outcome",
+    "oracle_role": "benchmark only"
+  },
+  "outputs": {
+    "section72_truth.csv": "d24424e8ebdbc4a97ddde5630a0e09486a0c8c5de74f8538259a22d083a66041",
+    "section72_replicates.csv": "41cc8c7e3f53ddcf04565c6e838fb0f9a5f5482eab81dcaa383c8c36822c9330",
+    "section72_summary.csv": "1a1d854c874b863a2b68c93a40d6effedcffafea242b742866c333abb9d40574",
+    "section72_summary.tex": "655c90f4217786628d5df754be3987a491bafb29fa687ff3153a813620611c02",
+    "section72_caption.tex": "d8dbb0a8807d722d374438a700756009efc01798c6fdf64501a9724189647d5d"
+  }
+}

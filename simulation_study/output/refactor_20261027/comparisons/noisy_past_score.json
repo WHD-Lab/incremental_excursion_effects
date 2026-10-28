@@ -1,0 +1,204 @@
+{
+  "id": "noisy_past_score",
+  "archived_directory": "simulation_study/output/noisy_prefix_20261020",
+  "rerun_directory": "simulation_study/output/refactor_20261027/noisy_past_score",
+  "validated_at_utc": "2026-10-27T21:55:46.666682+00:00",
+  "expected_cells": 12,
+  "actual_cells": 12,
+  "replicate_rows": 72000,
+  "expected_replicate_rows": 72000,
+  "complete_unique_counts": true,
+  "finite_estimates_ses_truths": true,
+  "nonnegative_ses": true,
+  "coverage_indicators_recomputed": true,
+  "new_manifest_output_checks": {
+    "design_freeze.json": {
+      "exists": true,
+      "hash_matches": true
+    },
+    "observed_oracle_diagnostics.csv": {
+      "exists": true,
+      "hash_matches": true
+    },
+    "replicates.csv": {
+      "exists": true,
+      "hash_matches": true
+    },
+    "calibration_folds.csv": {
+      "exists": true,
+      "hash_matches": true
+    },
+    "summary.csv": {
+      "exists": true,
+      "hash_matches": true
+    },
+    "paired_comparisons.csv": {
+      "exists": true,
+      "hash_matches": true
+    },
+    "calibration_summary.csv": {
+      "exists": true,
+      "hash_matches": true
+    },
+    "observed_oracle_by_time.csv": {
+      "exists": true,
+      "hash_matches": true
+    },
+    "noisy_variance_comparison.png": {
+      "exists": true,
+      "hash_matches": true
+    },
+    "noisy_variance_comparison.svg": {
+      "exists": true,
+      "hash_matches": true
+    },
+    "calibrated_vs_unit.png": {
+      "exists": true,
+      "hash_matches": true
+    },
+    "calibrated_vs_unit.svg": {
+      "exists": true,
+      "hash_matches": true
+    }
+  },
+  "new_manifest_source_checks": {
+    "simulation_study/benchmark_noisy_prefix.py": true,
+    "simulation_study/noisy_prefix_design.py": true,
+    "simulation_study/noisy_prefix_reporting.py": true,
+    "simulation_study/persistent_state_design.py": true,
+    "simulation_study/prefix_control.py": true,
+    "simulation_study/section72_73_common.py": true,
+    "simulation_study/benchmark_prefix_control.py": true,
+    "incremental_effects/__init__.py": true,
+    "incremental_effects/continuation.py": true,
+    "incremental_effects/inference.py": true,
+    "incremental_effects/scores.py": true
+  },
+  "comparison_tolerance": {
+    "absolute": 1e-10,
+    "relative": 1e-08
+  },
+  "comparison_scope": "All CSVs listed in archived run_manifest.json, aligned in saved row order; historical outputs unchanged.",
+  "archived_manifest_csv_comparisons": {
+    "observed_oracle_diagnostics.csv": {
+      "old_rows": 6,
+      "new_rows": 6,
+      "same_columns": true,
+      "numeric_comparisons": 90,
+      "numeric_differences": 0,
+      "numeric_outside_tolerance": 0,
+      "text_differences": 0,
+      "max_absolute_difference": 0.0,
+      "examples": [],
+      "equivalent_within_tolerance": true
+    },
+    "replicates.csv": {
+      "old_rows": 72000,
+      "new_rows": 72000,
+      "same_columns": true,
+      "numeric_comparisons": 792000,
+      "numeric_differences": 62763,
+      "numeric_outside_tolerance": 0,
+      "text_differences": 0,
+      "max_absolute_difference": 2.6645352591003757e-15,
+      "examples": [],
+      "equivalent_within_tolerance": true
+    },
+    "calibration_folds.csv": {
+      "old_rows": 60000,
+      "new_rows": 60000,
+      "same_columns": true,
+      "numeric_comparisons": 960000,
+      "numeric_differences": 445730,
+      "numeric_outside_tolerance": 0,
+      "text_differences": 0,
+      "max_absolute_difference": 4.1744385725905886e-14,
+      "examples": [],
+      "equivalent_within_tolerance": true
+    },
+    "summary.csv": {
+      "old_rows": 72,
+      "new_rows": 72,
+      "same_columns": true,
+      "numeric_comparisons": 1080,
+      "numeric_differences": 262,
+      "numeric_outside_tolerance": 0,
+      "text_differences": 0,
+      "max_absolute_difference": 1.3322676295501878e-15,
+      "examples": [],
+      "equivalent_within_tolerance": true
+    },
+    "paired_comparisons.csv": {
+      "old_rows": 72,
+      "new_rows": 72,
+      "same_columns": true,
+      "numeric_comparisons": 1872,
+      "numeric_differences": 1021,
+      "numeric_outside_tolerance": 0,
+      "text_differences": 0,
+      "max_absolute_difference": 1.3500311979441904e-13,
+      "examples": [],
+      "equivalent_within_tolerance": true
+    },
+    "calibration_summary.csv": {
+      "old_rows": 12,
+      "new_rows": 12,
+      "same_columns": true,
+      "numeric_comparisons": 96,
+      "numeric_differences": 23,
+      "numeric_outside_tolerance": 0,
+      "text_differences": 0,
+      "max_absolute_difference": 2.1094237467877974e-15,
+      "examples": [],
+      "equivalent_within_tolerance": true
+    },
+    "observed_oracle_by_time.csv": {
+      "old_rows": 240,
+      "new_rows": 240,
+      "same_columns": true,
+      "numeric_comparisons": 3600,
+      "numeric_differences": 42,
+      "numeric_outside_tolerance": 0,
+      "text_differences": 0,
+      "max_absolute_difference": 5.551115123125783e-17,
+      "examples": [],
+      "equivalent_within_tolerance": true
+    }
+  },
+  "validation_passed": true,
+  "archived_csvs_equivalent_within_tolerance": true,
+  "archived_manifest_output_presence": {
+    "design_freeze.json": true,
+    "observed_oracle_diagnostics.csv": true,
+    "replicates.csv": true,
+    "calibration_folds.csv": true,
+    "summary.csv": true,
+    "paired_comparisons.csv": true,
+    "calibration_summary.csv": true,
+    "observed_oracle_by_time.csv": true,
+    "noisy_variance_comparison.png": true,
+    "noisy_variance_comparison.svg": true,
+    "calibrated_vs_unit.png": true,
+    "calibrated_vs_unit.svg": true
+  },
+  "archived_manifest_scope_complete": true,
+  "additional_fold_checks": {
+    "calibration_fold_rows": 60000,
+    "expected_calibration_fold_rows": 60000,
+    "unique_calibration_fold_keys": true,
+    "complete_five_fold_groups": true,
+    "expected_fold_sizes_and_inner_folds": true,
+    "finite_calibration_coefficients": true,
+    "calibrated_lambda_bounds": true
+  },
+  "paired_learner_dataset_checks": {
+    "generated_dataset_keys": 6000,
+    "expected_generated_dataset_keys": 6000,
+    "analysis_cells": 12,
+    "learners": [
+      "current_proxy",
+      "omit_current"
+    ],
+    "each_dataset_estimator_has_both_learners": true
+  }
+}

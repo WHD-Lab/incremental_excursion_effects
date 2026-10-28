@@ -1,0 +1,264 @@
+{
+  "checked_at": "2026-10-27T21:59:11.387071+00:00",
+  "status": "verified",
+  "source_snapshots": {
+    "initial": {
+      "files": 98,
+      "archive_and_contents_match": true
+    },
+    "product_fold_fix": {
+      "files": 98,
+      "archive_and_contents_match": true
+    }
+  },
+  "current_source_differences_after_inventory_promotion": [
+    "simulation_study/manifest.json",
+    "simulation_study/manifest.py",
+    "tests/test_simulation_manifest.py"
+  ],
+  "original_output_files": 132,
+  "original_outputs_unchanged": true,
+  "families": [
+    {
+      "id": "section71_future_path",
+      "execution_complete": true,
+      "comparison_passed": true,
+      "native_output_hashes": {
+        "tables/sim_summary.csv": true,
+        "tables/sim_summary.tex": true,
+        "tables/sim_table_caption.tex": true,
+        "tables/sim_figure_caption.tex": true,
+        "tables/sim_replicates.csv": true,
+        "tables/sim_time_series_summary.csv": true,
+        "figures/sim_future_path_effects.pdf": true
+      },
+      "receipt": "receipts/section71_future_path.json",
+      "comparison": "comparisons/section71_future_path.json"
+    },
+    {
+      "id": "section72_structured",
+      "execution_complete": true,
+      "comparison_passed": true,
+      "native_output_hashes": {
+        "section72_replicates.csv": true,
+        "section72_summary.csv": true,
+        "section72_paired_comparisons.csv": true,
+        "section72_fold_diagnostics.csv": true,
+        "section72_timings.csv": true,
+        "section72_truth.csv": true,
+        "section72_summary.tex": true,
+        "section72_caption.tex": true,
+        "run_status.json": true
+      },
+      "receipt": "receipts/section72_structured.json",
+      "comparison": "comparisons/section72_structured.json"
+    },
+    {
+      "id": "section73_signed",
+      "execution_complete": true,
+      "comparison_passed": true,
+      "native_output_hashes": {
+        "section73_truth.csv": true,
+        "section73_standardization.csv": true,
+        "section73_replicates.csv": true,
+        "section73_summary.csv": true,
+        "section73_summary.tex": true,
+        "section73_standardization.tex": true,
+        "section73_standardized_summary.csv": true,
+        "section73_standardized_summary.tex": true,
+        "section73_caption.tex": true
+      },
+      "receipt": "receipts/section73_signed.json",
+      "comparison": "comparisons/section73_signed.json"
+    },
+    {
+      "id": "efficiency_ladder",
+      "execution_complete": true,
+      "comparison_passed": true,
+      "native_output_hashes": {
+        ".efficiency_ladder_run_claim": true,
+        "checkpoint.jsonl": true,
+        "computation.csv": true,
+        "computation_summary.csv": true,
+        "fold_diagnostics.csv": true,
+        "oracle_design.json": true,
+        "paired_comparisons.csv": true,
+        "replicates.csv": true,
+        "summary.csv": true
+      },
+      "receipt": "receipts/efficiency_ladder.json",
+      "comparison": "comparisons/efficiency_ladder.json"
+    },
+    {
+      "id": "efficiency_ladder_exact",
+      "execution_complete": true,
+      "comparison_passed": true,
+      "native_output_hashes": {
+        "oracle_design.csv": true,
+        "rho_design_comparison.csv": true
+      },
+      "receipt": "receipts/efficiency_ladder_exact.json",
+      "comparison": "comparisons/efficiency_ladder_exact.json"
+    },
+    {
+      "id": "binary_past_score",
+      "execution_complete": true,
+      "comparison_passed": true,
+      "native_output_hashes": {
+        "replicates.csv": true,
+        "calibration_folds.csv": true,
+        "summary.csv": true,
+        "paired_comparisons.csv": true,
+        "oracle_diagnostics.csv": true,
+        "oracle_gap_by_time.csv": true,
+        "variance_comparison.png": true,
+        "variance_comparison.svg": true
+      },
+      "receipt": "comparisons/binary_past_score.execution.json",
+      "comparison": "comparisons/binary_past_score.json"
+    },
+    {
+      "id": "persistent_past_score",
+      "execution_complete": true,
+      "comparison_passed": true,
+      "native_output_hashes": {
+        "design_freeze.json": true,
+        "complete_oracle_grid.csv": true,
+        "replicates.csv": true,
+        "calibration_folds.csv": true,
+        "summary.csv": true,
+        "paired_comparisons.csv": true,
+        "calibration_summary.csv": true,
+        "oracle_diagnostics.csv": true,
+        "oracle_gap_by_time.csv": true,
+        "variance_comparison.png": true,
+        "variance_comparison.svg": true
+      },
+      "receipt": "comparisons/persistent_past_score.execution.json",
+      "comparison": "comparisons/persistent_past_score.json"
+    },
+    {
+      "id": "noisy_past_score",
+      "execution_complete": true,
+      "comparison_passed": true,
+      "native_output_hashes": {
+        "design_freeze.json": true,
+        "observed_oracle_diagnostics.csv": true,
+        "replicates.csv": true,
+        "calibration_folds.csv": true,
+        "summary.csv": true,
+        "paired_comparisons.csv": true,
+        "calibration_summary.csv": true,
+        "observed_oracle_by_time.csv": true,
+        "noisy_variance_comparison.png": true,
+        "noisy_variance_comparison.svg": true,
+        "calibrated_vs_unit.png": true,
+        "calibrated_vs_unit.svg": true
+      },
+      "receipt": "comparisons/noisy_past_score.execution.json",
+      "comparison": "comparisons/noisy_past_score.json"
+    },
+    {
+      "id": "product_weight_variance",
+      "execution_complete": true,
+      "comparison_passed": true,
+      "native_output_hashes": {
+        "product_weight_variance_replicates.csv": true,
+        "product_weight_variance_summary.csv": true,
+        "product_weight_diagnostics_replicates.csv": true,
+        "product_weight_diagnostics_summary.csv": true,
+        "product_weight_variance_truths.csv": true,
+        "product_weight_variance_summary.tex": true,
+        "product_weight_instability_summary.tex": true,
+        "product_weight_variance_caption.tex": true
+      },
+      "receipt": "receipts/product_weight_variance.json",
+      "comparison": "comparisons/product_weight_variance.json"
+    },
+    {
+      "id": "appendix_utilities_tilts",
+      "execution_complete": true,
+      "comparison_passed": true,
+      "native_output_hashes": {
+        "appendix_utility_summary.csv": true,
+        "appendix_direction_summary.csv": true,
+        "appendix_horizon_start_summary.csv": true,
+        "appendix_value_curves.csv": true,
+        "appendix_utility_summary.tex": true,
+        "appendix_direction_summary.tex": true,
+        "appendix_horizon_start_summary.tex": true
+      },
+      "receipt": "receipts/appendix_utilities_tilts.json",
+      "comparison": "comparisons/appendix_utilities_tilts.json"
+    },
+    {
+      "id": "retained_policy",
+      "execution_complete": true,
+      "comparison_passed": true,
+      "native_output_hashes": {
+        "section74_truth.csv": true,
+        "section74_replicates.csv": true,
+        "section74_summary.csv": true,
+        "section74_summary.tex": true,
+        "section74_full_grid_summary.tex": true,
+        "section74_caption.tex": true
+      },
+      "receipt": "receipts/retained_policy.json",
+      "comparison": "comparisons/retained_policy.json"
+    },
+    {
+      "id": "historical_section72",
+      "execution_complete": true,
+      "comparison_passed": true,
+      "native_output_hashes": {
+        "section72_truth.csv": true,
+        "section72_replicates.csv": true,
+        "section72_summary.csv": true,
+        "section72_summary.tex": true,
+        "section72_caption.tex": true
+      },
+      "receipt": "receipts/historical_section72.json",
+      "comparison": "comparisons/historical_section72.json"
+    },
+    {
+      "id": "historical_thompson",
+      "execution_complete": true,
+      "comparison_passed": true,
+      "native_output_hashes": {
+        "figures/sim_incremental_deployable_g_state1.pdf": true,
+        "figures/sim_incremental_deployable_g_state1.png": true,
+        "figures/sim_incremental_deployable_g_state1_no_uncertainty.pdf": true,
+        "figures/sim_incremental_deployable_g_state1_no_uncertainty.png": true,
+        "figures/sim_incremental_g1_state1.pdf": true,
+        "figures/sim_incremental_g1_state1.png": true,
+        "figures/sim_incremental_g1_state1_no_uncertainty.pdf": true,
+        "figures/sim_incremental_g1_state1_no_uncertainty.png": true,
+        "figures/sim_incremental_g_comparison.pdf": true,
+        "figures/sim_incremental_g_comparison.png": true,
+        "figures/sim_incremental_g_three_panel.pdf": true,
+        "figures/sim_incremental_g_three_panel.png": true,
+        "figures/sim_incremental_oracle_g_state1.pdf": true,
+        "figures/sim_incremental_oracle_g_state1.png": true,
+        "figures/sim_incremental_oracle_g_state1_no_uncertainty.pdf": true,
+        "figures/sim_incremental_oracle_g_state1_no_uncertainty.png": true,
+        "figures/sim_policy_probs_by_type.pdf": true,
+        "figures/sim_policy_probs_by_type.png": true,
+        "figures/sim_policy_probs_by_type_no_uncertainty.pdf": true,
+        "figures/sim_policy_probs_by_type_no_uncertainty.png": true,
+        "figures/sim_two_panel_policy_incremental.pdf": true,
+        "figures/sim_two_panel_policy_incremental.png": true,
+        "figures/sim_two_panel_policy_incremental_no_uncertainty.pdf": true,
+        "figures/sim_two_panel_policy_incremental_no_uncertainty.png": true,
+        "tables/cee_state1_mc_aggregate.csv": true,
+        "tables/cee_state1_person_level.csv": true,
+        "tables/sim_summary.csv": true,
+        "tables/sim_summary.tex": true,
+        "tables/sim_time_series_replicate_curves.csv": true,
+        "tables/sim_time_series_summary.csv": true
+      },
+      "receipt": "receipts/historical_thompson.json",
+      "comparison": "comparisons/historical_thompson.json"
+    }
+  ],
+  "paper_displays_match": true
+}

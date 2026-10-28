@@ -28,6 +28,11 @@ from time import perf_counter
 
 import numpy as np
 
+from incremental_effects.continuation import ContinuationFit, fit_continuation, predict_continuation
+from incremental_effects.scores import future_score_control
+from incremental_effects.inference import interval_covers
+from simulation_study.provenance import shared_source_hashes
+
 from . import section72_73_common as common
 from .efficiency_ladder_reporting import summarize_records
 from .prefix_control import prefix_control_contribution
@@ -80,21 +85,15 @@ def fit_derivative_continuation(train_data, train_predictions, cfg):
                    or not np.all(np.isfinite(value)) for value in train_predictions)):
         raise ValueError("training Q predictions must be three finite (n,T) arrays")
     delta = np.asarray(train_predictions[2]) - np.asarray(train_predictions[1])
-    width = feature_matrix(data["states"][:, 0], data["actions"][:, 0], 1, cfg.horizon).shape[1]
-    coefficients = np.zeros((cfg.horizon, width))
-    next_derivative = np.zeros(n)
-    ranks = [0] * cfg.horizon
-    for u in range(cfg.horizon - 1, -1, -1):
-        states = data["states"][:, u]
-        features = feature_matrix(states, data["actions"][:, u], u + 1, cfg.horizon)
-        ranks[u] = int(np.linalg.matrix_rank(features))
-        coefficients[u] = fit_ols(features, next_derivative)
-        d0 = predict_ols(states, np.zeros(n, dtype=int), u + 1, cfg.horizon, coefficients[u])
-        d1 = predict_ols(states, np.ones(n, dtype=int), u + 1, cfg.horizon, coefficients[u])
-        p = data["probs"][:, u]
-        next_derivative = p * d1 + (1 - p) * d0 + p * (1 - p) * delta[:, u]
-    if not np.all(np.isfinite(coefficients)):
-        raise ArithmeticError("nonfinite derivative-continuation coefficients")
+    features = lambda states, actions, k: feature_matrix(states, actions, k + 1, cfg.horizon)
+    p = data["probs"]
+    fitted = fit_continuation(
+        data["states"], data["actions"], p, features,
+        post_fit_additions=p * (1 - p) * delta, fit_fn=fit_ols, calculate_ranks=True,
+    )
+    coefficients = np.stack(fitted.coefficients)
+    width = coefficients.shape[1]
+    ranks = list(fitted.design_ranks)
     return coefficients, {"design_ranks": ranks, "feature_count": width,
                           "rank_deficient_times": sum(rank < width for rank in ranks),
                           "terminal_f_exact_zero": bool(np.all(coefficients[-1] == 0))}
@@ -107,13 +106,12 @@ def evaluate_derivative_continuation(states, coefficients, cfg):
             or len(states) < 1 or coefficients.shape != (cfg.horizon, 9)
             or not np.all(np.isfinite(states)) or not np.all(np.isfinite(coefficients))):
         raise ValueError("finite states (n,T,3) and derivative coefficients (T,9) required")
-    n = len(states)
-    future = np.zeros((n, cfg.horizon))
-    for u in range(cfg.horizon):
-        future[:, u] = (
-            predict_ols(states[:, u], np.ones(n, dtype=int), u + 1, cfg.horizon, coefficients[u])
-            - predict_ols(states[:, u], np.zeros(n, dtype=int), u + 1, cfg.horizon, coefficients[u]))
-    return future
+    fitted = ContinuationFit(tuple(coefficients), (), (), ())
+    _, f0, f1 = predict_continuation(
+        fitted, states, np.zeros(states.shape[:2]),
+        lambda state, action, k: feature_matrix(state, action, k + 1, cfg.horizon),
+    )
+    return f1 - f0
 
 
 def crossfit_structured_tail(dataset, weights, cfg, fold_ids):
@@ -142,7 +140,7 @@ def crossfit_structured_tail(dataset, weights, cfg, fold_ids):
         plain = common.tail_pseudooutcome(valid_data, weights, valid_predictions)
         prefix = prefix_control_contribution(valid_data["actions"], valid_data["probs"],
                                              valid_predictions[1], valid_predictions[2])
-        f_control = np.sum(future[valid] * (valid_data["actions"] - valid_data["probs"]), axis=1)
+        f_control = future_score_control(valid_data["actions"], valid_data["probs"], future[valid])
         contributions["aug_tail_crossfit"][valid] = plain
         contributions["tail_prefix_crossfit"][valid] = plain - prefix
         contributions["tail_prefix_f_crossfit"][valid] = plain - prefix - f_control
@@ -171,7 +169,7 @@ def run_replicate(*, replicate, replicate_seed, n, cfg, folds, exact):
         if not np.isfinite(estimate) or not np.isfinite(se):
             raise ArithmeticError(f"nonfinite simulation result for {method}")
         records.append({"replicate": replicate, "estimator": method, "estimate": estimate,
-                        "se": se, "covered": float(abs(estimate - exact["theta"]) <= 1.96 * se)})
+                        "se": se, "covered": float(interval_covers(estimate, se, exact["theta"], critical_value=1.96))})
     return {"records": records, "diagnostics": [
         {"replicate": replicate, **row} for row in structured["fold_diagnostics"]],
         "elapsed_seconds": perf_counter() - started}
@@ -316,7 +314,7 @@ def main(argv=None):
         "working_features": "intercept, state, lagged outcome, burden, A, all three A interactions, within-stage redundant time",
         "historical_matching": "same master seed and per-replicate integers(1,2**31-1), then same dataset and folds RNG consumption; no old replicate rows imported",
         "intervals": "normal participant-score intervals with 1.96; paired pointwise log-delta Monte Carlo ratio intervals",
-        "source_sha256": {str(path.relative_to(script.parents[1])): hashlib.sha256(path.read_bytes()).hexdigest() for path in sources},
+        "source_sha256": {**{str(path.relative_to(script.parents[1])): hashlib.sha256(path.read_bytes()).hexdigest() for path in sources}, **shared_source_hashes()},
         "replicate_seeds": seeds}
     common.write_run_manifest(args.out / "run_manifest.json", script_path=script,
         command=f"uv run python -m simulation_study.section72_structured_comparison --r {args.r} --n {args.n} --seed {args.seed} --folds {args.folds} --workers {args.workers} --out {args.out}",

@@ -1,5 +1,51 @@
 # Handoff
 
+## Paper rebuilt from verified rerun: 2026-10-27
+
+`main.pdf` (39 pages) and `supplement.pdf` (82 pages) now use the verified
+`refactor_20261027` simulation results. All 15 generated inputs were repointed;
+the compiler dependency records confirm they were consumed. The eight inline
+tables retain their values after a fresh 429-cell comparison. Saved-results
+paths in the supplement and efficiency section also identify the new bundle.
+Both PDFs compile with resolved references and citations. Build provenance and
+checks are recorded in `project_status/paper_build_20261027.json`.
+The frozen rerun bundle and private application outputs remain unchanged.
+This update supersedes earlier statements that manuscript inputs were untouched.
+
+## Verified full simulation rerun: 2026-10-27
+
+Use `simulation_study/manifest.json` and the concise result summary at
+`simulation_study/output/refactor_20261027/README.md`. All 13 families are complete
+and verified; current pointers identify fresh outputs and baseline pointers
+preserve the original evidence. The bundle includes commands, source snapshots,
+hashes, raw replicates, figures and paper-table comparisons.
+
+The shared estimation/inference code is identical across snapshots. A prior
+product-study fold-order drift was restored and regression-tested; its first
+attempt is preserved, and remaining numerical-runtime residuals are explained.
+The historical null-oracle recommendation defect is corrected. Current paper
+table numbers reproduce. Changes remain local; no manuscript or private-data
+analysis was performed. Final validation: 675 tests passed; results are in `receipts/tests_final.json`.
+
+## Shared simulation estimation and inference: 2026-10-27
+
+The user requested a concise repo and shared, data-independent simulation
+estimation/inference. `incremental_effects/` now owns backward fitting, score
+algebra, C/F controls, calibration and participant inference; study adapters
+retain targets, features and DGP/oracle logic. Start with the short simulation
+README and `python -m simulation_study.manifest` (`--details` / `--check`). The
+previous long README is preserved in `DESIGNS_AND_RESULTS.md`.
+
+All four codebook findings are fixed in code. Historical outputs/manifests are
+unchanged; Section 7.3 reporting preserves the original record and creates a
+separate derivation manifest. Its historical truth hash discrepancy and old
+null-oracle summary rows are not silently rewritten. No studies were rerun.
+Full suite: 660 passed. An additional 19 provenance/manifest tests passed after
+the final CLI update; 44 fixed-array comparisons with pre-refactor code matched
+exactly. Changes are local/uncommitted. Local HEAD remains `ab4a1b8`; manuscript
+context was read at remote `a7bbef6`, whose simulation sources matched locally
+before this refactor. No manuscript or private-data changes were made.
+
 ## Redundant closing result removed: 2026-10-27
 
 The main talk now ends on slide 44, the reviewer-usefulness gradients. The

@@ -60,6 +60,9 @@ else:
     )
 
 
+from incremental_effects.inference import contribution_covariance
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Run Section 7.4 pessimistic natural-gradient policy-improvement simulation."
@@ -122,6 +125,18 @@ def scenario_config(name: str) -> SimConfig:
 
 def scenario_label(name: str) -> str:
     return {"nonnull": "Non-null", "null": "Null"}.get(name, name)
+
+
+def reference_candidates(
+    gamma_true: np.ndarray, mat_true: np.ndarray, c_val: float,
+) -> tuple[tuple[str, np.ndarray, float], ...]:
+    """A zero oracle update is an abstention, not a recommendation."""
+    eta_oracle = trust_region_update(gamma_true, mat_true, c_val)
+    recommend = float(np.any(eta_oracle != 0.0) and eta_oracle @ gamma_true > 0.0)
+    return (
+        ("no_update", np.zeros_like(gamma_true), 0.0),
+        ("oracle", eta_oracle, recommend),
+    )
 
 
 def summarise(records: list[dict[str, object]]) -> list[dict[str, object]]:
@@ -434,9 +449,8 @@ def main() -> None:
                 mat_hat = estimate_metric(data, cfg)
 
                 for c_val in c_grid:
-                    for method, eta_candidate, recommend in (
-                        ("no_update", np.zeros(5), 0.0),
-                        ("oracle", trust_region_update(gamma_true, mat_true, c_val), 1.0),
+                    for method, eta_candidate, recommend in reference_candidates(
+                        gamma_true, mat_true, c_val,
                     ):
                         shifts = probability_shift_stats(data, cfg, eta_candidate)
                         records.append(
@@ -475,7 +489,7 @@ def main() -> None:
 
                     for gradient_estimator, contrib in contribution_sets.items():
                         gamma_hat = np.mean(contrib, axis=0)
-                        sigma_hat = np.cov(contrib, rowvar=False, ddof=1)
+                        sigma_hat = contribution_covariance(contrib)
                         diff = gamma_true - gamma_hat
                         ellipsoid_hit = float(
                             n

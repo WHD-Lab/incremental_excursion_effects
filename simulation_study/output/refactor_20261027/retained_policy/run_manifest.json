@@ -1,0 +1,68 @@
+{
+  "script": "simulation_study/simulate_section74_pessimistic_policy_improvement.py",
+  "script_sha256": "39ec3c8f9bd9af0c9cbcf11b3e9a4235fff349c6a259e70ce96d773608b68b59",
+  "shared_estimation_sources": {
+    "incremental_effects/__init__.py": "b853adc0cede7f7a6d081a63991f16bb2b061f6154e30c1762ede12fd45bc745",
+    "incremental_effects/continuation.py": "7da2dadfed5540e7e99582e737797117f8a9caa6a5dd3013fe6fc96690e2681d",
+    "incremental_effects/inference.py": "7492181ff6fb39ca744542d66274afbfa401d5edab49d44aa4ec1f66d6f0ef5a",
+    "incremental_effects/scores.py": "f697bd8ef464c9b6258fbc38e6d45f9c5bff7f56542d0a927b638cc12f842eff"
+  },
+  "command": "uv run python simulation_study/simulate_section74_pessimistic_policy_improvement.py --r 1000 --n-grid 300,100,50 --scenarios nonnull,null --folds 5 --seed 20260601 --alpha 0.05 --c-grid .002,.005,.01,.02,.05 --main-c 0.01 --out /workspace/incremental_excursion_effects/simulation_study/output/refactor_20261027/retained_policy --optimizer-tol 1e-10",
+  "git_commit_at_generation": "ab4a1b8d149853a6e7b3f3fcb86ea0b61ab62ff3",
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.5.0",
+    "platform": "Linux-6.18.55-x86_64-with-glibc2.41"
+  },
+  "parameters": {
+    "sample_sizes": [
+      300,
+      100,
+      50
+    ],
+    "replicates": 1000,
+    "seed": 20260601,
+    "scenarios": [
+      "nonnull",
+      "null"
+    ],
+    "folds": 5,
+    "alpha": 0.05,
+    "trust_region_radii": [
+      0.002,
+      0.005,
+      0.01,
+      0.02,
+      0.05
+    ],
+    "manuscript_table_radius": 0.01,
+    "chi_square_cutoff": 11.070497693513062,
+    "optimizer_tolerance": 1e-10
+  },
+  "scientific_design": {
+    "utility": "uniform average of outcomes over the full horizon",
+    "scenarios": {
+      "nonnull": "baseline Section 7.2 data-generating mechanism with nonzero action effects on immediate outcomes and state transitions",
+      "null": "matched design with the same randomized policy and utility but no action effect on rewards or state transitions, so the true policy-gradient vector is zero"
+    },
+    "policy_features": [
+      "intercept",
+      "current binary state",
+      "lagged outcome",
+      "scaled cumulative burden",
+      "scaled decision time"
+    ],
+    "feasible_gradient": "vector tail pseudo-outcome with the complete continuation recursion cross-fitted by individual",
+    "oracle_tail_gradient": "benchmark only, retained in CSV summaries",
+    "confidence_cutoff": "exact chi-square quantile from numerical CDF inversion",
+    "pessimistic_optimizer": "deterministic ellipsoid-projection solution of the whitened second-order cone problem"
+  },
+  "outputs": {
+    "section74_truth.csv": "73d33bfa95af27bcc7b5806b96167c63631e94ed531d96e4cc314d973afee85a",
+    "section74_replicates.csv": "7edb70fd54e5733d4e5555ccceba4ef0a6966327cfb7b6e441a5b745c85cf57e",
+    "section74_summary.csv": "ebed05783f83778a5c453c5421e6268a4d7c828cc1f8e0bfb33ac0ffeb8d8202",
+    "section74_summary.tex": "00e99ffa5333b360f0f1bf53b798e95db5799252caa86ec46972dc939ed34037",
+    "section74_full_grid_summary.tex": "0cf1e6522583d772d21f82d02fdeea2405539e703520d30bed2d6b0c6a8a7d29",
+    "section74_caption.tex": "20cf0f3cbb7adccf62525d704371a4071dc6cc4ec4e3ec4de31f974db1ab49b1"
+  }
+}

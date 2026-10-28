@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-27T21:56:07.480872+00:00",
+  "status": "complete",
+  "pending_families": [],
+  "generated_inputs": [
+    {
+      "family": "section71_future_path",
+      "kind": "caption",
+      "file": "simulation_study/output/refactor_20261027/section71_future_path/tables/sim_table_caption.tex",
+      "old_file": "aim1_simulation_example/paper_run/future_path/tables/sim_table_caption.tex",
+      "exists": true,
+      "bytes_equal": false,
+      "text_equal": false,
+      "difference_class": "preexisting_generator_vs_archive_caption_difference"
+    },
+    {
+      "family": "section71_future_path",
+      "kind": "table",
+      "file": "simulation_study/output/refactor_20261027/section71_future_path/tables/sim_summary.tex",
+      "old_file": "aim1_simulation_example/paper_run/future_path/tables/sim_summary.tex",
+      "exists": true,
+      "bytes_equal": false,
+      "text_equal": false,
+      "numeric_table_tokens_equal": true,
+      "numeric_table_token_count": 10,
+      "difference_class": "preexisting_generator_vs_archive_notation_difference"
+    },
+    {
+      "family": "section71_future_path",
+      "kind": "figure",
+      "file": "simulation_study/output/refactor_20261027/section71_future_path/figures/sim_future_path_effects.pdf",
+      "old_file": "aim1_simulation_example/paper_run/future_path/figures/sim_future_path_effects.pdf",
+      "exists": true,
+      "bytes_equal": true
+    },
+    {
+      "family": "section71_future_path",
+      "kind": "caption",
+      "file": "simulation_study/output/refactor_20261027/section71_future_path/tables/sim_figure_caption.tex",
+      "old_file": "aim1_simulation_example/paper_run/future_path/tables/sim_figure_caption.tex",
+      "exists": true,
+      "bytes_equal": false,
+      "text_equal": false,
+      "difference_class": "preexisting_generator_vs_archive_caption_difference"
+    },
+    {
+      "family": "section72_structured",
+      "kind": "caption",
+      "file": "simulation_study/output/refactor_20261027/section72_structured/section72_caption.tex",
+      "old_file": "simulation_study/output/section72_structured_20261023/section72_caption.tex",
+      "exists": true,
+      "bytes_equal": true,
+      "text_equal": true
+    },
+    {
+      "family": "section72_structured",
+      "kind": "table",
+      "file": "simulation_study/output/refactor_20261027/section72_structured/section72_summary.tex",
+      "old_file": "simulation_study/output/section72_structured_20261023/section72_summary.tex",
+      "exists": true,
+      "bytes_equal": true,
+      "text_equal": true,
+      "numeric_table_tokens_equal": true,
+      "numeric_table_token_count": 42
+    },
+    {
+      "family": "section73_signed",
+      "kind": "caption",
+      "file": "simulation_study/output/refactor_20261027/section73_signed/section73_augmented_caption.tex",
+      "old_file": "simulation_study/output/section73_final/section73_augmented_caption.tex",
+      "exists": true,
+      "bytes_equal": true,
+      "text_equal": true
+    },
+    {
+      "family": "section73_signed",
+      "kind": "table",
+      "file": "simulation_study/output/refactor_20261027/section73_signed/section73_augmented_summary.tex",
+      "old_file": "simulation_study/output/section73_final/section73_augmented_summary.tex",
+      "exists": true,
+      "bytes_equal": true,
+      "text_equal": true,
+      "numeric_table_tokens_equal": true,
+      "numeric_table_token_count": 10
+    },
+    {
+      "family": "appendix_utilities_tilts",
+      "kind": "table",
+      "file": "simulation_study/output/refactor_20261027/appendix_utilities_tilts/appendix_utility_summary.tex",
+      "old_file": "simulation_study/output/appendix_tilts/appendix_utility_summary.tex",
+      "exists": true,
+      "bytes_equal": true,
+      "text_equal": true,
+      "numeric_table_tokens_equal": true,
+      "numeric_table_token_count": 33
+    },
+    {
+      "family": "appendix_utilities_tilts",
+      "kind": "table",
+      "file": "simulation_study/output/refactor_20261027/appendix_utilities_tilts/appendix_direction_summary.tex",
+      "old_file": "simulation_study/output/appendix_tilts/appendix_direction_summary.tex",
+      "exists": true,
+      "bytes_equal": true,
+      "text_equal": true,
+      "numeric_table_tokens_equal": true,
+      "numeric_table_token_count": 52
+    },
+    {
+      "family": "appendix_utilities_tilts",
+      "kind": "table",
+      "file": "simulation_study/output/refactor_20261027/appendix_utilities_tilts/appendix_horizon_start_summary.tex",
+      "old_file": "simulation_study/output/appendix_tilts/appendix_horizon_start_summary.tex",
+      "exists": true,
+      "bytes_equal": true,
+      "text_equal": true,
+      "numeric_table_tokens_equal": true,
+      "numeric_table_token_count": 30
+    },
+    {
+      "family": "product_weight_variance",
+      "kind": "table",
+      "file": "simulation_study/output/refactor_20261027/product_weight_variance/product_weight_instability_summary.tex",
+      "old_file": "simulation_study/output/product_weight_variance/product_weight_instability_summary.tex",
+      "exists": true,
+      "bytes_equal": true,
+      "text_equal": true,
+      "numeric_table_tokens_equal": true,
+      "numeric_table_token_count": 21
+    },
+    {
+      "family": "section73_signed",
+      "kind": "table",
+      "file": "simulation_study/output/refactor_20261027/section73_signed/section73_summary.tex",
+      "old_file": "simulation_study/output/section73_final/section73_summary.tex",
+      "exists": true,
+      "bytes_equal": true,
+      "text_equal": true,
+      "numeric_table_tokens_equal": true,
+      "numeric_table_token_count": 38
+    },
+    {
+      "family": "section73_signed",
+      "kind": "table",
+      "file": "simulation_study/output/refactor_20261027/section73_signed/section73_standardization.tex",
+      "old_file": "simulation_study/output/section73_final/section73_standardization.tex",
+      "exists": true,
+      "bytes_equal": false,
+      "text_equal": false,
+      "numeric_table_tokens_equal": true,
+      "numeric_table_token_count": 12,
+      "difference_class": "signed_zero_formatting_only"
+    },
+    {
+      "family": "section73_signed",
+      "kind": "table",
+      "file": "simulation_study/output/refactor_20261027/section73_signed/section73_standardized_summary.tex",
+      "old_file": "simulation_study/output/section73_final/section73_standardized_summary.tex",
+      "exists": true,
+      "bytes_equal": true,
+      "text_equal": true,
+      "numeric_table_tokens_equal": true,
+      "numeric_table_token_count": 76
+    }
+  ],
+  "missing_generated_inputs": [],
+  "all_generated_table_numbers_equal": true,
+  "inline_tables": [
+    {
+      "label": "tab:core-efficiency-gains",
+      "family": "efficiency_ladder",
+      "manuscript": "efficiency_benchmarks.tex",
+      "line": 45,
+      "display_rule": "Variance reductions and reversed confidence endpoints, two decimals.",
+      "archived": {
+        "rows": 6,
+        "numeric_cells_checked": 42,
+        "matches": true,
+        "discrepancies": []
+      },
+      "fresh": {
+        "rows": 6,
+        "numeric_cells_checked": 42,
+        "matches": true,
+        "discrepancies": []
+      },
+      "interpretation": "Displayed numbers match"
+    },
+    {
+      "label": "tab:core-efficiency-coverage",
+      "family": "efficiency_ladder",
+      "manuscript": "efficiency_benchmarks.tex",
+      "line": 67,
+      "display_rule": "Coverage percentages to one decimal; C+F variance/bound ratio to three decimals.",
+      "archived": {
+        "rows": 6,
+        "numeric_cells_checked": 30,
+        "matches": true,
+        "discrepancies": []
+      },
+      "fresh": {
+        "rows": 6,
+        "numeric_cells_checked": 30,
+        "matches": true,
+        "discrepancies": []
+      },
+      "interpretation": "Displayed numbers match"
+    },
+    {
+      "label": "tab:core-efficiency-secondary",
+      "family": "efficiency_ladder",
+      "manuscript": "efficiency_benchmarks.tex",
+      "line": 91,
+      "display_rule": "Four paired variance ratios and intervals to three decimals.",
+      "archived": {
+        "rows": 4,
+        "numeric_cells_checked": 24,
+        "matches": true,
+        "discrepancies": []
+      },
+      "fresh": {
+        "rows": 4,
+        "numeric_cells_checked": 24,
+        "matches": true,
+        "discrepancies": []
+      },
+      "interpretation": "Displayed numbers match"
+    },
+    {
+      "label": "tab:prefix-small-gap",
+      "family": "binary_past_score",
+      "manuscript": "efficiency_benchmarks.tex",
+      "line": 130,
+      "display_rule": "Bias, MCSE, SD scaled by 1000; coverage percent; variance ratios and intervals.",
+      "archived": {
+        "rows": 8,
+        "numeric_cells_checked": 52,
+        "matches": true,
+        "discrepancies": []
+      },
+      "fresh": {
+        "rows": 8,
+        "numeric_cells_checked": 52,
+        "matches": true,
+        "discrepancies": []
+      },
+      "interpretation": "Displayed numbers match"
+    },
+    {
+      "label": "tab:prefix-persistent",
+      "family": "persistent_past_score",
+      "manuscript": "efficiency_benchmarks.tex",
+      "line": 161,
+      "display_rule": "Truth, oracle variance reductions, and feasible reductions with paired intervals.",
+      "archived": {
+        "rows": 3,
+        "numeric_cells_checked": 36,
+        "matches": true,
+        "discrepancies": []
+      },
+      "fresh": {
+        "rows": 3,
+        "numeric_cells_checked": 36,
+        "matches": true,
+        "discrepancies": []
+      },
+      "interpretation": "Displayed numbers match"
+    },
+    {
+      "label": "tab:prefix-noisy",
+      "family": "noisy_past_score",
+      "manuscript": "efficiency_benchmarks.tex",
+      "line": 186,
+      "display_rule": "Unit/calibrated variance reductions and calibrated/unit ratios in all 12 cells.",
+      "archived": {
+        "rows": 12,
+        "numeric_cells_checked": 132,
+        "matches": true,
+        "discrepancies": []
+      },
+      "fresh": {
+        "rows": 12,
+        "numeric_cells_checked": 132,
+        "matches": true,
+        "discrepancies": []
+      },
+      "interpretation": "Displayed numbers match"
+    },
+    {
+      "label": "tab:prefix-noisy-inference",
+      "family": "noisy_past_score",
+      "manuscript": "efficiency_benchmarks.tex",
+      "line": 215,
+      "display_rule": "Bias/MCSE scaled by 1000 and coverage percentages in all 12 cells.",
+      "archived": {
+        "rows": 12,
+        "numeric_cells_checked": 108,
+        "matches": true,
+        "discrepancies": []
+      },
+      "fresh": {
+        "rows": 12,
+        "numeric_cells_checked": 108,
+        "matches": true,
+        "discrepancies": []
+      },
+      "interpretation": "Displayed numbers match"
+    },
+    {
+      "label": "tab:finite-tilt-check",
+      "family": "appendix_utilities_tilts",
+      "manuscript": "supplement.tex",
+      "line": 2283,
+      "display_rule": "Type-personalized derivative, dosage/movement/KL scales, and value_plus-value_zero to four decimals.",
+      "archived": {
+        "rows": 1,
+        "numeric_cells_checked": 5,
+        "matches": true,
+        "discrepancies": []
+      },
+      "fresh": {
+        "rows": 1,
+        "numeric_cells_checked": 5,
+        "matches": true,
+        "discrepancies": []
+      },
+      "interpretation": "Displayed numbers match"
+    }
+  ],
+  "archived_numeric_cells_checked": 429,
+  "fresh_numeric_cells_checked": 429,
+  "preexisting_discrepancy_count": 0,
+  "fresh_discrepancy_count": 0,
+  "all_archived_displays_match": true,
+  "all_fresh_inline_displays_match": true,
+  "all_fresh_displays_match": true,
+  "section71_rendering_provenance": {
+    "source": "aim1_simulation_example/simulate_future_path_motivation.py",
+    "git_head": "ab4a1b8d149853a6e7b3f3fcb86ea0b61ab62ff3",
+    "outputs_function_identical_to_head": true,
+    "rows_labels_identical_to_head": true,
+    "current_diff_sha256": "67a31e6c1c8ebd05829906344684541917866f169f3e4b6cf581c8288844ef97",
+    "current_changes": "shlex import, normalized reproduction_argv helper, and manifest command/command_argv recording only.",
+    "finding": "Caption and g versus g_u notation differences already existed between the committed generator and archived rendered artifacts before this provenance-only refactor; displayed numeric entries are unchanged.",
+    "comparison_report": "comparisons/section71_future_path.json"
+  },
+  "source_files": {
+    "supplement.tex": "f098fad1b4054ad95ee7260f97e7c7d57105bd32a7c21bb04e80730fd994f523",
+    "efficiency_benchmarks.tex": "690b863fcd19e519fd8fb7c9d3cfd5b931af957adf28c18ff499a27bcea3dea8"
+  },
+  "notes": [
+    "Checks every numeric token in the eight mapped inline tables at its displayed decimal precision, including sample sizes and design-grid labels.",
+    "Percentage-reduction confidence endpoints are reversed when converting variance-ratio intervals.",
+    "Generated TeX table numeric tokens are compared after the first label column, treating signed zero as numerical equality; family reports provide additional detailed comparisons. Narrative numerical prose is not exhaustively validated here.",
+    "Section71 caption/notation changes predate the provenance-only refactor; Section73 standardization may differ literally only as 0.0000 versus -0.0000 for a null net movement.",
+    "Manuscript pointers and transcribed values remain unchanged; no simulation or resampling is run by this helper."
+  ]
+}

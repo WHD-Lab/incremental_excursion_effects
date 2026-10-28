@@ -939,21 +939,21 @@ and finite value changes at $\varepsilon=\pm0.25$. Tables~\ref{tab:app-utilities
 \centering
 \caption{Utility choices under the common upward future-path tilt, using the finite-state illustration from Section~\ref{sec:sim-motivation}. The table includes long-run summaries, the final proximal outcome, and a separate terminal distal endpoint $D_{T+1}$ with and without a treatment-burden penalty. The derivative column is the analytic derivative at $\varepsilon=0$ and the finite-difference column uses $h=10^{-5}$.}
 \label{tab:app-utilities}
-\SupplementTable{\input{simulation_study/output/appendix_tilts/appendix_utility_summary.tex}}
+\SupplementTable{\input{simulation_study/output/refactor_20261027/appendix_utilities_tilts/appendix_utility_summary.tex}}
 \end{table}
 
 \begin{table}[!ht]
 \centering
 \caption{Representative max-normalized directions for the full-horizon average utility. The columns $D_{\mathrm{net}}$, $D_{\mathrm{move}}$, and $\|g\|_M$ report the net-dosage, movement, and local-KL direction scales from Appendix~\ref{app:standardization}; the finite value column reports the change from the behavior policy to an $\varepsilon=0.25$ log-odds tilt. The type-personalized row is reproduced in Table~\ref{tab:finite-tilt-check}.}
 \label{tab:app-directions}
-\SupplementTable{\input{simulation_study/output/appendix_tilts/appendix_direction_summary.tex}}
+\SupplementTable{\input{simulation_study/output/refactor_20261027/appendix_utilities_tilts/appendix_direction_summary.tex}}
 \end{table}
 
 \begin{table}[!ht]
 \centering
 \caption{Checks across horizons and starting times for the common upward and type-personalized directions. The finite-difference errors compare the analytic derivative with the symmetric finite difference at $h=10^{-5}$.}
 \label{tab:app-horizons}
-\SupplementTable{\input{simulation_study/output/appendix_tilts/appendix_horizon_start_summary.tex}}
+\SupplementTable{\input{simulation_study/output/refactor_20261027/appendix_utilities_tilts/appendix_horizon_start_summary.tex}}
 \end{table}
 
 \FloatBarrier
@@ -1000,7 +1000,7 @@ Thus $E(W_L^2)=1.81^L$ and the theoretical effective sample-size fraction is $1.
 \centering
 \caption{Product-weight instability for estimating a distal stochastic-policy value. The effective sample size is $n/E(W_L^2)$ for $n=300$. The product-weight variance column is the exact finite-state variance of the raw product-weight estimator of $E_q(U_L)$. The tail-score variance is the Monte Carlo variance of the derivative estimator with tail regressions. The final column reports the base-10 logarithm of their variance ratio; it is a stability comparison, not a same-estimand efficiency comparison.}
 \label{tab:app-product-weight-instability}
-\input{simulation_study/output/product_weight_variance/product_weight_instability_summary.tex}
+\input{simulation_study/output/refactor_20261027/product_weight_variance/product_weight_instability_summary.tex}
 \end{table}
 
 
@@ -2345,7 +2345,7 @@ The $C$ and $C+F$ estimators share exactly the same ordinary backward continuati
 \]
 The treatment contrast is evaluated before adding the current local derivative, so it targets strictly future contributions and $\widehat F_T=0$. The $C+F$ estimator subtracts the additional raw control $\sum_u\widehat F_u(A_u-p_u)$ on held-out participants. No validation participant enters either fitting pass, and neither control is centered by a validation-sample mean. The direct estimator uses the unaugmented score representation. For every estimator, the standard error is the empirical standard deviation of the participant-level contributions divided by $\sqrt n$; coverage is based on pointwise 95\% Wald intervals.
 
-The matched experiment uses seed $20260511$, the original data and fold generation sequence, and $1000$ complete replicates for all six methods. Its source hashes, replicate-level results, paired Monte Carlo comparisons, and fold diagnostics are recorded in \path{simulation_study/output/section72_structured_20261023/}. The earlier generic ridge-control comparison remains available in the archived \path{section72_final/} outputs; it is not the $C$ or $C+F$ algorithm used in the current table.
+The matched experiment uses seed $20260511$, the original data and fold generation sequence, and $1000$ complete replicates for all six methods. Its source hashes, replicate-level results, paired Monte Carlo comparisons, and fold diagnostics are recorded in \path{simulation_study/output/refactor_20261027/section72_structured/}. The earlier generic ridge-control comparison remains available in the archived \path{section72_final/} outputs; it is not the $C$ or $C+F$ algorithm used in the current table.
 
 \section{Signed-Direction Simulation: Design and Results}
 \label{app:sim-longer}
@@ -2378,21 +2378,21 @@ For each target direction, we report truth, bias, Monte Carlo standard deviation
 \centering
 \caption{Complete signed-direction comparison underlying main-text Table~\ref{tab:sim-moderation}. Relative efficiency uses direct-score sampling variance as its numerator.}
 \label{tab:sim-moderation-all-estimators}
-\SupplementTable{\input{simulation_study/output/section73_final/section73_summary.tex}}
+\SupplementTable{\input{simulation_study/output/refactor_20261027/section73_signed/section73_summary.tex}}
 \end{table}
 
 \begin{table}[t]
 \centering
 \caption{Direction-scale quantities for the signed-direction simulation. Here $D_{\mathrm{net}}$ is the signed treatment-probability movement, $D_+$ and $D_-$ are the positive and negative dosage components, $D_{\mathrm{move}}=D_++D_-$ is total treatment-probability movement, and $\|g\|_M$ is the local-KL norm.}
 \label{tab:sim-moderation-standardization}
-\SupplementTable{\input{simulation_study/output/section73_final/section73_standardization.tex}}
+\SupplementTable{\input{simulation_study/output/refactor_20261027/section73_signed/section73_standardization.tex}}
 \end{table}
 
 \begin{table}[t]
 \centering
 \caption{Movement- and KL-standardized performance for the signed-direction simulation. Net-dosage ratios are omitted from the manuscript table because these targets are signed reallocations; the reproducible CSV output also records net ratios when the net denominator is not cancellation-dominated.}
 \label{tab:sim-moderation-standardized}
-\SupplementTable[3pt]{\input{simulation_study/output/section73_final/section73_standardized_summary.tex}}
+\SupplementTable[3pt]{\input{simulation_study/output/refactor_20261027/section73_signed/section73_standardized_summary.tex}}
 \end{table}
 
 \FloatBarrier

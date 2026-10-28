@@ -1,5 +1,35 @@
 # Current Status
 
+## Updated paper compiled: 2026-10-27
+
+The current `main.pdf` and `supplement.pdf` contain 39 and 82 pages and use
+the verified rerun results. All 15 generated simulation inputs are current;
+all 429 inline table values were checked against the fresh outputs and match.
+The paper's numerical conclusions are unchanged. Provenance paths were updated,
+both documents' cross-references resolve, and result pages were visually checked.
+See `paper_build_20261027.json` for build commands, hashes, and diagnostics.
+
+## Full simulation rerun completed: 2026-10-27
+
+All 13 simulation/calculation families completed their full recorded designs in
+`simulation_study/output/refactor_20261027/`. The manifest now points to fresh
+results and preserves baseline pointers. All 429 inline paper-table values and
+generated table numbers reproduce; all 132 archived output files are unchanged.
+An older product-fold ordering change was found and repaired. Its remaining
+ill-conditioned numerical residuals are fully documented; the paper diagnostic
+table is identical. Historical null-oracle abstention flags are corrected.
+Source snapshots, full comparisons and final test evidence are saved in the
+bundle. Final validation: 675 tests passed; inventory and full integrity checks pass. Manuscript inputs and private application analyses remain untouched.
+
+## Simulation core unified: 2026-10-27
+
+Shared fitting/scores/inference now live in `incremental_effects/`; current and
+supporting fitted simulations delegate to them. The 13-family manifest and
+short simulation README are the entry points; detailed history is separate.
+Four review defects are repaired in code, with historical results preserved.
+660 tests passed and 44 deterministic before/after comparisons matched exactly.
+No simulation studies or private-data analyses were run; changes remain local.
+
 ## Redundant closing result removed: 2026-10-27
 
 The main talk now ends on slide 44, the reviewer-usefulness gradients. The

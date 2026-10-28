@@ -1,0 +1,39 @@
+{"id": "persistent_past_score", "command": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/uv run --locked python -u -m simulation_study.benchmark_persistent_prefix --n 300 --r 1000 --folds 5 --inner-folds 3 --workers 1 --seed 20261021 --bootstrap-reps 2000 --plot --out simulation_study/output/refactor_20261027/persistent_past_score", "argv": ["/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/uv", "run", "--locked", "python", "-u", "-m", "simulation_study.benchmark_persistent_prefix", "--n", "300", "--r", "1000", "--folds", "5", "--inner-folds", "3", "--workers", "1", "--seed", "20261021", "--bootstrap-reps", "2000", "--plot", "--out", "simulation_study/output/refactor_20261027/persistent_past_score"], "cwd": "/workspace/incremental_excursion_effects", "started_at_utc": "2026-10-27T20:57:05.866465+00:00", "status": "running", "workers": 1, "scheduler": "run_pending_c_benchmarks.py", "allocation_source": "c_benchmark_workers.json", "environment_overrides": {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1", "UV_CACHE_DIR": "/tmp/codex-simulation-uv-cache", "PYTHONUNBUFFERED": "1"}, "log": "simulation_study/output/refactor_20261027/logs/persistent_past_score.log"}
+Design frozen; 36 oracle scenarios saved before fitting.
+100/3000 datasets; 44.0s
+200/3000 datasets; 70.7s
+300/3000 datasets; 97.6s
+400/3000 datasets; 125.7s
+500/3000 datasets; 155.2s
+600/3000 datasets; 181.4s
+700/3000 datasets; 208.1s
+800/3000 datasets; 234.7s
+900/3000 datasets; 261.6s
+1000/3000 datasets; 294.3s
+1100/3000 datasets; 324.8s
+1200/3000 datasets; 357.6s
+1300/3000 datasets; 383.5s
+1400/3000 datasets; 409.8s
+1500/3000 datasets; 437.0s
+1600/3000 datasets; 469.7s
+1700/3000 datasets; 499.6s
+1800/3000 datasets; 525.5s
+1900/3000 datasets; 551.4s
+2000/3000 datasets; 577.0s
+2100/3000 datasets; 606.4s
+2200/3000 datasets; 643.2s
+2300/3000 datasets; 668.6s
+2400/3000 datasets; 694.0s
+2500/3000 datasets; 719.4s
+2600/3000 datasets; 744.9s
+2700/3000 datasets; 770.1s
+2800/3000 datasets; 795.8s
+2900/3000 datasets; 821.5s
+3000/3000 datasets; 847.6s
+mkdir -p failed for path /home/agent/.config/matplotlib: [Errno 30] Read-only file system: '/home/agent/.config/matplotlib'
+Matplotlib created a temporary cache directory at /tmp/matplotlib-aj39d_8u because there was an issue with the default path (/home/agent/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+Fontconfig error: No writable cache directories
+{
+  "output": "simulation_study/output/refactor_20261027/persistent_past_score",
+  "datasets": 3000
+}

@@ -23,6 +23,10 @@ from time import perf_counter
 
 import numpy as np
 
+from incremental_effects.inference import interval_covers, standard_error
+
+from .provenance import shared_source_hashes
+
 from .efficiency_ladder_design import (
     LadderConfig, exact_ladder_diagnostics, proposed_primary_configs,
 )
@@ -225,12 +229,12 @@ def run_replicate(scenario, n, replicate, *, cfg, seed, truth):
     for method in METHODS:
         values = result["contributions"][method]
         diagnostics = contribution_diagnostics(values)
-        estimate, se = float(np.mean(values)), float(np.std(values, ddof=1) / np.sqrt(n))
+        estimate, se = float(np.mean(values)), standard_error(values)
         if not np.isfinite(estimate) or not np.isfinite(se):
             raise ValueError(f"nonfinite estimate/standard error for {method}")
         rows.append({**context, "estimator": method, "status": "ok", "error": "",
                      "truth": truth, "estimate": estimate, "se": se,
-                     "covered": int(abs(estimate - truth) <= NORMAL_975 * se), **diagnostics})
+                     "covered": int(interval_covers(estimate, se, truth, critical_value=NORMAL_975)), **diagnostics})
     return {"replicates": rows,
             "fold_diagnostics": [{**context, **row} for row in result["fold_diagnostics"]],
             "computation": {**context, "status": "ok", "error": "",
@@ -251,7 +255,10 @@ def _source_records():
              "simulation_study/prefix_control.py", "simulation_study/section72_73_common.py",
              "tests/test_efficiency_ladder_benchmark.py",
              "tests/test_efficiency_ladder_design.py", "tests/test_efficiency_ladder_estimation.py"]
-    return [{"path": name, "sha256": _hash(REPO_ROOT / name)} for name in paths]
+    records = [{"path": name, "sha256": _hash(REPO_ROOT / name)} for name in paths]
+    records.extend({"path": name, "sha256": digest}
+                   for name, digest in shared_source_hashes().items())
+    return records
 
 
 def _evidence_records():

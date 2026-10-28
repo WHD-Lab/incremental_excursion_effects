@@ -13,6 +13,8 @@ from math import sqrt
 
 import numpy as np
 
+from incremental_effects.inference import NORMAL_975, interval_covers, standard_error
+
 
 METHODS = ("direct", "value_baseline", "tail", "prefix", "full",
            "full_post", "full_restricted_f", "prefix_calibrated")
@@ -22,7 +24,6 @@ PAIRS = (("prefix", "tail"), ("full", "prefix"), ("full", "tail"),
          ("full_restricted_f", "full"), ("prefix_calibrated", "prefix"),
          ("prefix_calibrated", "tail"), ("tail", "direct"),
          ("tail", "value_baseline"))
-NORMAL_975 = 1.959963984540054
 
 
 def contribution_diagnostics(values):
@@ -45,7 +46,7 @@ def contribution_diagnostics(values):
 
 
 def _mcse(values):
-    return float(np.std(values, ddof=1) / sqrt(len(values)))
+    return standard_error(values)
 
 
 def _paired_measure(numerator, denominator):
@@ -117,7 +118,7 @@ def summarize_records(records, *, expected_replicates, methods=METHODS, pairs=PA
                 if np.any(ses < 0):
                     raise ValueError("standard errors must be nonnegative")
                 error, sd = estimates - theta, float(estimates.std(ddof=1))
-                covered = np.abs(error) <= NORMAL_975 * ses
+                covered = interval_covers(estimates, ses, theta, critical_value=NORMAL_975)
                 coverage = float(covered.mean())
                 result.update(truth=float(theta[0]), mean_estimate=float(estimates.mean()),
                               bias=float(error.mean()), bias_mcse=_mcse(estimates),

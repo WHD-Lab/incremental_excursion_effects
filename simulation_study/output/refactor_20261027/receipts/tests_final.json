@@ -1,0 +1,28 @@
+{
+  "id": "final_repository_tests",
+  "status": "completed",
+  "command_argv": [
+    "/workspace/incremental_excursion_effects/.venv/bin/python",
+    "-m",
+    "pytest"
+  ],
+  "started_at": "2026-10-27T21:57:26.726432+00:00",
+  "source_index": "source_index_after_inventory_promotion.json",
+  "inventory_promotion": "inventory_promotion/receipt.json",
+  "log": "logs/tests_final.log",
+  "environment_overrides": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "exit_code": 0,
+  "finished_at": "2026-10-27T21:58:01.564693+00:00",
+  "elapsed_seconds": 34.838093895000384,
+  "test_counts": {
+    "passed": 675
+  },
+  "source_hashes_unchanged": true,
+  "changed_sources": [],
+  "log_sha256": "d49a1290eaf392526a60e4cb0a32b5f02911c894c25c15d42c041235cd484187"
+}

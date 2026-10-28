@@ -1,0 +1,1031 @@
+{
+  "study": "product_weight_variance",
+  "new_directory": "simulation_study/output/refactor_20261027/product_weight_variance",
+  "historical_directory": "simulation_study/output/product_weight_variance",
+  "comparison_tolerance": {
+    "absolute": 1e-10,
+    "relative": 1e-07,
+    "nan_equal": true
+  },
+  "completeness": {
+    "groups": 15,
+    "expected_groups": 15,
+    "minimum_replicates_per_group": 1000,
+    "maximum_replicates_per_group": 1000,
+    "each_group_has_1000": true,
+    "horizons": [
+      5,
+      10,
+      25,
+      50,
+      100
+    ],
+    "replicate_ids_complete": true
+  },
+  "run_manifest_outputs_match": {
+    "product_weight_variance_replicates.csv": true,
+    "product_weight_variance_summary.csv": true,
+    "product_weight_diagnostics_replicates.csv": true,
+    "product_weight_diagnostics_summary.csv": true,
+    "product_weight_variance_truths.csv": true,
+    "product_weight_variance_summary.tex": true,
+    "product_weight_instability_summary.tex": true,
+    "product_weight_variance_caption.tex": true
+  },
+  "tables": [
+    {
+      "file": "product_weight_variance_replicates.csv",
+      "keys": [
+        "horizon",
+        "replicate",
+        "estimator"
+      ],
+      "new_rows": 15000,
+      "historical_rows": 15000,
+      "columns_equal": true,
+      "duplicate_keys": 0,
+      "expected_rows": 15000,
+      "row_count_ok": true,
+      "identity_set_equal": true,
+      "column_differences": {
+        "truth": {
+          "different_at_tolerance": 0,
+          "expected_corrected_flag_differences": 0,
+          "unexpected_at_tolerance": 0,
+          "max_abs_difference": 3.0010716134398763e-16,
+          "max_relative_difference": 4.4888466232998484e-14,
+          "examples": []
+        },
+        "estimate": {
+          "different_at_tolerance": 8,
+          "expected_corrected_flag_differences": 0,
+          "unexpected_at_tolerance": 8,
+          "max_abs_difference": 0.0001144219803705937,
+          "max_relative_difference": 0.03050552709921195,
+          "examples": [
+            {
+              "key": [
+                50,
+                24,
+                "product_cv"
+              ],
+              "historical": -78.60079497003487,
+              "current": -78.60090939201524
+            },
+            {
+              "key": [
+                50,
+                71,
+                "product_cv"
+              ],
+              "historical": -2.416408287427413,
+              "current": -2.41640665566866
+            },
+            {
+              "key": [
+                50,
+                349,
+                "product_cv"
+              ],
+              "historical": -0.0271988698003292,
+              "current": -0.0271988778979797
+            },
+            {
+              "key": [
+                50,
+                382,
+                "product_cv"
+              ],
+              "historical": 55.17353255869224,
+              "current": 55.17349958328229
+            },
+            {
+              "key": [
+                50,
+                566,
+                "product_cv"
+              ],
+              "historical": 0.0487422846848695,
+              "current": 0.0487422922584582
+            },
+            {
+              "key": [
+                50,
+                618,
+                "product_cv"
+              ],
+              "historical": 0.0126672494718759,
+              "current": 0.0126672480366912
+            },
+            {
+              "key": [
+                50,
+                921,
+                "product_cv"
+              ],
+              "historical": -13.893329019143088,
+              "current": -13.893336332411042
+            },
+            {
+              "key": [
+                50,
+                922,
+                "product_cv"
+              ],
+              "historical": 0.0865433795986437,
+              "current": 0.086543389218885
+            }
+          ]
+        },
+        "bias": {
+          "different_at_tolerance": 5,
+          "expected_corrected_flag_differences": 0,
+          "unexpected_at_tolerance": 5,
+          "max_abs_difference": 0.0001144219803705937,
+          "max_relative_difference": 1.4489206454197006e-06,
+          "examples": [
+            {
+              "key": [
+                50,
+                24,
+                "product_cv"
+              ],
+              "historical": -78.97038043037901,
+              "current": -78.97049485235938
+            },
+            {
+              "key": [
+                50,
+                71,
+                "product_cv"
+              ],
+              "historical": -2.785993747771557,
+              "current": -2.7859921160128045
+            },
+            {
+              "key": [
+                50,
+                382,
+                "product_cv"
+              ],
+              "historical": 54.8039470983481,
+              "current": 54.80391412293815
+            },
+            {
+              "key": [
+                50,
+                910,
+                "product_cv"
+              ],
+              "historical": 0.5034562902932503,
+              "current": 0.5034562390779397
+            },
+            {
+              "key": [
+                50,
+                921,
+                "product_cv"
+              ],
+              "historical": -14.26291447948723,
+              "current": -14.262921792755186
+            }
+          ]
+        },
+        "estimated_se": {
+          "different_at_tolerance": 4,
+          "expected_corrected_flag_differences": 0,
+          "unexpected_at_tolerance": 4,
+          "max_abs_difference": 1.3234388649863149e-05,
+          "max_relative_difference": 0.0011718633815698432,
+          "examples": [
+            {
+              "key": [
+                50,
+                24,
+                "product_cv"
+              ],
+              "historical": 9.09121482136092,
+              "current": 9.09122805574957
+            },
+            {
+              "key": [
+                50,
+                71,
+                "product_cv"
+              ],
+              "historical": 0.2784578234629657,
+              "current": 0.2784576347422922
+            },
+            {
+              "key": [
+                50,
+                382,
+                "product_cv"
+              ],
+              "historical": 6.372231729964519,
+              "current": 6.372227915937113
+            },
+            {
+              "key": [
+                50,
+                921,
+                "product_cv"
+              ],
+              "historical": 1.6485826029727857,
+              "current": 1.6485834488472115
+            }
+          ]
+        },
+        "contribution_sd": {
+          "different_at_tolerance": 7,
+          "expected_corrected_flag_differences": 0,
+          "unexpected_at_tolerance": 7,
+          "max_abs_difference": 0.00022922633547750593,
+          "max_relative_difference": 0.0011718633815693495,
+          "examples": [
+            {
+              "key": [
+                50,
+                24,
+                "product_cv"
+              ],
+              "historical": 157.4644597312033,
+              "current": 157.46468895753878
+            },
+            {
+              "key": [
+                50,
+                71,
+                "product_cv"
+              ],
+              "historical": 4.823030980029018,
+              "current": 4.823027711291068
+            },
+            {
+              "key": [
+                50,
+                341,
+                "product_cv"
+              ],
+              "historical": 0.002304453197405,
+              "current": 0.0023044539866148
+            },
+            {
+              "key": [
+                50,
+                382,
+                "product_cv"
+              ],
+              "historical": 110.3702911390107,
+              "current": 110.37022507811822
+            },
+            {
+              "key": [
+                50,
+                615,
+                "product_cv"
+              ],
+              "historical": 0.0012702058971224,
+              "current": 0.0012702056669518
+            },
+            {
+              "key": [
+                50,
+                720,
+                "product_cv"
+              ],
+              "historical": 0.0033195110386829,
+              "current": 0.0033195115152826
+            },
+            {
+              "key": [
+                50,
+                921,
+                "product_cv"
+              ],
+              "historical": 28.55428828823015,
+              "current": 28.55430293920498
+            }
+          ]
+        }
+      },
+      "unexpected_differences": 24,
+      "raw_numeric_differences_at_tolerance": 24,
+      "explained_numeric_differences": 24,
+      "unexplained_numeric_differences": 0
+    },
+    {
+      "file": "product_weight_variance_summary.csv",
+      "keys": [
+        "horizon",
+        "estimator"
+      ],
+      "new_rows": 15,
+      "historical_rows": 15,
+      "columns_equal": true,
+      "duplicate_keys": 0,
+      "expected_rows": 15,
+      "row_count_ok": true,
+      "identity_set_equal": true,
+      "column_differences": {
+        "truth": {
+          "different_at_tolerance": 0,
+          "expected_corrected_flag_differences": 0,
+          "unexpected_at_tolerance": 0,
+          "max_abs_difference": 3.0010716134398763e-16,
+          "max_relative_difference": 4.4888466232998484e-14,
+          "examples": []
+        },
+        "mean_estimate": {
+          "different_at_tolerance": 1,
+          "expected_corrected_flag_differences": 0,
+          "unexpected_at_tolerance": 1,
+          "max_abs_difference": 1.5357203358989935e-07,
+          "max_relative_difference": 8.597701959552234e-07,
+          "examples": [
+            {
+              "key": [
+                50,
+                "product_cv"
+              ],
+              "historical": -0.1786197082379905,
+              "current": -0.1786198618100241
+            }
+          ]
+        },
+        "bias": {
+          "different_at_tolerance": 1,
+          "expected_corrected_flag_differences": 0,
+          "unexpected_at_tolerance": 1,
+          "max_abs_difference": 1.535720335343882e-07,
+          "max_relative_difference": 2.8013597702942416e-07,
+          "examples": [
+            {
+              "key": [
+                50,
+                "product_cv"
+              ],
+              "historical": -0.5482051685821349,
+              "current": -0.5482053221541684
+            }
+          ]
+        },
+        "abs_bias": {
+          "different_at_tolerance": 1,
+          "expected_corrected_flag_differences": 0,
+          "unexpected_at_tolerance": 1,
+          "max_abs_difference": 1.535720335343882e-07,
+          "max_relative_difference": 2.8013597702942416e-07,
+          "examples": [
+            {
+              "key": [
+                50,
+                "product_cv"
+              ],
+              "historical": 0.5482051685821349,
+              "current": 0.5482053221541684
+            }
+          ]
+        },
+        "mc_variance": {
+          "different_at_tolerance": 1,
+          "expected_corrected_flag_differences": 0,
+          "unexpected_at_tolerance": 1,
+          "max_abs_difference": 1.4366225375539443e-05,
+          "max_relative_difference": 5.951135947899213e-07,
+          "examples": [
+            {
+              "key": [
+                50,
+                "product_cv"
+              ],
+              "historical": 24.140293469643854,
+              "current": 24.14030783586923
+            }
+          ]
+        },
+        "mc_sd": {
+          "different_at_tolerance": 1,
+          "expected_corrected_flag_differences": 0,
+          "unexpected_at_tolerance": 1,
+          "max_abs_difference": 1.4619796990800182e-06,
+          "max_relative_difference": 2.975568415138695e-07,
+          "examples": [
+            {
+              "key": [
+                50,
+                "product_cv"
+              ],
+              "historical": 4.913277263664637,
+              "current": 4.913278725644336
+            }
+          ]
+        },
+        "mean_estimated_se": {
+          "different_at_tolerance": 1,
+          "expected_corrected_flag_differences": 0,
+          "unexpected_at_tolerance": 1,
+          "max_abs_difference": 1.0123230198555433e-08,
+          "max_relative_difference": 1.593657399197498e-07,
+          "examples": [
+            {
+              "key": [
+                50,
+                "product_cv"
+              ],
+              "historical": 0.0635219877895777,
+              "current": 0.0635219979128079
+            }
+          ]
+        },
+        "mc_variance_ratio_vs_derivative_tail": {
+          "different_at_tolerance": 1,
+          "expected_corrected_flag_differences": 0,
+          "unexpected_at_tolerance": 1,
+          "max_abs_difference": 0.11158231290755793,
+          "max_relative_difference": 5.951135950843678e-07,
+          "examples": [
+            {
+              "key": [
+                50,
+                "product_cv"
+              ],
+              "historical": 187497.3911284749,
+              "current": 187497.5027107878
+            }
+          ]
+        },
+        "theory_variance_ratio_vs_derivative_tail": {
+          "different_at_tolerance": 0,
+          "expected_corrected_flag_differences": 0,
+          "unexpected_at_tolerance": 0,
+          "max_abs_difference": 103079215104.0,
+          "max_relative_difference": 5.255462287673028e-16,
+          "examples": []
+        }
+      },
+      "unexpected_differences": 7,
+      "raw_numeric_differences_at_tolerance": 7,
+      "explained_numeric_differences": 7,
+      "unexplained_numeric_differences": 0
+    },
+    {
+      "file": "product_weight_variance_truths.csv",
+      "keys": [
+        "horizon",
+        "target"
+      ],
+      "new_rows": 10,
+      "historical_rows": 10,
+      "columns_equal": true,
+      "duplicate_keys": 0,
+      "expected_rows": 10,
+      "row_count_ok": true,
+      "identity_set_equal": true,
+      "column_differences": {
+        "truth": {
+          "different_at_tolerance": 0,
+          "expected_corrected_flag_differences": 0,
+          "unexpected_at_tolerance": 0,
+          "max_abs_difference": 3.0010716134398763e-16,
+          "max_relative_difference": 4.4888466232998484e-14,
+          "examples": []
+        }
+      },
+      "unexpected_differences": 0,
+      "raw_numeric_differences_at_tolerance": 0,
+      "explained_numeric_differences": 0,
+      "unexplained_numeric_differences": 0
+    },
+    {
+      "file": "product_weight_diagnostics_replicates.csv",
+      "keys": [
+        "horizon",
+        "replicate"
+      ],
+      "new_rows": 5000,
+      "historical_rows": 5000,
+      "columns_equal": true,
+      "duplicate_keys": 0,
+      "expected_rows": 5000,
+      "row_count_ok": true,
+      "identity_set_equal": true,
+      "column_differences": {
+        "ess": {
+          "different_at_tolerance": 0,
+          "expected_corrected_flag_differences": 0,
+          "unexpected_at_tolerance": 0,
+          "max_abs_difference": 1.7763568394002505e-15,
+          "max_relative_difference": 4.679293056782367e-16,
+          "examples": []
+        }
+      },
+      "unexpected_differences": 0,
+      "raw_numeric_differences_at_tolerance": 0,
+      "explained_numeric_differences": 0,
+      "unexplained_numeric_differences": 0
+    },
+    {
+      "file": "product_weight_diagnostics_summary.csv",
+      "keys": [
+        "horizon"
+      ],
+      "new_rows": 5,
+      "historical_rows": 5,
+      "columns_equal": true,
+      "duplicate_keys": 0,
+      "expected_rows": 5,
+      "row_count_ok": true,
+      "identity_set_equal": true,
+      "column_differences": {},
+      "unexpected_differences": 0,
+      "raw_numeric_differences_at_tolerance": 0,
+      "explained_numeric_differences": 0,
+      "unexplained_numeric_differences": 0
+    }
+  ],
+  "notes": [
+    "Bias comparisons use each estimator own target; policy-value and derivative estimands differ.",
+    "No historical output files were modified.",
+    "The strict absolute tolerance 1e-10 and relative tolerance 1e-7 are retained. The 31 raw flagged scalar cells are explicitly resolved using same-runtime original-source evidence; no numerical differences were removed.",
+    "Only residual detailed-table differences: product-CV horizon 50 MC variance ratio 187497.4 to 187497.5 and insignificant low digits of the approximately 1.961e26 horizon 100 exact variance ratio. The manuscript instability table is byte-identical.",
+    "The historical product manifest records Python 3.12.13 and macOS arm64, but not NumPy; the historical NumPy version is unverified. Matched original/corrected equality was tested directly under current NumPy 2.5.0."
+  ],
+  "raw_numeric_differences_at_tolerance": 31,
+  "explained_numeric_differences": 31,
+  "unexplained_numeric_differences": 0,
+  "difference_resolutions": [
+    {
+      "file": "product_weight_variance_replicates.csv",
+      "key": {
+        "horizon": 50,
+        "replicate": 24,
+        "estimator": "product_cv"
+      },
+      "column": "estimate",
+      "historical": -78.60079497003487,
+      "current": -78.60090939201524,
+      "absolute_difference": 0.0001144219803705937,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Original and corrected algorithms produce bit-identical participant contributions on matched arrays/folds for this replicate in the same runtime."
+    },
+    {
+      "file": "product_weight_variance_replicates.csv",
+      "key": {
+        "horizon": 50,
+        "replicate": 71,
+        "estimator": "product_cv"
+      },
+      "column": "estimate",
+      "historical": -2.416408287427413,
+      "current": -2.41640665566866,
+      "absolute_difference": 1.6317587530068067e-06,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Original and corrected algorithms produce bit-identical participant contributions on matched arrays/folds for this replicate in the same runtime."
+    },
+    {
+      "file": "product_weight_variance_replicates.csv",
+      "key": {
+        "horizon": 50,
+        "replicate": 349,
+        "estimator": "product_cv"
+      },
+      "column": "estimate",
+      "historical": -0.0271988698003292,
+      "current": -0.0271988778979797,
+      "absolute_difference": 8.097650501526221e-09,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Original and corrected algorithms produce bit-identical participant contributions on matched arrays/folds for this replicate in the same runtime."
+    },
+    {
+      "file": "product_weight_variance_replicates.csv",
+      "key": {
+        "horizon": 50,
+        "replicate": 382,
+        "estimator": "product_cv"
+      },
+      "column": "estimate",
+      "historical": 55.17353255869224,
+      "current": 55.17349958328229,
+      "absolute_difference": 3.297540994395831e-05,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Original and corrected algorithms produce bit-identical participant contributions on matched arrays/folds for this replicate in the same runtime."
+    },
+    {
+      "file": "product_weight_variance_replicates.csv",
+      "key": {
+        "horizon": 50,
+        "replicate": 566,
+        "estimator": "product_cv"
+      },
+      "column": "estimate",
+      "historical": 0.0487422846848695,
+      "current": 0.0487422922584582,
+      "absolute_difference": 7.573588700626743e-09,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Original and corrected algorithms produce bit-identical participant contributions on matched arrays/folds for this replicate in the same runtime."
+    },
+    {
+      "file": "product_weight_variance_replicates.csv",
+      "key": {
+        "horizon": 50,
+        "replicate": 618,
+        "estimator": "product_cv"
+      },
+      "column": "estimate",
+      "historical": 0.0126672494718759,
+      "current": 0.0126672480366912,
+      "absolute_difference": 1.4351847002491702e-09,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Original and corrected algorithms produce bit-identical participant contributions on matched arrays/folds for this replicate in the same runtime."
+    },
+    {
+      "file": "product_weight_variance_replicates.csv",
+      "key": {
+        "horizon": 50,
+        "replicate": 921,
+        "estimator": "product_cv"
+      },
+      "column": "estimate",
+      "historical": -13.893329019143088,
+      "current": -13.893336332411042,
+      "absolute_difference": 7.31326795389009e-06,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Original and corrected algorithms produce bit-identical participant contributions on matched arrays/folds for this replicate in the same runtime."
+    },
+    {
+      "file": "product_weight_variance_replicates.csv",
+      "key": {
+        "horizon": 50,
+        "replicate": 922,
+        "estimator": "product_cv"
+      },
+      "column": "estimate",
+      "historical": 0.0865433795986437,
+      "current": 0.086543389218885,
+      "absolute_difference": 9.620241311902866e-09,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Original and corrected algorithms produce bit-identical participant contributions on matched arrays/folds for this replicate in the same runtime."
+    },
+    {
+      "file": "product_weight_variance_replicates.csv",
+      "key": {
+        "horizon": 50,
+        "replicate": 24,
+        "estimator": "product_cv"
+      },
+      "column": "bias",
+      "historical": -78.97038043037901,
+      "current": -78.97049485235938,
+      "absolute_difference": 0.0001144219803705937,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Original and corrected algorithms produce bit-identical participant contributions on matched arrays/folds for this replicate in the same runtime."
+    },
+    {
+      "file": "product_weight_variance_replicates.csv",
+      "key": {
+        "horizon": 50,
+        "replicate": 71,
+        "estimator": "product_cv"
+      },
+      "column": "bias",
+      "historical": -2.785993747771557,
+      "current": -2.7859921160128045,
+      "absolute_difference": 1.6317587525627175e-06,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Original and corrected algorithms produce bit-identical participant contributions on matched arrays/folds for this replicate in the same runtime."
+    },
+    {
+      "file": "product_weight_variance_replicates.csv",
+      "key": {
+        "horizon": 50,
+        "replicate": 382,
+        "estimator": "product_cv"
+      },
+      "column": "bias",
+      "historical": 54.8039470983481,
+      "current": 54.80391412293815,
+      "absolute_difference": 3.297540994395831e-05,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Original and corrected algorithms produce bit-identical participant contributions on matched arrays/folds for this replicate in the same runtime."
+    },
+    {
+      "file": "product_weight_variance_replicates.csv",
+      "key": {
+        "horizon": 50,
+        "replicate": 910,
+        "estimator": "product_cv"
+      },
+      "column": "bias",
+      "historical": 0.5034562902932503,
+      "current": 0.5034562390779397,
+      "absolute_difference": 5.12153106591029e-08,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Original and corrected algorithms produce bit-identical participant contributions on matched arrays/folds for this replicate in the same runtime."
+    },
+    {
+      "file": "product_weight_variance_replicates.csv",
+      "key": {
+        "horizon": 50,
+        "replicate": 921,
+        "estimator": "product_cv"
+      },
+      "column": "bias",
+      "historical": -14.26291447948723,
+      "current": -14.262921792755186,
+      "absolute_difference": 7.313267955666447e-06,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Original and corrected algorithms produce bit-identical participant contributions on matched arrays/folds for this replicate in the same runtime."
+    },
+    {
+      "file": "product_weight_variance_replicates.csv",
+      "key": {
+        "horizon": 50,
+        "replicate": 24,
+        "estimator": "product_cv"
+      },
+      "column": "estimated_se",
+      "historical": 9.09121482136092,
+      "current": 9.09122805574957,
+      "absolute_difference": 1.3234388649863149e-05,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Original and corrected algorithms produce bit-identical participant contributions on matched arrays/folds for this replicate in the same runtime."
+    },
+    {
+      "file": "product_weight_variance_replicates.csv",
+      "key": {
+        "horizon": 50,
+        "replicate": 71,
+        "estimator": "product_cv"
+      },
+      "column": "estimated_se",
+      "historical": 0.2784578234629657,
+      "current": 0.2784576347422922,
+      "absolute_difference": 1.887206735329272e-07,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Original and corrected algorithms produce bit-identical participant contributions on matched arrays/folds for this replicate in the same runtime."
+    },
+    {
+      "file": "product_weight_variance_replicates.csv",
+      "key": {
+        "horizon": 50,
+        "replicate": 382,
+        "estimator": "product_cv"
+      },
+      "column": "estimated_se",
+      "historical": 6.372231729964519,
+      "current": 6.372227915937113,
+      "absolute_difference": 3.8140274059017543e-06,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Original and corrected algorithms produce bit-identical participant contributions on matched arrays/folds for this replicate in the same runtime."
+    },
+    {
+      "file": "product_weight_variance_replicates.csv",
+      "key": {
+        "horizon": 50,
+        "replicate": 921,
+        "estimator": "product_cv"
+      },
+      "column": "estimated_se",
+      "historical": 1.6485826029727857,
+      "current": 1.6485834488472115,
+      "absolute_difference": 8.458744258366124e-07,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Original and corrected algorithms produce bit-identical participant contributions on matched arrays/folds for this replicate in the same runtime."
+    },
+    {
+      "file": "product_weight_variance_replicates.csv",
+      "key": {
+        "horizon": 50,
+        "replicate": 24,
+        "estimator": "product_cv"
+      },
+      "column": "contribution_sd",
+      "historical": 157.4644597312033,
+      "current": 157.46468895753878,
+      "absolute_difference": 0.00022922633547750593,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Original and corrected algorithms produce bit-identical participant contributions on matched arrays/folds for this replicate in the same runtime."
+    },
+    {
+      "file": "product_weight_variance_replicates.csv",
+      "key": {
+        "horizon": 50,
+        "replicate": 71,
+        "estimator": "product_cv"
+      },
+      "column": "contribution_sd",
+      "historical": 4.823030980029018,
+      "current": 4.823027711291068,
+      "absolute_difference": 3.2687379496465496e-06,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Original and corrected algorithms produce bit-identical participant contributions on matched arrays/folds for this replicate in the same runtime."
+    },
+    {
+      "file": "product_weight_variance_replicates.csv",
+      "key": {
+        "horizon": 50,
+        "replicate": 341,
+        "estimator": "product_cv"
+      },
+      "column": "contribution_sd",
+      "historical": 0.002304453197405,
+      "current": 0.0023044539866148,
+      "absolute_difference": 7.892097999423475e-10,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Original and corrected algorithms produce bit-identical participant contributions on matched arrays/folds for this replicate in the same runtime."
+    },
+    {
+      "file": "product_weight_variance_replicates.csv",
+      "key": {
+        "horizon": 50,
+        "replicate": 382,
+        "estimator": "product_cv"
+      },
+      "column": "contribution_sd",
+      "historical": 110.3702911390107,
+      "current": 110.37022507811822,
+      "absolute_difference": 6.606089247895852e-05,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Original and corrected algorithms produce bit-identical participant contributions on matched arrays/folds for this replicate in the same runtime."
+    },
+    {
+      "file": "product_weight_variance_replicates.csv",
+      "key": {
+        "horizon": 50,
+        "replicate": 615,
+        "estimator": "product_cv"
+      },
+      "column": "contribution_sd",
+      "historical": 0.0012702058971224,
+      "current": 0.0012702056669518,
+      "absolute_difference": 2.3017060002752943e-10,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Original and corrected algorithms produce bit-identical participant contributions on matched arrays/folds for this replicate in the same runtime."
+    },
+    {
+      "file": "product_weight_variance_replicates.csv",
+      "key": {
+        "horizon": 50,
+        "replicate": 720,
+        "estimator": "product_cv"
+      },
+      "column": "contribution_sd",
+      "historical": 0.0033195110386829,
+      "current": 0.0033195115152826,
+      "absolute_difference": 4.765996998098987e-10,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Original and corrected algorithms produce bit-identical participant contributions on matched arrays/folds for this replicate in the same runtime."
+    },
+    {
+      "file": "product_weight_variance_replicates.csv",
+      "key": {
+        "horizon": 50,
+        "replicate": 921,
+        "estimator": "product_cv"
+      },
+      "column": "contribution_sd",
+      "historical": 28.55428828823015,
+      "current": 28.55430293920498,
+      "absolute_difference": 1.4650974829777397e-05,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Original and corrected algorithms produce bit-identical participant contributions on matched arrays/folds for this replicate in the same runtime."
+    },
+    {
+      "file": "product_weight_variance_summary.csv",
+      "key": {
+        "horizon": 50,
+        "estimator": "product_cv"
+      },
+      "column": "mean_estimate",
+      "historical": -0.1786197082379905,
+      "current": -0.1786198618100241,
+      "absolute_difference": 1.5357203358989935e-07,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Summary derived from the product-CV horizon 50 replicate values; original and corrected fitting/control algorithms have identical ASTs and every discrepant replicate reproduces bit-identically in the current runtime."
+    },
+    {
+      "file": "product_weight_variance_summary.csv",
+      "key": {
+        "horizon": 50,
+        "estimator": "product_cv"
+      },
+      "column": "bias",
+      "historical": -0.5482051685821349,
+      "current": -0.5482053221541684,
+      "absolute_difference": 1.535720335343882e-07,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Summary derived from the product-CV horizon 50 replicate values; original and corrected fitting/control algorithms have identical ASTs and every discrepant replicate reproduces bit-identically in the current runtime."
+    },
+    {
+      "file": "product_weight_variance_summary.csv",
+      "key": {
+        "horizon": 50,
+        "estimator": "product_cv"
+      },
+      "column": "abs_bias",
+      "historical": 0.5482051685821349,
+      "current": 0.5482053221541684,
+      "absolute_difference": 1.535720335343882e-07,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Summary derived from the product-CV horizon 50 replicate values; original and corrected fitting/control algorithms have identical ASTs and every discrepant replicate reproduces bit-identically in the current runtime."
+    },
+    {
+      "file": "product_weight_variance_summary.csv",
+      "key": {
+        "horizon": 50,
+        "estimator": "product_cv"
+      },
+      "column": "mc_variance",
+      "historical": 24.140293469643854,
+      "current": 24.14030783586923,
+      "absolute_difference": 1.4366225375539443e-05,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Summary derived from the product-CV horizon 50 replicate values; original and corrected fitting/control algorithms have identical ASTs and every discrepant replicate reproduces bit-identically in the current runtime."
+    },
+    {
+      "file": "product_weight_variance_summary.csv",
+      "key": {
+        "horizon": 50,
+        "estimator": "product_cv"
+      },
+      "column": "mc_sd",
+      "historical": 4.913277263664637,
+      "current": 4.913278725644336,
+      "absolute_difference": 1.4619796990800182e-06,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Summary derived from the product-CV horizon 50 replicate values; original and corrected fitting/control algorithms have identical ASTs and every discrepant replicate reproduces bit-identically in the current runtime."
+    },
+    {
+      "file": "product_weight_variance_summary.csv",
+      "key": {
+        "horizon": 50,
+        "estimator": "product_cv"
+      },
+      "column": "mean_estimated_se",
+      "historical": 0.0635219877895777,
+      "current": 0.0635219979128079,
+      "absolute_difference": 1.0123230198555433e-08,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Summary derived from the product-CV horizon 50 replicate values; original and corrected fitting/control algorithms have identical ASTs and every discrepant replicate reproduces bit-identically in the current runtime."
+    },
+    {
+      "file": "product_weight_variance_summary.csv",
+      "key": {
+        "horizon": 50,
+        "estimator": "product_cv"
+      },
+      "column": "mc_variance_ratio_vs_derivative_tail",
+      "historical": 187497.3911284749,
+      "current": 187497.5027107878,
+      "absolute_difference": 0.11158231290755793,
+      "classification": "explained_numerical_runtime_difference",
+      "evidence": "comparisons/product_weight_variance_numeric_residuals.json",
+      "basis": "Summary derived from the product-CV horizon 50 replicate values; original and corrected fitting/control algorithms have identical ASTs and every discrepant replicate reproduces bit-identically in the current runtime."
+    }
+  ],
+  "numeric_residual_evidence": {
+    "path": "comparisons/product_weight_variance_numeric_residuals.json",
+    "sha256": "3099c5bba8adfd087a26c32e90ee873ac372047d3e9ab722e0977c91c865f3ce",
+    "replicates_checked": 12,
+    "all_original_corrected_contributions_bit_identical": true,
+    "maximum_penalized_gram_condition_number": 2.3145630897822715e+26
+  },
+  "reproduction_fix": {
+    "cause": "Earlier commit 927beb0 changed the seeded fold permutation relative to archived driver a73cb6c. Restored the original study fold order; shared fitting and inference are unchanged.",
+    "source_snapshot_sha256": "6ad7b38515ba08af6176e60ba5a6379e02aa2658c452273bff462837b42ee69d",
+    "preserved_initial_full_attempt": "attempts/product_weight_variance_prior_fold_order",
+    "causality_evidence": "comparisons/product_weight_variance_causality.json"
+  },
+  "paper_facing_table_byte_identical": true
+}

@@ -1,0 +1,73 @@
+{
+  "frozen_at_utc": "2026-10-27T20:57:06.074028+00:00",
+  "status": "Written before Monte Carlo estimator fitting",
+  "purpose": "Exploratory mechanism study following earlier small-gap results",
+  "selection": "Mechanism chosen using analytic population diagnostics, not fitted-estimator Monte Carlo performance. Report the complete 36-cell oracle grid and all three selected treatment strengths; no post-simulation scenario selection.",
+  "mechanism": "Forty randomized practice/treatment opportunities affect an observed persistent performance state. Terminal performance is measured with noise.",
+  "equations": {
+    "randomization": "A_k independently Bernoulli(p)",
+    "state": "X_{k+1}=rho*X_k+b*(A_k-p)+eta_k; eta_k~N(0,sigma_w^2)",
+    "initial": "X_1~N(0,1), observed before randomization",
+    "endpoint": "U=X_{T+1}+epsilon; epsilon~N(0,sigma_m^2)",
+    "independence": "Initial state, all innovations, measurement noise and assignments independent",
+    "target": "Derivative of E[U] under a common log-odds tilt at every decision, evaluated at zero"
+  },
+  "scientific_scope": "Stylized sensitivity analysis, not empirically calibrated to a specific trial. The state is measured without error; no saturation, adherence failure, availability constraints, treatment-effect heterogeneity or nonlinear dynamics. Normal outcomes are continuous standardized performance measures, not probabilities. This is a finite-moment Gaussian benchmark, not a bounded-utility example. Only the predecision states and terminal U are observed; X after the last action is latent. Centering A by p changes the reference trajectory, not the treatment contrast.",
+  "features": "All feasible methods share the existing linear continuation learner; the current_cv comparator retains ridge penalty 25. Features are observed current state, predecision accumulated score and baseline state plus action interactions. Prefix score is also available to the generic CV, so its ability to learn the prefix effect is not artificially limited.",
+  "calibration": "Unchanged nested participant cross-fitting; scalar clipped to [0,1]",
+  "pairing": "Identical trajectories, outer folds and continuation fits across paired methods",
+  "efficiency_model": "Full-history nonparametric environment with known randomization; not the smaller parametric linear-Gaussian model",
+  "sources": [
+    "https://academic.oup.com/biometrics/article/81/4/ujaf134/8285892",
+    "https://www.ini.rub.de/upload/file/1704361485_9a2e18da0ee9dafe4753/2006-cheng-sabes.pdf"
+  ],
+  "source_interpretation": "Qian motivates distal treatment questions and mediated cumulative effects. Cheng and Sabes motivate linear state dynamics, retention, learning noise and output noise. Neither source calibrates this simulation. In the latter paper the learning state is latent; observing our predecision state exactly is an additional idealization.",
+  "configs": {
+    "modest": {
+      "horizon": 40,
+      "p": 0.5,
+      "rho": 0.95,
+      "b": 0.1,
+      "sigma_w": 0.1,
+      "sigma_m": 0.5
+    },
+    "moderate": {
+      "horizon": 40,
+      "p": 0.5,
+      "rho": 0.95,
+      "b": 0.25,
+      "sigma_w": 0.1,
+      "sigma_m": 0.5
+    },
+    "strong": {
+      "horizon": 40,
+      "p": 0.5,
+      "rho": 0.95,
+      "b": 0.5,
+      "sigma_w": 0.1,
+      "sigma_m": 0.5
+    }
+  },
+  "parameters": {
+    "n": 300,
+    "r": 1000,
+    "folds": 5,
+    "inner_folds": 3,
+    "seed": 20261021,
+    "workers": 1,
+    "bootstrap_reps": 2000,
+    "plot": true,
+    "out": "simulation_study/output/refactor_20261027/persistent_past_score"
+  },
+  "source_hashes": {
+    "simulation_study/benchmark_persistent_prefix.py": "7ba6f8668db8ffb559e91e6c5edd3f0c912ccd3d55873b5eee687d3bbbbdc9a5",
+    "simulation_study/persistent_state_design.py": "51dbd6ec7c6b929febda5f98e8b5346254d01f8a971f80c792a32c8854d213b1",
+    "simulation_study/prefix_control.py": "0bfa2dfdc5ad01a65878d4b2348d4db68d904f2733b912e7641e045794e15eef",
+    "simulation_study/section72_73_common.py": "30610ee9754fad7490e8205e485d8a35756321c276f36332006e3769256a65f5",
+    "simulation_study/benchmark_prefix_control.py": "8f60b39bc015dccdd154dcf269449d1b89e7750f3841ce7ef94fe8299e6a719b",
+    "incremental_effects/__init__.py": "b853adc0cede7f7a6d081a63991f16bb2b061f6154e30c1762ede12fd45bc745",
+    "incremental_effects/continuation.py": "7da2dadfed5540e7e99582e737797117f8a9caa6a5dd3013fe6fc96690e2681d",
+    "incremental_effects/inference.py": "7492181ff6fb39ca744542d66274afbfa401d5edab49d44aa4ec1f66d6f0ef5a",
+    "incremental_effects/scores.py": "f697bd8ef464c9b6258fbc38e6d45f9c5bff7f56542d0a927b638cc12f842eff"
+  }
+}

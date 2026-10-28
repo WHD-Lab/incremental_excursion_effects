@@ -1,0 +1,39 @@
+{
+  "command": [
+    "/workspace/incremental_excursion_effects/.venv/bin/python",
+    "-u",
+    "-m",
+    "simulation_study.benchmark_efficiency_ladder",
+    "--run",
+    "--r",
+    "1000",
+    "--seed",
+    "20261021",
+    "--out",
+    "simulation_study/output/refactor_20261027/efficiency_ladder"
+  ],
+  "cwd": "/workspace/incremental_excursion_effects",
+  "started_utc": "2026-10-27T20:18:38.096317+00:00",
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "log": "simulation_study/output/refactor_20261027/logs/efficiency_ladder.log",
+  "status": "complete",
+  "pid": 3429,
+  "exit_code": 0,
+  "ended_utc": "2026-10-27T21:04:41.139821+00:00",
+  "checkpoint_archive": {
+    "path": "simulation_study/output/refactor_20261027/efficiency_ladder/checkpoint.jsonl.gz",
+    "sha256": "b1b01a8542a94e7901c14ba3bb39ce70afcf396be6dd622b5ca0f10c43a6c190",
+    "bytes": 16571756,
+    "raw_path": "simulation_study/output/refactor_20261027/efficiency_ladder/checkpoint.jsonl",
+    "raw_sha256": "58d504095adf8229a4ecfe072a2addca9ed34cb55e45f586664e17e135a7e8db",
+    "raw_bytes": 163940668,
+    "decompressed_sha256": "58d504095adf8229a4ecfe072a2addca9ed34cb55e45f586664e17e135a7e8db",
+    "gzip_mtime": 0,
+    "stored_filename": "",
+    "raw_retained": true
+  }
+}

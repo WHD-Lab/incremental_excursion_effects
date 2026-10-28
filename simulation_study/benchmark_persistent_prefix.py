@@ -19,6 +19,10 @@ import time
 
 import numpy as np
 
+from incremental_effects.inference import interval_covers, standard_error
+
+from .provenance import shared_source_hashes
+
 from .benchmark_prefix_control import METHODS, paired_comparisons, summarize
 from .persistent_state_design import (
     PersistentStateConfig, as_sim_config, complete_grid, exact_diagnostics,
@@ -27,7 +31,7 @@ from .persistent_state_design import (
 from .prefix_control import estimator_tail_prefix_crossfit
 from .section72_73_common import (
     estimator_tail_control_variate_crossfit, file_sha256, make_fold_ids,
-    se_from_contrib, write_csv, write_run_manifest,
+    write_csv, write_run_manifest,
 )
 
 _SETTINGS: dict = {}
@@ -74,13 +78,13 @@ def run_replicate(job: tuple[str, int]) -> tuple[list[dict], list[dict]]:
     rows = []
     for method in METHODS:
         estimate = float(np.mean(contributions[method]))
-        se = se_from_contrib(contributions[method])
+        se = standard_error(contributions[method])
         rows.append({
             "scenario": scenario, "replicate": replicate,
             "data_seed": int(seeds[0]), "fold_seed": int(seeds[1]),
             "calibration_seed": int(seeds[2]), "estimator": method,
             "truth": truth, "estimate": estimate, "se": se,
-            "covered": int(abs(estimate - truth) <= 1.96 * se),
+            "covered": int(interval_covers(estimate, se, truth, critical_value=1.96)),
         })
     diagnostics = [
         {"scenario": scenario, "replicate": replicate, **entry}
@@ -155,8 +159,8 @@ def design_record(configs: dict, args: argparse.Namespace) -> dict:
         "configs": {name: asdict(cfg) for name, cfg in configs.items()},
         "parameters": {key: str(value) if isinstance(value, Path) else value
                        for key, value in vars(args).items()},
-        "source_hashes": {str(path.relative_to(Path.cwd())): file_sha256(path)
-                          for path in paths},
+        "source_hashes": {**{str(path.relative_to(Path.cwd())): file_sha256(path)
+                            for path in paths}, **shared_source_hashes()},
     }
 
 

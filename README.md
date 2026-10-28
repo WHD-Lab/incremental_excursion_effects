@@ -12,6 +12,8 @@ Working repository for the paper on future-path incremental excursion effects in
   Shared bibliography for the manuscript.
 - `main.pdf`
   Current compiled manuscript output, when available.
+- `supplement.tex` / `supplement.pdf`
+  Supplementary material and its compiled output.
 
 ## Key folders
 
@@ -21,6 +23,10 @@ Working repository for the paper on future-path incremental excursion effects in
   Motivating future-path simulation code, figures, and generated manuscript inputs.
 - `simulation_study/`
   Main simulation scripts, generated paper-facing summaries, and run manifests.
+- `incremental_effects/`
+  Shared, data-independent continuation fitting, score construction, and
+  participant inference. Start with `simulation_study/manifest.json` to see
+  which studies use each engine.
 - `application_lowsalt4life/`
   LowSalt4Life 2 analysis code, synthetic test fixture, and aggregate paper-facing outputs.
 - `figures/`
@@ -55,13 +61,23 @@ The pytest suite exercises deterministic finite-state checks, cross-fitting
 leakage checks, Section 7.4 policy-value recursion checks, product-weight
 diagnostic seams, and a synthetic LowSalt4Life application dataset.
 
-The manuscript can be rebuilt with:
+Build both documents twice to resolve their cross-document references
+(requires LaTeX with the `newtx` and `bbm` font packages):
 
 ```bash
-latexmk -pdf main.tex
+latexmk -pdf main.tex supplement.tex
+latexmk -pdf main.tex supplement.tex
 ```
 
+The current PDFs use the verified October 27 simulation rerun. The
+[build record](project_status/paper_build_20261027.json) records their source and
+output hashes and checks the tables against those results.
+
 ## Reproducibility and data notes
+
+The [verified full simulation rerun](simulation_study/output/refactor_20261027/README.md)
+and [simulation manifest](simulation_study/manifest.json) identify the latest results
+and their preserved historical baselines.
 
 Paper-facing simulation scripts live in `simulation_study/` and
 `aim1_simulation_example/`. Generated outputs include CSV summaries, LaTeX

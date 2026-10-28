@@ -1,0 +1,88 @@
+{
+  "script": "simulation_study/simulate_appendix_utilities_tilts.py",
+  "script_sha256": "7f8e1388d141ee64e2f0949c1b2b7a8637afa4016958e6d75a3293a2f2427fd1",
+  "shared_estimation_sources": {
+    "incremental_effects/__init__.py": "b853adc0cede7f7a6d081a63991f16bb2b061f6154e30c1762ede12fd45bc745",
+    "incremental_effects/continuation.py": "7da2dadfed5540e7e99582e737797117f8a9caa6a5dd3013fe6fc96690e2681d",
+    "incremental_effects/inference.py": "7492181ff6fb39ca744542d66274afbfa401d5edab49d44aa4ec1f66d6f0ef5a",
+    "incremental_effects/scores.py": "f697bd8ef464c9b6258fbc38e6d45f9c5bff7f56542d0a927b638cc12f842eff"
+  },
+  "command": "uv run python simulation_study/simulate_appendix_utilities_tilts.py --fd-epsilon 1e-05 --value-epsilon 0.25 --out /workspace/incremental_excursion_effects/simulation_study/output/refactor_20261027/appendix_utilities_tilts",
+  "git_commit_at_generation": "ab4a1b8d149853a6e7b3f3fcb86ea0b61ab62ff3",
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.5.0",
+    "platform": "Linux-6.18.55-x86_64-with-glibc2.41"
+  },
+  "parameters": {
+    "fd_epsilon": 1e-05,
+    "value_epsilon": 0.25,
+    "horizons_and_starts": [
+      [
+        30,
+        1
+      ],
+      [
+        30,
+        15
+      ],
+      [
+        60,
+        1
+      ],
+      [
+        60,
+        30
+      ],
+      [
+        100,
+        1
+      ],
+      [
+        100,
+        50
+      ]
+    ]
+  },
+  "scientific_design": {
+    "normalization": "all listed directions satisfy sup |g_u(H_u)| <= 1",
+    "utilities": {
+      "full_average": "Full-horizon average",
+      "discounted": "Discounted average",
+      "terminal": "Final proximal outcome",
+      "burden_penalized": "Burden-penalized average",
+      "distal_endpoint": "Distal terminal endpoint",
+      "distal_burden_adjusted": "Burden-adjusted distal endpoint"
+    },
+    "directions": {
+      "common_up": "Common upward",
+      "common_down": "Common downward",
+      "early_window": "Early window",
+      "delayed": "Delayed",
+      "time_decay": "Time-decaying",
+      "type_personalized": "Type-personalized",
+      "state_aware": "State-aware",
+      "burden_aware": "Burden-aware",
+      "deployable": "Deployable rule",
+      "oracle": "Oracle sign"
+    },
+    "distal_endpoint": {
+      "mean_model": "expit(distal_intercept + distal_type * X + distal_state * Z_{T+1} + distal_type_state * X * Z_{T+1})",
+      "distal_intercept": -0.5,
+      "distal_type": 0.2,
+      "distal_state": 1.3,
+      "distal_type_state": 0.15,
+      "distal_burden_penalty": 0.1
+    },
+    "max_abs_derivative_finite_difference_error": 2.6242701241241395e-10
+  },
+  "outputs": {
+    "appendix_utility_summary.csv": "e101856e8951ac3dfae28c41845c6a9d40ed59b29862ace995f968cdcc149b86",
+    "appendix_direction_summary.csv": "7f4df9d4cc332abf49e46a12abbfed33108f05455b4b4f9ed5c1649341c1751d",
+    "appendix_horizon_start_summary.csv": "fce09059786c621ac86b10aea941bc5be1648327abe20dcc729371cb45014607",
+    "appendix_value_curves.csv": "143663bf20632dd051d0b93069f8ef486e90c8a91f3cfce740432c476bb513d9",
+    "appendix_utility_summary.tex": "435fe9d285e1f9f0a2b02a19261036056fe2487811969d3a55022f1c7831d208",
+    "appendix_direction_summary.tex": "82879a02529c5eacda0707d0ba8640f8a87d32c68decd2aefc028eae83e2ffd5",
+    "appendix_horizon_start_summary.tex": "2c5a40d8b645100b35f997f8060a2b10e152c208c0d2e6943da97d107d1a1f4a"
+  }
+}

@@ -1,0 +1,2 @@
+config,n,r,seed,folds,theta_true,efficiency_variance,efficiency_bound_se,horizon,burden_max,utility,utility_gamma
+section72_baseline,300,1000,20260511,5,0.007411989383756274,0.04025978628321113,0.01158444161842528,100,2,uniform,1.0

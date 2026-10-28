@@ -1,0 +1,38 @@
+{
+  "family": "section71_future_path",
+  "status": "completed",
+  "started_at": "2026-10-27T20:19:50.425404+00:00",
+  "command_argv": [
+    "/workspace/incremental_excursion_effects/.venv/bin/python",
+    "-u",
+    "aim1_simulation_example/simulate_future_path_motivation.py",
+    "--n",
+    "300",
+    "--t",
+    "100",
+    "--r",
+    "1000",
+    "--seed",
+    "20260630",
+    "--directions",
+    "common,personalized",
+    "--out",
+    "/workspace/incremental_excursion_effects/simulation_study/output/refactor_20261027/section71_future_path"
+  ],
+  "output_directory": "simulation_study/output/refactor_20261027/section71_future_path",
+  "source_snapshot_sha256": "1362b94a9551b21c1e1993ae8b3c9a0e5a4985790cb1101fa29d56f49bdb6b66",
+  "pid": 3615,
+  "exit_code": 0,
+  "finished_at": "2026-10-27T20:21:52.299055+00:00",
+  "elapsed_seconds": 121.8729176830002,
+  "outputs": {
+    "figures/sim_future_path_effects.pdf": "9220e30d743852bcc5fb88724ef2ba4ca2b702e90d4f1a32c2ffef4876e89590",
+    "run_manifest.json": "865c08a4182535114a204bcfbd3310bbacb68cba6df3ad02a9de8167da14f2d2",
+    "tables/sim_figure_caption.tex": "8b0d05d78366a5b57ddcc7763139c33129d4c0772edb26b9336fb08fa7ff360e",
+    "tables/sim_replicates.csv": "8976323a1996dd51db45c688ca67796a08b930306f409b496a38165c5d648089",
+    "tables/sim_summary.csv": "f5a22c65ec1b8dc857642c6f6dac2b0b38d44b7afa042870f494d087e899142c",
+    "tables/sim_summary.tex": "566b32a96777eadefeaa55fefd00b1bf5717848e7ddae28043c9aec170e43320",
+    "tables/sim_table_caption.tex": "5bd8ca851a8cdd424198288fd3857274adba5feab2522e055d0fb267460273a8",
+    "tables/sim_time_series_summary.csv": "5fa6ddf8a3a1912af27209bbac2274eaa63c9b55fb8f8c79e73de5468174fc26"
+  }
+}

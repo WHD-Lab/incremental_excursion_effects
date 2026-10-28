@@ -12,6 +12,8 @@ from pathlib import Path
 
 import numpy as np
 
+from incremental_effects.inference import standard_error
+
 from .benchmark_prefix_control import METHODS
 
 
@@ -183,17 +185,11 @@ def paired_comparisons(
                 "paired_variance_difference": float(
                     variances[column] - variances[base_column]
                 ),
-                "paired_variance_difference_mcse": float(
-                    np.std(variance_difference, ddof=1) / np.sqrt(count)
-                ),
+                "paired_variance_difference_mcse": standard_error(variance_difference),
                 "paired_mse_difference": float(np.mean(mse_difference)),
-                "paired_mse_difference_mcse": float(
-                    np.std(mse_difference, ddof=1) / np.sqrt(count)
-                ),
+                "paired_mse_difference_mcse": standard_error(mse_difference),
                 "paired_estimate_difference": float(np.mean(estimate_difference)),
-                "paired_estimate_difference_mcse": float(
-                    np.std(estimate_difference, ddof=1) / np.sqrt(count)
-                ),
+                "paired_estimate_difference_mcse": standard_error(estimate_difference),
                 "bootstrap_replicates": int(bootstrap_reps),
                 "usable_bootstrap_replicates": int(usable_var.sum()),
                 "usable_variance_bootstrap_replicates": int(usable_var.sum()),
