@@ -207,18 +207,18 @@ sampling</h2>
 this person and context.</p>
 </div>
 <div class="mathframe">
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>π</mi><mrow><mi>i</mi><mi>u</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mo>Pr</mo><mrow><mi>Θ</mi><mo>∣</mo><mi>𝒟</mi></mrow></munder><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">{</mo><msub><mi>μ</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>u</mi></mrow></msub><mo>,</mo><mn>1</mn><mo>;</mo><mi>Θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><msub><mi>μ</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>u</mi></mrow></msub><mo>,</mo><mn>0</mn><mo>;</mo><mi>Θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">}</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>p</mi><mrow><mi>i</mi><mi>u</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo>bound</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>π</mi><mrow><mi>i</mi><mi>u</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>A</mi><mrow><mi>i</mi><mi>u</mi></mrow></msub><mo>∼</mo><mo>Bernoulli</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mrow><mi>i</mi><mi>u</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>p</mi><mrow><mi>i</mi><mi>u</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo>bound</mo><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><munder><mo>Pr</mo><mrow><mi>Θ</mi><mo>∣</mo><mi>𝒟</mi></mrow></munder><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">{</mo><msub><mi>μ</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>u</mi></mrow></msub><mo>,</mo><mn>1</mn><mo>;</mo><mi>Θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><msub><mi>μ</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>u</mi></mrow></msub><mo>,</mo><mn>0</mn><mo>;</mo><mi>Θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">}</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>A</mi><mrow><mi>i</mi><mi>u</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>∼</mo><mo>Bernoulli</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mrow><mi>i</mi><mi>u</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
 \begin{aligned}
-\pi_{iu}
-&amp;=\Pr_{\Theta\mid\mathcal D}\!\left\{
-\mu_i(X_{iu},1;\Theta)&gt;\mu_i(X_{iu},0;\Theta)\right\},\\
-p_{iu}&amp;=\operatorname{bound}(\pi_{iu}),
-\qquad A_{iu}\sim\operatorname{Bernoulli}(p_{iu}).
+p_{iu}
+&amp;=\operatorname{bound}\!\left[
+\Pr_{\Theta\mid\mathcal D}\!\left\{
+\mu_i(X_{iu},1;\Theta)&gt;\mu_i(X_{iu},0;\Theta)\right\}\right],\\
+A_{iu}&amp;\sim\operatorname{Bernoulli}(p_{iu}).
 \end{aligned}
 </annotation></semantics></math></p>
 <div class="gloss">
-<p>Draw plausible reward models, compare sending with not sending, then
-randomize using the bounded probability.</p>
+<p>Compare both actions under the same joint posterior draw, then bound
+the probability that sending is better.</p>
 </div>
 </div>
 <div class="note">
@@ -227,8 +227,11 @@ randomize using the bounded probability.</p>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.80</mn><annotation encoding="application/x-tex">0.80</annotation></semantics></math>.</p>
 </div>
 <div class="figure-caption">
-<p>Compare both actions using the same joint posterior draw of the
-shared and participant-specific effects.</p>
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mrow><mi>i</mi><mi>u</mi></mrow></msub><annotation encoding="application/x-tex">p_{iu}</annotation></semantics></math>
+is the logged probability of sending to participant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+at decision
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>.</p>
 </div>
 <aside class="notes">
 <p>Slide 5 · 1:25. Combine posterior uncertainty and action selection
@@ -237,21 +240,29 @@ the population effects and this participant’s deviations, compute the
 predicted opening probability for send and no send at the current
 context. Use the same parameter draw for both actions; separate
 independent draws would not give the stated posterior probability of a
-treatment benefit. The proportion of draws favoring send estimates pi.
-Apply operational probability bounds, then draw the actual send/no-send
-action with probability p. This is the probability form of two-action
-Thompson sampling; without bounds it is equivalent to drawing a model
-and selecting its maximizing action, apart from tie handling. The
-80-of-100 statement is a simple illustration, not observed study results
-or a claim about the computational draw count used in LS4L. The report
-verifies a .95 upper bound; do not infer a symmetric .05 lower bound
-from that. The bound operator avoids inventing unverified implementation
-details. Posterior learning and decision making are separate operations,
-and the current context can change the decision probability between
-parameter-update batches. Thompson sampling is the choice in LS4L, not
-the definition of a pJITAI or the only RL algorithm available. Source:
-Gonzalez et al., Sections 3.3 and 4.1. The learning posterior is
-computed rather than an exact conjugate normal update.</p>
+treatment benefit. The proportion of draws favoring send estimates the
+unbounded posterior probability. Apply operational probability bounds to
+obtain p_iu, then draw the actual send/no-send action with this logged
+probability. Throughout the talk, p denotes the action probability used
+for randomization. The current posterior uses the latest learning data
+available to the algorithm, including pooled information from other
+participants; do not identify that information with only this
+participant’s observed history. The later paper setup suppresses i and
+defines p_u(H_u) for its reference policy, with independent participant
+trajectories as a separate inference assumption. This is the probability
+form of two-action Thompson sampling; without bounds it is equivalent to
+drawing a model and selecting its maximizing action, apart from tie
+handling. The 80-of-100 statement is a simple illustration, not observed
+study results or a claim about the computational draw count used in
+LS4L. The report verifies a .95 upper bound; do not infer a symmetric
+.05 lower bound from that. The bound operator avoids inventing
+unverified implementation details. Posterior learning and decision
+making are separate operations, and the current context can change the
+decision probability between parameter-update batches. Thompson sampling
+is the choice in LS4L, not the definition of a pJITAI or the only RL
+algorithm available. Source: Gonzalez et al., Sections 3.3 and 4.1. The
+learning posterior is computed rather than an exact conjugate normal
+update.</p>
 </aside>
 <div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>5</span></div></section>
 
@@ -364,7 +375,7 @@ future-path derivative for total openings is -.025, combining an
 immediate component +.050 and a later component -.075; this number stays
 in backup until the formal derivative is defined. All probabilities are
 hypothetical. There are no new clinical-data analyses or Monte Carlo
-simulations. Backup 44 and immediate-delayed-tradeoff.json give the
+simulations. Backup 43 and immediate-delayed-tradeoff.json give the
 exact specification and rational-enumeration check.</p>
 </aside>
 <div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>8</span></div></section>
@@ -415,70 +426,76 @@ Application, Discussion.</p>
 </aside>
 <div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>9</span></div></section>
 
-<section id="specify-the-outcome-starting-time-and-direction." class="slide level2">
-<h2>Specify the outcome, starting time, and direction.</h2>
+<section id="specify-the-outcome-starting-time-and-policy-change." class="slide level2 compact center-math policy-setup">
+<h2 class="compact center-math policy-setup">Specify the outcome,
+starting time, and policy change.</h2>
 <div class="cols three">
 <div class="c">
 <p><span class="t">Utility
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>t</mi></msub><annotation encoding="application/x-tex">U_t</annotation></semantics></math></span></p>
-<p>A terminal clinical endpoint, or a cumulative or average
-response.</p>
+<p>A clinical endpoint, or a cumulative or average response.</p>
 </div>
 <div class="c">
 <p><span class="t">Start
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math></span></p>
-<p>Leave earlier delivery unchanged; begin the perturbation here.</p>
+<p>Begin the change here; leave earlier delivery unchanged.</p>
 </div>
 <div class="c">
 <p><span class="t">Direction
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g_u(H_u)</annotation></semantics></math></span></p>
-<p>Increase delivery overall, or reallocate it across future
-contexts.</p>
+<p>Increase delivery overall, or reallocate across contexts.</p>
 </div>
 </div>
-<aside class="notes">
-<p>Slide 10 · 0:55. Define the scientific question before showing a
-theorem. U might be terminal SBP improvement or future engagement. g
-equal to one increases delivery everywhere; a signed g can increase
-grocery-store delivery while decreasing restaurant delivery. The bounded
-direction is prespecified and may depend on evolving pre-action history.
-Direction differs from moderation by characteristics measured at the
-start. Source: main.tex Sections 2 and 4.</p>
-</aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>10</span></div></section>
-
-<section id="tilt-the-odds-at-every-remaining-eligible-decision." class="slide level2">
-<h2>Tilt the odds at every remaining eligible decision.</h2>
 <div class="mathframe">
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>logit</mo><msubsup><mi>q</mi><mrow><mi>u</mi><mo>,</mo><mi>ε</mi></mrow><mi>g</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>∣</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>logit</mo><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>ε</mi><msub><mi>g</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>u</mi><mo>≥</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">
-\operatorname{logit}q_{u,\varepsilon}^{g}(1\mid H_u)=\operatorname{logit}p_u(H_u)+\varepsilon g_u(H_u),\quad u\ge t
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo>Pr</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>u</mi></msub><mo>=</mo><mn>1</mn><mo>∣</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><mo>logit</mo><msubsup><mi>q</mi><mrow><mi>u</mi><mo>,</mo><mi>ε</mi></mrow><mi>g</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>∣</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mo>logit</mo><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>ε</mi><msub><mi>g</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="1.0em"></mspace><mi>u</mi><mo>≥</mo><mi>t</mi><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+p_u(H_u)&amp;=\Pr(A_u=1\mid H_u),\\[6pt]
+\operatorname{logit}q_{u,\varepsilon}^{g}(1\mid H_u)
+&amp;=\operatorname{logit}p_u(H_u)+\varepsilon g_u(H_u),\quad u\ge t.
+\end{aligned}
 </annotation></semantics></math></p>
 <div class="gloss">
-<p>At eligible randomized histories, positive
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_u(H_u)</annotation></semantics></math>:
+known reference-policy send probability; participant index
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>
+suppressed.</p>
+</div>
+</div>
+<div class="figure-caption">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>u</mi></msub><annotation encoding="application/x-tex">H_u</annotation></semantics></math>
+is the participant’s full observed history before action
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>u</mi></msub><annotation encoding="application/x-tex">A_u</annotation></semantics></math>.
+At randomized histories, positive
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
-moves delivery in the chosen direction.</p>
-</div>
-</div>
-<div class="note">
-<p><span class="label">A concrete scale</span></p>
-<p>With
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">p=0.8</annotation></semantics></math>,
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">g=1</annotation></semantics></math>,
-and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">\varepsilon=0.1</annotation></semantics></math>,
-the probability becomes about
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.816</mn><annotation encoding="application/x-tex">0.816</annotation></semantics></math>.</p>
+moves the odds in direction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g_u(H_u)</annotation></semantics></math>.</p>
 </div>
 <aside class="notes">
-<p>Slide 11 · 1:20. Odds multiply by exp(epsilon g). A .1 tilt is not
-ten percentage points. Before t the policy remains unchanged. The
-displayed logit expression applies when p is strictly between zero and
-one; the fraction definition in the paper preserves structural zero/one
-probabilities and eligibility. The numerical example is arithmetic, not
-an empirical estimate. Source: main.tex incremental-intervention
-definition.</p>
+<p>Slide 10 · 1:45. Combine the scientific choices and the policy
+perturbation before the derivative. U might be terminal SBP improvement
+or future engagement; t is the first decision affected. Drop participant
+index i from slide 5’s logged probability p_iu: p_u(H_u) is the known
+reference-policy send probability given this participant’s full observed
+pre-action history H_u=(X_1,A_1,…,X_u). This is an action probability,
+not a posterior probability that an unknown effect is positive. The
+paper now assumes independent participant trajectories under its
+reference policy. The pooled adaptive learner on slide 5 uses
+cross-participant learning data; knowing its logged probabilities alone
+does not bring that dependence within this paper’s inference. The
+bounded direction g is prespecified and may depend on evolving
+pre-action history. g equal to one increases delivery everywhere; a
+signed g can increase grocery-store delivery while decreasing restaurant
+delivery. This differs from moderation by characteristics measured at
+the start. From time t onward, odds multiply by exp(epsilon g); before
+t, leave the policy unchanged. The displayed logit expression applies
+when p is strictly between zero and one; the paper’s fraction definition
+preserves structural zero/one probabilities and eligibility. If useful
+orally, p=.8, g=1 and epsilon=.1 gives about .816, not a
+ten-percentage-point increase. That arithmetic is illustrative, not an
+empirical estimate. Source: main.tex Sections 2 and 4 and
+incremental-intervention definition.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>11</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>10</span></div></section>
 
 <section id="the-target-is-the-slope-of-value-at-the-trial-policy." class="slide level2 center-math">
 <h2 class="center-math">The target is the slope of value at the trial
@@ -499,7 +516,7 @@ future likelihood-ratio weights.</p>
 </div>
 </div>
 <aside class="notes">
-<p>Slide 12 · 1:10. First read the upper line as the slope of downstream
+<p>Slide 11 · 1:10. First read the upper line as the slope of downstream
 value at the trial policy. Then show the equal weighted representation
 under the observed trial law. Each q/p factor is the probability mass of
 the realized action under the tilted policy divided by its probability
@@ -514,7 +531,7 @@ sufficiently small movement under differentiability, rather than the
 value of a finite replacement policy. Source: main.tex estimand
 definition and likelihood-ratio identification theorem.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>12</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>11</span></div></section>
 
 <section id="differentiating-the-product-leaves-a-sum-of-centered-actions." class="slide level2 center-math">
 <h2 class="center-math">Differentiating the product leaves a sum of
@@ -529,7 +546,7 @@ scores.</p>
 </div>
 </div>
 <aside class="notes">
-<p>Slide 13 · 1:35. Refer directly to the product displayed on slide12.
+<p>Slide 12 · 1:35. Refer directly to the product displayed on slide12.
 At the reference policy each likelihood ratio is one, and the derivative
 of each log ratio is g times A minus p, so differentiating the product
 gives this sum. No product of future importance weights remains in the
@@ -539,7 +556,7 @@ sequential randomization, and differentiation regularity. A score sum
 does not make precision independent of horizon. Source: main.tex
 score-identification theorem.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>13</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>12</span></div></section>
 
 <section id="normalization-compares-equal-amounts-of-policy-change." class="slide level2 compact center-math normalization-slide">
 <h2 class="compact center-math normalization-slide">Normalization
@@ -572,7 +589,7 @@ compare directions at the same small KL budget.</p>
 KL-normalized derivatives.</strong></p>
 </div>
 <aside class="notes">
-<p>Slide 14 · 0:45. Introduce reporting scales immediately after
+<p>Slide 13 · 0:45. Introduce reporting scales immediately after
 defining the raw future-path derivative. Multiplying a prespecified
 direction g by a positive constant c multiplies theta by c, so the raw
 magnitude depends on direction units. J_t(g) is the expected sum of
@@ -598,7 +615,7 @@ Effects Across Directions; main.tex local policy-update metric; supplied
 NeurIPS report Appendix B and analyze_anchor_controls.py lines 103–105.
 No estimates or intervals are rescaled in this revision.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>14</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>13</span></div></section>
 
 <section id="each-decision-can-affect-the-rest-of-the-trajectory." class="slide level2">
 <h2>Each decision can affect the rest of the trajectory.</h2>
@@ -613,7 +630,7 @@ reference policy.</p>
 preserves treatment support.</p>
 </div>
 <aside class="notes">
-<p>Slide 15 · 0:40. Local means close to the trial policy, rather than
+<p>Slide 14 · 0:40. Local means close to the trial policy, rather than
 confined to one decision time. A one-time distal excursion also includes
 downstream effects, but changes one treatment. Our direction changes
 odds across the remaining sequence. Support preservation avoids strict
@@ -621,7 +638,7 @@ positivity requirements for this incremental target; it does not remove
 regularity or precision limitations. Source: main.tex Identification and
 Discussion.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>15</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>14</span></div></section>
 
 <section id="a-mean-model-augments-the-randomized-score." class="slide level2 compact center-math augmentation-math">
 <h2 class="compact center-math augmentation-math">A mean model augments
@@ -651,7 +668,7 @@ and
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>u</mi></msub><mo>=</mo><msub><mi>g</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g_u=g_u(H_u)</annotation></semantics></math>.</p>
 </div>
 <aside class="notes">
-<p>Slide 16 · 1:10. Introduce the outcome mean directly, instead of a
+<p>Slide 15 · 1:10. Introduce the outcome mean directly, instead of a
 generic control coefficient. m predicts the complete utility from
 pre-decision history and the action. The first term multiplies its
 prediction residual by the centered randomized action; the second adds
@@ -673,7 +690,7 @@ fitting when utility has a predictable additive prefix. Source: main.tex
 augmented estimation and full-versus-tail discussion; supplement
 Proposition on complete-utility augmentation.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>16</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>15</span></div></section>
 
 <section id="the-bellman-recursion-predicts-the-remaining-utility." class="slide level2 center-math compact">
 <h2 class="center-math compact">The Bellman recursion predicts the
@@ -702,7 +719,7 @@ actions using the trial’s known probabilities.</p>
 with fixed weights: a future average or a terminal outcome.</p>
 </div>
 <aside class="notes">
-<p>Slide 17 · 1:15. This is the practical continuation-regression
+<p>Slide 16 · 1:15. This is the practical continuation-regression
 construction, before discussing efficiency. Fix the excursion start t. Q
 predicts the next weighted response plus the continuation value after
 that response. V then averages Q over the two treatment options using
@@ -719,7 +736,7 @@ next slide substitutes these Q fits into the mean-model augmentation
 just displayed; participant cross-fitting follows. Source: main.tex
 recursive characterization of tail utility and augmented estimation.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>17</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>16</span></div></section>
 
 <section id="plug-the-bellman-fits-into-the-augmented-score." class="slide level2 compact center-math augmentation-math">
 <h2 class="compact center-math augmentation-math">Plug the Bellman fits
@@ -746,7 +763,7 @@ the prefix is known before decision
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>.</p>
 </div>
 <aside class="notes">
-<p>Slide 18 · 1:00. Make the connection to slide 16 explicit. The
+<p>Slide 17 · 1:00. Make the connection to slide 15 explicit. The
 Bellman recursion fits remaining, or tail, utility, whereas the complete
 mean m predicts all U_t. For the fixed-weight additive utility, split
 U_t into the past prefix Upre_{t,u-1}, known at H_u, plus the remaining
@@ -755,7 +772,7 @@ mhat=Upre+Qhat. Then U_t-mhat(H_u,A_u)=Utail_{t,u}-Qhat(H_u,A_u), and
 mhat(H_u,1)-mhat(H_u,0)=Qhat(H_u,1)-Qhat(H_u,0). Both substitutions are
 exact, even for working Q fits: the same predictable prefix cancels.
 Therefore the displayed tail contribution equals the complete-utility
-contribution on slide 16, and averaging gives the same estimate. This is
+contribution on slide 15, and averaging gives the same estimate. This is
 an identity for matched fits, not a promise that separately fitted full
 and tail regressions give the same estimate or variance. Keep the
 original start-t weights in the tail; do not renormalize by the shorter
@@ -771,7 +788,7 @@ remaining precision. Source: main.tex augmented estimation and
 fixed-weight backward-fitting construction; supplement complete-utility
 augmentation and backward-fitting propositions.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>18</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>17</span></div></section>
 
 <section id="predicting-utility-can-leave-precision-unused." class="slide level2">
 <h2>Predicting utility can leave precision unused.</h2>
@@ -794,7 +811,7 @@ later treatments.</p>
 The simulations show when it matters.</p>
 </div>
 <aside class="notes">
-<p>Slide 19 · 0:35. Give C and F as intuition only for precision left
+<p>Slide 18 · 0:35. Give C and F as intuition only for precision left
 after ordinary continuation regression. Do not introduce their algebra
 or fitting algorithms in the main talk. C concerns the variation later
 treatment draws leave in earlier score contributions; it can be
@@ -808,7 +825,7 @@ gains, and additional F gains. Formal definitions remain available in
 backup for questions. Source: main.tex Section 5 efficiency
 decomposition and estimator ladder.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>19</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>18</span></div></section>
 
 <section id="fit-on-other-participants-then-quantify-uncertainty." class="slide level2">
 <h2>Fit on other participants, then quantify uncertainty.</h2>
@@ -835,7 +852,7 @@ decomposition and estimator ladder.</p>
 </div>
 </div>
 <aside class="notes">
-<p>Slide 20 · 0:55. Participants are independent units; visits are
+<p>Slide 19 · 0:55. Participants are independent units; visits are
 dependent. Cross-fit the whole procedure. For a fixed start, average
 scores and estimate variance across people. The application pools starts
 with participant-level ratio standard errors. Fixed-horizon asymptotic
@@ -844,7 +861,7 @@ convergence. Known propensities avoid propensity-fitting product-rate
 conditions. This theory does not cover the pooled adaptive arm. Source:
 main.tex large-sample theory and application.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>20</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>19</span></div></section>
 
 <section id="the-value-of-extra-controls-depends-on-the-mechanism." class="slide level2">
 <h2>The value of extra controls depends on the mechanism.</h2>
@@ -856,7 +873,7 @@ main.tex large-sample theory and application.</p>
 percentages are not additive.</p>
 </div>
 <aside class="notes">
-<p>Slide 21 · 1:25. This separate design uses T40, start21, p.8, a noisy
+<p>Slide 20 · 1:25. This separate design uses T40, start21, p.8, a noisy
 persistent state and distal endpoint, n100/300, and1,000 replicates per
 cell. Q fits and folds are shared. Small gap: little clear gain.
 State-independent larger effects: C gains16–18 percent and no F gain.
@@ -865,7 +882,7 @@ then all-time F another9–13 percent relative to C. All-time F includes
 pre-start decisions. Illustrative, not engagement-calibrated. Source:
 main.tex7.2; efficiency_ladder_core_20261021_recovered.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>21</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>20</span></div></section>
 
 <section id="better-precision-still-requires-a-coverage-check." class="slide level2">
 <h2>Better precision still requires a coverage check.</h2>
@@ -898,13 +915,13 @@ nominal 95% interval</td>
 inference.</p>
 </div>
 <aside class="notes">
-<p>Slide 22 · 0:30. Some settings retain undercoverage. Additional
+<p>Slide 21 · 0:30. Some settings retain undercoverage. Additional
 fitting can cost precision; a narrow estimated standard error alone is
 not a sound selection rule. Use these experiments to understand
 mechanisms. No simulations were run to prepare the talk. Source: current
 main.tex7.2; completed recovered-run coverage summaries.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>22</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>21</span></div></section>
 
 <section id="the-case-study-evaluates-the-fixed-policy-arm." class="slide level2">
 <h2>The case study evaluates the fixed-policy arm.</h2>
@@ -934,7 +951,7 @@ study.</li>
 </ul>
 </div>
 <aside class="notes">
-<p>Slide 23 · 1:10. These analyses use fixed App plus JITAI participants
+<p>Slide 22 · 1:10. These analyses use fixed App plus JITAI participants
 and phase-specific eligible starts. Engagement includes recorded
 opportunities with no notification; it is not daily engagement or all
 app use. Positive clinical utility means lower final SBP. Pooled
@@ -947,7 +964,7 @@ These application controls differ from the all-time/pre-start F controls
 in the simulations. A lower observed SE alone does not establish better
 inference. Source: main.tex application; pooled_paper_20261023.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>23</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>22</span></div></section>
 
 <section id="engagement-estimates-are-positive-with-substantial-uncertainty." class="slide level2">
 <h2>Engagement estimates are positive, with substantial
@@ -960,7 +977,7 @@ uncertainty.</h2>
 estimated standard errors by about 25–30%.</p>
 </div>
 <aside class="notes">
-<p>Slide 24 · 1:15. These derivatives use g1 and are per unit log-odds
+<p>Slide 23 · 1:15. These derivatives use g1 and are per unit log-odds
 tilt, not finite-policy effects. Augmented results: .0584[-.0542,.1710],
 .0558[.0002,.1114], .0178[-.0149,.0506]. First/final intervals include
 zero; the middle barely excludes it. Intervals are pointwise, not
@@ -968,7 +985,7 @@ simultaneous. Do not infer phase differences or a firmly established
 overall engagement benefit. Source:
 pooled_paper_20261023/paper/lowsalt4life_table_augmented_direct.tex.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>24</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>23</span></div></section>
 
 <section id="uniformly-increasing-prompts-gives-imprecise-sbp-estimates." class="slide level2">
 <h2>Uniformly increasing prompts gives imprecise SBP estimates.</h2>
@@ -981,7 +998,7 @@ pooled_paper_20261023/paper/lowsalt4life_table_augmented_direct.tex.</p>
 Positive values favor lower final SBP; all intervals include zero.</p>
 </div>
 <aside class="notes">
-<p>Slide 25 · 1:05. Scope this plot explicitly to the common
+<p>Slide 24 · 1:05. Scope this plot explicitly to the common
 intensification direction g=1: increase future notification odds at
 every eligible opportunity. Utility is (baseline minus final SBP)/10.
 Augmented values are -1.11[-5.55,3.32], -1.46[-4.05,1.13], and
@@ -993,7 +1010,7 @@ prior-engagement reallocation. It is not an overall adaptive-pJITAI arm
 effect. Source:
 pooled_paper_20261023/paper/lowsalt4life_table_sbp_augmented_direct.tex.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>25</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>24</span></div></section>
 
 <section id="sbp-estimates-depend-on-the-direction-of-reallocation." class="slide level2 compact">
 <h2 class="compact">SBP estimates depend on the direction of
@@ -1046,7 +1063,7 @@ opening.</p>
 </div>
 </div>
 <aside class="notes">
-<p>Slide 26 · 0:50. Here are the signed-direction SBP results omitted by
+<p>Slide 25 · 0:50. Here are the signed-direction SBP results omitted by
 the earlier g=1-only summary. For prior-engagement reallocation, pooled
 augmented derivatives are +1.08[-3.18,5.34] in months0–2,
 +1.21[-1.33,3.74] in months3–4, and -0.44[-1.20,0.31] in months5–6.
@@ -1067,7 +1084,7 @@ pooled_paper_20261023/paper/lowsalt4life_table_sbp_signed_directions.tex
 and all_estimates.csv. Values transcribed programmatically from the
 saved aggregate CSV; no reanalysis.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>26</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>25</span></div></section>
 
 <section id="preliminary-signals-point-to-the-potential-of-pjitais." class="slide level2 compact">
 <h2 class="compact">Preliminary signals point to the potential of
@@ -1107,7 +1124,7 @@ learner. These signals motivate further evaluation of personalized
 delivery.</p>
 </div>
 <aside class="notes">
-<p>Slide 27 · 0:35. Close the LS4L section on the potential of pJITAIs
+<p>Slide 26 · 0:35. Close the LS4L section on the potential of pJITAIs
 while preserving the status of the evidence, then transition from
 choosing when to prompt to choosing what an AI coach says. These are the
 earlier exploratory adaptive-arm results, separate from the current
@@ -1133,7 +1150,7 @@ lowsalt4life_all_estimates.csv; historical run manifest and earlier
 supplement caption explicitly labeling the intervals descriptive. No
 reanalysis or manuscript changes.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>27</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>26</span></div></section>
 
 <section id="extension-to-ai-coaching" class="slide level2 divider">
 <h2 class="divider">Extension to AI coaching</h2>
@@ -1144,14 +1161,14 @@ reanalysis or manuscript changes.</p>
 <p>From repeated prompts to whole conversations.</p>
 </div>
 <aside class="notes">
-<p>Slide 28 · 0:05. Open a future direction with the same navy treatment
+<p>Slide 27 · 0:05. Open a future direction with the same navy treatment
 as the opening slide. The scientific question now moves from when to
 deliver a prompt to how a sequence of AI responses affects a later
 outcome. This is a methodological extension and an evaluation goal,
 rather than a claim that the preceding study establishes coaching
 benefit.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>28</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>27</span></div></section>
 
 <section id="ai-coaching-makes-the-downstream-question-richer." class="slide level2 paper-showcase compact">
 <h2 class="paper-showcase compact">AI coaching makes the downstream
@@ -1186,7 +1203,7 @@ arXiv:2510.05449</a></p>
 coached?</p>
 </div>
 <aside class="notes">
-<p>Slide 29 · 0:20. We are moving from notification delivery to AI
+<p>Slide 28 · 0:20. We are moving from notification delivery to AI
 coaching: a system chooses the content of a response at each turn. These
 two papers motivate that setting. Here, peering into the black box means
 assessing observable response behaviors through a specified policy
@@ -1202,7 +1219,7 @@ DOI 10.1038/s41586-026-11161-8. Bloom citation: Jörke et al., Bloom:
 Designing for LLM-Augmented Behavior Change Interactions,
 arXiv:2510.05449v2, CHI 2026, DOI 10.1145/3772318.3790506.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>29</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>28</span></div></section>
 
 <section id="a-coaching-conversation-leads-to-a-later-outcome." class="slide level2 compact conversation-slide">
 <h2 class="compact conversation-slide">A coaching conversation leads to
@@ -1223,7 +1240,7 @@ activity or self-management after coaching. Dialogue and endpoint are
 illustrative.</p>
 </div>
 <aside class="notes">
-<p>Slide 30 · 0:40. Walk through prompt, AI response, follow-up prompt,
+<p>Slide 29 · 0:40. Walk through prompt, AI response, follow-up prompt,
 AI response, then a later outcome. The prompts can depend on earlier
 replies, so the relevant history contains the entire preceding exchange
 and any generator state needed to define the response law. In this
@@ -1239,7 +1256,7 @@ data. Source: original matching conversation schematic,
 figures/research/llm/conversation-diagrams.json; general-action
 framework in the supplied working note.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>30</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>29</span></div></section>
 
 <section id="tilt-whole-responses-toward-a-named-behavior." class="slide level2 compact center-math">
 <h2 class="compact center-math">Tilt whole responses toward a named
@@ -1278,7 +1295,7 @@ the slope of a later outcome.</p>
 </div>
 </div>
 <aside class="notes">
-<p>Slide 31 · 0:35. Apply the same exponential tilt idea to the
+<p>Slide 30 · 0:35. Apply the same exponential tilt idea to the
 stochastic full responses in the coaching diagram. The normalizer is the
 conditional expectation of the exponential factor under p. Hold the
 feature map phi and direction v fixed for the identification result. The
@@ -1294,7 +1311,7 @@ use a fresh sample from that law. Source: the general-action
 response-policy working note. Study-specific measurements and results
 are introduced after replay.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>31</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>30</span></div></section>
 
 <section id="a-replay-supplies-the-reference-at-the-same-history." class="slide level2 compact center-math">
 <h2 class="compact center-math">A replay supplies the reference at the
@@ -1331,7 +1348,7 @@ response law at each actual history.</p>
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>J</mi><mi>v</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>𝔼</mi><msub><mo>∑</mo><mi>t</mi></msub><msup><mrow><mo stretchy="true" form="prefix">[</mo><msup><mi>v</mi><mi>⊤</mi></msup><mo stretchy="false" form="prefix">{</mo><mi>ϕ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>t</mi></msub><mo>,</mo><msub><mi>R</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>ϕ</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>t</mi></msub><mo>,</mo><mi>R</mi><msub><mi>′</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo><mo stretchy="true" form="postfix">]</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">J_v=\frac12\mathbb E\sum_t[v^\top\{\phi(H_t,R_t)-\phi(H_t,R'_t)\}]^2</annotation></semantics></math>.</p>
 </div>
 <aside class="notes">
-<p>Slide 32 · 0:45. For a text response, the score is its feature value
+<p>Slide 31 · 0:45. For a text response, the score is its feature value
 minus the conditional mean feature under the response law. One same-law
 replay gives an unbiased draw of that mean, without a numerical
 likelihood. Given the complete actual trajectory, the replay must remain
@@ -1356,7 +1373,7 @@ paired formula is essential. The later plots divide the outcome slope by
 sqrt(J_v), retaining outcome units; their bootstrap re-estimates
 numerator and metric together.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>32</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>31</span></div></section>
 
 <section id="the-neurips-experiment-studies-ai-assisted-reviewing." class="slide level2 compact conversation-slide review-experiment">
 <h2 class="compact conversation-slide review-experiment">The NeurIPS
@@ -1379,7 +1396,7 @@ assistance.</p>
 analysis details come from the supplied bundle.</p>
 </div>
 <aside class="notes">
-<p>Slide 33 · 0:35. Reuse the coaching diagram’s structure, now for
+<p>Slide 32 · 0:35. Reuse the coaching diagram’s structure, now for
 review assistance. The official protocol randomizes eligible
 reviewer–paper assignments among three assistance conditions. Authors
 opt in and reviewers volunteer. Assisted conditions use an OpenReview
@@ -1409,7 +1426,7 @@ analysis details: supplied bundle, full pipeline report and
 replay_efficiency_extension/real_K1_specification_and_summary.json. No
 new data analyses were performed.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>33</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>32</span></div></section>
 
 <section id="review-quality-estimates-vary-across-response-directions." class="slide level2 llm-gradients">
 <h2 class="llm-gradients">Review-quality estimates vary across response
@@ -1427,7 +1444,7 @@ family</p>
 higher on the named feature.</p>
 </div>
 <aside class="notes">
-<p>Slide 34 · 0:25. Show the full range of eight fixed response
+<p>Slide 33 · 0:25. Show the full range of eight fixed response
 directions, on the same horizontal scale as the next slide. These are
 the Q method’s KL-normalized local gradients, not estimated finite
 changes in review quality. Point estimates are actionability -0.068,
@@ -1450,7 +1467,7 @@ figures/research/llm/neurips-sources/real_K1_anchor_comparison.csv, Q
 and K=1 rows; gradient-figures.json records exact values and source
 hashes. The plot reads saved aggregates only.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>34</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>33</span></div></section>
 
 <section id="usefulness-estimates-show-a-different-directional-pattern." class="slide level2 llm-gradients">
 <h2 class="llm-gradients">Usefulness estimates show a different
@@ -1468,7 +1485,7 @@ scale</p>
 remains exploratory.</p>
 </div>
 <aside class="notes">
-<p>Slide 35 · 0:25. Compare recorded reviewer usefulness with area-chair
+<p>Slide 34 · 0:25. Compare recorded reviewer usefulness with area-chair
 review quality, keeping the same direction order, axes, estimator,
 cohort and simultaneous-interval construction. Point estimates are
 actionability +0.029, evidence grounding -0.020, uncertainty language
@@ -1491,7 +1508,7 @@ transfer to health coaching; the fixed-family bands do not resolve
 earlier feature selection, measurement validity, or replay/selection
 assumptions. Transition to continual learning and evaluation.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>35</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>34</span></div></section>
 
 <section id="continual-learning-requires-continual-evaluation." class="slide level2 compact conclusion-slide">
 <h2 class="compact conclusion-slide">Continual learning requires
@@ -1542,7 +1559,7 @@ changes help.</p>
 <p>Questions</p>
 </div>
 <aside class="notes">
-<p>Slide 36 · 0:25. Bring together the pJITAI and AI-coaching sections:
+<p>Slide 35 · 0:25. Bring together the pJITAI and AI-coaching sections:
 continual learning requires continual evaluation. Designed experiments
 give deliberate variation and known assignment probabilities. Systems in
 use supply rich interactions, but learning about their downstream
@@ -1562,7 +1579,7 @@ to change next—and whether those changes help. Invite questions. This
 slide is a research direction, not a new empirical or theoretical
 result.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>36</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>35</span></div></section>
 
 <section id="hierarchical-logistic-learning-updates-a-joint-posterior." class="slide level2 backup compact center-math">
 <h2 class="backup compact center-math">Hierarchical logistic learning
@@ -1585,7 +1602,7 @@ logistic posterior is computed; it is not an exact normal-posterior
 update.</p>
 </div>
 <aside class="notes">
-<p>Slide 37 · 0:00. Theta denotes the population and participant
+<p>Slide 36 · 0:00. Theta denotes the population and participant
 effects, along with any learned hierarchy parameters. The likelihood is
 conditional on the observed sequential contexts and actions, and the
 prior is hierarchical. The displayed expression leaves the prior family
@@ -1614,7 +1631,7 @@ expectation under independent training.</p>
 </div>
 </div>
 <aside class="notes">
-<p>Slide 38 · 0:00. m is a working regression of complete U on H,A. Use
+<p>Slide 37 · 0:00. m is a working regression of complete U on H,A. Use
 held-out fits throughout. If the utility prefix is predictable and fits
 are matched, full and tail augmentation agree. The application keeps the
 complete response because its future-average denominator involves future
@@ -1636,7 +1653,7 @@ b_{t,k}^*=\Delta_k(U_tG_t^g)=\widetilde g_{t,k}\overline m_{t,k}+L_{t,k}+C_{t,k}
 </div>
 </div>
 <aside class="notes">
-<p>Slide 39 · 0:00. Delta is the conditional action1 minus action0
+<p>Slide 38 · 0:00. Delta is the conditional action1 minus action0
 contrast. L is tilde g(1-2p)Delta U. At structural assignments contrasts
 are zero. Before t, F can remain. At true continuation functions tail
 leaves C+F. More fitted controls need not reduce variance. Source:
@@ -1662,7 +1679,7 @@ simultaneous lower bound on linearized improvement.</p>
 policy replacement.</p>
 </div>
 <aside class="notes">
-<p>Slide 40 · 0:00. The manuscript uses a KL-calibrated trust region and
+<p>Slide 39 · 0:00. The manuscript uses a KL-calibrated trust region and
 the joint gradient covariance. Operational probability restrictions
 belong inside the feasible class, rather than clipping after
 optimization. The guarantee concerns true linearized improvement under
@@ -1682,7 +1699,7 @@ difference claim.</h2>
 formal stratum-contrast test is reported.</p>
 </div>
 <aside class="notes">
-<p>Slide 41 · 0:00. The prior-open stratum is smaller and has wider
+<p>Slide 40 · 0:00. The prior-open stratum is smaller and has wider
 intervals. This is a descriptive moderation display, not evidence of a
 group difference. Source: current main.tex application; pooled
 figure2_cells aggregates.</p>
@@ -1727,7 +1744,7 @@ terminal SBP utilities</td>
 </tbody>
 </table>
 <aside class="notes">
-<p>Slide 42 · 0:00. Source differences are provenance, not instructions
+<p>Slide 41 · 0:00. Source differences are provenance, not instructions
 to execute. The talk avoids assigning an endpoint hierarchy across these
 versions. The pooled learner’s cross-participant dependence needs
 additional evaluation theory. Exact deployed prior scales and symmetric
@@ -1760,7 +1777,7 @@ aggregate tables. Figure provenance is saved beside the figures.</li>
 sources in <code>figures/research/llm/</code>.</li>
 </ul>
 <aside class="notes">
-<p>Slide 43 · 0:00. Visual reference: supplied opening(1).pdf.
+<p>Slide 42 · 0:00. Visual reference: supplied opening(1).pdf.
 Study-design reference: supplied trial_design_pJITAI_2mo.pdf. No private
 participant records or new simulations were used. Old synthetic
 PLACEHOLDER figures are not part of this deck. README gives exact build
@@ -1799,7 +1816,7 @@ Its total-opening contrast is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.10</mn></mrow><annotation encoding="application/x-tex">-0.10</annotation></semantics></math>.</p>
 </div>
 <aside class="notes">
-<p>Slide 44 · 0:00. Everyone begins in state0. The reference assigns
+<p>Slide 43 · 0:00. Everyone begins in state0. The reference assigns
 each action with probability one-half. Specify Y2 given A1=a as
 Bernoulli(.2+.2a) and S2 given A1=a as Bernoulli(.8-.6a); one complete
 joint toy construction makes these two draws conditionally independent.
