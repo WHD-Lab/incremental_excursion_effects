@@ -1,5 +1,13 @@
 # Current Status
 
+## Batch-update slide removed: 2026-10-29
+
+The standalone batching slide (formerly 7) is removed. Months-2/4 model
+updates and context-specific decisions between updates are retained as an
+oral cue in the learning-algorithm notes on slide 4. The evaluation question
+now starts on slide 7. Counts are 36 main slides plus eight backups; full
+pacing is 33:10, and the same later detail cuts give a 30:00 option.
+
 ## Opening focused on pJITAIs after practice: 2026-10-29
 
 Slides 2–6 now show the context/ID learning-and-decision loop, combined

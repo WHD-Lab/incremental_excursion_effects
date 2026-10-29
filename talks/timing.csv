@@ -5,42 +5,41 @@ slide,headline,section,seconds
 4,Learning algorithm: hierarchical logistic regression,pJITAI algorithms and LS4L,95
 5,Decision algorithm: Thompson sampling,pJITAI algorithms and LS4L,85
 6,Prior choices: pooling and regularization,pJITAI algorithms and LS4L,75
-7,LS4L shares information and updates the policy in batches.,pJITAI algorithms and LS4L,45
-8,Did the learned policy improve engagement and health?,The scientific question,55
-9,An action can have no immediate effect and still help later.,The scientific question,65
-10,The paper assesses a local change in future delivery.,The scientific question,70
-11,"Specify the outcome, starting time, and direction.",Methods,55
-12,Tilt the odds at every remaining eligible decision.,Methods,80
-13,The target is the slope of value at the trial policy.,Methods,70
-14,Differentiating the product leaves a sum of centered actions.,Methods,95
-15,Normalization compares equal amounts of policy change.,Methods,45
-16,Each decision can affect the rest of the trajectory.,Methods,40
-17,A mean model augments the randomized score.,Methods,70
-18,The Bellman recursion predicts the remaining utility.,Methods,75
-19,Plug the Bellman fits into the augmented score.,Methods,60
-20,Predicting utility can leave precision unused.,Methods,35
-21,"Fit on other participants, then quantify uncertainty.",Methods,55
-22,The value of extra controls depends on the mechanism.,Simulations,85
-23,Better precision still requires a coverage check.,Simulations,30
-24,The case study evaluates the fixed-policy arm.,Case study,70
-25,"Engagement estimates are positive, with substantial uncertainty.",Case study,75
-26,Uniformly increasing prompts gives imprecise SBP estimates.,Case study,65
-27,SBP estimates depend on the direction of reallocation.,Case study,50
-28,Preliminary signals point to the potential of pJITAIs.,Takeaways,35
-29,Extension to AI coaching,LLMs and AI coaching,5
-30,AI coaching makes the downstream question richer.,LLMs and AI coaching,20
-31,A coaching conversation leads to a later outcome.,LLMs and AI coaching,40
-32,Tilt whole responses toward a named behavior.,LLMs and AI coaching,35
-33,A replay supplies the reference at the same history.,LLMs and AI coaching,45
-34,The NeurIPS experiment studies AI-assisted reviewing.,LLMs and AI coaching,35
-35,Review-quality estimates vary across response directions.,LLMs and AI coaching,25
-36,Usefulness estimates show a different directional pattern.,LLMs and AI coaching,25
-37,Continual learning requires continual evaluation.,LLMs and AI coaching,25
-38,Hierarchical logistic learning updates a joint posterior.,Backup,0
-39,Complete-utility augmentation keeps the whole response.,Backup,0
-40,"Efficient controls separate local, past, and future terms.",Backup,0
-41,A gradient supports a cautious first-order policy update.,Backup,0
-42,Prior-engagement strata remain too uncertain for a difference claim.,Backup,0
-43,Study source versions describe different endpoint priorities.,Backup,0
-44,The claims trace to the paper and shared aggregate results.,Backup,0
-45,The positive derivative comes entirely from delayed benefit.,Backup,0
+7,Did the learned policy improve engagement and health?,The scientific question,55
+8,An action can have no immediate effect and still help later.,The scientific question,65
+9,The paper assesses a local change in future delivery.,The scientific question,70
+10,"Specify the outcome, starting time, and direction.",Methods,55
+11,Tilt the odds at every remaining eligible decision.,Methods,80
+12,The target is the slope of value at the trial policy.,Methods,70
+13,Differentiating the product leaves a sum of centered actions.,Methods,95
+14,Normalization compares equal amounts of policy change.,Methods,45
+15,Each decision can affect the rest of the trajectory.,Methods,40
+16,A mean model augments the randomized score.,Methods,70
+17,The Bellman recursion predicts the remaining utility.,Methods,75
+18,Plug the Bellman fits into the augmented score.,Methods,60
+19,Predicting utility can leave precision unused.,Methods,35
+20,"Fit on other participants, then quantify uncertainty.",Methods,55
+21,The value of extra controls depends on the mechanism.,Simulations,85
+22,Better precision still requires a coverage check.,Simulations,30
+23,The case study evaluates the fixed-policy arm.,Case study,70
+24,"Engagement estimates are positive, with substantial uncertainty.",Case study,75
+25,Uniformly increasing prompts gives imprecise SBP estimates.,Case study,65
+26,SBP estimates depend on the direction of reallocation.,Case study,50
+27,Preliminary signals point to the potential of pJITAIs.,Takeaways,35
+28,Extension to AI coaching,LLMs and AI coaching,5
+29,AI coaching makes the downstream question richer.,LLMs and AI coaching,20
+30,A coaching conversation leads to a later outcome.,LLMs and AI coaching,40
+31,Tilt whole responses toward a named behavior.,LLMs and AI coaching,35
+32,A replay supplies the reference at the same history.,LLMs and AI coaching,45
+33,The NeurIPS experiment studies AI-assisted reviewing.,LLMs and AI coaching,35
+34,Review-quality estimates vary across response directions.,LLMs and AI coaching,25
+35,Usefulness estimates show a different directional pattern.,LLMs and AI coaching,25
+36,Continual learning requires continual evaluation.,LLMs and AI coaching,25
+37,Hierarchical logistic learning updates a joint posterior.,Backup,0
+38,Complete-utility augmentation keeps the whole response.,Backup,0
+39,"Efficient controls separate local, past, and future terms.",Backup,0
+40,A gradient supports a cautious first-order policy update.,Backup,0
+41,Prior-engagement strata remain too uncertain for a difference claim.,Backup,0
+42,Study source versions describe different endpoint priorities.,Backup,0
+43,The claims trace to the paper and shared aggregate results.,Backup,0
+44,The positive derivative comes entirely from delayed benefit.,Backup,0

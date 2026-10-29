@@ -1,22 +1,22 @@
-# Talk outline — 33:55 full version
+# Talk outline — 33:10 full version
 
-**37 main slides + 8 backup slides.** The timing plan totals 33:55 (2,035 seconds), excluding Q&A. The opening starts directly with pJITAI learning and decision algorithms; there is no separate general JITAI/MRT introduction or Gaussian teaching-model block. Clinical goals and the app-opening learning reward remain distinct. From slide 7 onward, the existing scientific arc and numerical results are preserved.
+**36 main slides + 8 backup slides.** The timing plan totals 33:10 (1,990 seconds), excluding Q&A. The opening starts directly with pJITAI learning and decision algorithms; there is no separate general JITAI/MRT introduction or Gaussian teaching-model block. Clinical goals and the app-opening learning reward remain distinct. Update timing is an oral point in slide 4 learning notes, with no standalone batch-implementation slide.
 
-The broad evaluation question (8) leads to the exact delayed-benefit illustration (9), then the local paper question (10). Methods take 11:20, including normalization after the raw score identity. Simulations and the fixed-policy application follow, and the generic conversation → tilt → replay → NeurIPS sequence ends in a continual-evaluation conclusion.
+The broad evaluation question (7) leads to the exact delayed-benefit illustration (8), then the local paper question (9). Methods take 11:20, including normalization after the raw score identity. Simulations and the fixed-policy application follow, and the generic conversation → tilt → replay → NeurIPS sequence ends in a continual-evaluation conclusion.
 
 ## Timing map
 
 | Section | Slides | Time |
 |:---|:---|---:|
 | Opening | 1 | 0:30 |
-| pJITAI algorithms and LS4L | 2–7 | 7:50 |
-| The scientific question | 8–10 | 3:10 |
-| Methods | 11–21 | 11:20 |
-| Simulations | 22–23 | 1:55 |
-| Case study | 24–27 | 4:20 |
-| Takeaways | 28 | 0:35 |
-| LLMs and AI coaching | 29–37 | 4:15 |
-| **Total** | **1–37** | **33:55** |
+| pJITAI algorithms and LS4L | 2–6 | 7:05 |
+| The scientific question | 7–9 | 3:10 |
+| Methods | 10–20 | 11:20 |
+| Simulations | 21–22 | 1:55 |
+| Case study | 23–26 | 4:20 |
+| Takeaways | 27 | 0:35 |
+| LLMs and AI coaching | 28–36 | 4:15 |
+| **Total** | **1–36** | **33:10** |
 
 ## Headlines and pace
 
@@ -28,77 +28,76 @@ The broad evaluation question (8) leads to the exact delayed-benefit illustratio
 | 4 | Learning algorithm: hierarchical logistic regression | 1:35 |
 | 5 | Decision algorithm: Thompson sampling | 1:25 |
 | 6 | Prior choices: pooling and regularization | 1:15 |
-| 7 | LS4L shares information and updates the policy in batches. | 0:45 |
-| 8 | Did the learned policy improve engagement and health? | 0:55 |
-| 9 | An action can have no immediate effect and still help later. | 1:05 |
-| 10 | The paper assesses a local change in future delivery. | 1:10 |
-| 11 | Specify the outcome, starting time, and direction. | 0:55 |
-| 12 | Tilt the odds at every remaining eligible decision. | 1:20 |
-| 13 | The target is the slope of value at the trial policy. | 1:10 |
-| 14 | Differentiating the product leaves a sum of centered actions. | 1:35 |
-| 15 | Normalization compares equal amounts of policy change. | 0:45 |
-| 16 | Each decision can affect the rest of the trajectory. | 0:40 |
-| 17 | A mean model augments the randomized score. | 1:10 |
-| 18 | The Bellman recursion predicts the remaining utility. | 1:15 |
-| 19 | Plug the Bellman fits into the augmented score. | 1:00 |
-| 20 | Predicting utility can leave precision unused. | 0:35 |
-| 21 | Fit on other participants, then quantify uncertainty. | 0:55 |
-| 22 | The value of extra controls depends on the mechanism. | 1:25 |
-| 23 | Better precision still requires a coverage check. | 0:30 |
-| 24 | The case study evaluates the fixed-policy arm. | 1:10 |
-| 25 | Engagement estimates are positive, with substantial uncertainty. | 1:15 |
-| 26 | Uniformly increasing prompts gives imprecise SBP estimates. | 1:05 |
-| 27 | SBP estimates depend on the direction of reallocation. | 0:50 |
-| 28 | Preliminary signals point to the potential of pJITAIs. | 0:35 |
-| 29 | Extension to AI coaching | 0:05 |
-| 30 | AI coaching makes the downstream question richer. | 0:20 |
-| 31 | A coaching conversation leads to a later outcome. | 0:40 |
-| 32 | Tilt whole responses toward a named behavior. | 0:35 |
-| 33 | A replay supplies the reference at the same history. | 0:45 |
-| 34 | The NeurIPS experiment studies AI-assisted reviewing. | 0:35 |
-| 35 | Review-quality estimates vary across response directions. | 0:25 |
-| 36 | Usefulness estimates show a different directional pattern. | 0:25 |
-| 37 | Continual learning requires continual evaluation. | 0:25 |
+| 7 | Did the learned policy improve engagement and health? | 0:55 |
+| 8 | An action can have no immediate effect and still help later. | 1:05 |
+| 9 | The paper assesses a local change in future delivery. | 1:10 |
+| 10 | Specify the outcome, starting time, and direction. | 0:55 |
+| 11 | Tilt the odds at every remaining eligible decision. | 1:20 |
+| 12 | The target is the slope of value at the trial policy. | 1:10 |
+| 13 | Differentiating the product leaves a sum of centered actions. | 1:35 |
+| 14 | Normalization compares equal amounts of policy change. | 0:45 |
+| 15 | Each decision can affect the rest of the trajectory. | 0:40 |
+| 16 | A mean model augments the randomized score. | 1:10 |
+| 17 | The Bellman recursion predicts the remaining utility. | 1:15 |
+| 18 | Plug the Bellman fits into the augmented score. | 1:00 |
+| 19 | Predicting utility can leave precision unused. | 0:35 |
+| 20 | Fit on other participants, then quantify uncertainty. | 0:55 |
+| 21 | The value of extra controls depends on the mechanism. | 1:25 |
+| 22 | Better precision still requires a coverage check. | 0:30 |
+| 23 | The case study evaluates the fixed-policy arm. | 1:10 |
+| 24 | Engagement estimates are positive, with substantial uncertainty. | 1:15 |
+| 25 | Uniformly increasing prompts gives imprecise SBP estimates. | 1:05 |
+| 26 | SBP estimates depend on the direction of reallocation. | 0:50 |
+| 27 | Preliminary signals point to the potential of pJITAIs. | 0:35 |
+| 28 | Extension to AI coaching | 0:05 |
+| 29 | AI coaching makes the downstream question richer. | 0:20 |
+| 30 | A coaching conversation leads to a later outcome. | 0:40 |
+| 31 | Tilt whole responses toward a named behavior. | 0:35 |
+| 32 | A replay supplies the reference at the same history. | 0:45 |
+| 33 | The NeurIPS experiment studies AI-assisted reviewing. | 0:35 |
+| 34 | Review-quality estimates vary across response directions. | 0:25 |
+| 35 | Usefulness estimates show a different directional pattern. | 0:25 |
+| 36 | Continual learning requires continual evaluation. | 0:25 |
 
 ## Exactly 30 minutes
 
-Keep the new opening slides 2–6 at their full timings. Omit only slide 7 (45 seconds), folding its months-2/4 batch-update point into slide 6. Shorten the later detail slides as follows; all other timings stay unchanged.
+Present all 36 main slides. Keep opening slides 2–6 at their full timings, including the oral update-timing point in slide 4. Shorten the later detail slides as follows; all other timings stay unchanged.
 
 | Slide | Full | 30-minute pace | Saving |
 |---:|---:|---:|---:|
-| 10 | 1:10 | 1:00 | 0:10 |
-| 12 | 1:20 | 1:00 | 0:20 |
-| 13 | 1:10 | 1:00 | 0:10 |
-| 14 | 1:35 | 1:10 | 0:25 |
-| 17 | 1:10 | 1:00 | 0:10 |
-| 18 | 1:15 | 1:00 | 0:15 |
-| 19 | 1:00 | 0:50 | 0:10 |
-| 21 | 0:55 | 0:45 | 0:10 |
-| 22 | 1:25 | 1:05 | 0:20 |
-| 24 | 1:10 | 1:00 | 0:10 |
-| 25 | 1:15 | 1:00 | 0:15 |
-| 26 | 1:05 | 0:55 | 0:10 |
-| 27 | 0:50 | 0:40 | 0:10 |
-| 33 | 0:45 | 0:40 | 0:05 |
-| 34 | 0:35 | 0:30 | 0:05 |
-| 36 | 0:25 | 0:20 | 0:05 |
+| 9 | 1:10 | 1:00 | 0:10 |
+| 11 | 1:20 | 1:00 | 0:20 |
+| 12 | 1:10 | 1:00 | 0:10 |
+| 13 | 1:35 | 1:10 | 0:25 |
+| 16 | 1:10 | 1:00 | 0:10 |
+| 17 | 1:15 | 1:00 | 0:15 |
+| 18 | 1:00 | 0:50 | 0:10 |
+| 20 | 0:55 | 0:45 | 0:10 |
+| 21 | 1:25 | 1:05 | 0:20 |
+| 23 | 1:10 | 1:00 | 0:10 |
+| 24 | 1:15 | 1:00 | 0:15 |
+| 25 | 1:05 | 0:55 | 0:10 |
+| 26 | 0:50 | 0:40 | 0:10 |
+| 32 | 0:45 | 0:40 | 0:05 |
+| 33 | 0:35 | 0:30 | 0:05 |
+| 35 | 0:25 | 0:20 | 0:05 |
 
-These detail cuts save 3:10 (190 seconds); omitting slide 7 saves another 0:45. The total saving is 3:55, giving **30:00** across 36 presented main slides. Preserve the delayed-benefit mechanism, known-randomization assumptions, raw-versus-normalized scale distinction, outcome uncertainty, and replay assumptions while shortening derivations and numerical commentary.
+These detail cuts save 3:10 (190 seconds), giving **30:00** without omitting a main slide. Preserve the delayed-benefit mechanism, known-randomization assumptions, raw-versus-normalized scale distinction, outcome uncertainty, and replay assumptions while shortening derivations and numerical commentary.
 
 ## Full rehearsal plan
 
-Use all 37 main slides at the CSV timings for **33:55**. The pJITAI/LS4L opening (2–7) takes 7:50; methods (11–21) take 11:20; the nine-slide AI-coaching ending (29–37) takes 4:15. These are rehearsal targets, excluding Q&A and unscripted audience pauses.
+Use all 36 main slides at the CSV timings for **33:10**. The pJITAI/LS4L opening (2–6) takes 7:05; methods (10–20) take 11:20; the nine-slide AI-coaching ending (28–36) takes 4:15. Mention the months-2/4 parameter updates and the context-dependent probabilities between updates orally with slide 4. These are rehearsal targets, excluding Q&A and unscripted audience pauses.
 
 ## Backup slides
 
-- 38: Hierarchical logistic learning updates a joint posterior.
-- 39: Complete-utility augmentation keeps the whole response.
-- 40: Efficient controls separate local, past, and future terms.
-- 41: A gradient supports a cautious first-order policy update.
-- 42: Prior-engagement strata remain too uncertain for a difference claim.
-- 43: Study source versions describe different endpoint priorities.
-- 44: The claims trace to the paper and shared aggregate results.
-- 45: The positive derivative comes entirely from delayed benefit.
+- 37: Hierarchical logistic learning updates a joint posterior.
+- 38: Complete-utility augmentation keeps the whole response.
+- 39: Efficient controls separate local, past, and future terms.
+- 40: A gradient supports a cautious first-order policy update.
+- 41: Prior-engagement strata remain too uncertain for a difference claim.
+- 42: Study source versions describe different endpoint priorities.
+- 43: The claims trace to the paper and shared aggregate results.
+- 44: The positive derivative comes entirely from delayed benefit.
 
 ## Opening and source boundaries
 
@@ -108,34 +107,34 @@ Slide 3 combines clinical and intervention goals with the complete original user
 
 Slide 4 gives the actual hierarchical logistic learning model, with separate population and individual feature dictionaries. Selected population interactions have no automatic individual counterpart. The logistic posterior is nonconjugate; no deployed prior family or numerical scales are asserted. Slide 5 compares both actions under the same joint posterior draw and bounds the estimated probability that send is better. The 80-of-100 example is illustrative, not observed data or an implementation draw count. The report confirms an upper bound of .95; a lower bound is not inferred.
 
-Slide 6 distinguishes participant pooling from interaction-order regularization. Higher-order terms receive stronger shrinkage, but population and individual dictionaries differ. Appendix A's Normal distributions/scales describe simulation-generating coefficients, not verified deployed priors. Slide 7 retains months-2/4 batch updates and the distinction between changing context and updating model parameters. The active deck contains neither the old Gaussian model/posterior nor the calibration plot; historical assets remain documented in the README.
+Slide 6 distinguishes participant pooling from interaction-order regularization. Higher-order terms receive stronger shrinkage, but population and individual dictionaries differ. Appendix A's Normal distributions/scales describe simulation-generating coefficients, not verified deployed priors. The months-2/4 update schedule and context-dependent probabilities between updates are mentioned orally in slide 4 learning notes, with no separate visible implementation slide. The active deck contains neither the old Gaussian model/posterior nor the calibration plot; historical assets remain documented in the README.
 
 ## Scientific question, utility, and methods
 
-Slide 8 asks whether the learned policy improved engagement and health. Learning used a 30-minute app-opening reward; downstream clinical benefit requires its own evaluation. Slide 9's exact two-decision example has zero immediate effect in state 0, a .2-to-.8 change in reaching responsive state 1, and terminal-utility derivative +.075 when only state-0 delivery odds are tilted. State-1 delivery stays .5. The number previews the later derivative definition; it is neither a clinical estimate nor the paper's original simulation. Backup 45 gives the derivation.
+Slide 7 asks whether the learned policy improved engagement and health. Learning used a 30-minute app-opening reward; downstream clinical benefit requires its own evaluation. Slide 8's exact two-decision example has zero immediate effect in state 0, a .2-to-.8 change in reaching responsive state 1, and terminal-utility derivative +.075 when only state-0 delivery odds are tilted. State-1 delivery stays .5. The number previews the later derivative definition; it is neither a clinical estimate nor the paper's original simulation. Backup 44 gives the derivation.
 
-Slide 10 narrows the broad clinical question to a specified local change around the trial policy. Full-history conditioning avoids a low-dimensional Markov or time-homogeneous dynamics requirement, while the stated causal, observation, randomization, moment and sampling assumptions remain necessary. Slides 13–14 show the product-weight identity and its centered-score derivative.
+Slide 9 narrows the broad clinical question to a specified local change around the trial policy. Full-history conditioning avoids a low-dimensional Markov or time-homogeneous dynamics requirement, while the stated causal, observation, randomization, moment and sampling assumptions remain necessary. Slides 12–13 show the product-weight identity and its centered-score derivative.
 
-Slide 15 introduces `theta_t^g / sqrt(J_t(g))`, where `J_t(g) = E sum p_u(H_u)(1-p_u(H_u)) g_u(H_u)^2` is positive. Local policy KL is approximately `epsilon^2 J_t(g)/2`. This is a reporting scale for equal local policy movement, separate from signed net-dose movement, outcome standardization and z-scores.
+Slide 14 introduces `theta_t^g / sqrt(J_t(g))`, where `J_t(g) = E sum p_u(H_u)(1-p_u(H_u)) g_u(H_u)^2` is positive. Local policy KL is approximately `epsilon^2 J_t(g)/2`. This is a reporting scale for equal local policy movement, separate from signed net-dose movement, outcome standardization and z-scores.
 
-Slide 17 gives the complete-utility mean-model augmented score. Slide 18 shows Bellman Q/V evaluation under the trial policy for fixed-weight additive utility; slide 19 plugs matched means into the same score. The predictable prefix cancels exactly for matched fits, but separately fitted full/tail regressions need not agree. Known assignment probabilities preserve the target under working-mean misspecification; no protection against incorrect probabilities is claimed. The application's random future-average denominator remains inside complete-utility regression. C/F intuition (20) and participant cross-fitting (21) follow; technical controls stay in backup 40.
+Slide 16 gives the complete-utility mean-model augmented score. Slide 17 shows Bellman Q/V evaluation under the trial policy for fixed-weight additive utility; slide 18 plugs matched means into the same score. The predictable prefix cancels exactly for matched fits, but separately fitted full/tail regressions need not agree. Known assignment probabilities preserve the target under working-mean misspecification; no protection against incorrect probabilities is claimed. The application's random future-average denominator remains inside complete-utility regression. C/F intuition (19) and participant cross-fitting (20) follow; technical controls stay in backup 39.
 
 ## Simulations and fixed-policy application
 
-Slide 22 shows that extra controls depend on the mechanism: little remaining gain, useful past-score correction, or an additional future-score gain. The latter simulation includes pre-start F controls for a fixed-start marginal target. Slide 23 retains the finite-sample coverage check. More fitted controls are not guaranteed to improve precision or inference.
+Slide 21 shows that extra controls depend on the mechanism: little remaining gain, useful past-score correction, or an additional future-score gain. The latter simulation includes pre-start F controls for a fixed-start marginal target. Slide 22 retains the finite-sample coverage check. More fitted controls are not guaranteed to improve precision or inference.
 
-The cohort slide 24 introduces 101 fixed-policy participants, 4,831 eligible starts, future recorded app opening, and terminal SBP improvement. It states the lack of a consistent application C/F precision benefit upfront; the application uses post-start corrections rather than the simulation's complete all-time correction. Pooled adaptive-arm inference remains outside the paper's independent-trajectory theory.
+The cohort slide 23 introduces 101 fixed-policy participants, 4,831 eligible starts, future recorded app opening, and terminal SBP improvement. It states the lack of a consistent application C/F precision benefit upfront; the application uses post-start corrections rather than the simulation's complete all-time correction. Pooled adaptive-arm inference remains outside the paper's independent-trajectory theory.
 
-Clinical slides 25–28 retain raw derivatives per unit log-odds tilt. Dividing SBP utility by 10 expresses 10-mmHg improvement units; it does not normalize the direction. Slide 26 uses common intensification, g=1, while 27 shows signed reallocation. Prior-engagement point estimates are positive early (+1.08 and +1.21), and context reallocation is positive late (+.18), but every current SBP interval includes zero. Reallocation is a policy direction, not a subgroup contrast.
+Clinical slides 24–27 retain raw derivatives per unit log-odds tilt. Dividing SBP utility by 10 expresses 10-mmHg improvement units; it does not normalize the direction. Slide 25 uses common intensification, g=1, while 26 shows signed reallocation. Prior-engagement point estimates are positive early (+1.08 and +1.21), and context reallocation is positive late (+.18), but every current SBP interval includes zero. Reallocation is a policy direction, not a subgroup contrast.
 
-Slide 28 reports earlier exploratory adaptive-arm logged-policy-amplification derivatives: +17.189 [4.560, 29.818] in months 3–4 and +11.356 [1.956, 20.755] in months 5–6. The earlier SBP adjustment and descriptive intervals omitting pooled-learning dependence remain explicit. These are separate from the current fixed-policy analysis and do not establish observed BP reductions or arm-versus-control efficacy.
+Slide 27 reports earlier exploratory adaptive-arm logged-policy-amplification derivatives: +17.189 [4.560, 29.818] in months 3–4 and +11.356 [1.956, 20.755] in months 5–6. The earlier SBP adjustment and descriptive intervals omitting pooled-learning dependence remain explicit. These are separate from the current fixed-policy analysis and do not establish observed BP reductions or arm-versus-control efficacy.
 
 ## AI-coaching extension and conclusion
 
-29: navy future-extension divider; 30: Nature/Bloom motivation; 31: illustrative coaching conversation; 32: whole-response tilt; 33: independent same-history replay and paired KL metric; 34: NeurIPS reviewing design; 35–36: directional gradients; 37: continual learning and evaluation. The generic introduction contains no NeurIPS-specific results. The official conference page supports the study-design description; the supplied bundle supports the matched cohort, replay information, measurements and response-policy analysis. Study-arm assignment and response sampling are distinct.
+28: navy future-extension divider; 29: Nature/Bloom motivation; 30: illustrative coaching conversation; 31: whole-response tilt; 32: independent same-history replay and paired KL metric; 33: NeurIPS reviewing design; 34–35: directional gradients; 36: continual learning and evaluation. The generic introduction contains no NeurIPS-specific results. The official conference page supports the study-design description; the supplied bundle supports the matched cohort, replay information, measurements and response-policy analysis. Study-arm assignment and response sampling are distinct.
 
 The paired scale is `J_v = (1/2) E sum [v'(phi(H,R)-phi(H,R'))]^2`, with turns summed within conversations before averaging conversations. The request gate is inside phi; 2,828 of 2,857 pairs are eligible. Same-law, independent replay and the stated causal/selection assumptions are required. Only actual trajectories need downstream outcomes.
 
-Slides 35–36 show all eight Q-method, K=1, KL-normalized directions for area-chair quality and recorded reviewer usefulness. Axes and the original simultaneous 48-estimate bands are unchanged; every band includes zero. The saved bootstrap jointly refits numerator and metric. Anchor labels are working measurements, and the findings do not prescribe isolated response edits or establish coaching benefit.
+Slides 34–35 show all eight Q-method, K=1, KL-normalized directions for area-chair quality and recorded reviewer usefulness. Axes and the original simultaneous 48-estimate bands are unchanged; every band includes zero. The saved bootstrap jointly refits numerator and metric. Anchor labels are working measurements, and the findings do not prescribe isolated response edits or establish coaching benefit.
 
-Slide 37 connects controlled experimentation and learning from systems in use: specify a change, assess downstream consequences, update, and evaluate again. Those settings overlap. Unknown whole-response probabilities differ from unknown study-arm assignment, and a local gradient can nominate a change without establishing finite-policy benefit. Close: “The goal is to keep learning what to change next—and whether those changes help.”
+Slide 36 connects controlled experimentation and learning from systems in use: specify a change, assess downstream consequences, update, and evaluate again. Those settings overlap. Unknown whole-response probabilities differ from unknown study-arm assignment, and a local gradient can nominate a change without establishing finite-policy benefit. Close: “The goal is to keep learning what to change next—and whether those changes help.”
