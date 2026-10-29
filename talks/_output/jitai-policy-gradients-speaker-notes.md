@@ -159,32 +159,32 @@ broader learned-policy question, rather than overall adaptive-arm
 efficacy.
 
 
-## 8. An action can have no immediate effect and still
-help later.
+## 8. A prompt can help now and hurt engagement
+later.
 
-Slide 8 · 1:05. Motivate downstream evaluation before introducing the
-formal estimand. Use ordinary language rather than an undefined
-proximal-excursion-effect term. The +0.075 is a preview of the initial
-slope defined later; emphasize the delayed-benefit mechanism first. The
-terminal reward here is an artificial teaching endpoint, not a clinical
-outcome. In this exact teaching example, everyone starts in state0. The
-immediate reward is the same under a prompt and no prompt, so the
-immediate mean reward difference is exactly zero. A prompt nevertheless
-increases the chance of reaching responsive state1 at the next decision
-from.2 to.8. A later prompt works only in that state, and its delivery
-probability there stays at.5. Thus the first prompt changes expected
-terminal reward from.1 to.4 despite no immediate effect. The future-path
-direction increases notification odds only when the evolving state is0;
-it leaves state1 delivery unchanged. At the trial policy p=.5 the
-derivative for that state0 direction is+.075. All its benefit in this
-example comes through the delayed state transition, rather than
-increasing treatment in the responsive state. The value curve is
-.5(.2+.6expit(epsilon)); the derivative is
-.5.6.25=.075. This is an exact analytic illustration, not a new
-estimate from the paper’s original simulation. The original simulation
-has small or opposing immediate effects, not a full observed state with
-an identically zero effect. Exact rational enumeration verifies the
-teaching numbers. A derivation is in backup 44.
+Slide 8 · 1:05. Motivate downstream evaluation with an immediate
+benefit and a later negative effect. Sending a prompt increases opening
+now from .20 to .40, an immediate gain of 20 percentage points. In the
+hypothetical mechanism, a prompt also reduces later receptivity from .80
+to .20; notification burden or fatigue is an illustrative explanation,
+not an observed LS4L finding. A later prompt is delivered with
+probability .50, and opening at that decision occurs only when the
+person is receptive and the prompt is delivered. Later opening is
+therefore .40 without the first prompt and .10 after it, a loss of 30
+percentage points. A policy can improve its immediate reward while
+worsening engagement later. Keep both time-specific effects visible
+rather than averaging them into an undefined effect. Downstream
+engagement is not itself a clinical endpoint, and no blood-pressure
+effect is asserted. For the exact analytic version, total utility is the
+number of openings across the two decisions, U=Y2+Y3. Reference
+treatment probabilities are .50 and the direction tilts delivery only in
+state 0, leaving responsive-state later delivery unchanged. The raw
+future-path derivative for total openings is -.025, combining an
+immediate component +.050 and a later component -.075; this number stays
+in backup until the formal derivative is defined. All probabilities are
+hypothetical. There are no new clinical-data analyses or Monte Carlo
+simulations. Backup 44 and immediate-delayed-tradeoff.json give the
+exact specification and rational-enumeration check.
 
 
 ## 9. The paper assesses a local change in future delivery.
@@ -821,23 +821,29 @@ PLACEHOLDER figures are not part of this deck. README gives exact build
 commands and source files.
 
 
-## 44. The positive derivative comes entirely from delayed
-benefit.
+## 44. Immediate gains can be outweighed
+by later losses.
 
-Slide 44 · 0:00. The reference policy assigns both actions with
-probability.5. The state0 tilt changes the first action to
-expit(epsilon). At the second decision, state1 retains probability.5;
-state0 may also be tilted, but has terminal reward zero under either
-action. Therefore the terminal value is.5 times the probability of
-reaching state1, yielding the displayed curve. Its derivative at0
-is3/40. The immediate reward contrast in state0 is exactly0 at both
-decisions. At the reference policy the first-action terminal reward
-contrast is.4-.1=.3, weighted by p(1-p)=.25 to give.075. This isolates
-carryover: no term comes from increasing state1 delivery. The state0
-starting distribution is fixed for everyone, so this is an ordinary
-marginal derivative for the illustration’s population, with no new
-conditional estimand. For average utility(Y2+Y3)/2 the corresponding
-derivative would be.0375; the displayed number uses terminal utility. No
-Monte Carlo samples or paper results were changed. Script/provenance:
-talks/scripts/make_delayed_benefit_example.py and
-talks/figures/research/zero-immediate-future.json.
+Slide 44 · 0:00. Everyone begins in state0. The reference assigns
+each action with probability one-half. Specify Y2 given A1=a as
+Bernoulli(.2+.2a) and S2 given A1=a as Bernoulli(.8-.6a); one complete
+joint toy construction makes these two draws conditionally independent.
+Later A2 has probability one-half and Y3=S2*A2. The causal mean
+contrasts do not require that additional conditional independence, but
+it completes the finite-path enumeration. The direction is g_u=1{S_u=0};
+at the first decision it changes A1 to expit(epsilon), and it leaves
+state1 later delivery at .5. State0 later delivery may also be tilted
+but produces no Y3, so contributes zero to this utility derivative. With
+q=expit(epsilon), expected early opening is .2+.2q and expected later
+opening is .4-.3q, yielding total expected openings .6-.1q. The
+reference value is .55. Differentiation at0 gives immediate slope+.05
+and later slope-.075, summing to-.025. The terminal-only derivative
+is-.075; averaging the two rewards would instead give-.0125. Keep these
+utility scales distinct. The +20/-30 percentage-point contrasts
+displayed on the main slide compare first-action assignments; they are
+not the raw policy slopes. The model is a hypothetical
+burden/receptivity mechanism, not an LS4L result. Exact rational
+enumeration checks all 16 positive-probability paths; no Monte Carlo or
+patient-data analysis is used. Sources:
+talks/scripts/make_immediate_delayed_tradeoff.py and
+talks/figures/research/immediate-delayed-tradeoff.json.

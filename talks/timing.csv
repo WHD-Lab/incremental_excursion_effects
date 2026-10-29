@@ -6,7 +6,7 @@ slide,headline,section,seconds
 5,Decision algorithm: Thompson sampling,pJITAI algorithms and LS4L,85
 6,Prior choices: pooling and regularization,pJITAI algorithms and LS4L,75
 7,Did the learned policy improve engagement and health?,The scientific question,55
-8,An action can have no immediate effect and still help later.,The scientific question,65
+8,A prompt can help now and hurt engagement later.,The scientific question,65
 9,The paper assesses a local change in future delivery.,The scientific question,70
 10,"Specify the outcome, starting time, and direction.",Methods,55
 11,Tilt the odds at every remaining eligible decision.,Methods,80
@@ -42,4 +42,4 @@ slide,headline,section,seconds
 41,Prior-engagement strata remain too uncertain for a difference claim.,Backup,0
 42,Study source versions describe different endpoint priorities.,Backup,0
 43,The claims trace to the paper and shared aggregate results.,Backup,0
-44,The positive derivative comes entirely from delayed benefit.,Backup,0
+44,Immediate gains can be outweighed by later losses.,Backup,0

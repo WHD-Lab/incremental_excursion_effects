@@ -1,5 +1,17 @@
 # Current Status
 
+## Immediate benefit and later harm illustration: 2026-10-29
+
+Slide 8 (the example called slide 9 before the last deletion) now contrasts
+positive immediate engagement with lower later engagement: hypothetical
+opening probabilities are 40% versus 20% now and 10% versus 40% later.
+The main slide labels both time-specific effects; backup 44 derives the
+raw slope of total openings, -0.025, from +0.050 early and -0.075 later.
+The mechanism is hypothetical lower receptivity, not an LS4L result.
+New editable SVG, generator and exact-enumeration provenance replace the
+active zero-immediate/delayed-benefit example; old assets remain historical.
+Counts and timing stay 36 main slides, eight backups, and 33:10.
+
 ## Batch-update slide removed: 2026-10-29
 
 The standalone batching slide (formerly 7) is removed. Months-2/4 model

@@ -2,7 +2,7 @@
 
 **36 main slides + 8 backup slides.** The timing plan totals 33:10 (1,990 seconds), excluding Q&A. The opening starts directly with pJITAI learning and decision algorithms; there is no separate general JITAI/MRT introduction or Gaussian teaching-model block. Clinical goals and the app-opening learning reward remain distinct. Update timing is an oral point in slide 4 learning notes, with no standalone batch-implementation slide.
 
-The broad evaluation question (7) leads to the exact delayed-benefit illustration (8), then the local paper question (9). Methods take 11:20, including normalization after the raw score identity. Simulations and the fixed-policy application follow, and the generic conversation → tilt → replay → NeurIPS sequence ends in a continual-evaluation conclusion.
+The broad evaluation question (7) leads to an immediate-versus-later engagement tradeoff (8), then the local paper question (9). Methods take 11:20, including normalization after the raw score identity. Simulations and the fixed-policy application follow, and the generic conversation → tilt → replay → NeurIPS sequence ends in a continual-evaluation conclusion.
 
 ## Timing map
 
@@ -29,7 +29,7 @@ The broad evaluation question (7) leads to the exact delayed-benefit illustratio
 | 5 | Decision algorithm: Thompson sampling | 1:25 |
 | 6 | Prior choices: pooling and regularization | 1:15 |
 | 7 | Did the learned policy improve engagement and health? | 0:55 |
-| 8 | An action can have no immediate effect and still help later. | 1:05 |
+| 8 | A prompt can help now and hurt engagement later. | 1:05 |
 | 9 | The paper assesses a local change in future delivery. | 1:10 |
 | 10 | Specify the outcome, starting time, and direction. | 0:55 |
 | 11 | Tilt the odds at every remaining eligible decision. | 1:20 |
@@ -82,7 +82,7 @@ Present all 36 main slides. Keep opening slides 2–6 at their full timings, inc
 | 33 | 0:35 | 0:30 | 0:05 |
 | 35 | 0:25 | 0:20 | 0:05 |
 
-These detail cuts save 3:10 (190 seconds), giving **30:00** without omitting a main slide. Preserve the delayed-benefit mechanism, known-randomization assumptions, raw-versus-normalized scale distinction, outcome uncertainty, and replay assumptions while shortening derivations and numerical commentary.
+These detail cuts save 3:10 (190 seconds), giving **30:00** without omitting a main slide. Preserve the immediate-versus-later tradeoff, known-randomization assumptions, raw-versus-normalized scale distinction, outcome uncertainty, and replay assumptions while shortening derivations and numerical commentary.
 
 ## Full rehearsal plan
 
@@ -97,7 +97,7 @@ Use all 36 main slides at the CSV timings for **33:10**. The pJITAI/LS4L opening
 - 41: Prior-engagement strata remain too uncertain for a difference claim.
 - 42: Study source versions describe different endpoint priorities.
 - 43: The claims trace to the paper and shared aggregate results.
-- 44: The positive derivative comes entirely from delayed benefit.
+- 44: Immediate gains can be outweighed by later losses.
 
 ## Opening and source boundaries
 
@@ -111,7 +111,7 @@ Slide 6 distinguishes participant pooling from interaction-order regularization.
 
 ## Scientific question, utility, and methods
 
-Slide 7 asks whether the learned policy improved engagement and health. Learning used a 30-minute app-opening reward; downstream clinical benefit requires its own evaluation. Slide 8's exact two-decision example has zero immediate effect in state 0, a .2-to-.8 change in reaching responsive state 1, and terminal-utility derivative +.075 when only state-0 delivery odds are tilted. State-1 delivery stays .5. The number previews the later derivative definition; it is neither a clinical estimate nor the paper's original simulation. Backup 44 gives the derivation.
+Slide 7 asks whether the learned policy improved engagement and health. Learning used a 30-minute app-opening reward; downstream clinical benefit requires its own evaluation. Slide 8's hypothetical two-decision example has a positive immediate opening contrast (40% versus 20%, +20 percentage points) and a negative later opening contrast (10% versus 40%, −30 points). Lower later receptivity is a hypothetical burden mechanism, not an LS4L finding; downstream engagement is not itself a clinical endpoint. Backup 44 derives the raw total-opening slope for `U=Y2+Y3`: the value curve is `.6-.1 expit(epsilon)`, with derivative `-.025 = +.050-.075`. The direction increases delivery odds only in state 0 and leaves responsive-state delivery at .5. First-action percentage-point contrasts and policy slopes are distinct. `scripts/make_immediate_delayed_tradeoff.py` and `figures/research/immediate-delayed-tradeoff.svg/.json` document the active example and exact enumeration of 16 positive-probability paths, among 32 binary configurations including deterministic zero-probability combinations. The older zero-immediate-effect assets remain historical and are no longer active.
 
 Slide 9 narrows the broad clinical question to a specified local change around the trial policy. Full-history conditioning avoids a low-dimensional Markov or time-homogeneous dynamics requirement, while the stated causal, observation, randomization, moment and sampling assumptions remain necessary. Slides 12–13 show the product-weight identity and its centered-score derivative.
 
