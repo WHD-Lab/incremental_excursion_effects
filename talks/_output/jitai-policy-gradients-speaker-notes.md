@@ -187,7 +187,8 @@ simulations. Backup 44 and immediate-delayed-tradeoff.json give the
 exact specification and rational-enumeration check.
 
 
-## 9. The paper assesses a local change in future delivery.
+## 9. Translating broad clinical question into a minimal-assumption AI
+question
 
 Slide 9 · 1:10. Strategy randomizations motivate an arm-level
 efficacy question. The paper defines a derivative local to the

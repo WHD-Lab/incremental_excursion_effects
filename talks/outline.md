@@ -30,7 +30,7 @@ The broad evaluation question (7) leads to an immediate-versus-later engagement 
 | 6 | Prior choices: pooling and regularization | 1:15 |
 | 7 | Did the learned policy improve engagement and health? | 0:55 |
 | 8 | A prompt can help now and hurt engagement later. | 1:05 |
-| 9 | The paper assesses a local change in future delivery. | 1:10 |
+| 9 | Translating broad clinical question into a minimal-assumption AI question | 1:10 |
 | 10 | Specify the outcome, starting time, and direction. | 0:55 |
 | 11 | Tilt the odds at every remaining eligible decision. | 1:20 |
 | 12 | The target is the slope of value at the trial policy. | 1:10 |

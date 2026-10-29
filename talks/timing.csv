@@ -7,7 +7,7 @@ slide,headline,section,seconds
 6,Prior choices: pooling and regularization,pJITAI algorithms and LS4L,75
 7,Did the learned policy improve engagement and health?,The scientific question,55
 8,A prompt can help now and hurt engagement later.,The scientific question,65
-9,The paper assesses a local change in future delivery.,The scientific question,70
+9,Translating broad clinical question into a minimal-assumption AI question,The scientific question,70
 10,"Specify the outcome, starting time, and direction.",Methods,55
 11,Tilt the odds at every remaining eligible decision.,Methods,80
 12,The target is the slope of value at the trial policy.,Methods,70
