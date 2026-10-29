@@ -1,0 +1,30 @@
+{
+  "generator": "scripts/make_opening_figures.py",
+  "generator_sha256": "f89a6110782d6d4866b50a7ee80530a377c28d2aa4e03b35abf909183694a77e",
+  "architecture": {
+    "file": "pjitai-architecture.svg",
+    "sha256": "00af74eba00e4ca3aa9392f379950e5cbfc08e4b7e689687eada1ddf17127d3e",
+    "kind": "Original editable conceptual SVG, not observed data or results",
+    "participant_id": "Index into participant-specific parameters, not a numeric predictor",
+    "reward": "Generic observed reward; timing and clinical value are not asserted"
+  },
+  "trial_design": {
+    "source": "figures/research/sources/trial_design_pJITAI_2mo.pdf",
+    "source_filename": "trial_design_pJITAI_2mo.pdf",
+    "source_sha256": "8360042315ff641899c8ee622a2d633ecee192264d490593c4996a0a80e328b1",
+    "source_kind": "User-supplied original PDF, uploaded October 29, 2026",
+    "page": 1,
+    "page_rect_points": [
+      0.0,
+      0.0,
+      642.75,
+      411.0
+    ],
+    "file": "ls4l-trial-design-original.png",
+    "sha256": "ce6f1f8b94f0406b85125fc5c985d538755a0dad467bdaf197a24d6faa2fdb54",
+    "render": "PyMuPDF full page, 3x scale, opaque white; no cropping or content edits",
+    "pymupdf_version": "1.26.6",
+    "original_text": "JITAI +\nLowSalt4Life App\nJITAI +\npJITAI + \nR\nAdults being treated\nfor hypertension\nLowSalt4Life App\nOnly\nPrimary outcome: \nchange in urinary \nsodium excretion\nSecondary outcomes: \nsodium intake, blood \npressure, self-reported \nlevel of sodium in diet\nAssess proximal outcome: \nDid the participant open \nthe app within 30 minutes \nof the randomization time?\nR\nSend\nnotification\nDo not send\nnotification\nR\nR\nR\nR \nR\nR\nR\n2   months\n",
+    "endpoint_note": "Original labels urinary sodium primary and blood pressure among secondary outcomes; later protocol differs. The image labels are preserved."
+  }
+}

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="400" viewBox="0 0 1100 400" role="img" aria-labelledby="title desc">
+<title id="title">Personalized JITAI learning and decision architecture</title>
+<desc id="desc">Current context and participant ID enter the decision algorithm. The ID indexes participant-specific model parameters. Logged contexts, IDs, actions, and observed rewards enter a learning algorithm, which supplies an updated model to the decision algorithm. The decision algorithm chooses an action. The observed reward comes from the resulting interaction and is logged for later learning. The diagram is conceptual and does not assert clinical benefit or require an immediate reward.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#00274C"/></marker></defs>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<rect x="10" y="45" width="230" height="140" rx="7" fill="#F1F5F8" stroke="#DCE3E9" stroke-width="1.5"/><path d="M17 45H233" stroke="#FFCB05" stroke-width="4"/>
+<text x="125" y="78" font-size="24" fill="#00274C" font-weight="700" text-anchor="middle">Current inputs</text>
+<text x="125" y="111" font-size="23" fill="#17334D" font-weight="400" text-anchor="middle">Context</text>
+<text x="125" y="140" font-size="23" fill="#17334D" font-weight="400" text-anchor="middle">Participant ID</text>
+<text x="125" y="166" font-size="17" fill="#586B7A" font-weight="400" text-anchor="middle">(parameter index)</text>
+<rect x="465" y="45" width="280" height="140" rx="7" fill="#00274C" stroke="#DCE3E9" stroke-width="1.5"/><path d="M472 45H738" stroke="#FFCB05" stroke-width="4"/>
+<text x="605" y="82" font-size="24" fill="white" font-weight="700" text-anchor="middle">Decision algorithm</text>
+<text x="605" y="120" font-size="21" fill="white" font-weight="400" text-anchor="middle">Use current inputs</text>
+<text x="605" y="151" font-size="21" fill="white" font-weight="400" text-anchor="middle">and learned model</text>
+<rect x="795" y="45" width="120" height="140" rx="7" fill="#F1F5F8" stroke="#DCE3E9" stroke-width="1.5"/><path d="M802 45H908" stroke="#FFCB05" stroke-width="4"/>
+<text x="855" y="86" font-size="24" fill="#00274C" font-weight="700" text-anchor="middle">Action</text>
+<text x="855" y="122" font-size="19" fill="#17334D" font-weight="400" text-anchor="middle">Chosen</text>
+<text x="855" y="150" font-size="18" fill="#17334D" font-weight="400" text-anchor="middle">intervention</text>
+<rect x="960" y="45" width="130" height="140" rx="7" fill="#F1F5F8" stroke="#DCE3E9" stroke-width="1.5"/><path d="M967 45H1083" stroke="#FFCB05" stroke-width="4"/>
+<text x="1025" y="85" font-size="22" fill="#00274C" font-weight="700" text-anchor="middle">Observed</text>
+<text x="1025" y="114" font-size="22" fill="#00274C" font-weight="700" text-anchor="middle">reward</text>
+<text x="1025" y="151" font-size="18" fill="#17334D" font-weight="400" text-anchor="middle">Feedback</text>
+<rect x="10" y="255" width="340" height="104" rx="7" fill="#F1F5F8" stroke="#DCE3E9" stroke-width="1.5"/><path d="M17 255H343" stroke="#FFCB05" stroke-width="4"/>
+<text x="180" y="290" font-size="25" fill="#00274C" font-weight="700" text-anchor="middle">Logged experience</text>
+<text x="180" y="325" font-size="20" fill="#17334D" font-weight="400" text-anchor="middle">Context · ID · actions · rewards</text>
+<rect x="465" y="255" width="280" height="104" rx="7" fill="#F1F5F8" stroke="#DCE3E9" stroke-width="1.5"/><path d="M472 255H738" stroke="#FFCB05" stroke-width="4"/>
+<text x="605" y="289" font-size="24" fill="#00274C" font-weight="700" text-anchor="middle">Learning algorithm</text>
+<text x="605" y="320" font-size="19" fill="#17334D" font-weight="400" text-anchor="middle">Update participant-specific</text>
+<text x="605" y="344" font-size="19" fill="#17334D" font-weight="400" text-anchor="middle">model parameters</text>
+<path d="M240 112H455" fill="none" stroke="#00274C" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="350" y="97" font-size="21" fill="#00274C" font-weight="400" text-anchor="middle">Current inputs</text>
+<path d="M745 112H785" fill="none" stroke="#00274C" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M915 112H950" fill="none" stroke="#00274C" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M125 185V245" fill="none" stroke="#00274C" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="140" y="222" font-size="18" fill="#586B7A" font-weight="400" text-anchor="start">Record inputs</text>
+<path d="M350 307H455" fill="none" stroke="#00274C" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="404" y="292" font-size="18" fill="#586B7A" font-weight="400" text-anchor="middle">Past data</text>
+<path d="M605 255V195" fill="none" stroke="#00274C" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="621" y="227" font-size="21" fill="#00274C" font-weight="400" text-anchor="start">Updated model</text>
+<path d="M1025 185V386H180V369" fill="none" stroke="#00274C" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="735" y="378" font-size="20" fill="#00274C" font-weight="400" text-anchor="middle">Log each action and observed reward</text>
+</g></svg>

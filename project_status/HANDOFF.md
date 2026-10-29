@@ -1,5 +1,22 @@
 # Handoff
 
+## Opening focused on pJITAIs after practice: 2026-10-29
+
+Slides 2–6 now show the context/ID learning-and-decision loop, combined
+LS4L clinical/intervention goals and original trial diagram, hierarchical
+logistic learning, posterior-based Thompson action selection, and the
+distinct choices of participant pooling and interaction regularization.
+The general JITAI/MRT background, Gaussian teaching example, and calibration
+aside are removed from the active deck. The obsolete Gaussian backup is
+replaced by the hierarchical logistic posterior. The batching slide and
+subsequent scientific content are retained and renumbered.
+
+The deck has 37 main slides plus eight backups, paced at 33:55; an exact
+30-minute option preserves the new opening. Original PDF and render hashes
+are saved in opening-assets.json. Deployed prior families/scales and a
+symmetric lower assignment bound are not asserted. No clinical estimates,
+model fits, simulations, or manuscript files changed.
+
 ## Latest GitHub manuscript retained: 2026-10-27
 
 Integrated the concurrent `159fda9` supplement-shortening revision before

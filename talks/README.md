@@ -1,19 +1,18 @@
 # The downstream-impact talk
 
-The current talk is **Did the RL Work? Testing Local Policy Improvement in mHealth**, subtitled **Policy improvement via future-path incremental excursion effects**: 43 main slides timed for 38:20, with eight backup slides, editable equations, speaker notes, and a fully offline presentation. It follows chronic-illness support → JITAIs → MRTs → LS4L → Bayesian Thompson sampling → evaluation of engagement and health → a delayed-benefit example → the paper's local question and methods → simulations → case study → LLMs and AI coaching. The navy/maize style follows the user's supplied workshop opening PDF. The original warm-paper specimen and design files are retained separately.
-
-The streamlined arc moves the delayed-benefit teaching example ahead of the formal estimand, removes the separate continuation-precision and synthesis slides, and folds the case-study C/F finding into the cohort slide. The simulation section now focuses on mechanism-dependent control gains and coverage; the final conclusion brings the two evaluation settings together.
+The current talk is **Did the RL Work? Testing Local Policy Improvement in mHealth**, subtitled **Policy improvement via future-path incremental excursion effects**: 37 main slides timed for 33:55, with eight backup slides, editable equations, speaker notes, and a fully offline presentation. It starts directly with personalized just-in-time adaptive interventions (pJITAIs): learning and decision algorithms → LowSalt4Life (LS4L) goals and design → hierarchical logistic learning → Thompson sampling → pooling, regularization, and batch updates. The remaining arc covers evaluation of engagement and health, the delayed-benefit illustration, the paper's local question and methods, simulations, the case study, and the future extension to AI coaching. The navy/maize style follows the user's supplied workshop opening PDF.
 
 ## Review or present
 
 - `_output/jitai-policy-gradients.html`: offline slides; use arrows or space, N/S for notes, O for overview, Home/End, and F for fullscreen.
-- `_output/jitai-policy-gradients.pdf`: 43-slide main talk, 16:9.
-- `_output/jitai-policy-gradients-with-backup.pdf`: all 51 slides.
-- `_output/jitai-policy-gradients-speaker-notes.md`: extracted notes for rehearsal.
-- `outline.md`: section and slide timings, plus 30-minute and approximately 38-minute options.
-- `jitai-policy-gradients.qmd`: the editable source of truth.
+- `_output/jitai-policy-gradients.pdf`: 37-slide main talk, 16:9.
+- `_output/jitai-policy-gradients-with-backup.pdf`: all 45 slides.
+- `_output/jitai-policy-gradients-speaker-notes.md`: extracted rehearsal notes.
+- `outline.md`: section and slide timings, the 33:55 full plan, and an exactly 30-minute option.
+- `timing.csv`: the per-slide timing source.
+- `jitai-policy-gradients.qmd`: the editable slide source of truth.
 
-The source uses standard fenced-div Markdown and TeX equations. The offline builder converts equations to native MathML; it never rasterizes the math. HTML includes images and CSS. The PDF excludes speaker notes. The original Quarto theme is retained for the specimen; use the builder below to reproduce the current Michigan-style deck.
+The offline builder converts TeX equations to native MathML. HTML includes images and CSS; the PDF excludes notes. The original Quarto theme is retained for the earlier specimen, while the commands below build the current Michigan-style deck.
 
 ## Rebuild
 
@@ -24,113 +23,82 @@ python talks/scripts/check_deck.py talks/jitai-policy-gradients.qmd
 python talks/scripts/build_research_talk.py --screenshots
 ```
 
-The builder needs Python with `PyYAML`, `lxml`, `playwright`, and `Pillow`, plus Pandoc and Chromium. `--html-only` skips browser/PDF rendering. The output build report records slide counts, math conversion, browser errors, and potential overflow; the contact sheet and per-slide PNGs support visual review. In restricted environments Chromium may require the execution environment's approved process permissions.
+The builder needs Python with `PyYAML`, `lxml`, `playwright`, and `Pillow`, plus Pandoc and Chromium. It finds `chromium` or `chromium-browser` on PATH, then falls back to Playwright's installed Chromium (`python -m playwright install chromium`). `--html-only` skips browser/PDF rendering. The build report records slide counts, math conversion, browser errors, and potential overflow; contact sheets and per-slide PNGs support visual review. In restricted environments Chromium may require approved process permissions.
 
-The builder finds `chromium` or `chromium-browser` on PATH, then falls back to
-Playwright's installed Chromium (`python -m playwright install chromium`).
+The offline HTML, main PDF, combined PDF, and speaker-note Markdown in `_output/` are intentional repository deliverables. Generated screenshots, contact sheets, build reports, and browser caches remain local and ignored.
 
-The offline HTML, main PDF, combined PDF, and speaker-note Markdown in
-`_output/` are intentional repository deliverables. Generated screenshots,
-contact sheets, build reports, and browser caches remain local and ignored.
+To regenerate the opening assets, with PyMuPDF installed:
 
-To regenerate the verified result figures:
+```bash
+python talks/scripts/make_opening_figures.py
+```
+
+This creates the editable conceptual `figures/research/pjitai-architecture.svg` and renders the complete original study-design PDF as `ls4l-trial-design-original.png`, without cropping or changing its content. The source PDF is retained at `figures/research/sources/trial_design_pJITAI_2mo.pdf`; its bytes match the original study diagram supplied earlier. `figures/research/opening-assets.json` records source, rendering, and SVG hashes.
+
+To regenerate result figures:
 
 ```bash
 python talks/scripts/make_research_talk_figures.py
 ```
 
-This reads saved aggregate CSVs only, fits no models, draws no new simulated observations, and uses no participant-level records. Figures are written as SVG/PDF/PNG to `figures/research/`; `provenance.json` records source hashes and interpretation. `ls4l-design.svg` is a separate editable study schematic.
+This reads saved aggregate CSVs only, fits no models, draws no new simulated observations, and uses no participant-level records. `figures/research/provenance.json` records sources and interpretation. The historical editable `ls4l-design.svg` is retained; the active opening uses the original supplied figure.
 
-## Scientific sources
+## Opening: pJITAI learning and decision algorithms
 
-Current manuscript: `../main.tex`, with Section 5 inlined in that file. The talk uses the October 23 application and structured comparison, rather than the older placeholders or superseded handoff descriptions.
+The opening has no separate general JITAI or MRT introduction. Slide 2 distinguishes a learning algorithm, which updates a model from logged experience, from a decision algorithm, which uses context and participant identity to choose an action intended to improve a reward. ID indexes participant-specific parameters rather than serving as a numeric predictor. Thompson sampling is one option; RLSVI is another possible RL approach, not a method deployed in LS4L.
+
+Slide 3 combines the clinical goal, intervention goal, and original study design. Lower sodium intake and improved blood pressure are clinical aims; encouraging app use at grocery-store and restaurant opportunities is the intervention goal. The 30-minute app-opening reward supplies learning feedback. That reward is not assumed to be a validated surrogate for clinical benefit. The two-month strategy re-randomization occurs within six months of follow-up.
+
+Slides 4–6 use the reported hierarchical Bayesian logistic reward model rather than the former Gaussian teaching model. Separate population and participant feature dictionaries allow shared effects and personal deviations; the interaction dictionaries differ and are not unrestricted copies of one another. The posterior is nonconjugate. Slide 5 compares send/no-send predictions under the same joint posterior draw, converts the fraction favoring send to a bounded action probability, and randomizes delivery. The 80-of-100 posterior-draw example is illustrative, not an observed study estimate or a reported computational draw count. The confirmed upper probability bound is .95; an exact lower bound and full deployment transform are not inferred.
+
+Slide 6 separates pooling across people from shrinkage by interaction order. Higher-order interactions receive stronger regularization, while participant pooling controls how much personal coefficients can depart from shared effects. The deployed prior family and numerical scales remain unspecified: Gonzalez's Appendix A coefficient distributions describe simulation-generating parameters, not verified deployed priors. Backup 38 gives the hierarchical logistic likelihood/posterior expression.
+
+Slide 7 retains the implementation checkpoint: parameter updates occur at months 2 and 4, while context can change notification probabilities between batches. Pooling also creates cross-participant dependence, relevant to the later evaluation scope. Slides 8–10 then ask about engagement and health, give the delayed-benefit illustration, and narrow the broad question to this paper's local estimand.
+
+The original study figure labels urinary sodium as primary and blood pressure among secondary outcomes; the later Dorsch protocol identifies two-month SBP as primary. The original labels are preserved, and the narrative does not merge endpoint hierarchies. Backup 43 records this source-version difference.
+
+## Scientific sources and scope
+
+The manuscript source is `../main.tex`, with Section 5 inlined. Scientific results continue to use the saved October 23 application and structured comparison; this opening revision changes no estimates, models, or manuscript files.
 
 | Material | Source |
 |:---|:---|
-| JITAI framework | Nahum-Shani et al. (2018), *Annals of Behavioral Medicine* 52(6):446–462, DOI 10.1007/s12160-016-9830-8 |
-| MRT design | Klasnja et al. (2015), *Health Psychology* 34(Suppl):1220–1228, DOI 10.1037/hea0000305 |
-| Trial design | Supplied `trial_design_pJITAI_2mo.pdf`; Dorsch et al., American Heart Journal 292 (2026), 107294, DOI 10.1016/j.ahj.2025.107294 |
-| Learning algorithm | Gonzalez et al., Practical considerations when designing an online learning algorithm for an app-based mHealth intervention, arXiv:2511.08719 |
-| Motivating simulation | `../aim1_simulation_example/paper_run/future_path/tables/` |
+| LS4L study design and clinical goals | Original supplied `trial_design_pJITAI_2mo.pdf`; Dorsch et al., *American Heart Journal* 292 (2026), 107294, DOI 10.1016/j.ahj.2025.107294 |
+| Hierarchical logistic learning, Thompson sampling, and priors | Gonzalez et al., *Practical considerations when designing an online learning algorithm for an app-based mHealth intervention*, arXiv:2511.08719v1, Sections 2 and 3.3, Figure 3 |
+| Motivating paper simulation | `../aim1_simulation_example/paper_run/future_path/tables/` |
 | Structured estimator comparison | `../simulation_study/output/section72_structured_20261023/` |
 | Control-gain regimes | `../simulation_study/output/efficiency_ladder_core_20261021_recovered/` |
-| Case study | `../application_lowsalt4life/output/pooled_paper_20261023/paper/` |
+| Current fixed-policy case study | `../application_lowsalt4life/output/pooled_paper_20261023/paper/` |
+| Earlier exploratory pJITAI results | `../application_lowsalt4life/output/lowsalt4life_table_pjitai_secondary.tex` and historical aggregate CSV |
 
-The question about overall pJITAI clinical impact motivates the talk. The paper's estimand is a local future-path derivative around the trial policy, and its application analyzes the fixed-probability arm. These are explicitly distinguished. The clinical results retain raw derivatives per unit log-odds tilt; dividing SBP utility by 10 expresses outcomes in 10-mmHg improvement units and is separate from policy-direction normalization. The later AI plots use KL-normalized derivatives. Engagement point estimates are positive but uncertain. SBP has positive point estimates for some signed directions, including prior-engagement reallocation in the first two phases, with all current intervals including zero. No new simulations or private-data analyses were performed to prepare this deck.
+The question of overall pJITAI clinical impact motivates the talk. The paper estimates a local future-path derivative around the randomized trial policy, and its application analyzes 101 fixed-policy participants and 4,831 eligible starts. Pooled adaptive-arm inference is outside the paper's independent-trajectory theory. Engagement point estimates are positive but uncertain. Current SBP estimates depend on the delivery direction, and all current SBP intervals include zero. No private-data analyses or new simulations were performed to prepare this deck.
 
-The supplied study schematic labels urinary sodium as primary, while the later protocol labels two-month SBP as primary. Backup slide 49 records that source-version difference. The main clinical setting slide avoids merging endpoint hierarchies.
+## Methods, simulations, and clinical results
 
-Old `figures/PLACEHOLDER-*.png` files and their historical generator remain for provenance. They are not referenced by the revised deck or the new figure script. Do not regenerate or interpret them as research results.
+Slide 9 gives the exact two-decision teaching illustration: a prompt has no immediate effect in state 0 but raises the chance of reaching responsive state 1 from .2 to .8. Increasing future odds only in state 0 gives terminal-utility derivative +.075; state 1 delivery stays .5. It is separate from the paper's original simulation. Backup 45 contains the derivation; `scripts/make_delayed_benefit_example.py` uses exact rational enumeration of all eight paths.
 
-## Original design system
+Slides 13–14 equate the tilted-policy derivative with its trial-law product-weight representation, then differentiate to obtain the centered-score sum. Slide 15 introduces the optional KL reporting scale `theta_t^g / sqrt(J_t(g))`, with `J_t(g) = E sum p_u(H_u)(1-p_u(H_u)) g_u(H_u)^2`. Small policy KL movement is approximately `epsilon^2 J_t(g)/2`. The metric is positive and measures policy movement; it is separate from net-dose movement, outcome standardization, and division by a sampling standard error.
 
-`specimen.qmd`, `preview.html`, `theme/print-tech.scss`, and `skill/print-tech-talk/` preserve the earlier warm-paper style reference. The current offline talk uses `theme/michigan-talk.css`. `_quarto.yml` retains the specimen workflow; it is not the current PDF build route.
+Slide 17 shows complete-utility mean-model augmentation. Slide 18 gives Bellman Q/V fitting under the trial policy for fixed-weight additive utility, and slide 19 substitutes matched means into the augmented score. The complete/tail equality requires matched fits and a predictable prefix; the application's random future-average denominator instead stays inside complete-utility regressions. Known trial probabilities preserve the target under working-mean misspecification, without a claim of robustness to incorrect assignment probabilities. C/F intuition follows on slide 20, participant cross-fitting on 21, and mechanism-dependent control gains and coverage on 22–23. More fitted controls need not improve precision.
 
-## Expanded Thompson sampling section
+The case study starts on slide 24, including the finding that C/F corrections gave no consistent precision benefit. Slides 25–27 report raw local derivatives, with common intensification separated from signed reallocation. Dividing SBP utility by 10 expresses outcomes in 10-mmHg improvement units and does not normalize the policy direction. Positive signed SBP point estimates include early prior-engagement reallocation (+1.08 and +1.21) and late context reallocation (+.18); every current SBP interval includes zero. A reallocation direction is not a subgroup comparison or an arm-efficacy estimate.
 
-Slide 4 frames Thompson sampling as the algorithm chosen for LS4L, with RLSVI as another possible RL approach for building pJITAIs. The intervention, study design, and algorithm remain distinct; the talk does not imply RLSVI was deployed in LS4L or that Thompson sampling is limited to contextual bandits.
-
-Slides 8–13 include a simple Gaussian linear reward model, normal prior/posterior, an analytic 80% action-probability example, and two practical complexities: prior specification and fidelity of delivered randomization. Backup 44 provides exact posterior mean/precision formulas. `scripts/make_linear_ts_figure.py` reproduces the analytic teaching plot in `figures/research/linear-ts.*`; it fits no model and creates no simulation sample.
-
-The user confirmed that the intended Gonzalez plot is the observed-versus-intended randomization diagnostic, public Figure 2 in §3.3.1. Its exact source is [the original image](https://arxiv.org/html/2511.08719v1/Figures/calibration_plot.png). The user supplied the original calibration image, now embedded unchanged on slide 12 as `figures/research/gonzalez-calibration.png`. Its transparency is preserved and it renders over white. `gonzalez-calibration.json` records source, dimensions, interpretation, and SHA-256. No points were reconstructed. The dashed reference follows bin midpoints, and red intervals are monitoring flags rather than proof of implementation failure.
-
-## Zero immediate effect, positive future-path derivative
-
-Slide 15 presents an exact two-decision teaching example immediately after the broad evaluation question and before the paper's local estimand. A prompt has no immediate effect in state0 but raises the chance of reaching responsive state1 from0.2 to0.8. Tilting future treatment odds only in state0 gives a terminal-utility derivative of+0.075; state1 delivery remains fixed at0.5. The example motivates downstream evaluation before the formal mathematics and is explicitly separate from the existing paper simulation. Backup 51 contains the derivation.
-
-`python talks/scripts/make_delayed_benefit_example.py` regenerates the editable SVG and its provenance JSON. All8 paths are enumerated with exact rational arithmetic. No simulation data, fitted study results, or manuscript files are changed.
-
-Slides 19–20 center the mathematical displays. Slide 19 equates the value derivative under the tilted policy with its trial-law weighted representation, showing the product of future action likelihood ratios; slide 20 then displays the resulting centered-score sum.
-
-Slide 21 introduces the optional KL reporting scale immediately after the raw score identity. Slide 23 shows mean-model augmentation; slide 24 displays the Bellman continuation recursion and its fixed-weight additive-utility scope; slide 25 substitutes matched Bellman fits into the augmentation. Slide 26 follows with C/F intuition only: later randomization noise in earlier score contributions, and changes in the usefulness of future treatments. Cross-fitting follows on slide 27. The formal efficiency decomposition stays in backup. The 43-slide main talk is paced for 38:20, with eight backups.
-
-The case study starts on slide 30 with its cohort, both outcome definitions, and the finding that additional C/F corrections gave no consistent precision benefit. The separate case-study precision slide has been folded into this upfront bullet. Common intensification (slide 32, g=1) is then separated from signed reallocation (slide 33). The signed-direction slide displays current pooled-augmented estimates and pointwise intervals from `lowsalt4life_table_sbp_signed_directions.tex` / `all_estimates.csv`: positive early prior-engagement estimates (+1.08, +1.21), a positive late context estimate (+0.18), and the negative estimates in other cells. All intervals include zero. The saved paper aggregates and manuscript remain unchanged.
-
-The LS4L section's closing slide (34) displays the earlier exploratory pJITAI logged-policy-amplification SBP results, sourced from `application_lowsalt4life/output/lowsalt4life_table_pjitai_secondary.tex` and the corresponding historical aggregate CSV. Its title emphasizes preliminary potential, and the visible note labels the intervals descriptive and unadjusted for pooled-learning dependence. It identifies the earlier SBP-adjustment analysis and raw derivative units. This is separate from the current pooled fixed-arm results. No historical estimates, manuscript files, or analysis code were changed. The planned main-talk time including the LLM extension is 38:20.
-
+Slide 28 closes the LS4L section with earlier exploratory pJITAI logged-policy-amplification SBP derivatives, +17.189 [4.560, 29.818] and +11.356 [1.956, 20.755]. It identifies the earlier SBP adjustment, raw units, and descriptive intervals that omit pooled-learning dependence. These are separate from the current fixed-policy results and do not establish observed mmHg reductions or a validated adaptive-arm clinical benefit.
 
 ## LLMs and AI coaching
 
-The AI-coaching extension spans slides 35–43. After the navy future-direction divider, slide 36 shows authentic source-page screenshots for Heydari et al., *The anatomy of a personal health agent* (Nature, 2026; includes Maxwell A. Xu), and Jörke et al., *Bloom: Designing for LLM-Augmented Behavior Change Interactions* (arXiv:2510.05449; includes Emma Brunskill). The screenshots come from the coauthor publication listing and official project page; they are not reconstructed paper headers. Exact source URLs, capture types, and hashes are in `figures/research/llm/provenance.json`.
+The nine-slide extension, 29–37, takes 4:15. A navy future-direction divider leads to authentic source-page screenshots for Heydari et al., *The anatomy of a personal health agent* (*Nature*, 2026; includes Maxwell A. Xu), and Jörke et al., *Bloom: Designing for LLM-Augmented Behavior Change Interactions* (arXiv:2510.05449; includes Emma Brunskill). Exact URLs, capture types, and hashes are in `figures/research/llm/provenance.json`.
 
-The next slides generalize the action to a complete response, apply an exponential feature tilt, and show how an independent same-law replay centers the response feature without evaluating response probabilities. The observed replay experiment has one replay per actual history; matching effective histories and generation laws is an assumption. Only actual trajectories have recorded downstream outcomes.
+Slides 31–33 introduce an illustrative coaching conversation, whole-response tilting, and independent same-history replay generically. Full-response probabilities may be unavailable to the analyst; the conditional response law still exists. Valid replay must match the effective history and generation law and satisfy the stated independence assumptions. Only actual trajectories have downstream outcomes. Slide 33 extends the earlier scale to `J_v = (1/2) E sum [v'(phi(H,R)-phi(H,R'))]^2`, summing turns within conversations before averaging conversations.
 
-The proof of concept concerns AI-assisted paper review: 422 matched conversations in 345 area-chair groups. Slides 41–42 use the latest bundle's Q-method gradients and simultaneous 48-coordinate bands, rather than the earlier pipeline report's analytic intervals. Every simultaneous band includes zero. The semantic anchors are working measurements, and the displayed result motivates confirmation and future evaluation in coaching. It does not establish a coaching or clinical benefit.
+Slide 34 then introduces AI-assisted reviewing: the [official NeurIPS protocol](https://neurips.cc/Conferences/2026/ai-reviewing-experiment) supplies the study-design context, while the supplied bundle supplies the exploratory cohort, replay information, measurements, and gradient analysis. There are 422 matched conversations in 345 area-chair groups; 2,828 of 2,857 actual/replay pairs meet the fixed review-request gate. Study-arm assignment is distinct from response sampling. Illustrative dialogue and diagram provenance are in `conversation-diagrams.json`; the official design source is recorded in `neurips-design-source.json`.
 
-The uploaded `neurips_conversation_analysis_talk_bundle_2026-10-27.zip` is retained outside the repository. The selected aggregate CSV, specification, and mathematical note are copied under `figures/research/llm/neurips-sources/`; no supplied code, new simulations, or private-data analyses were run. No manuscript files changed. Methods, including normalization and the explicit Bellman plug-in slide, take 11:20. The nine-slide AI ending takes 4:15, within a 38:20 delivery plan.
+Slides 35–36 show all eight frozen Q-method, K=1, KL-normalized directions for area-chair review quality and recorded reviewer usefulness, on identical axes. The original simultaneous 48-coordinate bands remain unchanged, and every band includes zero. Numerator and metric were refitted jointly in the saved whole-area-chair bootstrap. `scripts/make_neurips_gradient_figures.py` reads the saved aggregates without fitting models; `gradient-figures.json` records exact values and hashes. Selected sources are in `figures/research/llm/neurips-sources/`; the uploaded archive remains outside the repository. The anchors are working measurements, the findings are exploratory, and they do not establish finite-policy improvement or transfer to coaching.
 
+Slide 37 closes with “Continual learning requires continual evaluation”: specify a change, assess downstream consequences, update, and evaluate again. Notes preserve replay assumptions and distinguish unknown whole-response probabilities from study-arm randomization. The closing sentence is “The goal is to keep learning what to change next—and whether those changes help.”
 
-### Gradients across all response directions
+## Historical assets and design references
 
-Slides 41 and 42 show all eight frozen directions for area-chair review quality and recorded reviewer usefulness. Both forest plots use identical axes, Q-method K=1 point estimates, and the original 48-estimate simultaneous bands; every band includes zero. A conclusion follows the usefulness gradients and connects controlled experimentation with continual learning from systems in use. `scripts/make_neurips_gradient_figures.py` reproduces the PNG/SVG/PDF plots from the saved aggregate CSV without fitting models or drawing new observations. `figures/research/llm/gradient-figures.json` records the exact values and source/output hashes.
+The former Gaussian linear reward model, conjugate-normal posterior formulas, analytic `linear-ts.*` plot and `scripts/make_linear_ts_figure.py` are retained as historical teaching assets. They are not referenced by the active main or backup slides. The unchanged user-supplied Gonzalez calibration image and `gonzalez-calibration.json` also remain for provenance, but the calibration slide is no longer in this deck. That diagnostic compares observed sending with intended-probability bins; it is not a treatment-effect coverage plot.
 
-
-## Opening: intervention and study design
-
-The title slide shows “RESEARCH TALK” without a duration label. Slide 2 starts with the chronic-illness self-management goal and the intended tailored support, then names the ingredients to specify when planning a study. Slide 3 explains why an MRT randomizes delivery: the most helpful times and contexts for the selected support component are still uncertain. Slide 4 distinguishes a context-responsive JITAI rule from the additional participant-specific learning used in LS4L. This framing follows Nahum-Shani et al.'s JITAI components and design principles and Klasnja et al.'s MRT development framework. Slide 7 distinguishes the near-term app-opening reward from sustained engagement and distal health goals. Slide 14 asks whether the learned policy improved engagement and health; the delayed-benefit example on slide 15 then motivates the paper's local question on slide 16.
-
-
-## From an outcome mean model to Bellman augmentation
-
-Slide 23 shows the complete-utility augmented score using fitted means, without generic fitted b controls. Slide 24 explains Bellman fitting. Slide 25 sets the matched mean to the predictable past utility plus the fitted tail continuation, then displays the same score with a tail residual and Q action contrast. Known trial probabilities preserve the target under working-mean misspecification; the talk does not claim robustness to incorrect assignment probabilities. The complete/tail equality requires matched fits and a predictable prefix. Participant cross-fitting follows on slide 27. Counts are 43 main slides plus eight backups, with a 38:20 plan.
-
-
-## Generic coaching sequence before the NeurIPS application
-
-The navy divider (35) labels this as a future extension. The Nature/Bloom sources (36) lead to a simple coaching conversation (37): prompt, stochastic AI response, follow-up, another response, and a later illustrative outcome. The full-response probabilities are unavailable to the analyst. Whole-response tilting (38) and replay (39) are introduced generically, with no NeurIPS label or study-specific methods in their notes. Slide 39 also extends the earlier KL scale to paired response features.
-
-The next slide (40) reuses the same diagram structure for the NeurIPS AI-assisted reviewing experiment, with area-chair review quality and recorded reviewer usefulness as the observed analysis endpoints. The [official protocol](https://neurips.cc/Conferences/2026/ai-reviewing-experiment) supplies the design context; the supplied talk bundle supplies the exploratory cohort and response-gradient analysis. The diagram generator is `scripts/make_conversation_diagrams.py`; SVG hashes and illustrative text are recorded in `figures/research/llm/conversation-diagrams.json`. Official design provenance is in `neurips-design-source.json`. No dialogue is taken from participants, no probabilities or results are invented, and no new statistical analysis was run.
-
-
-## Conclusion: continual learning requires continual evaluation
-
-Slide 43 connects controlled experimentation and learning from systems in use through a shared cycle: specify a change, assess downstream consequences, update the policy, and evaluate again. The closing sentence is “The goal is to keep learning what to change next—and whether those changes help.” Notes distinguish unknown whole-response probabilities from study-arm randomization and retain the replay and finite-policy limitations. The main deck has 43 slides plus eight backups, with a 38:20 plan.
-
-
-## Raw clinical derivatives and KL-normalized AI slopes
-
-The deck has one normalization slide, slide 21, immediately after the raw score identity. For binary delivery, it defines `J_t(g) = E sum p_u(H_u)(1-p_u(H_u)) g_u(H_u)^2` and the optional reporting scale `theta_t^g / sqrt(J_t(g))`. Small policy KL movement is approximately `epsilon^2 J_t(g)/2`, so this compares outcome slopes for the same small policy-change budget. The metric must be positive. It does not standardize the outcome or divide by a sampling standard error.
-
-Clinical slides 30–33 and the earlier adaptive-arm results on slide 34 retain raw derivatives per unit log-odds tilt. The case-study precision finding is summarized upfront on slide 30 rather than in a separate precision slide. Scaling SBP utility by 1/10 gives 10-mmHg improvement units, separately from any direction normalization. No clinical estimates or intervals have been rescaled.
-
-For the later response-policy setting, slide 39 gives the paired metric `J_v = (1/2) E sum [v'(phi(H,R)-phi(H,R'))]^2`. The sum is within a conversation before averaging conversations, and replays must be independent same-law draws at the actual history. AI plots 41–42 report `theta_v / sqrt(J_v)`, with numerator and metric refitted jointly in the saved bootstrap. This retains outcome units and is neither a z-score nor a finite-policy benefit estimate. The response metric is checked against the supplied report Appendix B and saved source snapshot; no models, estimates, bands, or data are changed.
+`specimen.qmd`, `preview.html`, `theme/print-tech.scss`, and `skill/print-tech-talk/` preserve the earlier warm-paper style reference. The active talk uses `theme/michigan-talk.css`; `_quarto.yml` retains the specimen workflow. General JITAI/MRT background sources and old `figures/PLACEHOLDER-*.png` assets remain in the repository for provenance, without reinstating those removed slides or treating placeholders as results.
