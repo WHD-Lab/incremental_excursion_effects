@@ -2,12 +2,12 @@
   "kind": "Matched conceptual conversation schematics; invented illustrative dialogue",
   "source": "User-requested teaching examples; no transcript, participant data, fitted model, or empirical estimate",
   "generator": "talks/scripts/make_conversation_diagrams.py",
-  "generator_sha256": "37aa94b51f5303b01703543b1cfecbb709396afcdb17cf47f7d6b9605c4f51bd",
+  "generator_sha256": "54766bed920494dd8158c6058f08c839fbd373b242988a135f108b7c2d6daf9d",
   "response_law": "Both AI-response boxes are stochastic. The slide source separately states that p_t(r|H_t) is unknown and need not be evaluated.",
   "review_role": "AI review assistance supports reviewer judgment; the reviewer remains responsible for the submitted review.",
   "outputs": {
     "coaching-conversation.svg": {
-      "sha256": "06536558bfefecda8d61039e1808e656a546028bc20700202ea95ac2afa31dc3",
+      "sha256": "a8f36daef220acd8ba66d839bbffe0817dd3a806736e9541c4d987238eea81a7",
       "dialogue": [
         "I want to be more active.",
         "When could a short walk fit?",
@@ -27,7 +27,7 @@
       "description": "A person prompt, a stochastic AI-coach response, a follow-up prompt, another stochastic response, and a later activity or self-management outcome. Each history contains the prompt and earlier turns. Response probabilities are unknown and need not be evaluated. No observed transcript or outcome is shown."
     },
     "reviewing-conversation.svg": {
-      "sha256": "05eb5c524bd3a8fe0033b00eb52575ddc2983819843b4f4b672075b2d0f93452",
+      "sha256": "a811651c80a47158567ac3754c6f7dfe65d1fbd0bb04bfef3e7a0d5ca4011e5e",
       "dialogue": [
         "What supports this claim?",
         "Examine the ablation results.",
@@ -41,11 +41,10 @@
         "AI review assistant"
       ],
       "outcomes": [
-        "AC review quality",
-        "Recorded reviewer",
-        "usefulness"
+        "Area-chair",
+        "review score"
       ],
-      "description": "A reviewer prompt, a stochastic AI-review-assistant response, a follow-up prompt, another stochastic response, and two recorded outcomes after review submission: area-chair review quality and recorded reviewer usefulness. The assistant supports the reviewer rather than authoring the review. Response probabilities are unknown and need not be evaluated. No observed transcript or numerical result is shown."
+      "description": "A reviewer prompt, a stochastic AI-review-assistant response, a follow-up prompt, another stochastic response, and a recorded area-chair review score after review submission. The assistant supports the reviewer rather than authoring the review. Response probabilities are unknown and need not be evaluated. No observed transcript or numerical result is shown."
     }
   }
 }

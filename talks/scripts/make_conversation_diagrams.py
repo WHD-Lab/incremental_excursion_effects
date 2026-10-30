@@ -46,11 +46,11 @@ SPECS = {
             ["What else", "should I check?"],
             ["Compare", "assumptions", "and evidence."],
         ],
-        "outcome_heading": "Later outcomes",
-        "outcome": ["AC review quality", "Recorded reviewer", "usefulness"],
+        "outcome_heading": "Later outcome",
+        "outcome": ["Area-chair", "review score"],
         "outcome_context": "After review submission",
         "footer": "Illustrative dialogue, not a real transcript. The reviewer remains responsible for the review.",
-        "description": "A reviewer prompt, a stochastic AI-review-assistant response, a follow-up prompt, another stochastic response, and two recorded outcomes after review submission: area-chair review quality and recorded reviewer usefulness. The assistant supports the reviewer rather than authoring the review. Response probabilities are unknown and need not be evaluated. No observed transcript or numerical result is shown.",
+        "description": "A reviewer prompt, a stochastic AI-review-assistant response, a follow-up prompt, another stochastic response, and a recorded area-chair review score after review submission. The assistant supports the reviewer rather than authoring the review. Response probabilities are unknown and need not be evaluated. No observed transcript or numerical result is shown.",
     },
 }
 
