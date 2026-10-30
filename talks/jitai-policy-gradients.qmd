@@ -173,7 +173,7 @@ What is the overall effect of deploying a JITAI/pJITAI on a distal outcome?
 :::
 
 ::: {.c}
-[This paper's question]{.t}
+[Our formalization of this question]{.t}
 
 How would downstream utility change if we nudged future treatment odds in a specified direction?
 
