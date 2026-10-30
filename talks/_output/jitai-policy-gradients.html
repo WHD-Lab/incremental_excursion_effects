@@ -496,13 +496,11 @@ definition and likelihood-ratio identification theorem.</p>
 <h2 class="center-math policy-score">Differentiating the product leaves
 a sum of centered actions.</h2>
 <div class="mathframe">
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>θ</mi><mi>t</mi><mi>g</mi></msubsup><mo>=</mo><msub><mi>𝔼</mi><mi>p</mi></msub><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>U</mi><mi>t</mi></msub><msubsup><mi>G</mi><mi>t</mi><mi>g</mi></msubsup><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>θ</mi><mi>t</mi><mi>g</mi></msubsup><mo>=</mo><msub><mi>𝔼</mi><mi>p</mi></msub><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>U</mi><mi>t</mi></msub><mspace width="0.167em"></mspace><munder><munder><mrow><munderover><mo>∑</mo><mrow><mi>u</mi><mo>=</mo><mi>t</mi></mrow><mi>T</mi></munderover><msub><mi>g</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>A</mi><mi>u</mi></msub><mo>−</mo><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo></mrow><mo accent="true">⏟</mo></munder><msubsup><mi>G</mi><mi>t</mi><mi>g</mi></msubsup></munder><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \displaystyle
-\theta_t^g=\mathbb{E}_p\!\left[U_tG_t^g\right].
-</annotation></semantics></math></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><munder><munder><mrow><munderover><mo>∑</mo><mrow><mi>u</mi><mo>=</mo><mi>t</mi></mrow><mi>T</mi></munderover><msub><mi>g</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>A</mi><mi>u</mi></msub><mo>−</mo><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo></mrow><mo accent="true">⏟</mo></munder><msubsup><mi>G</mi><mi>t</mi><mi>g</mi></msubsup></munder><annotation encoding="application/x-tex">
-\displaystyle
-\underbrace{\sum_{u=t}^{T}g_u(H_u)\{A_u-p_u(H_u)\}}_{G_t^g}
+\theta_t^g=\mathbb{E}_p\!\left[
+U_t\,\underbrace{\sum_{u=t}^{T}g_u(H_u)\{A_u-p_u(H_u)\}}_{G_t^g}
+\right].
 </annotation></semantics></math></p>
 <div class="gloss">
 <p>Multiply downstream utility by a sum of known randomization

@@ -270,12 +270,9 @@ Slide 10 · 1:10. First read the upper line as the slope of downstream value at 
 ::: {.mathframe}
 $$
 \displaystyle
-\theta_t^g=\mathbb{E}_p\!\left[U_tG_t^g\right].
-$$
-
-$$
-\displaystyle
-\underbrace{\sum_{u=t}^{T}g_u(H_u)\{A_u-p_u(H_u)\}}_{G_t^g}
+\theta_t^g=\mathbb{E}_p\!\left[
+U_t\,\underbrace{\sum_{u=t}^{T}g_u(H_u)\{A_u-p_u(H_u)\}}_{G_t^g}
+\right].
 $$
 
 ::: {.gloss}
