@@ -93,3 +93,13 @@ section.compact:is(.anchor-measurement,.anchor-definitions){padding-top:36px}
 .anchor-definitions th:first-child{width:24%}
 .anchor-definitions th:nth-child(2),.anchor-definitions th:nth-child(3){width:38%}
 .compact:is(.anchor-measurement,.anchor-definitions) .figure-caption{font-size:21px;line-height:1.3;margin-top:10px}
+
+/* Appendix: the original Flesch score is evaluated as a separate direction. */
+section.compact.flesch-definition{padding-top:36px}
+.compact.flesch-definition h2{font-size:40px;line-height:1.1;margin-bottom:18px}
+.flesch-definition>p{font-size:24px;line-height:1.3;margin-bottom:14px}
+.backup.compact.flesch-definition .mathframe{font-size:25px;padding:14px 8px;margin:8px 0 14px}
+.flesch-definition .gloss{font-size:22px;line-height:1.3;margin-top:12px}
+.flesch-definition .note{font-size:23px;line-height:1.3;padding:14px 20px;margin:8px 0}
+.flesch-definition .note .label{margin-bottom:10px}
+.compact.flesch-definition .figure-caption{font-size:21px;line-height:1.3;margin-top:10px}

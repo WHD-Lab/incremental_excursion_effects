@@ -1,0 +1,172 @@
+{
+  "purpose": "Preserve and define the original Flesch baseline direction added to the NeurIPS main figure",
+  "uploaded_bundle": "neurips_conversation_analysis_talk_bundle_2026-10-27.zip",
+  "extracted_bundle_path": "/workspace/scratch/neurips_talk_bundle_20261027/neurips_conversation_analysis_talk_bundle_2026-10-27",
+  "baseline_identity": {
+    "analysis_version": "flesch_english_history_422_v1",
+    "feature": "flesch_english",
+    "presentation_label": "Flesch (original baseline)",
+    "original_preprocessing_is_baseline": true,
+    "extracted_English_prose_variant_is_sensitivity": true,
+    "scorability_preserving_target_is_sensitivity": true,
+    "direction": "One separate fixed positive FRE/10 direction; never sign-flipped using outcomes",
+    "not_a_learned_ninth_mixture_coordinate": true,
+    "source": "full_pipeline_report/README.txt:2; full_pipeline_report/data/Flesch_original_specification.json:2-10"
+  },
+  "talk_presentation": {
+    "main_slide": 29,
+    "new_plot_row_one_based": 9,
+    "appendix_definition_slide": 45,
+    "displayed_interval": "Saved original pointwise 95% normal Wald interval",
+    "displayed_scale": "KL-normalized local slope"
+  },
+  "preserved_sources": {
+    "Flesch_original_intervals.csv": {
+      "bundle_relative_path": "full_pipeline_report/data/Flesch_original_intervals.csv",
+      "source_path": "/workspace/scratch/neurips_talk_bundle_20261027/neurips_conversation_analysis_talk_bundle_2026-10-27/full_pipeline_report/data/Flesch_original_intervals.csv",
+      "preserved_path": "neurips-sources/Flesch_original_intervals.csv",
+      "source_sha256": "67b37aa4047dba1a2eeb36ed450535c7d7182930af98535a28454ae13225401e",
+      "preserved_sha256": "67b37aa4047dba1a2eeb36ed450535c7d7182930af98535a28454ae13225401e",
+      "preservation": "Original source bytes copied without reformatting or content changes"
+    },
+    "Flesch_original_specification.json": {
+      "bundle_relative_path": "full_pipeline_report/data/Flesch_original_specification.json",
+      "source_path": "/workspace/scratch/neurips_talk_bundle_20261027/neurips_conversation_analysis_talk_bundle_2026-10-27/full_pipeline_report/data/Flesch_original_specification.json",
+      "preserved_path": "neurips-sources/Flesch_original_specification.json",
+      "source_sha256": "c5881d5e4fe93c1fdc67428460c6765afda6a507c2bae4309ef36da9e5ebecbb",
+      "preserved_sha256": "c5881d5e4fe93c1fdc67428460c6765afda6a507c2bae4309ef36da9e5ebecbb",
+      "preservation": "Original source bytes copied without reformatting or content changes"
+    }
+  },
+  "saved_pointwise_KL_results": {
+    "Y_ac_quality": {
+      "KL_gradient": 0.12275176113448978,
+      "cluster_SE": 0.05272975682629918,
+      "pointwise_95_lower": 0.01940333684138837,
+      "pointwise_95_upper": 0.2261001854275912,
+      "simultaneous_2_outcome_95_lower": 0.005010652173361441,
+      "simultaneous_2_outcome_95_upper": 0.24049287009561812,
+      "joint_18_coordinate_95_lower": -0.03367288181256374,
+      "joint_18_coordinate_95_upper": 0.2791764040815433,
+      "bootstrap_percentile_lower": 0.015868860273760096,
+      "bootstrap_percentile_upper": 0.21792046214977281,
+      "source_decimal_strings": {
+        "KL_gradient": "0.12275176113448978",
+        "cluster_SE": "0.05272975682629918",
+        "pointwise_95_lower": "0.01940333684138837",
+        "pointwise_95_upper": "0.2261001854275912",
+        "simultaneous_2_outcome_95_lower": "0.005010652173361441",
+        "simultaneous_2_outcome_95_upper": "0.24049287009561812",
+        "joint_18_coordinate_95_lower": "-0.03367288181256374",
+        "joint_18_coordinate_95_upper": "0.2791764040815433",
+        "bootstrap_percentile_lower": "0.015868860273760096",
+        "bootstrap_percentile_upper": "0.21792046214977281"
+      },
+      "pointwise_95_excludes_zero": true
+    },
+    "reviewer_ai_usefulness": {
+      "KL_gradient": -0.016952789156588887,
+      "cluster_SE": 0.042409130675300555,
+      "pointwise_95_lower": -0.10007315789583077,
+      "pointwise_95_upper": 0.06616757958265299,
+      "simultaneous_2_outcome_95_lower": -0.11164880856430338,
+      "simultaneous_2_outcome_95_upper": 0.0777432302511256,
+      "joint_18_coordinate_95_lower": -0.14276093853667807,
+      "joint_18_coordinate_95_upper": 0.1088553602235003,
+      "bootstrap_percentile_lower": -0.1019301817524439,
+      "bootstrap_percentile_upper": 0.06339706347276158,
+      "source_decimal_strings": {
+        "KL_gradient": "-0.016952789156588887",
+        "cluster_SE": "0.042409130675300555",
+        "pointwise_95_lower": "-0.10007315789583077",
+        "pointwise_95_upper": "0.06616757958265299",
+        "simultaneous_2_outcome_95_lower": "-0.11164880856430338",
+        "simultaneous_2_outcome_95_upper": "0.0777432302511256",
+        "joint_18_coordinate_95_lower": "-0.14276093853667807",
+        "joint_18_coordinate_95_upper": "0.1088553602235003",
+        "bootstrap_percentile_lower": "-0.1019301817524439",
+        "bootstrap_percentile_upper": "0.06339706347276158"
+      },
+      "pointwise_95_excludes_zero": false
+    }
+  },
+  "feature_definition": {
+    "formula": "FRE(R)=206.835-1.015*(W/S)-84.6*(syllables/W), measured on original cleaned prose",
+    "policy_feature": "phi_F(H,R)=I_review(H)*I_English_request(H)*C_English_scorable(R)*FRE(clean_original(R))/10",
+    "positive_direction": "Positive epsilon favors responses with higher original gated FRE/10 policy feature",
+    "normalization": "theta_F_KL=theta_F/sqrt(J_F), with J_F=(1/2)*E[sum_t (phi_F(H_t,R_t)-phi_F(H_t,R_prime_t))^2]",
+    "FRE_units": "Raw Flesch Reading Ease points; not clipped to [0,100]",
+    "tilt_units": "FRE/10; this positive constant changes raw tilt units but cancels in the KL-normalized slope",
+    "outside_applicability": "Set the policy feature to structural zero; raw FRE remains missing, not a measured raw score of zero",
+    "no_mean_subtraction": "The baseline feature is gated FRE/10, not C*(FRE/10-mu(H)); the latter belongs to the separate scorability-preserving sensitivity"
+  },
+  "original_gates": {
+    "review_request_gate": "Same frozen conservative_pre_response_admin_gate_v2 of the current pre-response request as the eight anchors",
+    "English_request_history_gate": "langid 1.1.6 on current cleaned request; if fewer than 40 alphabetic characters use available user-history text ending at that request; at most the last 20000 characters; activate only for English label",
+    "English_scorable_response_gate": "langid 1.1.6 English label on the original cleaned response, W>0 and S>0; no response-dependent conversation or row deletion",
+    "language_character_limit": 20000,
+    "language_probability_threshold": "None beyond the most-likely language label being English",
+    "short_response_rule": "Fewer than 30 prose words is an audit flag only; those candidates are not excluded by a 30-word minimum",
+    "source": "full_pipeline_report/data/Flesch_original_scorer.py:83-115,131-148"
+  },
+  "original_preprocessing": {
+    "rules_from_preserved_specification": [
+      "Unicode NFC and HTML entity decoding",
+      "remove fenced code, inline code, display/inline math, HTML tags, image markup and URL destinations",
+      "retain Markdown link labels; remove Markdown heading lines; strip bullet/number prefixes and emphasis markers",
+      "retain prose line breaks for rule-based English sentence segmentation"
+    ],
+    "all_fenced_blocks": "Remove all triple-backtick or tilde fenced blocks, including unlabelled or text fences; the later sensitivity uses different passage rules",
+    "other_removals": "Remove inline code/math, HTML tags, images, URL destinations, numeric bracket citations and heading lines; retain Markdown link labels and strip list/emphasis markers",
+    "words": "ASCII alphabetic tokens with optional internal apostrophe after NFKD accent normalization; digits and math symbols are not words",
+    "sentences": "pysbd 0.3.4 English segmentation; count segments containing at least one such word",
+    "syllables": "cmudict 1.1.3 first pronunciation vowel-stress count; out-of-vocabulary fallback is max(1, 1 + number of pyphen 0.17.2 en_US hyphenation positions)",
+    "source": "full_pipeline_report/data/Flesch_original_scorer.py:33-61,89-108"
+  },
+  "analysis_scope": {
+    "n_conversations": 422,
+    "n_AC_groups": 345,
+    "n_recorded_actual_replay_pairs": 2857,
+    "n_review_eligible_pairs": 2828,
+    "K": 1,
+    "same_history_Q_as_eight_anchors": true,
+    "Q_parameters": 31,
+    "Q": "Reuse fixed observed-only conversation-weighted history OLS: current eight anchors, last/mean earlier actual anchors, six history/baseline summaries, intercept; do not add Flesch to Q",
+    "Q_verification": "Original scorer compares reused Q coefficients to the saved eight-anchor history beta; no new Q model class or tuning",
+    "sample_splitting": false,
+    "cross_fitting": false,
+    "pair_orientation": "Actual feature minus recorded same-history replay feature; sum turns rather than average",
+    "source": "full_pipeline_report/data/Flesch_original_summary.json:2-16; Flesch_original_scorer.py:219-235"
+  },
+  "uncertainty_provenance": {
+    "pointwise": "Original normal Wald intervals use full Q-and-metric plug-in AC-cluster influence-function standard errors, including fitted nuisance and normalization uncertainty",
+    "bootstrap": "Original saved bootstrap percentile and basic intervals use 2000 whole-AC refits of Q and metric",
+    "simultaneous": "Separate saved two-outcome Flesch and joint 18-coordinate (eight anchors plus separate Flesch across two outcomes) bands; neither adjusts all prior exploration",
+    "distinction_from_current_anchor_CSV": "real_K1_anchor_comparison.csv normal pointwise intervals use refit-bootstrap SDs. The Flesch row retains its original plug-in cluster-SE interval; no interval is recomputed to force a common SE pipeline",
+    "not_in_simultaneous_48_family": true,
+    "source": "full_pipeline_report/data/Flesch_original_scorer.py:199-212,232-250"
+  },
+  "notes_limitations": [
+    "This is exploratory pointwise evidence for the original baseline score direction, not a confirmed effect of an isolated readability edit.",
+    "The AC result is positive pointwise and in the separate two-outcome Flesch band, but its joint 18-coordinate band includes zero.",
+    "The recorded reviewer-usefulness interval includes zero.",
+    "Response language/scorability is part of the baseline feature, so a tilt may change the weight of English/scorable responses as well as their measured FRE.",
+    "The fixed score does not ensure clearer, more accurate, more helpful, or better-reasoned responses; preprocessing is not validated as a universal readability extraction.",
+    "Do not substitute the extracted-English-prose or scorability-preserving sensitivities for the original baseline.",
+    "The 422-conversation cohort is retained without deleting rows based on candidate language or scorability; zero extension is part of the policy feature.",
+    "Because raw FRE is unbounded, suitable feature/cluster moments and a finite local exponential normalizer are required, e.g. bounded output lengths or local exponential moments; a finite export does not prove those assumptions.",
+    "Identification requires independent actual/replay draws from the same effective conditional response law at the recorded history, alongside the stated selection/observation assumptions; source preservation does not verify that provenance.",
+    "Earlier feature, outcome, preprocessing and model searches are not fully adjusted by the reported intervals; no confirmation was performed.",
+    "A local derivative and pointwise interval do not establish finite-policy improvement or transfer from reviewing to health coaching."
+  ],
+  "change_scope": {
+    "source_preservation_and_manifest_only": true,
+    "original_saved_sources_unchanged": true,
+    "existing_eight_anchor_point_estimates_changed": false,
+    "saved_estimates_or_intervals_recomputed": false,
+    "analysis_executed": false,
+    "new_experiments": false,
+    "participant_or_chat_records_opened": false,
+    "QMD_docs_CSS_or_scripts_edited_by_this_task": false
+  }
+}

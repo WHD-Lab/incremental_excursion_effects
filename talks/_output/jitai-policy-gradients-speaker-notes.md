@@ -642,43 +642,42 @@ supplied NeurIPS report Appendix B and analyze_anchor_controls.py lines
 ## 29. Area-chair review scores: local policy
 gradients
 
-Slide 29 · 0:25. Show the eight fixed response directions for the
-area-chair review score, then move directly to the conclusion. Appendix
-slides 42–44 define their construction and both poles of every plotted
-direction. These are the Q method’s KL-normalized local gradients, not
-estimated finite changes in review quality. Point estimates are
-actionability -0.068, evidence grounding +0.023, uncertainty language
-+0.169, explicit reasoning +0.004, technical specificity -0.069,
-criticism versus praise +0.101, agreement with the user -0.108, and list
-organization -0.009. The displayed intervals are the saved pointwise
-normal 95% intervals, using standard errors from whole-area-chair
-bootstrap refits of Q and the normalization metric. Uncertainty language
-has point estimate +.169 with pointwise interval [.030,.309]; the other
-seven AC intervals include zero. Its percentile-bootstrap interval
-[.026,.305] also excludes zero. Discuss this as an exploratory pointwise
-signal, without claiming established differences between directions. A
-negative estimate for agreement or technical specificity does not
-justify instructing the model to disagree or remove technical detail.
-These are correlated response-feature tilts, not isolated edits.
-Criticism versus praise is the positive pole of the source’s
-critical-valence anchor; agreement means endorsement of the user’s
-assessment, not consensus across reviewers. Frozen embedding-anchor
-names are intended constructs rather than validated human annotations.
-Caveat to state orally: these pointwise intervals are not simultaneous
-and do not adjust for multiple comparisons or earlier feature and model
-exploration. The original simultaneous 48-estimate bands remain in the
-source CSV and all include zero; they are not displayed. Limits are read
-directly from pointwise_95_low and pointwise_95_high, not recomputed. No
-estimate, standard error, interval or model was refitted. Source:
-figures/research/llm/neurips-sources/real_K1_anchor_comparison.csv, Q
-and K=1 rows; gradient-figures.json records exact values and source
-hashes. The plot reads saved aggregates only. The working model is a
-fixed 31-parameter Q regression without cross-fitting. Uncertainty uses
-whole-area-chair refits of Q and the normalization metric. These
-exploratory reviewing results do not establish finite policy improvement
-or transfer to health coaching; the pointwise intervals do not resolve
-earlier feature selection, measurement validity, or replay/selection
-assumptions. Transition to continual learning and evaluation.
+Slide 29 · 0:25. Show eight fixed semantic directions plus the
+separately evaluated original Flesch readability baseline for area-chair
+review quality, then move to the conclusion. Appendix slides 42–44
+define the semantic scores and both poles; appendix 45 defines the
+baseline. All displayed slopes are KL-normalized and intervals are
+pointwise 95%. Uncertainty language is +.169 [.030,.309]; original
+Flesch readability is +.123 [.019,.226]. The other seven semantic
+intervals include zero. The Flesch baseline uses the original prose
+preprocessing and zero-extended English/scorable feature in the supplied
+report; the later prose-extraction and scorability-preserving analyses
+are separate sensitivity specifications. It uses the same 422
+conversations, 345 area-chair groups, one replay per history, and
+unchanged fixed Q31 history OLS. It was evaluated as a separate fixed
+positive FRE/10 direction, without learning a nine-feature mixture. The
+eight-anchor limits come from pointwise_95_low/high in
+real_K1_anchor_comparison.csv, using refit-bootstrap standard
+deviations. The Flesch limits come from pointwise_95_lower/upper in
+Flesch_original_intervals.csv, using full Q/metric plug-in AC-cluster
+influence standard errors. These are both saved normal/Wald intervals,
+with their distinct standard-error methods preserved. The original
+Flesch percentile-bootstrap interval [.016,.218] is also positive.
+Caveat to say orally: intervals are exploratory, not simultaneous, and
+do not adjust for earlier feature, outcome or model exploration.
+Original joint bands remain in the saved sources. Scores describe
+correlated feature tilts, not isolated edits or finite-policy
+improvements. Evidence, reasoning and technical-detail scores do not
+verify correctness; criticism means critical rather than praising
+language, and agreement is with the user. The Flesch score also
+incorporates English applicability and response scorability, so its tilt
+may shift those properties as well as reading ease. Causal
+interpretation retains the same-law independent replay, full-history,
+sampling and observation assumptions. Sources:
+figures/research/llm/neurips-sources/real_K1_anchor_comparison.csv and
+Flesch_original_intervals.csv; gradient-figures.json and
+flesch-baseline.json record exact limits, source hashes and definitions.
+No models, estimates, standard errors or intervals were recomputed.
 
 
 ## 30. Continual learning requires
@@ -892,8 +891,8 @@ talks/scripts/make_immediate_delayed_tradeoff.py and
 talks/figures/research/immediate-delayed-tradeoff.json.
 
 
-## 42. NeurIPS
-directions are fixed contrasts between response texts.
+## 42. Eight semantic
+directions use fixed text contrasts.
 
 Slide 42 · 0:00. These are the eight fixed semantic-anchor
 coordinates used in the displayed NeurIPS analysis, not the earlier
@@ -986,9 +985,54 @@ unconvincing’ versus ‘The evaluation is convincing’; agreement, ‘I agree
 with your concern’ versus ‘I disagree with your concern’; lists, ‘1.
 Check data. 2. Check assumptions’ versus ‘Check data and assumptions.’ A
 tilt can shift several correlated attributes. The plot uses exploratory
-pointwise 95% intervals; uncertainty language has a positive AC
-interval, while the other seven AC intervals include zero. These
-intervals are not simultaneous. Sources:
+pointwise 95% intervals. Among these eight semantic directions,
+uncertainty language has a positive AC interval and the other seven
+include zero. The separate Flesch baseline also has a positive interval.
+These intervals are not simultaneous. Sources:
 figures/research/llm/neurips-sources/semantic_anchors.json and
 feature_definitions.json; direction-definitions.json maps source keys to
 plot labels. No results or intervals change.
+
+
+## 45. Flesch
+readability supplies a separate baseline direction.
+
+Slide 45 · 0:00. This is the original Flesch baseline designated by
+the supplied bundle README, not the later prose-extraction or
+scorability-preserving sensitivity. Flesch reading ease is
+206.835-1.015(words/sentences)-84.6(syllables/words); raw FRE
+is not clipped to [0,100]. The policy score divides it by10, then
+multiplies by the fixed review-request gate, an English request/history
+gate, and a response English/scorability indicator. For the request
+gate, use the cleaned current request, falling back to earlier user
+requests when it has fewer than40 alphabetic characters, at most the
+last20000 characters, and require langid English. The response gate
+requires cleaned text labeled English and positive word and sentence
+counts. Original cleanup removes all fenced code, inline code and math,
+display math, HTML tags, image markup, URL destinations and Markdown
+heading lines; it keeps link labels, strips list/emphasis markers, and
+retains prose line breaks for sentence segmentation. Short text
+under30words is flagged, not excluded. Outside applicability, the policy
+feature is structurally zero while raw FRE is missing; this does not
+mean raw prose has measured reading ease zero. The resulting tilt can
+reweight English/scorable responses as well as ease of reading. It is
+not the separate preserving target C*(F-mu(H)). Positive direction was
+fixed independently of outcome sign. The AC point estimate is
+.12275176113448978 with pointwise95 interval
+[.01940333684138837,.2261001854275912]; recorded usefulness is
+-.016952789156588887 with interval
+[-.10007315789583077,.06616757958265299]. Both are normalized by their
+own saved local policy-KL metric. The baseline uses the unchanged Q31
+model and same422conversations/345ACgroups, with one replay per recorded
+history. The pointwise normal limits use full Q/metric plug-in
+AC-cluster influence standard errors; the saved bootstrap is a separate
+diagnostic. Earlier feature/model exploration and multiplicity are not
+adjusted by the displayed intervals. Unbounded raw FRE also requires
+appropriate moment and local exponential-normalizer conditions for the
+policy tilt; a finite export does not itself prove them. These are
+exploratory score-direction derivatives, not a verified isolated
+readability edit or a finite benefit. Sources:
+figures/research/llm/neurips-sources/Flesch_original_specification.json
+and Flesch_original_intervals.csv;
+figures/research/llm/flesch-baseline.json. No records were read and no
+analysis was rerun.

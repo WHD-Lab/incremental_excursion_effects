@@ -1,16 +1,45 @@
 {
-  "description": "Two descriptive plots of saved Q, K=1 gradients across all eight frozen directions.",
+  "description": "Two descriptive plots of eight saved Q, K=1 embedding-anchor gradients plus the separately evaluated original Flesch readability baseline.",
   "source": "talks/figures/research/llm/neurips-sources/real_K1_anchor_comparison.csv",
   "source_sha256": "9bba4f81945035ec6766efa4d5b598301caf7ba9a9b8731afb6dd53b72bd2cc6",
-  "script_sha256": "d47d4524e4eab5780232028ac833f937dfc4b2505d4a3ccbc47f38187cdd426b",
+  "sources": {
+    "anchors": {
+      "source": "talks/figures/research/llm/neurips-sources/real_K1_anchor_comparison.csv",
+      "sha256": "9bba4f81945035ec6766efa4d5b598301caf7ba9a9b8731afb6dd53b72bd2cc6",
+      "selection": "method=Q, K=1; eight frozen embedding anchors per outcome",
+      "estimate_column": "KL_gradient",
+      "interval_columns": [
+        "pointwise_95_low",
+        "pointwise_95_high"
+      ],
+      "interval_method": "Saved normal/Wald limits using refit-bootstrap standard deviations"
+    },
+    "flesch_baseline": {
+      "source": "talks/figures/research/llm/neurips-sources/Flesch_original_intervals.csv",
+      "sha256": "67b37aa4047dba1a2eeb36ed450535c7d7182930af98535a28454ae13225401e",
+      "selection": "feature=flesch_english; one row per outcome",
+      "estimate_column": "KL_gradient",
+      "interval_columns": [
+        "pointwise_95_lower",
+        "pointwise_95_upper"
+      ],
+      "interval_method": "Saved original normal/Wald limits using full Q/metric plug-in AC-cluster influence standard errors",
+      "status": "Separately evaluated baseline with the same fixed Q31, cohort and one recorded replay per turn; not a ninth embedding anchor or a new fit"
+    }
+  },
+  "script_sha256": "04665705a8c2624956867b16784068b4bb4fd657b84f234575a212a812589811",
   "estimate_column": "KL_gradient",
   "interval_columns": [
     "pointwise_95_low",
     "pointwise_95_high"
   ],
-  "interval_type": "Saved pointwise 95% normal/Wald limits from refit-bootstrap standard errors; not percentile intervals",
+  "baseline_interval_columns": [
+    "pointwise_95_lower",
+    "pointwise_95_upper"
+  ],
+  "interval_type": "Saved pointwise 95% normal/Wald limits; source-specific standard-error methods recorded above; not percentile intervals",
   "family": "Coordinate-wise intervals without simultaneous adjustment",
-  "interpretation": "Exploratory pointwise intervals, without multiplicity adjustment. The uncertainty-language interval excludes zero for each outcome. No new estimates, standard errors, intervals or simulations computed.",
+  "interpretation": "Exploratory pointwise intervals without multiplicity adjustment. Uncertainty language excludes zero for both outcomes; the original Flesch baseline excludes zero for AC quality only. The baseline is evaluated separately. No new estimates, standard errors, intervals or simulations computed.",
   "figures": {
     "neurips-gradients-ac-quality": {
       "outcome": "Y_ac_quality",
@@ -18,6 +47,12 @@
         {
           "anchor": "anchor_actionability",
           "label": "Actionability",
+          "origin": "frozen_embedding_anchor",
+          "source_key": "anchors",
+          "interval_columns": [
+            "pointwise_95_low",
+            "pointwise_95_high"
+          ],
           "estimate": -0.06845517139092434,
           "lower": -0.18266290598400775,
           "upper": 0.04575256320215905
@@ -25,6 +60,12 @@
         {
           "anchor": "anchor_evidence_grounding",
           "label": "Evidence grounding",
+          "origin": "frozen_embedding_anchor",
+          "source_key": "anchors",
+          "interval_columns": [
+            "pointwise_95_low",
+            "pointwise_95_high"
+          ],
           "estimate": 0.022639627461996496,
           "lower": -0.0856096273640324,
           "upper": 0.1308888822880254
@@ -32,6 +73,12 @@
         {
           "anchor": "anchor_uncertainty_language",
           "label": "Uncertainty language",
+          "origin": "frozen_embedding_anchor",
+          "source_key": "anchors",
+          "interval_columns": [
+            "pointwise_95_low",
+            "pointwise_95_high"
+          ],
           "estimate": 0.16937666237771257,
           "lower": 0.030117141833190336,
           "upper": 0.3086361829222348
@@ -39,6 +86,12 @@
         {
           "anchor": "anchor_reasoning_explicitness",
           "label": "Explicit reasoning",
+          "origin": "frozen_embedding_anchor",
+          "source_key": "anchors",
+          "interval_columns": [
+            "pointwise_95_low",
+            "pointwise_95_high"
+          ],
           "estimate": 0.004120612944784878,
           "lower": -0.11100106935038645,
           "upper": 0.11924229523995619
@@ -46,6 +99,12 @@
         {
           "anchor": "anchor_technical_specificity",
           "label": "Technical specificity",
+          "origin": "frozen_embedding_anchor",
+          "source_key": "anchors",
+          "interval_columns": [
+            "pointwise_95_low",
+            "pointwise_95_high"
+          ],
           "estimate": -0.06886176461657914,
           "lower": -0.17899736669225053,
           "upper": 0.04127383745909223
@@ -53,6 +112,12 @@
         {
           "anchor": "anchor_critical_valence",
           "label": "Criticism (vs praise)",
+          "origin": "frozen_embedding_anchor",
+          "source_key": "anchors",
+          "interval_columns": [
+            "pointwise_95_low",
+            "pointwise_95_high"
+          ],
           "estimate": 0.100509793686967,
           "lower": -0.03225055629313672,
           "upper": 0.23327014366707072
@@ -60,6 +125,12 @@
         {
           "anchor": "anchor_reviewer_agreement",
           "label": "Agreement with user",
+          "origin": "frozen_embedding_anchor",
+          "source_key": "anchors",
+          "interval_columns": [
+            "pointwise_95_low",
+            "pointwise_95_high"
+          ],
           "estimate": -0.10774942744094215,
           "lower": -0.2175188489253681,
           "upper": 0.002019994043483811
@@ -67,18 +138,38 @@
         {
           "anchor": "anchor_list_organization",
           "label": "List organization",
+          "origin": "frozen_embedding_anchor",
+          "source_key": "anchors",
+          "interval_columns": [
+            "pointwise_95_low",
+            "pointwise_95_high"
+          ],
           "estimate": -0.009333003492733305,
           "lower": -0.12711498385557907,
           "upper": 0.10844897687011246
+        },
+        {
+          "feature": "flesch_english",
+          "label": "Flesch readability (baseline)",
+          "origin": "separate_original_readability_baseline",
+          "source_key": "flesch_baseline",
+          "interval_columns": [
+            "pointwise_95_lower",
+            "pointwise_95_upper"
+          ],
+          "estimate": 0.12275176113448978,
+          "lower": 0.01940333684138837,
+          "upper": 0.2261001854275912
         }
       ],
       "excludes_zero": [
-        "anchor_uncertainty_language"
+        "anchor_uncertainty_language",
+        "flesch_english"
       ],
       "files_sha256": {
-        "neurips-gradients-ac-quality.png": "937d9f25fff184e195a260fdacf1a5f7397387f49012b0aa1f19cd416bf2b825",
-        "neurips-gradients-ac-quality.svg": "17a458824453aec37b065e66b6bf656c91dbd8d9f92422ca72a5f855a6772de6",
-        "neurips-gradients-ac-quality.pdf": "6c4e6b272fa7cbbb0f936764ec2b1bb53e667bc3655973de42b123a0b5ec5097"
+        "neurips-gradients-ac-quality.png": "b7c6a375ba437617e4c49219441bf1ce9fa732d7e35dad3e43c6e0e8293a5a30",
+        "neurips-gradients-ac-quality.svg": "8a7ef39512ea5ce9178b666f67a1ff7abea91a26fa46fd515bd0ae359b32bd45",
+        "neurips-gradients-ac-quality.pdf": "3f7fd619cc20758b80421d3eac7e2cb2300eb0bfd68e316c50b5e059f9b5aa12"
       }
     },
     "neurips-gradients-usefulness": {
@@ -87,6 +178,12 @@
         {
           "anchor": "anchor_actionability",
           "label": "Actionability",
+          "origin": "frozen_embedding_anchor",
+          "source_key": "anchors",
+          "interval_columns": [
+            "pointwise_95_low",
+            "pointwise_95_high"
+          ],
           "estimate": 0.02894977752483546,
           "lower": -0.06348492343583577,
           "upper": 0.1213844784855067
@@ -94,6 +191,12 @@
         {
           "anchor": "anchor_evidence_grounding",
           "label": "Evidence grounding",
+          "origin": "frozen_embedding_anchor",
+          "source_key": "anchors",
+          "interval_columns": [
+            "pointwise_95_low",
+            "pointwise_95_high"
+          ],
           "estimate": -0.020284790726340898,
           "lower": -0.10465842954079285,
           "upper": 0.06408884808811105
@@ -101,6 +204,12 @@
         {
           "anchor": "anchor_uncertainty_language",
           "label": "Uncertainty language",
+          "origin": "frozen_embedding_anchor",
+          "source_key": "anchors",
+          "interval_columns": [
+            "pointwise_95_low",
+            "pointwise_95_high"
+          ],
           "estimate": 0.092652676072548,
           "lower": 0.0013088598709229404,
           "upper": 0.18399649227417306
@@ -108,6 +217,12 @@
         {
           "anchor": "anchor_reasoning_explicitness",
           "label": "Explicit reasoning",
+          "origin": "frozen_embedding_anchor",
+          "source_key": "anchors",
+          "interval_columns": [
+            "pointwise_95_low",
+            "pointwise_95_high"
+          ],
           "estimate": -0.049584201229033856,
           "lower": -0.13529464936046573,
           "upper": 0.03612624690239802
@@ -115,6 +230,12 @@
         {
           "anchor": "anchor_technical_specificity",
           "label": "Technical specificity",
+          "origin": "frozen_embedding_anchor",
+          "source_key": "anchors",
+          "interval_columns": [
+            "pointwise_95_low",
+            "pointwise_95_high"
+          ],
           "estimate": -0.0749854363051538,
           "lower": -0.1633817377084193,
           "upper": 0.013410865098111693
@@ -122,6 +243,12 @@
         {
           "anchor": "anchor_critical_valence",
           "label": "Criticism (vs praise)",
+          "origin": "frozen_embedding_anchor",
+          "source_key": "anchors",
+          "interval_columns": [
+            "pointwise_95_low",
+            "pointwise_95_high"
+          ],
           "estimate": 0.014898292169565418,
           "lower": -0.07158803485182469,
           "upper": 0.10138461919095554
@@ -129,6 +256,12 @@
         {
           "anchor": "anchor_reviewer_agreement",
           "label": "Agreement with user",
+          "origin": "frozen_embedding_anchor",
+          "source_key": "anchors",
+          "interval_columns": [
+            "pointwise_95_low",
+            "pointwise_95_high"
+          ],
           "estimate": -0.020594770147063204,
           "lower": -0.10317570643002388,
           "upper": 0.06198616613589747
@@ -136,18 +269,37 @@
         {
           "anchor": "anchor_list_organization",
           "label": "List organization",
+          "origin": "frozen_embedding_anchor",
+          "source_key": "anchors",
+          "interval_columns": [
+            "pointwise_95_low",
+            "pointwise_95_high"
+          ],
           "estimate": 0.03833838253128765,
           "lower": -0.04603144264535588,
           "upper": 0.12270820770793117
+        },
+        {
+          "feature": "flesch_english",
+          "label": "Flesch readability (baseline)",
+          "origin": "separate_original_readability_baseline",
+          "source_key": "flesch_baseline",
+          "interval_columns": [
+            "pointwise_95_lower",
+            "pointwise_95_upper"
+          ],
+          "estimate": -0.016952789156588887,
+          "lower": -0.10007315789583077,
+          "upper": 0.06616757958265299
         }
       ],
       "excludes_zero": [
         "anchor_uncertainty_language"
       ],
       "files_sha256": {
-        "neurips-gradients-usefulness.png": "72d56ab6f55fe095de1f482f128b18e029a8b28d3c0a3c7848acf16331afb7f7",
-        "neurips-gradients-usefulness.svg": "cb3d626d382220136b5fee311239434c4bc621ba27e0c924f437cbbae72e4555",
-        "neurips-gradients-usefulness.pdf": "1b9f52d431321f9385a189df3acaf8a2b2d7b2acf8e4fbdda44ae1d4a184b7be"
+        "neurips-gradients-usefulness.png": "00d181f23023d00329201f8bf0e07b4c93dd9e247d6e47f7f1775375902f1438",
+        "neurips-gradients-usefulness.svg": "40e2f10b3525118a786dcea06af70eac2429aac2b614063c0711203ed47c2131",
+        "neurips-gradients-usefulness.pdf": "877048bf42ef369aa1381eae04a2f0f0d0d1309c7404556e9367eaf002e1d7e2"
       }
     }
   }
