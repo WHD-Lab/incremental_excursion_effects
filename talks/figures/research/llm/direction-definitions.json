@@ -204,11 +204,12 @@
     "plotted_method": "Q",
     "K": 1,
     "point_estimates_changed": false,
-    "confidence_bands_changed": false,
     "results_changed": false,
     "analysis_executed": false,
     "new_experiments": false,
-    "participant_or_chat_records_opened": false
+    "participant_or_chat_records_opened": false,
+    "saved_confidence_intervals_changed": false,
+    "interval_display_manifest": "gradient-figures.json"
   },
   "definition_sources": [
     "full_pipeline_report/source_snapshot/semantic_anchors.json",

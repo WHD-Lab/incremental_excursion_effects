@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plot saved NeurIPS gradients; fit no models and generate no observations."""
+"""Plot saved NeurIPS gradients and pointwise Wald limits; run no analysis."""
 from __future__ import annotations
 
 import csv
@@ -33,6 +33,7 @@ OUTCOMES = [
 NAVY = "#00274c"
 SOFT = "#586b7a"
 WASH = "#f1f5f8"
+INTERVAL_COLUMNS = ("pointwise_95_low", "pointwise_95_high")
 
 
 def signed(value: float) -> str:
@@ -57,19 +58,22 @@ def main() -> None:
         "source_sha256": hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
         "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "estimate_column": "KL_gradient",
-        "interval_columns": ["simultaneous_48_low", "simultaneous_48_high"],
-        "family": "8 anchors × 2 outcomes × 3 methods; original refit-bootstrap max-t bands",
-        "interpretation": "Exploratory; all bands include zero. No new estimates, intervals or simulations computed.",
+        "interval_columns": list(INTERVAL_COLUMNS),
+        "interval_type": "Saved pointwise 95% normal/Wald limits from refit-bootstrap standard errors; not percentile intervals",
+        "family": "Coordinate-wise intervals without simultaneous adjustment",
+        "interpretation": "Exploratory pointwise intervals, without multiplicity adjustment. The uncertainty-language interval excludes zero for each outcome. No new estimates, standard errors, intervals or simulations computed.",
         "figures": {},
     }
     for outcome, stem in OUTCOMES:
         selected = {r["anchor"]: r for r in rows if r["outcome"] == outcome}
         assert set(selected) == {a for a, _ in ANCHORS}
         points = np.array([float(selected[a]["KL_gradient"]) for a, _ in ANCHORS])
-        lows = np.array([float(selected[a]["simultaneous_48_low"]) for a, _ in ANCHORS])
-        highs = np.array([float(selected[a]["simultaneous_48_high"]) for a, _ in ANCHORS])
+        lows = np.array([float(selected[a][INTERVAL_COLUMNS[0]]) for a, _ in ANCHORS])
+        highs = np.array([float(selected[a][INTERVAL_COLUMNS[1]]) for a, _ in ANCHORS])
+        assert np.all(np.isfinite(points)) and np.all(np.isfinite(lows)) and np.all(np.isfinite(highs))
         assert np.all(lows < points) and np.all(points < highs)
-        assert np.all(lows < 0) and np.all(highs > 0)
+        excludes_zero = [a for (a, _), low, high in zip(ANCHORS, lows, highs) if low > 0 or high < 0]
+        assert excludes_zero == ["anchor_uncertainty_language"]
 
         fig = plt.figure(figsize=(14.0, 5.1), facecolor="white")
         axis = fig.add_axes((0.295, 0.15, 0.405, 0.77))
@@ -90,7 +94,7 @@ def main() -> None:
         for spine in axis.spines.values():
             spine.set_visible(False)
         fig.text(0.015, 0.962, "TILT TOWARD MORE…", fontsize=14, weight="bold", color=SOFT)
-        fig.text(0.715, 0.962, "ESTIMATE [SIMULTANEOUS 95% BAND]", fontsize=13.8,
+        fig.text(0.715, 0.962, "ESTIMATE [POINTWISE 95% CI]", fontsize=13.8,
                  weight="bold", color=SOFT)
         for i, ((anchor, label), point, low, high) in enumerate(zip(ANCHORS, points, lows, highs)):
             y_fig = fig.transFigure.inverted().transform(axis.transData.transform((0, i)))[1]
@@ -109,12 +113,13 @@ def main() -> None:
             "outcome": outcome,
             "rows": [{"anchor": a, "label": label,
                       "estimate": float(selected[a]["KL_gradient"]),
-                      "lower": float(selected[a]["simultaneous_48_low"]),
-                      "upper": float(selected[a]["simultaneous_48_high"])} for a, label in ANCHORS],
+                      "lower": float(selected[a][INTERVAL_COLUMNS[0]]),
+                      "upper": float(selected[a][INTERVAL_COLUMNS[1]])} for a, label in ANCHORS],
+            "excludes_zero": excludes_zero,
             "files_sha256": files,
         }
     (OUT / "gradient-figures.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
-    print("Plotted all 16 saved gradients in PNG/SVG/PDF; no models or experiments run.")
+    print("Plotted all 16 saved gradients with saved pointwise 95% Wald limits in PNG/SVG/PDF; no models or interval calculations run.")
 
 
 if __name__ == "__main__":

@@ -650,25 +650,33 @@ estimated finite changes in review quality. Point estimates are
 actionability -0.068, evidence grounding +0.023, uncertainty language
 +0.169, explicit reasoning +0.004, technical specificity -0.069,
 criticism versus praise +0.101, agreement with the user -0.108, and list
-organization -0.009. All simultaneous 95% bands include zero. Discuss
-the spread of estimates without claiming established differences between
-directions. A negative estimate for agreement or technical specificity
-does not justify instructing the model to disagree or remove technical
-detail. These are correlated response-feature tilts, not isolated edits.
+organization -0.009. The displayed intervals are the saved pointwise
+normal 95% intervals, using standard errors from whole-area-chair
+bootstrap refits of Q and the normalization metric. Uncertainty language
+has point estimate +.169 with pointwise interval [.030,.309]; the other
+seven AC intervals include zero. Its percentile-bootstrap interval
+[.026,.305] also excludes zero. Discuss this as an exploratory pointwise
+signal, without claiming established differences between directions. A
+negative estimate for agreement or technical specificity does not
+justify instructing the model to disagree or remove technical detail.
+These are correlated response-feature tilts, not isolated edits.
 Criticism versus praise is the positive pole of the source’s
 critical-valence anchor; agreement means endorsement of the user’s
 assessment, not consensus across reviewers. Frozen embedding-anchor
 names are intended constructs rather than validated human annotations.
-Bands retain the original 48-estimate family: eight anchors times two
-outcomes times Q, Q+C and Q+C+F, although this plot displays eight Q
-coordinates. No new family, interval or model was fitted. Source:
+Caveat to state orally: these pointwise intervals are not simultaneous
+and do not adjust for multiple comparisons or earlier feature and model
+exploration. The original simultaneous 48-estimate bands remain in the
+source CSV and all include zero; they are not displayed. Limits are read
+directly from pointwise_95_low and pointwise_95_high, not recomputed. No
+estimate, standard error, interval or model was refitted. Source:
 figures/research/llm/neurips-sources/real_K1_anchor_comparison.csv, Q
 and K=1 rows; gradient-figures.json records exact values and source
 hashes. The plot reads saved aggregates only. The working model is a
 fixed 31-parameter Q regression without cross-fitting. Uncertainty uses
 whole-area-chair refits of Q and the normalization metric. These
 exploratory reviewing results do not establish finite policy improvement
-or transfer to health coaching; the fixed-family bands do not resolve
+or transfer to health coaching; the pointwise intervals do not resolve
 earlier feature selection, measurement validity, or replay/selection
 assumptions. Transition to continual learning and evaluation.
 
@@ -977,8 +985,10 @@ interval’ versus ‘Report uncertainty’; criticism, ‘The evaluation is
 unconvincing’ versus ‘The evaluation is convincing’; agreement, ‘I agree
 with your concern’ versus ‘I disagree with your concern’; lists, ‘1.
 Check data. 2. Check assumptions’ versus ‘Check data and assumptions.’ A
-tilt can shift several correlated attributes, and all displayed
-outcome-gradient bands include zero. Sources:
+tilt can shift several correlated attributes. The plot uses exploratory
+pointwise 95% intervals; uncertainty language has a positive AC
+interval, while the other seven AC intervals include zero. These
+intervals are not simultaneous. Sources:
 figures/research/llm/neurips-sources/semantic_anchors.json and
 feature_definitions.json; direction-definitions.json maps source keys to
 plot labels. No results or intervals change.
