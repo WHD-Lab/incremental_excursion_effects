@@ -1,0 +1,582 @@
+{
+  "kind": "Exact hypothetical teaching example; not observed LowSalt4Life results",
+  "status": {
+    "hypothetical": true,
+    "participant_records_read": false,
+    "model_fitted": false,
+    "monte_carlo": false,
+    "outputs": [
+      "figures/research/signed-direction-example.json"
+    ]
+  },
+  "model": {
+    "state_distribution": "Pr(S=-1)=Pr(S=+1)=1/2",
+    "state_timing": "S is observed before the two-decision window and held fixed for both decisions",
+    "illustrative_state_labels": {
+      "+1": "App opening observed before the two-visit window",
+      "-1": "No app opening observed before the two-visit window"
+    },
+    "state_caution": "This frozen marker is not updated using Y2; it is not the paper's evolving previous-eligible-visit direction or the learner's past-week feature",
+    "opening_law": "Y_{u+1}|S=s,A_u=a ~ Bernoulli(2/5+s/10+s*a/5), u=1,2",
+    "conditional_independence": "Given S and the actions, Y2 and Y3 are independent; no carryover; S does not change",
+    "reference_policy": "A1 and A2 are independently Bernoulli(1/2), conditional on S",
+    "utility": "U=Y2+Y3, the total number of openings across two decisions",
+    "directions": {
+      "uniform": "g_u=1",
+      "signed": "g_u=S"
+    },
+    "tilted_policy": "q_s(epsilon)=expit(epsilon*g(s)) at both decisions"
+  },
+  "opening_probabilities": {
+    "s_plus_1": {
+      "no_send": "1/2",
+      "send": "7/10",
+      "contrast": "1/5"
+    },
+    "s_minus_1": {
+      "no_send": "3/10",
+      "send": "1/10",
+      "contrast": "-1/5"
+    }
+  },
+  "formulae": {
+    "general_value": "V_g(epsilon)=4/5+(q_{+1}(epsilon)-q_{-1}(epsilon))/5",
+    "uniform_value": "V_uniform(epsilon)=4/5",
+    "signed_value": "V_signed(epsilon)=3/5+(2/5)*expit(epsilon)",
+    "uniform_expected_notifications": "D_uniform(epsilon)=2*expit(epsilon)",
+    "signed_expected_notifications": "D_signed(epsilon)=1",
+    "reference_score": "G^g=g(S)*[(A1-1/2)+(A2-1/2)]",
+    "utility_derivative": "theta^g=E[U*G^g]=2*(1/4)*E[g(S)*(S/5)]",
+    "kl_metric": "J^g=E[sum_{u=1}^2 p_u*(1-p_u)*g(S)^2]=1/2; path KL=(epsilon^2/2)*J^g+o(epsilon^2)",
+    "net_dosage_derivative": "D'_g(0)=E[(A1+A2)*G^g]"
+  },
+  "exact_values": {
+    "probability_mass": "1",
+    "reference_value": "4/5",
+    "reference_expected_notifications": "1",
+    "theta_uniform": "0",
+    "theta_signed": "1/10",
+    "J_uniform": "1/2",
+    "J_signed": "1/2",
+    "net_dosage_derivative_uniform": "1/2",
+    "net_dosage_derivative_signed": "0"
+  },
+  "direction_details": {
+    "uniform": {
+      "score_mean": "0",
+      "theta": "0",
+      "first_opening_derivative": "0",
+      "second_opening_derivative": "0",
+      "kl_metric_J": "1/2",
+      "net_dosage_derivative": "1/2"
+    },
+    "signed": {
+      "score_mean": "0",
+      "theta": "1/10",
+      "first_opening_derivative": "1/20",
+      "second_opening_derivative": "1/20",
+      "kl_metric_J": "1/2",
+      "net_dosage_derivative": "0"
+    }
+  },
+  "units": {
+    "theta": "Expected total openings per unit log-odds tilt",
+    "net_dosage_derivative": "Expected total notifications per unit log-odds tilt",
+    "utility_caution": "Using average openings U=(Y2+Y3)/2 would halve theta_signed to 1/20"
+  },
+  "verification": {
+    "method": "Exact rational path enumeration, independent tilted-policy enumeration, and closed-curve derivative checks; no Monte Carlo",
+    "path_count": 32,
+    "positive_probability_path_count": 32,
+    "rational_probability_curve_checks": [
+      {
+        "q": "0",
+        "uniform_value": "4/5",
+        "uniform_expected_notifications": "0",
+        "signed_value": "3/5",
+        "signed_expected_notifications": "1"
+      },
+      {
+        "q": "1/4",
+        "uniform_value": "4/5",
+        "uniform_expected_notifications": "1/2",
+        "signed_value": "7/10",
+        "signed_expected_notifications": "1"
+      },
+      {
+        "q": "1/2",
+        "uniform_value": "4/5",
+        "uniform_expected_notifications": "1",
+        "signed_value": "4/5",
+        "signed_expected_notifications": "1"
+      },
+      {
+        "q": "3/4",
+        "uniform_value": "4/5",
+        "uniform_expected_notifications": "3/2",
+        "signed_value": "9/10",
+        "signed_expected_notifications": "1"
+      },
+      {
+        "q": "1",
+        "uniform_value": "4/5",
+        "uniform_expected_notifications": "2",
+        "signed_value": "1",
+        "signed_expected_notifications": "1"
+      }
+    ],
+    "curve_check_endpoints": "q=0 and q=1 are support-endpoint checks, corresponding to limits of the finite log-odds tilt",
+    "reference_paths": [
+      {
+        "s": -1,
+        "a1": 0,
+        "y2": 0,
+        "a2": 0,
+        "y3": 0,
+        "probability": "49/800",
+        "utility": 0,
+        "notifications": 0,
+        "scores": {
+          "uniform": "-1",
+          "signed": "1"
+        }
+      },
+      {
+        "s": -1,
+        "a1": 0,
+        "y2": 0,
+        "a2": 0,
+        "y3": 1,
+        "probability": "21/800",
+        "utility": 1,
+        "notifications": 0,
+        "scores": {
+          "uniform": "-1",
+          "signed": "1"
+        }
+      },
+      {
+        "s": -1,
+        "a1": 0,
+        "y2": 0,
+        "a2": 1,
+        "y3": 0,
+        "probability": "63/800",
+        "utility": 0,
+        "notifications": 1,
+        "scores": {
+          "uniform": "0",
+          "signed": "0"
+        }
+      },
+      {
+        "s": -1,
+        "a1": 0,
+        "y2": 0,
+        "a2": 1,
+        "y3": 1,
+        "probability": "7/800",
+        "utility": 1,
+        "notifications": 1,
+        "scores": {
+          "uniform": "0",
+          "signed": "0"
+        }
+      },
+      {
+        "s": -1,
+        "a1": 0,
+        "y2": 1,
+        "a2": 0,
+        "y3": 0,
+        "probability": "21/800",
+        "utility": 1,
+        "notifications": 0,
+        "scores": {
+          "uniform": "-1",
+          "signed": "1"
+        }
+      },
+      {
+        "s": -1,
+        "a1": 0,
+        "y2": 1,
+        "a2": 0,
+        "y3": 1,
+        "probability": "9/800",
+        "utility": 2,
+        "notifications": 0,
+        "scores": {
+          "uniform": "-1",
+          "signed": "1"
+        }
+      },
+      {
+        "s": -1,
+        "a1": 0,
+        "y2": 1,
+        "a2": 1,
+        "y3": 0,
+        "probability": "27/800",
+        "utility": 1,
+        "notifications": 1,
+        "scores": {
+          "uniform": "0",
+          "signed": "0"
+        }
+      },
+      {
+        "s": -1,
+        "a1": 0,
+        "y2": 1,
+        "a2": 1,
+        "y3": 1,
+        "probability": "3/800",
+        "utility": 2,
+        "notifications": 1,
+        "scores": {
+          "uniform": "0",
+          "signed": "0"
+        }
+      },
+      {
+        "s": -1,
+        "a1": 1,
+        "y2": 0,
+        "a2": 0,
+        "y3": 0,
+        "probability": "63/800",
+        "utility": 0,
+        "notifications": 1,
+        "scores": {
+          "uniform": "0",
+          "signed": "0"
+        }
+      },
+      {
+        "s": -1,
+        "a1": 1,
+        "y2": 0,
+        "a2": 0,
+        "y3": 1,
+        "probability": "27/800",
+        "utility": 1,
+        "notifications": 1,
+        "scores": {
+          "uniform": "0",
+          "signed": "0"
+        }
+      },
+      {
+        "s": -1,
+        "a1": 1,
+        "y2": 0,
+        "a2": 1,
+        "y3": 0,
+        "probability": "81/800",
+        "utility": 0,
+        "notifications": 2,
+        "scores": {
+          "uniform": "1",
+          "signed": "-1"
+        }
+      },
+      {
+        "s": -1,
+        "a1": 1,
+        "y2": 0,
+        "a2": 1,
+        "y3": 1,
+        "probability": "9/800",
+        "utility": 1,
+        "notifications": 2,
+        "scores": {
+          "uniform": "1",
+          "signed": "-1"
+        }
+      },
+      {
+        "s": -1,
+        "a1": 1,
+        "y2": 1,
+        "a2": 0,
+        "y3": 0,
+        "probability": "7/800",
+        "utility": 1,
+        "notifications": 1,
+        "scores": {
+          "uniform": "0",
+          "signed": "0"
+        }
+      },
+      {
+        "s": -1,
+        "a1": 1,
+        "y2": 1,
+        "a2": 0,
+        "y3": 1,
+        "probability": "3/800",
+        "utility": 2,
+        "notifications": 1,
+        "scores": {
+          "uniform": "0",
+          "signed": "0"
+        }
+      },
+      {
+        "s": -1,
+        "a1": 1,
+        "y2": 1,
+        "a2": 1,
+        "y3": 0,
+        "probability": "9/800",
+        "utility": 1,
+        "notifications": 2,
+        "scores": {
+          "uniform": "1",
+          "signed": "-1"
+        }
+      },
+      {
+        "s": -1,
+        "a1": 1,
+        "y2": 1,
+        "a2": 1,
+        "y3": 1,
+        "probability": "1/800",
+        "utility": 2,
+        "notifications": 2,
+        "scores": {
+          "uniform": "1",
+          "signed": "-1"
+        }
+      },
+      {
+        "s": 1,
+        "a1": 0,
+        "y2": 0,
+        "a2": 0,
+        "y3": 0,
+        "probability": "1/32",
+        "utility": 0,
+        "notifications": 0,
+        "scores": {
+          "uniform": "-1",
+          "signed": "-1"
+        }
+      },
+      {
+        "s": 1,
+        "a1": 0,
+        "y2": 0,
+        "a2": 0,
+        "y3": 1,
+        "probability": "1/32",
+        "utility": 1,
+        "notifications": 0,
+        "scores": {
+          "uniform": "-1",
+          "signed": "-1"
+        }
+      },
+      {
+        "s": 1,
+        "a1": 0,
+        "y2": 0,
+        "a2": 1,
+        "y3": 0,
+        "probability": "3/160",
+        "utility": 0,
+        "notifications": 1,
+        "scores": {
+          "uniform": "0",
+          "signed": "0"
+        }
+      },
+      {
+        "s": 1,
+        "a1": 0,
+        "y2": 0,
+        "a2": 1,
+        "y3": 1,
+        "probability": "7/160",
+        "utility": 1,
+        "notifications": 1,
+        "scores": {
+          "uniform": "0",
+          "signed": "0"
+        }
+      },
+      {
+        "s": 1,
+        "a1": 0,
+        "y2": 1,
+        "a2": 0,
+        "y3": 0,
+        "probability": "1/32",
+        "utility": 1,
+        "notifications": 0,
+        "scores": {
+          "uniform": "-1",
+          "signed": "-1"
+        }
+      },
+      {
+        "s": 1,
+        "a1": 0,
+        "y2": 1,
+        "a2": 0,
+        "y3": 1,
+        "probability": "1/32",
+        "utility": 2,
+        "notifications": 0,
+        "scores": {
+          "uniform": "-1",
+          "signed": "-1"
+        }
+      },
+      {
+        "s": 1,
+        "a1": 0,
+        "y2": 1,
+        "a2": 1,
+        "y3": 0,
+        "probability": "3/160",
+        "utility": 1,
+        "notifications": 1,
+        "scores": {
+          "uniform": "0",
+          "signed": "0"
+        }
+      },
+      {
+        "s": 1,
+        "a1": 0,
+        "y2": 1,
+        "a2": 1,
+        "y3": 1,
+        "probability": "7/160",
+        "utility": 2,
+        "notifications": 1,
+        "scores": {
+          "uniform": "0",
+          "signed": "0"
+        }
+      },
+      {
+        "s": 1,
+        "a1": 1,
+        "y2": 0,
+        "a2": 0,
+        "y3": 0,
+        "probability": "3/160",
+        "utility": 0,
+        "notifications": 1,
+        "scores": {
+          "uniform": "0",
+          "signed": "0"
+        }
+      },
+      {
+        "s": 1,
+        "a1": 1,
+        "y2": 0,
+        "a2": 0,
+        "y3": 1,
+        "probability": "3/160",
+        "utility": 1,
+        "notifications": 1,
+        "scores": {
+          "uniform": "0",
+          "signed": "0"
+        }
+      },
+      {
+        "s": 1,
+        "a1": 1,
+        "y2": 0,
+        "a2": 1,
+        "y3": 0,
+        "probability": "9/800",
+        "utility": 0,
+        "notifications": 2,
+        "scores": {
+          "uniform": "1",
+          "signed": "1"
+        }
+      },
+      {
+        "s": 1,
+        "a1": 1,
+        "y2": 0,
+        "a2": 1,
+        "y3": 1,
+        "probability": "21/800",
+        "utility": 1,
+        "notifications": 2,
+        "scores": {
+          "uniform": "1",
+          "signed": "1"
+        }
+      },
+      {
+        "s": 1,
+        "a1": 1,
+        "y2": 1,
+        "a2": 0,
+        "y3": 0,
+        "probability": "7/160",
+        "utility": 1,
+        "notifications": 1,
+        "scores": {
+          "uniform": "0",
+          "signed": "0"
+        }
+      },
+      {
+        "s": 1,
+        "a1": 1,
+        "y2": 1,
+        "a2": 0,
+        "y3": 1,
+        "probability": "7/160",
+        "utility": 2,
+        "notifications": 1,
+        "scores": {
+          "uniform": "0",
+          "signed": "0"
+        }
+      },
+      {
+        "s": 1,
+        "a1": 1,
+        "y2": 1,
+        "a2": 1,
+        "y3": 0,
+        "probability": "21/800",
+        "utility": 1,
+        "notifications": 2,
+        "scores": {
+          "uniform": "1",
+          "signed": "1"
+        }
+      },
+      {
+        "s": 1,
+        "a1": 1,
+        "y2": 1,
+        "a2": 1,
+        "y3": 1,
+        "probability": "49/800",
+        "utility": 2,
+        "notifications": 2,
+        "scores": {
+          "uniform": "1",
+          "signed": "1"
+        }
+      }
+    ]
+  },
+  "script": "scripts/make_signed_direction_example.py",
+  "script_sha256": "18cdd3860c5b6b3e7e7db3aefbb653ca5db5cab250bc635a11e1ba211610a62f"
+}

@@ -10,7 +10,7 @@ slide,headline,section,seconds
 9,"Specify the outcome, starting time, and policy change.",Methods,105
 10,The target is the slope of value at the trial policy.,Methods,70
 11,Differentiating the product leaves a sum of centered actions.,Methods,95
-12,The local slope captures the engagement tradeoff,Methods,40
+12,Uniform increases versus reallocation by engagement,Methods,65
 13,Bellman fits supply the augmentation mean,Methods,105
 14,Predicting utility can leave precision unused.,Methods,35
 15,"Fit on other participants, then quantify uncertainty.",Methods,55

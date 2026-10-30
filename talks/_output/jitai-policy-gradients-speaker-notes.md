@@ -162,10 +162,11 @@ number of openings across the two decisions, U=Y2+Y3. Reference
 treatment probabilities are .50 and the direction tilts delivery only in
 state 0, leaving responsive-state later delivery unchanged. The raw
 future-path derivative for total openings is -.025, combining an
-immediate component +.050 and a later component -.075; return to these
-components on slide 12, immediately after the score identity. Backup 41
-gives the full derivation. All probabilities are hypothetical. There are
-no new clinical-data analyses or Monte Carlo simulations. Backup 41 and
+immediate component +.050 and a later component -.075; Backup 41 gives
+the full derivation. After the score identity, slide 12 uses another
+hypothetical example to compare uniform increases with engagement-based
+reallocation. All probabilities are hypothetical. There are no new
+clinical-data analyses or Monte Carlo simulations. Backup 41 and
 immediate-delayed-tradeoff.json give the exact specification and
 rational-enumeration check.
 
@@ -255,30 +256,42 @@ does not make precision independent of horizon. Source: main.tex
 score-identification theorem.
 
 
-## 12. The local slope captures the engagement
-tradeoff
+## 12. Uniform increases
+versus reallocation by engagement
 
-Slide 12 · 0:40. Return to the hypothetical two-decision example on
-slide 7. Everyone begins in state 0. U=Y2+Y3 counts total openings, and
-p1=p2=.5 under the reference policy. The direction g_u=1{S_u=0}
-increases delivery odds in the unreceptive state and leaves
-receptive-state delivery at .5. The first-prompt mean contrasts are +.20
-for opening now and -.30 for opening later. The local first-action
-probability slope is q1’(0)=.5(1-.5)=.25, so the contributions to the
-policy derivative are +.050 and -.075. A later prompt in state 0
-produces no opening, so its tilt contributes zero to this utility
-derivative. Thus theta=-.025: a sufficiently small positive tilt lowers
-expected total openings in this illustrative model. The derivative is
-per unit log-odds tilt, not an observed percentage-point change or a
-finite-policy effect. Backup 41 retains the full value curve .6-.1
-expit(epsilon), exact construction, and enumeration. No clinical effects
-or new empirical results are asserted. Local means close to the trial
-policy, rather than confined to one decision: the direction spans the
-remaining opportunities. This score-based target preserves treatment
-support but still has regularity and precision requirements. Sources:
-talks/scripts/make_immediate_delayed_tradeoff.py;
-talks/figures/research/immediate-delayed-tradeoff.json; main.tex
-score-identification theorem.
+Slide 12 · 1:05. A second hypothetical example shows why the
+prespecified policy direction matters. Before a two-decision window,
+record S=+1 if the person opened the app and S=-1 otherwise; the two
+groups are equally common. Hold this observed marker fixed across the
+two decisions. It is an illustrative pre-window engagement marker, not
+the paper’s dynamically updated previous-eligible-visit state or the
+learner’s past-week feature. Each action is randomized with probability
+.5. At either decision the opening probabilities are .50 without a
+prompt and .70 with one for S=+1; they are .30 without and .10 with one
+for S=-1. Prompts help one group and backfire in the other by
+assumption, not by an observed LS4L finding. One exact model is
+Pr(Y_{u+1}=1|S=s,A_u=a)=.4+.1s+.2sa for u=1,2, with conditionally
+independent outcomes and no carryover. U=Y2+Y3 counts total openings.
+The score identity gives theta=2.25E[g(S)*.20S]. With g=1, the
+equally weighted +.20 and -.20 treatment contrasts cancel, giving zero.
+With g=S, the negative-state contrast is multiplied by -1, giving two
+positive contributions and a total derivative +.10. For positive
+epsilon, g=1 increases delivery odds in both groups; g=S increases odds
+after prior opening and decreases them otherwise. In this balanced
+symmetric toy the latter even preserves average prompt probability .5 at
+every epsilon, so it is a pure reallocation. Both directions have
+squared path-KL norm J=.5, although the displayed slopes are raw, not
+KL-normalized. The reference expected total utility is .8. The uniform
+value remains .8; the signed value is .6+.4 expit(epsilon). A positive
+derivative indicates sufficiently small local improvement in this
+assumed model, not an observed benefit or the value of a finite
+replacement policy. No state-dynamics assumption is imposed on the paper
+by choosing a simple teaching model. The earlier immediate-versus-later
+example remains on slide 7 with its exact derivation in backup 41.
+Sources: scripts/make_signed_direction_example.py;
+figures/research/signed-direction-example.json; main.tex score identity
+and direction definitions. No clinical data, fitted models, or Monte
+Carlo experiments are used.
 
 
 ## 13. Bellman

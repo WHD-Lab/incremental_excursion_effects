@@ -1,8 +1,8 @@
-# Talk outline — 28:50 rehearsal plan
+# Talk outline — 29:15 rehearsal plan
 
-**30 main slides + 11 backup slides.** The timing plan totals 28:50 (1,730 seconds), excluding Q&A. The opening starts directly with pJITAI learning and decision algorithms; there is no separate general JITAI/MRT introduction or Gaussian teaching-model block. Clinical goals and the app-opening learning reward remain distinct. Update timing is an oral point in slide 4 learning notes. The main methods sequence combines augmentation with a brief explanation of its fitted mean; the full Bellman recursion and substitution are available in backup, alongside prior choices. The separate coverage slide is omitted.
+**30 main slides + 11 backup slides.** The timing plan totals 29:15 (1,755 seconds), excluding Q&A. The opening starts directly with pJITAI learning and decision algorithms; there is no separate general JITAI/MRT introduction or Gaussian teaching-model block. Clinical goals and the app-opening learning reward remain distinct. Update timing is an oral point in slide 4 learning notes. The main methods sequence combines augmentation with a brief explanation of its fitted mean; the full Bellman recursion and substitution are available in backup, alongside prior choices. The separate coverage slide is omitted.
 
-The broad evaluation question (6) leads to an immediate-versus-later engagement tradeoff (7), then the local paper question (8). The combined slide 9 specifies the outcome, starting time and policy change. Slides 10–11 derive the score identity, and slide 12 immediately interprets it using the earlier engagement example. Slide 13 connects Bellman fits to the augmentation mean. Methods take 8:25. The control-gain simulation and fixed-policy application follow. The AI extension introduces response tilts, replay, and the NeurIPS design before explaining normalization on slide 28, directly before the AC review-score gradient plot on slide 29.
+The broad evaluation question (6) leads to an immediate-versus-later engagement tradeoff (7), then the local paper question (8). The combined slide 9 specifies the outcome, starting time and policy change. Slides 10–11 derive the score identity, and slide 12 compares uniform increases with engagement-based reallocation in a separate hypothetical example. Slide 13 connects Bellman fits to the augmentation mean. Methods take 8:50. The control-gain simulation and fixed-policy application follow. The AI extension introduces response tilts, replay, and the NeurIPS design before explaining normalization on slide 28, directly before the AC review-score gradient plot on slide 29.
 
 ## Timing map
 
@@ -11,12 +11,12 @@ The broad evaluation question (6) leads to an immediate-versus-later engagement 
 | Opening | 1 | 0:30 |
 | pJITAI algorithms and LS4L | 2–5 | 5:50 |
 | The scientific question | 6–8 | 3:10 |
-| Methods | 9–15 | 8:25 |
+| Methods | 9–15 | 8:50 |
 | Simulations | 16 | 1:25 |
 | Case study | 17–20 | 4:20 |
 | Takeaways | 21 | 0:35 |
 | LLMs and AI coaching | 22–30 | 4:35 |
-| **Total** | **1–30** | **28:50** |
+| **Total** | **1–30** | **29:15** |
 
 ## Headlines and pace
 
@@ -33,7 +33,7 @@ The broad evaluation question (6) leads to an immediate-versus-later engagement 
 | 9 | Specify the outcome, starting time, and policy change. | 1:45 |
 | 10 | The target is the slope of value at the trial policy. | 1:10 |
 | 11 | Differentiating the product leaves a sum of centered actions. | 1:35 |
-| 12 | The local slope captures the engagement tradeoff | 0:40 |
+| 12 | Uniform increases versus reallocation by engagement | 1:05 |
 | 13 | Bellman fits supply the augmentation mean | 1:45 |
 | 14 | Predicting utility can leave precision unused. | 0:35 |
 | 15 | Fit on other participants, then quantify uncertainty. | 0:55 |
@@ -55,7 +55,7 @@ The broad evaluation question (6) leads to an immediate-versus-later engagement 
 
 ## Rehearsal plan
 
-Present all 30 main slides at the CSV timings for **28:50**. The pJITAI/LS4L opening (2–5) takes 5:50, methods (9–15) take 8:25, and the nine-slide AI-coaching ending (22–30) takes 4:35. The worked engagement example uses 0:40 on slide 12, the combined Bellman/augmentation slide uses 1:45 on slide 13, and normalization uses 0:45 on slide 28 immediately before the AC review-score plot. Keep the listed times for the retained slides rather than speeding up derivations or results. Prior choices, the full Bellman recursion, and the detailed substitution remain available for questions as backups 31, 33, and 34. The separate coverage slide is omitted; relevant inference limitations remain in the speaker notes.
+Present all 30 main slides at the CSV timings for **29:15**. The pJITAI/LS4L opening (2–5) takes 5:50, methods (9–15) take 8:50, and the nine-slide AI-coaching ending (22–30) takes 4:35. The uniform-versus-signed engagement example uses 1:05 on slide 12, the combined Bellman/augmentation slide uses 1:45 on slide 13, and normalization uses 0:45 on slide 28 immediately before the AC review-score plot. Keep the listed times for the retained slides rather than speeding up derivations or results. Prior choices, the full Bellman recursion, and the detailed substitution remain available for questions as backups 31, 33, and 34. The separate coverage slide is omitted; relevant inference limitations remain in the speaker notes.
 
 Mention the months-2/4 parameter updates and the context-dependent probabilities between updates orally with slide 4. Keep the fixed-policy scope, the fixed-weight qualification on the Bellman construction, raw-versus-normalized scales, exploratory status of the historical adaptive-arm results, and replay assumptions clear. The schedule excludes Q&A and unscripted pauses; rehearse transitions within the listed slide times.
 
@@ -89,7 +89,7 @@ Slide 6 asks whether the learned policy improved engagement and health. Learning
 
 Slide 8 narrows the broad clinical question to a specified local change around the trial policy. Full-history conditioning avoids a low-dimensional Markov or time-homogeneous dynamics requirement, while the stated causal, observation, randomization, moment and sampling assumptions remain necessary. The combined slide 9 specifies the utility, start and direction, defines known trial probability `p_u(H_u)` with participant index i suppressed, and shows the log-odds tilt. It leaves earlier delivery unchanged and perturbs each remaining eligible decision. Slides 10–11 show the product-weight identity and its centered-score derivative.
 
-Slide 12, “The local slope captures the engagement tradeoff,” returns to the same example immediately after the score identity. With total openings `U=Y2+Y3`, the first-prompt contrasts are +.20 immediately, −.30 later, and −.10 in total. At `p=.5`, multiplying by `p(1-p)=.25` gives raw local derivatives +.050, −.075, and −.025. The direction is `g=1{S=0}`, with receptive-state delivery fixed at .5. These are openings per unit log-odds tilt, distinct from the first-action outcome contrasts. Backup 41 retains the full derivation.
+Slide 12, “Uniform increases versus reallocation by engagement,” is a separate hypothetical two-decision example, with reference probability `p=.5` and total openings `U=Y2+Y3`. A balanced pre-window prior-engagement marker `S` remains fixed: +1 means previously opened, −1 means did not. At each decision, no-send/send opening probabilities are .50/.70 for +1 and .30/.10 for −1. Thus `theta = 2*.25 E[g(S)*.20 S]`: uniform increases (`g=1`) have raw derivative 0, whereas engagement-based reallocation (`g=S`) has raw derivative +.10. Both metrics are `J=.5`; signed net-dose movement is zero in the balanced toy. The mechanism has no carryover, and the fixed marker differs from the evolving prior-engagement direction in the application. All probabilities are hypothetical, not LS4L results. See `scripts/make_signed_direction_example.py` and `figures/research/signed-direction-example.json`. The original immediate-gain/later-loss story stays on slide 7, with its full value curve and −.025 slope calculation in backup 41.
 
 Slide 13, “Bellman fits supply the augmentation mean,” combines the augmented score with the brief construction `mhat = known predictable prefix + Qhat` for fixed-weight additive utility. Bellman fitting supplies the remaining-utility mean, and the known prefix completes the fitted mean of the full utility. Backup 33 contains the full trial-policy Q/V recursion, while backup 34 shows the matched-mean substitution into the score. The predictable prefix cancels exactly for matched fits, but separately fitted full/tail regressions need not agree. Known assignment probabilities preserve the target under working-mean misspecification; no protection against incorrect probabilities is claimed. The case study's engagement utility has a random future denominator, so it fits complete-utility means directly and retains that denominator inside the response. C/F intuition (slide 14) and participant cross-fitting (slide 15) follow; technical controls stay in backup 36.
 
