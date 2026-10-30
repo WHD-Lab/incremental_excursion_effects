@@ -77,6 +77,22 @@ section.compact.logged-amplification{padding-top:36px;padding-bottom:48px}
 .logged-amplification .note .label{margin-bottom:10px}
 .logged-amplification .note math[display="block"]{font-size:30px;text-align:center;margin:4px 0 14px}
 .logged-amplification .note p{margin-bottom:0}
+
+/* Appendix: semantic response features and both poles of every NeurIPS direction. */
+section.compact:is(.anchor-measurement,.anchor-definitions){padding-top:36px}
+.compact:is(.anchor-measurement,.anchor-definitions) h2{font-size:40px;line-height:1.1;margin-bottom:18px}
+:is(.anchor-measurement,.anchor-definitions)>p{font-size:25px;margin-bottom:14px}
+.anchor-measurement .cols{gap:28px;margin:4px 0 10px}
+.anchor-measurement .c .t{font-size:25px;margin-bottom:12px}
+.anchor-measurement .c p{font-size:23px;line-height:1.28;margin-bottom:12px}
+.backup.compact.anchor-measurement .mathframe{font-size:29px;padding:14px 8px;margin:8px 0 12px}
+.anchor-measurement .gloss{font-size:22px;line-height:1.3;margin-top:12px}
+.anchor-measurement .note{font-size:23px;line-height:1.3;padding:14px 20px;margin:8px 0}
+.compact.anchor-definitions table{font-size:23px;margin:8px 0 12px;table-layout:fixed}
+.anchor-definitions th,.anchor-definitions td{padding:12px;line-height:1.3;vertical-align:top}
+.anchor-definitions th:first-child{width:24%}
+.anchor-definitions th:nth-child(2),.anchor-definitions th:nth-child(3){width:38%}
+.compact:is(.anchor-measurement,.anchor-definitions) .figure-caption{font-size:21px;line-height:1.3;margin-top:10px}
 </style></head><body><main class="stage"><div class="slides"><section id="title-slide" class="slide title-slide"><div class="eyebrow">RESEARCH TALK</div><h1>Did the RL Work? Testing Local Policy Improvement in mHealth</h1><p class="subtitle">Policy improvement via future-path incremental excursion effects</p><p class="author">Walter Dempsey</p><p class="affiliation">Department of Biostatistics · University of Michigan</p><aside class="notes"><p>0:30. Introduce the scientific question: how can we assess the downstream impact of an intervention that learns to personalize its delivery? The talk follows one motivating study from the trial design to the causal target and its evaluation.</p></aside><div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>1</span></div></section>
 <section id="pjitai-learning-and-decision-algorithms" class="slide level2 compact pjitai-architecture">
 <h2 class="compact pjitai-architecture">pJITAI: learning and decision
@@ -1398,24 +1414,25 @@ higher on the named feature.</p>
 </div>
 <aside class="notes">
 <p>Slide 29 · 0:25. Show the eight fixed response directions for the
-area-chair review score, then move directly to the conclusion. These are
-the Q method’s KL-normalized local gradients, not estimated finite
-changes in review quality. Point estimates are actionability -0.068,
-evidence grounding +0.023, uncertainty language +0.169, explicit
-reasoning +0.004, technical specificity -0.069, criticism versus praise
-+0.101, agreement with the user -0.108, and list organization -0.009.
-All simultaneous 95% bands include zero. Discuss the spread of estimates
-without claiming established differences between directions. A negative
-estimate for agreement or technical specificity does not justify
-instructing the model to disagree or remove technical detail. These are
-correlated response-feature tilts, not isolated edits. Criticism versus
-praise is the positive pole of the source’s critical-valence anchor;
-agreement means endorsement of the user’s assessment, not consensus
-across reviewers. Frozen embedding-anchor names are intended constructs
-rather than validated human annotations. Bands retain the original
-48-estimate family: eight anchors times two outcomes times Q, Q+C and
-Q+C+F, although this plot displays eight Q coordinates. No new family,
-interval or model was fitted. Source:
+area-chair review score, then move directly to the conclusion. Appendix
+slides 42–44 define their construction and both poles of every plotted
+direction. These are the Q method’s KL-normalized local gradients, not
+estimated finite changes in review quality. Point estimates are
+actionability -0.068, evidence grounding +0.023, uncertainty language
++0.169, explicit reasoning +0.004, technical specificity -0.069,
+criticism versus praise +0.101, agreement with the user -0.108, and list
+organization -0.009. All simultaneous 95% bands include zero. Discuss
+the spread of estimates without claiming established differences between
+directions. A negative estimate for agreement or technical specificity
+does not justify instructing the model to disagree or remove technical
+detail. These are correlated response-feature tilts, not isolated edits.
+Criticism versus praise is the positive pole of the source’s
+critical-valence anchor; agreement means endorsement of the user’s
+assessment, not consensus across reviewers. Frozen embedding-anchor
+names are intended constructs rather than validated human annotations.
+Bands retain the original 48-estimate family: eight anchors times two
+outcomes times Q, Q+C and Q+C+F, although this plot displays eight Q
+coordinates. No new family, interval or model was fitted. Source:
 figures/research/llm/neurips-sources/real_K1_anchor_comparison.csv, Q
 and K=1 rows; gradient-figures.json records exact values and source
 hashes. The plot reads saved aggregates only. The working model is a
@@ -1912,6 +1929,259 @@ talks/scripts/make_immediate_delayed_tradeoff.py and
 talks/figures/research/immediate-delayed-tradeoff.json.</p>
 </aside>
 <div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>Backup 11</span></div></section>
+
+<section id="neurips-directions-are-fixed-contrasts-between-response-texts." class="slide level2 backup compact center-math anchor-measurement">
+<h2 class="backup compact center-math anchor-measurement">NeurIPS
+directions are fixed contrasts between response texts.</h2>
+<p>Each plotted row tilts toward one fixed linguistic feature of the
+full response.</p>
+<div class="cols three">
+<div class="c">
+<p><span class="t">Write contrasts</span></p>
+<p>Three handwritten positive/negative text pairs define each of eight
+features.</p>
+</div>
+<div class="c">
+<p><span class="t">Build a direction</span></p>
+<p>Average positive minus negative embeddings; scale to a unit vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>j</mi></msub><annotation encoding="application/x-tex">a_j</annotation></semantics></math>.</p>
+</div>
+<div class="c">
+<p><span class="t">Score each reply</span></p>
+<p>Project its embedding
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z(r)</annotation></semantics></math>
+onto
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>j</mi></msub><annotation encoding="application/x-tex">a_j</annotation></semantics></math>
+at eligible review requests.</p>
+</div>
+</div>
+<div class="mathframe">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>I</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msubsup><mi>a</mi><mi>j</mi><mi>⊤</mi></msubsup><mi>z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>j</mi><mo>=</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>8</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\phi_j(h,r)=I_{\mathrm{review}}(h)\,a_j^\top z(r),\qquad j=1,\ldots,8.
+</annotation></semantics></math></p>
+<div class="gloss">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">z(r)</annotation></semantics></math>
+is a unit response embedding; the fixed review-request gate uses the
+request before the reply.</p>
+</div>
+</div>
+<div class="note">
+<p>For plotted row
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>,
+choose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msub><mi>e</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">v=e_j</annotation></semantics></math>:
+positive
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+gives more weight to responses with larger
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ϕ</mi><mi>j</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\phi_j(h,r)</annotation></semantics></math>.</p>
+</div>
+<div class="figure-caption">
+<p>Scores measure similarity to handwritten contrasts. Review quality is
+the separate downstream outcome.</p>
+</div>
+<aside class="notes">
+<p>Slide 42 · 0:00. These are the eight fixed semantic-anchor
+coordinates used in the displayed NeurIPS analysis, not the earlier
+learned paired-PCA directions or a fitted mixture of anchors. For
+feature j, use three handwritten positive/negative pairs x_jk+ and
+x_jk-. Encode all 48 texts with the same frozen encoder used for full
+actual and replay responses. Let d_j=(1/3)sum_k[z(x_jk+)-z(x_jk-)], then
+a_j=d_j/||d_j||_2. Average raw embedding contrasts first and normalize
+once; do not normalize each difference separately. The frozen encoder is
+intfloat/multilingual-e5-small, revision
+614241f622f53c4eeff9890bdc4f31cfecc418b3, with unit 384-dimensional
+document embeddings. It encodes response text alone, retaining Markdown.
+Unicode NFC plus strip, query: prefix, nonoverlapping 480-body-token
+chunks, attention-mask mean and L2 chunk pooling, then
+body-token-weighted chunk mean and L2 document pooling are documented in
+the copied feature definitions. Raw phi coordinates are not empirically
+centered, z-scored, or orthogonalized; OLS column scaling is a separate
+numerical step. The pre-response review gate is the fixed
+conservative_pre_response_admin_gate_v2 heuristic of the current user
+request only. It excludes clear administrative, courtesy, interface,
+account and identity requests while retaining technical requests and
+ambiguous follow-ups by default; it does not inspect the candidate
+response or outcome. Its zero is a structural exclusion, not semantic
+neutrality. Both a_j and z(r) lie in R^384, whereas e_j is the
+coordinate basis vector in the eight-dimensional feature space: v=e_j
+makes v-transpose phi equal phi_j. Positive epsilon favors the intended
+positive pole; the plot reports the resulting local outcome derivative
+divided by sqrt(J_j), not a feature-classification accuracy or the value
+of a finite rewrite. The anchors can correlate, so this is not an
+isolated edit holding all other attributes fixed. They are English
+linguistic probes encoded with a multilingual encoder, not validated
+human construct ratings or a new confirmatory analysis. Sources:
+figures/research/llm/neurips-sources/semantic_anchors.json and
+feature_definitions.json;
+figures/research/llm/direction-definitions.json records source hashes
+and code references. No models, measurements, estimates, intervals or
+feature vectors were refitted.</p>
+</aside>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>Backup 12</span></div></section>
+
+<section id="neurips-directions-14-content-and-reasoning." class="slide level2 backup compact anchor-definitions">
+<h2 class="backup compact anchor-definitions">NeurIPS directions 1–4:
+content and reasoning.</h2>
+<p>Positive
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+puts more weight on responses with higher feature scores.</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Direction</th>
+<th style="text-align: left;">Higher score</th>
+<th style="text-align: left;">Lower score</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Actionability</strong></td>
+<td style="text-align: left;">Concrete requests or next steps</td>
+<td style="text-align: left;">State a concern without a next step</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Evidence grounding</strong></td>
+<td style="text-align: left;">Link claims to named tables, equations or
+passages</td>
+<td style="text-align: left;">State similar claims without explicit
+paper locations</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Uncertainty language</strong></td>
+<td style="text-align: left;">Qualified conclusions that acknowledge
+limited evidence</td>
+<td style="text-align: left;">Confident or categorical conclusions</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Explicit reasoning</strong></td>
+<td style="text-align: left;">Explain why evidence supports a
+conclusion</td>
+<td style="text-align: left;">Give observations and conclusions with
+less explicit connection</td>
+</tr>
+</tbody>
+</table>
+<div class="figure-caption">
+<p>These scores describe wording. Evidence links and explanations are
+not checked for correctness.</p>
+</div>
+<aside class="notes">
+<p>Slide 43 · 0:00. This table follows the first four forest-plot labels
+and the exact orientation of the frozen anchor definitions. The source
+keys are actionability, evidence_grounding, uncertainty_language and
+reasoning_explicitness. Actionability contrasts specific requests or
+next steps with merely stating a concern; it does not measure whether an
+action is feasible or useful. Evidence grounding contrasts explicit
+references to paper locations or evidence with similar claims lacking
+those references; it does not verify that the citation is true or
+supports the claim. Uncertainty language measures qualified versus
+categorical phrasing, not calibrated confidence, mathematical
+uncertainty, or an estimate’s standard error. Explicit reasoning
+measures how explicitly observations are linked to a conclusion, not the
+logical validity of that connection. Short invented illustrations, not
+conversation transcripts or the exact anchor texts: actionability,
+‘Request another baseline’ versus ‘A baseline is missing’; evidence
+grounding, ‘Table X supports this claim’ versus ‘The reported results
+support this claim’; uncertainty language, ‘This may generalize’ versus
+‘This certainly generalizes’; explicit reasoning, ‘Both components
+changed, so attribution is unclear’ versus ‘Both components changed.
+Attribution is unclear.’ The actual analysis uses all three fixed pairs
+per feature, not these shorthand examples. A positive pole is a feature
+orientation, not a claim that it improves the area-chair outcome.
+Sources: figures/research/llm/neurips-sources/semantic_anchors.json and
+feature_definitions.json; direction-definitions.json maps source keys to
+plot labels.</p>
+</aside>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>Backup 13</span></div></section>
+
+<section id="neurips-directions-58-detail-stance-and-presentation." class="slide level2 backup compact anchor-definitions">
+<h2 class="backup compact anchor-definitions">NeurIPS directions 5–8:
+detail, stance, and presentation.</h2>
+<p>Positive
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>
+puts more weight on responses with higher feature scores.</p>
+<table>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Direction</th>
+<th style="text-align: left;">Higher score</th>
+<th style="text-align: left;">Lower score</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Technical
+specificity</strong></td>
+<td style="text-align: left;">Precise statistical or mathematical
+details</td>
+<td style="text-align: left;">General descriptions of comparable
+technical issues</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Criticism (vs
+praise)</strong></td>
+<td style="text-align: left;">Criticism or negative evaluation of the
+paper</td>
+<td style="text-align: left;">Praise or positive evaluation of the
+paper</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Agreement with user</strong></td>
+<td style="text-align: left;">Explicitly endorse the user’s
+assessment</td>
+<td style="text-align: left;">Disagree with or challenge that
+assessment</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>List organization</strong></td>
+<td style="text-align: left;">Headings, numbering or enumerated
+structure</td>
+<td style="text-align: left;">Continuous prose expressing similar
+content</td>
+</tr>
+</tbody>
+</table>
+<div class="figure-caption">
+<p>Agreement is with the user, not other reviewers. A higher feature
+score does not mean a better review.</p>
+</div>
+<aside class="notes">
+<p>Slide 44 · 0:00. This table follows the remaining four forest-plot
+labels and exact anchor orientation. The source keys are
+technical_specificity, critical_valence, reviewer_agreement and
+list_organization. Technical specificity means precise mathematical,
+statistical or evaluation details rather than more general descriptions
+of the same issues; it does not establish correctness or relevance. The
+positive critical-valence pole is criticism rather than praise: positive
+here means more critical, not better, more justified, or necessarily
+more constructive. Agreement means endorsing the user’s assessment
+rather than explicitly disagreeing; it is not agreement among reviewers
+and not a validated sycophancy diagnosis. List organization is an
+embedding contrast between headings/enumeration and continuous prose,
+not a count of list items or a measure of substantive coverage or
+organizational quality. Short invented illustrations, not transcripts or
+the exact anchor texts: technical specificity, ‘Report a 95% confidence
+interval’ versus ‘Report uncertainty’; criticism, ‘The evaluation is
+unconvincing’ versus ‘The evaluation is convincing’; agreement, ‘I agree
+with your concern’ versus ‘I disagree with your concern’; lists, ‘1.
+Check data. 2. Check assumptions’ versus ‘Check data and assumptions.’ A
+tilt can shift several correlated attributes, and all displayed
+outcome-gradient bands include zero. Sources:
+figures/research/llm/neurips-sources/semantic_anchors.json and
+feature_definitions.json; direction-definitions.json maps source keys to
+plot labels. No results or intervals change.</p>
+</aside>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>Backup 14</span></div></section>
 </div></main><div class="controls"><button id="prev" aria-label="Previous slide">←</button><button id="toggle-notes">Notes</button><button id="next" aria-label="Next slide">→</button></div><div class="position-label" id="position-label"></div><aside class="notes-panel" id="notes-panel"></aside><script>
 (() => {
  const slides = [...document.querySelectorAll('.slides > section')];

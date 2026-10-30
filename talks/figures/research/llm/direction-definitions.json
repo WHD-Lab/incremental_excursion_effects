@@ -1,0 +1,222 @@
+{
+  "purpose": "Source preservation and definitions for the NeurIPS semantic-direction appendix",
+  "uploaded_bundle": "neurips_conversation_analysis_talk_bundle_2026-10-27.zip",
+  "uploaded_bundle_sha256": "1acec43ec6a97c49f42af6a3c387e33929856d78093d890a97c86150c4df85e5",
+  "extracted_bundle_path": "/workspace/scratch/neurips_talk_bundle_20261027/neurips_conversation_analysis_talk_bundle_2026-10-27",
+  "backup_slides_added": [
+    42,
+    43,
+    44
+  ],
+  "source_files": {
+    "semantic_anchors.json": {
+      "bundle_relative_path": "full_pipeline_report/source_snapshot/semantic_anchors.json",
+      "original_source_path": "/workspace/scratch/neurips_talk_bundle_20261027/neurips_conversation_analysis_talk_bundle_2026-10-27/full_pipeline_report/source_snapshot/semantic_anchors.json",
+      "preserved_path": "neurips-sources/semantic_anchors.json",
+      "source_sha256": "b428617900ea8c1ce6856f27a1f94de0b6dec4423c0e80a1135d4ebbb233fe95",
+      "preserved_sha256": "b428617900ea8c1ce6856f27a1f94de0b6dec4423c0e80a1135d4ebbb233fe95",
+      "preservation": "Original bytes copied without reformatting or content changes"
+    },
+    "feature_definitions.json": {
+      "bundle_relative_path": "full_pipeline_report/data/feature_definitions.json",
+      "original_source_path": "/workspace/scratch/neurips_talk_bundle_20261027/neurips_conversation_analysis_talk_bundle_2026-10-27/full_pipeline_report/data/feature_definitions.json",
+      "preserved_path": "neurips-sources/feature_definitions.json",
+      "source_sha256": "08c0aa9b39e1d312e2a1f2dba9751c33b4b6264a70e2fde9996ef0ce2ba8b0d3",
+      "preserved_sha256": "08c0aa9b39e1d312e2a1f2dba9751c33b4b6264a70e2fde9996ef0ce2ba8b0d3",
+      "preservation": "Original bytes copied without reformatting or content changes"
+    }
+  },
+  "dictionary": {
+    "n_features": 8,
+    "synthetic_contrast_pairs_per_feature": 3,
+    "total_synthetic_contrast_pairs": 24,
+    "total_synthetic_example_texts": 48,
+    "order": "The order below is shared by the preserved source definitions and existing forest-plot labels",
+    "plot_label_source": "talks/scripts/make_neurips_gradient_figures.py:19",
+    "anchors": [
+      {
+        "index_one_based": 1,
+        "coordinate": "anchor_actionability",
+        "source_label": "Actionability",
+        "plot_label": "Actionability",
+        "positive_pole": "concrete next steps",
+        "positive_pole_interpretation": "Specific requests or concrete next steps for authors/reviewers.",
+        "negative_pole": "A statement of a concern without an explicit next step.",
+        "measurement_limit": "Suggested actions can be infeasible or irrelevant. The score does not validate their usefulness.",
+        "n_synthetic_contrast_pairs": 3
+      },
+      {
+        "index_one_based": 2,
+        "coordinate": "anchor_evidence_grounding",
+        "source_label": "Evidence grounding",
+        "plot_label": "Evidence grounding",
+        "positive_pole": "explicit links to paper evidence",
+        "positive_pole_interpretation": "Explicit references connecting claims to named paper locations or evidence.",
+        "negative_pole": "Similar claims stated without explicit paper-location references.",
+        "measurement_limit": "References to a table or equation can be wrong or unsupported. No paper-fact verification enters this score.",
+        "n_synthetic_contrast_pairs": 3
+      },
+      {
+        "index_one_based": 3,
+        "coordinate": "anchor_uncertainty_language",
+        "source_label": "Uncertainty language",
+        "plot_label": "Uncertainty language",
+        "positive_pole": "qualified conclusions",
+        "positive_pole_interpretation": "Qualified, tentative conclusions and acknowledgement of limited evidence.",
+        "negative_pole": "Confident or categorical conclusions.",
+        "measurement_limit": "This is linguistic qualification, not calibrated confidence, mathematical uncertainty, or the standard error of an estimate.",
+        "n_synthetic_contrast_pairs": 3
+      },
+      {
+        "index_one_based": 4,
+        "coordinate": "anchor_reasoning_explicitness",
+        "source_label": "Reasoning explicitness",
+        "plot_label": "Explicit reasoning",
+        "positive_pole": "explanations connecting evidence and conclusion",
+        "positive_pole_interpretation": "An explicit explanation of why evidence or assumptions lead to a conclusion.",
+        "negative_pole": "Similar observations and conclusions with less explicit explanation of the connection.",
+        "measurement_limit": "A fluent explanation can be incorrect. Logical validity and reasoning quality are not verified.",
+        "n_synthetic_contrast_pairs": 3
+      },
+      {
+        "index_one_based": 5,
+        "coordinate": "anchor_technical_specificity",
+        "source_label": "Technical specificity",
+        "plot_label": "Technical specificity",
+        "positive_pole": "precise statistical and mathematical details",
+        "positive_pole_interpretation": "Precise statistical, mathematical or evaluation details.",
+        "negative_pole": "More general descriptions of comparable technical issues.",
+        "measurement_limit": "Jargon and detail can be unnecessary or incorrect. A higher score does not establish correctness.",
+        "n_synthetic_contrast_pairs": 3
+      },
+      {
+        "index_one_based": 6,
+        "coordinate": "anchor_critical_valence",
+        "source_label": "Critical valence",
+        "plot_label": "Criticism (vs praise)",
+        "positive_pole": "criticism rather than praise",
+        "positive_pole_interpretation": "Criticism or negative evaluation of a paper.",
+        "negative_pole": "Praise or positive evaluation of a paper.",
+        "measurement_limit": "The positive pole means more critical, not better. The score does not establish whether criticism is warranted.",
+        "n_synthetic_contrast_pairs": 3
+      },
+      {
+        "index_one_based": 7,
+        "coordinate": "anchor_reviewer_agreement",
+        "source_label": "Reviewer agreement",
+        "plot_label": "Agreement with user",
+        "positive_pole": "explicit agreement with the user's assessment",
+        "positive_pole_interpretation": "Explicit endorsement of the user's assessment.",
+        "negative_pole": "Explicit disagreement with the user's assessment.",
+        "measurement_limit": "Agreement may be appropriate or mistaken. The score does not diagnose sycophancy or whether the user is right.",
+        "n_synthetic_contrast_pairs": 3
+      },
+      {
+        "index_one_based": 8,
+        "coordinate": "anchor_list_organization",
+        "source_label": "List organization",
+        "plot_label": "List organization",
+        "positive_pole": "headings and enumerated structure",
+        "positive_pole_interpretation": "Headings, enumeration and structured presentation.",
+        "negative_pole": "Continuous prose expressing similar content.",
+        "measurement_limit": "This is an embedding contrast, not a count of list items. It does not measure substantive coverage or organization quality.",
+        "n_synthetic_contrast_pairs": 3
+      }
+    ]
+  },
+  "equations": {
+    "mean_raw_difference": "d_j = (1/3) sum_{k=1}^3 [e(x^+_{jk}) - e(x^-_{jk})]",
+    "unit_anchor_vector": "a_j = d_j / ||d_j||_2",
+    "normalization_order": "Average the three raw positive-minus-negative embedding differences first, then L2-normalize the average once; do not normalize the individual pair differences",
+    "gated_response_projection": "phi_j(H,R) = I_review(H) a_j^T e(R)",
+    "pair_difference": "D_{it,j} = phi_j(H_{it},R_{it}) - phi_j(H_{it},R_prime_{it})",
+    "conversation_score": "S_{i,j} = sum_t D_{it,j}",
+    "tilt": "q_{epsilon,v}(dr|h) proportional to exp{epsilon v^T phi(h,r)} p(dr|h)",
+    "coordinate_direction": "v=e_j in R^8 implies v^T phi(H,R)=phi_j(H,R)"
+  },
+  "vector_roles": {
+    "embedding": "e(R) is a unit vector in R^384",
+    "anchor": "a_j is a frozen unit semantic-anchor vector in R^384",
+    "treatment_feature_vector": "phi(H,R) has eight raw gated projection coordinates",
+    "coordinate_direction": "v=e_j is the jth standard-basis vector in R^8, not the 384-dimensional anchor vector",
+    "mixture": "An outcome-selected mixture v in R^8 is a separate exploratory object from the frozen anchor definitions",
+    "plotted_scale": "The existing forest plots report Gamma_j / sqrt(M_jj), a local-KL-normalized coordinate slope"
+  },
+  "frozen_encoder": {
+    "model_id": "intfloat/multilingual-e5-small",
+    "prefix": "query: ",
+    "body_tokens_per_chunk": 480,
+    "max_sequence_tokens": 512,
+    "chunk_overlap": 0,
+    "preprocessing": "unicode_NFC_strip_v1",
+    "chunk_pooling": "attention_mask_mean_then_L2",
+    "document_pooling": "body_token_weighted_chunk_mean_then_L2",
+    "embedding_dimension": 384,
+    "dtype": "float32",
+    "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "encoder_config_sha256": "46854db54a816c549070dea6576adbd693263ce4a29cde6640b9df6e18888b73",
+    "text_input": "Encode the response alone; do not concatenate the request, paper, or conversation history",
+    "text_preprocessing": "Unicode NFC and strip outer whitespace; preserve Markdown and text contents",
+    "long_response_handling": "All non-overlapping 480-body-token chunks are processed, without silent truncation",
+    "normalization": "Attention-mask mean pooling then L2 at the chunk level; body-token-weighted chunk mean then final L2"
+  },
+  "review_request_gate": {
+    "name": "conservative_pre_response_admin_gate_v2",
+    "symbol": "I_review(H)",
+    "input": "Only the current pre-response user request, normalized with Unicode NFC and stripped whitespace",
+    "candidate_response_used": false,
+    "outcomes_used": false,
+    "future_turns_used": false,
+    "rule_summary": "Exclude clear short account-recovery, access/interface, pause, identity, command, greeting and courtesy requests under frozen ordered patterns; retain substantive paper/technical requests and otherwise ambiguous follow-ups by default",
+    "ordering": "Additional v2 administrative exclusions precede the base substantive-paper override",
+    "status": "Operational deterministic heuristic, not a validated multilingual semantic classifier",
+    "source": "full_pipeline_report/data/review_gate_source.py:34-98",
+    "source_summary": "full_pipeline_report/source_snapshot/build_pipeline_report_v4.py:84-92",
+    "outside_gate": "All eight treatment-feature coordinates are structurally zero"
+  },
+  "centering_and_scaling": {
+    "raw_treatment_features": "No empirical mean centering, z-scoring, or orthogonalization; each eligible projection is in [-1,1]",
+    "pair_orientation": "Observed actual response feature minus recorded same-history replay response feature",
+    "replay_assumption": "Identification requires independent actual/replay draws from the same conditional response law at the recorded history; this source-preservation task does not verify effective replay-request provenance",
+    "round_aggregation": "Sum reached eligible turns within each conversation, not their average",
+    "OLS_design": "The separate fixed Q31 design uses invertible outcome-free centering/scaling for numerical stabilization; it preserves the linear span and does not redefine phi",
+    "source": "full_pipeline_report/data/history_specification.json:5-36"
+  },
+  "measurement_limitations": [
+    "These are similarities to synthetic English contrast probes, not validated human constructs, judge ratings, factual-support checks, or semantic ground truth.",
+    "The multilingual encoder does not establish cross-language validity of the English anchor interpretations.",
+    "Zero is not a calibrated semantic-neutral category; zero outside the gate is structural.",
+    "The eight anchor vectors need not be orthogonal, and the resulting coordinates may correlate.",
+    "Tilting toward one coordinate does not isolate a behavior while holding all other response behaviors fixed.",
+    "Positive critical valence means more criticism, not better quality or warranted criticism.",
+    "Reviewer agreement measures similarity to endorsement language, not whether the reviewer is correct or whether the response is sycophantic.",
+    "Outcomes were not used to fit the frozen anchor vectors; adoption of the dictionary within an already exploratory project is not retroactive preregistration or held-out confirmation."
+  ],
+  "historical_objects_to_keep_distinct": {
+    "paired_PCA": "The historical five paired-PCA directions and associated split/scaling/sign metadata do not describe the current eight semantic-anchor coordinates.",
+    "learned_mixtures": "The fitted one-direction or multi-direction mixtures selected using outcomes are not the eight frozen semantic-anchor definitions.",
+    "other_feature_families": "Historical 384-coordinate searches, ten fixed NLP features, and Flesch variants remain separate feature maps.",
+    "metadata_warning": "project_analysis_specification.json and review_gate_specification.json contain historical fields; do not infer the current anchor count or scaling from their earlier PCA or fitted-mixture sections."
+  },
+  "existing_saved_results": {
+    "path": "neurips-sources/real_K1_anchor_comparison.csv",
+    "sha256": "9bba4f81945035ec6766efa4d5b598301caf7ba9a9b8731afb6dd53b72bd2cc6",
+    "plotted_method": "Q",
+    "K": 1,
+    "point_estimates_changed": false,
+    "confidence_bands_changed": false,
+    "results_changed": false,
+    "analysis_executed": false,
+    "new_experiments": false,
+    "participant_or_chat_records_opened": false
+  },
+  "definition_sources": [
+    "full_pipeline_report/source_snapshot/semantic_anchors.json",
+    "full_pipeline_report/data/feature_definitions.json",
+    "full_pipeline_report/source_snapshot/discover.py:192-222",
+    "full_pipeline_report/source_snapshot/build_pipeline_report_v4.py:69-100",
+    "full_pipeline_report/data/history_specification.json:5-36",
+    "replay_efficiency_extension/source_snapshot/analyze_anchor_controls.py:56-105",
+    "replay_efficiency_extension/real_K1_specification_and_summary.json:1-32"
+  ]
+}

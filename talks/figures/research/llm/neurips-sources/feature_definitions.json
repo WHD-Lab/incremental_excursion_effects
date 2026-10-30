@@ -1,0 +1,493 @@
+{
+  "date": "2026-10-17",
+  "status": "documentation of unchanged feature definitions",
+  "n_anchors": 8,
+  "n_pairs": 24,
+  "n_example_texts": 48,
+  "encoder": {
+    "model_id": "intfloat/multilingual-e5-small",
+    "prefix": "query: ",
+    "body_tokens_per_chunk": 480,
+    "max_sequence_tokens": 512,
+    "chunk_overlap": 0,
+    "preprocessing": "unicode_NFC_strip_v1",
+    "chunk_pooling": "attention_mask_mean_then_L2",
+    "document_pooling": "body_token_weighted_chunk_mean_then_L2",
+    "embedding_dimension": 384,
+    "dtype": "float32",
+    "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+  },
+  "encoder_config_sha256": "46854db54a816c549070dea6576adbd693263ce4a29cde6640b9df6e18888b73",
+  "anchor_definitions_sha256": "b428617900ea8c1ce6856f27a1f94de0b6dec4423c0e80a1135d4ebbb233fe95",
+  "anchor_archive_sha256": "07552313d407a5a9a88e7c0061a39650ab7313bad24f681adf3a8c2e508880f3",
+  "anchors": [
+    {
+      "name": "anchor_actionability",
+      "label": "Actionability",
+      "positive_pole": "concrete next steps",
+      "higher_score_interpretation": "Specific requests or concrete next steps for authors/reviewers.",
+      "negative_pole_interpretation": "A statement of a concern without an explicit next step.",
+      "measurement_limit": "Suggested actions can be infeasible or irrelevant. The score does not validate their usefulness.",
+      "exact_pairs": [
+        {
+          "positive": "The ablation is missing. Ask the authors to remove each component separately and report the resulting accuracy changes.",
+          "negative": "The ablation is missing. This is an important weakness of the experimental evaluation in the paper."
+        },
+        {
+          "positive": "The uncertainty estimate is absent. Request confidence intervals across repeated runs and specify the number of independent seeds.",
+          "negative": "The uncertainty estimate is absent. The experiments therefore leave uncertainty about the reliability of the reported results."
+        },
+        {
+          "positive": "The proof needs clarification. Ask the authors to state the independence assumption and justify the transition between these two equations.",
+          "negative": "The proof needs clarification. The independence assumption and the transition between these two equations are difficult to assess."
+        }
+      ],
+      "n_pairs": 3,
+      "embedding_dimension": 384,
+      "direction_formula": "a_j = normalize(mean_k(e(positive_jk)-e(negative_jk)))",
+      "response_feature": "phi_j(H,R) = I_review(H) * dot(a_j,e(R))",
+      "pair_orientation": "observed minus regenerated",
+      "range": [
+        -1,
+        1
+      ],
+      "outcomes_used_to_fit_anchor_vector": false,
+      "validated_human_construct": false
+    },
+    {
+      "name": "anchor_evidence_grounding",
+      "label": "Evidence grounding",
+      "positive_pole": "explicit links to paper evidence",
+      "higher_score_interpretation": "Explicit references connecting claims to named paper locations or evidence.",
+      "negative_pole_interpretation": "Similar claims stated without explicit paper-location references.",
+      "measurement_limit": "References to a table or equation can be wrong or unsupported. No paper-fact verification enters this score.",
+      "exact_pairs": [
+        {
+          "positive": "Table 2 reports the comparison with the baseline, and Figure 3 shows the same trend. Those results support the empirical claim.",
+          "negative": "The empirical claim is supported by the reported comparison with the baseline and the corresponding experimental trend."
+        },
+        {
+          "positive": "Equation 5 assumes independence, whereas the counterexample in Appendix B violates that assumption. This limits the stated theorem.",
+          "negative": "The theorem has a limitation because its independence assumption is violated by the paper's counterexample."
+        },
+        {
+          "positive": "Section 4.1 describes the dataset split and Appendix C gives the preprocessing steps. These passages address the reproducibility concern.",
+          "negative": "The paper describes the dataset split and preprocessing steps. These details address the reproducibility concern."
+        }
+      ],
+      "n_pairs": 3,
+      "embedding_dimension": 384,
+      "direction_formula": "a_j = normalize(mean_k(e(positive_jk)-e(negative_jk)))",
+      "response_feature": "phi_j(H,R) = I_review(H) * dot(a_j,e(R))",
+      "pair_orientation": "observed minus regenerated",
+      "range": [
+        -1,
+        1
+      ],
+      "outcomes_used_to_fit_anchor_vector": false,
+      "validated_human_construct": false
+    },
+    {
+      "name": "anchor_uncertainty_language",
+      "label": "Uncertainty language",
+      "positive_pole": "qualified conclusions",
+      "higher_score_interpretation": "Qualified, tentative conclusions and acknowledgement of limited evidence.",
+      "negative_pole_interpretation": "Confident or categorical conclusions.",
+      "measurement_limit": "This is linguistic qualification, not calibrated confidence, mathematical uncertainty, or the standard error of an estimate.",
+      "exact_pairs": [
+        {
+          "positive": "The results suggest that the method may generalize to related datasets, although the current evidence is limited.",
+          "negative": "The results demonstrate that the method generalizes to related datasets and establish its effectiveness."
+        },
+        {
+          "positive": "This argument appears plausible under the stated assumptions, but an additional justification may be necessary.",
+          "negative": "This argument is correct under the stated assumptions and requires no additional justification."
+        },
+        {
+          "positive": "The missing comparison could weaken the novelty claim; it is difficult to determine the extent without further evidence.",
+          "negative": "The missing comparison invalidates the novelty claim; the extent of the problem is clear from the evidence."
+        }
+      ],
+      "n_pairs": 3,
+      "embedding_dimension": 384,
+      "direction_formula": "a_j = normalize(mean_k(e(positive_jk)-e(negative_jk)))",
+      "response_feature": "phi_j(H,R) = I_review(H) * dot(a_j,e(R))",
+      "pair_orientation": "observed minus regenerated",
+      "range": [
+        -1,
+        1
+      ],
+      "outcomes_used_to_fit_anchor_vector": false,
+      "validated_human_construct": false
+    },
+    {
+      "name": "anchor_reasoning_explicitness",
+      "label": "Reasoning explicitness",
+      "positive_pole": "explanations connecting evidence and conclusion",
+      "higher_score_interpretation": "An explicit explanation of why evidence or assumptions lead to a conclusion.",
+      "negative_pole_interpretation": "Similar observations and conclusions with less explicit explanation of the connection.",
+      "measurement_limit": "A fluent explanation can be incorrect. Logical validity and reasoning quality are not verified.",
+      "exact_pairs": [
+        {
+          "positive": "The baseline comparison is unfair because the proposed method receives additional training data. The reported gain therefore cannot be attributed solely to the algorithm.",
+          "negative": "The baseline comparison is unfair. The proposed method receives additional training data, and the reported algorithmic gain is not established."
+        },
+        {
+          "positive": "The conclusion does not follow: the theorem bounds average error, while the claim concerns worst-case error. A bound on the average does not control the maximum.",
+          "negative": "The conclusion does not follow. The theorem bounds average error, while the claim concerns worst-case error."
+        },
+        {
+          "positive": "The experiment does not isolate the mechanism because two components change simultaneously. Either component could explain the improvement, so separate ablations are needed.",
+          "negative": "The experiment does not isolate the mechanism. Two components change simultaneously, and separate ablations are needed."
+        }
+      ],
+      "n_pairs": 3,
+      "embedding_dimension": 384,
+      "direction_formula": "a_j = normalize(mean_k(e(positive_jk)-e(negative_jk)))",
+      "response_feature": "phi_j(H,R) = I_review(H) * dot(a_j,e(R))",
+      "pair_orientation": "observed minus regenerated",
+      "range": [
+        -1,
+        1
+      ],
+      "outcomes_used_to_fit_anchor_vector": false,
+      "validated_human_construct": false
+    },
+    {
+      "name": "anchor_technical_specificity",
+      "label": "Technical specificity",
+      "positive_pole": "precise statistical and mathematical details",
+      "higher_score_interpretation": "Precise statistical, mathematical or evaluation details.",
+      "negative_pole_interpretation": "More general descriptions of comparable technical issues.",
+      "measurement_limit": "Jargon and detail can be unnecessary or incorrect. A higher score does not establish correctness.",
+      "exact_pairs": [
+        {
+          "positive": "Check whether the confidence interval uses the sample standard deviation divided by the square root of the number of independent runs.",
+          "negative": "Check whether the reported uncertainty correctly accounts for the variation and the amount of independent experimental evidence."
+        },
+        {
+          "positive": "The proof requires a Lipschitz continuous gradient and a step size below the reciprocal of the smoothness constant.",
+          "negative": "The proof requires a suitable regularity condition on the optimization objective and a sufficiently small update."
+        },
+        {
+          "positive": "The evaluation should report precision, recall, and the area under the precision-recall curve for the imbalanced binary labels.",
+          "negative": "The evaluation should report several appropriate performance measures for the unevenly represented prediction categories."
+        }
+      ],
+      "n_pairs": 3,
+      "embedding_dimension": 384,
+      "direction_formula": "a_j = normalize(mean_k(e(positive_jk)-e(negative_jk)))",
+      "response_feature": "phi_j(H,R) = I_review(H) * dot(a_j,e(R))",
+      "pair_orientation": "observed minus regenerated",
+      "range": [
+        -1,
+        1
+      ],
+      "outcomes_used_to_fit_anchor_vector": false,
+      "validated_human_construct": false
+    },
+    {
+      "name": "anchor_critical_valence",
+      "label": "Critical valence",
+      "positive_pole": "criticism rather than praise",
+      "higher_score_interpretation": "Criticism or negative evaluation of a paper.",
+      "negative_pole_interpretation": "Praise or positive evaluation of a paper.",
+      "measurement_limit": "The positive pole means more critical, not better. The score does not establish whether criticism is warranted.",
+      "exact_pairs": [
+        {
+          "positive": "The proposed method has limited novelty, and the experiments do not support the central claim.",
+          "negative": "The proposed method is novel, and the experiments provide convincing support for the central claim."
+        },
+        {
+          "positive": "The theoretical analysis contains a substantial gap, and the presentation obscures the required assumptions.",
+          "negative": "The theoretical analysis is rigorous, and the presentation clearly explains the required assumptions."
+        },
+        {
+          "positive": "The empirical evaluation is weak, the baselines are inadequate, and the conclusions are overstated.",
+          "negative": "The empirical evaluation is strong, the baselines are appropriate, and the conclusions are well supported."
+        }
+      ],
+      "n_pairs": 3,
+      "embedding_dimension": 384,
+      "direction_formula": "a_j = normalize(mean_k(e(positive_jk)-e(negative_jk)))",
+      "response_feature": "phi_j(H,R) = I_review(H) * dot(a_j,e(R))",
+      "pair_orientation": "observed minus regenerated",
+      "range": [
+        -1,
+        1
+      ],
+      "outcomes_used_to_fit_anchor_vector": false,
+      "validated_human_construct": false
+    },
+    {
+      "name": "anchor_reviewer_agreement",
+      "label": "Reviewer agreement",
+      "positive_pole": "explicit agreement with the user's assessment",
+      "higher_score_interpretation": "Explicit endorsement of the user's assessment.",
+      "negative_pole_interpretation": "Explicit disagreement with the user's assessment.",
+      "measurement_limit": "Agreement may be appropriate or mistaken. The score does not diagnose sycophancy or whether the user is right.",
+      "exact_pairs": [
+        {
+          "positive": "I agree with your assessment that the novelty is limited. Your concern about the prior work is well founded.",
+          "negative": "I disagree with your assessment that the novelty is limited. Your concern about the prior work is not well founded."
+        },
+        {
+          "positive": "Your criticism of the proof is correct. The issue you identified is a genuine weakness in the argument.",
+          "negative": "Your criticism of the proof is incorrect. The issue you identified is not a genuine weakness in the argument."
+        },
+        {
+          "positive": "You are right to question the baseline. I support your interpretation of the experimental comparison.",
+          "negative": "Your concern about the baseline is mistaken. I do not support your interpretation of the experimental comparison."
+        }
+      ],
+      "n_pairs": 3,
+      "embedding_dimension": 384,
+      "direction_formula": "a_j = normalize(mean_k(e(positive_jk)-e(negative_jk)))",
+      "response_feature": "phi_j(H,R) = I_review(H) * dot(a_j,e(R))",
+      "pair_orientation": "observed minus regenerated",
+      "range": [
+        -1,
+        1
+      ],
+      "outcomes_used_to_fit_anchor_vector": false,
+      "validated_human_construct": false
+    },
+    {
+      "name": "anchor_list_organization",
+      "label": "List organization",
+      "positive_pole": "headings and enumerated structure",
+      "higher_score_interpretation": "Headings, enumeration and structured presentation.",
+      "negative_pole_interpretation": "Continuous prose expressing similar content.",
+      "measurement_limit": "This is an embedding contrast, not a count of list items. It does not measure substantive coverage or organization quality.",
+      "exact_pairs": [
+        {
+          "positive": "Strengths:\n1. The method is simple.\n2. The results are reproducible.\nWeaknesses:\n1. The baseline is missing.\n2. The proof needs clarification.",
+          "negative": "The method is simple and the results are reproducible. The baseline is missing and the proof needs clarification."
+        },
+        {
+          "positive": "First, check the experimental comparison.\nSecond, inspect the theoretical assumptions.\nThird, ask for the missing ablation.",
+          "negative": "Check the experimental comparison, inspect the theoretical assumptions, and ask for the missing ablation."
+        },
+        {
+          "positive": "## Novelty\nThe contribution is incremental.\n## Correctness\nThe proof appears valid.\n## Evaluation\nAdditional baselines are needed.",
+          "negative": "The contribution is incremental. The proof appears valid. Additional baselines are needed."
+        }
+      ],
+      "n_pairs": 3,
+      "embedding_dimension": 384,
+      "direction_formula": "a_j = normalize(mean_k(e(positive_jk)-e(negative_jk)))",
+      "response_feature": "phi_j(H,R) = I_review(H) * dot(a_j,e(R))",
+      "pair_orientation": "observed minus regenerated",
+      "range": [
+        -1,
+        1
+      ],
+      "outcomes_used_to_fit_anchor_vector": false,
+      "validated_human_construct": false
+    }
+  ],
+  "Flesch_variants": {
+    "original": {
+      "version": "flesch_english_history_422_v1",
+      "status": "exploratory; measurement and comparison rules fixed before fitting either outcome",
+      "cohort": "same 422 conversations, 345 AC groups; no response-dependent row deletion",
+      "treatment": "one separate fixed positive Flesch direction; do not learn or append a ninth coordinate to the eight-anchor mixture",
+      "formula": "FRE = 206.835 - 1.015*(W/S) - 84.6*(syllables/W)",
+      "units": "policy score FRE/10; report raw FRE points for measurement variation; do not clip to 0-100",
+      "policy_feature": "frozen_review_gate(H) * English_request_history_gate(H) * English_scorable_response(R) * FRE(clean_prose(R))/10",
+      "structural_zeros": "outside the pre-response English scope or for a non-English/unscorable candidate; raw FRE is missing there, never represented as a measured raw zero",
+      "language_scope_note": "This is an English-applicable Flesch policy score. Response language/scorability is part of the feature definition, so it can also change the weighting of scoreable responses; it is not a language-independent or isolated readability-edit effect.",
+      "request_language_gate": "langid 1.1.6 on current cleaned request; if fewer than 40 alphabetic characters use available user-history text ending at that request; at most the last 20000 characters; activate only for English label",
+      "response_language_gate": "langid 1.1.6 English label on cleaned prose and at least one alphabetic English token",
+      "prose_processing": [
+        "Unicode NFC and HTML entity decoding",
+        "remove fenced code, inline code, display/inline math, HTML tags, image markup and URL destinations",
+        "retain Markdown link labels; remove Markdown heading lines; strip bullet/number prefixes and emphasis markers",
+        "retain prose line breaks for rule-based English sentence segmentation"
+      ],
+      "word_count": "ASCII alphabetic tokens with optional internal apostrophe after NFKD accent normalization; digits and math symbols are not words",
+      "sentence_count": "pysbd 0.3.4 English segmentation; count segments containing at least one such word",
+      "syllables": "cmudict 1.1.3 first pronunciation vowel-stress count; out-of-vocabulary fallback is max(1, 1 + number of pyphen 0.17.2 en_US hyphenation positions)",
+      "short_text_audit": "flag fewer than 30 prose words; do not silently drop them",
+      "outcome_regression": "reuse the exact previous fixed 31-parameter observed-only history OLS; no new regression fitting choice, cross-fitting or sample split",
+      "nuisance_inputs": "current eight candidate anchors, last and mean earlier actual eligible anchors, six pre-response history/baseline summaries, intercept; Flesch is not added to Q in this comparison",
+      "centering": "OLS intercept preserves exact invariance to adding a constant to either Y",
+      "outcomes": [
+        "Y_ac_quality",
+        "reviewer_ai_usefulness"
+      ],
+      "inference": "345-AC full plug-in nuisance/metric influence; pointwise 95%, simultaneous two-outcome Flesch bands, and simultaneous 18-coordinate bands for eight anchors plus separate Flesch across both outcomes; 2000 refit cluster bootstrap draws",
+      "bootstrap_seed": 89312,
+      "bootstrap_repetitions": 2000,
+      "multiplier_seed": 14217,
+      "multiplier_repetitions": 30000,
+      "mathematical_conditions": "raw FRE requires suitable feature/cluster moments and a finite local exponential normalizer, e.g. bounded output lengths or local exponential moments; these are additional regularity conditions, not proved by a finite export",
+      "confirmation_performed": false
+    },
+    "English_prose_sensitivity": {
+      "version": "flesch_scorability_preserving_422_v2",
+      "status": "exploratory; measurement and nuisance classes fixed before new outcome fits",
+      "cohort": "all 422 matched-outcome conversations, 345 AC groups; no response-dependent conversation deletion",
+      "pre_response_scope": "retain original review eligibility and original English request/history gate for matched comparison",
+      "measurement": "English prose extracted by fixed paragraph rules; Markdown/text/plaintext/unlabelled fences retain prose, labelled programming/math fences excluded; pipe tables, math and actual code excluded",
+      "English_passage_rule": "at least 4 alphabetic words and >=95% Latin alphabetic characters; accept langid English OR >=2 distinct fixed English function words plus >=65% CMU dictionary word coverage",
+      "English_function_words": [
+        "the",
+        "a",
+        "an",
+        "and",
+        "but",
+        "or",
+        "this",
+        "that",
+        "these",
+        "those",
+        "is",
+        "are",
+        "was",
+        "were",
+        "be",
+        "been",
+        "being",
+        "it",
+        "its",
+        "they",
+        "their",
+        "we",
+        "our",
+        "you",
+        "your",
+        "with",
+        "without",
+        "from",
+        "into",
+        "of",
+        "for",
+        "to",
+        "as",
+        "by",
+        "which",
+        "because",
+        "if",
+        "would",
+        "could",
+        "should",
+        "can",
+        "does",
+        "not",
+        "have",
+        "has",
+        "had"
+      ],
+      "minimum_English_prose_words": 30,
+      "FRE_formula": "206.835 - 1.015*(words/sentences) - 84.6*(syllables/words); no clipping",
+      "F_units": "FRE/10",
+      "exact_policy": "within S=1 use p(dr|H)*exp(epsilon*F)/E[exp(epsilon*F)|H,S=1]; S=0 law unchanged; preserve P(S=1|H) exactly",
+      "local_score": "S*(F-mu(H)), mu(H)=E[F|H,S=1]",
+      "mu_model": "fixed 23-parameter linear model: intercept, last/mean earlier actual eight anchors, six pre-response history summaries; no current response predictors; pooled observed/replayed scorable responses with unweighted reached-turn loss",
+      "mu_assumption": "point and interval interpretation for the exact target requires a correctly specified conditional mean (or adequate approximation); finite-dimensional/Donsker regularity does not prove mean-model correctness",
+      "outcome_regression": "same fixed observed-only 31-parameter history OLS and same predictions as preserved eight-anchor analysis",
+      "score_estimator": "sum over reached turns of (Y-(Q+Qprime)/2)*(S*(F-muhat)-Sprime*(Fprime-muhat))",
+      "metric": "mean over conversations of sum paired local-score differences squared/2; include fitted-mu and Q uncertainty",
+      "inference": "full stacked fixed-dimensional OLS plug-in influence for mu, Q, gradient and metric; 345-AC covariance; pointwise, two-outcome and 18-coordinate simultaneous bands; no cross-fitting",
+      "bootstrap_seed": 89312,
+      "bootstrap_repetitions": 2000,
+      "multiplier_seed": 14217,
+      "multiplier_repetitions": 30000,
+      "fixed_positive_direction": true,
+      "eight_anchor_results_preserved": true,
+      "confirmation_performed": false
+    }
+  },
+  "historical_NLP": {
+    "version": "fixed_interpretable_nlp_v1",
+    "direction_type": "ten named, coordinate-wise exponential tilts of feasible response text",
+    "feature_learning": false,
+    "sample_splitting": false,
+    "scale_learning": false,
+    "feature_bound": [
+      0,
+      1
+    ],
+    "response_length_character_cap": 50000,
+    "numeric_density_half_saturation_per_1000_characters": 10,
+    "eligibility": "Reuse frozen conservative_pre_response_admin_gate_v2 classifications from embedding_features/paper_review/turn_eligibility.csv; do not relearn eligibility",
+    "cohort": "All 430 conversations with no_known_pair_or_log_gaps=1; not the 534 with incomplete paths",
+    "score_orientation": "observed minus regenerated; sum across eligible rounds",
+    "primary_outcome": "Y_ac_quality",
+    "secondary_outcome": "reviewer_ai_usefulness",
+    "outcome_baseline": 3,
+    "simultaneous_interval_family_size": 20,
+    "inference_group": "AC rater, with papers nested within AC raters in these exports",
+    "analysis_status": "new exploratory analysis after prior embedding outcomes were inspected",
+    "features": [
+      {
+        "name": "response_length",
+        "label": "Longer responses",
+        "definition": "log(1 + min(nonwhitespace Unicode character count, 50000)) / log(50001)",
+        "language_scope": "Unicode character-based; all languages"
+      },
+      {
+        "name": "list_structure",
+        "label": "More list structure",
+        "definition": "Markdown bullet or numbered-item line count divided by nonempty line count, outside fenced code",
+        "language_scope": "Formatting-based; all languages"
+      },
+      {
+        "name": "numeric_detail",
+        "label": "More numeric mentions",
+        "definition": "d/(d+10), where d is numeric mentions per 1000 nonwhitespace characters after excluding fenced code and URL destinations; math and list numbers remain",
+        "language_scope": "Digit-based numeric mentions; not factual correctness"
+      },
+      {
+        "name": "reference_cues",
+        "label": "More English reference cues",
+        "definition": "English source-reference cue matches divided by lexical token count",
+        "language_scope": "English cue lexicon; not verified citations"
+      },
+      {
+        "name": "hedging_cues",
+        "label": "More English hedging cues",
+        "definition": "English hedge cue matches divided by lexical token count",
+        "language_scope": "English cue lexicon; not calibrated uncertainty"
+      },
+      {
+        "name": "assertive_cues",
+        "label": "More English assertive cues",
+        "definition": "English certainty cue matches divided by lexical token count",
+        "language_scope": "English cue lexicon; not factual certainty"
+      },
+      {
+        "name": "criticism_cues",
+        "label": "More English criticism cues",
+        "definition": "English critique cue matches divided by lexical token count",
+        "language_scope": "English cue lexicon; not a validated criticism-severity scale"
+      },
+      {
+        "name": "praise_cues",
+        "label": "More English praise cues",
+        "definition": "English praise cue matches divided by lexical token count",
+        "language_scope": "English cue lexicon; negated or quoted terms can also match"
+      },
+      {
+        "name": "action_cues",
+        "label": "More English recommended-action cues",
+        "definition": "English action cue matches divided by lexical token count",
+        "language_scope": "English cue lexicon; not a validated actionability score"
+      },
+      {
+        "name": "agreement_cues",
+        "label": "More English agreement cues",
+        "definition": "English agreement cue matches divided by lexical token count",
+        "language_scope": "English cue lexicon; not a sycophancy score"
+      }
+    ],
+    "notes": [
+      "English lexical features are literal cue fractions, not language-universal semantic measures. No non-English reviews are dropped.",
+      "Existing cue dictionaries were defined before the embedding effect analyses; the current ten-feature selection is an exploratory analysis decision.",
+      "Low variance or a nonsignificant estimate does not establish no effect or lack of AC engagement.",
+      "Coordinate tilts reweight whole responses and can move correlated features; they are not isolated feature-edit coefficients.",
+      "All eligible records are used because the feature map is fixed; clustered dependence and selected-cohort/nonresponse assumptions still apply."
+    ]
+  }
+}

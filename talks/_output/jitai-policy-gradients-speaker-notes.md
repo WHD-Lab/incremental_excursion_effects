@@ -643,24 +643,25 @@ supplied NeurIPS report Appendix B and analyze_anchor_controls.py lines
 gradients
 
 Slide 29 · 0:25. Show the eight fixed response directions for the
-area-chair review score, then move directly to the conclusion. These are
-the Q method’s KL-normalized local gradients, not estimated finite
-changes in review quality. Point estimates are actionability -0.068,
-evidence grounding +0.023, uncertainty language +0.169, explicit
-reasoning +0.004, technical specificity -0.069, criticism versus praise
-+0.101, agreement with the user -0.108, and list organization -0.009.
-All simultaneous 95% bands include zero. Discuss the spread of estimates
-without claiming established differences between directions. A negative
-estimate for agreement or technical specificity does not justify
-instructing the model to disagree or remove technical detail. These are
-correlated response-feature tilts, not isolated edits. Criticism versus
-praise is the positive pole of the source’s critical-valence anchor;
-agreement means endorsement of the user’s assessment, not consensus
-across reviewers. Frozen embedding-anchor names are intended constructs
-rather than validated human annotations. Bands retain the original
-48-estimate family: eight anchors times two outcomes times Q, Q+C and
-Q+C+F, although this plot displays eight Q coordinates. No new family,
-interval or model was fitted. Source:
+area-chair review score, then move directly to the conclusion. Appendix
+slides 42–44 define their construction and both poles of every plotted
+direction. These are the Q method’s KL-normalized local gradients, not
+estimated finite changes in review quality. Point estimates are
+actionability -0.068, evidence grounding +0.023, uncertainty language
++0.169, explicit reasoning +0.004, technical specificity -0.069,
+criticism versus praise +0.101, agreement with the user -0.108, and list
+organization -0.009. All simultaneous 95% bands include zero. Discuss
+the spread of estimates without claiming established differences between
+directions. A negative estimate for agreement or technical specificity
+does not justify instructing the model to disagree or remove technical
+detail. These are correlated response-feature tilts, not isolated edits.
+Criticism versus praise is the positive pole of the source’s
+critical-valence anchor; agreement means endorsement of the user’s
+assessment, not consensus across reviewers. Frozen embedding-anchor
+names are intended constructs rather than validated human annotations.
+Bands retain the original 48-estimate family: eight anchors times two
+outcomes times Q, Q+C and Q+C+F, although this plot displays eight Q
+coordinates. No new family, interval or model was fitted. Source:
 figures/research/llm/neurips-sources/real_K1_anchor_comparison.csv, Q
 and K=1 rows; gradient-figures.json records exact values and source
 hashes. The plot reads saved aggregates only. The working model is a
@@ -881,3 +882,103 @@ enumeration checks all 16 positive-probability paths; no Monte Carlo or
 patient-data analysis is used. Sources:
 talks/scripts/make_immediate_delayed_tradeoff.py and
 talks/figures/research/immediate-delayed-tradeoff.json.
+
+
+## 42. NeurIPS
+directions are fixed contrasts between response texts.
+
+Slide 42 · 0:00. These are the eight fixed semantic-anchor
+coordinates used in the displayed NeurIPS analysis, not the earlier
+learned paired-PCA directions or a fitted mixture of anchors. For
+feature j, use three handwritten positive/negative pairs x_jk+ and
+x_jk-. Encode all 48 texts with the same frozen encoder used for full
+actual and replay responses. Let d_j=(1/3)sum_k[z(x_jk+)-z(x_jk-)], then
+a_j=d_j/||d_j||_2. Average raw embedding contrasts first and normalize
+once; do not normalize each difference separately. The frozen encoder is
+intfloat/multilingual-e5-small, revision
+614241f622f53c4eeff9890bdc4f31cfecc418b3, with unit 384-dimensional
+document embeddings. It encodes response text alone, retaining Markdown.
+Unicode NFC plus strip, query: prefix, nonoverlapping 480-body-token
+chunks, attention-mask mean and L2 chunk pooling, then
+body-token-weighted chunk mean and L2 document pooling are documented in
+the copied feature definitions. Raw phi coordinates are not empirically
+centered, z-scored, or orthogonalized; OLS column scaling is a separate
+numerical step. The pre-response review gate is the fixed
+conservative_pre_response_admin_gate_v2 heuristic of the current user
+request only. It excludes clear administrative, courtesy, interface,
+account and identity requests while retaining technical requests and
+ambiguous follow-ups by default; it does not inspect the candidate
+response or outcome. Its zero is a structural exclusion, not semantic
+neutrality. Both a_j and z(r) lie in R^384, whereas e_j is the
+coordinate basis vector in the eight-dimensional feature space: v=e_j
+makes v-transpose phi equal phi_j. Positive epsilon favors the intended
+positive pole; the plot reports the resulting local outcome derivative
+divided by sqrt(J_j), not a feature-classification accuracy or the value
+of a finite rewrite. The anchors can correlate, so this is not an
+isolated edit holding all other attributes fixed. They are English
+linguistic probes encoded with a multilingual encoder, not validated
+human construct ratings or a new confirmatory analysis. Sources:
+figures/research/llm/neurips-sources/semantic_anchors.json and
+feature_definitions.json;
+figures/research/llm/direction-definitions.json records source hashes
+and code references. No models, measurements, estimates, intervals or
+feature vectors were refitted.
+
+
+## 43. NeurIPS directions 1–4:
+content and reasoning.
+
+Slide 43 · 0:00. This table follows the first four forest-plot labels
+and the exact orientation of the frozen anchor definitions. The source
+keys are actionability, evidence_grounding, uncertainty_language and
+reasoning_explicitness. Actionability contrasts specific requests or
+next steps with merely stating a concern; it does not measure whether an
+action is feasible or useful. Evidence grounding contrasts explicit
+references to paper locations or evidence with similar claims lacking
+those references; it does not verify that the citation is true or
+supports the claim. Uncertainty language measures qualified versus
+categorical phrasing, not calibrated confidence, mathematical
+uncertainty, or an estimate’s standard error. Explicit reasoning
+measures how explicitly observations are linked to a conclusion, not the
+logical validity of that connection. Short invented illustrations, not
+conversation transcripts or the exact anchor texts: actionability,
+‘Request another baseline’ versus ‘A baseline is missing’; evidence
+grounding, ‘Table X supports this claim’ versus ‘The reported results
+support this claim’; uncertainty language, ‘This may generalize’ versus
+‘This certainly generalizes’; explicit reasoning, ‘Both components
+changed, so attribution is unclear’ versus ‘Both components changed.
+Attribution is unclear.’ The actual analysis uses all three fixed pairs
+per feature, not these shorthand examples. A positive pole is a feature
+orientation, not a claim that it improves the area-chair outcome.
+Sources: figures/research/llm/neurips-sources/semantic_anchors.json and
+feature_definitions.json; direction-definitions.json maps source keys to
+plot labels.
+
+
+## 44. NeurIPS directions 5–8:
+detail, stance, and presentation.
+
+Slide 44 · 0:00. This table follows the remaining four forest-plot
+labels and exact anchor orientation. The source keys are
+technical_specificity, critical_valence, reviewer_agreement and
+list_organization. Technical specificity means precise mathematical,
+statistical or evaluation details rather than more general descriptions
+of the same issues; it does not establish correctness or relevance. The
+positive critical-valence pole is criticism rather than praise: positive
+here means more critical, not better, more justified, or necessarily
+more constructive. Agreement means endorsing the user’s assessment
+rather than explicitly disagreeing; it is not agreement among reviewers
+and not a validated sycophancy diagnosis. List organization is an
+embedding contrast between headings/enumeration and continuous prose,
+not a count of list items or a measure of substantive coverage or
+organizational quality. Short invented illustrations, not transcripts or
+the exact anchor texts: technical specificity, ‘Report a 95% confidence
+interval’ versus ‘Report uncertainty’; criticism, ‘The evaluation is
+unconvincing’ versus ‘The evaluation is convincing’; agreement, ‘I agree
+with your concern’ versus ‘I disagree with your concern’; lists, ‘1.
+Check data. 2. Check assumptions’ versus ‘Check data and assumptions.’ A
+tilt can shift several correlated attributes, and all displayed
+outcome-gradient bands include zero. Sources:
+figures/research/llm/neurips-sources/semantic_anchors.json and
+feature_definitions.json; direction-definitions.json maps source keys to
+plot labels. No results or intervals change.

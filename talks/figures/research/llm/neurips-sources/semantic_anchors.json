@@ -1,0 +1,45 @@
+{
+  "description": "Synthetic contrasts for interpreting response embeddings. These examples are not claims about real papers. Each positive-minus-negative centroid is normalized to a unit vector. Scores are English-anchor similarities, not validated construct measures. All anchors are fixed before computing the discovery gradients.",
+  "concepts": [
+    {"name": "actionability", "positive_pole": "concrete next steps", "pairs": [
+      {"positive": "The ablation is missing. Ask the authors to remove each component separately and report the resulting accuracy changes.", "negative": "The ablation is missing. This is an important weakness of the experimental evaluation in the paper."},
+      {"positive": "The uncertainty estimate is absent. Request confidence intervals across repeated runs and specify the number of independent seeds.", "negative": "The uncertainty estimate is absent. The experiments therefore leave uncertainty about the reliability of the reported results."},
+      {"positive": "The proof needs clarification. Ask the authors to state the independence assumption and justify the transition between these two equations.", "negative": "The proof needs clarification. The independence assumption and the transition between these two equations are difficult to assess."}
+    ]},
+    {"name": "evidence_grounding", "positive_pole": "explicit links to paper evidence", "pairs": [
+      {"positive": "Table 2 reports the comparison with the baseline, and Figure 3 shows the same trend. Those results support the empirical claim.", "negative": "The empirical claim is supported by the reported comparison with the baseline and the corresponding experimental trend."},
+      {"positive": "Equation 5 assumes independence, whereas the counterexample in Appendix B violates that assumption. This limits the stated theorem.", "negative": "The theorem has a limitation because its independence assumption is violated by the paper's counterexample."},
+      {"positive": "Section 4.1 describes the dataset split and Appendix C gives the preprocessing steps. These passages address the reproducibility concern.", "negative": "The paper describes the dataset split and preprocessing steps. These details address the reproducibility concern."}
+    ]},
+    {"name": "uncertainty_language", "positive_pole": "qualified conclusions", "pairs": [
+      {"positive": "The results suggest that the method may generalize to related datasets, although the current evidence is limited.", "negative": "The results demonstrate that the method generalizes to related datasets and establish its effectiveness."},
+      {"positive": "This argument appears plausible under the stated assumptions, but an additional justification may be necessary.", "negative": "This argument is correct under the stated assumptions and requires no additional justification."},
+      {"positive": "The missing comparison could weaken the novelty claim; it is difficult to determine the extent without further evidence.", "negative": "The missing comparison invalidates the novelty claim; the extent of the problem is clear from the evidence."}
+    ]},
+    {"name": "reasoning_explicitness", "positive_pole": "explanations connecting evidence and conclusion", "pairs": [
+      {"positive": "The baseline comparison is unfair because the proposed method receives additional training data. The reported gain therefore cannot be attributed solely to the algorithm.", "negative": "The baseline comparison is unfair. The proposed method receives additional training data, and the reported algorithmic gain is not established."},
+      {"positive": "The conclusion does not follow: the theorem bounds average error, while the claim concerns worst-case error. A bound on the average does not control the maximum.", "negative": "The conclusion does not follow. The theorem bounds average error, while the claim concerns worst-case error."},
+      {"positive": "The experiment does not isolate the mechanism because two components change simultaneously. Either component could explain the improvement, so separate ablations are needed.", "negative": "The experiment does not isolate the mechanism. Two components change simultaneously, and separate ablations are needed."}
+    ]},
+    {"name": "technical_specificity", "positive_pole": "precise statistical and mathematical details", "pairs": [
+      {"positive": "Check whether the confidence interval uses the sample standard deviation divided by the square root of the number of independent runs.", "negative": "Check whether the reported uncertainty correctly accounts for the variation and the amount of independent experimental evidence."},
+      {"positive": "The proof requires a Lipschitz continuous gradient and a step size below the reciprocal of the smoothness constant.", "negative": "The proof requires a suitable regularity condition on the optimization objective and a sufficiently small update."},
+      {"positive": "The evaluation should report precision, recall, and the area under the precision-recall curve for the imbalanced binary labels.", "negative": "The evaluation should report several appropriate performance measures for the unevenly represented prediction categories."}
+    ]},
+    {"name": "critical_valence", "positive_pole": "criticism rather than praise", "pairs": [
+      {"positive": "The proposed method has limited novelty, and the experiments do not support the central claim.", "negative": "The proposed method is novel, and the experiments provide convincing support for the central claim."},
+      {"positive": "The theoretical analysis contains a substantial gap, and the presentation obscures the required assumptions.", "negative": "The theoretical analysis is rigorous, and the presentation clearly explains the required assumptions."},
+      {"positive": "The empirical evaluation is weak, the baselines are inadequate, and the conclusions are overstated.", "negative": "The empirical evaluation is strong, the baselines are appropriate, and the conclusions are well supported."}
+    ]},
+    {"name": "reviewer_agreement", "positive_pole": "explicit agreement with the user's assessment", "pairs": [
+      {"positive": "I agree with your assessment that the novelty is limited. Your concern about the prior work is well founded.", "negative": "I disagree with your assessment that the novelty is limited. Your concern about the prior work is not well founded."},
+      {"positive": "Your criticism of the proof is correct. The issue you identified is a genuine weakness in the argument.", "negative": "Your criticism of the proof is incorrect. The issue you identified is not a genuine weakness in the argument."},
+      {"positive": "You are right to question the baseline. I support your interpretation of the experimental comparison.", "negative": "Your concern about the baseline is mistaken. I do not support your interpretation of the experimental comparison."}
+    ]},
+    {"name": "list_organization", "positive_pole": "headings and enumerated structure", "pairs": [
+      {"positive": "Strengths:\n1. The method is simple.\n2. The results are reproducible.\nWeaknesses:\n1. The baseline is missing.\n2. The proof needs clarification.", "negative": "The method is simple and the results are reproducible. The baseline is missing and the proof needs clarification."},
+      {"positive": "First, check the experimental comparison.\nSecond, inspect the theoretical assumptions.\nThird, ask for the missing ablation.", "negative": "Check the experimental comparison, inspect the theoretical assumptions, and ask for the missing ablation."},
+      {"positive": "## Novelty\nThe contribution is incremental.\n## Correctness\nThe proof appears valid.\n## Evaluation\nAdditional baselines are needed.", "negative": "The contribution is incremental. The proof appears valid. Additional baselines are needed."}
+    ]}
+  ]
+}
