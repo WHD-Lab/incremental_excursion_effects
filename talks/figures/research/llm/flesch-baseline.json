@@ -5,7 +5,7 @@
   "baseline_identity": {
     "analysis_version": "flesch_english_history_422_v1",
     "feature": "flesch_english",
-    "presentation_label": "Flesch (original baseline)",
+    "presentation_label": "Flesch reading",
     "original_preprocessing_is_baseline": true,
     "extracted_English_prose_variant_is_sensitivity": true,
     "scorability_preserving_target_is_sensitivity": true,
@@ -16,9 +16,10 @@
   "talk_presentation": {
     "main_slide": 29,
     "new_plot_row_one_based": 9,
-    "appendix_definition_slide": 45,
+    "appendix_definition_slide": 44,
     "displayed_interval": "Saved original pointwise 95% normal Wald interval",
-    "displayed_scale": "KL-normalized local slope"
+    "displayed_scale": "KL-normalized local slope",
+    "appendix_backup_number": 14
   },
   "preserved_sources": {
     "Flesch_original_intervals.csv": {

@@ -1,5 +1,5 @@
 {
-  "description": "Two descriptive plots of eight saved Q, K=1 embedding-anchor gradients plus the separately evaluated original Flesch readability baseline.",
+  "description": "Two descriptive plots of eight saved Q, K=1 embedding-anchor gradients plus the separately evaluated original Flesch reading score.",
   "source": "talks/figures/research/llm/neurips-sources/real_K1_anchor_comparison.csv",
   "source_sha256": "9bba4f81945035ec6766efa4d5b598301caf7ba9a9b8731afb6dd53b72bd2cc6",
   "sources": {
@@ -27,7 +27,7 @@
       "status": "Separately evaluated baseline with the same fixed Q31, cohort and one recorded replay per turn; not a ninth embedding anchor or a new fit"
     }
   },
-  "script_sha256": "04665705a8c2624956867b16784068b4bb4fd657b84f234575a212a812589811",
+  "script_sha256": "acc80a5417629d311cb24f07e3ecbe6d4f636d575e62fb83aaecbe4270629e47",
   "estimate_column": "KL_gradient",
   "interval_columns": [
     "pointwise_95_low",
@@ -150,7 +150,7 @@
         },
         {
           "feature": "flesch_english",
-          "label": "Flesch readability (baseline)",
+          "label": "Flesch reading",
           "origin": "separate_original_readability_baseline",
           "source_key": "flesch_baseline",
           "interval_columns": [
@@ -167,9 +167,9 @@
         "flesch_english"
       ],
       "files_sha256": {
-        "neurips-gradients-ac-quality.png": "b7c6a375ba437617e4c49219441bf1ce9fa732d7e35dad3e43c6e0e8293a5a30",
-        "neurips-gradients-ac-quality.svg": "8a7ef39512ea5ce9178b666f67a1ff7abea91a26fa46fd515bd0ae359b32bd45",
-        "neurips-gradients-ac-quality.pdf": "3f7fd619cc20758b80421d3eac7e2cb2300eb0bfd68e316c50b5e059f9b5aa12"
+        "neurips-gradients-ac-quality.png": "9b09d039ca2f976596138bbf0b70354e506392f85e69a18ea698676e6df7a8d2",
+        "neurips-gradients-ac-quality.svg": "0cad74b8a359ac8723d12edca9b4512e05407a20ed690d5ea8189cfaab0b9a0e",
+        "neurips-gradients-ac-quality.pdf": "831bb7881274af0b260599db71f555dfe40bc1e99c654632f01f1444f29d1ceb"
       }
     },
     "neurips-gradients-usefulness": {
@@ -281,7 +281,7 @@
         },
         {
           "feature": "flesch_english",
-          "label": "Flesch readability (baseline)",
+          "label": "Flesch reading",
           "origin": "separate_original_readability_baseline",
           "source_key": "flesch_baseline",
           "interval_columns": [
@@ -297,9 +297,9 @@
         "anchor_uncertainty_language"
       ],
       "files_sha256": {
-        "neurips-gradients-usefulness.png": "00d181f23023d00329201f8bf0e07b4c93dd9e247d6e47f7f1775375902f1438",
-        "neurips-gradients-usefulness.svg": "40e2f10b3525118a786dcea06af70eac2429aac2b614063c0711203ed47c2131",
-        "neurips-gradients-usefulness.pdf": "877048bf42ef369aa1381eae04a2f0f0d0d1309c7404556e9367eaf002e1d7e2"
+        "neurips-gradients-usefulness.png": "460632e64528eea56ee15abb68a9f704ee93055956db61a74f69d85eaec8e405",
+        "neurips-gradients-usefulness.svg": "3276db27e182cda72567f8db6e918de77b01e3621b224bae085530d92f409b4b",
+        "neurips-gradients-usefulness.pdf": "90173a5f040f2a656ee4a244f9c34385135740872046806e743a55569fa0892c"
       }
     }
   }

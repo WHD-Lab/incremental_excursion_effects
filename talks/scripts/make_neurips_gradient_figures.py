@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "talks/figures/research/llm"
 SOURCE = OUT / "neurips-sources/real_K1_anchor_comparison.csv"
 BASELINE_SOURCE = OUT / "neurips-sources/Flesch_original_intervals.csv"
-BASELINE = ("flesch_english", "Flesch readability (baseline)")
+BASELINE = ("flesch_english", "Flesch reading")
 ANCHORS = [
     ("anchor_actionability", "Actionability"),
     ("anchor_evidence_grounding", "Evidence grounding"),
@@ -61,7 +61,7 @@ def main() -> None:
         "pdf.fonttype": 42,
     })
     manifest = {
-        "description": "Two descriptive plots of eight saved Q, K=1 embedding-anchor gradients plus the separately evaluated original Flesch readability baseline.",
+        "description": "Two descriptive plots of eight saved Q, K=1 embedding-anchor gradients plus the separately evaluated original Flesch reading score.",
         "source": str(SOURCE.relative_to(ROOT)),
         "source_sha256": hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
         "sources": {

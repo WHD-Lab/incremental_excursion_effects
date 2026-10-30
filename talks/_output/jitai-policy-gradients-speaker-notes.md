@@ -162,11 +162,11 @@ number of openings across the two decisions, U=Y2+Y3. Reference
 treatment probabilities are .50 and the direction tilts delivery only in
 state 0, leaving responsive-state later delivery unchanged. The raw
 future-path derivative for total openings is -.025, combining an
-immediate component +.050 and a later component -.075; Backup 41 gives
+immediate component +.050 and a later component -.075; Backup 40 gives
 the full derivation. After the score identity, slide 12 uses another
 hypothetical example to compare uniform increases with engagement-based
 reallocation. All probabilities are hypothetical. There are no new
-clinical-data analyses or Monte Carlo simulations. Backup 41 and
+clinical-data analyses or Monte Carlo simulations. Backup 40 and
 immediate-delayed-tradeoff.json give the exact specification and
 rational-enumeration check.
 
@@ -287,7 +287,7 @@ derivative indicates sufficiently small local improvement in this
 assumed model, not an observed benefit or the value of a finite
 replacement policy. No state-dynamics assumption is imposed on the paper
 by choosing a simple teaching model. The earlier immediate-versus-later
-example remains on slide 7 with its exact derivation in backup 41.
+example remains on slide 7 with its exact derivation in backup 40.
 Sources: scripts/make_signed_direction_example.py;
 figures/research/signed-direction-example.json; main.tex score identity
 and direction definitions. No clinical data, fitted models, or Monte
@@ -643,30 +643,29 @@ supplied NeurIPS report Appendix B and analyze_anchor_controls.py lines
 gradients
 
 Slide 29 · 0:25. Show eight fixed semantic directions plus the
-separately evaluated original Flesch readability baseline for area-chair
-review quality, then move to the conclusion. Appendix slides 42–44
-define the semantic scores and both poles; appendix 45 defines the
-baseline. All displayed slopes are KL-normalized and intervals are
-pointwise 95%. Uncertainty language is +.169 [.030,.309]; original
-Flesch readability is +.123 [.019,.226]. The other seven semantic
-intervals include zero. The Flesch baseline uses the original prose
-preprocessing and zero-extended English/scorable feature in the supplied
-report; the later prose-extraction and scorability-preserving analyses
-are separate sensitivity specifications. It uses the same 422
-conversations, 345 area-chair groups, one replay per history, and
-unchanged fixed Q31 history OLS. It was evaluated as a separate fixed
-positive FRE/10 direction, without learning a nine-feature mixture. The
-eight-anchor limits come from pointwise_95_low/high in
-real_K1_anchor_comparison.csv, using refit-bootstrap standard
-deviations. The Flesch limits come from pointwise_95_lower/upper in
-Flesch_original_intervals.csv, using full Q/metric plug-in AC-cluster
-influence standard errors. These are both saved normal/Wald intervals,
-with their distinct standard-error methods preserved. The original
-Flesch percentile-bootstrap interval [.016,.218] is also positive.
-Caveat to say orally: intervals are exploratory, not simultaneous, and
-do not adjust for earlier feature, outcome or model exploration.
-Original joint bands remain in the saved sources. Scores describe
-correlated feature tilts, not isolated edits or finite-policy
+separately evaluated Flesch reading score for area-chair review quality,
+then move to the conclusion. Appendix slides 41–43 define the semantic
+scores and both poles; appendix 44 (backup 14) defines Flesch reading.
+All displayed slopes are KL-normalized and intervals are pointwise 95%.
+Uncertainty language is +.169 [.030,.309]; original Flesch readability
+is +.123 [.019,.226]. The other seven semantic intervals include zero.
+The Flesch baseline uses the original prose preprocessing and
+zero-extended English/scorable feature in the supplied report; the later
+prose-extraction and scorability-preserving analyses are separate
+sensitivity specifications. It uses the same 422 conversations, 345
+area-chair groups, one replay per history, and unchanged fixed Q31
+history OLS. It was evaluated as a separate fixed positive FRE/10
+direction, without learning a nine-feature mixture. The eight-anchor
+limits come from pointwise_95_low/high in real_K1_anchor_comparison.csv,
+using refit-bootstrap standard deviations. The Flesch limits come from
+pointwise_95_lower/upper in Flesch_original_intervals.csv, using full
+Q/metric plug-in AC-cluster influence standard errors. These are both
+saved normal/Wald intervals, with their distinct standard-error methods
+preserved. The original Flesch percentile-bootstrap interval [.016,.218]
+is also positive. Caveat to say orally: intervals are exploratory, not
+simultaneous, and do not adjust for earlier feature, outcome or model
+exploration. Original joint bands remain in the saved sources. Scores
+describe correlated feature tilts, not isolated edits or finite-policy
 improvements. Evidence, reasoning and technical-detail scores do not
 verify correctness; criticism means critical rather than praising
 language, and agreement is with the user. The Flesch score also
@@ -853,20 +852,10 @@ clipping are not verified. The supplied schematic is used as design
 context, not evidence of a new result.
 
 
-## 40. The claims trace to the paper and shared
-aggregate results.
-
-Slide 40 · 0:00. Visual reference: supplied opening(1).pdf.
-Study-design reference: supplied trial_design_pJITAI_2mo.pdf. No private
-participant records or new simulations were used. Old synthetic
-PLACEHOLDER figures are not part of this deck. README gives exact build
-commands and source files.
-
-
-## 41. Immediate gains can be outweighed
+## 40. Immediate gains can be outweighed
 by later losses.
 
-Slide 41 · 0:00. Everyone begins in state0. The reference assigns
+Slide 40 · 0:00. Everyone begins in state0. The reference assigns
 each action with probability one-half. Specify Y2 given A1=a as
 Bernoulli(.2+.2a) and S2 given A1=a as Bernoulli(.8-.6a); one complete
 joint toy construction makes these two draws conditionally independent.
@@ -891,10 +880,10 @@ talks/scripts/make_immediate_delayed_tradeoff.py and
 talks/figures/research/immediate-delayed-tradeoff.json.
 
 
-## 42. Eight semantic
+## 41. Eight semantic
 directions use fixed text contrasts.
 
-Slide 42 · 0:00. These are the eight fixed semantic-anchor
+Slide 41 · 0:00. These are the eight fixed semantic-anchor
 coordinates used in the displayed NeurIPS analysis, not the earlier
 learned paired-PCA directions or a fitted mixture of anchors. For
 feature j, use three handwritten positive/negative pairs x_jk+ and
@@ -932,10 +921,10 @@ and code references. No models, measurements, estimates, intervals or
 feature vectors were refitted.
 
 
-## 43. NeurIPS directions 1–4:
+## 42. NeurIPS directions 1–4:
 content and reasoning.
 
-Slide 43 · 0:00. This table follows the first four forest-plot labels
+Slide 42 · 0:00. This table follows the first four forest-plot labels
 and the exact orientation of the frozen anchor definitions. The source
 keys are actionability, evidence_grounding, uncertainty_language and
 reasoning_explicitness. Actionability contrasts specific requests or
@@ -962,10 +951,10 @@ feature_definitions.json; direction-definitions.json maps source keys to
 plot labels.
 
 
-## 44. NeurIPS directions 5–8:
+## 43. NeurIPS directions 5–8:
 detail, stance, and presentation.
 
-Slide 44 · 0:00. This table follows the remaining four forest-plot
+Slide 43 · 0:00. This table follows the remaining four forest-plot
 labels and exact anchor orientation. The source keys are
 technical_specificity, critical_valence, reviewer_agreement and
 list_organization. Technical specificity means precise mathematical,
@@ -994,10 +983,10 @@ feature_definitions.json; direction-definitions.json maps source keys to
 plot labels. No results or intervals change.
 
 
-## 45. Flesch
-readability supplies a separate baseline direction.
+## 44. Flesch
+reading
 
-Slide 45 · 0:00. This is the original Flesch baseline designated by
+Slide 44 · 0:00. This is the original Flesch baseline designated by
 the supplied bundle README, not the later prose-extraction or
 scorability-preserving sensitivity. Flesch reading ease is
 206.835-1.015(words/sentences)-84.6(syllables/words); raw FRE
