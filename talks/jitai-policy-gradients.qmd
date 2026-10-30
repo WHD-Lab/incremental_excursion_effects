@@ -524,7 +524,7 @@ Increase odds after prior opening; decrease them after no opening.
 Slide 20 · 0:50. Here are the signed-direction SBP results omitted by the earlier g=1-only summary. For prior-engagement reallocation, pooled augmented derivatives are +1.08[-3.18,5.34] in months0–2, +1.21[-1.33,3.74] in months3–4, and -0.44[-1.20,0.31] in months5–6. Direct score also has positive first- and middle-phase estimates, +1.32 and +1.17. Context reallocation has a positive late pooled estimate +0.18[-0.46,0.82], following negative earlier estimates. Positive means improvement because utility is baseline minus final SBP, divided by10. All these pointwise intervals include zero, so describe positive directional point estimates with substantial uncertainty. These are raw local signed derivatives, not finite policy effects, movement-standardized comparisons, or evidence that the adaptive arm improved clinical outcomes. The prior-engagement direction is +1 after opening at the previous eligible visit, -1 after no opening, and0 if unavailable. This changes future delivery using evolving history; it is not a comparison of prior-open versus prior-closed participant strata. Source: supplement additional LowSalt4Life results; pooled_paper_20261023/paper/lowsalt4life_table_sbp_signed_directions.tex and all_estimates.csv. Values transcribed programmatically from the saved aggregate CSV; no reanalysis.
 :::
 
-## Exploratory estimates suggest lower engagement and lower SBP {.compact}
+## Exploratory estimates suggest lower engagement and lower SBP {.compact .logged-amplification}
 
 ::: {.eyebrow}
 Earlier exploratory pJITAI analysis · amplify the logged policy
@@ -542,12 +542,17 @@ Raw derivatives per unit log-odds tilt, with reported 95% intervals.
 :::
 
 ::: {.note}
-[Preliminary · descriptive]{.label}
-The reported intervals omit dependence from pooled learning.
+[Amplify the logged policy · preliminary]{.label}
+
+$$
+g_u(H_u)=\operatorname{clip}\!\left(\frac{p_u(H_u)-0.8}{0.05},-1,1\right).
+$$
+
+Increase odds where the logged send probability exceeds $0.8$; decrease them below $0.8$.
 :::
 
 ::: {.notes}
-Slide 21 · 0:35. Close the LS4L section by showing both outcomes from the earlier exploratory adaptive-arm analysis, then transition from choosing when to prompt to choosing what an AI coach says. The direction amplifies the logged learned policy relative to reference probability .8: increase notification odds where the logged probability is above .8 and decrease them below .8, using the historical clipped direction. App-opening derivatives are -0.125 [-0.238,-0.011] in months 3–4 and -0.083 [-0.147,-0.018] in months 5–6. SBP-improvement derivatives for the same rows are +17.189 [4.560,29.818] and +11.356 [1.956,20.755]. Positive SBP improvement means lower final SBP, because the historical utility is baseline-adjusted final SBP multiplied by -0.1. Thus the point estimates suggest less engagement alongside improved SBP, rather than increased SBP. These are earlier direct-score estimates, separate from the current fixed-policy pooled complete-utility analysis of baseline-minus-final SBP. Do not compare the raw magnitudes across the two analyses or treat engagement as a validated clinical surrogate. The reported pointwise intervals for both outcomes are descriptive and omit cross-person dependence from the pooled adaptive learner. Do not call them validated statistical significance, observed mmHg reductions, finite replacement-policy effects, or pJITAI-versus-control efficacy contrasts. The phases are not independent replications. Discuss the additional inference orally. Source: historical lowsalt4life_table_pjitai_secondary.tex rows 8 and 10; lowsalt4life_all_estimates.csv; application_lowsalt4life/analysis.py add_distal_utilities; historical run manifest. No reanalysis or manuscript changes.
+Slide 21 · 0:35. Close the LS4L section by showing both outcomes from the earlier exploratory adaptive-arm analysis, then transition from choosing when to prompt to choosing what an AI coach says. The direction amplifies the logged learned policy relative to reference probability .8: increase notification odds where the logged probability is above .8 and decrease them below .8, using g_u(H_u)=clip((p_u(H_u)-.8)/.05,-1,1), where p_u(H_u) is the logged notification probability. Clipping caps the direction at -1 and +1: it equals +1 for p at least .85, -1 for p at most .75, and zero at .8. The .05 width and .8 reference agree with the historical saved run manifest and code. App-opening derivatives are -0.125 [-0.238,-0.011] in months 3–4 and -0.083 [-0.147,-0.018] in months 5–6. SBP-improvement derivatives for the same rows are +17.189 [4.560,29.818] and +11.356 [1.956,20.755]. Positive SBP improvement means lower final SBP, because the historical utility is baseline-adjusted final SBP multiplied by -0.1. Thus the point estimates suggest less engagement alongside improved SBP, rather than increased SBP. These are earlier direct-score estimates, separate from the current fixed-policy pooled complete-utility analysis of baseline-minus-final SBP. Do not compare the raw magnitudes across the two analyses or treat engagement as a validated clinical surrogate. The reported pointwise intervals for both outcomes are descriptive and omit cross-person dependence from the pooled adaptive learner. Do not call them validated statistical significance, observed mmHg reductions, finite replacement-policy effects, or pJITAI-versus-control efficacy contrasts. The phases are not independent replications. Discuss the additional inference orally. Source: historical lowsalt4life_table_pjitai_secondary.tex rows 8 and 10; lowsalt4life_all_estimates.csv; application_lowsalt4life/analysis.py add_distal_utilities; historical run manifest. No reanalysis or manuscript changes.
 :::
 
 ## Extension to AI coaching {.divider}
