@@ -555,8 +555,8 @@ figures/research/llm/conversation-diagrams.json; general-action
 framework in the supplied working note.
 
 
-## 25. Tilt whole responses toward a named
-behavior.
+## 25. Stochastic responses enable inference on
+incremental effects through replay
 
 Slide 25 · 0:35. Apply the same exponential tilt idea to the
 stochastic full responses in the coaching diagram. The normalizer is the

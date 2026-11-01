@@ -46,7 +46,7 @@ The broad evaluation question (6) leads to an immediate-versus-later engagement 
 | 22 | The future of mHealth: AI health coaches | 0:05 |
 | 23 | AI coaching makes the downstream question richer. | 0:20 |
 | 24 | A coaching conversation leads to a later outcome. | 0:40 |
-| 25 | Tilt whole responses toward a named behavior. | 0:35 |
+| 25 | Stochastic responses enable inference on incremental effects through replay | 0:35 |
 | 26 | A replay supplies the reference at the same history. | 0:45 |
 | 27 | The NeurIPS experiment studies AI-assisted reviewing. | 0:35 |
 | 28 | Normalization compares equal amounts of policy change. | 0:45 |

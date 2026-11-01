@@ -640,7 +640,7 @@ Later outcome $Y$: activity or self-management after coaching. Dialogue and endp
 Slide 24 · 0:40. Walk through prompt, AI response, follow-up prompt, AI response, then a later outcome. The prompts can depend on earlier replies, so the relevant history contains the entire preceding exchange and any generator state needed to define the response law. In this setting the replies are stochastic draws, while their full-response probabilities are unavailable to the analyst. A conditional response law still exists; unknown probability does not mean that the sampling mechanism is undefined. The intervention action is the full AI response, not the human prompt or a single word. End-of-program activity or self-management is a hypothetical coaching endpoint, not an observed result. The short dialogue is an invented teaching example, with no participant transcript or medical recommendation represented as study data. Source: original matching conversation schematic, figures/research/llm/conversation-diagrams.json; general-action framework in the supplied working note.
 :::
 
-## Tilt whole responses toward a named behavior. {.compact .center-math}
+## Stochastic responses enable inference on incremental effects through replay {.compact .center-math}
 
 ::: {.eyebrow}
 Changing the response distribution

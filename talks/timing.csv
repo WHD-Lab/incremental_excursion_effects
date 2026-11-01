@@ -23,7 +23,7 @@ slide,headline,section,seconds
 22,The future of mHealth: AI health coaches,LLMs and AI coaching,5
 23,AI coaching makes the downstream question richer.,LLMs and AI coaching,20
 24,A coaching conversation leads to a later outcome.,LLMs and AI coaching,40
-25,Tilt whole responses toward a named behavior.,LLMs and AI coaching,35
+25,Stochastic responses enable inference on incremental effects through replay,LLMs and AI coaching,35
 26,A replay supplies the reference at the same history.,LLMs and AI coaching,45
 27,The NeurIPS experiment studies AI-assisted reviewing.,LLMs and AI coaching,35
 28,Normalization compares equal amounts of policy change.,LLMs and AI coaching,45
