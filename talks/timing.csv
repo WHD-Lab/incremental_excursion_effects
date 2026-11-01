@@ -14,7 +14,7 @@ slide,headline,section,seconds
 13,Bellman fits supply the augmentation mean,Methods,105
 14,Predicting utility can leave precision unused.,Methods,35
 15,"Fit on other participants, then quantify uncertainty.",Methods,55
-16,The value of extra controls depends on the mechanism.,Simulations,85
+16,Control gains depend on the state dynamics.,Simulations,85
 17,The case study evaluates the fixed-policy arm.,Case study,70
 18,"Engagement estimates are positive, with substantial uncertainty.",Case study,75
 19,Uniformly increasing prompts gives imprecise SBP estimates.,Case study,65

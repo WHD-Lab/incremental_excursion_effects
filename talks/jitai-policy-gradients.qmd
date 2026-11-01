@@ -418,18 +418,29 @@ Use participant-level variation for standard errors.
 Slide 15 · 0:55. Participants are independent units; visits are dependent. Cross-fit the whole procedure. For a fixed start, average scores and estimate variance across people. The application pools starts with participant-level ratio standard errors. Fixed-horizon asymptotic normality requires square-integrable scores and fold-specific L2 convergence. Known propensities avoid propensity-fitting product-rate conditions. This theory does not cover the pooled adaptive arm. Source: main.tex large-sample theory and application.
 :::
 
-## The value of extra controls depends on the mechanism.
+## Control gains depend on the state dynamics. {.compact .center-math .mechanism-regimes}
+
+::: {.mathframe}
+$$
+L_{u+1}=0.98L_u+(b+\kappa L_u)(A_u-0.8)+\eta_u,
+\qquad U=L_{41}+\xi.
+$$
+:::
 
 ::: {.plate}
-![](figures/research/efficiency_regimes.png){width="94%" fig-alt="Three regimes compare paired variance reductions from C and additional F at sample sizes100 and300, showing little gain, C-only gain, and additional F gain."}
+![](figures/research/efficiency_regimes.png){width="100%" fig-alt="Three panels name the data-generating mechanisms and compare the same saved paired variance reductions at n100 and n300. Weak additive effects use b0.1 and kappa0. C is sufficient for additive effects with b0.5 and kappa0, for which the oracle F correction is zero. F adds value for state-dependent effects with b0.5 and kappa minus0.3, where treatment changes later responsiveness."}
 :::
 
 ::: {.figure-caption}
+With $\kappa=0$, actions shift state without changing later treatment benefits; $C$ suffices here. With $\kappa\ne0$, they also change later responsiveness, giving $F$ a role.
+:::
+
+::: {.mechanism-footline}
 Each reduction uses the preceding estimator as denominator; the percentages are not additive.
 :::
 
 ::: {.notes}
-Slide 16 · 1:25. This separate design uses T40, start21, p.8, a noisy persistent state and distal endpoint, n100/300, and1,000 replicates per cell. Q fits and folds are shared. Small gap: little clear gain. State-independent larger effects: C gains16–18 percent and no F gain. When treatment changes later treatment usefulness: C gains40–48 percent, then all-time F another9–13 percent relative to C. All-time F includes pre-start decisions. Illustrative, not engagement-calibrated. Mention orally if useful: in the nonzero-F setting, recursive-tail coverage is 92.9% and 92.4% for n=100 and 300, and tail+C+F coverage is 93.6% and 95.3%. Precision gains do not guarantee reliable finite-sample inference. Source: main.tex7.2; efficiency_ladder_core_20261021_recovered.
+Slide 16 · 1:25. Name the three data-generating mechanisms before interpreting the control gains. All share L_{u+1}=.98 L_u+(b+kappa L_u)(A_u-.8)+eta_u, with U=L41+xi, horizon40, tilt starting at21, and g=1 from21 onward. L1 is N(0,1); independent state innovations have SD.10 and distal measurement noise has SD1. The plotted results use n100/300 and1,000 saved replicates per cell, with matched Q fits and folds. The weak additive case has b=.1 and kappa=0, leaving little remaining oracle variance to remove. In the C-sufficient additive case b=.5 and kappa=0: treatment shifts state additively, while later treatment responsiveness is independent of the changed state. State shifts still persist through rho=.98, so this is not a no-carryover model. The true F correction is identically zero, and after true tail/local augmentation C captures the remaining oracle gap. Increasing b makes the past-score correction larger, producing fitted C gains of16–18percent with no additional F gain. In the state-dependent case b=.5 and kappa=-.3, treatment changes L and hence later responsiveness b-.3L. The future-score correction captures this additional dependence. Fitted C gains are40–48percent; adding all-time F gives another9–13percent relative to C. Those percentages use successive denominators and must not be added. All-time F includes controls before the tilt starts, because earlier actions change states relevant to later tilted decisions; these mean-zero controls do not change the policy before t. C sufficiency refers to the remaining oracle gap in this model, not a guarantee for arbitrary fitted controls or other dynamics. The finite-sample weak-case C gain can be negative despite a small positive oracle opportunity. Intervals on this plot quantify paired Monte Carlo uncertainty in variance ratios, not clinical effect confidence intervals. This stylized continuous-state simulation is not calibrated to app engagement, and its convenient Markov form is an illustration rather than an inference assumption of the paper. Mention orally if useful: in the nonzero-F setting recursive-tail coverage is92.9% and92.4% for n100/300, and tail+C+F coverage is93.6% and95.3%. Precision gains do not guarantee reliable finite-sample inference. Sources: efficiency_benchmarks.tex; frozen efficiency_ladder_core_20261021_recovered manifest and paired_comparisons.csv; matching frozen design source. No simulations, model fits or participant-data analyses were run for this slide edit.
 :::
 
 ## The case study evaluates the fixed-policy arm.

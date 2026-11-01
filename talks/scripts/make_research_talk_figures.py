@@ -94,33 +94,58 @@ def motivation():
 
 def efficiency():
     data = rows(REGIMES)
-    scenarios = ['small_gap', 'prefix_sufficient', 'future_correction']
-    labels = ['Small gap', 'C sufficient', 'F adds value']
-    fig, axes = plt.subplots(1, 2, figsize=(12.8, 5.6), sharey=True)
-    for ax, n in zip(axes, [100, 300]):
+    regimes = [
+        ('small_gap', 'Weak additive effect\n' r'$b=0.1,\ \kappa=0$', .1, 0),
+        ('prefix_sufficient', 'C sufficient:\nadditive effect\n' r'$b=0.5,\ \kappa=0$', .5, 0),
+        ('future_correction', 'F adds value:\nstate-dependent effect\n' r'$b=0.5,\ \kappa=-0.3$', .5, -.3),
+    ]
+    plotted = []
+    fig, axes = plt.subplots(1, 3, figsize=(14.5, 4.6), sharey=True)
+    for ax, (scenario, title, b, kappa) in zip(axes, regimes):
         for offset, estimator, reference, color, marker in [
             (-.11, 'prefix', 'tail', NAVY, 'o'),
             (.11, 'full', 'prefix', MAIZE, 'D'),
         ]:
-            rr = [next(r for r in data if r['scenario']==s and int(r['n'])==n and r['estimator']==estimator and r['reference']==reference) for s in scenarios]
+            rr = [next(r for r in data if r['scenario']==scenario and int(r['n'])==n and r['estimator']==estimator and r['reference']==reference) for n in [100, 300]]
             yy = np.array([100*(1-float(r['variance_ratio'])) for r in rr])
             lo = np.array([100*(1-float(r['variance_ratio_ci_upper'])) for r in rr])
             hi = np.array([100*(1-float(r['variance_ratio_ci_lower'])) for r in rr])
-            ax.errorbar(np.arange(3)+offset, yy, yerr=np.vstack([yy-lo, hi-yy]), fmt=marker,
+            ax.errorbar(np.arange(2)+offset, yy, yerr=np.vstack([yy-lo, hi-yy]), fmt=marker,
                         color=color, ecolor=color, markeredgecolor=NAVY, ms=10, lw=2.2,
                         capsize=5, capthick=2)
+            for r, point, lower, upper in zip(rr, yy, lo, hi):
+                plotted.append({
+                    'scenario': scenario, 'n': int(r['n']),
+                    'estimator': estimator, 'reference': reference,
+                    'variance_ratio': float(r['variance_ratio']),
+                    'variance_ratio_ci_lower': float(r['variance_ratio_ci_lower']),
+                    'variance_ratio_ci_upper': float(r['variance_ratio_ci_upper']),
+                    'reduction_percent': float(point),
+                    'reduction_ci_lower_percent': float(lower),
+                    'reduction_ci_upper_percent': float(upper),
+                })
         ax.axhline(0, color='#8493A2', lw=1.1)
-        ax.set_xticks(range(3), labels)
-        ax.set_title(f'n = {n}', pad=13, color=NAVY)
-        ax.set(xlim=(-.4, 2.4), ylim=(-8, 60))
+        ax.set_xticks(range(2), ['n = 100', 'n = 300'])
+        ax.set_title(title, fontsize=19, linespacing=1.15, pad=13, color=NAVY)
+        ax.set(xlim=(-.4, 1.4), ylim=(-8, 60))
         clean(ax)
-    axes[0].set_ylabel('Reduction in sampling variance (%)')
+    axes[0].set_ylabel('Reduction in sampling\nvariance (%)')
     handles = [Line2D([], [], color=NAVY, marker='o', lw=2, ms=9, label='Past-score C: gain over tail'),
                Line2D([], [], color=MAIZE, marker='D', markeredgecolor=NAVY, lw=2, ms=9, label='Future-score F: gain after C')]
-    fig.legend(handles=handles, loc='lower center', ncol=1, frameon=False, bbox_to_anchor=(.54, -.005))
-    fig.subplots_adjust(left=.10, right=.98, top=.9, bottom=.29, wspace=.17)
+    fig.legend(handles=handles, loc='lower center', ncol=2, frameon=False, bbox_to_anchor=(.54, .005), columnspacing=1.8)
+    fig.subplots_adjust(left=.08, right=.99, top=.71, bottom=.24, wspace=.20)
     save(fig, 'efficiency_regimes', REGIMES,
-         'Matched fitted estimator comparisons, 1000 replicates per cell; points show percentage reduction in sampling variance with paired pointwise 95% Monte Carlo intervals. C gain uses tail variance denominator, F gain uses tail+C denominator; gains are not additive. Fixed start t=21, T=40, p=.8. Full F includes decisions before and after start.')
+         'Matched fitted estimator comparisons, 1000 replicates per cell; points show percentage reduction in sampling variance with paired pointwise 95% Monte Carlo intervals. Panels identify the DGP, with n=100 and n=300 within each panel. C gain uses tail variance denominator, F gain uses tail+C denominator; gains are not additive. Fixed start t=21, T=40, p=.8. Full F includes decisions before and after start. Only the presentation changes; all 12 points and their saved paired Monte Carlo limits are preserved.')
+    svg_path = OUT / 'efficiency_regimes.svg'
+    svg_path.write_text('\n'.join(line.rstrip() for line in svg_path.read_text().splitlines()) + '\n')
+    MANIFEST['efficiency_regimes']['dgp'] = {
+        'transition': 'L_{u+1}=.98 L_u+(b+kappa L_u)(A_u-.8)+eta_u',
+        'utility': 'U=L_41+xi',
+        'regimes': [{'scenario': scenario, 'label': title.rsplit('\n', 1)[0].replace('\n', ' '),
+                     'parameter_label': f'b={b:g}, kappa={kappa:g}', 'b': b, 'kappa': kappa}
+                    for scenario, title, b, kappa in regimes],
+    }
+    MANIFEST['efficiency_regimes']['plotted_values'] = plotted
 
 
 def performance():
