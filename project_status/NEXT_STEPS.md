@@ -1,5 +1,17 @@
 # Next Steps
 
+## Review on another computer: 2026-11-01
+
+Pull GitHub `main` and open the committed `supplement.pdf` (60 pages).
+The main-paper PDF is 34 pages. The author's supplement editing pass is next.
+
+## After supplement pruning: 2026-10-30
+
+The author's editing pass is next. The former S10--S12 are now S8--S10 after
+removing the utility/direction catalog and product-weight diagnostic. Recover
+those removed sections from `4742b73:supplement.tex` if needed for rebuttal.
+Current PDFs are 34/60 pages; the earlier S1.1 pass is preserved.
+
 ## Latest GitHub manuscript retained: 2026-10-27
 
 Integrated the concurrent `159fda9` supplement-shortening revision before

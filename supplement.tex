@@ -84,7 +84,7 @@
 in Sequentially Randomized Trials''}
 
 \medskip
-W. Dempsey$^1$, Edward Kennedy$^2$, and collaborators\\[0.4em]
+W. Dempsey$^1$ and Edward Kennedy$^2$\\[0.4em]
 $^1$Department of Biostatistics, University of Michigan, Ann Arbor, U.S.A.\\
 $^2$Department of Statistics and Data Science, Carnegie Mellon University, Pittsburgh, U.S.A.
 \end{center}
@@ -143,26 +143,23 @@ Table~\ref{tab:lowsalt-alternative-directions} reports raw signed derivatives fo
 \paragraph{Sensitivity to backward fitting.}
 A matched backward-recursive sensitivity analysis used the same complete utilities, participants, starts, and outer folds, but a different working feature basis. Of 695 fold/stage design cells per outcome, 692 had training support and 203 of these had fewer than ten training participants; three unsupported cells used predictable zero controls for 414 held-out start/future pairs. The stage designs were rank deficient and the resulting estimates were unstable. This diagnostic changes the working specification along with the fitting algorithm, so it does not isolate a recursion effect or support an efficiency ordering or clinical interpretation.
 
-\subsection{Policies activated at a phase threshold}
+\subsection{Policy updates starting on days 0, 60, or 120}
 \label{app:lowsalt-activation}
 
-For each threshold $a\in\{0,60,120\}$ study days, let $\tau_i(a)$ be participant $i$'s first eligible visit on or after $a$. The reference policy continues before activation and the proposed update continues thereafter through recorded follow-up. There is no upper activation window; these are three alternative scenarios. The analysis retains all 101 fixed-arm participants, including those without activation, whose gradient and metric contributions are zero. Active counts are 101, 95, and 83. This operational-start target differs from averaging every eligible start within a phase.
+We evaluated changes to the fixed 80\% notification policy beginning at the first eligible visit on or after day 0, 60, or 120 and continuing through recorded follow-up. These are separate scenarios, each using one start per participant. All 101 participants remain in each analysis; 101, 95, and 83 have qualifying starts, respectively. Participants without a qualifying visit contribute zero.
 
-Let $h_u$ contain dosage, context reallocation, and prior engagement. Write $Z_{ia}$ for the vector of full-utility augmented contributions at $\tau_i(a)$. The same pooled Q fitting strategy, seed, five outer folds, ridge penalty, and ordered-history assumption described above are used, without $C/F$ corrections. One held-out Q fit supplies all activation scenarios. The estimated gradient, its covariance, and the design metric are
-\[
-\begin{gathered}
-\widehat\Gamma_a=\mathbb P_n Z_{ia},\qquad
-\widehat V_a=\widehat{\operatorname{Cov}}(Z_{ia})/n,\\
-\widehat M_a=\mathbb P_n\!\left[\sum_{u\ge\tau_i(a)}p_u(1-p_u)h_uh_u^\top\right],
-\end{gathered}
-\]
-where the covariance uses the usual $n-1$ divisor. Thus participant count divides the gradient covariance once. The uncertainty-aware rule in Section~\ref{sec:policy-update} uses comparison level $0.05/6$ for the six outcome-by-activation choices. The resulting bound is simultaneous over coefficient vectors and preset budgets. The quadratic constraint is $\eta^\top\widehat M_a\eta/2\le\kappa$, with primary path-KL budget $\kappa=c/2=0.01$ per represented participant and $0.005$ and $0.02$ sensitivities; probability bounds $[10^{-9},1-10^{-9}]$ were nonbinding.
+The rule in Section~\ref{sec:policy-update} allows changes in overall notification frequency and delivery by visit context and prior app opening. It selects an update only when the predicted benefit remains positive after accounting for statistical uncertainty.
 
-For engagement, the rule retains the fixed reference policy at all thresholds; for SBP, it retains it at days 0 and 60. The day-120 SBP update has estimated first-order improvement $0.537$ mmHg and lower bound $0.0066$ mmHg. Its joint Wald statistic is $12.0315$, compared with cutoff $11.7389$; the dosage and prior-engagement gradient estimates have correlation $-0.9667$. Evaluating the same selected update with direct score gives improvement $0.396$ mmHg and lower bound $-0.225$ mmHg (Table~\ref{tab:lowsalt-policy-sensitivity}). The positive primary bound is therefore narrow and sensitive to estimation; it does not establish improved finite policy value or clinical benefit.
+\paragraph{Fixed-policy results.}
+Only the day-120 systolic blood pressure (SBP) scenario selects a change. All engagement scenarios and earlier SBP starts retain the reference policy. Notification delivery falls from 80\% to 74.2--74.7\% after app opening and stays at 80.1--80.6\% after no opening (Table~\ref{tab:lowsalt-policy-probabilities}).
 
-\begin{table}[!ht]
+\begin{samepage}
+The predicted SBP reduction is $0.537$ mmHg, but its lower confidence bound is just $0.0066$ mmHg. Direct-score evaluation of the same update gives a negative lower bound (Table~\ref{tab:lowsalt-policy-sensitivity}). Evidence is therefore weak and sensitive to the estimator. These first-order predictions approximate a small policy change; actual clinical benefit remains unproven.
+\end{samepage}
+
+\begin{table}[H]
 \centering
-\caption{First-order SBP improvement for the same late-activation policy, in mmHg. Both evaluations use the penalty from a joint confidence ellipsoid at comparison level $0.05/6$; the policy is selected using pooled augmentation.}
+\caption{Predicted SBP reduction for the same day-120 policy update, in mmHg. The update is selected using pooled augmentation. LCB denotes the simultaneous lower confidence bound.}
 \label{tab:lowsalt-policy-sensitivity}
 \begingroup
 \spacingset{1}
@@ -172,11 +169,9 @@ For engagement, the rule retains the fixed reference policy at all thresholds; f
 \endgroup
 \end{table}
 
-At the primary budget, the selected log-odds change is $-0.1477+0.0140g_{\rm context}-0.1701g_{\rm prior}$. Table~\ref{tab:lowsalt-policy-probabilities} gives all six feature patterns. On logged histories, mean probability change is $-0.0758$ percentage points, RMS change is $1.525$ points, and maximum absolute change is $5.836$ points. The exact reference diagnostic $\mathrm{KL}(q\Vert p)$ averages $0.01117$ over participant paths, compared with quadratic budget $0.01$; neither calculation certifies an interventional population path-KL constraint. Across the preset budgets, coefficients and bounds scale with $\sqrt\kappa$ and decisions agree (Table~\ref{tab:lowsalt-policy-budgets}).
-
-\begin{table}[!ht]
+\begin{table}[H]
 \centering
-\caption{Notification probabilities for the fixed-arm SBP policy activated on or after day 120, at quadratic KL budget $0.01$. The reference probability is 80\% in every pattern.}
+\caption{Notification probabilities under the day-120 SBP update at the primary budget. The reference probability is 80\% in every row.}
 \label{tab:lowsalt-policy-probabilities}
 \begingroup
 \spacingset{1}
@@ -186,9 +181,14 @@ At the primary budget, the selected log-odds change is $-0.1477+0.0140g_{\rm con
 \endgroup
 \end{table}
 
-\begin{table}[!ht]
+\paragraph{Analysis details and sensitivity.}
+All scenarios use the pooled full-utility fits and five participant folds described above, without $C/F$ corrections. Lower confidence bounds account jointly for policy coefficients and preset budgets, with comparison level $0.05/6$ for each of the six outcome-by-start choices.
+
+We limit changes to notification sequences using a quadratic path-KL budget of $0.01$ per participant. Halving or doubling it leaves decisions unchanged (Table~\ref{tab:lowsalt-policy-budgets}). This is an approximation: the exact KL diagnostic on recorded histories is $0.01117$, and neither calculation guarantees the same limit under the changed policy.
+
+\begin{table}[H]
 \centering
-\caption{Preset quadratic path-KL budgets for the late fixed-arm SBP update. Gains and simultaneous lower bounds are first-order predictions in mmHg.}
+\caption{Sensitivity to the allowed size of the day-120 SBP update. Gains and lower confidence bounds are first-order predictions in mmHg.}
 \label{tab:lowsalt-policy-budgets}
 \begingroup
 \spacingset{1}
@@ -198,11 +198,12 @@ At the primary budget, the selected log-odds change is $-0.1477+0.0140g_{\rm con
 \endgroup
 \end{table}
 
-The personalized-arm calculations retain 100 participants, with 100, 97, and 83 active, and add logged-policy amplification to $h_u$. All four-dimensional covariance and metric matrices have full rank. Every nominal uncertainty-aware candidate is zero; the plug-in candidates have negative nominal lower bounds (Table~\ref{tab:lowsalt-policy-adaptive}). These are exploratory calculations around the realized logged reference. Shared learning couples participants and counterfactual policies, so neither a cohort-wide adaptive-policy derivative nor independent-participant inference is established. No formal personalized-arm recommendation is issued.
+\paragraph{Personalized-policy results.}
+The personalized-arm analysis includes 100 participants, with 100, 97, and 83 qualifying starts. It also allows changes that amplify the learned policy's delivery preferences. The uncertainty-aware rule selects no change; candidates chosen without its uncertainty penalty all have negative lower bounds (Table~\ref{tab:lowsalt-policy-adaptive}). Shared learning links participants, so independent-participant inference does not apply. These exploratory calculations around the recorded policy do not support a formal recommendation for the shared learner.
 
-\begin{table}[!ht]
+\begin{table}[H]
 \centering
-\caption{Exploratory personalized-arm plug-in candidates at quadratic KL budget $0.01$, including amplification. Engagement gains are in percentage points and SBP gains in mmHg. Nominal bounds use comparison level $0.05/6$ and do not support formal inference under pooled adaptation. All nominal uncertainty-aware candidates select zero change.}
+\caption{Exploratory personalized-arm candidates chosen without an uncertainty penalty, at budget $0.01$. Engagement gains are in percentage points and SBP gains in mmHg. Bounds are nominal because participants share a learning policy. The uncertainty-aware rule selects no change throughout.}
 \label{tab:lowsalt-policy-adaptive}
 \begingroup
 \spacingset{1}
@@ -839,328 +840,78 @@ The multivariate central limit theorem gives asymptotic normality. The covarianc
 \end{proof}
 
 
-\section{Utilities, Directions, and Finite Tilts}
-\label{app:utilities-tilts}
-
-This appendix makes explicit that the utility in the future-path estimand is not restricted to the immediate proximal outcome. Let $L_t=T-t+1$ and let $B_{t,u}=\sum_{v=t}^{u-1}A_v$ denote the cumulative treatment burden accrued after the starting time and before decision time $u$. Examples covered by the definition include
-\[
-U_t^{\mathrm{avg}}
-=
-\frac{1}{L_t}\sum_{v=t}^{T}Y_{v+1},
-\qquad
-U_t^{\mathrm{disc}}(\gamma)
-=
-\frac{\sum_{v=t}^{T}\gamma^{v-t}Y_{v+1}}
-{\sum_{v=t}^{T}\gamma^{v-t}},
-\]
-\[
-U_t^{\mathrm{term}}=Y_{T+1},
-\qquad
-U_t^{\mathrm{burden}}(\lambda)
-=
-\frac{1}{L_t}\sum_{v=t}^{T}\{Y_{v+1}-\lambda A_v\}.
-\]
-The average and discounted utilities are long-run summaries of the future outcome path. The terminal utility above is the final proximal outcome after the last decision time. To represent a genuinely distal terminal endpoint, let $D_{T+1}$ be measured after follow-up and define
-\[
-U_t^{\mathrm{dist}}=D_{T+1},
-\qquad
-U_t^{\mathrm{dist\text{-}burden}}(\lambda_D)
-=
-D_{T+1}-\lambda_D L_t^{-1}\sum_{v=t}^{T}A_v .
-\]
-In the finite-state calculation below, $D_{T+1}$ is a binary endpoint with
-\[
-\operatorname{logit}\{\E(D_{T+1}\given X,Z_{T+1})\}
-=
--0.50+0.20X+1.30Z_{T+1}+0.15XZ_{T+1},
-\]
-and the burden-adjusted distal utility uses $\lambda_D=0.10$. These endpoint utilities are handled by the terminal-condition recursion in Appendix~\ref{app:distal}. The burden-penalized average treats treatment as costly at each future decision; equivalently, the immediate reward at time $v$ is the observed outcome minus the prespecified action cost $\lambda A_v$. The proximal utility $Y_{t+1}$ is only the special case $L_t=1$ or a deliberately truncated comparison target.
-
-The scale of a direction must be fixed before analysis because the derivative is linear in $g$. In the examples below we use the max-norm convention
-\[
-\|g^t\|_\infty
-:=
-\max_{u=t,\ldots,T}\operatorname*{ess\,sup}_{h}|g_{t,u}(h)|
-\le 1.
-\]
-For nonnegative directions, Appendix~\ref{app:standardization} gives an overlap-weighted ratio standardization. For signed or negative directions, the unnormalized derivative is the primary object, because the direction represents a local reallocation or decrease in treatment odds rather than a positive weighting scheme.
-
-The following directions illustrate the range of tilts. The common upward and downward directions are
-\[
-g_{t,u}^{\mathrm{up}}(H_u)=1,
-\qquad
-g_{t,u}^{\mathrm{down}}(H_u)=-1.
-\]
-Time-varying choices include
-\[
-g_{t,u}^{\mathrm{early}}(H_u)=\1\{u-t<\lceil L_t/3\rceil\},
-\qquad
-g_{t,u}^{\mathrm{late}}(H_u)=\1\{u-t\ge \lfloor L_t/2\rfloor\},
-\]
-and $g_{t,u}^{\mathrm{decay}}(H_u)=\gamma^{u-t}$ for $0<\gamma\le1$. In the finite-state illustration of Section~\ref{sec:sim-motivation}, with baseline type $X$, current state $Z_u$, and post-start burden $B_{t,u}$, signed and history-dependent examples are
-\[
-g_{t,u}^{\mathrm{type}}(H_u)=X,
-\qquad
-g_{t,u}^{\mathrm{state}}(H_u)=2\1(Z_u=0)-1,
-\]
-\[
-g_{t,u}^{\mathrm{burden}}(H_u)
-=
-2\1\{B_{t,u}\le \lfloor (u-t)/2\rfloor\}-1.
-\]
-Two policy-oriented benchmarks are also useful. A deployable rule may use only an observable immediate contrast,
-\[
-g_{t,u}^{\mathrm{dep}}(H_u)
-=
-\operatorname{sign}\{\Delta_u^{\mathrm{prox}}(H_u)\},
-\]
-where $\Delta_u^{\mathrm{prox}}(H_u)$ is a prespecified or independently estimated contrast for the next proximal reward. An oracle benchmark uses the full remaining-utility contrast
-\[
-g_{t,u}^{\mathrm{oracle}}(H_u)
-=
-\operatorname{sign}\{Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0)\},
-\]
-with $\operatorname{sign}(0)=0$. The oracle direction is not a feasible primary estimand unless it is fixed using external information or an independent training sample, but it is useful for simulation calibration.
-
-For any fixed utility and direction, define the finite-tilt value curve
-\[
-V_{t,U}^{g}(\varepsilon)=\E_\varepsilon(U_t).
-\]
-The derivative in the main text is $dV_{t,U}^{g}(\varepsilon)/d\varepsilon$ at $\varepsilon=0$. The generated appendix calculations also report the symmetric finite difference
-\[
-\Delta_h V_{t,U}^{g}
-=
-\frac{V_{t,U}^{g}(h)-V_{t,U}^{g}(-h)}{2h},
-\qquad h=10^{-5},
-\]
-and finite value changes at $\varepsilon=\pm0.25$. Tables~\ref{tab:app-utilities}--\ref{tab:app-horizons} use the finite-state data-generating mechanism from Section~\ref{sec:sim-motivation}. The generated file \texttt{appendix\_value\_curves.csv} in the appendix output directory contains value curves on the grid $\varepsilon\in\{-0.50,-0.25,0,0.25,0.50\}$ for representative utility-direction pairs.
-
-\begin{table}[!ht]
-\centering
-\caption{Utility choices under the common upward future-path tilt, using the finite-state illustration from Section~\ref{sec:sim-motivation}. The table includes long-run summaries, the final proximal outcome, and a separate terminal distal endpoint $D_{T+1}$ with and without a treatment-burden penalty. The derivative column is the analytic derivative at $\varepsilon=0$ and the finite-difference column uses $h=10^{-5}$.}
-\label{tab:app-utilities}
-\SupplementTable{\input{simulation_study/output/refactor_20261027/appendix_utilities_tilts/appendix_utility_summary.tex}}
-\end{table}
-
-\begin{table}[!ht]
-\centering
-\caption{Representative max-normalized directions for the full-horizon average utility. The columns $D_{\mathrm{net}}$, $D_{\mathrm{move}}$, and $\|g\|_M$ report the net-dosage, movement, and local-KL direction scales from Appendix~\ref{app:standardization}; the finite value column reports the change from the behavior policy to an $\varepsilon=0.25$ log-odds tilt. The type-personalized row is reproduced in Table~\ref{tab:finite-tilt-check}.}
-\label{tab:app-directions}
-\SupplementTable{\input{simulation_study/output/refactor_20261027/appendix_utilities_tilts/appendix_direction_summary.tex}}
-\end{table}
-
-\begin{table}[!ht]
-\centering
-\caption{Checks across horizons and starting times for the common upward and type-personalized directions. The finite-difference errors compare the analytic derivative with the symmetric finite difference at $h=10^{-5}$.}
-\label{tab:app-horizons}
-\SupplementTable{\input{simulation_study/output/refactor_20261027/appendix_utilities_tilts/appendix_horizon_start_summary.tex}}
-\end{table}
-
-\FloatBarrier
-
-\section{Product-Weight Instability Diagnostic}
-\label{app:product-weight-instability}
-
-Here we present the product-weight diagnostic referenced in Section~\ref{sec:sim-estimators}. Product weights target the finite stochastic-policy value $E_q(U_L)$, whereas the derivative estimator with tail regressions targets the local signed derivative at the behavior policy. The comparison quantifies how quickly long-horizon likelihood-ratio products become practically unusable even when the alternative policy is stochastic and support-respecting. Fixed-policy value estimation can also be approached with value-function, density-ratio, or marginalized importance-sampling methods. These are important alternatives for a different estimand, but their stability comes from additional structure, such as Markovian or stationary dynamics and accurate value or density-ratio models, rather than from the randomized design alone.
-
-For a study horizon $L$, let
-\[
-\rho_u=\frac{q_u(A_u\given H_u)}{p_u(A_u\given H_u)},
-\qquad
-W_L=\prod_{u=1}^L \rho_u,
-\qquad
-U_L=L^{-1}\sum_{u=1}^L Y_{u+1}.
-\]
-The raw product-weight estimator is the sample mean of $W_LU_L$. We also computed a cross-fitted martingale-control version using controls of the form
-\[
-C_i=\sum_{u=1}^L W_{i,u-1}\phi_u(H_{iu})\{\rho_{iu}-1\}.
-\]
-These controls have mean zero because $E(\rho_u-1\given H_u)=0$, so they preserve the stochastic-policy target while allowing history summaries to remove predictable variation. They help at short and moderate horizons but do not remove the rare-trajectory problem created by the product $W_L$.
-
-We summarize instability through the Kish effective sample size,
-\[
-\operatorname{ESS}(W_1,\ldots,W_n)
-=
-\frac{(\sum_{i=1}^n W_i)^2}{\sum_{i=1}^n W_i^2},
-\qquad
-\operatorname{ESS}/n\approx \{E(W_L^2)\}^{-1}.
-\]
-In the randomized baseline design, $p_u(H_u)=0.5$. Under the boundary policy $q_u(1\given Z_u=1)=0.95$ and $q_u(1\given Z_u=0)=0.05$, the one-step second moment is
-\[
-E(\rho_u^2\given H_u)
-=
-\frac{0.95^2}{0.5}
-+
-\frac{0.05^2}{0.5}
-=1.81.
-\]
-Thus $E(W_L^2)=1.81^L$ and the theoretical effective sample-size fraction is $1.81^{-L}$.
-
-\begin{table}[!ht]
-\centering
-\caption{Product-weight instability for estimating a distal stochastic-policy value. The effective sample size is $n/E(W_L^2)$ for $n=300$. The product-weight variance column is the exact finite-state variance of the raw product-weight estimator of $E_q(U_L)$. The tail-score variance is the Monte Carlo variance of the derivative estimator with tail regressions. The final column reports the base-10 logarithm of their variance ratio; it is a stability comparison, not a same-estimand efficiency comparison.}
-\label{tab:app-product-weight-instability}
-\input{simulation_study/output/refactor_20261027/product_weight_variance/product_weight_instability_summary.tex}
-\end{table}
-
-
 \section{Purely Distal Outcomes}
 \label{app:distal}
 
-This section records the recursive formulation for the special case in which the scientific utility is a purely distal endpoint rather than an additive sum of future proximal outcomes. Fix a starting time $t$ and suppose $U_t$ is measurable with respect to the terminal history $H_{T+1}$, for example $U_t=D_{T+1}$.
+Fix a starting time $t$ and let $U_t$ be an integrable endpoint measurable with respect to $H_{T+1}$, for example $U_t=D_{T+1}$. The continuation recursion starts from the endpoint itself.
 
 \begin{proposition}[Continuation recursion for a distal endpoint]
 \label{prop:distal-recursion}
-Define
-\[
-V_{t,T+1}(H_{T+1}) := U_t.
-\]
-For $u=T,T-1,\ldots,t$, define
-\[
+Set $V_{t,T+1}(H_{T+1})=U_t$. For $u=T,T-1,\ldots,t$, define
+\begin{align*}
 Q_{t,u}(H_u,a)
-:=
-\E\!\left\{V_{t,u+1}(H_{u+1})\given H_u,A_u=a\right\},
-\]
-\[
+&=\E\!\left\{V_{t,u+1}(H_{u+1})\given H_u,A_u=a\right\},\\
 V_{t,u}(H_u)
-:=
-p_u(H_u)Q_{t,u}(H_u,1)+\{1-p_u(H_u)\}Q_{t,u}(H_u,0).
-\]
-Then, for every $u\in\{t,\ldots,T\}$ and $a\in\{0,1\}$,
-\[
-Q_{t,u}(H_u,a)=\E(U_t\given H_u,A_u=a)=m_{t,u}(H_u,a).
-\]
-Consequently,
-\[
-\theta_t^g
-=
-\sum_{u=t}^{T}
-\E\!\left[
-g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
-\{Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0)\}
-\right].
-\]
+&=p_u(H_u)Q_{t,u}(H_u,1)+\{1-p_u(H_u)\}Q_{t,u}(H_u,0).
+\end{align*}
+Then
+\begin{align*}
+Q_{t,u}(H_u,a)&=\E(U_t\given H_u,A_u=a)=m_{t,u}(H_u,a),\\
+V_{t,u}(H_u)&=\E(U_t\given H_u).
+\end{align*}
+Thus Proposition~\ref{prop:or} represents $\theta_t^g$ using the continuation contrasts $Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0)$.
 \end{proposition}
 
 \begin{proof}[Proof of Proposition~\ref{prop:distal-recursion}]
-We prove by backward induction that
-\[
-V_{t,u}(H_u)=\E(U_t\given H_u)
-\]
-for $u=T+1,T,\ldots,t$. The claim is immediate at $u=T+1$ from the definition $V_{t,T+1}(H_{T+1})=U_t$. Suppose it holds at time $u+1$. Then
+The terminal identity holds because $U_t$ is $H_{T+1}$-measurable. If $V_{t,u+1}=\E(U_t\given H_{u+1})$, iterated expectation gives
 \begin{align*}
 Q_{t,u}(H_u,a)
-&=
-\E\!\left\{V_{t,u+1}(H_{u+1})\given H_u,A_u=a\right\} \\
-&=
-\E\!\left[\E(U_t\given H_{u+1})\given H_u,A_u=a\right] \\
-&=
-\E(U_t\given H_u,A_u=a),
+&=\E\!\left[\E(U_t\given H_{u+1})\given H_u,A_u=a\right]\\
+&=\E(U_t\given H_u,A_u=a).
 \end{align*}
-which proves the stated identity for $Q_{t,u}$. Averaging over $A_u$ under the observed policy gives
-\begin{align*}
-V_{t,u}(H_u)
-&=
-p_u(H_u)Q_{t,u}(H_u,1)+\{1-p_u(H_u)\}Q_{t,u}(H_u,0) \\
-&=
-\E\!\left\{\E(U_t\given H_u,A_u)\given H_u\right\} \\
-&=
-\E(U_t\given H_u),
-\end{align*}
-closing the induction. The displayed representation for $\theta_t^g$ then follows immediately from Proposition~\ref{prop:or} after substituting $m_{t,u}(H_u,a)=Q_{t,u}(H_u,a)$.
+Averaging over $A_u$ gives $V_{t,u}=\E(U_t\given H_u)$, completing the backward induction. Substitute $Q_{t,u}=m_{t,u}$ into Proposition~\ref{prop:or} for the derivative representation.
 \end{proof}
 
 \begin{corollary}[Estimators for a distal endpoint]
 \label{cor:distal-estimation}
-In the purely distal setting, the direct estimator remains
-\[
-\widehat\psi_{t,\mathrm{dir}}^g
-=
-\frac{1}{n}\sum_{i=1}^{n}U_{it}G_{it}^g,
-\qquad
-G_{it}^g=\sum_{u=t}^{T}g_u(H_{iu})\{A_{iu}-p_u(H_{iu})\}.
-\]
-For any measurable working regressions $Q_{t,u}$ with finite expectation, define
-\begin{align}
+The direct estimator in Proposition~\ref{prop:direct} is unchanged. For any fixed measurable working regressions $Q_{t,u}$ satisfying the integrability conditions of Proposition~\ref{prop:full-augmented}, define
+\begin{equation}
 \phi_{t,u}^{g,\mathrm{distal}}(O;Q_{t,u})
-&=
-g_u(H_u)\{A_u-p_u(H_u)\}
-\{U_t-Q_{t,u}(H_u,A_u)\} \nonumber \\
-&\quad+
-g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
-\{Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0)\},
+:=\phi_{t,u}^{\mathrm{full}}(O;Q_{t,u}),
 \label{eq:aug-score-distal}
-\end{align}
-and let
+\end{equation}
+where the right-hand side is \eqref{eq:aug-score-full-main} with $m_{t,u}=Q_{t,u}$. Then
 \[
-\phi_t^{g,\mathrm{distal}}(O;Q)=\sum_{u=t}^{T}\phi_{t,u}^{g,\mathrm{distal}}(O;Q_{t,u}).
-\]
-Then
-\[
-\E\!\left\{\phi_t^{g,\mathrm{distal}}(O;Q)\right\}=\theta_t^g.
-\]
-If $\widehat Q_{t,u}$ are fitted by the backward recursion
-\[
-\widehat V_{t,T+1}(H_{T+1}) := U_t,
-\]
-\[
-Z_{t,u}=\widehat V_{t,u+1}(H_{u+1}),
+\phi_t^{g,\mathrm{distal}}(O;Q)
+=\sum_{u=t}^{T}\phi_{t,u}^{g,\mathrm{distal}}(O;Q_{t,u}),
 \qquad
-\widehat Q_{t,u}(h,a)\approx \E(Z_{t,u}\given H_u=h,A_u=a),
+\E\{\phi_t^{g,\mathrm{distal}}(O;Q)\}=\theta_t^g.
 \]
-\[
-\widehat V_{t,u}(h)
-=
-p_u(h)\widehat Q_{t,u}(h,1)+\{1-p_u(h)\}\widehat Q_{t,u}(h,0),
-\]
-then the sample average of \eqref{eq:aug-score-distal} gives a recursive augmented estimator for $\theta_t^g$.
+For backward fitting, initialize $\widehat V_{t,T+1}=U_t$, regress $\widehat V_{t,u+1}(H_{u+1})$ on $(H_u,A_u)$, and average the two fitted action values under $p_u$ to obtain $\widehat V_{t,u}$. Averaging the resulting pseudo-outcomes gives the recursive augmented estimator; fitting and inference follow Section~\ref{app:same-sample} and Theorem~\ref{thm:asym}.
 \end{corollary}
 
 \begin{proof}[Proof of Corollary~\ref{cor:distal-estimation}]
-The direct estimator is unchanged because Theorem~\ref{thm:score} holds for any utility $U_t$. For the augmented form, take expectations in \eqref{eq:aug-score-distal}. The first term contributes
-\[
-\E\!\left[g_u(H_u)\{A_u-p_u(H_u)\}U_t\right].
-\]
-By Proposition~\ref{prop:or}, applied with $U_t$ replaced by the working regression $Q_{t,u}(H_u,A_u)$, the remaining two terms cancel exactly. Hence
-\[
-\E\!\left\{\phi_{t,u}^{g,\mathrm{distal}}(O;Q_{t,u})\right\}
-=
-\E\!\left[g_u(H_u)\{A_u-p_u(H_u)\}U_t\right].
-\]
-Summing over $u=t,\ldots,T$ and invoking Theorem~\ref{thm:score} yields
-\[
-\E\!\left\{\phi_t^{g,\mathrm{distal}}(O;Q)\right\}=\theta_t^g.
-\]
-The backward recursion for $\widehat Q_{t,u}$ is the sample analogue of Proposition~\ref{prop:distal-recursion}: since $V_{t,T+1}(H_{T+1})=U_t$ in the population, the natural terminal pseudo-response is $U_t$, and each earlier regression targets the conditional expectation of the next continuation value.
+Proposition~\ref{prop:direct} applies to any utility $U_t$, and Proposition~\ref{prop:full-augmented} gives the augmented expectation identity for the working regressions in \eqref{eq:aug-score-distal}. The fitting recursion is the sample analogue of Proposition~\ref{prop:distal-recursion}.
 \end{proof}
 
 \section{Stability Conditions and Same-Sample Fitting}
 \label{app:same-sample}
 
-This section records the backward-fitting algorithm, the sufficient condition for the cross-fitted stability requirement of the main text, and the same-sample fitting result. Notation follows the Estimation section of the main text.
+We give sufficient conditions for cross-fitted stability and regular same-sample fitting, using the notation of Section~\ref{sec:estimation}.
 
 \begin{proposition}[Backward fitting of continuation regressions]
 \label{prop:backward}
-For each fixed starting time $t$, the working tail regressions can be estimated backwards in $u$ as follows.
-First, set $\widehat V_{t,T+1}(H_{T+1})=0$. For $u=T,T-1,\ldots,t$, form the pseudo-response $Z_{t,u}=c_{t,u}Y_{u+1}+\widehat V_{t,u+1}(H_{u+1})$ and then
-fit a regression of $Z_{t,u}$ on $(H_u,A_u)$ to obtain $\widehat Q_{t,u}(h,a)$.  Then update
+For each fixed starting time $t$, initialize $\widehat V_{t,T+1}=0$. For $u=T,T-1,\ldots,t$, regress
+\[
+Z_{t,u}=c_{t,u}Y_{u+1}+\widehat V_{t,u+1}(H_{u+1})
+\]
+on $(H_u,A_u)$ to obtain $\widehat Q_{t,u}$, then update
 \[
 \widehat V_{t,u}(h)
 =
-p_u(h)\widehat Q_{t,u}(h,1)
-+
-\{1-p_u(h)\}\widehat Q_{t,u}(h,0).
+p_u(h)\widehat Q_{t,u}(h,1)+\{1-p_u(h)\}\widehat Q_{t,u}(h,0).
 \]
-The resulting estimates are plugged into \eqref{eq:aug-score-tail-main} to construct
-\[
-\widehat\phi_t^{g,\mathrm{tail}}
-=
-\sum_{u=t}^{T}\widehat\phi_{t,u}^{\mathrm{tail}},
-\qquad
-\widehat\psi_{t,\mathrm{aug}}^g
-=
-\frac{1}{n}\sum_{i=1}^{n}\widehat\phi_{it}^{g,\mathrm{tail}}.
-\]
+Insert these fits into \eqref{eq:aug-score-tail-main} and average as in \eqref{eq:aug-estimator}.
 \end{proposition}
 
 Condition~\eqref{eq:crossfit-l2} is a stability condition on the pseudo-outcome actually averaged by the estimator.  A transparent sufficient condition is that $T$ is fixed, the directions are uniformly bounded, and, for every $u$, $a$, and fold,
@@ -1215,109 +966,29 @@ Then, for any collection of working regressions with finite expectation,
 \end{proposition}
 
 \begin{proof}[Proof of Proposition~\ref{prop:direct}]
-By Theorem \ref{thm:score},
-\[
-\theta_t^g
-=
-\E\!\left(U_tG_t^g\right).
-\]
-Therefore
-\[
-\E\!\left(\widehat\psi_{t,\mathrm{dir}}^g\right)
-=
-\E\!\left\{
-\frac{1}{n}\sum_{i=1}^{n}U_{it}G_{it}^g
-\right\}
-=
-\frac{1}{n}\sum_{i=1}^{n}\E(U_{it}G_{it}^g)
-=
-\theta_t^g,
-\]
-using independence and identical distribution across individuals.
+Theorem~\ref{thm:score} gives $\E(U_{it}G_{it}^g)=\theta_t^g$ for each participant; linearity of expectation proves unbiasedness of their sample average.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:full-augmented}]
-Fix $u\ge t$. Taking expectations in \eqref{eq:aug-score-full-main} gives
+For any working regression $m_{t,u}$, binary randomization gives
 \begin{align*}
-\E\{\phi_{t,u}^{\mathrm{full}}(O;m_{t,u})\}
-&=
-\E\!\left[
-g_u(H_u)\{A_u-p_u(H_u)\}U_t
-\right] \\
-&\quad-
-\E\!\left[
-g_u(H_u)\{A_u-p_u(H_u)\}m_{t,u}(H_u,A_u)
-\right] \\
-&\quad+
-\E\!\left[
-g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
-\{m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\}
-\right].
+\E\!\left[\{A_u-p_u(H_u)\}m_{t,u}(H_u,A_u)\given H_u\right]
+&=p_u(H_u)\{1-p_u(H_u)\} \\
+&\quad\times\{m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\}.
 \end{align*}
-Applying Proposition \ref{prop:or} with $U_t$ replaced by the working regression $m_{t,u}(H_u,A_u)$ shows that the final two terms cancel exactly. Hence
-\[
-\E\{\phi_{t,u}^{\mathrm{full}}(O;m_{t,u})\}
-=
-\E\!\left[
-g_u(H_u)\{A_u-p_u(H_u)\}U_t
-\right].
-\]
-Summing over $u=t,\ldots,T$ yields
-\[
-\E\{\phi_t^{g,\mathrm{full}}(O;m)\}
-=
-\E\!\left[
-U_t\sum_{u=t}^{T}g_u(H_u)\{A_u-p_u(H_u)\}
-\right]
-=
-\theta_t^g,
-\]
-which proves the claim.
+Thus the regression terms in \eqref{eq:aug-score-full-main} cancel in expectation, leaving
+$\E\{g_u(H_u)\{A_u-p_u(H_u)\}U_t\}$.
+Summing over $u=t,\ldots,T$ and applying Theorem~\ref{thm:score} proves the result.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:augmented}]
-Because
-\[
-U_t=U_{t,u-1}^{\mathrm{pre}}+U_{t,u}^{\mathrm{tail}}
-\qquad\text{and}\qquad
-m_{t,u}(H_u,A_u)=U_{t,u-1}^{\mathrm{pre}}+Q_{t,u}(H_u,A_u),
-\]
-we have
-\[
-U_t-m_{t,u}(H_u,A_u)
-=
-U_{t,u}^{\mathrm{tail}}-Q_{t,u}(H_u,A_u).
-\]
-Also,
-\[
-m_{t,u}(H_u,1)-m_{t,u}(H_u,0)
-=
-Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0),
-\]
-since the prefix $U_{t,u-1}^{\mathrm{pre}}$ does not depend on treatment at time $u$. Substituting these identities into \eqref{eq:aug-score-full-main} yields \eqref{eq:aug-score-tail-main}. Summing over $u=t,\ldots,T$ and applying Proposition~\ref{prop:full-augmented} proves the result.
+For any working $Q_{t,u}$, define
+$m_{t,u}(H_u,a)=U_{t,u-1}^{\mathrm{pre}}+Q_{t,u}(H_u,a)$.
+Since the prefix is $H_u$-measurable and $U_t=U_{t,u-1}^{\mathrm{pre}}+U_{t,u}^{\mathrm{tail}}$, both the residual and action contrast in \eqref{eq:aug-score-full-main} equal those in \eqref{eq:aug-score-tail-main}. The result follows from Proposition~\ref{prop:full-augmented}.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:backward}]
-The recursion is a direct sample analogue of Theorem \ref{thm:bellman}. For a fixed starting time $t$, the terminal condition is $V_{t,T+1}(H_{T+1})=0$, so its empirical analogue is set to zero. At each earlier time $u$, Theorem \ref{thm:bellman} shows that
-\[
-Q_{t,u}(H_u,A_u)
-=
-\E\!\left[
-c_{t,u}Y_{u+1}+V_{t,u+1}(H_{u+1})
-\given H_u,A_u
-\right].
-\]
-Thus the natural pseudo-response for estimating $Q_{t,u}$ is
-\[
-Z_{t,u}=c_{t,u}Y_{u+1}+\widehat V_{t,u+1}(H_{u+1}),
-\]
-followed by regression on $(H_u,A_u)$. The policy-averaging step
-\[
-\widehat V_{t,u}(h)
-=
-p_u(h)\widehat Q_{t,u}(h,1)+\{1-p_u(h)\}\widehat Q_{t,u}(h,0)
-\]
-is the empirical counterpart of the recursion defining $V_{t,u}(H_u)$. Plugging the resulting fitted values into the tail-form pseudo-outcome from Theorem~\ref{thm:augmented} yields the stated estimator.
+The procedure is the sample analogue of the continuation recursion in Theorem~\ref{thm:bellman}, followed by the augmented estimating equation of Theorem~\ref{thm:augmented}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:asym}]
@@ -1329,7 +1000,7 @@ For the direct estimator, write
 \]
 The direct-estimator conclusion follows immediately from the central limit theorem.
 
-For the cross-fitted estimator, let $k(i)$ denote the validation fold containing individual $i$ and define
+For the cross-fitted estimator, define
 \[
 \Delta_{ik}
 =
@@ -2275,7 +1946,7 @@ For comparison only, we also generate trajectories under a $0.5$ micro-randomize
 
 Table~\ref{tab:sim-motivation} shows the intended distinction. The state~0 proximal contrast recovers the homogeneous immediate benefit, while the state~1 proximal contrast is small because the type-specific effects largely cancel. In contrast, the long-run derivative $\theta_t^g$ under $g_u(H_u)=X$ is positive: it evaluates a coordinated tilt of every remaining treatment decision and includes both direct outcome changes and treatment-induced state carryover. Figure~\ref{fig:sim-motivation} also shows that changing the starting time changes the length and composition of the path being perturbed. The common ($g_u\equiv 1$) and personalized ($g_u=X$) curves therefore need not coincide even though both are local to the same behavior policy.
 
-Table~\ref{tab:finite-tilt-check} records one finite-tilt check from Section~\ref{app:utilities-tilts}. For the signed type-personalized direction, the signed treatment-probability movement is zero even though the total treatment-probability movement is substantial. The raw derivative and the finite $\varepsilon=0.25$ value change both point in the same positive direction, while the zero net denominator illustrates why signed reallocations should be reported with the raw derivative and movement or KL scales rather than a net-dosage ratio.
+Table~\ref{tab:finite-tilt-check} reports a finite-tilt check for this motivating example. For the signed type-personalized direction, the signed treatment-probability movement is zero even though the total treatment-probability movement is substantial. The raw derivative and the finite $\varepsilon=0.25$ value change both point in the same positive direction, while the zero net denominator illustrates why signed reallocations should be reported with the raw derivative and movement or KL scales rather than a net-dosage ratio.
 
 \begin{table}[t]
 \centering

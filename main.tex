@@ -64,10 +64,7 @@
     Department of Biostatistics
     \and
     Author 2\\
-    Department of Statistics
-    \and
-    Collaborators\\
-    Affiliations}
+    Department of Statistics}
   \maketitle
 } \fi
 
@@ -81,7 +78,7 @@
       in Sequentially Randomized Trials}
 
     \medskip
-    Walter Dempsey$^1$, Edward Kennedy$^2$, and collaborators\\[0.4em]
+    Walter Dempsey$^1$ and Edward Kennedy$^2$\\[0.4em]
     $^1$Department of Biostatistics, University of Michigan, Ann Arbor, U.S.A.\\
     $^2$Department of Statistics and Data Science, Carnegie Mellon University, Pittsburgh, U.S.A.
   \end{center}
@@ -105,7 +102,7 @@ In sequentially randomized trials, investigators often want to know whether chan
 
 Sequentially randomized trials are experimental designs where participants are randomized at decision times to receive one of several treatment options and where the eligible set of those treatment options can depend on the participant's observed history.  Consider this paper's motivating use case, the micro-randomized trial (MRT), which is an increasingly common sequentially randomized trial.  In such designs, participants are randomized at hundreds of decision times to potentially receive an intervention where the randomization probability may depend on the participant's observed history~\citep{boruvka2018assessing,qian2022mrt}. These designs are used to learn whether, when, and in what contexts intervention components should be delivered~\citep{dempsey2020}. In MRTs, ``should be delivered'' is operationalized as having a positive impact on a pre-specified proximal outcome.  Causal excursion effects formalize these questions by comparing treatment excursion at a decision time, or over a short window, on the chosen proximal outcome while averaging later assignments under a reference policy \citep{boruvka2018assessing,qian2021estimating,dempsey2020}. These effects are closely related to treatment blips in structural nested mean models \citep{robins1994,robins1997,almirall2010}, but condition on a low-dimensional summary of history and fix future treatments to follow a reference policy.
 
-While analysis of MRTs has focused extensively on treatment effects on proximal outcomes, many scientific questions that motivate sequentially randomized trials center on how the sequence of interventions impact downstream outcomes. Consider LowSalt4Life2, a six-month mobile-health study for adults with hypertension, evaluating app-based support for lower-sodium choices at grocery stores and restaurant.  Delivering a prompt to reduce sodium intake may not have a large immediate effect, but might instead encourage healthier choices or sustained engagement over time. Conversely, an intervention that produces a favorable short-term response may have negative long-term consequences if repeated delivery results in habituation or increased burden. These scientific questions can be formalized by estimands that are not just the effect of a single treatment on the next outcome, but the value of modifying the future treatment path as it relates to downstream outcomes.
+While analysis of MRTs has focused extensively on treatment effects on proximal outcomes, many scientific questions that motivate sequentially randomized trials center on how the sequence of interventions impact downstream outcomes. Consider LowSalt4Life 2, a six-month mobile-health study for adults with hypertension, evaluating app-based support for lower-sodium choices at grocery stores and restaurants \citep{dorsch2026lowsalt4life2}. Delivering a prompt to reduce sodium intake may not have a large immediate effect, but might instead encourage healthier choices or sustained engagement over time. Conversely, an intervention that produces a favorable short-term response may have negative long-term consequences if repeated delivery results in habituation or increased burden. These scientific questions can be formalized by estimands that are not just the effect of a single treatment on the next outcome, but the value of modifying the future treatment path as it relates to downstream outcomes.
 
 One natural approach compares treatment policies, maps from observed history to treatment probabilities. Direct importance-weighted estimation of a distant policy's value can become unstable as products accumulate over many future randomizations. Regression, value-function, and density-ratio methods offer alternative approaches \citep{liu2018breaking,kallus2019double,luckett2016estimating}; their assumptions and efficiency depend on the statistical model, and non-Markov policy-gradient theory also allows the full observed history \citep{kallus2020policygradient}. Here the scientific target is a specified incremental change around the trial policy. This target makes it possible to ask about the remaining treatment path without requiring a comparison with a distant regime.
 
@@ -158,7 +155,7 @@ c_{t,v}\ge 0,
 \qquad
 \sum_{v=t}^{T} c_{t,v}=1,
 \]
-where $Y_{v+1} (\bar a_v)$ is a scalar potential outcome embedded in $X_{v+1} (\bar a_v)$~\citep{boruvka2018assessing}; the main example is the long-term average outcome which has $c_{t,v}=1/(T-t+1)$. The immediate proximal utility $U_t=Y_{t+1}$ is included as a one-decision-time boundary case, i.e., $c_{t,v} = 1[v=t]$. Supplement~\ref{app:utilities-tilts} shows additional examples of these utilities. We also address distal endpoints measurable with respect to $H_{T+1}$ (see Supplement~\ref{app:distal} for details).  
+where $Y_{v+1} (\bar a_v)$ is a scalar potential outcome embedded in $X_{v+1} (\bar a_v)$~\citep{boruvka2018assessing}; the main example is the long-term average outcome which has $c_{t,v}=1/(T-t+1)$. The immediate proximal utility $U_t=Y_{t+1}$ is included as a one-decision-time boundary case, i.e., $c_{t,v} = 1[v=t]$. We also address distal endpoints measurable with respect to $H_{T+1}$ (see Supplement~\ref{app:distal} for details).
 
 \subsection{Future-path incremental intervention}
 
@@ -170,7 +167,7 @@ q_{u,\varepsilon}^g(1 \given H_u)
 \qquad u=t,\ldots,T.
 \]
 On histories with $p_u(H_u)\in(0,1)$ this coincides with $\expit\{\logit p_u(H_u)+\varepsilon g_u(H_u)\}$; when $p_u(H_u)\in\{0,1\}$ the tilted probability equals $p_u(H_u)$ for every finite $\varepsilon$, so the tilted law has equivalent treatment support as the original law. Micro-randomized trials often include an eligibility indicator $I_u\in\{0,1\}$ in the history. When $I_u=0$, a participant is ineligible for treatment and $A_u=0$ by design. When $I_u=1$, there are no eligibility restrictions. Incremental tilts handle eligibility restrictions naturally. 
-Reflecting the prior causal excursion effect literature~\citep{boruvka2018assessing,dempsey2020}, for times prior to $t$ the policy is left unchanged, $q_{u,\varepsilon}^g(1\given H_u)=p_u(H_u)$ for $u<t$, so the perturbation begins at time $t$ and acts on the entire future treatment sequence. Write $q_\varepsilon^g$ for the full policy that uses $q_{u,\varepsilon}^g$ for $u=t,\ldots,T$ and the trial policy elsewhere. The choice $g_u(H_u)\equiv 1$ gives a common log-odds tilt from time $t$ onward, whereas more general direction functions allow the perturbation to vary across decision times and histories. Supplement~\ref{app:utilities-tilts} provides a list of potential tilts that align with varying scientific questions.
+Reflecting the prior causal excursion effect literature~\citep{boruvka2018assessing,dempsey2020}, for times prior to $t$ the policy is left unchanged, $q_{u,\varepsilon}^g(1\given H_u)=p_u(H_u)$ for $u<t$, so the perturbation begins at time $t$ and acts on the entire future treatment sequence. Write $q_\varepsilon^g$ for the full policy that uses $q_{u,\varepsilon}^g$ for $u=t,\ldots,T$ and the trial policy elsewhere. The choice $g_u(H_u)\equiv 1$ gives a common log-odds tilt from time $t$ onward, whereas more general direction functions allow the perturbation to vary across decision times and histories.
 
 The following assumptions link the potential outcomes to the observed data.
 
@@ -858,7 +855,6 @@ Theorem~\ref{thm:pessimistic-update} controls the probability of recommending an
 We now present three simulation studies. Section~\ref{sec:sim-motivation} contrasts a proximal causal excursion effect with the proposed derivative of a long-run utility. 
 Section~\ref{sec:sim-estimators} provides the main estimator comparison. 
 Section~\ref{sec:sim-moderation} shows how signed future-path directions can probe scientifically meaningful omitted heterogeneity beyond the variables used by the deployment policy. 
-Supplement~\ref{app:utilities-tilts} reports additional exact finite-state checks for alternative utilities, including a separate distal endpoint. 
 
 \subsection{A motivating personalized-policy example}
 \label{sec:sim-motivation}
@@ -912,9 +908,6 @@ Table~\ref{tab:sim-estimators} reports bias, precision, coverage, and variance r
 \noindent\textit{When refinements help.}
 Table~\ref{tab:sim-estimators} is one illustrative regime in which the remaining efficiency gap is already small. Supplement~\ref{app:efficiency-benchmarks} constructs related simulations in which the refinements matter. With a larger, state-independent treatment effect, past-score correction reduces variance by $16$--$18\%$ relative to recursive augmentation, and learning $F$ adds essentially nothing; when treatment also changes the usefulness of later treatments, past-score correction reduces variance by $40$--$48\%$, and future-score correction supplies a further $9$--$13\%$ reduction relative to past-score correction alone. These simulation results show that gains are attainable, but do not show that the refinements should be preferred in every setting.
 
-% \noindent\textit{Product-weight diagnostic.}
-% Supplement~\ref{app:product-weight-instability} contrasts product weighting for a finite policy change with estimation of the local derivative. These are different estimands, so the exercise illustrates weight accumulation rather than an efficiency ranking for a common target. With $n=300$, the theoretical weight-based approximation $n/\E(W^2)$ falls from $15.4$ at horizon $\Delta=5$ to $1.1\times10^{-4}$ at $\Delta=25$; it is not a realized Kish effective sample size. The variance ratios range from approximately $10^2$ to $10^7$ over these horizons.
-% It is not a same-estimand comparison with value-function, density-ratio, or marginalized importance-sampling methods, which trade raw weight instability for structural assumptions such as Markovian state compression, stationarity, or accurate value and density-ratio models.
 
 \subsection{Richer histories and signed directions}
 \label{sec:sim-moderation}
@@ -1013,10 +1006,16 @@ Known randomization yields a sum-of-scores representation, supports inference wi
 
 The target remains local to the trial policy, and its first-order interpretation does not identify the value of a distant replacement policy. Replacing product weights by a score sum does not make precision independent of horizon; our inference treats the horizon and direction as fixed. Full-utility augmentation avoids requiring a predictable utility prefix, but interpretation still depends on the recorded-opportunity process, stopping rule, and predictable decision-time histories. Independent-trajectory theory does not cover pooled adaptive randomization. Finally, engagement is a chosen behavioral utility and does not itself establish a clinical benefit. These limits identify where further justification is needed without changing the future-path question the framework is designed to answer.
 
+\if0\blind
+\section*{Acknowledgments}
+
+We thank Michael P. Dorsch and the LowSalt4Life 2 study team for allowing us to use the trial as a case study \citep{dorsch2026lowsalt4life2}.
+\fi
+
 \section*{Supplementary Material and Reproducibility}
 \label{app:code}
 
-The online Supplementary Material contains the tail-efficiency decomposition, its policy-gradient correspondences and completed refinement benchmarks, proofs of all formal results, the covariance and standardization development, the KL-calibrated policy-update details, a catalog of utilities and directions with finite-tilt checks, the product-weight instability diagnostic, the purely distal-outcome construction, additional simulation details, and additional LowSalt4Life 2 application tables.
+The online Supplementary Material contains the tail-efficiency decomposition, its policy-gradient correspondences and completed refinement benchmarks, proofs of all formal results, the covariance and standardization development, the KL-calibrated policy-update details, the purely distal-outcome construction, additional simulation details, and additional LowSalt4Life 2 application tables.
 Replication code, simulation scripts, paper-facing tables and figures, and run manifests recording seeds and settings are maintained at \url{https://github.com/WHD-Lab/incremental_excursion_effects}.
 % the Python environment is specified by \texttt{pyproject.toml} and \texttt{uv.lock}. LowSalt4Life 2 participant-level data are not included because they contain protected study information; the application directory provides a documented analysis script, a synthetic smoke-test fixture, and aggregate outputs from the private run used in Section~\ref{sec:lowsalt-application}, and no participant-level data or derivative contributions are committed.
 \bibliographystyle{agsm}

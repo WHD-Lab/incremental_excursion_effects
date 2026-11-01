@@ -1,5 +1,29 @@
 # Current Status
 
+## Review package for GitHub main: 2026-11-01
+
+Main paper and supplement sources and PDFs are synchronized together for review
+on another computer (34/60 pages). All October 30 manuscript edits are included;
+newer GitHub talk changes through `4e4a9cc` are preserved. Pull `main` to review
+the current `supplement.pdf` without rebuilding it.
+
+## LowSalt4Life 2 credit finalized: 2026-10-30
+
+The paper now acknowledges Michael P. Dorsch and the LowSalt4Life 2 study team
+and cites the verified trial-design paper. Main and supplement list Dempsey and
+Kennedy without the collaborators placeholder. Both PDFs rebuild at 34/60 pages
+with resolved references and citations. Earlier supplement revisions remain.
+
+## Supplement streamlined for author review: 2026-10-30
+
+The former S8 utility/direction catalog and S9 product-weight diagnostic are
+removed, with references cleaned up. Former S10--S12 are now S8--S10; repeated
+estimator formulas and elementary proofs are shortened while assumptions and
+asymptotic arguments remain. The S1.1 readability pass is retained. Current PDFs
+are 34 pages (main) and 60 pages (supplement), with resolved references and no
+overfull boxes. Removed content remains in Git history at `4742b73`. Changes
+remain local; author review is next.
+
 ## Immediate benefit and later harm illustration: 2026-10-29
 
 Slide 8 (the example called slide 9 before the last deletion) now contrasts

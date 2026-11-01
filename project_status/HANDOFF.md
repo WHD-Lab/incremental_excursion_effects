@@ -1,5 +1,50 @@
 # Handoff
 
+## Cross-computer manuscript review handoff: 2026-11-01
+
+The current review package contains `main.tex`/`main.pdf` (34 pages) and
+`supplement.tex`/`supplement.pdf` (60 pages), with all October 30 manuscript
+edits and the Dorsch/study-team acknowledgment. The November 1 synchronization
+preserves the newer GitHub talk commits through `4e4a9cc` and includes all seven
+pending manuscript/PDF/status files. On the review computer, pull GitHub `main`
+and open `supplement.pdf`; no local LaTeX rebuild is needed for review.
+
+## LowSalt4Life 2 acknowledgment and authorship: 2026-10-30
+
+Added an acknowledgment thanking Michael P. Dorsch and the LowSalt4Life 2
+study team for allowing use of the trial as a case study, citing the existing
+`dorsch2026lowsalt4life2` entry. That entry was verified against the published
+PDF. The introduction now also cites the trial paper. Removed the collaborators
+placeholder from main/supplement author lists and the blinded author template.
+The acknowledgment is omitted when the main paper's blind flag is enabled.
+Both PDFs rebuilt (34/60 pages), with resolved citations/references and no
+overfull boxes; title pages and acknowledgment were visually checked.
+
+## Supplement S8 to S12 pruning: 2026-10-30
+
+Removed the former S8 utility/direction catalog and S9 product-weight diagnostic,
+their main-paper references, and the obsolete supplement description. Both
+sections are recoverable verbatim from `4742b73:supplement.tex`; analysis code
+and saved outputs are unchanged. The former S10--S12 are now S8--S10 and about
+27% shorter, chiefly by reusing full-utility augmentation and shortening repeated
+backward-fitting and unbiasedness arguments. All retained labels, tables,
+assumptions, and substantive asymptotic proofs remain. The earlier S1.1 pass is
+preserved. Both PDFs rebuilt: main 34 pages, supplement 60 (previously 67).
+References/citations resolve, with no overfull boxes; changed pages were checked.
+The existing supplement rerun-label warning remains. Changes are local and ready
+for the author's editing pass.
+
+## Section S1.1 readability pass: 2026-10-30
+
+Rewrote the activation-policy subsection in `supplement.tex` for a general
+audience. Prose is about a quarter shorter; the policy question and results
+precede technical details. Removed repeated formulas and diagnostics, clarified
+captions, and kept tables from interrupting paragraphs. All four table inputs,
+estimates, and scientific qualifications are preserved. The 67-page supplement
+was rebuilt and changed pages visually checked; references resolve and there
+are no overfull boxes. The existing rerun-label warning remains. Main-paper
+text is unchanged. The user's own editing pass is next; changes remain local.
+
 ## Immediate benefit and later harm illustration: 2026-10-29
 
 Slide 8 (the example called slide 9 before the last deletion) now contrasts
