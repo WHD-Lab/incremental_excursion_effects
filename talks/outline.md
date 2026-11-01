@@ -43,7 +43,7 @@ The broad evaluation question (6) leads to an immediate-versus-later engagement 
 | 19 | Uniformly increasing prompts gives imprecise SBP estimates. | 1:05 |
 | 20 | SBP estimates depend on the direction of reallocation. | 0:50 |
 | 21 | Exploratory estimates suggest lower engagement and lower SBP | 0:35 |
-| 22 | Extension to AI coaching | 0:05 |
+| 22 | The future of mHealth: AI health coaches | 0:05 |
 | 23 | AI coaching makes the downstream question richer. | 0:20 |
 | 24 | A coaching conversation leads to a later outcome. | 0:40 |
 | 25 | Tilt whole responses toward a named behavior. | 0:35 |

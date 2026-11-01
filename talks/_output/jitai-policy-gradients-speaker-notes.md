@@ -504,7 +504,8 @@ add_distal_utilities; historical run manifest. No reanalysis or
 manuscript changes.
 
 
-## 22. Extension to AI coaching
+## 22. The future of mHealth: AI health
+coaches
 
 Slide 22 · 0:05. Open a future direction with the same navy treatment
 as the opening slide. The scientific question now moves from when to
