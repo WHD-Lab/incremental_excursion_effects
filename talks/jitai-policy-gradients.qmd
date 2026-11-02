@@ -169,7 +169,7 @@ Slide 7 · 1:05. Motivate downstream evaluation with an immediate benefit and a 
 ::: {.c}
 [The broad clinical question]{.t}
 
-What is the overall effect of deploying a JITAI/pJITAI on a distal outcome?
+What is the overall effect of deploying a JITAI/pJITAI on a long-term outcome?
 :::
 
 ::: {.c}
