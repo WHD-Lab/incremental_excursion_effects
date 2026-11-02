@@ -12,18 +12,18 @@ slide,headline,section,seconds
 11,Differentiating the product leaves a sum of centered actions.,Methods,95
 12,Uniform increases versus reallocation by engagement,Methods,65
 13,Bellman fits supply the augmentation mean,Methods,105
-14,Predicting utility can leave precision unused.,Methods,35
-15,"Fit on other participants, then quantify uncertainty.",Methods,55
-16,The value of extra controls depends on the mechanism.,Simulations,85
+14,Efficiency theory guides additional precision gains,Methods,35
+15,"Standard cross-fitting for inference",Methods,55
+16,Control gains depend on the state dynamics.,Simulations,85
 17,The case study evaluates the fixed-policy arm.,Case study,70
 18,"Engagement estimates are positive, with substantial uncertainty.",Case study,75
 19,Uniformly increasing prompts gives imprecise SBP estimates.,Case study,65
 20,SBP estimates depend on the direction of reallocation.,Case study,50
 21,Exploratory estimates suggest lower engagement and lower SBP,Takeaways,35
-22,Extension to AI coaching,LLMs and AI coaching,5
+22,The future of mHealth: AI health coaches,LLMs and AI coaching,5
 23,AI coaching makes the downstream question richer.,LLMs and AI coaching,20
 24,A coaching conversation leads to a later outcome.,LLMs and AI coaching,40
-25,Tilt whole responses toward a named behavior.,LLMs and AI coaching,35
+25,Stochastic responses enable inference on incremental effects through replay,LLMs and AI coaching,35
 26,A replay supplies the reference at the same history.,LLMs and AI coaching,45
 27,The NeurIPS experiment studies AI-assisted reviewing.,LLMs and AI coaching,35
 28,Normalization compares equal amounts of policy change.,LLMs and AI coaching,45

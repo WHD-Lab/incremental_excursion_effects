@@ -35,18 +35,18 @@ The broad evaluation question (6) leads to an immediate-versus-later engagement 
 | 11 | Differentiating the product leaves a sum of centered actions. | 1:35 |
 | 12 | Uniform increases versus reallocation by engagement | 1:05 |
 | 13 | Bellman fits supply the augmentation mean | 1:45 |
-| 14 | Predicting utility can leave precision unused. | 0:35 |
-| 15 | Fit on other participants, then quantify uncertainty. | 0:55 |
-| 16 | The value of extra controls depends on the mechanism. | 1:25 |
+| 14 | Efficiency theory guides additional precision gains | 0:35 |
+| 15 | Standard cross-fitting for inference | 0:55 |
+| 16 | Control gains depend on the state dynamics. | 1:25 |
 | 17 | The case study evaluates the fixed-policy arm. | 1:10 |
 | 18 | Engagement estimates are positive, with substantial uncertainty. | 1:15 |
 | 19 | Uniformly increasing prompts gives imprecise SBP estimates. | 1:05 |
 | 20 | SBP estimates depend on the direction of reallocation. | 0:50 |
 | 21 | Exploratory estimates suggest lower engagement and lower SBP | 0:35 |
-| 22 | Extension to AI coaching | 0:05 |
+| 22 | The future of mHealth: AI health coaches | 0:05 |
 | 23 | AI coaching makes the downstream question richer. | 0:20 |
 | 24 | A coaching conversation leads to a later outcome. | 0:40 |
-| 25 | Tilt whole responses toward a named behavior. | 0:35 |
+| 25 | Stochastic responses enable inference on incremental effects through replay | 0:35 |
 | 26 | A replay supplies the reference at the same history. | 0:45 |
 | 27 | The NeurIPS experiment studies AI-assisted reviewing. | 0:35 |
 | 28 | Normalization compares equal amounts of policy change. | 0:45 |
@@ -98,7 +98,7 @@ Slide 13, “Bellman fits supply the augmentation mean,” combines the augmente
 
 ## Simulations and fixed-policy application
 
-Slide 16 shows that extra controls depend on the mechanism: little remaining gain, useful past-score correction, or an additional future-score gain. The latter simulation includes pre-start F controls for a fixed-start marginal target. Finite-sample inference limitations remain in the speaker notes. More fitted controls are not guaranteed to improve precision or inference.
+Slide 16, “Control gains depend on the state dynamics,” has three DGP panels, with n=100 and 300 within each. The figure retains the same 12 saved gain estimates and their Monte Carlo bounds. All panels use `L_{u+1}=.98 L_u+(b+kappa L_u)(A_u-.8)+eta_u` and terminal utility `U=L41+xi`, with T=40 and excursion start 21. Weak additive effects use `(b,kappa)=(.1,0)`. The C-sufficient regime increases b to .5 while kappa stays zero: treatment-induced state changes still carry forward, but later treatment contrasts do not depend on state, so true F is exactly zero. C sufficiency refers to the remaining oracle gap after tail/local augmentation in this model, not guaranteed gains from fitted corrections. The F-adds-value regime keeps b=.5 and sets kappa=−.3, so today's action changes the state governing later treatment responsiveness. The full F correction includes pre-start decisions for a fixed-start marginal target. Initial-state SD 1, state-noise SD .10, terminal measurement-noise SD 1, and 1,000 replicates per cell remain unchanged; estimators still share Q fits and participant folds within each replicate, and the source manifest and speaker notes retain these settings. This is a stylized continuous-outcome design, not an engagement-calibrated model. No new simulations were run, and finite-sample inference limitations remain in the notes.
 
 The cohort slide 17 introduces 101 fixed-policy participants, 4,831 eligible starts, future recorded app opening, and terminal SBP improvement. It states the lack of a consistent application C/F precision benefit upfront; the application uses post-start corrections rather than the simulation's complete all-time correction. Pooled adaptive-arm inference remains outside the paper's independent-trajectory theory.
 

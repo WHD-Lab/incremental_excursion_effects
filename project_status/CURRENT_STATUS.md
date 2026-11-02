@@ -1,5 +1,16 @@
 # Current Status
 
+## Local and GitHub integration: 2026-11-02
+
+The reviewed local paper, code, result cleanup and cover letter are integrated
+with the five newer GitHub talk commits through `2249f4a`, without conflicts.
+All 741 tests verify across the full run and a targeted retry using the external
+temporary paths required by 13 CLI tests. All 154 saved artifacts and five
+simulation inventory entries pass. An editorial caption change is explicitly
+recorded in the manifest without altering original provenance. PDFs build at
+35/33/1 pages (main/supplement/cover letter); cross-references resolve. This
+integration supersedes earlier entries describing those changes as uncommitted.
+
 ## Preliminary bandit findings visible in main paper: 2026-11-02
 
 The application now describes the exploratory lower-SBP/lower-opening signal

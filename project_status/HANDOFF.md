@@ -1,5 +1,23 @@
 # Handoff
 
+## Local and GitHub versions integrated: 2026-11-02
+
+The synchronization commit combines the full reviewed local manuscript, code,
+result cleanup and cover letter with all five newer GitHub talk commits through
+`2249f4a`. The merge was conflict-free; the talk retains its new DGP presentation
+and the local `results/` paths. Earlier local/uncommitted status entries are
+superseded by this integration. Historical sources remain available in Git.
+
+Preserved the author's shortened signed-direction caption and recorded its
+editorial revision/current checksum while retaining the original provenance.
+All 154 saved artifacts and five simulation inventory entries verify. All 741
+tests are verified: 728 passed in the full run, and the 13 CLI tests requiring
+external temporary paths passed on targeted rerun with that setup. No private
+data or scientific reruns. Main/supplement/cover-letter PDFs build at 35/33/1
+pages, with unchanged reviewed text, resolved references and no overfull boxes;
+the new Supplement S1.2 link is verified. Talk source lint passes; its optional
+Pandoc structural-render check was unavailable locally.
+
 ## Preliminary personalized-arm findings clarified: 2026-11-02
 
 At the user's request, added a main-application paragraph describing the earlier

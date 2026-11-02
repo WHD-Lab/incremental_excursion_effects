@@ -20,11 +20,184 @@
         "sha256": "64ac8df51965039b439699d56d9672883a2ad15222d4a26a41cfc8e82d75a62e"
       }
     ],
-    "meaning": "Matched fitted estimator comparisons, 1000 replicates per cell; points show percentage reduction in sampling variance with paired pointwise 95% Monte Carlo intervals. C gain uses tail variance denominator, F gain uses tail+C denominator; gains are not additive. Fixed start t=21, T=40, p=.8. Full F includes decisions before and after start.",
+    "meaning": "Matched fitted estimator comparisons, 1000 replicates per cell; points show percentage reduction in sampling variance with paired pointwise 95% Monte Carlo intervals. Panels identify the DGP, with n=100 and n=300 within each panel. C gain uses tail variance denominator, F gain uses tail+C denominator; gains are not additive. Fixed start t=21, T=40, p=.8. Full F includes decisions before and after start. Only the presentation changes; all 12 points and their saved paired Monte Carlo limits are preserved.",
     "outputs": [
       "efficiency_regimes.svg",
       "efficiency_regimes.pdf",
       "efficiency_regimes.png"
+    ],
+    "dgp": {
+      "transition": "L_{u+1}=.98 L_u+(b+kappa L_u)(A_u-.8)+eta_u",
+      "utility": "U=L_41+xi",
+      "regimes": [
+        {
+          "scenario": "small_gap",
+          "label": "Weak additive effect",
+          "parameter_label": "b=0.1, kappa=0",
+          "b": 0.1,
+          "kappa": 0
+        },
+        {
+          "scenario": "prefix_sufficient",
+          "label": "C sufficient: additive effect",
+          "parameter_label": "b=0.5, kappa=0",
+          "b": 0.5,
+          "kappa": 0
+        },
+        {
+          "scenario": "future_correction",
+          "label": "F adds value: state-dependent effect",
+          "parameter_label": "b=0.5, kappa=-0.3",
+          "b": 0.5,
+          "kappa": -0.3
+        }
+      ]
+    },
+    "plotted_values": [
+      {
+        "scenario": "small_gap",
+        "n": 100,
+        "estimator": "prefix",
+        "reference": "tail",
+        "variance_ratio": 1.0240505150143977,
+        "variance_ratio_ci_lower": 0.9986828172792511,
+        "variance_ratio_ci_upper": 1.0500625815894278,
+        "reduction_percent": -2.40505150143977,
+        "reduction_ci_lower_percent": -5.006258158942778,
+        "reduction_ci_upper_percent": 0.13171827207488773
+      },
+      {
+        "scenario": "small_gap",
+        "n": 300,
+        "estimator": "prefix",
+        "reference": "tail",
+        "variance_ratio": 0.9899921797691725,
+        "variance_ratio_ci_lower": 0.9721648896557306,
+        "variance_ratio_ci_upper": 1.0081463817842584,
+        "reduction_percent": 1.0007820230827469,
+        "reduction_ci_lower_percent": -0.8146381784258416,
+        "reduction_ci_upper_percent": 2.7835110344269443
+      },
+      {
+        "scenario": "small_gap",
+        "n": 100,
+        "estimator": "full",
+        "reference": "prefix",
+        "variance_ratio": 1.0002444088232394,
+        "variance_ratio_ci_lower": 0.9993190951417151,
+        "variance_ratio_ci_upper": 1.0011705792935646,
+        "reduction_percent": -0.024440882323939483,
+        "reduction_ci_lower_percent": -0.11705792935645665,
+        "reduction_ci_upper_percent": 0.06809048582848698
+      },
+      {
+        "scenario": "small_gap",
+        "n": 300,
+        "estimator": "full",
+        "reference": "prefix",
+        "variance_ratio": 1.0000435877582605,
+        "variance_ratio_ci_lower": 0.9995569994777186,
+        "variance_ratio_ci_upper": 1.0005304129118922,
+        "reduction_percent": -0.0043587758260521525,
+        "reduction_ci_lower_percent": -0.0530412911892153,
+        "reduction_ci_upper_percent": 0.04430005222814115
+      },
+      {
+        "scenario": "prefix_sufficient",
+        "n": 100,
+        "estimator": "prefix",
+        "reference": "tail",
+        "variance_ratio": 0.8191903021043563,
+        "variance_ratio_ci_lower": 0.769255389559356,
+        "variance_ratio_ci_upper": 0.8723666550405706,
+        "reduction_percent": 18.08096978956437,
+        "reduction_ci_lower_percent": 12.763334495942935,
+        "reduction_ci_upper_percent": 23.0744610440644
+      },
+      {
+        "scenario": "prefix_sufficient",
+        "n": 300,
+        "estimator": "prefix",
+        "reference": "tail",
+        "variance_ratio": 0.8431452415839672,
+        "variance_ratio_ci_lower": 0.794251222604218,
+        "variance_ratio_ci_upper": 0.8950491710604904,
+        "reduction_percent": 15.68547584160328,
+        "reduction_ci_lower_percent": 10.495082893950958,
+        "reduction_ci_upper_percent": 20.574877739578202
+      },
+      {
+        "scenario": "prefix_sufficient",
+        "n": 100,
+        "estimator": "full",
+        "reference": "prefix",
+        "variance_ratio": 1.0005395060727134,
+        "variance_ratio_ci_lower": 0.997963320166941,
+        "variance_ratio_ci_upper": 1.0031223422567945,
+        "reduction_percent": -0.053950607271335826,
+        "reduction_ci_lower_percent": -0.312234225679453,
+        "reduction_ci_upper_percent": 0.20366798330589964
+      },
+      {
+        "scenario": "prefix_sufficient",
+        "n": 300,
+        "estimator": "full",
+        "reference": "prefix",
+        "variance_ratio": 0.9992806291578155,
+        "variance_ratio_ci_lower": 0.9977316384804591,
+        "variance_ratio_ci_upper": 1.0008320246623077,
+        "reduction_percent": 0.07193708421845413,
+        "reduction_ci_lower_percent": -0.08320246623076955,
+        "reduction_ci_upper_percent": 0.22683615195409068
+      },
+      {
+        "scenario": "future_correction",
+        "n": 100,
+        "estimator": "prefix",
+        "reference": "tail",
+        "variance_ratio": 0.599286277766306,
+        "variance_ratio_ci_lower": 0.5411665233376056,
+        "variance_ratio_ci_upper": 0.6636479294838844,
+        "reduction_percent": 40.071372223369394,
+        "reduction_ci_lower_percent": 33.63520705161156,
+        "reduction_ci_upper_percent": 45.88334766623944
+      },
+      {
+        "scenario": "future_correction",
+        "n": 300,
+        "estimator": "prefix",
+        "reference": "tail",
+        "variance_ratio": 0.5244940012003891,
+        "variance_ratio_ci_lower": 0.4716081937314849,
+        "variance_ratio_ci_upper": 0.583310385510014,
+        "reduction_percent": 47.550599879961084,
+        "reduction_ci_lower_percent": 41.6689614489986,
+        "reduction_ci_upper_percent": 52.839180626851515
+      },
+      {
+        "scenario": "future_correction",
+        "n": 100,
+        "estimator": "full",
+        "reference": "prefix",
+        "variance_ratio": 0.9128089686596897,
+        "variance_ratio_ci_lower": 0.8740228728654655,
+        "variance_ratio_ci_upper": 0.9533162565115392,
+        "reduction_percent": 8.719103134031025,
+        "reduction_ci_lower_percent": 4.668374348846083,
+        "reduction_ci_upper_percent": 12.597712713453447
+      },
+      {
+        "scenario": "future_correction",
+        "n": 300,
+        "estimator": "full",
+        "reference": "prefix",
+        "variance_ratio": 0.8691436393252001,
+        "variance_ratio_ci_lower": 0.8328957082114644,
+        "variance_ratio_ci_upper": 0.906969093887637,
+        "reduction_percent": 13.085636067479989,
+        "reduction_ci_lower_percent": 9.303090611236298,
+        "reduction_ci_upper_percent": 16.71042917885356
+      }
     ]
   },
   "estimator_precision": {

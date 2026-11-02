@@ -1,5 +1,13 @@
 # Next Steps
 
+## After local and GitHub integration: 2026-11-02
+
+Use the integrated `main` branch for the current manuscript, supplement, cover
+letter, code/results cleanup, and latest talk. The five incoming talk commits
+were preserved alongside local edits. Validation is complete; no manuscript or
+analysis changes remain pending for this synchronization. Submission-specific
+items remain documented in `JRSSB_SUBMISSION_NOTES.md`.
+
 ## After preliminary personalized-arm clarification: 2026-11-02
 
 The requested main-paper paragraph and Supplement S1.2 are complete, with rebuilt

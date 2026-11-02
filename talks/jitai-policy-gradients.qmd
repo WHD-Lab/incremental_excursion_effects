@@ -169,7 +169,7 @@ Slide 7 · 1:05. Motivate downstream evaluation with an immediate benefit and a 
 ::: {.c}
 [The broad clinical question]{.t}
 
-What is the overall effect of deploying a JITAI/pJITAI on a distal outcome?
+What is the overall effect of deploying a JITAI/pJITAI on a long-term outcome?
 :::
 
 ::: {.c}
@@ -350,7 +350,7 @@ The case study's random-denominator engagement average uses complete-utility fit
 Slide 13 · 1:45. Introduce the outcome mean directly, instead of a generic control coefficient. m predicts the complete utility from pre-decision history and the action. The first term multiplies its prediction residual by the centered randomized action; the second adds the model's action contrast with known design weight p(1-p). Average these contributions over participants. Hats denote working fits; participant and fold indices are suppressed here and made explicit on the cross-fitting slide. This has the familiar doubly robust-style residual-plus-model-contrast form. The precise robustness claim here is known-design validity: for any integrable fixed working m, the modeled terms cancel in expectation because E[(A-p)m(H,A)|H]=p(1-p){m(H,1)-m(H,0)}. With independently trained fits the same statement holds conditionally on training. Do not claim that a correct mean model rescues an incorrect assignment probability: this trial-relative derivative also depends on p through p(1-p). The mean model need not be correctly specified when p is known, but fitting quality affects precision and improvement is not automatic. For fixed-weight additive utility with a predictable prefix, construct matched means as known past utility plus a fitted tail Q. Fit Q backward to next weighted response plus next fitted V, then average the two action values with known trial probabilities. All fits stay within training folds. This is one way to estimate the mean, not a requirement that the working regressions be correctly specified. The case study's engagement average has a random future observation count in its denominator, so it uses direct complete-utility fits instead. The full Q/V recursion is in the Bellman backup and the detailed matched-fit substitution is in the following backup. More fitted controls need not reduce variance. Source: main.tex augmented estimation and full-versus-tail discussion; supplement Proposition on complete-utility augmentation.
 :::
 
-## Predicting utility can leave precision unused.
+## Efficiency theory guides additional precision gains
 
 :::: {.cols .two .ruled}
 
@@ -376,7 +376,7 @@ These describe variation ordinary continuation regression can miss. The simulati
 Slide 14 · 0:35. Give C and F as intuition only for precision left after ordinary continuation regression. Do not introduce their algebra or fitting algorithms in the main talk. C concerns the variation later treatment draws leave in earlier score contributions; it can be addressed using action contrasts from the same ordinary Q fits. F concerns how today's treatment changes later treatments' contribution to downstream value. At the true continuations these explain the remaining efficiency gap. They can cancel, and fitting additional corrections has a cost, so neither component is a promise of a separate variance gain. The simulation comparisons illustrate small remaining gaps, useful C gains, and additional F gains. Formal definitions remain available in backup for questions. Source: main.tex Section 5 efficiency decomposition and estimator ladder.
 :::
 
-## Fit on other participants, then quantify uncertainty.
+## Standard cross-fitting for inference
 
 :::: {.steps}
 
@@ -418,18 +418,29 @@ Use participant-level variation for standard errors.
 Slide 15 · 0:55. Participants are independent units; visits are dependent. Cross-fit the whole procedure. For a fixed start, average scores and estimate variance across people. The application pools starts with participant-level ratio standard errors. Fixed-horizon asymptotic normality requires square-integrable scores and fold-specific L2 convergence. Known propensities avoid propensity-fitting product-rate conditions. This theory does not cover the pooled adaptive arm. Source: main.tex large-sample theory and application.
 :::
 
-## The value of extra controls depends on the mechanism.
+## Control gains depend on the state dynamics. {.compact .center-math .mechanism-regimes}
+
+::: {.mathframe}
+$$
+L_{u+1}=0.98L_u+(b+\kappa L_u)(A_u-0.8)+\eta_u,
+\qquad U=L_{41}+\xi.
+$$
+:::
 
 ::: {.plate}
-![](figures/research/efficiency_regimes.png){width="94%" fig-alt="Three regimes compare paired variance reductions from C and additional F at sample sizes100 and300, showing little gain, C-only gain, and additional F gain."}
+![](figures/research/efficiency_regimes.png){width="100%" fig-alt="Three panels name the data-generating mechanisms and compare the same saved paired variance reductions at n100 and n300. Weak additive effects use b0.1 and kappa0. C is sufficient for additive effects with b0.5 and kappa0, for which the oracle F correction is zero. F adds value for state-dependent effects with b0.5 and kappa minus0.3, where treatment changes later responsiveness."}
 :::
 
 ::: {.figure-caption}
+With $\kappa=0$, actions shift state without changing later treatment benefits; $C$ suffices here. With $\kappa\ne0$, they also change later responsiveness, giving $F$ a role.
+:::
+
+::: {.mechanism-footline}
 Each reduction uses the preceding estimator as denominator; the percentages are not additive.
 :::
 
 ::: {.notes}
-Slide 16 · 1:25. This separate design uses T40, start21, p.8, a noisy persistent state and distal endpoint, n100/300, and1,000 replicates per cell. Q fits and folds are shared. Small gap: little clear gain. State-independent larger effects: C gains16–18 percent and no F gain. When treatment changes later treatment usefulness: C gains40–48 percent, then all-time F another9–13 percent relative to C. All-time F includes pre-start decisions. Illustrative, not engagement-calibrated. Mention orally if useful: in the nonzero-F setting, recursive-tail coverage is 92.9% and 92.4% for n=100 and 300, and tail+C+F coverage is 93.6% and 95.3%. Precision gains do not guarantee reliable finite-sample inference. Source: main.tex7.2; efficiency_ladder_core_20261021_recovered.
+Slide 16 · 1:25. Name the three data-generating mechanisms before interpreting the control gains. All share L_{u+1}=.98 L_u+(b+kappa L_u)(A_u-.8)+eta_u, with U=L41+xi, horizon40, tilt starting at21, and g=1 from21 onward. L1 is N(0,1); independent state innovations have SD.10 and distal measurement noise has SD1. The plotted results use n100/300 and1,000 saved replicates per cell, with matched Q fits and folds. The weak additive case has b=.1 and kappa=0, leaving little remaining oracle variance to remove. In the C-sufficient additive case b=.5 and kappa=0: treatment shifts state additively, while later treatment responsiveness is independent of the changed state. State shifts still persist through rho=.98, so this is not a no-carryover model. The true F correction is identically zero, and after true tail/local augmentation C captures the remaining oracle gap. Increasing b makes the past-score correction larger, producing fitted C gains of16–18percent with no additional F gain. In the state-dependent case b=.5 and kappa=-.3, treatment changes L and hence later responsiveness b-.3L. The future-score correction captures this additional dependence. Fitted C gains are40–48percent; adding all-time F gives another9–13percent relative to C. Those percentages use successive denominators and must not be added. All-time F includes controls before the tilt starts, because earlier actions change states relevant to later tilted decisions; these mean-zero controls do not change the policy before t. C sufficiency refers to the remaining oracle gap in this model, not a guarantee for arbitrary fitted controls or other dynamics. The finite-sample weak-case C gain can be negative despite a small positive oracle opportunity. Intervals on this plot quantify paired Monte Carlo uncertainty in variance ratios, not clinical effect confidence intervals. This stylized continuous-state simulation is not calibrated to app engagement, and its convenient Markov form is an illustration rather than an inference assumption of the paper. Mention orally if useful: in the nonzero-F setting recursive-tail coverage is92.9% and92.4% for n100/300, and tail+C+F coverage is93.6% and95.3%. Precision gains do not guarantee reliable finite-sample inference. Sources: efficiency_benchmarks.tex; frozen efficiency_ladder_core_20261021_recovered manifest and paired_comparisons.csv; matching frozen design source. No simulations, model fits or participant-data analyses were run for this slide edit.
 :::
 
 ## The case study evaluates the fixed-policy arm.
@@ -555,7 +566,7 @@ Increase odds where the logged send probability exceeds $0.8$; decrease them bel
 Slide 21 · 0:35. Close the LS4L section by showing both outcomes from the earlier exploratory adaptive-arm analysis, then transition from choosing when to prompt to choosing what an AI coach says. The direction amplifies the logged learned policy relative to reference probability .8: increase notification odds where the logged probability is above .8 and decrease them below .8, using g_u(H_u)=clip((p_u(H_u)-.8)/.05,-1,1), where p_u(H_u) is the logged notification probability. Clipping caps the direction at -1 and +1: it equals +1 for p at least .85, -1 for p at most .75, and zero at .8. The .05 width and .8 reference agree with the historical saved run manifest and code. App-opening derivatives are -0.125 [-0.238,-0.011] in months 3–4 and -0.083 [-0.147,-0.018] in months 5–6. SBP-improvement derivatives for the same rows are +17.189 [4.560,29.818] and +11.356 [1.956,20.755]. Positive SBP improvement means lower final SBP, because the historical utility is baseline-adjusted final SBP multiplied by -0.1. Thus the point estimates suggest less engagement alongside improved SBP, rather than increased SBP. These are earlier direct-score estimates, separate from the current fixed-policy pooled complete-utility analysis of baseline-minus-final SBP. Do not compare the raw magnitudes across the two analyses or treat engagement as a validated clinical surrogate. The reported pointwise intervals for both outcomes are descriptive and omit cross-person dependence from the pooled adaptive learner. Do not call them validated statistical significance, observed mmHg reductions, finite replacement-policy effects, or pJITAI-versus-control efficacy contrasts. The phases are not independent replications. Discuss the additional inference orally. Source: historical lowsalt4life_table_pjitai_secondary.tex rows 8 and 10; lowsalt4life_all_estimates.csv; application_lowsalt4life/analysis.py add_distal_utilities; historical run manifest. No reanalysis or manuscript changes.
 :::
 
-## Extension to AI coaching {.divider}
+## The future of mHealth: AI health coaches {.divider .future-coaching}
 
 ::: {.eyebrow}
 Future directions
@@ -629,7 +640,7 @@ Later outcome $Y$: activity or self-management after coaching. Dialogue and endp
 Slide 24 · 0:40. Walk through prompt, AI response, follow-up prompt, AI response, then a later outcome. The prompts can depend on earlier replies, so the relevant history contains the entire preceding exchange and any generator state needed to define the response law. In this setting the replies are stochastic draws, while their full-response probabilities are unavailable to the analyst. A conditional response law still exists; unknown probability does not mean that the sampling mechanism is undefined. The intervention action is the full AI response, not the human prompt or a single word. End-of-program activity or self-management is a hypothetical coaching endpoint, not an observed result. The short dialogue is an invented teaching example, with no participant transcript or medical recommendation represented as study data. Source: original matching conversation schematic, figures/research/llm/conversation-diagrams.json; general-action framework in the supplied working note.
 :::
 
-## Tilt whole responses toward a named behavior. {.compact .center-math}
+## Stochastic responses enable inference on incremental effects through replay {.compact .center-math}
 
 ::: {.eyebrow}
 Changing the response distribution
