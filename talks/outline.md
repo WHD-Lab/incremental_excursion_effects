@@ -35,8 +35,8 @@ The broad evaluation question (6) leads to an immediate-versus-later engagement 
 | 11 | Differentiating the product leaves a sum of centered actions. | 1:35 |
 | 12 | Uniform increases versus reallocation by engagement | 1:05 |
 | 13 | Bellman fits supply the augmentation mean | 1:45 |
-| 14 | Predicting utility can leave precision unused. | 0:35 |
-| 15 | Fit on other participants, then quantify uncertainty. | 0:55 |
+| 14 | Efficiency theory guides additional precision gains | 0:35 |
+| 15 | Standard cross-fitting for inference | 0:55 |
 | 16 | Control gains depend on the state dynamics. | 1:25 |
 | 17 | The case study evaluates the fixed-policy arm. | 1:10 |
 | 18 | Engagement estimates are positive, with substantial uncertainty. | 1:15 |

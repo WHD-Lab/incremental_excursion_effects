@@ -350,7 +350,7 @@ The case study's random-denominator engagement average uses complete-utility fit
 Slide 13 · 1:45. Introduce the outcome mean directly, instead of a generic control coefficient. m predicts the complete utility from pre-decision history and the action. The first term multiplies its prediction residual by the centered randomized action; the second adds the model's action contrast with known design weight p(1-p). Average these contributions over participants. Hats denote working fits; participant and fold indices are suppressed here and made explicit on the cross-fitting slide. This has the familiar doubly robust-style residual-plus-model-contrast form. The precise robustness claim here is known-design validity: for any integrable fixed working m, the modeled terms cancel in expectation because E[(A-p)m(H,A)|H]=p(1-p){m(H,1)-m(H,0)}. With independently trained fits the same statement holds conditionally on training. Do not claim that a correct mean model rescues an incorrect assignment probability: this trial-relative derivative also depends on p through p(1-p). The mean model need not be correctly specified when p is known, but fitting quality affects precision and improvement is not automatic. For fixed-weight additive utility with a predictable prefix, construct matched means as known past utility plus a fitted tail Q. Fit Q backward to next weighted response plus next fitted V, then average the two action values with known trial probabilities. All fits stay within training folds. This is one way to estimate the mean, not a requirement that the working regressions be correctly specified. The case study's engagement average has a random future observation count in its denominator, so it uses direct complete-utility fits instead. The full Q/V recursion is in the Bellman backup and the detailed matched-fit substitution is in the following backup. More fitted controls need not reduce variance. Source: main.tex augmented estimation and full-versus-tail discussion; supplement Proposition on complete-utility augmentation.
 :::
 
-## Predicting utility can leave precision unused.
+## Efficiency theory guides additional precision gains
 
 :::: {.cols .two .ruled}
 
@@ -376,7 +376,7 @@ These describe variation ordinary continuation regression can miss. The simulati
 Slide 14 · 0:35. Give C and F as intuition only for precision left after ordinary continuation regression. Do not introduce their algebra or fitting algorithms in the main talk. C concerns the variation later treatment draws leave in earlier score contributions; it can be addressed using action contrasts from the same ordinary Q fits. F concerns how today's treatment changes later treatments' contribution to downstream value. At the true continuations these explain the remaining efficiency gap. They can cancel, and fitting additional corrections has a cost, so neither component is a promise of a separate variance gain. The simulation comparisons illustrate small remaining gaps, useful C gains, and additional F gains. Formal definitions remain available in backup for questions. Source: main.tex Section 5 efficiency decomposition and estimator ladder.
 :::
 
-## Fit on other participants, then quantify uncertainty.
+## Standard cross-fitting for inference
 
 :::: {.steps}
 

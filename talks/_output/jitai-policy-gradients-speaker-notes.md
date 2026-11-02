@@ -329,7 +329,7 @@ full-versus-tail discussion; supplement Proposition on complete-utility
 augmentation.
 
 
-## 14. Predicting utility can leave precision unused.
+## 14. Efficiency theory guides additional precision gains
 
 Slide 14 · 0:35. Give C and F as intuition only for precision left
 after ordinary continuation regression. Do not introduce their algebra
@@ -346,7 +346,7 @@ backup for questions. Source: main.tex Section 5 efficiency
 decomposition and estimator ladder.
 
 
-## 15. Fit on other participants, then quantify uncertainty.
+## 15. Standard cross-fitting for inference
 
 Slide 15 · 0:55. Participants are independent units; visits are
 dependent. Cross-fit the whole procedure. For a fixed start, average

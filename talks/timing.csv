@@ -12,8 +12,8 @@ slide,headline,section,seconds
 11,Differentiating the product leaves a sum of centered actions.,Methods,95
 12,Uniform increases versus reallocation by engagement,Methods,65
 13,Bellman fits supply the augmentation mean,Methods,105
-14,Predicting utility can leave precision unused.,Methods,35
-15,"Fit on other participants, then quantify uncertainty.",Methods,55
+14,Efficiency theory guides additional precision gains,Methods,35
+15,"Standard cross-fitting for inference",Methods,55
 16,Control gains depend on the state dynamics.,Simulations,85
 17,The case study evaluates the fixed-policy arm.,Case study,70
 18,"Engagement estimates are positive, with substantial uncertainty.",Case study,75
