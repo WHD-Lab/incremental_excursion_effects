@@ -1,4 +1,0 @@
-x_value phase_index estimate ci_low_delta ci_high_delta n_decision_points n_participants
-0.88 1 0.050596048 0.26905455 0.26905455 225 74
-1.88 2 0.24250955 0.19578777 0.19578777 152 62
-2.88 3 0.11044167 0.10563976 0.10563976 114 39

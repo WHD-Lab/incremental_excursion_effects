@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-02",
+  "purpose": "Rebuild after current-result relocation; no reanalysis",
+  "commands": [
+    "latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex supplement.tex (two passes; main rebuilt after a concurrent save restored old paths)"
+  ],
+  "source_sha256": {
+    "main.tex": "cc980875c57273b9e5e0b77b8dda02fe9ec46eab1a4f3d25fe288e4d92ed6348",
+    "supplement.tex": "b022d60fc51abbdd20aedae9e3d15045fd7b4508ef71a553583b12cfdf336eec",
+    "efficiency_benchmarks.tex": "d2a018c8ef4ce1dd906901acfe44580a4af9d2aaadde739afb484f36c63049a5",
+    "main.bib": "7d0878a7db06de0b4105c99558e0143e35fa4b8e6d8ca4ce5299857228bda0da"
+  },
+  "outputs": {
+    "main.pdf": {
+      "pages": 34,
+      "sha256": "2e719438fb21498915063cf6521aa81634d8c3d43bc397b1fd31ac1e440fa348"
+    },
+    "supplement.pdf": {
+      "pages": 32,
+      "sha256": "e7febb07bb7a344bfc5497d1718d078085e44e4bc14c2571fb4273cc9c368011"
+    }
+  },
+  "saved_result_inputs": {
+    "main": [
+      "results/application/pooled/paper/lowsalt4life_prior_engagement_curve_direct_not_opened.dat",
+      "results/application/pooled/paper/lowsalt4life_prior_engagement_curve_direct_opened.dat",
+      "results/application/pooled/paper/lowsalt4life_prior_engagement_curve_not_opened.dat",
+      "results/application/pooled/paper/lowsalt4life_prior_engagement_curve_opened.dat",
+      "results/application/pooled/paper/lowsalt4life_prior_engagement_curve_pgfplots.tex",
+      "results/application/pooled/paper/lowsalt4life_table_augmented_direct.tex",
+      "results/simulations/estimator_comparison/section72_caption.tex",
+      "results/simulations/estimator_comparison/section72_summary.tex",
+      "results/simulations/future_path/figures/sim_future_path_effects.pdf",
+      "results/simulations/future_path/tables/sim_figure_caption.tex",
+      "results/simulations/future_path/tables/sim_summary.tex",
+      "results/simulations/future_path/tables/sim_table_caption.tex",
+      "results/simulations/signed_directions/section73_augmented_caption.tex",
+      "results/simulations/signed_directions/section73_augmented_summary.tex"
+    ],
+    "supplement": [
+      "results/application/activation_policy/paper_summary/adaptive_plugin_candidates.tex",
+      "results/application/activation_policy/paper_summary/late_sbp_budgets.tex",
+      "results/application/activation_policy/paper_summary/late_sbp_probabilities.tex",
+      "results/application/activation_policy/paper_summary/late_sbp_sensitivity.tex",
+      "results/application/pooled/paper/lowsalt4life_table_efficiency_comparison.tex",
+      "results/application/pooled/paper/lowsalt4life_table_signed_directions.tex",
+      "results/simulations/signed_directions/section73_standardization.tex",
+      "results/simulations/signed_directions/section73_standardized_summary.tex",
+      "results/simulations/signed_directions/section73_summary.tex"
+    ]
+  },
+  "saved_result_sha256": {
+    "results/application/activation_policy/paper_summary/adaptive_plugin_candidates.tex": "770e551866f9ad363c8fbdb286dffeacf9252e8e4d34ea61655d81300ee0e609",
+    "results/application/activation_policy/paper_summary/late_sbp_budgets.tex": "f0a04741d53f1e93b4fd74b4c6ee92305519095cb1dce15e282da25550447e10",
+    "results/application/activation_policy/paper_summary/late_sbp_probabilities.tex": "249e3b487a0b97c1997c2bfff078dccf38a0cd2f09a9f838affabf94d82dee6a",
+    "results/application/activation_policy/paper_summary/late_sbp_sensitivity.tex": "f1edb1b02ed989ee8c739c7cebb1cc9a9c2f14463fcca9b27c60aace5b8c6591",
+    "results/application/pooled/paper/lowsalt4life_prior_engagement_curve_direct_not_opened.dat": "9a3cdfe567cb53f7c083b98e11943442748b63a83c711a97e26501161b23f7d7",
+    "results/application/pooled/paper/lowsalt4life_prior_engagement_curve_direct_opened.dat": "deb1c83dd3e9e2c83c16f781a0486a96a9e277041a0cf23f261012ee6dc57779",
+    "results/application/pooled/paper/lowsalt4life_prior_engagement_curve_not_opened.dat": "58bb838c9238fa7753b92fc7afb9e5e6a933157a8dc57d6eaf79beecbd0133e7",
+    "results/application/pooled/paper/lowsalt4life_prior_engagement_curve_opened.dat": "bb3c26eba9d277a835e5a64a160bd840e618ca15db403cacb2cda39f0c5b4ed0",
+    "results/application/pooled/paper/lowsalt4life_prior_engagement_curve_pgfplots.tex": "8780cdb202443369c834925b17d97cb4e492d10b07fd6ca4530ed8ef798a5efa",
+    "results/application/pooled/paper/lowsalt4life_table_augmented_direct.tex": "2d57acf2a0f363aad288ec579cd1730e549671f31813b6a4fbb0d36da4185c30",
+    "results/application/pooled/paper/lowsalt4life_table_efficiency_comparison.tex": "a024ebc82ccadfc3a50be588662c9a60b673300d7cf85bf59cb884c0ca706d68",
+    "results/application/pooled/paper/lowsalt4life_table_signed_directions.tex": "e8fc8008126539baa8c5324736ffd0a0561747576c0f79be15bb44b7377a7533",
+    "results/simulations/estimator_comparison/section72_caption.tex": "b72f7fda9d50f64699d539ba01590ad131c00b4c7fb04fb97cf543ea57f7e6c3",
+    "results/simulations/estimator_comparison/section72_summary.tex": "7549eee9764c62d516ebc861b45bab34286dbd35a8e8cc6a25c5f7582fc17f1b",
+    "results/simulations/future_path/figures/sim_future_path_effects.pdf": "9220e30d743852bcc5fb88724ef2ba4ca2b702e90d4f1a32c2ffef4876e89590",
+    "results/simulations/future_path/tables/sim_figure_caption.tex": "8b0d05d78366a5b57ddcc7763139c33129d4c0772edb26b9336fb08fa7ff360e",
+    "results/simulations/future_path/tables/sim_summary.tex": "566b32a96777eadefeaa55fefd00b1bf5717848e7ddae28043c9aec170e43320",
+    "results/simulations/future_path/tables/sim_table_caption.tex": "5bd8ca851a8cdd424198288fd3857274adba5feab2522e055d0fb267460273a8",
+    "results/simulations/signed_directions/section73_augmented_caption.tex": "0b5619c8c038db9f193dc098b2fe213570ab4859b45903b1cd4f15cb5234f333",
+    "results/simulations/signed_directions/section73_augmented_summary.tex": "58d060d1874f4a45bbed5280227722b0edc657affc6a5d6da0ea7bd4c069ec77",
+    "results/simulations/signed_directions/section73_standardization.tex": "60abcecfca74142ed8688837741013bdb7b9f82a3a3e969e9a428731e7ae2a57",
+    "results/simulations/signed_directions/section73_standardized_summary.tex": "dd8d7655a7ae2691705aeb95cfc6611f0802778184d9aaf16f716590679a35d8",
+    "results/simulations/signed_directions/section73_summary.tex": "bffaabfc7a85393565b518f29e6425f76406087a7f83de8120f3fe10d5a7bae9"
+  },
+  "tests": {
+    "tests": "741",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "43.810"
+  },
+  "checks": {
+    "retained_artifacts": 154,
+    "simulation_families": 5,
+    "undefined_references": 0,
+    "overfull_boxes": 0,
+    "visual_pages": {
+      "main": [
+        23,
+        26
+      ],
+      "supplement": [
+        20,
+        21,
+        28,
+        29,
+        31
+      ]
+    },
+    "note": "Existing supplement stable-label rerun warning retained."
+  }
+}

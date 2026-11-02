@@ -1,0 +1,13 @@
+LowSalt4Life local activation-policy analysis
+
+Separate alternatives activate at the first eligible visit on/after days 0, 60 or 120, then continue through observed follow-up. Labels 0--2, 2--4 and 4--6 identify activation thresholds; they do not impose an upper activation window. These alternatives are not stitched into one changing policy. All represented arm participants enter each mean, with zero score/metric contributions when no activation occurs. This is distinct from the paper's phase-average over every eligible start.
+
+Primary gradient: participant-cross-fitted pooled complete-utility augmentation, no C/F. Q fits share parameters across all start/future pairs and are evaluated at operational activation starts. Engagement uses observed future-average opening, not daily/all app use. SBP utility is fixed (baseline_sbp-last_sbp)/10. No endpoint residualizer or removed prefix. Chronological source row order and finalized preceding engagement/observed status before the next visit are assumptions accepted for this paper, not verified by calendar dates.
+
+Fixed arm uses dosage, context and prior engagement jointly. Adaptive arm adds clipped logged-policy amplification. Adaptive results are EXPLORATORY around the realized logged reference: shared learning couples participants and can affect both the policy target and covariance. No adaptive policy-improvement certificate or formal update/retain recommendation is issued. Nominal gains/LCBs in adaptive outputs are descriptive only.
+
+The covariance is that of the estimated joint gradient, already divided by n once. Within each policy, one ellipsoid covers all feature combinations and budget choices. Family alpha is Bonferroni-adjusted over the prespecified activation and outcome choices; adaptive analyses do not add certified claims. Both outcomes are analyzed separately. Primary budget is fixed before examining results; the remaining budgets are sensitivity checks.
+
+A positive lower bound concerns first-order local gain, not finite policy value. Optimization is on an estimated path-KL ball followed by conservative uniform probability shrink, so it need not solve the joint probability-constrained optimum. Bounds hold for all six context/prior patterns and, for adaptive candidates, the reported logged-p range. No probabilities are clipped. Exact reference KL uses KL(q||p) on observed histories; it is not a forecast or a certificate of interventional population path KL.
+
+The review ZIP contains only explicit aggregate files, including policy-rule coefficients. Keep input data, nuisance models, individual contributions, identities and any policy_error.log private. Review small aggregate cells locally before sharing. No policy is deployed.

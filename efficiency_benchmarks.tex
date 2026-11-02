@@ -1,6 +1,6 @@
 % Numerical sources: saved summary.csv, paired_comparisons.csv, oracle
-% diagnostics and run_manifest.json in refactor_20261027/efficiency_ladder.
-% All retained table entries were checked against the full refactor_20261027 rerun.
+% diagnostics and run_manifest.json in results/simulations/efficiency_ladder.
+% Retained entries come from the verified October 27, 2026 rerun.
 \subsection{Efficiency benchmarks}
 \label{app:efficiency-benchmarks}
 
@@ -86,6 +86,6 @@ Precision gains do not ensure nominal coverage (Table~\ref{tab:core-efficiency-c
 
 Pre-start decisions contribute to the fitted gain as well. Keeping the same $Q$ fits, subtracting $F$ at all decisions rather than only at $k\ge t$ gives variance ratios $0.929$ ($0.897$, $0.962$) at $n=100$ and $0.918$ ($0.885$, $0.952$) at $n=300$. This comparison concerns the fixed-start marginal derivative; pre-start controls cannot generally be transferred unchanged to a moderator-specific target.
 
-The complete results are saved under \path{simulation_study/output/refactor_20261027/} in \path{efficiency_ladder/}, with seed $20261021$. Replicate records, summaries, paired comparisons, oracle diagnostics, and source/output manifests retain all eight fitted estimators and all six cells.
+The \href{https://github.com/WHD-Lab/incremental_excursion_effects/tree/main/results/simulations/efficiency_ladder}{complete efficiency results}, generated with seed $20261021$, retain replicate records, summaries, paired comparisons, oracle diagnostics, and source/output manifests for all eight fitted estimators and all six cells. The accompanying \href{https://github.com/WHD-Lab/incremental_excursion_effects/tree/main/results/simulations/efficiency_design}{exact-design calculations} record the population targets and variance comparisons; the \href{https://github.com/WHD-Lab/incremental_excursion_effects/blob/main/simulation_study/DESIGNS_AND_RESULTS.md}{simulation reproduction guide} gives the execution protocols.
 
 These regimes were selected using oracle diagnostics and pilot work to illustrate potential gains. They are not calibrated to app engagement: the Gaussian state permits $b+\kappa L_k$ to change sign. The comparisons complement the MRT simulation and case study, without establishing how common these gains are or their size for the application's phase-pooled target.

@@ -1,4 +1,0 @@
-phase,n_active,decision,linearized_improvement,lcb_linear
-0--2,101,retain,0.0,0.0
-2--4,95,retain,0.0,0.0
-4--6,83,update,0.053699228210729096,0.0006570479821455047

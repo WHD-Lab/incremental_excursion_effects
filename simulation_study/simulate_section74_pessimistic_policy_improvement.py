@@ -604,6 +604,8 @@ def main() -> None:
         script_path=Path(
             "simulation_study/simulate_section74_pessimistic_policy_improvement.py"
         ),
+        source_paths=(Path(__file__).with_name("section74_evaluation.py"),
+                      Path(__file__).with_name("section74_policy.py")),
         command=command,
         parameters={
             "sample_sizes": n_grid,

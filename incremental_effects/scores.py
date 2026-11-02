@@ -19,6 +19,7 @@ def assignment_arrays(actions, probabilities):
 
 
 def direction_array(directions, shape):
+    """Broadcast a scalar tilt or validate ordered vector tilt coordinates."""
     if directions is None:
         return np.ones(shape)
     values = np.asarray(directions, dtype=float)
@@ -54,6 +55,7 @@ def _directed_sum(terms, directions):
 
 
 def direct_contributions(actions, probabilities, utility, directions=None):
+    """Return U times the accumulated assignment score, one row per person."""
     actions, probabilities = assignment_arrays(actions, probabilities)
     utility = np.asarray(utility, dtype=float)
     if utility.shape != (len(actions),) or not np.all(np.isfinite(utility)):
@@ -97,16 +99,28 @@ def past_score_control(actions, probabilities, q0, q1, directions=None, *, contr
 
 
 def future_score_control(actions, probabilities, future):
-    """Subtract predictable scalar/vector future-gradient action contrasts."""
+    """Return the predictable future-gradient control to subtract from a score.
+
+    This function returns the control itself with a positive sign; callers
+    subtract it from their participant contribution exactly once.
+    """
     actions, probabilities = assignment_arrays(actions, probabilities)
     future = np.asarray(future, dtype=float)
-    if future.ndim not in (2, 3) or future.shape[:2] != actions.shape or not np.all(np.isfinite(future)):
+    if (future.ndim not in (2, 3) or future.shape[:2] != actions.shape
+            or (future.ndim == 3 and future.shape[2] < 1)
+            or not np.all(np.isfinite(future))):
         raise ValueError("future must be finite with shape (n,T) or (n,T,d)")
     residual = actions - probabilities
     return np.sum(future * (residual if future.ndim == 2 else residual[..., None]), axis=1)
 
 
 def tail_utilities(outcomes, weights):
+    """Sum weighted realized rewards from each decision through the horizon.
+
+    Weights retain their original scale and may be signed. Treating these tails
+    as equivalent to a full utility requires a predictable discarded prefix;
+    this arithmetic helper cannot establish that scientific condition.
+    """
     outcomes, weights = np.asarray(outcomes, dtype=float), np.asarray(weights, dtype=float)
     if outcomes.ndim != 2 or weights.shape != (outcomes.shape[1],):
         raise ValueError("outcomes must have shape (n,T), weights (T,)")

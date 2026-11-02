@@ -58,7 +58,7 @@ from pathlib import Path
 import numpy as np
 
 if __package__:
-    from .provenance import shared_source_hashes
+    from .provenance import shared_source_hashes, study_source_hashes
     from .section72_73_common import (
         SimConfig,
         baseline_config,
@@ -74,7 +74,7 @@ if __package__:
         utility_weights,
     )
 else:
-    from provenance import shared_source_hashes
+    from provenance import shared_source_hashes, study_source_hashes
     from section72_73_common import (
         SimConfig,
         baseline_config,
@@ -92,6 +92,7 @@ else:
 
 
 from incremental_effects.inference import standard_error
+from incremental_effects.continuation import ridge_regression
 from incremental_effects.scores import augmented_contributions
 
 
@@ -332,19 +333,14 @@ def fit_control_variate_gamma(
 
     Controls are scaled but not centered. Avoiding centering preserves the
     population zero-mean property of C after applying training-fold scales.
+    The shared ridge primitive owns the solve and historical pseudoinverse
+    fallback; scaling and the finite-policy control construction belong here.
     """
     scale = np.std(controls, axis=0, ddof=1)
     scale = np.where(scale > 1e-12, scale, 1.0)
     x = controls / scale
     design = np.column_stack([np.ones(y.shape[0], dtype=float), x])
-    penalty = np.eye(design.shape[1], dtype=float) * ridge
-    penalty[0, 0] = 0.0
-    lhs = design.T @ design + penalty
-    rhs = design.T @ y
-    try:
-        beta = np.linalg.solve(lhs, rhs)
-    except np.linalg.LinAlgError:
-        beta = np.linalg.pinv(lhs) @ rhs
+    beta = ridge_regression(design, y, ridge, singular_fallback="pinv")
     return beta[1:], scale
 
 
@@ -856,6 +852,8 @@ def main() -> None:
     ]
     manifest = {
         "shared_estimation_sources": shared_source_hashes(),
+        "source_hashes": study_source_hashes(Path(__file__),
+                                             Path(__file__).with_name("section72_73_common.py")),
         "script": "simulation_study/simulate_product_weight_variance.py",
         "script_sha256": sha256(Path(__file__).resolve()),
         "command": " ".join(["python3", *sys.argv]),

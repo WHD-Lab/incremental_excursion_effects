@@ -30,11 +30,11 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'talks/figures/research'
-MOTIVATION = ROOT / 'aim1_simulation_example/paper_run/future_path/tables/sim_time_series_summary.csv'
-REGIMES = ROOT / 'simulation_study/output/efficiency_ladder_core_20261021_recovered/paired_comparisons.csv'
-PERFORMANCE = ROOT / 'simulation_study/output/section72_structured_20261023/section72_summary.csv'
-APPLICATION = ROOT / 'application_lowsalt4life/output/pooled_paper_20261023/paper/table_cells.csv'
-PRIOR_ENGAGEMENT = ROOT / 'application_lowsalt4life/output/pooled_paper_20261023/paper/figure2_cells.csv'
+MOTIVATION = ROOT / 'results/simulations/future_path/tables/sim_time_series_summary.csv'
+REGIMES = ROOT / 'results/simulations/efficiency_ladder/paired_comparisons.csv'
+PERFORMANCE = ROOT / 'results/simulations/estimator_comparison/section72_summary.csv'
+APPLICATION = ROOT / 'results/application/pooled/paper/table_cells.csv'
+PRIOR_ENGAGEMENT = ROOT / 'results/application/pooled/paper/figure2_cells.csv'
 NAVY, MAIZE, LIGHT, GRAY, INK = '#00274C', '#FFCB05', '#F2F5F8', '#8493A2', '#172534'
 plt.rcParams.update({
     'font.family': 'DejaVu Sans', 'font.size': 18,

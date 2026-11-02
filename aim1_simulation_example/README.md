@@ -12,16 +12,22 @@ Python does not provide those packages.
 
 ## Authoritative paper run
 
+The retained run is now in
+[`results/simulations/future_path/`](../results/simulations/future_path/), alongside
+the other current paper results. Its generation manifest and source snapshot
+retain the October 27 provenance. Earlier `paper_run/` copies were removed;
+historical prototype outputs remain available in Git history at `7a67f507`.
+
 From the repository root, run:
 
     python3 aim1_simulation_example/simulate_future_path_motivation.py \
       --n 300 --t 100 --r 1000 --seed 20260630 \
       --directions common,personalized \
-      --out aim1_simulation_example/paper_run/future_path
+      --out scratch/future_path
 
 The script writes the generated TeX and CSV tables, generated table and figure
 captions, time-series CSV, PDF figure, and run_manifest.json under
-aim1_simulation_example/paper_run/future_path. The manifest records
+the supplied scratch directory. The manifest records
 the seed, sample size, number of replicates, horizon, utility, directions,
 generation command, Git commit, and output hashes.
 

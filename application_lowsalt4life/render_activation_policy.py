@@ -7,8 +7,11 @@ manuscripts. Original run artifacts and their manifests remain unchanged.
 Run from the repository root, for example::
 
     python -m application_lowsalt4life.render_activation_policy \
-      --input application_lowsalt4life/output/activation_policy_20261023 \
-      --out application_lowsalt4life/output/activation_policy_20261023/paper_summary
+      --input results/application/activation_policy \
+      --out /path/to/new/activation_paper_summary
+
+The source hashes in the saved run must match the analysis-source version used
+for rendering. Existing paper_summary files are ready to use without rerunning.
 """
 
 from __future__ import annotations
@@ -23,6 +26,7 @@ import numpy as np
 import pandas as pd
 
 from .policy_optimization import chi_square_quantile
+from .provenance import SHARED_SOURCE_FILES, source_path
 
 
 DAYS = (0.0, 60.0, 120.0)
@@ -97,10 +101,14 @@ def load_review(directory: Path) -> tuple[dict, dict[str, pd.DataFrame]]:
         raise ValueError("The reviewed activation analysis contract does not match this renderer.")
     if set(manifest.get("output_sha256", {})) != ALLOWLIST:
         raise ValueError("The review manifest differs from the explicit aggregate allowlist.")
-    if set(manifest.get("source_sha256", {})) != SOURCE_FILES:
+    source_names = set(manifest.get("source_sha256", {}))
+    # Frozen pre-core bundles retain their original source contract. New runs
+    # must record the entire shared numerical implementation as well.
+    current_sources = SOURCE_FILES | SHARED_SOURCE_FILES | {"provenance.py"}
+    if source_names != SOURCE_FILES and source_names != current_sources:
         raise ValueError("The review manifest has unexpected analysis-source provenance.")
     for name, digest in manifest["source_sha256"].items():
-        if _digest(Path(__file__).with_name(name)) != digest:
+        if _digest(source_path(name)) != digest:
             raise ValueError(f"Use the reviewed analysis-source version before rendering: {name}")
     for name, digest in manifest["output_sha256"].items():
         if _digest(directory / name) != digest:

@@ -1,10 +1,26 @@
-# LowSalt4Life application analysis scaffold
+# LowSalt4Life application analysis
 
 This directory contains the reproducible analysis scaffold for the
 LowSalt4Life 2 application section in `main.tex`. It is designed to
 be run by an analyst with access to the private merged decision-point dataset
 `engage_distal.csv`. The repository intentionally does not contain real
 LowSalt4Life data.
+
+The checked-in results have one home, [results/application](../results/application/):
+
+| Result | Location |
+| --- | --- |
+| Current engagement/SBP estimates and Figure 2 | [pooled](../results/application/pooled/) |
+| Activation-policy estimates and manuscript summary tables | [activation_policy](../results/application/activation_policy/) |
+| Recursive-fit diagnostics cited in the supplement | [recursive_sensitivity](../results/application/recursive_sensitivity/) |
+
+These folders retain complete approved aggregate bundles and their original
+run manifests. The pooled folder also holds an immutable `reference/` directory:
+its four reference CSVs and original `reference_manifest.json` verify future runs.
+Older result sets are recoverable from Git history. `reproduce_paper` retrieves
+the original 37 artifacts and source files from its pinned commit; they are no
+longer duplicated under this code directory. New private analyses still write
+to a new directory outside the repository before disclosure review.
 
 For the next paper run, use **pooled complete-utility estimation and same-fit
 Figure 2** in [RUN_ANALYSES.md, Section 0](RUN_ANALYSES.md#0-pooled-complete-utility-results-and-figure-2).
@@ -71,10 +87,44 @@ are a workflow constraint, not an enforced operating-system access boundary.
 
 ## Data contract
 
-The analysis module is `application_lowsalt4life.analysis`. Its main interface
-is `prepare_analysis_frame(...)` or `prepare_data(...)` followed by
-`make_all_estimates(...)`; tests use that seam directly. The
-`analyze_engage_distal.py` script is the CLI and artifact-writing adapter.
+### Estimation code map
+
+The numerical primitives are shared with the simulations in
+[`incremental_effects/`](../incremental_effects/README.md). Application modules
+define the observed-history features, participant folds, variable-length
+start/future pairs, utility responses and participant aggregation. They call
+the shared OLS/ridge solvers, augmented/F scores, SEs, covariance and Wald
+intervals; they do not maintain separate copies of those calculations.
+
+| Entry point | Estimation owner | Purpose |
+| --- | --- | --- |
+| `compare_pooled` | `efficiency_comparison` | Current pooled complete-utility results and prior-engagement curves from the same held-out Q/F predictions; checks the approved aggregate reference. |
+| `compare_efficiency` | `efficiency_comparison` | Same pooled estimator, broader comparison outputs without the paper bundle/reference gate. |
+| `compare_recursive` | `recursive_comparison`, using pooled preparation and summaries | Separate stop-aware backward sensitivity. The response routing and feature model differ from pooled Q; all C/F comparisons within it share Q fits. |
+| `analyze_activation_policy` | `policy_activation` | One pooled Q fit per fold supplies the alternative activation thresholds; shared covariance feeds the policy optimizer. |
+| `analyze_policy` | `policy_estimation` | One operational start per participant, with plain/C/calibrated/direct gradients and a joint covariance. |
+| `analyze_engage_distal` | `analysis` | Historical tail tables and standardized ratios, retained for compatibility and subject to the documented tail-utility caveat. |
+| `reproduce_paper` | Frozen Git sources at the recorded reference commit | Exact historical replay; intentionally does not substitute today's implementation. |
+
+For fitting changes, edit `incremental_effects.continuation` unless the change
+concerns a working model, stage routing or fold protocol. Cached participant
+moments are formed on training participants only and passed to
+`ridge_from_moments`; dense stage fits call `ridge_regression`. Pair contributions
+are summed within participant before applying the shared inference functions.
+The phase ratio uses `(X_i - theta*M_i)/mean(M)` and includes zero-start
+participants in the declared cohort. Joint policy covariance is already divided
+by the cohort size when passed to the optimizer; do not divide it again.
+
+Current run manifests hash both application sources and their shared-core
+dependencies. Historical manifests retain their original hashes. The synthetic
+fixture and deterministic copies validate implementation, not study estimates;
+private-data reference verification remains an analyst-side check.
+
+Historical table preparation lives in `application_lowsalt4life.analysis`.
+Its interface is `prepare_analysis_frame(...)` or `prepare_data(...)` followed
+by `make_all_estimates(...)`; tests use that seam directly.
+`analyze_engage_distal.py` is its CLI and artifact-writing adapter. The current
+pooled comparison reuses preparation helpers and the estimator shown above.
 
 The analysis expects one row per eligible decision point, where a decision point
 is a detected grocery-store or restaurant context. Distal outcomes are copied to
@@ -277,7 +327,7 @@ Optional execution check using the repository's existing artificial fixture:
 ```powershell
 & $analysisPython -m application_lowsalt4life.compare_efficiency `
   --input '.\application_lowsalt4life\data\synthetic\engage_distal_synthetic.csv' `
-  --out '.\application_lowsalt4life\output\efficiency_synthetic_check' `
+  --out '.\scratch\application\efficiency_synthetic_check' `
   --synthetic-check --invalid-prob-action drop
 ```
 
@@ -328,7 +378,7 @@ has `status: complete` before reviewing its tables. Optional macOS fixture check
 ```bash
 .venv/bin/python -m application_lowsalt4life.compare_efficiency \
   --input application_lowsalt4life/data/synthetic/engage_distal_synthetic.csv \
-  --out "application_lowsalt4life/output/efficiency_synthetic_check_$(date +%Y%m%d_%H%M%S)" \
+  --out "scratch/application/efficiency_synthetic_check_$(date +%Y%m%d_%H%M%S)" \
   --synthetic-check --invalid-prob-action drop
 ```
 
@@ -365,11 +415,11 @@ The runner refuses to overwrite a nonempty output directory. Small-cell
 disclosure review remains the analyst's responsibility. Existing manuscript
 tables remain unchanged until the private analysis has been reviewed.
 
-After approving the aggregate files for sharing, copy only these ten named
-files to `application_lowsalt4life/output/efficiency_reviewed/<run-id>/`.
-That directory's [README](output/efficiency_reviewed/README.md) gives exact
-Windows and Mac copy commands. It is ignored by Git by default so results
-cannot be accidentally pushed before review. Do not copy the input CSV,
+After approving the aggregate files for sharing, share only the named aggregate
+files or the current runner's allowlisted review ZIP. Keep staging copies
+outside the repository. A reviewed replacement belongs under
+`results/application/` with its complete provenance; do not create another
+dated result tree beside the current results. Do not copy the input CSV,
 error logs, fitted models, or participant contributions. The completed manifest
 records source and output hashes so the later paper update can identify the
 exact analysis. No manuscript file is written by this runner.
@@ -471,20 +521,23 @@ nuisance models, individual probabilities, private input fingerprints, or error 
 Keep the complete output folder and any error log private. New local runs do
 not overwrite existing paper artifacts.
 
-The reviewed run used in the manuscript is archived at
-`output/activation_policy_20261023/`. Its 19 original aggregate files and run
-manifest are preserved unchanged. Reproduce the five compact summary tables
-and their numerical inputs from those aggregates with:
+The reviewed run used in the manuscript is at
+[results/application/activation_policy](../results/application/activation_policy/).
+Its original aggregate files, run manifest, and `paper_summary/` tables are
+preserved. The manuscript uses those saved tables directly. To regenerate the
+five compact summary tables, use the analysis-source version recorded by the
+run manifest and a fresh output directory:
 
 ```bash
 uv run --locked python -m application_lowsalt4life.render_activation_policy \
-  --input application_lowsalt4life/output/activation_policy_20261023 \
-  --out application_lowsalt4life/output/activation_policy_20261023/paper_summary
+  --input results/application/activation_policy \
+  --out /path/to/new/activation_paper_summary
 ```
 
-This validates the archived output hashes and writes only the derived tables
-and rendering manifest under `paper_summary/`; it does not refit models or
-read participant data. The tables retain the narrow late-BP finding, its
+This validates the saved output and source hashes and writes only derived
+tables and a rendering manifest; newer analysis-source hashes require the
+recorded version before rerendering. It does not refit models or read
+participant data. The tables retain the narrow late-BP finding, its
 direct-score sensitivity, and the exploratory status of personalized-arm
 calculations.
 
@@ -581,7 +634,7 @@ PowerShell terminal. For the existing synthetic fixture:
 ```powershell
 & $analysisPython -m application_lowsalt4life.analyze_policy `
   --input '.\application_lowsalt4life\data\synthetic\engage_distal_synthetic.csv' `
-  --out '.\application_lowsalt4life\output\policy_synthetic_check' `
+  --out '.\scratch\application\policy_synthetic_check' `
   --synthetic-check --invalid-prob-action drop
 ```
 
@@ -845,7 +898,7 @@ For a private-data-free smoke run, use the synthetic fixture:
 ```bash
 uv run python application_lowsalt4life/analyze_engage_distal.py \
   --input application_lowsalt4life/data/synthetic/engage_distal_synthetic.csv \
-  --out application_lowsalt4life/output/synthetic_check \
+  --out scratch/application/synthetic_check \
   --seed 20260706
 ```
 

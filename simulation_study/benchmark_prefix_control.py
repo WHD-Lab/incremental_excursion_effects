@@ -19,7 +19,7 @@ import numpy as np
 
 from incremental_effects.inference import interval_covers, standard_error
 
-from .provenance import shared_source_hashes
+from .provenance import study_source_hashes
 
 from .prefix_benchmark_design import (
     exact_prefix_diagnostics,
@@ -376,8 +376,7 @@ def main() -> None:
         "comparison": "Identical trajectories and outer folds for all methods.",
         "uncertainty": "Paired percentile bootstrap over Monte Carlo replicate IDs.",
         "oracle_rows": "Diagnostics only; true nuisance functions are unavailable in practice.",
-        "source_hashes": {**{str(path.relative_to(Path.cwd())): file_sha256(path)
-                            for path in code_paths}, **shared_source_hashes()},
+        "source_hashes": study_source_hashes(*code_paths),
     }
     write_run_manifest(
         args.out / "run_manifest.json", script_path=Path(__file__),
@@ -388,6 +387,7 @@ def main() -> None:
             "elapsed_seconds": time.perf_counter() - started,
         },
         scientific_design=design, outputs=outputs,
+        source_paths=tuple(code_paths),
     )
     print(json.dumps({"output": str(args.out), "datasets": len(jobs)}, indent=2))
 

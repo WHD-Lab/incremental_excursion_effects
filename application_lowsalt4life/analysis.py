@@ -32,6 +32,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from incremental_effects.continuation import least_squares, ridge_regression
+from incremental_effects.inference import standard_error, wald_interval
+from incremental_effects.scores import augmented_contributions
+
 
 REQUIRED_COLUMNS = {
     "pid",
@@ -300,7 +304,7 @@ def baseline_adjusted_utility(
         return adjusted
 
     design = np.column_stack([np.ones(mask.sum()), x.loc[mask].to_numpy()])
-    beta, *_ = np.linalg.lstsq(design, y.loc[mask].to_numpy(), rcond=None)
+    beta = least_squares(design, y.loc[mask].to_numpy())
     pred = design @ beta
     adjusted.loc[mask] = y.loc[mask].to_numpy() - (pred - pred.mean())
     return adjusted
@@ -333,15 +337,7 @@ def _fit_ridge(x: np.ndarray, y: np.ndarray, penalty: float) -> np.ndarray:
     if x_fit.size == 0:
         return np.zeros(x.shape[1], dtype=float)
 
-    ridge = penalty * np.eye(x_fit.shape[1], dtype=float)
-    ridge[0, 0] = 0.0
-    gram = x_fit.T @ x_fit
-    rhs = x_fit.T @ y_fit
-    try:
-        return np.linalg.solve(gram + ridge, rhs)
-    except np.linalg.LinAlgError:
-        coef, *_ = np.linalg.lstsq(gram + ridge, rhs, rcond=None)
-        return coef
+    return ridge_regression(x_fit, y_fit, penalty, singular_fallback="lstsq")
 
 
 def _tail_pair_frame(df: pd.DataFrame, pids: set[object]) -> pd.DataFrame:
@@ -483,7 +479,10 @@ def add_tail_augmented_app_open_pseudooutcomes(
             dtype=float
         )
         tail = valid_pairs["tail_target"].to_numpy(dtype=float)
-        common = (action - prob) * (tail - q_obs) + prob * (1.0 - prob) * (q1 - q0)
+        common = augmented_contributions(
+            action[:, None], prob[:, None], tail,
+            q_obs[:, None], q0[:, None], q1[:, None],
+        )
 
         start_idx = valid_pairs["start_idx"].to_numpy(dtype=int)
         for direction in DIRECTION_ORDER:
@@ -557,7 +556,7 @@ def estimate_from_subset(subset: pd.DataFrame, pseudo_column: str) -> float:
 def normal_ci(estimate: float, se: float) -> tuple[float, float]:
     if not np.isfinite(estimate) or not np.isfinite(se):
         return np.nan, np.nan
-    return float(estimate - 1.96 * se), float(estimate + 1.96 * se)
+    return wald_interval(estimate, se, critical_value=1.96)
 
 
 def net_ratio_reportable(d_net: float, d_move: float) -> bool:
@@ -626,7 +625,7 @@ def ratio_delta_summaries(
         arr = np.asarray(values, dtype=float)
         if arr.size < 2 or not np.all(np.isfinite(arr)):
             return np.nan
-        return float(np.std(arr, ddof=1) / np.sqrt(arr.size))
+        return standard_error(arr)
 
     result = dict(empty)
     theta_if = (totals["x"] - theta * totals["m"]) / mean_m

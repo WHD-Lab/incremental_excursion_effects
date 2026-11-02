@@ -59,19 +59,21 @@ The original study figure labels urinary sodium as primary and blood pressure am
 
 ## Scientific sources and scope
 
-The manuscript source is `../main.tex`, with Section 5 inlined. Scientific results continue to use the saved October 23 application and structured comparison; the deck uses saved estimates without refitting models or changing manuscript files.
+The manuscript source is `../main.tex`, with Section 5 inlined. Scientific results use the retained October 23 application and verified October 27 simulation runs; the deck uses saved estimates without refitting models or changing manuscript files.
 
 | Material | Source |
 |:---|:---|
 | LS4L study design and clinical goals | Original supplied `trial_design_pJITAI_2mo.pdf`; Dorsch et al., *American Heart Journal* 292 (2026), 107294, DOI 10.1016/j.ahj.2025.107294 |
 | Hierarchical logistic learning, Thompson sampling, and priors | Gonzalez et al., *Practical considerations when designing an online learning algorithm for an app-based mHealth intervention*, arXiv:2511.08719v1, Sections 2 and 3.3, Figure 3 |
-| Motivating paper simulation | `../aim1_simulation_example/paper_run/future_path/tables/` |
-| Structured estimator comparison | `../simulation_study/output/section72_structured_20261023/` |
-| Control-gain regimes | `../simulation_study/output/efficiency_ladder_core_20261021_recovered/` |
-| Current fixed-policy case study | `../application_lowsalt4life/output/pooled_paper_20261023/paper/` |
-| Earlier exploratory pJITAI results | `../application_lowsalt4life/output/lowsalt4life_table_pjitai_secondary.tex` and historical aggregate CSV |
+| Motivating paper simulation | `../results/simulations/future_path/tables/` |
+| Structured estimator comparison | `../results/simulations/estimator_comparison/` |
+| Control-gain regimes | `../results/simulations/efficiency_ladder/` |
+| Current fixed-policy case study | `../results/application/pooled/paper/` |
+| Earlier exploratory pJITAI results | [Frozen historical table](https://github.com/WHD-Lab/incremental_excursion_effects/blob/7a67f50774a045d541799b078f800b0c53c7bc61/application_lowsalt4life/output/lowsalt4life_table_pjitai_secondary.tex) and aggregate CSV at that commit |
 
 The question of overall pJITAI clinical impact motivates the talk. The paper estimates a local future-path derivative around the randomized trial policy, and its application analyzes 101 fixed-policy participants and 4,831 eligible starts. Pooled adaptive-arm inference is outside the paper's independent-trajectory theory. Engagement point estimates are positive but uncertain. Current SBP estimates depend on the delivery direction, and all current SBP intervals include zero. No private-data analyses or new simulations were performed to prepare this deck.
+
+The current figure generator reads the retained `results/` paths. Existing figure provenance records its original rendering inputs; the old aggregate files are recoverable at `7a67f507`. Repointed simulation inputs match those original values within floating-point roundoff, without refitting.
 
 ## Methods, simulations, and clinical results
 

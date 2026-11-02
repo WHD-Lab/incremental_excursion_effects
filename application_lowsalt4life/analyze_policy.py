@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
+from .provenance import source_hashes
 import sys
 import traceback
 
@@ -186,6 +187,7 @@ def write_outputs(result: dict, out: Path, args: argparse.Namespace) -> None:
     )
     source_names = (
         "analysis.py", "efficiency_comparison.py", "compare_efficiency.py",
+        "engagement_audit.py",
         "policy_estimation.py", "policy_optimization.py", "analyze_policy.py",
     )
     manifest = {
@@ -200,10 +202,7 @@ def write_outputs(result: dict, out: Path, args: argparse.Namespace) -> None:
         },
         "software": {"numpy": np.__version__, "pandas": pd.__version__,
                      "python": sys.version.split()[0]},
-        "source_sha256": {
-            name: hashlib.sha256((Path(__file__).parent / name).read_bytes()).hexdigest()
-            for name in source_names
-        },
+        "source_sha256": source_hashes(source_names, normalize_newlines=False),
         "analysis": estimation["metadata"],
         "privacy": "No input path, filename, participant IDs, row-level probabilities, "
                    "fitted models, or individual contributions are exported.",

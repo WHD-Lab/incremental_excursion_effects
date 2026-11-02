@@ -1,0 +1,7 @@
+outcome,activation_day,phase,gain,nominal_lower_bound,unit,formal_recommendation_available
+engagement,0.0,0--2,0.33592589392986566,-1.3789268332891185,percentage points,False
+engagement,60.0,2--4,0.24654763482425585,-0.8756286815698684,percentage points,False
+engagement,120.0,4--6,0.47675361692732526,-0.5018776326896753,percentage points,False
+sbp,0.0,0--2,0.5218964196942887,-1.0791924018137253,mmHg,False
+sbp,60.0,2--4,0.1683318075955183,-0.737059952307685,mmHg,False
+sbp,120.0,4--6,0.5099443565673227,-0.8615904897067866,mmHg,False

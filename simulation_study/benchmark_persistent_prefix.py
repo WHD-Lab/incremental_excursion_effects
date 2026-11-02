@@ -21,7 +21,7 @@ import numpy as np
 
 from incremental_effects.inference import interval_covers, standard_error
 
-from .provenance import shared_source_hashes
+from .provenance import study_source_hashes
 
 from .benchmark_prefix_control import METHODS, paired_comparisons, summarize
 from .persistent_state_design import (
@@ -159,8 +159,7 @@ def design_record(configs: dict, args: argparse.Namespace) -> dict:
         "configs": {name: asdict(cfg) for name, cfg in configs.items()},
         "parameters": {key: str(value) if isinstance(value, Path) else value
                        for key, value in vars(args).items()},
-        "source_hashes": {**{str(path.relative_to(Path.cwd())): file_sha256(path)
-                            for path in paths}, **shared_source_hashes()},
+        "source_hashes": study_source_hashes(*paths),
     }
 
 
@@ -325,6 +324,7 @@ def main() -> None:
         command="python -m simulation_study.benchmark_persistent_prefix " + " ".join(sys.argv[1:]),
         parameters={**design["parameters"], "elapsed_seconds": time.perf_counter() - started},
         scientific_design=design, outputs=outputs,
+        source_paths=tuple(Path(path) for path in design["source_hashes"]),
     )
     print(json.dumps({"output": str(args.out), "datasets": len(jobs)}, indent=2))
 

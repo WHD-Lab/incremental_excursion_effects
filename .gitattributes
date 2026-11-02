@@ -3,7 +3,11 @@
 
 # Frozen study manifests hash exact bytes. Preserve their data and source
 # line endings across Windows/macOS; generated SVG whitespace is intentional.
-simulation_study/output/*_2026102*/** -text -whitespace
+# Retained scientific payloads keep their generation bytes after relocation.
+results/simulations/** -text -whitespace
+results/application/** -text -whitespace
+results/provenance/simulation_20261027/** -text -whitespace
+results/manifest.json text eol=lf
 simulation_study/*.py text eol=lf
 simulation_study/section72_73_common.py -text whitespace=cr-at-eol
 tests/test_efficiency_ladder_*.py text eol=lf

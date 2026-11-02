@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-02",
+  "purpose": "JRSSB AI disclosure, data availability, and direct current-results links; no reanalysis",
+  "commands": [
+    "latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex supplement.tex",
+    "python results/verify.py"
+  ],
+  "source_sha256": {
+    "main.tex": "a2e776faeeb70f9d61b2e49d92ee1daeef843a1da867515c56261a62d959f89b",
+    "supplement.tex": "05b8326ebe74e345c16cc6bf48ca3f99f3f5c9e19f6d6e967232f2eeb85fa0e6",
+    "efficiency_benchmarks.tex": "0e50c7ec00d0a1549005ba4e119c263a8194010f03d11c6269ed73e04c26184e",
+    "main.bib": "7d0878a7db06de0b4105c99558e0143e35fa4b8e6d8ca4ce5299857228bda0da"
+  },
+  "outputs": {
+    "main.pdf": {
+      "pages": 35,
+      "sha256": "40d3117bb3bd747512ac55c700eeced79add3f5492c9463eac6decc063d316d1"
+    },
+    "supplement.pdf": {
+      "pages": 32,
+      "sha256": "41134f8a8a9a2feab8ddeb4ccbe09e1ed257131e5792c052cba94874748e24d2"
+    }
+  },
+  "checks": {
+    "github_local_targets": 11,
+    "github_links_in_pdfs": 17,
+    "retained_artifacts_verified": 154,
+    "visually_reviewed_pages": {
+      "main.pdf": [
+        30,
+        31
+      ],
+      "supplement.pdf": [
+        1,
+        22,
+        23,
+        29
+      ]
+    },
+    "undefined_references": false,
+    "overfull_boxes": false,
+    "remaining_warning": "Existing supplement label-rerun warning; cross-references resolved"
+  },
+  "publication_status": "Local changes, not committed or pushed; code DOI and restricted-data arrangements still pending"
+}

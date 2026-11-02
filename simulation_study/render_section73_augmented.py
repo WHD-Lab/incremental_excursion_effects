@@ -45,9 +45,10 @@ def render(source: Path, out: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    default = Path(__file__).parent / "output" / "section73_final"
+    root = Path(__file__).resolve().parents[1]
+    default = root / "results" / "simulations" / "signed_directions"
     parser.add_argument("--source", type=Path, default=default)
-    parser.add_argument("--out", type=Path, default=default)
+    parser.add_argument("--out", type=Path, default=root / "scratch" / "signed_directions_render")
     args = parser.parse_args()
     render(args.source, args.out)
 

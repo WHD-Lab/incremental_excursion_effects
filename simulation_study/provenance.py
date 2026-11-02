@@ -14,5 +14,18 @@ def shared_source_paths() -> tuple[Path, ...]:
 
 def shared_source_hashes() -> dict[str, str]:
     root = Path(__file__).resolve().parents[1]
-    return {str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()
+    return {path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
             for path in shared_source_paths()}
+
+
+def study_source_hashes(*paths: Path) -> dict[str, str]:
+    """Hash explicitly declared study adapters plus the shared engine.
+
+    This records current source for a new run; it does not rewrite or validate
+    frozen manifests. Callers supply every study-specific imported dependency.
+    Paths are repository-relative with forward slashes on every platform.
+    """
+    root = Path(__file__).resolve().parents[1]
+    sources = {Path(__file__).resolve(), *(Path(path).resolve() for path in paths)}
+    return {**{path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+               for path in sorted(sources)}, **shared_source_hashes()}

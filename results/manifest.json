@@ -1,0 +1,1296 @@
+{
+  "schema_version": 1,
+  "curated_date": "2026-11-02",
+  "source_commit": "7a67f50774a045d541799b078f800b0c53c7bc61",
+  "scope": "Current manuscript results and supporting exact/recursive diagnostics; no new study run.",
+  "hash_convention": "lf_text normalizes CRLF to LF; raw hashes preserve all bytes. Original generation manifests are immutable.",
+  "runs": [
+    {
+      "id": "future_path",
+      "directory": "simulations/future_path",
+      "generation_date": "2026-10-27",
+      "kind": "simulation"
+    },
+    {
+      "id": "estimator_comparison",
+      "directory": "simulations/estimator_comparison",
+      "generation_date": "2026-10-27",
+      "kind": "simulation"
+    },
+    {
+      "id": "signed_directions",
+      "directory": "simulations/signed_directions",
+      "generation_date": "2026-10-27",
+      "kind": "simulation"
+    },
+    {
+      "id": "efficiency_ladder",
+      "directory": "simulations/efficiency_ladder",
+      "generation_date": "2026-10-27",
+      "kind": "simulation"
+    },
+    {
+      "id": "efficiency_design",
+      "directory": "simulations/efficiency_design",
+      "generation_date": "2026-10-27",
+      "kind": "exact_design"
+    },
+    {
+      "id": "pooled",
+      "directory": "application/pooled",
+      "generation_date": "2026-10-23",
+      "kind": "application"
+    },
+    {
+      "id": "activation_policy",
+      "directory": "application/activation_policy",
+      "generation_date": "2026-10-23",
+      "kind": "application"
+    },
+    {
+      "id": "recursive_sensitivity",
+      "directory": "application/recursive_sensitivity",
+      "generation_date": "2026-10-23",
+      "kind": "application_diagnostics"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "application/activation_policy/ENGAGEMENT_DATA_AUDIT.txt",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/ENGAGEMENT_DATA_AUDIT.txt",
+      "sha256": "d0a2bfe7b87a49935b0807d428898529cd3e5b3e5d56769ef6e10920ffd3e99a",
+      "hash_mode": "lf_text",
+      "original_bytes": 9089,
+      "original_raw_sha256": "449b27d1af3a5f7bf905eabbd928a231c152373b33d44a32990a5d10af4a9b33"
+    },
+    {
+      "path": "application/activation_policy/READ_ME.txt",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/READ_ME.txt",
+      "sha256": "8ee7e99bff1e92d8ecb1ff9d4387d6c6202490993bede34f214c8c5fd174a184",
+      "hash_mode": "lf_text",
+      "original_bytes": 2744,
+      "original_raw_sha256": "0b50472d493a40601704938bdb486ab0628ed6de9d51eebb0f4740120c0cd427"
+    },
+    {
+      "path": "application/activation_policy/activation_manifest.json",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/activation_manifest.json",
+      "sha256": "3688b928e0eaa7afa895f38f59426f0986548c7dfd67e8804677a8a1d3fbf772",
+      "hash_mode": "lf_text",
+      "original_bytes": 6139,
+      "original_raw_sha256": "e2d483456a2c4f61c29a590654bb01ed688b9301512c82e21d0cae1017e46f24"
+    },
+    {
+      "path": "application/activation_policy/engagement_data_audit.json",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/engagement_data_audit.json",
+      "sha256": "73031ee6b61df1f0ceff815508d7fbe17d42cf92d1e96dbd19a0c04a6045d8c4",
+      "hash_mode": "lf_text",
+      "original_bytes": 7973,
+      "original_raw_sha256": "1afcdf03432c127d8dc5b5ff3b287fcf5f09d42ab5c5c70cca6c7a08965c74ce"
+    },
+    {
+      "path": "application/activation_policy/paper/policy_adaptive_engagement.csv",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/paper/policy_adaptive_engagement.csv",
+      "sha256": "85e967830c94ce6a5fb8ada572b2b1d51d8702a83b4a60d4a3bd5d83616f7c80",
+      "hash_mode": "lf_text",
+      "original_bytes": 162,
+      "original_raw_sha256": "69bf2f2aecbb73fe883babf9b864f729146786332bc17ef82db18ae22822e8df"
+    },
+    {
+      "path": "application/activation_policy/paper/policy_adaptive_engagement.tex",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/paper/policy_adaptive_engagement.tex",
+      "sha256": "59d8d4b83430056d05ebe0356f75ebcdde2b8d65852dd8cb02c9c3ace21e27ba",
+      "hash_mode": "lf_text",
+      "original_bytes": 252,
+      "original_raw_sha256": "e9dad4c662583aac35c498e82b45b6b691ee6ca96b4d70f9a6e0db74e30a2e56"
+    },
+    {
+      "path": "application/activation_policy/paper/policy_adaptive_sbp.csv",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/paper/policy_adaptive_sbp.csv",
+      "sha256": "85e967830c94ce6a5fb8ada572b2b1d51d8702a83b4a60d4a3bd5d83616f7c80",
+      "hash_mode": "lf_text",
+      "original_bytes": 162,
+      "original_raw_sha256": "69bf2f2aecbb73fe883babf9b864f729146786332bc17ef82db18ae22822e8df"
+    },
+    {
+      "path": "application/activation_policy/paper/policy_adaptive_sbp.tex",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/paper/policy_adaptive_sbp.tex",
+      "sha256": "59d8d4b83430056d05ebe0356f75ebcdde2b8d65852dd8cb02c9c3ace21e27ba",
+      "hash_mode": "lf_text",
+      "original_bytes": 252,
+      "original_raw_sha256": "e9dad4c662583aac35c498e82b45b6b691ee6ca96b4d70f9a6e0db74e30a2e56"
+    },
+    {
+      "path": "application/activation_policy/paper/policy_fixed_engagement.csv",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/paper/policy_fixed_engagement.csv",
+      "sha256": "5556c7c861cfc3722c9387a5a58ff90dc2e4c4fb67e62fe6acfe94c8cda9a887",
+      "hash_mode": "lf_text",
+      "original_bytes": 132,
+      "original_raw_sha256": "df3b80c56e9fb4493bc0a831045a0ea908d76c4ab0488917a6f5e197c3da1f9f"
+    },
+    {
+      "path": "application/activation_policy/paper/policy_fixed_engagement.tex",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/paper/policy_fixed_engagement.tex",
+      "sha256": "ea873642e5d270f0aa7a579fec6d9953ea71da1b6c737423a73889f26c889dcc",
+      "hash_mode": "lf_text",
+      "original_bytes": 227,
+      "original_raw_sha256": "28c861a5cd4b27912c087c40dc72f5b0b559ab157c4d830bcaa8b7bbb6eca5d3"
+    },
+    {
+      "path": "application/activation_policy/paper/policy_fixed_sbp.csv",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/paper/policy_fixed_sbp.csv",
+      "sha256": "ed9676b28255b8f1e6dc9121812d7487c677fff9e5944609f89dcfc24e45049e",
+      "hash_mode": "lf_text",
+      "original_bytes": 167,
+      "original_raw_sha256": "86c3663faae74cb3fc4afdf23ed2abbefe9b4f2fd455e4bc12f151e42d02887d"
+    },
+    {
+      "path": "application/activation_policy/paper/policy_fixed_sbp.tex",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/paper/policy_fixed_sbp.tex",
+      "sha256": "25890ca1442ccb8975c8df12972be296c84772b269ece6dc7a69191485e93719",
+      "hash_mode": "lf_text",
+      "original_bytes": 239,
+      "original_raw_sha256": "2b0ebbbd53c97d788e6b3bb8cfeb1972e65d501fa3bbd85b9357e2fb225af2c4"
+    },
+    {
+      "path": "application/activation_policy/paper_summary/activation_decisions.csv",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/paper_summary/activation_decisions.csv",
+      "sha256": "195b5d007d7b1c6e15025eab8a5b52f23de7e7cfc83e619eeaf67d214c96dff0",
+      "hash_mode": "lf_text",
+      "original_bytes": 176,
+      "original_raw_sha256": "ad1454c4ffdb92a66ab801b78b5e351965e8af2e5e219a079c4434f895c023dc"
+    },
+    {
+      "path": "application/activation_policy/paper_summary/activation_decisions.tex",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/paper_summary/activation_decisions.tex",
+      "sha256": "a516cbee52058cd537654d825441059f81a5637f1c2639930d9c0b2347731bb4",
+      "hash_mode": "lf_text",
+      "original_bytes": 192,
+      "original_raw_sha256": "ea2d1d663669a8b67ead60dc12ccec3d3b78e7d3f012171b6d03483ad0920874"
+    },
+    {
+      "path": "application/activation_policy/paper_summary/adaptive_plugin_candidates.csv",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/paper_summary/adaptive_plugin_candidates.csv",
+      "sha256": "e9bd77f758a342f6017831fc3f4d34d56725fe850fd9ee069cc6921df5c803ef",
+      "hash_mode": "lf_text",
+      "original_bytes": 544,
+      "original_raw_sha256": "47a622d42b497f51c71077d019082ef52fb5b5180e00c4c9c4276cc978ac8605"
+    },
+    {
+      "path": "application/activation_policy/paper_summary/adaptive_plugin_candidates.tex",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/paper_summary/adaptive_plugin_candidates.tex",
+      "sha256": "d9a49a049f06736824783bddcf5440d97f59f1b52210db74ebc2dd1d5ac77b9c",
+      "hash_mode": "lf_text",
+      "original_bytes": 446,
+      "original_raw_sha256": "770e551866f9ad363c8fbdb286dffeacf9252e8e4d34ea61655d81300ee0e609"
+    },
+    {
+      "path": "application/activation_policy/paper_summary/late_sbp_budgets.csv",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/paper_summary/late_sbp_budgets.csv",
+      "sha256": "c48743553ea32f31d683cdda28dfa58709e2fc7a2ed258167584483a0ff31ed0",
+      "hash_mode": "lf_text",
+      "original_bytes": 207,
+      "original_raw_sha256": "fef5fcbda3c4419d004d683cab76118ef02b6887cc0bac56ab2c4a4ac5fdc4e5"
+    },
+    {
+      "path": "application/activation_policy/paper_summary/late_sbp_budgets.tex",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/paper_summary/late_sbp_budgets.tex",
+      "sha256": "b62d6e74b8d30f9ba9636d64ecdea2c74def114175fc0f656b09d01d614914e2",
+      "hash_mode": "lf_text",
+      "original_bytes": 216,
+      "original_raw_sha256": "f0a04741d53f1e93b4fd74b4c6ee92305519095cb1dce15e282da25550447e10"
+    },
+    {
+      "path": "application/activation_policy/paper_summary/late_sbp_probabilities.csv",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/paper_summary/late_sbp_probabilities.csv",
+      "sha256": "aa96d7def569bb63b5c56effe69ba25f7be06ff4cf9f4611660b9b9d676aa43e",
+      "hash_mode": "lf_text",
+      "original_bytes": 463,
+      "original_raw_sha256": "68eb56961b196f6617c801908608bc0b31a0e7584024bd3d864bdf3dd9896f79"
+    },
+    {
+      "path": "application/activation_policy/paper_summary/late_sbp_probabilities.tex",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/paper_summary/late_sbp_probabilities.tex",
+      "sha256": "e87a132e9ef61eb86b36815713c01bb041918f632d89210241252e15af19bebf",
+      "hash_mode": "lf_text",
+      "original_bytes": 335,
+      "original_raw_sha256": "249e3b487a0b97c1997c2bfff078dccf38a0cd2f09a9f838affabf94d82dee6a"
+    },
+    {
+      "path": "application/activation_policy/paper_summary/late_sbp_sensitivity.csv",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/paper_summary/late_sbp_sensitivity.csv",
+      "sha256": "cc13905a74f6537865e4324d4e8ea1d0f3e85bff56fa23d8d668879c8ceaa6fb",
+      "hash_mode": "lf_text",
+      "original_bytes": 349,
+      "original_raw_sha256": "7210f09e4657fd8ee7fbab45637a50f87eaac69a25a38140c0ad12e93e2fde08"
+    },
+    {
+      "path": "application/activation_policy/paper_summary/late_sbp_sensitivity.tex",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/paper_summary/late_sbp_sensitivity.tex",
+      "sha256": "2c7b7bfe8fc5ce5937116e8e7896d149fca824df15be2dfabe5256e4aeb2847f",
+      "hash_mode": "lf_text",
+      "original_bytes": 195,
+      "original_raw_sha256": "f1edb1b02ed989ee8c739c7cebb1cc9a9c2f14463fcca9b27c60aace5b8c6591"
+    },
+    {
+      "path": "application/activation_policy/paper_summary/paper_manifest.json",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/paper_summary/paper_manifest.json",
+      "sha256": "5d2f1b9437d6f475b2d4746f2d88b9c6d6bba4f2aa55ef6481bdc81f301bf644",
+      "hash_mode": "lf_text",
+      "original_bytes": 4668,
+      "original_raw_sha256": "a8e98309790ce709b4aa479c3007680a3c58f34a5dafd8a5bb41813ef8d813a1"
+    },
+    {
+      "path": "application/activation_policy/policy_coefficients.csv",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/policy_coefficients.csv",
+      "sha256": "caa1892a189a04c07fe091bb42a6e33f123fb5aebb8f53ba3944885a2474537b",
+      "hash_mode": "lf_text",
+      "original_bytes": 17625,
+      "original_raw_sha256": "b4759abb58fab3f8c5ed04c6e181aa5c37068969a8e4d906eb957a814e8ffbe1"
+    },
+    {
+      "path": "application/activation_policy/policy_covariances.csv",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/policy_covariances.csv",
+      "sha256": "c4248ce60eaebc5d6eb902243f3a501595cfe7dabacb1c6a5736b61105348b35",
+      "hash_mode": "lf_text",
+      "original_bytes": 25343,
+      "original_raw_sha256": "c5cfa66808f8b10d37f2f4df1ac48f127b50de4437537589e77be95d8892fce6"
+    },
+    {
+      "path": "application/activation_policy/policy_gradients.csv",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/policy_gradients.csv",
+      "sha256": "2313d27b9598dac4ce93bc86c0cbbae3ffb530b8ff5f485bf7d65027cd569fd1",
+      "hash_mode": "lf_text",
+      "original_bytes": 10515,
+      "original_raw_sha256": "830c2bf389496638709a50f37fc321ee1a845190817eeacf1e11a6d113b96faf"
+    },
+    {
+      "path": "application/activation_policy/policy_metric.csv",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/policy_metric.csv",
+      "sha256": "e21d49b4ff103ccaaef276224f26bb22add678eed1f6eb4e088a3ef11a13f050",
+      "hash_mode": "lf_text",
+      "original_bytes": 11418,
+      "original_raw_sha256": "8a7145c34a9849377843ec1450ed52dfdf4c54fea261de44bdc4c7c31cd8cb7d"
+    },
+    {
+      "path": "application/activation_policy/policy_probabilities.csv",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/policy_probabilities.csv",
+      "sha256": "93b480585dd2ecee68de05f760b0e02b26382421e9c2a21dbe655be0a28105e2",
+      "hash_mode": "lf_text",
+      "original_bytes": 129970,
+      "original_raw_sha256": "53091fae95fec60152ff0ed07766bd37f4f141290c0a5428e1570b1dd785df68"
+    },
+    {
+      "path": "application/activation_policy/policy_shifts.csv",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/policy_shifts.csv",
+      "sha256": "e635a81ef892283d6fcb2c91f244b095996acb24a4c20ab132f0936c7f58a831",
+      "hash_mode": "lf_text",
+      "original_bytes": 8653,
+      "original_raw_sha256": "712bb6146d7851f390ec3b0aa67d8c5a52f01f19c639b591c5f37490003094ed"
+    },
+    {
+      "path": "application/activation_policy/policy_updates.csv",
+      "original_path": "application_lowsalt4life/output/activation_policy_20261023/policy_updates.csv",
+      "sha256": "7efc2108df368eca513fbe8e8fbf79153aa97c62f72ff20143a30627021f3e26",
+      "hash_mode": "lf_text",
+      "original_bytes": 21474,
+      "original_raw_sha256": "c54af6d627384eeb4b59952fec5066712e95a81646c6e0ffa1b60ad8b8118e7c"
+    },
+    {
+      "path": "application/pooled/ENGAGEMENT_DATA_AUDIT.txt",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/ENGAGEMENT_DATA_AUDIT.txt",
+      "sha256": "8b49d692d2345a1fd39e92116181f3180e949eca7f6206b2cbeef58f6b577af2",
+      "hash_mode": "lf_text",
+      "original_bytes": 9621,
+      "original_raw_sha256": "cb80fc026255b20756acf2d36903286b98469771adc9cb07bac78e309462ca61"
+    },
+    {
+      "path": "application/pooled/READ_ME.txt",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/READ_ME.txt",
+      "sha256": "9ae1e5a358051fe224c8c5514acba335aad8c76d9a2d5fed5cc01c142a68e45d",
+      "hash_mode": "lf_text",
+      "original_bytes": 903,
+      "original_raw_sha256": "8fe9167da8b19b0f1959ebae1186f708d7b2b59a679440b1c8574ee8fba3d2a7"
+    },
+    {
+      "path": "application/pooled/engagement/READ_ME.txt",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/engagement/READ_ME.txt",
+      "sha256": "d1114ae9f8d7514bc7688e8922e271aed129df84f64d040a3d171afdc08ac661",
+      "hash_mode": "lf_text",
+      "original_bytes": 1975,
+      "original_raw_sha256": "d46d2d7571c2d99e433be254420073bbeffb597c97113eed5a34137dd1edd469"
+    },
+    {
+      "path": "application/pooled/engagement/efficiency_calibration.csv",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/engagement/efficiency_calibration.csv",
+      "sha256": "f968ed19ff8a7de56eca356fc73766ff8ba747fc17bd824a14601cba3b632568",
+      "hash_mode": "lf_text",
+      "original_bytes": 13417,
+      "original_raw_sha256": "09960354326ed324416304c7f38107b6ace27684043171f133a2d2aa56db64bb"
+    },
+    {
+      "path": "application/pooled/engagement/efficiency_estimates.csv",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/engagement/efficiency_estimates.csv",
+      "sha256": "807e59d8cbb057254a464f4e3beef1a878ad4c9b7a28dffa94b187dc780d4d2c",
+      "hash_mode": "lf_text",
+      "original_bytes": 18585,
+      "original_raw_sha256": "85ff5d06b072b5eab92867b51180d66ddbfbba7812fd51c2c674321641018c4c"
+    },
+    {
+      "path": "application/pooled/engagement/efficiency_future_score.csv",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/engagement/efficiency_future_score.csv",
+      "sha256": "866ec4a4a95fa91b8f7b84423053c6ed939de43fa6f458510432c2d0e3f64f8a",
+      "hash_mode": "lf_text",
+      "original_bytes": 4090,
+      "original_raw_sha256": "f0f4bf8d8b1efc1b4a0d388561a8bf1f96d41e3f3199e05a359b2d73663aa2c5"
+    },
+    {
+      "path": "application/pooled/engagement/efficiency_paired_differences.csv",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/engagement/efficiency_paired_differences.csv",
+      "sha256": "9d38a5786ccb1f0a0399623e74d0cc77b6f3615406fc371f2377c814620256bb",
+      "hash_mode": "lf_text",
+      "original_bytes": 21364,
+      "original_raw_sha256": "7a3f74009fe0e18e21b2f76f82eacf12a1a97566b5169cca3362dbc68be2451c"
+    },
+    {
+      "path": "application/pooled/engagement/efficiency_primary_dosage.csv",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/engagement/efficiency_primary_dosage.csv",
+      "sha256": "a41a5335342a5d6bb904575912b9e68a5c2c92c7ca16bdb97afdb542eccfdd54",
+      "hash_mode": "lf_text",
+      "original_bytes": 5102,
+      "original_raw_sha256": "2bd4bb43116e73da9c1321dd52d1041eb9260375f9472f4628f91e796a66add8"
+    },
+    {
+      "path": "application/pooled/engagement/pooled_curve_estimates.csv",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/engagement/pooled_curve_estimates.csv",
+      "sha256": "80bb41d9629a29cbabdde279fbe1b980f86367ecba0b661a1e0655ac4e9982a7",
+      "hash_mode": "lf_text",
+      "original_bytes": 21391,
+      "original_raw_sha256": "b997eb6648aac72ebf5960055c2450468ed99c1868de7361ef9c274276a92d2c"
+    },
+    {
+      "path": "application/pooled/engagement/pooled_manifest.json",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/engagement/pooled_manifest.json",
+      "sha256": "6d65917f646c9a490d58064261baa195acbd0a420d1f8a8f44985562d40403ff",
+      "hash_mode": "lf_text",
+      "original_bytes": 8517,
+      "original_raw_sha256": "2bc31a55cd8aed2bdc8a3bb1e282e8a1bd8169a99a71f9a2a84ebbb8e1229269"
+    },
+    {
+      "path": "application/pooled/engagement/pooled_primary_comparison.csv",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/engagement/pooled_primary_comparison.csv",
+      "sha256": "5c13e929011f8f16548582246365f5b9fb6e7a9b1ba93d1435a6a8157971dc2a",
+      "hash_mode": "lf_text",
+      "original_bytes": 2643,
+      "original_raw_sha256": "6797442e9f43ad9838c792c5694833e3310e2870e8e1601fbec72e23701d6543"
+    },
+    {
+      "path": "application/pooled/engagement_data_audit.json",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/engagement_data_audit.json",
+      "sha256": "0b094de3dc7cb9aed66569e0939c61bc7fe7f7eb7eb2c54824c782b54cd24246",
+      "hash_mode": "lf_text",
+      "original_bytes": 8505,
+      "original_raw_sha256": "3d1896eb7e69fba19df081845039e76fb76eea1af7ceb5b50a61034f19c84db5"
+    },
+    {
+      "path": "application/pooled/paper/TABLE_NOTES.txt",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/paper/TABLE_NOTES.txt",
+      "sha256": "f88cbdb42ce16a63038637c39933b429e23449320086cba899c98392614e7b1c",
+      "hash_mode": "lf_text",
+      "original_bytes": 3164,
+      "original_raw_sha256": "2438fd2dd541b48471364eda243cd090563eb73354b21f695919751a46727bb4"
+    },
+    {
+      "path": "application/pooled/paper/all_estimates.csv",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/paper/all_estimates.csv",
+      "sha256": "7b34bfb4ff02e1857526c7f7856f731cdebf74f2ed374da7d87fb84afb444a76",
+      "hash_mode": "lf_text",
+      "original_bytes": 19541,
+      "original_raw_sha256": "042507551505e699e1ad8b1604069abe648aae55bff6eabc4368e95efa6d905a"
+    },
+    {
+      "path": "application/pooled/paper/all_prior_engagement_estimates.csv",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/paper/all_prior_engagement_estimates.csv",
+      "sha256": "22a2ac34de705f864901ba5a936031b800232937eb4d560e1adbce19a82e4926",
+      "hash_mode": "lf_text",
+      "original_bytes": 54972,
+      "original_raw_sha256": "fcda36016c875893664cb742d211d189ac3fb154d6294fea1d05ff5e9d7a1d09"
+    },
+    {
+      "path": "application/pooled/paper/figure2_caption.tex",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/paper/figure2_caption.tex",
+      "sha256": "6f745b68d5b5e5be4472392f9c63d916eb70d149b819349770608a4cb501eeac",
+      "hash_mode": "lf_text",
+      "original_bytes": 730,
+      "original_raw_sha256": "b49f2e0f19d303e0f56eed97e69dcfac1dde3913c91d7526d503d4b5b19ffc0c"
+    },
+    {
+      "path": "application/pooled/paper/figure2_cells.csv",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/paper/figure2_cells.csv",
+      "sha256": "04348ad98babb3130264daf76bb47e05bb328786ae4fb7e2c1bf33d5666cb647",
+      "hash_mode": "lf_text",
+      "original_bytes": 2598,
+      "original_raw_sha256": "c5c2adc1b51bc454e1abfb007a2bf2562d0b7f391a9133ebd7aa6198582dcb60"
+    },
+    {
+      "path": "application/pooled/paper/lowsalt4life_prior_engagement_curve_direct_not_opened.dat",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/paper/lowsalt4life_prior_engagement_curve_direct_not_opened.dat",
+      "sha256": "c1dd35ab7618c1b5e763139bf1c91213ea65e78259efdb059b8de064e4030b39",
+      "hash_mode": "lf_text",
+      "original_bytes": 368,
+      "original_raw_sha256": "9a3cdfe567cb53f7c083b98e11943442748b63a83c711a97e26501161b23f7d7"
+    },
+    {
+      "path": "application/pooled/paper/lowsalt4life_prior_engagement_curve_direct_opened.dat",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/paper/lowsalt4life_prior_engagement_curve_direct_opened.dat",
+      "sha256": "45d45899a198db10cae050a93a466c102be2a20d63c8bae7c8b24dbe3a2df741",
+      "hash_mode": "lf_text",
+      "original_bytes": 342,
+      "original_raw_sha256": "deb1c83dd3e9e2c83c16f781a0486a96a9e277041a0cf23f261012ee6dc57779"
+    },
+    {
+      "path": "application/pooled/paper/lowsalt4life_prior_engagement_curve_not_opened.dat",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/paper/lowsalt4life_prior_engagement_curve_not_opened.dat",
+      "sha256": "7c257e57557d0f476ea251c2de077d7c55ff64c9ca727bf9e1f028cf77714d6f",
+      "hash_mode": "lf_text",
+      "original_bytes": 324,
+      "original_raw_sha256": "58bb838c9238fa7753b92fc7afb9e5e6a933157a8dc57d6eaf79beecbd0133e7"
+    },
+    {
+      "path": "application/pooled/paper/lowsalt4life_prior_engagement_curve_opened.dat",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/paper/lowsalt4life_prior_engagement_curve_opened.dat",
+      "sha256": "494837744c8953bd48f3af9e286978ee93f7e203a6e6b1e109abbdec85100d9c",
+      "hash_mode": "lf_text",
+      "original_bytes": 332,
+      "original_raw_sha256": "bb3c26eba9d277a835e5a64a160bd840e618ca15db403cacb2cda39f0c5b4ed0"
+    },
+    {
+      "path": "application/pooled/paper/lowsalt4life_prior_engagement_curve_pgfplots.tex",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/paper/lowsalt4life_prior_engagement_curve_pgfplots.tex",
+      "sha256": "6faae41a866cdda77793237a15686d5438c2aab25ee1851381a7990386dbad49",
+      "hash_mode": "lf_text",
+      "original_bytes": 1682,
+      "original_raw_sha256": "8780cdb202443369c834925b17d97cb4e492d10b07fd6ca4530ed8ef798a5efa"
+    },
+    {
+      "path": "application/pooled/paper/lowsalt4life_table_augmented_direct.tex",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/paper/lowsalt4life_table_augmented_direct.tex",
+      "sha256": "e36dd0173d7442008242eaf8d85c726ff8b6f2eb2f31cca8260e9345fdd2b63f",
+      "hash_mode": "lf_text",
+      "original_bytes": 687,
+      "original_raw_sha256": "2d57acf2a0f363aad288ec579cd1730e549671f31813b6a4fbb0d36da4185c30"
+    },
+    {
+      "path": "application/pooled/paper/lowsalt4life_table_efficiency_comparison.tex",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/paper/lowsalt4life_table_efficiency_comparison.tex",
+      "sha256": "60d8bf0bd4bcbd93e9ed570214c41566deb4ab7032d2bfe7a8537820dd36c85b",
+      "hash_mode": "lf_text",
+      "original_bytes": 917,
+      "original_raw_sha256": "a024ebc82ccadfc3a50be588662c9a60b673300d7cf85bf59cb884c0ca706d68"
+    },
+    {
+      "path": "application/pooled/paper/lowsalt4life_table_engagement_augmented_direct.tex",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/paper/lowsalt4life_table_engagement_augmented_direct.tex",
+      "sha256": "751b700edd0d3c48efa86a51a1203e5219dcf54239e67801680b80f892b12920",
+      "hash_mode": "lf_text",
+      "original_bytes": 437,
+      "original_raw_sha256": "28a3a131630432d6794758662b8327207e4b7a34c7216eb69d827258b1d20cea"
+    },
+    {
+      "path": "application/pooled/paper/lowsalt4life_table_engagement_efficiency_comparison.tex",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/paper/lowsalt4life_table_engagement_efficiency_comparison.tex",
+      "sha256": "6739b019ccb14dd31eb654afb09ee9cf3dfa82828ce5d3bb4d71ac78d4ddee4c",
+      "hash_mode": "lf_text",
+      "original_bytes": 614,
+      "original_raw_sha256": "c6974cd02472bc67111f141bba8c49667ecac07a37141351e79ac01322da2f5b"
+    },
+    {
+      "path": "application/pooled/paper/lowsalt4life_table_engagement_signed_directions.tex",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/paper/lowsalt4life_table_engagement_signed_directions.tex",
+      "sha256": "cceffc4a4e23419f4574f800e95076750e05dede93a80d8d4490e0cf0d2f5da9",
+      "hash_mode": "lf_text",
+      "original_bytes": 692,
+      "original_raw_sha256": "7641e9b4a97d6baf52b49ad9ac9e971b17d2b7c0f75aaa85e486ee54d037206e"
+    },
+    {
+      "path": "application/pooled/paper/lowsalt4life_table_sbp_augmented_direct.tex",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/paper/lowsalt4life_table_sbp_augmented_direct.tex",
+      "sha256": "769412857108ce5bdae116dc7427eb42506762b090a7a80b79aff9787eb024db",
+      "hash_mode": "lf_text",
+      "original_bytes": 403,
+      "original_raw_sha256": "272a3c633c3b0645b3ae458e76936f2ad4456f6ad2082d46a50a8124496c5775"
+    },
+    {
+      "path": "application/pooled/paper/lowsalt4life_table_sbp_efficiency_comparison.tex",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/paper/lowsalt4life_table_sbp_efficiency_comparison.tex",
+      "sha256": "d9e4d3386ee7c44444a833ace365d29122a02474fa8ed16c7b1e9a9462c53e02",
+      "hash_mode": "lf_text",
+      "original_bytes": 575,
+      "original_raw_sha256": "ed5ac17a015f1ff865cecf07afd063551905cb159662d66a252c6b80785d8b96"
+    },
+    {
+      "path": "application/pooled/paper/lowsalt4life_table_sbp_signed_directions.tex",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/paper/lowsalt4life_table_sbp_signed_directions.tex",
+      "sha256": "d58c636c5d447ceb7cf7963f3b8b78846f67583f455241cb5ee97e562b1c10fa",
+      "hash_mode": "lf_text",
+      "original_bytes": 611,
+      "original_raw_sha256": "9c35b9a466e66b7496275f5779d9a366c7f3f03a4337bea387e6b66a2e5219fc"
+    },
+    {
+      "path": "application/pooled/paper/lowsalt4life_table_signed_directions.tex",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/paper/lowsalt4life_table_signed_directions.tex",
+      "sha256": "1c7344681cbeca70bd2ee6f652a2d4b6fae56f864e150128e37898c169558294",
+      "hash_mode": "lf_text",
+      "original_bytes": 1171,
+      "original_raw_sha256": "e8fc8008126539baa8c5324736ffd0a0561747576c0f79be15bb44b7377a7533"
+    },
+    {
+      "path": "application/pooled/paper/table_captions.tex",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/paper/table_captions.tex",
+      "sha256": "2deb0b96718205d9917d6332aec4030f2ddd027a1ed7730cd2ad1214c9d63169",
+      "hash_mode": "lf_text",
+      "original_bytes": 1398,
+      "original_raw_sha256": "077859ac3521566c9ec9e69118c5a3c1f179ba0002b9558a0c23f228780d0ff3"
+    },
+    {
+      "path": "application/pooled/paper/table_cells.csv",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/paper/table_cells.csv",
+      "sha256": "0c5bca0abffce51f4acddd136e12c809c9c4923c3b336dd9f79c796ea1841719",
+      "hash_mode": "lf_text",
+      "original_bytes": 11584,
+      "original_raw_sha256": "fb86ce31c2b729a3e1e47f02c348eff4dc6e43996a8c85669ab0db87f287fdf0"
+    },
+    {
+      "path": "application/pooled/pooled_manifest.json",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/pooled_manifest.json",
+      "sha256": "d6a4ecf717ec0c78037b2a2f27c932fb53a24c29cc080f7b8182569d262514a0",
+      "hash_mode": "lf_text",
+      "original_bytes": 10339,
+      "original_raw_sha256": "671352f8b64de44c3d6356052eda238db10916813e8cbc08913506a2e32a95fa"
+    },
+    {
+      "path": "application/pooled/pooled_outcome_comparison.csv",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/pooled_outcome_comparison.csv",
+      "sha256": "2f6fa9439946ed12b1be6e4ccaaf4b791651f154ed71a59c954e80a5e7893270",
+      "hash_mode": "lf_text",
+      "original_bytes": 4337,
+      "original_raw_sha256": "5f996ebd3a2c56bc44726ed05f6cc10e52776836a1ad307ee5e5d4b89cc21d43"
+    },
+    {
+      "path": "application/pooled/pooled_reference_check.json",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/pooled_reference_check.json",
+      "sha256": "f0d761dd0d484dc5b17430aea74c26b4feae282a1a29f41ff3dd4a1e802c4193",
+      "hash_mode": "lf_text",
+      "original_bytes": 1730,
+      "original_raw_sha256": "1111f4d20a08e6b891b66c7207bf37cdd0a8e1d285c3fefa6dd265387da5165e"
+    },
+    {
+      "path": "application/pooled/reference/engagement/efficiency_estimates.csv",
+      "original_path": "application_lowsalt4life/reference/pooled_ordered_20261022/engagement/efficiency_estimates.csv",
+      "sha256": "807e59d8cbb057254a464f4e3beef1a878ad4c9b7a28dffa94b187dc780d4d2c",
+      "hash_mode": "lf_text",
+      "original_bytes": 18585,
+      "original_raw_sha256": "85ff5d06b072b5eab92867b51180d66ddbfbba7812fd51c2c674321641018c4c"
+    },
+    {
+      "path": "application/pooled/reference/engagement/efficiency_paired_differences.csv",
+      "original_path": "application_lowsalt4life/reference/pooled_ordered_20261022/engagement/efficiency_paired_differences.csv",
+      "sha256": "9d38a5786ccb1f0a0399623e74d0cc77b6f3615406fc371f2377c814620256bb",
+      "hash_mode": "lf_text",
+      "original_bytes": 21364,
+      "original_raw_sha256": "7a3f74009fe0e18e21b2f76f82eacf12a1a97566b5169cca3362dbc68be2451c"
+    },
+    {
+      "path": "application/pooled/reference/reference_manifest.json",
+      "original_path": "application_lowsalt4life/reference/pooled_ordered_20261022/reference_manifest.json",
+      "sha256": "9973150628e3e469be32d37ce72181dd0892bc5c58b361a8ebfca091994414be",
+      "hash_mode": "lf_text",
+      "original_bytes": 2422,
+      "original_raw_sha256": "8c418fda76308c1d91943b03963b864884c4dce4121e42545e3762d781f040dd"
+    },
+    {
+      "path": "application/pooled/reference/sbp/efficiency_estimates.csv",
+      "original_path": "application_lowsalt4life/reference/pooled_ordered_20261022/sbp/efficiency_estimates.csv",
+      "sha256": "b73ce59482d3efb4148d102f1a1266162c0445d0794a010e3f2cd5792101d023",
+      "hash_mode": "lf_text",
+      "original_bytes": 11727,
+      "original_raw_sha256": "d736e9c918d2897828f55200463da4b7cf59cd804b1642fb7f343fa2ac21fe2e"
+    },
+    {
+      "path": "application/pooled/reference/sbp/efficiency_paired_differences.csv",
+      "original_path": "application_lowsalt4life/reference/pooled_ordered_20261022/sbp/efficiency_paired_differences.csv",
+      "sha256": "03d02260f43aa80b55e9024a23a357c2da1a88b4a1bf3ab2e0480acbac7ce0dc",
+      "hash_mode": "lf_text",
+      "original_bytes": 15098,
+      "original_raw_sha256": "442859608011c0209aa810ef5af782180818c620c27c77f0a0ce363608bcbe4f"
+    },
+    {
+      "path": "application/pooled/sbp/READ_ME.txt",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/sbp/READ_ME.txt",
+      "sha256": "d1114ae9f8d7514bc7688e8922e271aed129df84f64d040a3d171afdc08ac661",
+      "hash_mode": "lf_text",
+      "original_bytes": 1975,
+      "original_raw_sha256": "d46d2d7571c2d99e433be254420073bbeffb597c97113eed5a34137dd1edd469"
+    },
+    {
+      "path": "application/pooled/sbp/efficiency_calibration.csv",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/sbp/efficiency_calibration.csv",
+      "sha256": "dba7911826c132cea9e626e0f418638d9669d0921f42d66935d83161152ea735",
+      "hash_mode": "lf_text",
+      "original_bytes": 6662,
+      "original_raw_sha256": "84a08f3a7acf0bd0103474eb87783218ccbfcf23d95d395f835e0edcb36d3449"
+    },
+    {
+      "path": "application/pooled/sbp/efficiency_estimates.csv",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/sbp/efficiency_estimates.csv",
+      "sha256": "b73ce59482d3efb4148d102f1a1266162c0445d0794a010e3f2cd5792101d023",
+      "hash_mode": "lf_text",
+      "original_bytes": 11727,
+      "original_raw_sha256": "d736e9c918d2897828f55200463da4b7cf59cd804b1642fb7f343fa2ac21fe2e"
+    },
+    {
+      "path": "application/pooled/sbp/efficiency_future_score.csv",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/sbp/efficiency_future_score.csv",
+      "sha256": "ff17131121073481e76740c4ab48a40f8fe462af3979b65749a13b4524bfa94f",
+      "hash_mode": "lf_text",
+      "original_bytes": 4003,
+      "original_raw_sha256": "d4edfe59d4fc239e83387206adb7fec0c10c3f8f99bf53d1ad0eae1cea5da84a"
+    },
+    {
+      "path": "application/pooled/sbp/efficiency_paired_differences.csv",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/sbp/efficiency_paired_differences.csv",
+      "sha256": "03d02260f43aa80b55e9024a23a357c2da1a88b4a1bf3ab2e0480acbac7ce0dc",
+      "hash_mode": "lf_text",
+      "original_bytes": 15098,
+      "original_raw_sha256": "442859608011c0209aa810ef5af782180818c620c27c77f0a0ce363608bcbe4f"
+    },
+    {
+      "path": "application/pooled/sbp/efficiency_primary_dosage.csv",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/sbp/efficiency_primary_dosage.csv",
+      "sha256": "bde90ee14059c4c1c67d570dc705cb03484aa846f59a28d4355217726b3dabb7",
+      "hash_mode": "lf_text",
+      "original_bytes": 3201,
+      "original_raw_sha256": "46fbb2f4f842eca4d2805d121a3f261f272721a8b275ea6bc1827473bd071673"
+    },
+    {
+      "path": "application/pooled/sbp/pooled_curve_estimates.csv",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/sbp/pooled_curve_estimates.csv",
+      "sha256": "5d438ca0823e74691f8ff739e956280ef170b858998869fbe1329600336a358a",
+      "hash_mode": "lf_text",
+      "original_bytes": 20991,
+      "original_raw_sha256": "582b54002344facb7382d1de8e2ff999621cecdb3d6e2ff57c48ff94ec062624"
+    },
+    {
+      "path": "application/pooled/sbp/pooled_manifest.json",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/sbp/pooled_manifest.json",
+      "sha256": "e37615b1289cba7a658f0da03eef3354f06a8a6d17a0e1b7b6a21b40a493ac45",
+      "hash_mode": "lf_text",
+      "original_bytes": 10416,
+      "original_raw_sha256": "dd22538e5dbdffac81fd139a941c6cba611c9c3cfc492ea978584cc429ff7a7f"
+    },
+    {
+      "path": "application/pooled/sbp/pooled_primary_comparison.csv",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/sbp/pooled_primary_comparison.csv",
+      "sha256": "e5e727faca48b3882e98833fb1023c27786c6b90487599a74f45c7752d7db25a",
+      "hash_mode": "lf_text",
+      "original_bytes": 2581,
+      "original_raw_sha256": "26598cda6646b14b3c005885f5cc53b088bd85865b7047fc5fbe9a0f084f874b"
+    },
+    {
+      "path": "application/pooled/sbp_data_audit.json",
+      "original_path": "application_lowsalt4life/output/pooled_paper_20261023/sbp_data_audit.json",
+      "sha256": "b0fc9374620b33b590db55c5ee502f9f23738534303dbed1fdaa7c7f535a3096",
+      "hash_mode": "lf_text",
+      "original_bytes": 815,
+      "original_raw_sha256": "ea541e0666917601c4c55281b96c0cf02e2013ea9f9a8f7f0897598927a9ced0"
+    },
+    {
+      "path": "application/recursive_sensitivity/engagement/recursive_fit_diagnostics.csv",
+      "original_path": "application_lowsalt4life/output/recursive_sensitivity_20261023/engagement/recursive_fit_diagnostics.csv",
+      "sha256": "13c0772fa250fabc5aaf3e11ac0488afe8276a5e381d7264911ddc04ba0aedaa",
+      "hash_mode": "lf_text",
+      "original_bytes": 31151,
+      "original_raw_sha256": "5cc478b54539a9d956996978e39ec1b8203ab0950ceeecaa68086e17c990416d"
+    },
+    {
+      "path": "application/recursive_sensitivity/provenance/source_engagement_manifest.json",
+      "original_path": "application_lowsalt4life/output/recursive_sensitivity_20261023/provenance/source_engagement_manifest.json",
+      "sha256": "43017e2fefc42171aa1ea10baff7201fff4be97403aa216739ef54db216f76d0",
+      "hash_mode": "lf_text",
+      "original_bytes": 6389,
+      "original_raw_sha256": "e02c9620db6772ffc54b5382a92ddb20657273befa93aba33b09bbaba9d77201"
+    },
+    {
+      "path": "application/recursive_sensitivity/provenance/source_root_manifest.json",
+      "original_path": "application_lowsalt4life/output/recursive_sensitivity_20261023/provenance/source_root_manifest.json",
+      "sha256": "663ffd58b987742be45dec66932b3d4d34f7cedb632397f19de3d6546ffe3b3b",
+      "hash_mode": "lf_text",
+      "original_bytes": 7891,
+      "original_raw_sha256": "775af2761d0f621b1ebe5afe50bf8f9ac0695f3abea267734338531ee73868f1"
+    },
+    {
+      "path": "application/recursive_sensitivity/provenance/source_sbp_manifest.json",
+      "original_path": "application_lowsalt4life/output/recursive_sensitivity_20261023/provenance/source_sbp_manifest.json",
+      "sha256": "41d153bce1d024ef37230b1ab5ce27470be4d7f9ac3cd0788a6a0b8fff2c08de",
+      "hash_mode": "lf_text",
+      "original_bytes": 7283,
+      "original_raw_sha256": "1d8e446b8ba78e75515724d5662545e20b15798ec446e151a4c88f12c64d8b9e"
+    },
+    {
+      "path": "application/recursive_sensitivity/sbp/recursive_fit_diagnostics.csv",
+      "original_path": "application_lowsalt4life/output/recursive_sensitivity_20261023/sbp/recursive_fit_diagnostics.csv",
+      "sha256": "b54362549b93c7c4afadbe52c9db1a83ff52861b7efe556a8e4f76f8921bc3bb",
+      "hash_mode": "lf_text",
+      "original_bytes": 31933,
+      "original_raw_sha256": "61d488d3a5e10aac6acb19517e39214b5be4a717d16ef27ec9745cf3846f2642"
+    },
+    {
+      "path": "application/recursive_sensitivity/subset_manifest.json",
+      "original_path": "application_lowsalt4life/output/recursive_sensitivity_20261023/subset_manifest.json",
+      "sha256": "3d0e1037ffecc26ffe95cfc73c7458c5cdd5ecd3110acd9b89ad33ba909042bd",
+      "hash_mode": "lf_text",
+      "original_bytes": 2884,
+      "original_raw_sha256": "624d1542e9eb510cd99e399d8782ff69fe61dce74668b85796ce53da358290fe"
+    },
+    {
+      "path": "provenance/simulation_20261027/comparisons/efficiency_ladder.json",
+      "original_path": "simulation_study/output/refactor_20261027/comparisons/efficiency_ladder.json",
+      "sha256": "32e142c169bdba1870ad80f9d98393dff0bf90b608e2f6b43740206afe790235",
+      "hash_mode": "lf_text",
+      "original_bytes": 17674,
+      "original_raw_sha256": "32e142c169bdba1870ad80f9d98393dff0bf90b608e2f6b43740206afe790235"
+    },
+    {
+      "path": "provenance/simulation_20261027/comparisons/efficiency_ladder_exact.json",
+      "original_path": "simulation_study/output/refactor_20261027/comparisons/efficiency_ladder_exact.json",
+      "sha256": "ff7c5b463aa8793a414ad071165b980762557bb6acde4b5abf0667ddeb75bdeb",
+      "hash_mode": "lf_text",
+      "original_bytes": 5238,
+      "original_raw_sha256": "ff7c5b463aa8793a414ad071165b980762557bb6acde4b5abf0667ddeb75bdeb"
+    },
+    {
+      "path": "provenance/simulation_20261027/comparisons/section71_future_path.json",
+      "original_path": "simulation_study/output/refactor_20261027/comparisons/section71_future_path.json",
+      "sha256": "c86e50d28577eb2c7083efcff14a97d9be8fa3bff421b1ca27214741cdeb43c9",
+      "hash_mode": "lf_text",
+      "original_bytes": 6864,
+      "original_raw_sha256": "c86e50d28577eb2c7083efcff14a97d9be8fa3bff421b1ca27214741cdeb43c9"
+    },
+    {
+      "path": "provenance/simulation_20261027/comparisons/section72_structured.json",
+      "original_path": "simulation_study/output/refactor_20261027/comparisons/section72_structured.json",
+      "sha256": "d0f62e9554da8569ff7e7f72fc8ce155361a9fe7b19eb6d55e4e08cb6f564e65",
+      "hash_mode": "lf_text",
+      "original_bytes": 7523,
+      "original_raw_sha256": "d0f62e9554da8569ff7e7f72fc8ce155361a9fe7b19eb6d55e4e08cb6f564e65"
+    },
+    {
+      "path": "provenance/simulation_20261027/comparisons/section73_signed.json",
+      "original_path": "simulation_study/output/refactor_20261027/comparisons/section73_signed.json",
+      "sha256": "9a038e425a758eebd7b98337773fdf94eac1e0b31a8c9f68c1acc3609abc2aaa",
+      "hash_mode": "lf_text",
+      "original_bytes": 6323,
+      "original_raw_sha256": "9a038e425a758eebd7b98337773fdf94eac1e0b31a8c9f68c1acc3609abc2aaa"
+    },
+    {
+      "path": "provenance/simulation_20261027/environment.json",
+      "original_path": "simulation_study/output/refactor_20261027/environment.json",
+      "sha256": "f4321ae35c9ddd653d711b6ae39aac36b83d5a7d800a8d8e5f9bcc5727883af2",
+      "hash_mode": "lf_text",
+      "original_bytes": 684,
+      "original_raw_sha256": "f4321ae35c9ddd653d711b6ae39aac36b83d5a7d800a8d8e5f9bcc5727883af2"
+    },
+    {
+      "path": "provenance/simulation_20261027/logs/efficiency_ladder.log",
+      "original_path": "simulation_study/output/refactor_20261027/logs/efficiency_ladder.log",
+      "sha256": "2b43bf811f2cedd93f46be9353eff00240e20826c0a911f9fac74dbf1ee69e40",
+      "hash_mode": "lf_text",
+      "original_bytes": 338,
+      "original_raw_sha256": "2b43bf811f2cedd93f46be9353eff00240e20826c0a911f9fac74dbf1ee69e40"
+    },
+    {
+      "path": "provenance/simulation_20261027/logs/efficiency_ladder_exact.log",
+      "original_path": "simulation_study/output/refactor_20261027/logs/efficiency_ladder_exact.log",
+      "sha256": "473bc538f3eea060bb088956baab297c25e3c4d9776223b187e6ecf68c216ed8",
+      "hash_mode": "lf_text",
+      "original_bytes": 692,
+      "original_raw_sha256": "473bc538f3eea060bb088956baab297c25e3c4d9776223b187e6ecf68c216ed8"
+    },
+    {
+      "path": "provenance/simulation_20261027/logs/section71_future_path.log",
+      "original_path": "simulation_study/output/refactor_20261027/logs/section71_future_path.log",
+      "sha256": "26b1b11399df863ba766f88f33dbf3f8ef5860b72ba7d9feb4991605fa0cdf40",
+      "hash_mode": "lf_text",
+      "original_bytes": 680,
+      "original_raw_sha256": "26b1b11399df863ba766f88f33dbf3f8ef5860b72ba7d9feb4991605fa0cdf40"
+    },
+    {
+      "path": "provenance/simulation_20261027/logs/section72_structured.attempt1.execution.json",
+      "original_path": "simulation_study/output/refactor_20261027/logs/section72_structured.attempt1.execution.json",
+      "sha256": "a78c803a3a77e4c26101da0a3e57b9a6c85514d5ab931b587ea421d35208a839",
+      "hash_mode": "lf_text",
+      "original_bytes": 1166,
+      "original_raw_sha256": "a78c803a3a77e4c26101da0a3e57b9a6c85514d5ab931b587ea421d35208a839"
+    },
+    {
+      "path": "provenance/simulation_20261027/logs/section72_structured.attempt1.log",
+      "original_path": "simulation_study/output/refactor_20261027/logs/section72_structured.attempt1.log",
+      "sha256": "b64ea10530a298d1d04048e84ebee9cf09ebdd35846f7d20e186e65713e32588",
+      "hash_mode": "lf_text",
+      "original_bytes": 164,
+      "original_raw_sha256": "b64ea10530a298d1d04048e84ebee9cf09ebdd35846f7d20e186e65713e32588"
+    },
+    {
+      "path": "provenance/simulation_20261027/logs/section72_structured.execution.json",
+      "original_path": "simulation_study/output/refactor_20261027/logs/section72_structured.execution.json",
+      "sha256": "29f40c778b9666d19ce04995854b24eb074586232bf3b2686f5ab051f470aa36",
+      "hash_mode": "lf_text",
+      "original_bytes": 1213,
+      "original_raw_sha256": "29f40c778b9666d19ce04995854b24eb074586232bf3b2686f5ab051f470aa36"
+    },
+    {
+      "path": "provenance/simulation_20261027/logs/section72_structured.log",
+      "original_path": "simulation_study/output/refactor_20261027/logs/section72_structured.log",
+      "sha256": "2cfdcae59a7840e1fbb0511ed83d2da4dff1752e2b643094bbc29f6ff720f6de",
+      "hash_mode": "lf_text",
+      "original_bytes": 5528,
+      "original_raw_sha256": "2cfdcae59a7840e1fbb0511ed83d2da4dff1752e2b643094bbc29f6ff720f6de"
+    },
+    {
+      "path": "provenance/simulation_20261027/logs/section73_signed.execution.json",
+      "original_path": "simulation_study/output/refactor_20261027/logs/section73_signed.execution.json",
+      "sha256": "27bd82b95cc97d30227dc0e7eb3584510b4b36bd97f40c96fbe92eb9d1f08cbf",
+      "hash_mode": "lf_text",
+      "original_bytes": 1159,
+      "original_raw_sha256": "27bd82b95cc97d30227dc0e7eb3584510b4b36bd97f40c96fbe92eb9d1f08cbf"
+    },
+    {
+      "path": "provenance/simulation_20261027/logs/section73_signed.log",
+      "original_path": "simulation_study/output/refactor_20261027/logs/section73_signed.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "hash_mode": "lf_text",
+      "original_bytes": 0,
+      "original_raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "provenance/simulation_20261027/logs/section73_signed.render.execution.json",
+      "original_path": "simulation_study/output/refactor_20261027/logs/section73_signed.render.execution.json",
+      "sha256": "d0687eb95979322772abda327a498edc21f226e087386bd9d9315649088101a8",
+      "hash_mode": "lf_text",
+      "original_bytes": 1165,
+      "original_raw_sha256": "d0687eb95979322772abda327a498edc21f226e087386bd9d9315649088101a8"
+    },
+    {
+      "path": "provenance/simulation_20261027/logs/section73_signed.render.log",
+      "original_path": "simulation_study/output/refactor_20261027/logs/section73_signed.render.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "hash_mode": "lf_text",
+      "original_bytes": 0,
+      "original_raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "provenance/simulation_20261027/receipts/efficiency_ladder.json",
+      "original_path": "simulation_study/output/refactor_20261027/receipts/efficiency_ladder.json",
+      "sha256": "7a28f29ffd792a49cd3c39290cd1432e2f1de311b6011ca3f82287b3ecaa8dc6",
+      "hash_mode": "lf_text",
+      "original_bytes": 1321,
+      "original_raw_sha256": "7a28f29ffd792a49cd3c39290cd1432e2f1de311b6011ca3f82287b3ecaa8dc6"
+    },
+    {
+      "path": "provenance/simulation_20261027/receipts/efficiency_ladder_exact.json",
+      "original_path": "simulation_study/output/refactor_20261027/receipts/efficiency_ladder_exact.json",
+      "sha256": "71f549e02c1b5f84355ab774a7066dcccb9eea38de3a5ce12e8a359f11e6712f",
+      "hash_mode": "lf_text",
+      "original_bytes": 1145,
+      "original_raw_sha256": "71f549e02c1b5f84355ab774a7066dcccb9eea38de3a5ce12e8a359f11e6712f"
+    },
+    {
+      "path": "provenance/simulation_20261027/receipts/section71_future_path.json",
+      "original_path": "simulation_study/output/refactor_20261027/receipts/section71_future_path.json",
+      "sha256": "950646ba375992036e2e0ab4592b05d802b1747d17e52104aacc514670caacd1",
+      "hash_mode": "lf_text",
+      "original_bytes": 1701,
+      "original_raw_sha256": "950646ba375992036e2e0ab4592b05d802b1747d17e52104aacc514670caacd1"
+    },
+    {
+      "path": "provenance/simulation_20261027/receipts/section72_structured.json",
+      "original_path": "simulation_study/output/refactor_20261027/receipts/section72_structured.json",
+      "sha256": "eaf8b376bda89683e2d62bcf664714c6da194ec72f283a834f67e06cb8aeb8c6",
+      "hash_mode": "lf_text",
+      "original_bytes": 1693,
+      "original_raw_sha256": "eaf8b376bda89683e2d62bcf664714c6da194ec72f283a834f67e06cb8aeb8c6"
+    },
+    {
+      "path": "provenance/simulation_20261027/receipts/section73_signed.json",
+      "original_path": "simulation_study/output/refactor_20261027/receipts/section73_signed.json",
+      "sha256": "bd527aa66882257a98f6fad7267f67751489ea8b0fa3b93483c0f7a8a58509df",
+      "hash_mode": "lf_text",
+      "original_bytes": 2588,
+      "original_raw_sha256": "bd527aa66882257a98f6fad7267f67751489ea8b0fa3b93483c0f7a8a58509df"
+    },
+    {
+      "path": "provenance/simulation_20261027/receipts/section73_signed.render.json",
+      "original_path": "simulation_study/output/refactor_20261027/receipts/section73_signed.render.json",
+      "sha256": "fa4de2af80e19aff0fd3e2f36b595ffb58921542ded41073b5feff75c5aff0dc",
+      "hash_mode": "lf_text",
+      "original_bytes": 1269,
+      "original_raw_sha256": "fa4de2af80e19aff0fd3e2f36b595ffb58921542ded41073b5feff75c5aff0dc"
+    },
+    {
+      "path": "provenance/simulation_20261027/source_snapshot.tar.gz",
+      "original_path": "simulation_study/output/refactor_20261027/source_snapshot.tar.gz",
+      "sha256": "1362b94a9551b21c1e1993ae8b3c9a0e5a4985790cb1101fa29d56f49bdb6b66",
+      "hash_mode": "raw",
+      "original_bytes": 395410,
+      "original_raw_sha256": "1362b94a9551b21c1e1993ae8b3c9a0e5a4985790cb1101fa29d56f49bdb6b66"
+    },
+    {
+      "path": "provenance/simulation_20261027/sources.json",
+      "original_path": "simulation_study/output/refactor_20261027/sources.json",
+      "sha256": "d4c68a061331ab3dca02afe8d3b3c2a363e977b2e5c8d50a1bb9875efff4a986",
+      "hash_mode": "lf_text",
+      "original_bytes": 11220,
+      "original_raw_sha256": "d4c68a061331ab3dca02afe8d3b3c2a363e977b2e5c8d50a1bb9875efff4a986"
+    },
+    {
+      "path": "simulations/efficiency_design/design_record.json",
+      "original_path": "simulation_study/output/refactor_20261027/efficiency_ladder_exact/design_record.json",
+      "sha256": "8487e54bf5f5f062ba1a4b46868e2315839a97fa2c8e646b6d8dbf9c414e04ed",
+      "hash_mode": "lf_text",
+      "original_bytes": 189259,
+      "original_raw_sha256": "8487e54bf5f5f062ba1a4b46868e2315839a97fa2c8e646b6d8dbf9c414e04ed"
+    },
+    {
+      "path": "simulations/efficiency_design/oracle_design.csv",
+      "original_path": "simulation_study/output/refactor_20261027/efficiency_ladder_exact/oracle_design.csv",
+      "sha256": "bde4733f39d2b8370b39f38cd0497fc300bb7487c63b3a70bd6317082e0e1bf3",
+      "hash_mode": "lf_text",
+      "original_bytes": 3449,
+      "original_raw_sha256": "be91922b41244558ec2edd406125db02d9781d55aac17304e300875ddda57768"
+    },
+    {
+      "path": "simulations/efficiency_design/rho_design_comparison.csv",
+      "original_path": "simulation_study/output/refactor_20261027/efficiency_ladder_exact/rho_design_comparison.csv",
+      "sha256": "ae1c0baaf0ae5856a22e9d61e513da5c0b9860e4f794434e2471fef9e2001a30",
+      "hash_mode": "lf_text",
+      "original_bytes": 8768,
+      "original_raw_sha256": "10670185747549bd9e51f23e9983f31556f8c579a93a67d2093cf7c775dc06c6"
+    },
+    {
+      "path": "simulations/efficiency_ladder/checkpoint.jsonl.gz",
+      "original_path": "simulation_study/output/refactor_20261027/efficiency_ladder/checkpoint.jsonl.gz",
+      "sha256": "b1b01a8542a94e7901c14ba3bb39ce70afcf396be6dd622b5ca0f10c43a6c190",
+      "hash_mode": "raw",
+      "original_bytes": 16571756,
+      "original_raw_sha256": "b1b01a8542a94e7901c14ba3bb39ce70afcf396be6dd622b5ca0f10c43a6c190"
+    },
+    {
+      "path": "simulations/efficiency_ladder/computation.csv",
+      "original_path": "simulation_study/output/refactor_20261027/efficiency_ladder/computation.csv",
+      "sha256": "f33b85b028504b0af587085430f045d52507f36dddfbe8911c8da29de5f610b7",
+      "hash_mode": "lf_text",
+      "original_bytes": 2001012,
+      "original_raw_sha256": "e858158cd04813f8ccd31a12e23e411aa4d12d506b53cb886bf4b5a77d08ad5d"
+    },
+    {
+      "path": "simulations/efficiency_ladder/computation_summary.csv",
+      "original_path": "simulation_study/output/refactor_20261027/efficiency_ladder/computation_summary.csv",
+      "sha256": "08ecd22abfe913e763ecb9e74066a6e1da0b377533ad5d1e1741bf26e85399a6",
+      "hash_mode": "lf_text",
+      "original_bytes": 5343,
+      "original_raw_sha256": "f64456e0013279d30c7ff8b80ec974a3e02a56d3474fff7a340b515cfbaa53f6"
+    },
+    {
+      "path": "simulations/efficiency_ladder/fold_diagnostics.csv",
+      "original_path": "simulation_study/output/refactor_20261027/efficiency_ladder/fold_diagnostics.csv",
+      "sha256": "142057b5d4df08bc774d269bb2f78d7cab9159c3892157f0066682ae66ce87d6",
+      "hash_mode": "lf_text",
+      "original_bytes": 39369508,
+      "original_raw_sha256": "ff089df4c9778095916819ef9567a60645d639f24307b7591331e0b1f9f21375"
+    },
+    {
+      "path": "simulations/efficiency_ladder/oracle_design.json",
+      "original_path": "simulation_study/output/refactor_20261027/efficiency_ladder/oracle_design.json",
+      "sha256": "8eb8e301961dddcf896a7b79401c3966e8391d21e040e5561623b5b878ea4fe8",
+      "hash_mode": "lf_text",
+      "original_bytes": 82900,
+      "original_raw_sha256": "8eb8e301961dddcf896a7b79401c3966e8391d21e040e5561623b5b878ea4fe8"
+    },
+    {
+      "path": "simulations/efficiency_ladder/paired_comparisons.csv",
+      "original_path": "simulation_study/output/refactor_20261027/efficiency_ladder/paired_comparisons.csv",
+      "sha256": "8991a494b2c71f9fc2c89c05ec521f4dea95a77ea37e375bd9ce0d4852fa6585",
+      "hash_mode": "lf_text",
+      "original_bytes": 26685,
+      "original_raw_sha256": "d44971127f96796a9557d6f1faf3e1af74eaaf613f0624e58c948e04f4eab89d"
+    },
+    {
+      "path": "simulations/efficiency_ladder/replicates.csv",
+      "original_path": "simulation_study/output/refactor_20261027/efficiency_ladder/replicates.csv",
+      "sha256": "0a8d0bfbc84c0ac534447ba0fe9b32321e700a5dd6444ecb591942c72ba95ec9",
+      "hash_mode": "lf_text",
+      "original_bytes": 10593672,
+      "original_raw_sha256": "cc2df3dbecd6ab1da689cf32172026585101992da48050a9d306634f5e0ef930"
+    },
+    {
+      "path": "simulations/efficiency_ladder/run_manifest.json",
+      "original_path": "simulation_study/output/refactor_20261027/efficiency_ladder/run_manifest.json",
+      "sha256": "e703334571bacccc5d0e5a23a18c8e783610493622fa9aa4b8dfa377d86dc6d2",
+      "hash_mode": "lf_text",
+      "original_bytes": 10654,
+      "original_raw_sha256": "e703334571bacccc5d0e5a23a18c8e783610493622fa9aa4b8dfa377d86dc6d2"
+    },
+    {
+      "path": "simulations/efficiency_ladder/summary.csv",
+      "original_path": "simulation_study/output/refactor_20261027/efficiency_ladder/summary.csv",
+      "sha256": "5e9991d3f39a60cc5444b26dde9ef8d45d43b9928cd8d83ea065ad440f94cecc",
+      "hash_mode": "lf_text",
+      "original_bytes": 24970,
+      "original_raw_sha256": "c9216667db487fc8e7fb6a59bbf36de53e79a6d435f3c805dc14b0c6e23d84ea"
+    },
+    {
+      "path": "simulations/estimator_comparison/run_manifest.json",
+      "original_path": "simulation_study/output/refactor_20261027/section72_structured/run_manifest.json",
+      "sha256": "6c08acfd423e5a5023b0e3a9435d102024a5ff42df4d3179ce97ed64ab42d921",
+      "hash_mode": "lf_text",
+      "original_bytes": 22372,
+      "original_raw_sha256": "6c08acfd423e5a5023b0e3a9435d102024a5ff42df4d3179ce97ed64ab42d921"
+    },
+    {
+      "path": "simulations/estimator_comparison/run_status.json",
+      "original_path": "simulation_study/output/refactor_20261027/section72_structured/run_status.json",
+      "sha256": "b8399013d8b529ef397ab08c2b26642b93fca95442fb67abf0b649eb6d37508f",
+      "hash_mode": "lf_text",
+      "original_bytes": 125,
+      "original_raw_sha256": "b8399013d8b529ef397ab08c2b26642b93fca95442fb67abf0b649eb6d37508f"
+    },
+    {
+      "path": "simulations/estimator_comparison/section72_caption.tex",
+      "original_path": "simulation_study/output/refactor_20261027/section72_structured/section72_caption.tex",
+      "sha256": "b72f7fda9d50f64699d539ba01590ad131c00b4c7fb04fb97cf543ea57f7e6c3",
+      "hash_mode": "lf_text",
+      "original_bytes": 473,
+      "original_raw_sha256": "b72f7fda9d50f64699d539ba01590ad131c00b4c7fb04fb97cf543ea57f7e6c3"
+    },
+    {
+      "path": "simulations/estimator_comparison/section72_fold_diagnostics.csv",
+      "original_path": "simulation_study/output/refactor_20261027/section72_structured/section72_fold_diagnostics.csv",
+      "sha256": "c617d99cecba8f15ff281e9ca3f31a4ffdc301d3d3b1727b77df9204ab5b0106",
+      "hash_mode": "lf_text",
+      "original_bytes": 1659575,
+      "original_raw_sha256": "c617d99cecba8f15ff281e9ca3f31a4ffdc301d3d3b1727b77df9204ab5b0106"
+    },
+    {
+      "path": "simulations/estimator_comparison/section72_paired_comparisons.csv",
+      "original_path": "simulation_study/output/refactor_20261027/section72_structured/section72_paired_comparisons.csv",
+      "sha256": "b316e4b8c7e151f5dc634dd1e785ee31f077788c66dd4743efbf8e44d7e2e439",
+      "hash_mode": "lf_text",
+      "original_bytes": 2152,
+      "original_raw_sha256": "b316e4b8c7e151f5dc634dd1e785ee31f077788c66dd4743efbf8e44d7e2e439"
+    },
+    {
+      "path": "simulations/estimator_comparison/section72_replicates.csv",
+      "original_path": "simulation_study/output/refactor_20261027/section72_structured/section72_replicates.csv",
+      "sha256": "3ddf9fbfb0417dc056747383aec3f3a1e190a357c8f4a6a795803a331aad7661",
+      "hash_mode": "lf_text",
+      "original_bytes": 400115,
+      "original_raw_sha256": "3ddf9fbfb0417dc056747383aec3f3a1e190a357c8f4a6a795803a331aad7661"
+    },
+    {
+      "path": "simulations/estimator_comparison/section72_summary.csv",
+      "original_path": "simulation_study/output/refactor_20261027/section72_structured/section72_summary.csv",
+      "sha256": "9414072645cf0984afc5b3896cef7b92d6becd574f77ede518ae513c0c8cd4a3",
+      "hash_mode": "lf_text",
+      "original_bytes": 3406,
+      "original_raw_sha256": "9414072645cf0984afc5b3896cef7b92d6becd574f77ede518ae513c0c8cd4a3"
+    },
+    {
+      "path": "simulations/estimator_comparison/section72_summary.tex",
+      "original_path": "simulation_study/output/refactor_20261027/section72_structured/section72_summary.tex",
+      "sha256": "7549eee9764c62d516ebc861b45bab34286dbd35a8e8cc6a25c5f7582fc17f1b",
+      "hash_mode": "lf_text",
+      "original_bytes": 661,
+      "original_raw_sha256": "7549eee9764c62d516ebc861b45bab34286dbd35a8e8cc6a25c5f7582fc17f1b"
+    },
+    {
+      "path": "simulations/estimator_comparison/section72_timings.csv",
+      "original_path": "simulation_study/output/refactor_20261027/section72_structured/section72_timings.csv",
+      "sha256": "4adb536d00e8d12ee1ded062bb33c3bfbfcbdef8c6c9c6213c72d519b8b2751e",
+      "hash_mode": "lf_text",
+      "original_bytes": 22771,
+      "original_raw_sha256": "4adb536d00e8d12ee1ded062bb33c3bfbfcbdef8c6c9c6213c72d519b8b2751e"
+    },
+    {
+      "path": "simulations/estimator_comparison/section72_truth.csv",
+      "original_path": "simulation_study/output/refactor_20261027/section72_structured/section72_truth.csv",
+      "sha256": "d24424e8ebdbc4a97ddde5630a0e09486a0c8c5de74f8538259a22d083a66041",
+      "hash_mode": "lf_text",
+      "original_bytes": 232,
+      "original_raw_sha256": "d24424e8ebdbc4a97ddde5630a0e09486a0c8c5de74f8538259a22d083a66041"
+    },
+    {
+      "path": "simulations/future_path/figures/sim_future_path_effects.pdf",
+      "original_path": "simulation_study/output/refactor_20261027/section71_future_path/figures/sim_future_path_effects.pdf",
+      "sha256": "9220e30d743852bcc5fb88724ef2ba4ca2b702e90d4f1a32c2ffef4876e89590",
+      "hash_mode": "raw",
+      "original_bytes": 8528,
+      "original_raw_sha256": "9220e30d743852bcc5fb88724ef2ba4ca2b702e90d4f1a32c2ffef4876e89590"
+    },
+    {
+      "path": "simulations/future_path/run_manifest.json",
+      "original_path": "simulation_study/output/refactor_20261027/section71_future_path/run_manifest.json",
+      "sha256": "865c08a4182535114a204bcfbd3310bbacb68cba6df3ad02a9de8167da14f2d2",
+      "hash_mode": "lf_text",
+      "original_bytes": 2420,
+      "original_raw_sha256": "865c08a4182535114a204bcfbd3310bbacb68cba6df3ad02a9de8167da14f2d2"
+    },
+    {
+      "path": "simulations/future_path/tables/sim_figure_caption.tex",
+      "original_path": "simulation_study/output/refactor_20261027/section71_future_path/tables/sim_figure_caption.tex",
+      "sha256": "8b0d05d78366a5b57ddcc7763139c33129d4c0772edb26b9336fb08fa7ff360e",
+      "hash_mode": "lf_text",
+      "original_bytes": 479,
+      "original_raw_sha256": "8b0d05d78366a5b57ddcc7763139c33129d4c0772edb26b9336fb08fa7ff360e"
+    },
+    {
+      "path": "simulations/future_path/tables/sim_replicates.csv",
+      "original_path": "simulation_study/output/refactor_20261027/section71_future_path/tables/sim_replicates.csv",
+      "sha256": "8976323a1996dd51db45c688ca67796a08b930306f409b496a38165c5d648089",
+      "hash_mode": "lf_text",
+      "original_bytes": 108211,
+      "original_raw_sha256": "8976323a1996dd51db45c688ca67796a08b930306f409b496a38165c5d648089"
+    },
+    {
+      "path": "simulations/future_path/tables/sim_summary.csv",
+      "original_path": "simulation_study/output/refactor_20261027/section71_future_path/tables/sim_summary.csv",
+      "sha256": "f5a22c65ec1b8dc857642c6f6dac2b0b38d44b7afa042870f494d087e899142c",
+      "hash_mode": "lf_text",
+      "original_bytes": 414,
+      "original_raw_sha256": "f5a22c65ec1b8dc857642c6f6dac2b0b38d44b7afa042870f494d087e899142c"
+    },
+    {
+      "path": "simulations/future_path/tables/sim_summary.tex",
+      "original_path": "simulation_study/output/refactor_20261027/section71_future_path/tables/sim_summary.tex",
+      "sha256": "566b32a96777eadefeaa55fefd00b1bf5717848e7ddae28043c9aec170e43320",
+      "hash_mode": "lf_text",
+      "original_bytes": 538,
+      "original_raw_sha256": "566b32a96777eadefeaa55fefd00b1bf5717848e7ddae28043c9aec170e43320"
+    },
+    {
+      "path": "simulations/future_path/tables/sim_table_caption.tex",
+      "original_path": "simulation_study/output/refactor_20261027/section71_future_path/tables/sim_table_caption.tex",
+      "sha256": "5bd8ca851a8cdd424198288fd3857274adba5feab2522e055d0fb267460273a8",
+      "hash_mode": "lf_text",
+      "original_bytes": 149,
+      "original_raw_sha256": "5bd8ca851a8cdd424198288fd3857274adba5feab2522e055d0fb267460273a8"
+    },
+    {
+      "path": "simulations/future_path/tables/sim_time_series_summary.csv",
+      "original_path": "simulation_study/output/refactor_20261027/section71_future_path/tables/sim_time_series_summary.csv",
+      "sha256": "5fa6ddf8a3a1912af27209bbac2274eaa63c9b55fb8f8c79e73de5468174fc26",
+      "hash_mode": "lf_text",
+      "original_bytes": 21389,
+      "original_raw_sha256": "5fa6ddf8a3a1912af27209bbac2274eaa63c9b55fb8f8c79e73de5468174fc26"
+    },
+    {
+      "path": "simulations/signed_directions/run_manifest.json",
+      "original_path": "simulation_study/output/refactor_20261027/section73_signed/run_manifest.json",
+      "sha256": "c3ac76226f62fd201faea6dd3ceca478d855e862ab7c5910f258b04f38a79717",
+      "hash_mode": "lf_text",
+      "original_bytes": 2506,
+      "original_raw_sha256": "c3ac76226f62fd201faea6dd3ceca478d855e862ab7c5910f258b04f38a79717"
+    },
+    {
+      "path": "simulations/signed_directions/section73_augmented_caption.tex",
+      "original_path": "simulation_study/output/refactor_20261027/section73_signed/section73_augmented_caption.tex",
+      "sha256": "2152c74b38e381f933b9ae29245803758804c3754270c7e8ceee3cf864236e16",
+      "hash_mode": "lf_text",
+      "original_bytes": 460,
+      "original_raw_sha256": "0b5619c8c038db9f193dc098b2fe213570ab4859b45903b1cd4f15cb5234f333",
+      "editorial_revision": {
+        "date": "2026-11-02",
+        "previous_sha256": "0b5619c8c038db9f193dc098b2fe213570ab4859b45903b1cd4f15cb5234f333",
+        "description": "Removed the outdated sentence \"Direct-score and oracle comparisons appear in the Supplement.\" No numerical content changed; original bytes and raw hash remain recorded."
+      }
+    },
+    {
+      "path": "simulations/signed_directions/section73_augmented_summary.tex",
+      "original_path": "simulation_study/output/refactor_20261027/section73_signed/section73_augmented_summary.tex",
+      "sha256": "58d060d1874f4a45bbed5280227722b0edc657affc6a5d6da0ea7bd4c069ec77",
+      "hash_mode": "lf_text",
+      "original_bytes": 230,
+      "original_raw_sha256": "58d060d1874f4a45bbed5280227722b0edc657affc6a5d6da0ea7bd4c069ec77"
+    },
+    {
+      "path": "simulations/signed_directions/section73_caption.tex",
+      "original_path": "simulation_study/output/refactor_20261027/section73_signed/section73_caption.tex",
+      "sha256": "4279aa1abefe5122d0c96c39d8aad2f218705361ce6e30cb23a77feda9f450cd",
+      "hash_mode": "lf_text",
+      "original_bytes": 393,
+      "original_raw_sha256": "4279aa1abefe5122d0c96c39d8aad2f218705361ce6e30cb23a77feda9f450cd"
+    },
+    {
+      "path": "simulations/signed_directions/section73_replicates.csv",
+      "original_path": "simulation_study/output/refactor_20261027/section73_signed/section73_replicates.csv",
+      "sha256": "b6a0af4e79bf333d62b77072e7ad3b4b8e210924adeacaab0daa7fa03aa67c9d",
+      "hash_mode": "lf_text",
+      "original_bytes": 408841,
+      "original_raw_sha256": "b6a0af4e79bf333d62b77072e7ad3b4b8e210924adeacaab0daa7fa03aa67c9d"
+    },
+    {
+      "path": "simulations/signed_directions/section73_standardization.csv",
+      "original_path": "simulation_study/output/refactor_20261027/section73_signed/section73_standardization.csv",
+      "sha256": "226d7cde6b5b687a84f350c681e50b6dc283aae410c3e29f110bd2348e571545",
+      "hash_mode": "lf_text",
+      "original_bytes": 618,
+      "original_raw_sha256": "226d7cde6b5b687a84f350c681e50b6dc283aae410c3e29f110bd2348e571545"
+    },
+    {
+      "path": "simulations/signed_directions/section73_standardization.tex",
+      "original_path": "simulation_study/output/refactor_20261027/section73_signed/section73_standardization.tex",
+      "sha256": "60abcecfca74142ed8688837741013bdb7b9f82a3a3e969e9a428731e7ae2a57",
+      "hash_mode": "lf_text",
+      "original_bytes": 289,
+      "original_raw_sha256": "60abcecfca74142ed8688837741013bdb7b9f82a3a3e969e9a428731e7ae2a57"
+    },
+    {
+      "path": "simulations/signed_directions/section73_standardized_summary.csv",
+      "original_path": "simulation_study/output/refactor_20261027/section73_signed/section73_standardized_summary.csv",
+      "sha256": "98b5e4d66a18e06d310707bee8402f4aa7d67f64b490165614e79b5024520a95",
+      "hash_mode": "lf_text",
+      "original_bytes": 2833,
+      "original_raw_sha256": "98b5e4d66a18e06d310707bee8402f4aa7d67f64b490165614e79b5024520a95"
+    },
+    {
+      "path": "simulations/signed_directions/section73_standardized_summary.tex",
+      "original_path": "simulation_study/output/refactor_20261027/section73_signed/section73_standardized_summary.tex",
+      "sha256": "dd8d7655a7ae2691705aeb95cfc6611f0802778184d9aaf16f716590679a35d8",
+      "hash_mode": "lf_text",
+      "original_bytes": 1337,
+      "original_raw_sha256": "dd8d7655a7ae2691705aeb95cfc6611f0802778184d9aaf16f716590679a35d8"
+    },
+    {
+      "path": "simulations/signed_directions/section73_summary.csv",
+      "original_path": "simulation_study/output/refactor_20261027/section73_signed/section73_summary.csv",
+      "sha256": "9786cd1557730c89494bcb8d11497531e07246b39786331ec64cbbf2b6b88482",
+      "hash_mode": "lf_text",
+      "original_bytes": 1086,
+      "original_raw_sha256": "9786cd1557730c89494bcb8d11497531e07246b39786331ec64cbbf2b6b88482"
+    },
+    {
+      "path": "simulations/signed_directions/section73_summary.tex",
+      "original_path": "simulation_study/output/refactor_20261027/section73_signed/section73_summary.tex",
+      "sha256": "bffaabfc7a85393565b518f29e6425f76406087a7f83de8120f3fe10d5a7bae9",
+      "hash_mode": "lf_text",
+      "original_bytes": 670,
+      "original_raw_sha256": "bffaabfc7a85393565b518f29e6425f76406087a7f83de8120f3fe10d5a7bae9"
+    },
+    {
+      "path": "simulations/signed_directions/section73_truth.csv",
+      "original_path": "simulation_study/output/refactor_20261027/section73_signed/section73_truth.csv",
+      "sha256": "226d7cde6b5b687a84f350c681e50b6dc283aae410c3e29f110bd2348e571545",
+      "hash_mode": "lf_text",
+      "original_bytes": 618,
+      "original_raw_sha256": "226d7cde6b5b687a84f350c681e50b6dc283aae410c3e29f110bd2348e571545"
+    }
+  ]
+}

@@ -2,14 +2,27 @@
 import argparse
 import hashlib
 import json
+from pathlib import Path
+import sys
 
 import pytest
 
 from simulation_study import simulate_section73_long_horizon as study
+from simulation_study import render_section73_augmented as renderer
 
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def test_default_renderer_reads_retained_results_and_writes_to_scratch(monkeypatch):
+    calls = []
+    monkeypatch.setattr(sys, "argv", ["render_section73_augmented"])
+    monkeypatch.setattr(renderer, "render", lambda source, out: calls.append((source, out)))
+    renderer.main()
+    root = Path(renderer.__file__).resolve().parents[1]
+    assert calls == [(root / "results/simulations/signed_directions",
+                      root / "scratch/signed_directions_render")]
 
 
 @pytest.fixture
@@ -49,6 +62,10 @@ def test_reporting_uses_saved_metadata_and_preserves_original_files(saved_run, m
     assert derived["scientific_design"]["original_manifest_sha256"] == digest(protected[0])
     assert len(derived["outputs"]) == 4
     assert derived["shared_estimation_sources"]
+    assert derived["source_hashes"]["simulation_study/section72_73_common.py"]
+    assert derived["source_hashes"]["simulation_study/provenance.py"]
+    assert derived["source_hashes"]["incremental_effects/inference.py"]
+    assert all("\\" not in path for path in derived["source_hashes"])
     for path, expected in derived["outputs"].items():
         assert digest(saved_run / path) == expected
 

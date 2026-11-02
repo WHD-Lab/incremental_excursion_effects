@@ -1,4 +1,0 @@
-activation_day,phase,n_active,n_participants,engagement_decision,sbp_decision
-0.0,0--2,101,101,retain,retain
-60.0,2--4,95,101,retain,retain
-120.0,4--6,83,101,retain,update

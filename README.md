@@ -2,6 +2,10 @@
 
 Working repository for the paper on future-path incremental excursion effects in micro-randomized trials.
 
+**Current results:** [results/README.md](results/README.md) links every retained
+simulation, application table and figure input. Superseded runs are in Git
+history. Run `python results/verify.py` to check the retained files.
+
 ## What is where
 
 - `main.tex`
@@ -20,17 +24,17 @@ Working repository for the paper on future-path incremental excursion effects in
 - `relevant_literature/`
   PDFs and background papers directly relevant to the manuscript.
 - `aim1_simulation_example/`
-  Motivating future-path simulation code, figures, and generated manuscript inputs.
+  Motivating future-path simulation code.
 - `simulation_study/`
-  Main simulation scripts, generated paper-facing summaries, and run manifests.
+  Simulation scripts, scientific codebook and current-run inventory.
 - `incremental_effects/`
   Shared, data-independent continuation fitting, score construction, and
   participant inference. Start with `simulation_study/manifest.json` to see
   which studies use each engine.
 - `application_lowsalt4life/`
-  LowSalt4Life 2 analysis code, synthetic test fixture, and aggregate paper-facing outputs.
-- `figures/`
-  Current manuscript figure assets.
+  LowSalt4Life 2 analysis code, synthetic test fixture and private-run instructions.
+- `results/`
+  All current paper results, aggregate application outputs and reproduction evidence.
 - `talks/`
   Editable seminar slides, figure sources, and the offline presentation. See
   `talks/README.md` for rehearsal/build instructions; the main and combined PDFs,
@@ -50,11 +54,19 @@ Working repository for the paper on future-path incremental excursion effects in
 
 ## Python environment and tests
 
+The [shared estimation guide](incremental_effects/README.md) maps fitting,
+score construction and participant inference to their single implementations.
+Simulation and LowSalt4Life adapters retain their own targets, features and
+fold protocols while using those numerical routines. For the current application
+command, start with [RUN_ANALYSES.md](application_lowsalt4life/RUN_ANALYSES.md).
+The [November 2 code review](project_status/CODE_REVIEW_20261102.md) records
+the consolidation, compatibility checks and remaining scientific qualifications.
+
 Use `uv` for the simulation and test environment:
 
 ```bash
-uv sync
-uv run pytest
+uv sync --locked
+uv run --locked pytest
 ```
 
 The pytest suite exercises deterministic finite-state checks, cross-fitting
@@ -69,26 +81,23 @@ latexmk -pdf main.tex supplement.tex
 latexmk -pdf main.tex supplement.tex
 ```
 
-The current PDFs use the verified October 27 simulation rerun. The
-[build record](project_status/paper_build_20261027.json) records their source and
-output hashes and checks the tables against those results.
+The paper's simulation inputs use the verified October 27 rerun. The
+[build record](project_status/paper_build_20261027.json) captures that day's
+source/output hashes and table checks. Later manuscript edits are described in
+[CURRENT_STATUS.md](project_status/CURRENT_STATUS.md); the October record does
+not certify the hashes of a later PDF build.
 
 ## Reproducibility and data notes
 
-The [verified full simulation rerun](simulation_study/output/refactor_20261027/README.md)
-and [simulation manifest](simulation_study/manifest.json) identify the latest results
-and their preserved historical baselines.
+The [current results index](results/README.md) identifies the retained October
+27 simulations and October 23 application bundles. The [artifact manifest](results/manifest.json)
+records original paths and hashes; `python results/verify.py` checks it without
+changing files. Old output trees and redundant runs were removed. Their tracked
+versions remain recoverable from Git history.
 
-The large execution checkpoint is stored as a lossless gzip archive. If a
-detailed integrity check needs the raw checkpoint after cloning, restore it with:
-
-```bash
-gzip -dk simulation_study/output/refactor_20261027/efficiency_ladder/checkpoint.jsonl.gz
-```
-
-The raw file stays ignored by Git. The saved run manifest contains hashes of all
-artifacts; the execution-time `verify_bundle.py` also refreshes `integrity.json`,
-so run that script in a separate checkout when preserving the frozen evidence.
+The efficiency checkpoint is retained as lossless gzip. Source snapshots,
+runtime settings and selected execution/comparison evidence remain with the
+current results. Generate new experiments in `scratch/`, not over saved results.
 
 Paper-facing simulation scripts live in `simulation_study/` and
 `aim1_simulation_example/`. Generated outputs include CSV summaries, LaTeX

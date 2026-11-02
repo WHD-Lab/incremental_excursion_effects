@@ -317,6 +317,7 @@ def main(argv=None):
         "source_sha256": {**{str(path.relative_to(script.parents[1])): hashlib.sha256(path.read_bytes()).hexdigest() for path in sources}, **shared_source_hashes()},
         "replicate_seeds": seeds}
     common.write_run_manifest(args.out / "run_manifest.json", script_path=script,
+        source_paths=tuple(sources),
         command=f"uv run python -m simulation_study.section72_structured_comparison --r {args.r} --n {args.n} --seed {args.seed} --folds {args.folds} --workers {args.workers} --out {args.out}",
         parameters={"n": args.n, "replicates": args.r, "seed": args.seed, "folds": args.folds,
                     "workers": args.workers, "horizon": cfg.horizon}, scientific_design=scientific, outputs=outputs)

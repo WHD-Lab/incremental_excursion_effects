@@ -33,6 +33,8 @@ from . import analysis
 from .efficiency_comparison import (
     OUTCOME_CODES, SBP_REPEATED_VALUE_ATOL, augmented_pair_contributions,
 )
+from incremental_effects.continuation import ridge_from_moments
+from incremental_effects.inference import mean_covariance
 
 
 POLICY_DIRECTIONS = ("dosage", "context_reallocation", "prior_engagement")
@@ -188,12 +190,7 @@ def _cache(frame: pd.DataFrame, outcome: str) -> list[_Participant]:
 def _fit(cached: list[_Participant], training: np.ndarray, ridge: float) -> np.ndarray:
     gram = sum((cached[i].gram for i in training))
     rhs = sum((cached[i].rhs for i in training))
-    penalty = ridge * np.eye(gram.shape[0])
-    penalty[0, 0] = 0
-    try:
-        coefficients = np.linalg.solve(gram + penalty, rhs)
-    except np.linalg.LinAlgError:
-        coefficients, *_ = np.linalg.lstsq(gram + penalty, rhs, rcond=None)
+    coefficients = ridge_from_moments(gram, rhs, ridge)
     if not np.all(np.isfinite(coefficients)):
         raise ValueError("pooled continuation coefficients must be finite")
     return coefficients
@@ -299,7 +296,7 @@ def estimate_activation_inputs(
             rows.append(block)
         operational = pd.concat(rows, ignore_index=True) if rows else pd.DataFrame(columns=["pid", "days_in_study", "date_created", "sent_value", "prob_sent", *(f"g_{name}" for name in directions), "start_idx", "future_idx", "observed_start_day"])
         gradients = {method: values.mean(axis=0) for method, values in contributions.items()}
-        covariances = {method: np.cov(values, rowvar=False, ddof=1) / n for method, values in contributions.items()}
+        covariances = {method: mean_covariance(values) for method, values in contributions.items()}
         detail = dict(metadata, activation_day=float(threshold), n_active=active,
                       n_no_start=n - active, n_post_activation_decisions=int(len(operational)))
         status = "synthetic_inference_unavailable" if smoke else ("adaptive_descriptive_only" if adaptive else "ok")

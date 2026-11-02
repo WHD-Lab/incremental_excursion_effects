@@ -1,0 +1,7 @@
+context,prior_engagement,baseline_probability,updated_probability,updated_probability_percent
+grocery,opened,0.8,0.7469561231946515,74.69561231946516
+grocery,not_opened,0.8,0.8057491217505134,80.57491217505134
+grocery,unavailable,0.8,0.7777379814866128,77.77379814866127
+restaurant,opened,0.8,0.7416389185245714,74.16389185245714
+restaurant,not_opened,0.8,0.8013387603978592,80.13387603978592
+restaurant,unavailable,0.8,0.7728709153098631,77.2870915309863

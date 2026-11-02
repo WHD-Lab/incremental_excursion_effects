@@ -282,3 +282,94 @@ def test_core_has_no_dependency_on_simulation_or_application_models():
                                  'application_lowsalt4life'))
                 for name in modules
             ), f'{path.name} imports a scientific model: {modules}'
+
+
+@pytest.mark.parametrize("vector", [False, True])
+@pytest.mark.parametrize("unpenalized_intercept", [False, True])
+def test_dense_and_cached_ridge_share_the_recorded_numerical_solution(vector, unpenalized_intercept):
+    """Cached participant cross-products must not alter regression or batching."""
+    x = np.array([[1., -2., 3.], [1., 1., 4.], [1., 3., -1.], [1., 4., 2.]])
+    y = np.array([1., 5., -3., 2.])
+    if vector:
+        y = np.column_stack([y, -y / 2 + 3])
+    gram, rhs = x.T @ x, x.T @ y
+    regularizer = .3 * np.eye(x.shape[1])
+    if unpenalized_intercept:
+        regularizer[0, 0] = 0.
+    expected = np.linalg.solve(gram + regularizer, rhs)
+    np.testing.assert_array_equal(
+        continuation.ridge_from_moments(
+            gram, rhs, .3, unpenalized_intercept=unpenalized_intercept), expected)
+    np.testing.assert_array_equal(
+        continuation.ridge_regression(
+            x, y, .3, unpenalized_intercept=unpenalized_intercept), expected)
+    # No input mutation: these moments may also serve other score comparisons.
+    np.testing.assert_array_equal(gram, x.T @ x)
+    np.testing.assert_array_equal(rhs, x.T @ y)
+
+
+def test_ridge_singular_fallbacks_preserve_each_adapter_convention():
+    x = np.array([[1., 0., 0.], [1., 0., 0.], [1., 0., 0.]])
+    y = np.array([1., 3., 5.])
+    gram, rhs = x.T @ x, x.T @ y
+    with pytest.raises(np.linalg.LinAlgError):
+        continuation.ridge_regression(x, y, 0.)
+    np.testing.assert_array_equal(
+        continuation.ridge_from_moments(gram, rhs, 0.),
+        np.linalg.lstsq(gram, rhs, rcond=None)[0])
+    np.testing.assert_array_equal(
+        continuation.ridge_regression(x, y, 0., singular_fallback="pinv"),
+        np.linalg.pinv(gram) @ rhs)
+
+
+@pytest.mark.parametrize("features,response", [
+    (np.empty((0, 2)), np.empty(0)), (np.empty((3, 0)), np.ones(3)),
+    (np.ones((3, 2)), np.empty((3, 0))), (np.ones((3, 2)), np.ones(2)),
+    (np.ones((3, 2)), [0., np.nan, 1.]), ([[1., np.inf]], [1.]),
+])
+def test_regression_solvers_reject_invalid_training_arrays(features, response):
+    with pytest.raises(ValueError):
+        continuation.least_squares(features, response, preserve_constant=True)
+    with pytest.raises(ValueError):
+        continuation.ridge_regression(features, response, .1)
+
+
+@pytest.mark.parametrize("gram,rhs,penalty", [
+    (np.ones((2, 3)), np.ones(2), .1), (np.empty((0, 0)), np.empty(0), .1),
+    (np.eye(2), np.ones(3), .1), (np.eye(2), np.empty((2, 0)), .1),
+    (np.eye(2), [np.nan, 1.], .1), (np.eye(2), np.ones(2), -.1),
+    (np.eye(2), np.ones(2), [1.]), (np.eye(2), np.ones(2), np.inf),
+])
+def test_cached_ridge_rejects_invalid_moments(gram, rhs, penalty):
+    with pytest.raises(ValueError):
+        continuation.ridge_from_moments(gram, rhs, penalty)
+
+
+def test_empty_vector_coordinate_cannot_silently_produce_empty_scores(trajectories):
+    states, actions, probabilities, _, _, _ = trajectories
+    empty = np.empty((*actions.shape, 0))
+    with pytest.raises(ValueError):
+        scores.future_score_control(actions, probabilities, empty)
+    with pytest.raises(ValueError):
+        continuation.fit_continuation(states, actions, probabilities, features, rewards=empty)
+
+
+def test_postfit_derivative_addition_enters_only_the_preceding_regression():
+    """The current local derivative must not contaminate its own F contrast."""
+    states = np.zeros((4, 2))
+    actions = np.array([[0., 0.], [0., 1.], [1., 0.], [1., 1.]])
+    additions = np.array([[3., 1.], [4., 1.], [5., 7.], [6., 7.]])
+    basis = lambda state, action, time: np.column_stack([np.ones(len(action)), action])
+    fitted = continuation.fit_continuation(
+        states, actions, .5, basis, post_fit_additions=additions,
+        fit_fn=lambda x, y: continuation.least_squares(x, y, preserve_constant=True))
+    q_obs, q0, q1 = fitted.training_predictions
+    np.testing.assert_array_equal(q_obs[:, 1], np.zeros(4))
+    np.testing.assert_allclose(q1[:, 0] - q0[:, 0], 6.)
+    changed = additions.copy()
+    changed[:, 0] += 1000.
+    repeated = continuation.fit_continuation(
+        states, actions, .5, basis, post_fit_additions=changed,
+        fit_fn=lambda x, y: continuation.least_squares(x, y, preserve_constant=True))
+    for actual, expected in zip(repeated.training_predictions, fitted.training_predictions):
+        np.testing.assert_array_equal(actual, expected)

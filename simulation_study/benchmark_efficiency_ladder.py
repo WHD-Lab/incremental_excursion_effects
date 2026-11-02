@@ -44,11 +44,7 @@ SCENARIO_CODES = {"small_gap": 0, "prefix_sufficient": 1, "future_correction": 2
 SAMPLE_SIZES = (100, 300)
 OUTER_FOLDS, INNER_FOLDS = 5, 3
 REPO_ROOT = Path(__file__).resolve().parents[1]
-HISTORICAL_MANIFESTS = tuple(
-    f"simulation_study/output/{name}_20261020/run_manifest.json"
-    for name in ("prefix_benchmark", "persistent_prefix", "noisy_prefix")
-)
-EXACT_DESIGN_RECORD = "simulation_study/output/efficiency_ladder_design_20261020/design_record.json"
+EXACT_DESIGN_RECORD = "results/simulations/efficiency_design/design_record.json"
 
 
 def build_plan(*, replicates=1000, seed=20261021, output=None):
@@ -74,7 +70,7 @@ def build_plan(*, replicates=1000, seed=20261021, output=None):
         "inference": "Participant empirical-score standard errors, normal 95% intervals; empirical coverage and paired pointwise log-delta Monte Carlo intervals will assess behavior, not guarantee it.",
         "timing": "Q fit, F fit, prefix evaluation, restricted F, and nested calibration recorded separately. Calibration currently computes complete inner two-pass fits, so its measured cost includes their unused derivative scores.",
         "deferred": ["generic ridge control-variate benchmark", "additional parameter or noisy-state cells", "parallel production execution"],
-        "existing_evidence": {"manifests": list(HISTORICAL_MANIFESTS),
+        "existing_evidence": {"manifests": [],
                               "exact_design_record": EXACT_DESIGN_RECORD,
                               "reuse": "References only; these studies will not be rerun or pooled with new cells."},
         "provenance": "Exploratory design selected after earlier pilots and exact-moment comparisons; this preparation is not a completed experiment or retrospective prespecification.",
@@ -249,6 +245,7 @@ def _hash(path):
 
 def _source_records():
     paths = ["simulation_study/benchmark_efficiency_ladder.py",
+             "simulation_study/provenance.py",
              "simulation_study/efficiency_ladder_reporting.py",
              "simulation_study/efficiency_ladder_design.py",
              "simulation_study/efficiency_ladder_estimation.py",
@@ -262,9 +259,10 @@ def _source_records():
 
 
 def _evidence_records():
+    """Reference the retained exact design, without requiring removed runs."""
     return [{"path": name, "sha256": _hash(REPO_ROOT / name) if (REPO_ROOT / name).is_file() else None,
              "status": "reference_only_not_rerun" if (REPO_ROOT / name).is_file() else "missing_reference"}
-            for name in (*HISTORICAL_MANIFESTS, EXACT_DESIGN_RECORD)]
+            for name in (EXACT_DESIGN_RECORD,)]
 
 
 def _write_json(path, value):
@@ -343,7 +341,7 @@ def execute_plan(plan, output):
     """Explicit execution only. Fail fast, retain failed job and completed work."""
     out = claim_output_directory(output)
     manifest = {**plan, "status": "running", "created_utc": datetime.now(timezone.utc).isoformat(),
-                "sources": _source_records(), "historical_evidence": _evidence_records(),
+                "sources": _source_records(), "existing_evidence_hashes": _evidence_records(),
                 "runtime": {"python": sys.version, "numpy": np.__version__, "platform": platform.platform()},
                 "seed_recipe": "SeedSequence([seed, scenario_code, n, zero_based_replicate, stream, outer_fold]); streams 0=data,1=outer folds,2=inner folds.",
                 "successful_jobs": 0, "failed_jobs": 0, "unattempted_jobs": plan["planned_replicate_jobs"],

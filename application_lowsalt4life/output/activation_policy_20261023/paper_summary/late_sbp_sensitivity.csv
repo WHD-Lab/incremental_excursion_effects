@@ -1,3 +1,0 @@
-estimator,estimator_label,gain_mmhg,se_mmhg,lower_bound_mmhg,policy_source
-plain,Pooled augmentation,0.536992282107291,0.1548132139311329,0.006570479821455047,same pooled-selected day-120 policy at KL budget 0.01
-direct,Direct score,0.3957186669459155,0.18110587444508103,-0.2247871793473126,same pooled-selected day-120 policy at KL budget 0.01

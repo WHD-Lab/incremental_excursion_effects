@@ -45,21 +45,28 @@ def small_inventory(tmp_path):
 
 def test_complete_inventory_covers_all_families_and_preserves_distinctions():
     data = manifest.load_manifest()
-    assert len(data["families"]) == 13
+    assert len(data["families"]) == 5
     assert manifest.check_manifest(data) == []
     families = {family["id"]: family for family in data["families"]}
     assert families["section71_future_path"]["estimation_engine"] == "oracle"
-    assert families["product_weight_variance"]["estimation_engine"] == "mixed_product_derivative"
+    assert families["section72_structured"]["estimation_engine"] == "shared_incremental"
     assert families["efficiency_ladder_exact"]["inference_engine"] == "none"
-    assert families["historical_thompson"]["baseline_settings_source"] is None
-    assert families["historical_thompson"]["settings_source"].endswith("historical_thompson/run_manifest.json")
-    assert "original prototype seed remains unverified" in families["historical_thompson"]["notes"]
-    assert families["efficiency_ladder"]["baseline_output_directory"].endswith("_recovered")
+    locations = {
+        "section71_future_path": "future_path",
+        "section72_structured": "estimator_comparison",
+        "section73_signed": "signed_directions",
+        "efficiency_ladder": "efficiency_ladder",
+        "efficiency_ladder_exact": "efficiency_design",
+    }
+    assert set(families) == set(locations)
     assert data["latest_run"]["status"] == "verified"
     for family in families.values():
-        assert family["output_directory"].endswith(f"refactor_20261027/{family['id']}")
-        assert family["output_directory"] != family["baseline_output_directory"]
+        assert family["output_directory"] == f"results/simulations/{locations[family['id']]}"
+        assert "baseline_output_directory" not in family
+        assert "baseline_settings_source" not in family
         assert family["verification_report"].endswith(f"comparisons/{family['id']}.json")
+    assert data["latest_run"]["run_manifest"] == "results/manifest.json"
+    assert data["latest_run"]["verification_report"] == "results/provenance/cleanup_verification.json"
 
 
 def test_check_is_read_only_does_not_import_study_or_compare_frozen_hashes(small_inventory, monkeypatch):

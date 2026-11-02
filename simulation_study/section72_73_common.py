@@ -1,3 +1,15 @@
+"""Finite-state study definitions and adapters to the shared estimation core.
+
+Generators and exact population recursions below define the study and its truth.
+Fitted estimators use only the supplied observed arrays: the common continuation
+engine owns regression/cross-fitting, scores owns participant contributions, and
+inference owns standard errors and coverage. Feature maps, utility weights, and
+the historical seeded fold assignment remain study-specific.
+
+The historical ``tail_cv_crossfit`` comparator learns a generic control from a
+training pseudo-outcome. It is distinct from the structured derivative pass in
+``section72_structured_comparison``; both use the same regression primitives.
+"""
 from __future__ import annotations
 
 import csv
@@ -20,7 +32,7 @@ from incremental_effects.continuation import (
     crossfit_continuation, fit_continuation, predict_continuation, least_squares, ridge_regression,
 )
 from incremental_effects.inference import standard_error, interval_covers
-from simulation_study.provenance import shared_source_hashes
+from simulation_study.provenance import shared_source_hashes, study_source_hashes
 
 
 @dataclass(frozen=True)
@@ -422,10 +434,12 @@ def feature_matrix(states: np.ndarray, actions: np.ndarray, time_idx: int, horiz
 
 
 def fit_ols(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """Compatibility adapter; OLS is implemented in the shared core."""
     return least_squares(x, y)
 
 
 def fit_ridge(x: np.ndarray, y: np.ndarray, penalty: float) -> np.ndarray:
+    """Compatibility adapter with an unpenalized first-column intercept."""
     return ridge_regression(x, y, penalty)
 
 
@@ -472,6 +486,11 @@ def estimator_direct(dataset: dict[str, np.ndarray], weights: np.ndarray) -> tup
 
 
 def estimator_aug_full_crossfit(dataset, weights, cfg, fold_ids):
+    """Fit complete-utility means separately at each time on training folds.
+
+    ``recursive=False`` is intentional: every response is the same complete
+    utility, whereas the tail adapter below propagates a backward continuation.
+    """
     utility = full_utility(dataset["outcomes"], weights)
     predictions = crossfit_continuation(
         dataset["states"], dataset["actions"], dataset["probs"], fold_ids,
@@ -485,6 +504,7 @@ def estimator_aug_full_crossfit(dataset, weights, cfg, fold_ids):
 
 
 def crossfit_tail_predictions(dataset, weights, cfg, fold_ids):
+    """Return observed/A=0/A=1 tail Q predictions held out by participant."""
     return crossfit_continuation(
         dataset["states"], dataset["actions"], dataset["probs"], fold_ids,
         lambda states, actions, k: feature_matrix(states, actions, k + 1, cfg.horizon),
@@ -499,6 +519,11 @@ def estimator_aug_tail_crossfit(dataset, weights, cfg, fold_ids):
 
 
 def _tail_predictions_for_split(dataset, weights, cfg, train, valid):
+    """Fit one training recursion and reuse it for training and held-out Q.
+
+    Training predictions support derivative/calibration fits inside this split;
+    they must never be reported as out-of-fold evaluation predictions.
+    """
     features = lambda states, actions, k: feature_matrix(states, actions, k + 1, cfg.horizon)
     fitted = fit_continuation(
         dataset["states"][train], dataset["actions"][train], dataset["probs"][train],
@@ -645,11 +670,19 @@ def write_run_manifest(
     parameters: dict[str, object],
     scientific_design: dict[str, object],
     outputs: list[Path],
+    source_paths: tuple[Path, ...] = (),
 ) -> None:
+    """Write a new run identity, including adapters and all shared core files.
+
+    Supply any additional study dependencies in ``source_paths``. The calling
+    script, this common adapter, and the provenance helper are always recorded.
+    Historical manifests must be preserved when rendering saved results.
+    """
     manifest = {
         "script": str(script_path),
         "script_sha256": file_sha256(script_path),
         "shared_estimation_sources": shared_source_hashes(),
+        "source_hashes": study_source_hashes(script_path, Path(__file__), *source_paths),
         "command": command,
         "git_commit_at_generation": git_commit(),
         "runtime": {

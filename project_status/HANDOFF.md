@@ -1,5 +1,107 @@
 # Handoff
 
+## Preliminary personalized-arm findings clarified: 2026-11-02
+
+At the user's request, added a main-application paragraph describing the earlier
+logged-policy amplification signal toward lower SBP alongside lower app opening.
+It links to new Supplement S1.2, which records the direct-score/phase-averaging
+specification, pooled-learning dependence and historical SBP-adjustment limits,
+and links the frozen aggregate table at `7a67f507`. It distinguishes these
+findings from the first-activation uncertainty-aware rule. No reanalysis or
+private-data access. Rebuilt PDFs: main 35 pages, supplement 33; the cross-PDF
+link and archived-table target are verified, and affected pages visually checked.
+No undefined references or overfull boxes; the existing supplement rerun-label
+warning remains. Changes are local, uncommitted and unpushed.
+
+## Cover letter drafted from supplied template: 2026-11-02
+
+Added `cover_letter.tex` and `cover_letter.pdf` for JRSSB using the user's
+`Downloads/main (1).tex`: retained the three body paragraphs and font/layout,
+with side-by-side Dempsey/Kennedy author blocks to fit one page. Included the
+GPT-6 Astra disclosure and the user's confirmed no-competing-interests statement.
+Current editors and Kennedy's contact details were checked against official
+sources recorded in `JRSSB_SUBMISSION_NOTES.md`. Compiled without warnings or
+overfull boxes and visually checked. Draft only; no submission or push performed.
+
+## JRSSB disclosure and appendix links: 2026-11-02
+
+Updated the main reproducibility statement and appendix links to the current
+`results/` index, manifest, application/simulation bundles, and reproduction
+guides. Added GPT-6 Astra (OpenAI) acknowledgment immediately after Dorsch's,
+covering editing, repository organization, code review/refinement and technical
+review with author oversight/responsibility. AI disclosure remains visible with
+the optional blind flag. Added Data Availability before Acknowledgments.
+
+Checked current official JRSSB/OUP policies; cover-letter wording and outstanding
+code DOI/private-data requirements are in `JRSSB_SUBMISSION_NOTES.md`. Do not
+represent the tiny synthetic fixture as satisfying the journal's full-analysis
+simulated-data requirement. No private data or new empirical analyses used.
+
+PDFs rebuilt at 35/32 pages, changed pages visually checked, all 11 distinct
+GitHub file/directory targets verified locally, and 154 saved artifacts verified.
+No undefined references or overfull boxes; existing supplement label-rerun
+warning persists. See `paper_build_20261102_disclosure.json` for current hashes.
+Changes remain local and must be committed/pushed before new GitHub paths work.
+
+## Current results consolidated: 2026-11-02
+
+All saved current-paper results now live in `results/`; start with its README.
+Retained four simulation runs plus exact efficiency design, the pooled and
+activation application bundles, and the recursive diagnostics cited inline.
+All 154 retained files were copied byte-for-byte, including the complete pooled
+verification reference. Source snapshots, settings, receipts and selected
+comparisons remain. Old runs and duplicate figures were removed: 553 former
+tracked files became 154 retained artifacts, reducing payload by 283.4 MB.
+
+The active manuscript, supplement, talk generator, application reference gate
+and simulation inventory use the new locations. Historical replay retrieves
+its original files from pinned Git history. New runs belong in ignored scratch.
+`python results/verify.py` passes; all five simulation inventory entries pass;
+741 tests pass. PDFs rebuilt at 34/32 pages with no missing/undefined references
+or overfull boxes; representative result pages were checked. No reanalysis or
+private-data access. Changes remain local/uncommitted. See
+`RESULTS_CLEANUP_20261102.md` and `paper_build_20261102.json`.
+
+## Codebase fitting/inference review: 2026-11-02
+
+The review and fixes are complete. Application OLS/ridge, augmented/F arithmetic,
+participant SE/covariance and Wald intervals now use `incremental_effects`, as do
+the fitted simulations. Distinct pooled, stop-aware recursive, ratio and policy
+protocols remain explicit adapters. Future source manifests include shared-core
+and adapter dependencies; Windows path checks are repaired. Architecture/API
+documentation is in the shared README and application code map.
+
+Validation: 708 tests pass in the locked environment; all 13 simulation manifest
+families validate. Synthetic before/after comparison checks 1,490 numeric fields:
+1,454 exact and 36 within roundoff (maximum about 1.78e-15). See
+`CODE_REVIEW_20261102.md` and `code_review_20261102_application_parity.json`.
+No private data, full study reruns or saved-output changes. The pre-existing
+manuscript/PDF edits below are preserved. All changes remain local/uncommitted.
+
+## Supplement minimized around main-paper claims: 2026-11-01
+
+The supplement is 32 pages (previously 55 in this editing pass; 60 at the
+start of the session), with the main paper still 34 pages. All 12 active
+main-paper formal results retain their proofs or supporting results.
+Removed unused same-sample fitting, scalar-calibration theory and its toy
+example, finite-value curvature correction, and duplicate efficiency and
+ratio/overlap statements. Identification, moderation, distal, efficiency,
+TD, and policy proofs are consolidated around the claims actually used.
+
+Covariance/reporting scales are S3, moderation S4, estimation proofs S5,
+assignment efficiency S6 (page 12), intrinsic gap S7 (page 15), and policy
+updates S8. The cross-fitted control result is S6.2 (page 14). Efficiency
+prose is inline in `supplement.tex`; the obsolete `efficiency_appendix.tex`
+is removed. Its author edits were preserved. Numerical benchmark input
+`efficiency_benchmarks.tex`, all table/input blocks, application text and
+simulation sections are unchanged. Removed original theory is recoverable
+from `7a67f50` and earlier history.
+
+Both PDFs were rebuilt and revised pages visually checked. Active-source
+checks find no duplicate/missing references; logs have no overfull boxes.
+The existing rerun-label warning remains with stable auxiliary labels.
+Changes are local and uncommitted.
+
 ## Cross-computer manuscript review handoff: 2026-11-01
 
 The current review package contains `main.tex`/`main.pdf` (34 pages) and

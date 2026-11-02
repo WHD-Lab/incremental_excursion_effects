@@ -10,7 +10,7 @@ from __future__ import annotations
 import argparse
 import ast
 import json
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -41,7 +41,7 @@ def check_manifest(manifest: dict, root: Path = REPO_ROOT) -> list[str]:
 
     def path_for(value, label):
         if (not isinstance(value, str) or not value or "\\" in value
-                or ":" in value or Path(value).is_absolute()
+                or ":" in value or PurePosixPath(value).is_absolute()
                 or ".." in Path(value).parts):
             errors.append(f"{label}: expected a repository-relative path")
             return None
@@ -152,7 +152,7 @@ def check_manifest(manifest: dict, root: Path = REPO_ROOT) -> list[str]:
             for artifact in artifacts:
                 relative = path_for(artifact, f"{name} artifact")
                 if relative is not None:
-                    file_for(str(output.relative_to(root) / artifact), f"{name} artifact")
+                    file_for((output.relative_to(root) / artifact).as_posix(), f"{name} artifact")
         baseline_fields = {"baseline_output_directory", "baseline_settings_source"}
         if baseline_fields & family.keys():
             if not baseline_fields <= family.keys():

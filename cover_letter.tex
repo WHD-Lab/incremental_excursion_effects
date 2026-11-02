@@ -1,0 +1,59 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Adapted from the user's Plain Cover Letter template, main (1).tex.
+% Original template: LaTeXTemplates.com / Rensselaer Polytechnic Institute.
+% Preserve the three body paragraphs and two author address blocks.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[11pt]{letter}
+\usepackage{newcent}
+
+% Layout retained from the supplied template.
+\topmargin=-0.5in
+\textheight=8.75in
+\oddsidemargin=0in
+\textwidth=6.5in
+\let\raggedleft\raggedright
+\date{November 2, 2026}
+
+% Addressee checked against the JRSSB editorial board on November 2, 2026:
+% https://academic.oup.com/JRSSSB/pages/editorial-board
+% The authors' no-competing-interests declaration was confirmed November 2, 2026.
+% Do not insert an unconfirmed exclusive-submission statement.
+
+\begin{document}
+
+\begin{letter}{Professors H. Doss, X. He, and N. Chopin\\
+Joint Editors, {\em Journal of the Royal Statistical Society}\\
+{\em Series B: Statistical Methodology}}
+
+\opening{Dear Colleagues:}
+
+Please see the enclosed manuscript titled ``Future-Path Incremental Excursion Effects in Sequentially Randomized Trials,'' which Edward Kennedy and I submit for your consideration. The authors have no competing interests to disclose.
+
+The goal of this paper is to provide interpretable causal targets and practical inference for how changing intervention delivery throughout the remaining follow-up affects cumulative or distal outcomes in sequentially randomized trials. We define future-path incremental excursion effects as derivatives under prespecified, potentially history-dependent log-odds tilts of future treatment probabilities. A centered-score representation avoids products of future importance weights and does not require a Markov restriction on observed histories. Using known randomization, we develop cross-fitted continuation-regression estimators and moderation analyses, establishing fixed-horizon asymptotic normality under stated working-regression conditions. We characterize the semiparametric efficiency bound and decompose the value of known randomization into local, past-score, and future-score controls, clarifying which components practical estimators recover. The framework also supports cautious, first-order policy updates. We demonstrate the methods through simulation studies and a LowSalt4Life 2 application examining long-run average engagement and systolic blood pressure. In preparing the manuscript and code, we used GPT-6 Astra (OpenAI) for manuscript editing, repository management and organization, code review and refinement, and technical review. The authors directed this work, treated the outputs as suggestions for author review, and retain full responsibility for the accuracy, integrity, and originality of the manuscript, code, analyses, and conclusions. This assistance is disclosed in the manuscript's Acknowledgments.
+
+Thank you for your consideration.
+
+\closing{Sincerely,}
+
+\noindent\parbox[t]{6cm}{
+Walter Dempsey\\
+University of Michigan\\
+Department of Biostatistics\\
+M4057 SPH II\\
+1415 Washington Heights\\
+wdem@umich.edu}\hfill%
+% Kennedy contact details checked against CMU's institutional pages:
+% https://www.cmu.edu/dietrich/statistics-datascience/people/faculty/edward-kennedy.html
+% https://scholars.cmu.edu/5612-edward-kennedy/about
+\parbox[t]{8cm}{
+Edward Kennedy\\
+Carnegie Mellon University\\
+Department of Statistics and Data Science\\
+BH 132J\\
+5000 Forbes Avenue\\
+Pittsburgh, PA 15213\\
+ekenned1@andrew.cmu.edu}
+
+\end{letter}
+\end{document}

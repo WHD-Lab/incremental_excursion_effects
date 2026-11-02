@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
+from .provenance import source_hashes
 import sys
 import traceback
 
@@ -143,15 +144,10 @@ def validate_paths(args: argparse.Namespace) -> None:
 
 
 def _source_hashes() -> dict[str, str]:
-    return {
-        name: hashlib.sha256(
-            (Path(__file__).parent / name).read_bytes().replace(b"\r\n", b"\n")
-        ).hexdigest()
-        for name in (
-            "analysis.py", "efficiency_comparison.py", "compare_efficiency.py",
-            "engagement_audit.py",
-        )
-    }
+    return source_hashes((
+        "analysis.py", "efficiency_comparison.py", "compare_efficiency.py",
+        "engagement_audit.py",
+    ))
 
 
 def write_outputs(result: dict, out: Path, args: argparse.Namespace) -> None:

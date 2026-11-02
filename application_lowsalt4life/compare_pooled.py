@@ -22,7 +22,7 @@ import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import sys
 import traceback
 import zipfile
@@ -31,6 +31,7 @@ import numpy as np
 import pandas as pd
 
 from . import analysis
+from .provenance import source_hashes
 from .compare_efficiency import prepare_data
 from .efficiency_comparison import audit_sbp_endpoints
 from .engagement_audit import load_engagement_audit, write_engagement_audit
@@ -39,7 +40,7 @@ from .render_pooled import METHOD_LABELS
 
 REPOSITORY = Path(__file__).resolve().parents[1]
 SYNTHETIC_FIXTURE = REPOSITORY / "application_lowsalt4life/data/synthetic/engage_distal_synthetic.csv"
-REFERENCE_DIRECTORY = Path(__file__).resolve().parent / "reference/pooled_ordered_20261022"
+REFERENCE_DIRECTORY = REPOSITORY / "results/application/pooled/reference"
 REFERENCE_RTOL = 1e-9
 REFERENCE_ATOL = 1e-10
 _REFERENCE_CONTRACT = {
@@ -166,10 +167,7 @@ def _reference_digest(path: Path) -> str:
 
 
 def _source_hashes() -> dict[str, str]:
-    return {
-        name: hashlib.sha256((Path(__file__).parent / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
-        for name in SOURCE_FILES
-    }
+    return source_hashes(SOURCE_FILES)
 
 
 def _assumptions() -> dict:
@@ -393,7 +391,9 @@ def _write_review_bundle(out: Path, relative_files: list[str], manifest: dict) -
     names = sorted(set(relative_files))
     for name in names:
         path = Path(name)
-        if path.is_absolute() or ".." in path.parts or path.suffix not in _PAPER_SUFFIXES:
+        windows = PureWindowsPath(name)
+        if (windows.drive or windows.root or "\\" in name or ".." in path.parts
+                or path.suffix not in _PAPER_SUFFIXES):
             raise ValueError("A report attempted to export a file outside the aggregate allowlist.")
         if not (out / path).resolve().is_relative_to(out.resolve()) or not (out / path).is_file():
             raise ValueError("A report file is missing or lies outside the output directory.")

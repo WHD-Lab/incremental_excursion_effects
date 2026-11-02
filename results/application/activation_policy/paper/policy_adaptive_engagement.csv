@@ -1,0 +1,4 @@
+phase,n_active,decision,linearized_improvement,lcb_linear
+0--2,100,exploratory_only,0.0,0.0
+2--4,97,exploratory_only,0.0,0.0
+4--6,83,exploratory_only,0.0,0.0

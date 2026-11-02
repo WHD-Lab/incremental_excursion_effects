@@ -29,6 +29,8 @@ from application_lowsalt4life.efficiency_comparison import (
     augmented_pair_contributions,
     calibrate_ratio_prefix,
 )
+from incremental_effects.continuation import ridge_from_moments
+from incremental_effects.inference import mean_covariance
 
 
 DIRECTION_ORDER = ("dosage", "context_reallocation", "prior_engagement")
@@ -257,12 +259,7 @@ def _fit_operational(
         return np.zeros(_FEATURE_WIDTH)
     gram = sum(cached[index].gram for index in training)
     rhs = sum(cached[index].rhs for index in training)
-    penalty = ridge * np.eye(_FEATURE_WIDTH)
-    penalty[0, 0] = 0
-    try:
-        coefficient = np.linalg.solve(gram + penalty, rhs)
-    except np.linalg.LinAlgError:
-        coefficient, *_ = np.linalg.lstsq(gram + penalty, rhs, rcond=None)
+    coefficient = ridge_from_moments(gram, rhs, ridge)
     if not np.all(np.isfinite(coefficient)):
         raise ValueError("continuation fitting produced nonfinite coefficients")
     return coefficient
@@ -401,7 +398,7 @@ def estimate_policy_inputs(
 
     gradients = {method: values.mean(axis=0) for method, values in contributions.items()}
     covariances = {
-        method: np.cov(values, rowvar=False, ddof=1) / n
+        method: mean_covariance(values)
         for method, values in contributions.items()
     }
     metric = np.stack([person.metric for person in cached]).mean(axis=0)
@@ -421,12 +418,13 @@ def estimate_policy_inputs(
                 else "degenerate_zero_variance" if se == 0
                 else "ok"
             )
+            ci_low, ci_high = analysis.normal_ci(estimate, se)
             gradient_rows.append(
                 {
                     "estimator": method, "direction": direction,
                     "estimate": estimate, "se": se,
-                    "ci_low": estimate - 1.96 * se,
-                    "ci_high": estimate + 1.96 * se,
+                    "ci_low": ci_low,
+                    "ci_high": ci_high,
                     "status": status, "n_participants": n,
                     "n_active": n_active, "n_no_start": n - n_active,
                 }

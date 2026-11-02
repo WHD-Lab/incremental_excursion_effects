@@ -25,6 +25,7 @@ import pandas as pd
 
 from application_lowsalt4life import analysis
 from application_lowsalt4life import efficiency_comparison as pooled
+from incremental_effects.continuation import ridge_regression
 
 
 METHODS = ("direct", "plain", "unit_prefix", "past_score_post_f")
@@ -41,13 +42,9 @@ def _ridge_fit(features, response, ridge):
     coefficients = np.zeros((features.shape[1], y.shape[1]))
     coefficients[0, constant] = y[0, constant]
     if not np.all(constant):
-        regularizer = ridge * np.eye(features.shape[1])
-        regularizer[0, 0] = 0
-        gram, rhs = features.T @ features + regularizer, features.T @ y[:, ~constant]
-        try:
-            coefficients[:, ~constant] = np.linalg.solve(gram, rhs)
-        except np.linalg.LinAlgError:
-            coefficients[:, ~constant] = np.linalg.lstsq(gram, rhs, rcond=None)[0]
+        coefficients[:, ~constant] = ridge_regression(
+            features, y[:, ~constant], ridge, singular_fallback="lstsq",
+        )
     if not np.all(np.isfinite(coefficients)):
         raise ArithmeticError("nonfinite backward-regression coefficients")
     status = "constant_response" if np.all(constant) else "ok"
@@ -211,10 +208,12 @@ def _start_scores(person, predictions):
     q0, q1, future = predictions["q0"], predictions["q1"], predictions["future"]
     delta, e, p = q1 - q0, person.residual, person.probability
     target = person.targets[:, 0]
-    pair = person.future_directions * (
-        e * (target - q0 - person.action * delta) + p * (1 - p) * delta)[:, None]
+    common = pooled.augmented_pair_contributions(
+        person.action, p, np.ones(len(p)), target, q0, q1,
+    )
+    pair = person.future_directions * common[:, None]
     prefix = person.prefix_scores * (delta * e)[:, None]
-    f_control = future * e[:, None]
+    f_control = pooled.future_score_contributions(person.action, p, future)
     result = {}
     for name, contribution in (("plain", pair), ("unit_prefix", pair - prefix),
                                ("past_score_post_f", pair - prefix - f_control)):

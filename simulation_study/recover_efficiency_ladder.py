@@ -15,6 +15,8 @@ from pathlib import Path
 import shutil
 import time
 
+from incremental_effects.inference import interval_covers
+
 from . import benchmark_efficiency_ladder as benchmark
 
 
@@ -81,7 +83,8 @@ def validate_job(job, cell, replicate, plan, exact):
         if not math.isclose(row["se"] * math.sqrt(cell["n"]), row["contribution_sd"],
                             rel_tol=1e-12, abs_tol=1e-14):
             raise ValueError("checkpoint standard error and contribution SD disagree")
-        covered = int(abs(row["estimate"] - truth) <= benchmark.NORMAL_975 * row["se"])
+        covered = int(interval_covers(row["estimate"], row["se"], truth,
+                                      critical_value=benchmark.NORMAL_975))
         if row.get("covered") != covered:
             raise ValueError("checkpoint coverage indicator is inconsistent")
 

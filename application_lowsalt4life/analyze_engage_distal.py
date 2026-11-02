@@ -15,6 +15,14 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import sys
+
+# Preserve the historical direct-script invocation now that the numerical
+# implementation lives in a sibling package. Module invocation is preferred.
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from application_lowsalt4life.provenance import source_hashes
 
 import pandas as pd
 
@@ -816,6 +824,8 @@ def write_manifest(
     audit: dict | None = None,
 ) -> None:
     manifest = {
+        "source_sha256": source_hashes(("analysis.py", "analyze_engage_distal.py", "engagement_audit.py")),
+        "source_hash_convention": "SHA-256 with CRLF normalized to LF.",
         "input_file": args.input.name,
         "input_path_note": "The private input path is intentionally not recorded.",
         "n_rows": int(len(df)),

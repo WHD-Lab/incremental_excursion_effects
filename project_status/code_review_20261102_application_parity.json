@@ -1,0 +1,178 @@
+{
+  "scope": "Public synthetic fixture copies only; no private data or study simulations.",
+  "baseline_commit": "7a67f50774a045d541799b078f800b0c53c7bc61",
+  "python": "3.12.14",
+  "numpy": "2.5.0",
+  "pandas": "3.0.3",
+  "protocols": [
+    "historical tables",
+    "pooled engagement/SBP with same-fit curves and Q/F",
+    "recursive engagement/SBP",
+    "activation fixed/adaptive engagement/SBP",
+    "operational policy"
+  ],
+  "numeric_arrays_or_scalars_compared": 1490,
+  "exact_matches": 1454,
+  "rtol": 1e-12,
+  "atol": 1e-12,
+  "roundoff_differences": [
+    {
+      "field": "results/recursive/longrun_app_open/estimates/estimate",
+      "max_absolute_difference": 4.440892098500626e-16
+    },
+    {
+      "field": "results/recursive/longrun_app_open/estimates/se",
+      "max_absolute_difference": 2.220446049250313e-16
+    },
+    {
+      "field": "results/recursive/longrun_app_open/estimates/ci_low",
+      "max_absolute_difference": 4.440892098500626e-16
+    },
+    {
+      "field": "results/recursive/longrun_app_open/estimates/ci_high",
+      "max_absolute_difference": 8.881784197001252e-16
+    },
+    {
+      "field": "results/recursive/longrun_app_open/estimates/se_ratio_vs_plain",
+      "max_absolute_difference": 4.440892098500626e-16
+    },
+    {
+      "field": "results/recursive/longrun_app_open/estimates/variance_ratio_vs_plain",
+      "max_absolute_difference": 1.7763568394002505e-15
+    },
+    {
+      "field": "results/recursive/longrun_app_open/curve_estimates/estimate",
+      "max_absolute_difference": 8.881784197001252e-16
+    },
+    {
+      "field": "results/recursive/longrun_app_open/curve_estimates/se",
+      "max_absolute_difference": 4.440892098500626e-16
+    },
+    {
+      "field": "results/recursive/longrun_app_open/curve_estimates/ci_low",
+      "max_absolute_difference": 1.7763568394002505e-15
+    },
+    {
+      "field": "results/recursive/longrun_app_open/curve_estimates/ci_high",
+      "max_absolute_difference": 1.7763568394002505e-15
+    },
+    {
+      "field": "results/recursive/longrun_app_open/curve_estimates/se_ratio_vs_plain",
+      "max_absolute_difference": 4.440892098500626e-16
+    },
+    {
+      "field": "results/recursive/longrun_app_open/curve_estimates/variance_ratio_vs_plain",
+      "max_absolute_difference": 1.3322676295501878e-15
+    },
+    {
+      "field": "results/recursive/longrun_app_open/paired_differences/estimate_difference",
+      "max_absolute_difference": 4.440892098500626e-16
+    },
+    {
+      "field": "results/recursive/longrun_app_open/paired_differences/se_difference",
+      "max_absolute_difference": 4.440892098500626e-16
+    },
+    {
+      "field": "results/recursive/longrun_app_open/paired_differences/ci_low",
+      "max_absolute_difference": 1.7763568394002505e-15
+    },
+    {
+      "field": "results/recursive/longrun_app_open/paired_differences/ci_high",
+      "max_absolute_difference": 6.106226635438361e-16
+    },
+    {
+      "field": "results/recursive/longrun_app_open/participant_totals/numerator",
+      "max_absolute_difference": 3.552713678800501e-15
+    },
+    {
+      "field": "results/recursive/longrun_app_open/curve_participant_totals/numerator",
+      "max_absolute_difference": 1.7763568394002505e-15
+    },
+    {
+      "field": "results/recursive/sbp_improvement_10mmhg/estimates/estimate",
+      "max_absolute_difference": 1.7763568394002505e-15
+    },
+    {
+      "field": "results/recursive/sbp_improvement_10mmhg/estimates/se",
+      "max_absolute_difference": 2.220446049250313e-16
+    },
+    {
+      "field": "results/recursive/sbp_improvement_10mmhg/estimates/ci_low",
+      "max_absolute_difference": 3.552713678800501e-15
+    },
+    {
+      "field": "results/recursive/sbp_improvement_10mmhg/estimates/ci_high",
+      "max_absolute_difference": 1.7763568394002505e-15
+    },
+    {
+      "field": "results/recursive/sbp_improvement_10mmhg/estimates/se_ratio_vs_plain",
+      "max_absolute_difference": 1.7763568394002505e-15
+    },
+    {
+      "field": "results/recursive/sbp_improvement_10mmhg/estimates/variance_ratio_vs_plain",
+      "max_absolute_difference": 1.0658141036401503e-14
+    },
+    {
+      "field": "results/recursive/sbp_improvement_10mmhg/curve_estimates/estimate",
+      "max_absolute_difference": 4.440892098500626e-16
+    },
+    {
+      "field": "results/recursive/sbp_improvement_10mmhg/curve_estimates/se",
+      "max_absolute_difference": 4.440892098500626e-16
+    },
+    {
+      "field": "results/recursive/sbp_improvement_10mmhg/curve_estimates/ci_low",
+      "max_absolute_difference": 8.881784197001252e-16
+    },
+    {
+      "field": "results/recursive/sbp_improvement_10mmhg/curve_estimates/ci_high",
+      "max_absolute_difference": 8.881784197001252e-16
+    },
+    {
+      "field": "results/recursive/sbp_improvement_10mmhg/curve_estimates/se_ratio_vs_plain",
+      "max_absolute_difference": 1.3322676295501878e-15
+    },
+    {
+      "field": "results/recursive/sbp_improvement_10mmhg/curve_estimates/variance_ratio_vs_plain",
+      "max_absolute_difference": 1.0658141036401503e-14
+    },
+    {
+      "field": "results/recursive/sbp_improvement_10mmhg/paired_differences/estimate_difference",
+      "max_absolute_difference": 2.220446049250313e-16
+    },
+    {
+      "field": "results/recursive/sbp_improvement_10mmhg/paired_differences/se_difference",
+      "max_absolute_difference": 2.220446049250313e-16
+    },
+    {
+      "field": "results/recursive/sbp_improvement_10mmhg/paired_differences/ci_low",
+      "max_absolute_difference": 4.440892098500626e-16
+    },
+    {
+      "field": "results/recursive/sbp_improvement_10mmhg/paired_differences/ci_high",
+      "max_absolute_difference": 4.440892098500626e-16
+    },
+    {
+      "field": "results/recursive/sbp_improvement_10mmhg/participant_totals/numerator",
+      "max_absolute_difference": 1.7763568394002505e-15
+    },
+    {
+      "field": "results/recursive/sbp_improvement_10mmhg/curve_participant_totals/numerator",
+      "max_absolute_difference": 1.7763568394002505e-15
+    }
+  ],
+  "failures": [],
+  "status": "passed",
+  "script": "tests/support/application_core_parity.py",
+  "script_sha256": "bf8a2ab13c7894123cdd6983159cbfa1ca0c77a2fb2ed73909280cc4c5609b0c",
+  "current_numerical_source_sha256": {
+    "application_lowsalt4life/analysis.py": "cfbdebf2ced61b96cea4324644d7e23dfbdda2fe4afd3e54f04a039eb35b4e51",
+    "application_lowsalt4life/efficiency_comparison.py": "86bd199e88d7d860e580a87681b15784dc507c9888c44cd363eb8cce4b7295b0",
+    "application_lowsalt4life/recursive_comparison.py": "ebabfb02076db10791c2c017ba5809ccf1f074bed86f120c33c369a65b2a0073",
+    "application_lowsalt4life/policy_activation.py": "1425a04688b74ce85d5a2bbde00ec71790a9a1061e338b3a03d66d192475a38c",
+    "application_lowsalt4life/policy_estimation.py": "05b3b269bc347406d2fb2ee906a27caafe8d8c3bfd8374db0297177b17051374",
+    "incremental_effects/continuation.py": "2c9392c60caf3e3b181d897882ff350f87d5c6be8c87b2bb76318e34d1a367de",
+    "incremental_effects/inference.py": "7492181ff6fb39ca744542d66274afbfa401d5edab49d44aa4ec1f66d6f0ef5a",
+    "incremental_effects/scores.py": "7ff6701333f38d32bec73795047962b892264a861725f0d39a284e49deba74b0"
+  }
+}

@@ -1,5 +1,41 @@
 # Next Steps
 
+## After preliminary personalized-arm clarification: 2026-11-02
+
+The requested main-paper paragraph and Supplement S1.2 are complete, with rebuilt
+PDFs and verified links. Preserve the exploratory qualification; the historical
+SBP-adjustment audit and inference for pooled adaptive learning remain separate
+work before stronger numerical or clinical claims. No reanalysis is pending for
+this wording change.
+
+## After current-results cleanup: 2026-11-02
+
+Start from `results/README.md`; run `python results/verify.py` to verify the saved
+payload. Use fresh ignored `scratch/` directories for future public experiments
+and the established external private workflow for application runs. Only promote
+reviewed replacements into `results/`. The requested cleanup and validation are
+complete; review/commit the local code, result relocations and rebuilt PDFs when
+ready. Historical outputs are recoverable from Git `7a67f507`.
+
+## After the full code review: 2026-11-02
+
+The code review is complete; see `CODE_REVIEW_20261102.md`. Use
+`incremental_effects/` for future numerical fitting/inference changes and retain
+the documented adapter protocols. Current application entry point remains
+`compare_pooled` in `application_lowsalt4life/RUN_ANALYSES.md`, including the
+private local-run and aggregate-reference verification workflow. No additional
+study execution is pending for this code-review task. Review/commit these local
+code changes alongside the separately preserved manuscript edits when ready.
+
+## Continue supplement review: 2026-11-01
+
+Review the local rebuilt `supplement.pdf` (32 pages). Assignment Mechanisms
+and Efficiency is S6 on page 12; cross-fitted control estimation is S6.2
+on page 14. The Intrinsic Efficiency Gap is S7 on page 15, and the policy
+update details are S8 on page 23. The remaining theory supports active
+main-paper claims or reported analyses. Main PDF remains 34 pages.
+Changes are local and uncommitted.
+
 ## Review on another computer: 2026-11-01
 
 Pull GitHub `main` and open the committed `supplement.pdf` (60 pages).

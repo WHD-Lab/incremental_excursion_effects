@@ -5,6 +5,14 @@ the real input, output, and logs outside the repository and AI workspace.
 The analysis commands use local Python and make no model or network calls.
 Dependency installation uses the network.
 
+The current approved paper results are in [results/application](../results/application/):
+`pooled/` contains the engagement/SBP tables and Figure 2, `activation_policy/`
+contains policy results, and `recursive_sensitivity/` contains the supporting
+fit diagnostics. Their original manifests identify the runs. Old result sets
+are retained in Git history, and the historical replication command retrieves
+its pinned reference automatically. Run new private analyses outside the
+repository; these checked-in folders are the reviewed results, not scratch space.
+
 Historical replication has passed for the original extract. The next paper run
 is the **pooled complete-utility comparison and same-fit Figure 2 in Section 0**,
 for both engagement and distal blood pressure. It preserves the reviewed pooled
@@ -58,7 +66,9 @@ BP uses `(baseline_sbp - last_sbp)/10` throughout, with final BP used only as
 a response. The historical fitted baseline residualizer is not reused.
 
 All four original estimate and paired-comparison CSVs must match the frozen
-approved aggregate reference in `reference/pooled_ordered_20261022/`. Settings,
+approved reference recorded in `results/application/pooled/reference/reference_manifest.json`.
+The complete immutable five-file reference is preserved under the current pooled
+bundle's `reference/` directory. Settings,
 keys, row order, categories, counts and missingness must match exactly; finite
 numerical estimates, SEs, intervals and ratios use `rtol=1e-9`, `atol=1e-10`.
 Changing a reference or loosening tolerances is not a way to proceed after a
@@ -238,13 +248,13 @@ uv run --locked python -m application_lowsalt4life.analyze_engage_distal \
   --invalid-prob-action drop
 ```
 
-These settings match `output/lowsalt4life_run_manifest.json`: 9,617 retained
+These settings match the [frozen historical run manifest](https://github.com/WHD-Lab/incremental_excursion_effects/blob/b4f35a5b5f170d9f853000487d21fc7585923f6f/application_lowsalt4life/output/lowsalt4life_run_manifest.json): 9,617 retained
 rows, 201 participants across both arms, and four invalid-probability exclusions.
 They are checks against the original extract, not counts imposed by the code.
 The default Q fits use five participant folds and ridge `1e-6`.
 `--n-bootstrap 1000` is a compatibility setting; intervals use participant Wald
 SEs, not a bootstrap. Review the resulting manifest and aggregate CSVs locally
-against the committed outputs. The old manifest lacks source/software/input
+against the frozen historical outputs retrieved by `reproduce_paper`. The old manifest lacks source/software/input
 fingerprints, so matching the original extract is needed to confirm numerical
 reproduction. The historical runner does not protect a nonempty output folder;
 always use a fresh folder.

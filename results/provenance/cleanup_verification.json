@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-02",
+  "status": "verified_relocation",
+  "source_commit": "7a67f50774a045d541799b078f800b0c53c7bc61",
+  "retained_files": 154,
+  "retained_bytes": 72764809,
+  "previous_tracked_files": 553,
+  "previous_tracked_bytes": 356122910,
+  "superseded_tracked_files_removed": 399,
+  "tracked_bytes_reduced": 283358101,
+  "reference_files_retained": 5,
+  "cloud_file_reparse_points_identified": 34,
+  "before_deletion_checks": "154 raw-copy hashes matched; results verifier and 89 tests passed; old tracked outputs unchanged; all reparse points identified as file-only Microsoft Cloud_A, no links or junctions",
+  "meaning": "Curated existing results without reanalysis. Original manifests retain historical generation paths.",
+  "recovery": "Original tracked files available from source_commit using git show COMMIT:PATH. Retained artifacts record every original_path.",
+  "removed_trees": [
+    "simulation_study/output",
+    "aim1_simulation_example/paper_run",
+    "figures/policy_simulation",
+    "application_lowsalt4life/output/pooled_paper_20261023",
+    "application_lowsalt4life/output/activation_policy_20261023",
+    "application_lowsalt4life/output/recursive_sensitivity_20261023",
+    "application_lowsalt4life/reference/pooled_ordered_20261022"
+  ]
+}

@@ -1,5 +1,48 @@
 # Current Status
 
+## Preliminary bandit findings visible in main paper: 2026-11-02
+
+The application now describes the exploratory lower-SBP/lower-opening signal
+under logged-policy amplification and links to new Supplement S1.2. The appendix
+qualifies the earlier SBP adjustment and pooled-learning inference, links the
+archived aggregate table, and distinguishes the activation-policy analysis.
+PDFs rebuilt and affected pages checked (main 35 pages; supplement 33); links
+resolve. No new estimates or private-data access; changes remain local.
+
+## Current result folders cleaned: 2026-11-02
+
+`results/README.md` is the single result index. Only current-paper runs and
+supporting design/recursive diagnostics remain, with reproduction evidence and
+the immutable application reference. Removed 399 superseded tracked files and
+283.4 MB; retained 154 byte-verified artifacts across eight result sets. Old
+tracked runs remain in Git at `7a67f507`. All active paths are updated, 741 tests
+pass, and main/supplement rebuild at 34/32 pages. Work remains uncommitted.
+
+## Shared-code review complete: 2026-11-02
+
+Fitting/scoring/inference consolidation now includes the application, with its
+scientific protocols preserved. Shared solvers, participant uncertainty and
+source identities are documented; Windows inventory/export path checks are
+fixed. Full locked-environment suite: 708 passed. All 13 manifest families pass;
+1,490 synthetic before/after fields match exactly or within roundoff. See
+`CODE_REVIEW_20261102.md` for findings, evidence and limits. Private data and
+frozen results were untouched; manuscript edits are preserved. Work is local.
+
+## Supplement minimized around main-paper claims: 2026-11-01
+
+Current PDFs: main 34 pages, supplement 32 (down from 55 this pass).
+Unused same-sample, calibration, and finite-value curvature extensions are
+removed; repeated ratio/overlap and efficiency statements/proofs are
+consolidated. All 12 main-paper formal results retain support. Reporting
+scales, moderation inference, distal construction, cross-fitting, C/F
+identities and policy-update proof remain. All numerical inputs, table
+blocks, application text and simulation sections are unchanged.
+
+Assignment efficiency is S6; The Intrinsic Efficiency Gap is S7. Both are
+edited directly in `supplement.tex`. Cross-references resolve, auxiliary
+labels are stable, and there are no overfull boxes. Revised pages were
+visually checked. Changes remain local and uncommitted.
+
 ## Review package for GitHub main: 2026-11-01
 
 Main paper and supplement sources and PDFs are synchronized together for review

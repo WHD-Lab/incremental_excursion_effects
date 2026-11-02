@@ -28,6 +28,9 @@ import numpy as np
 import pandas as pd
 
 from application_lowsalt4life import analysis
+from incremental_effects.continuation import ridge_from_moments
+from incremental_effects.inference import standard_error, wald_interval
+from incremental_effects.scores import augmented_contributions, future_score_control
 
 
 FAMILIES = ("full_utility", "legacy_tail")
@@ -161,7 +164,14 @@ def augmented_pair_contributions(
         raise ValueError("probabilities must lie strictly between zero and one")
     contrast = one - zero
     observed = zero + action * contrast
-    return g * ((action - prob) * (target - observed) + prob * (1 - prob) * contrast)
+    if action.size == 0:
+        return np.empty(0)
+    # A one-stage array returns one contribution per pair, without aggregating
+    # overlapping starts. Independence is invoked only after participant sums.
+    return augmented_contributions(
+        action[:, None], prob[:, None], target, observed[:, None],
+        zero[:, None], one[:, None], g[:, None],
+    )
 
 
 def future_score_targets(
@@ -214,7 +224,9 @@ def future_score_contributions(
         raise ValueError("actions must be binary")
     if not np.all((prob > 0) & (prob < 1)):
         raise ValueError("probabilities must lie strictly between zero and one")
-    return (action - prob)[:, None] * f
+    if action.size == 0:
+        return np.empty_like(f)
+    return future_score_control(action[:, None], prob[:, None], f[:, None, :])
 
 
 def calibrate_ratio_prefix(
@@ -328,11 +340,12 @@ def summarize_participant_totals(
         result["status"] = "insufficient_phase_participants"
         return result
     influence = (x - estimate * m) / m.mean()
-    se = float(np.std(influence, ddof=1) / np.sqrt(x.size))
+    se = standard_error(influence)
+    ci_low, ci_high = wald_interval(estimate, se, critical_value=1.96)
     result.update(
         se=se,
-        ci_low=estimate - 1.96 * se,
-        ci_high=estimate + 1.96 * se,
+        ci_low=ci_low,
+        ci_high=ci_high,
         status="ok" if se > 0 else "degenerate_zero_variance",
     )
     return result
@@ -658,12 +671,7 @@ def _fit_coefficients(
         raise ValueError("a continuation fit cannot have an empty training sample")
     gram = sum((cached[index].gram for index in indices))
     rhs = sum((cached[index].rhs for index in indices))
-    regularizer = ridge * np.eye(gram.shape[0])
-    regularizer[0, 0] = 0
-    try:
-        coefficients = np.linalg.solve(gram + regularizer, rhs)
-    except np.linalg.LinAlgError:
-        coefficients, *_ = np.linalg.lstsq(gram + regularizer, rhs, rcond=None)
+    coefficients = ridge_from_moments(gram, rhs, ridge)
     if not np.all(np.isfinite(coefficients)):
         raise ValueError("continuation regression produced nonfinite coefficients")
     families = cached[int(indices[0])].families
@@ -732,13 +740,8 @@ def _fit_future_score_models(
             rhs += features.T @ response
             target_squares += np.sum(response**2, axis=0)
             n_rows += len(response)
-        regularizer = ridge * np.eye(width)
-        regularizer[0, 0] = 0.0
         if n_rows:
-            try:
-                coefficients = np.linalg.solve(gram + regularizer, rhs)
-            except np.linalg.LinAlgError:
-                coefficients, *_ = np.linalg.lstsq(gram + regularizer, rhs, rcond=None)
+            coefficients = ridge_from_moments(gram, rhs, ridge)
             status = "ok"
         else:
             # No in-sample-Q substitution: the two-person smoke fixture has

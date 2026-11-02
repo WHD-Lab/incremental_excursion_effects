@@ -119,7 +119,8 @@ def test_review_zip_contains_only_explicit_allowlisted_aggregates(tmp_path):
     assert set(manifest["output_sha256"]) == {"safe.csv"}
 
 
-@pytest.mark.parametrize("name", ["../escape.csv", "/absolute.csv", "private_error.log"])
+@pytest.mark.parametrize("name", ["../escape.csv", "/absolute.csv", "private_error.log",
+                                  "C:/absolute.csv", "C:relative.csv", r"..\escape.csv"])
 def test_review_zip_rejects_unapproved_paths(tmp_path, name):
     with pytest.raises(ValueError, match="allowlist"):
         cli._write_review_bundle(tmp_path, [name], {"status": "complete"})
@@ -229,7 +230,7 @@ def test_actual_cli_csvs_rerender_identical_paper_inputs(tmp_path):
     rerendered = tmp_path / "rerendered"
     names = render_pooled_csvs(sources, rerendered)
     assert names
-    assert {str(path.relative_to(rerendered)) for path in (rerendered / "paper").iterdir()} == set(names)
+    assert {path.relative_to(rerendered).as_posix() for path in (rerendered / "paper").iterdir()} == set(names)
     for name in names:
         assert (out / name).read_bytes() == (rerendered / name).read_bytes(), name
 

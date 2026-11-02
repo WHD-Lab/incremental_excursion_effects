@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
+from .provenance import source_hashes
 import sys
 import traceback
 import zipfile
@@ -414,7 +415,7 @@ def write_outputs(result: dict, out: Path, args: argparse.Namespace, *, audit_fi
         "settings": settings, "comparison_alpha": comparison_alpha(args), "analyses": result["analyses"],
         "preparation": result["preparation"],
         "adaptive_formal_recommendations_available": False,
-        "source_sha256": {name: _digest(Path(__file__).parent / name) for name in SOURCE_NAMES},
+        "source_sha256": source_hashes(SOURCE_NAMES, normalize_newlines=False),
         "output_sha256": {name: _digest(out / name) for name in files},
         "share_bundle": "activation_policy_review_bundle.zip",
         "privacy": "Aggregate allowlist including policy-rule coefficients only; no input paths/fingerprints, identifiers, records, fitted nuisance models, individual contributions or logs.",

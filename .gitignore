@@ -13,10 +13,12 @@ __pycache__/
 .pytest_cache/
 .venv/
 
-simulation_study/output/section72/
-simulation_study/output/section73/
-simulation_study/output/*check*/
-aim1_simulation_example/paper_run/tables/cee_state1_*.csv
+# New execution outputs are scratch; only reviewed results/ artifacts are kept.
+scratch/
+simulation_study/output/
+aim1_simulation_example/paper_run/
+application_lowsalt4life/output/
+results/**/checkpoint.jsonl
 
 .DS_Store
 
@@ -25,18 +27,6 @@ aim1_simulation_example/paper_run/tables/cee_state1_*.csv
 # point data should stay local.
 application_lowsalt4life/data/private/
 application_lowsalt4life/data/engage_distal.csv
-application_lowsalt4life/output/*check*/
-
-# Reviewed aggregate handoff is staged locally first; only explicitly approved
-# files may later be force-added. Keep the handoff instructions portable.
-application_lowsalt4life/output/efficiency_reviewed/*
-!application_lowsalt4life/output/efficiency_reviewed/README.md
-
-# Large execution checkpoints are versioned as lossless .gz archives.
-simulation_study/output/**/checkpoint.jsonl
-simulation_study/output/**/report_staging/
-simulation_study/output/**/.efficiency_ladder_run_claim
-simulation_study/output/**/*.pending
 
 # Version the portable talk deliverables; keep previews and browser caches local.
 talks/_output/*
