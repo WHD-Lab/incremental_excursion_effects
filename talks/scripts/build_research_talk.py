@@ -184,7 +184,22 @@ def render(html_path: Path, info: dict, screenshots: bool) -> None:
         info['images_verified']=page.evaluate("[...document.querySelectorAll('.slides img')].every(i=>i.complete&&i.naturalWidth>0)")
         if not info['images_verified']:
             raise RuntimeError('A slide image did not load')
-        overflow=page.evaluate('''() => [...document.querySelectorAll('.slides > section')].map((s,i)=>{s.style.display='flex'; const bounds=s.getBoundingClientRect();const footer=s.querySelector('.slide-footer').getBoundingClientRect();const children=[...s.children].filter(x=>!x.matches('aside.notes,.slide-footer'));const bad=children.filter(x=>{let r=x.getBoundingClientRect();return r.bottom>footer.top-5||r.right>bounds.right-35||r.left<bounds.left;});const out={slide:i+1,title:s.querySelector('h1,h2').textContent,scrollWidth:s.scrollWidth,scrollHeight:s.scrollHeight,overflow:bad.map(x=>({tag:x.tagName,cls:x.className,bottom:Math.round(x.getBoundingClientRect().bottom),footer:Math.round(footer.top)}))};s.style.display='';return out;})''')
+        overflow=page.evaluate('''() => [...document.querySelectorAll('.slides > section')].map((s,i)=>{
+            s.style.display='flex';
+            const bounds=s.getBoundingClientRect();
+            const footer=s.querySelector('.slide-footer').getBoundingClientRect();
+            const imageSlide=s.classList.contains('image-slide');
+            const children=[...s.children].filter(x=>!x.matches('aside.notes,.slide-footer')&&getComputedStyle(x).display!=='none');
+            const bad=children.filter(x=>{
+                const r=x.getBoundingClientRect();
+                if(imageSlide)return r.top<bounds.top-.5||r.bottom>bounds.bottom+.5||r.right>bounds.right+.5||r.left<bounds.left-.5;
+                return r.bottom>footer.top-5||r.right>bounds.right-35||r.left<bounds.left;
+            });
+            const out={slide:i+1,title:s.querySelector('h1,h2').textContent,scrollWidth:s.scrollWidth,scrollHeight:s.scrollHeight,
+                overflow:bad.map(x=>({tag:x.tagName,cls:x.className,bottom:Math.round(x.getBoundingClientRect().bottom),footer:Math.round(imageSlide?bounds.bottom:footer.top)}))};
+            s.style.display='';
+            return out;
+        })''')
         # Title-slide circles intentionally extend beyond their clipped canvas.
         info['overflow']=[x for x in overflow if x['overflow'] or (x['slide']!=1 and (x['scrollWidth']>1280 or x['scrollHeight']>720))]
         info['browser_errors']=errors

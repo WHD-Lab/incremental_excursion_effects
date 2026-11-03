@@ -115,3 +115,10 @@ section.compact.mechanism-regimes{padding-top:34px}
 .mechanism-footline p{margin:0}
 
 section.future-coaching h2{max-width:740px}
+
+/* The approved opening illustration already includes its title and takeaway. */
+section.mhealth-intro{padding:0}
+.mhealth-intro>h2,.mhealth-intro>.slide-footer{display:none}
+.mhealth-intro>.sketch{width:100%;height:100%;flex-shrink:0}
+.mhealth-intro .sketch p{width:100%;height:100%;margin:0}
+.mhealth-intro .sketch img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}

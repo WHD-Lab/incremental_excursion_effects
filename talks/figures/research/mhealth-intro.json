@@ -1,0 +1,42 @@
+{
+  "description": "User-approved original illustration introducing mHealth interventions for chronic illness.",
+  "asset": "figures/research/mhealth-intro.png",
+  "sha256": "d43f30d491bf3c8cbaafbe6eaa744300179580a3a020a4c78cea7bf32d1ab48a",
+  "dimensions_pixels": [
+    1672,
+    941
+  ],
+  "generated_source": "/workspace/generated_images/exec-bb6c1bc9-fa33-4369-bb4b-8e9c18cd630e.png",
+  "created_with": "image_gen image generation tool",
+  "user_approved_date": "2026-11-03",
+  "presentation": {
+    "absolute_slide": 2,
+    "title": "mHealth interventions for chronic illness",
+    "seconds": 45,
+    "full_frame_image": true,
+    "cropping": false
+  },
+  "content": {
+    "definition": "Phones and wearables can deliver support during everyday life.",
+    "visual": "An illustrative adult between clinic visits, at home, grocery shopping and outdoors.",
+    "support_types": [
+      "A reminder",
+      "Practical guidance",
+      "Encouragement"
+    ],
+    "design_goal": "Tailored to the person, the moment, and the type of support needed."
+  },
+  "framing_sources": [
+    {
+      "url": "https://d3c.isr.umich.edu/mobilehealth/",
+      "role": "Background framing for support adapted to everyday contexts; no website image reproduced."
+    },
+    {
+      "url": "https://d3c.isr.umich.edu/mhealth-and-ai/",
+      "role": "Background framing for learning and decision rules; no website image reproduced."
+    }
+  ],
+  "scope": "Conceptual illustration, not a real patient, real app screenshot, study observation, or evidence of clinical effectiveness.",
+  "source_image_modified": false,
+  "new_data_analysis": false
+}

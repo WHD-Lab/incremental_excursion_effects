@@ -14,9 +14,9 @@
     "source": "full_pipeline_report/README.txt:2; full_pipeline_report/data/Flesch_original_specification.json:2-10"
   },
   "talk_presentation": {
-    "main_slide": 29,
+    "main_slide": 30,
     "new_plot_row_one_based": 9,
-    "appendix_definition_slide": 44,
+    "appendix_definition_slide": 45,
     "displayed_interval": "Saved original pointwise 95% normal Wald interval",
     "displayed_scale": "KL-normalized local slope",
     "appendix_backup_number": 14
