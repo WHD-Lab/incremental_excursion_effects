@@ -4,6 +4,7 @@
 *.fdb_latexmk
 *.fls
 *.log
+!results/provenance/simulation_20261027/logs/*.log
 *.out
 *.synctex.gz
 *.thm

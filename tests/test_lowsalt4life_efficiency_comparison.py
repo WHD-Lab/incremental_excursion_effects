@@ -638,11 +638,12 @@ def test_two_participant_fixture_requires_explicit_smoke_mode():
 def test_cli_synthetic_check_exports_only_aggregate_results(tmp_path, capsys):
     output = tmp_path / "comparison"
     legacy_dir = FIXTURE.parents[2] / "output"
+    legacy_existed = legacy_dir.exists()
     legacy_before = {
         path.name: path.read_bytes()
         for path in legacy_dir.iterdir()
         if path.is_file()
-    }
+    } if legacy_existed else {}
     code = cli.main(
         [
             "--input", str(FIXTURE),
@@ -701,11 +702,13 @@ def test_cli_synthetic_check_exports_only_aggregate_results(tmp_path, capsys):
             assert not set(columns).intersection(
                 {"pid", "numerator", "denominator", "participant_id", "coefficients"}
             )
-    assert {
+    assert legacy_dir.exists() == legacy_existed
+    legacy_after = {
         path.name: path.read_bytes()
         for path in legacy_dir.iterdir()
         if path.is_file()
-    } == legacy_before
+    } if legacy_dir.exists() else {}
+    assert legacy_after == legacy_before
     console = capsys.readouterr()
     assert "Synthetic execution check" in console.out
     assert not console.err

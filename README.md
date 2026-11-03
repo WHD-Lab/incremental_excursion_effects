@@ -1,131 +1,91 @@
 # Incremental Excursion Effects
 
-Working repository for the paper on future-path incremental excursion effects in micro-randomized trials.
+Code, manuscript sources, and reviewed results for the paper on future-path
+incremental excursion effects in sequentially randomized trials. The current
+submission workflow targets JRSSB.
 
-**Current results:** [results/README.md](results/README.md) links every retained
-simulation, application table and figure input. Superseded runs are in Git
-history. Run `python results/verify.py` to check the retained files.
+**Start with the [review guide](REVIEW_GUIDE.md)** for an ordered paper-to-code
+route, the scientific checks to make, and the validation commands. The
+[results index](results/README.md) identifies the saved tables, figures, and
+supporting evidence used by the current manuscript and supplement.
 
-## What is where
+## Current paper and implementation
 
-- `main.tex`
-  Current manuscript draft in JASA-style article format. This is the main file to edit.
-- `main_note.tex`
-  Longer working note with derivations and earlier development of the ideas.
-- `main.bib`
-  Shared bibliography for the manuscript.
-- `main.pdf`
-  Current compiled manuscript output, when available.
-- `supplement.tex` / `supplement.pdf`
-  Supplementary material and its compiled output.
+| Material | Where to start |
+| --- | --- |
+| Main manuscript and compiled review copy | [main.tex](main.tex), [main.pdf](main.pdf) |
+| Supplement and active efficiency-benchmark input | [supplement.tex](supplement.tex), [supplement.pdf](supplement.pdf), [efficiency_benchmarks.tex](efficiency_benchmarks.tex) |
+| Shared fitting, scores, and participant inference | [incremental_effects/](incremental_effects/README.md) |
+| Five current simulation/design families | [simulation_study/](simulation_study/README.md), [codebook](simulation_study/CODEBOOK.md), [inventory](simulation_study/manifest.json) |
+| Motivating future-path example | [aim1_simulation_example/](aim1_simulation_example/README.md) |
+| Current LowSalt4Life analyses and data contract | [application_lowsalt4life/](application_lowsalt4life/README.md), [analyst commands](application_lowsalt4life/RUN_ANALYSES.md) |
+| Frozen paper results and provenance | [results/](results/README.md) |
+| Implementation and reproducibility checks | [tests/](tests/) |
+| Bibliography and submission materials | [main.bib](main.bib), [cover letter](cover_letter.tex), [submission notes](project_status/JRSSB_SUBMISSION_NOTES.md) |
 
-## Key folders
+Study adapters define their targets, features, participant folds, and aggregation.
+The shared package owns reusable numerical fitting, score arithmetic, covariance,
+and intervals. Some older simulation/application entry points remain for
+compatibility and testing; the review guide and inventories identify current
+paper entry points.
 
-- `relevant_literature/`
-  PDFs and background papers directly relevant to the manuscript.
-- `aim1_simulation_example/`
-  Motivating future-path simulation code.
-- `simulation_study/`
-  Simulation scripts, scientific codebook and current-run inventory.
-- `incremental_effects/`
-  Shared, data-independent continuation fitting, score construction, and
-  participant inference. Start with `simulation_study/manifest.json` to see
-  which studies use each engine.
-- `application_lowsalt4life/`
-  LowSalt4Life 2 analysis code, synthetic test fixture and private-run instructions.
-- `results/`
-  All current paper results, aggregate application outputs and reproduction evidence.
-- `talks/`
-  Editable seminar slides, figure sources, and the offline presentation. See
-  `talks/README.md` for rehearsal/build instructions; the main and combined PDFs,
-  offline HTML, and speaker notes are in `talks/_output/`.
-- `tests/`
-  Pytest checks for the simulation, efficiency, policy, and application code.
-- `project_status/`
-  Lightweight handoff notes for current status, next steps, and repo conventions. This is the best place to leave context for work across computers or future Codex sessions.
-  Start new Codex sessions by reading `project_status/HANDOFF.md` and verifying it is the most recent handoff for the current conversation.
+## Presentations and background
 
-## Suggested workflow
+- [talks/](talks/README.md) contains the active seminar slides, figure generators,
+  offline presentation, and build instructions.
+- [background/](background/README.md) contains literature PDFs, the earlier
+  derivation note, separate theory modules, and the incomplete companion-paper
+  draft. These are outside the current paper's build and review route.
+- [project_status/](project_status/README.md) contains concise current handoffs
+  and priorities. Earlier session records are preserved in its `history/`
+  directory; dated audit/build receipts remain available alongside the index.
 
-1. Edit `main.tex` for the paper draft.
-2. Use `main_note.tex` when you want the longer derivations or older math details.
-3. Keep cross-session notes updated in `project_status/CURRENT_STATUS.md`.
-4. Commit both manuscript changes and status-note changes together when they belong to the same work session.
+Superseded drafts and old result trees remain recoverable from Git history.
+The background and results indexes give the relevant recovery commits.
 
-## Python environment and tests
+## Install and validate
 
-The [shared estimation guide](incremental_effects/README.md) maps fitting,
-score construction and participant inference to their single implementations.
-Simulation and LowSalt4Life adapters retain their own targets, features and
-fold protocols while using those numerical routines. For the current application
-command, start with [RUN_ANALYSES.md](application_lowsalt4life/RUN_ANALYSES.md).
-The [November 2 code review](project_status/CODE_REVIEW_20261102.md) records
-the consolidation, compatibility checks and remaining scientific qualifications.
-
-Use `uv` for the simulation and test environment:
+Use Python 3.11 or newer and the locked environment, from the repository root:
 
 ```bash
 uv sync --locked
 uv run --locked pytest
+uv run --locked python results/verify.py
+uv run --locked python -m simulation_study.manifest --check
 ```
 
-The pytest suite exercises deterministic finite-state checks, cross-fitting
-leakage checks, Section 7.4 policy-value recursion checks, product-weight
-diagnostic seams, and a synthetic LowSalt4Life application dataset.
+The result verifier checks all 154 retained artifacts. The simulation inventory
+checks five current families without running experiments. Tests include exact
+score identities, participant-fold isolation, covariance scaling, synthetic
+application CLIs, and supporting historical methods. Passing these checks does
+not replace a full simulation rerun or analyst-side private-data replication.
 
-Build both documents twice to resolve their cross-document references
-(requires LaTeX with the `newtx` and `bbm` font packages):
+Build the main paper and supplement with LaTeX, including `newtx` and `bbm`:
 
 ```bash
 latexmk -pdf main.tex supplement.tex
 latexmk -pdf main.tex supplement.tex
 ```
 
-The paper's simulation inputs use the verified October 27 rerun. The
-[build record](project_status/paper_build_20261027.json) captures that day's
-source/output hashes and table checks. Later manuscript edits are described in
-[CURRENT_STATUS.md](project_status/CURRENT_STATUS.md); the October record does
-not certify the hashes of a later PDF build.
+The second invocation resolves cross-document references. Saved build receipts
+describe their recorded source/PDF versions; they do not certify later builds.
 
-## Reproducibility and data notes
+## Results and private data
 
-The [current results index](results/README.md) identifies the retained October
-27 simulations and October 23 application bundles. The [artifact manifest](results/manifest.json)
-records original paths and hashes; `python results/verify.py` checks it without
-changing files. Old output trees and redundant runs were removed. Their tracked
-versions remain recoverable from Git history.
+Keep reviewed evidence in `results/`. Use fresh ignored `scratch/` directories
+for new public experiments and rendering. The generation-time source snapshot,
+environment, settings, execution logs, and comparison receipts accompany the
+retained results; current source includes later maintenance changes.
 
-The efficiency checkpoint is retained as lossless gzip. Source snapshots,
-runtime settings and selected execution/comparison evidence remain with the
-current results. Generate new experiments in `scratch/`, not over saved results.
+LowSalt4Life participant data are private. Do not upload, preview, or process
+private participant records or participant-level derived quantities in an AI
+session. An authorized analyst runs the documented commands in a separate local
+terminal with input and output outside the repository and AI workspace. Only
+locally reviewed aggregates should be shared. The checked-in synthetic fixture
+tests interfaces and implementation; it does not reproduce the trial estimates
+or substitute for a representative simulated dataset.
 
-Paper-facing simulation scripts live in `simulation_study/` and
-`aim1_simulation_example/`. Generated outputs include CSV summaries, LaTeX
-tables/captions, figures, and run manifests with seeds and run settings. The
-Python dependencies are recorded in `pyproject.toml` and `uv.lock`.
-
-The LowSalt4Life 2 participant-level data are private and are not stored in this
-repository. The `application_lowsalt4life/` folder contains a documented script
-that can be run with `--input /absolute/path/to/engage_distal.csv`; only
-aggregate outputs should be committed. A tiny synthetic decision-point CSV is
-checked in under `application_lowsalt4life/data/synthetic/` for tests and
-interface documentation.
-
-## LaTeX build artifacts
-
-The repo ignores common LaTeX auxiliary files such as `.aux`, `.log`, and `.synctex.gz`. The manuscript PDF is not ignored.
-
-## Recommended cross-computer handoff files
-
-The `project_status/` folder is worth keeping. I recommend using it for:
-
-- `HANDOFF.md`
-  Primary handoff file. Read this first at the start of every new Codex session, verify it is the latest handoff for the current conversation, summarize the current state, then do the next step.
-- `CURRENT_STATUS.md`
-  Short summary of where the draft stands right now.
-- `NEXT_STEPS.md`
-  Concrete writing, theory, and simulation tasks.
-- `REPO_NOTES.md`
-  Practical repo conventions, build notes, and any workflow choices that should persist across sessions.
-
-That gives both you and Codex a stable place to recover context quickly on another machine.
+For a new or resumed Codex session, read
+[project_status/HANDOFF.md](project_status/HANDOFF.md), verify it is the latest
+handoff for the conversation, and check current status and next steps before
+continuing.

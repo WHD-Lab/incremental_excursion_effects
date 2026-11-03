@@ -5,12 +5,25 @@ the real input, output, and logs outside the repository and AI workspace.
 The analysis commands use local Python and make no model or network calls.
 Dependency installation uses the network.
 
+Start with the [application code map](README.md#estimation-code-map) for ownership
+and the [analysis reference](REFERENCE.md) for detailed estimator specifications.
+The current paper has three distinct workflows:
+
+| Workflow | Start here |
+| --- | --- |
+| Main estimates, Figure 2, and supplemental C/F comparisons | [Section 0](#0-pooled-complete-utility-results-and-figure-2), `compare_pooled` |
+| Main and supplemental activation-policy calculations | [Section 0a](#0a-activation-policy-results), `analyze_activation_policy` |
+| Supporting backward-fit sensitivity | [Section 0b](#0b-backward-fit-sensitivity), `compare_recursive` |
+
+The historical replay and broader comparison below these current workflows are
+supporting tools. They do not generate the current pooled paper bundle.
+
 The current approved paper results are in [results/application](../results/application/):
 `pooled/` contains the engagement/SBP tables and Figure 2, `activation_policy/`
 contains policy results, and `recursive_sensitivity/` contains the supporting
 fit diagnostics. Their original manifests identify the runs. Old result sets
-are retained in Git history, and the historical replication command retrieves
-its pinned reference automatically. Run new private analyses outside the
+are retained in Git history, and the historical replication command reads
+its pinned reference from the local Git object database. Run new private analyses outside the
 repository; these checked-in folders are the reviewed results, not scratch space.
 
 Historical replication has passed for the original extract. The next paper run
@@ -106,6 +119,73 @@ guarantee. The runner prepares paper inputs without editing the manuscript.
 `compare_recursive` remains available to reproduce the separate backward-fit
 sensitivity analysis.
 
+## 0a. Activation-policy results
+
+Run this separately from the phase tables in Section 0. The three alternatives
+activate once per participant, at the first eligible visit on or after day 0,
+60, or 120; they do not form one policy with three scheduled changes. All
+represented participants remain in the objective, with zero contribution when
+no activation occurs. This differs from the phase ratio over all eligible starts.
+
+From the repository root in the analyst's local terminal:
+
+```bash
+uv sync --locked
+analysis_run="activation_policy_$(date +%Y%m%d_%H%M%S)"
+uv run --locked python -m application_lowsalt4life.analyze_activation_policy \
+  --input "$HOME/Downloads/engage_distal.csv" \
+  --out "$HOME/Downloads/analysis_private/$analysis_run" \
+  --arm both --outcome both --activation-days 0 60 120 \
+  --kl-budgets 0.005 0.01 0.02 --primary-kl-budget 0.01 --alpha 0.05 \
+  --seed 20260702 --outer-folds 5 --ridge 1e-6 \
+  --engagement-history ordered --invalid-prob-action drop \
+  --expect-primary-participants 101 --expect-primary-starts 4831
+```
+
+These settings match the saved activation manifest. The current utilities and
+visit-order assumptions are the same as Section 0. One held-out pooled Q fit
+per participant fold supplies all activation scenarios; this workflow does not
+apply C/F corrections. The 0.05 family error level covers the six fixed-arm
+outcome-by-activation comparisons. The primary quadratic path-KL budget is
+0.01 nats per participant, with the two prespecified sensitivity budgets.
+Personalized-arm calculations remain exploratory because the learning policy
+couples participants; their nominal bounds do not certify a policy improvement.
+
+Read `activation_manifest.json` and the compact tables under `paper/`; then
+review the gradient, covariance/metric, probability, and budget diagnostics
+locally. Share only `activation_policy_review_bundle.zip` after disclosure
+review. The runner excludes participant records, individual contributions,
+fitted models, input fingerprints, and private error logs from that archive.
+
+The paper currently reads the five reviewed summaries under
+`results/application/activation_policy/paper_summary/`. Rendering those saved
+summaries verifies the recorded source hashes, so use the analysis-source
+version recorded in the original manifest. A newer checkout is not automatically
+that source version. See the [activation reference](REFERENCE.md#phase-activation-policies-current-pooled-analysis)
+for rendering and probability-bound details.
+
+## 0b. Backward-fit sensitivity
+
+This is the separate stage-specific backward-fit comparison described in the
+supplement. It does not replace the current pooled estimates or Figure 2.
+Run in the analyst's local terminal with a fresh private output directory:
+
+```bash
+analysis_run="recursive_sensitivity_$(date +%Y%m%d_%H%M%S)"
+uv run --locked python -m application_lowsalt4life.compare_recursive \
+  --input "$HOME/Downloads/engage_distal.csv" \
+  --out "$HOME/Downloads/analysis_private/$analysis_run" \
+  --outcome both --seed 20260702 --outer-folds 5 --ridge 1e-6 \
+  --engagement-history ordered --invalid-prob-action drop \
+  --expect-primary-participants 101 --expect-primary-starts 4831
+```
+
+Read `recursive_manifest.json`, the outcome diagnostics, and `paper/TABLE_NOTES.txt`
+before interpreting this sensitivity. The reviewed study run was highly variable
+with sparse later-stage support. Keep the complete local folder private and
+share only the reviewed `recursive_review_bundle.zip`. The retained diagnostic
+subset lives in `results/application/recursive_sensitivity/`.
+
 ## 1. Install the recorded environment
 
 Use Python 3.11 or newer and uv. In the repository root:
@@ -159,7 +239,22 @@ outcome availability before the next visit is assumed as described below.
 Irregular gaps or a last opportunity before six months do not by themselves
 prove that records are missing.
 
-## 3. Verify paper replication then run the new comparison
+## 3. Historical table replay and optional broader comparison
+
+This checks the earlier saved tables, not the current pooled paper bundle.
+It needs a Git checkout containing commit
+`b4f35a5b5f170d9f853000487d21fc7585923f6f` and its files. A ZIP source download
+or shallow clone without that history cannot run the replay. The command uses
+local `git show`; it does not download the reference. Check availability before
+starting a private analysis:
+
+```bash
+git cat-file -e 'b4f35a5b5f170d9f853000487d21fc7585923f6f^{commit}'
+```
+
+Omit `--then-compare` below to stop after historical verification. If included,
+it invokes `compare_efficiency`; use Section 0 for the current reference-checked
+pooled estimates and same-fit Figure 2.
 
 ```bash
 analysis_run="replication_then_efficiency_$(date +%Y%m%d_%H%M%S)"
@@ -259,7 +354,7 @@ fingerprints, so matching the original extract is needed to confirm numerical
 reproduction. The historical runner does not protect a nonempty output folder;
 always use a fresh folder.
 
-## 4. Run engagement and distal blood-pressure comparisons together
+## 4. Supporting broader comparison for both outcomes
 
 After the verified historical replay, run this command in the local repository.
 It uses the already audited historical exclusion rule, seed and model settings:

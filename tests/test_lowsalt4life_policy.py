@@ -427,11 +427,12 @@ def test_two_participant_smoke_input_never_recommends_a_policy():
 def test_policy_cli_synthetic_check_exports_aggregates_and_abstains(tmp_path, capsys):
     output = tmp_path / "policy"
     legacy_directory = FIXTURE.parents[2] / "output"
+    legacy_existed = legacy_directory.exists()
     legacy_before = {
         path.name: path.read_bytes()
         for path in legacy_directory.iterdir()
         if path.is_file()
-    }
+    } if legacy_existed else {}
     args = [
         "--input", str(FIXTURE), "--out", str(output),
         "--synthetic-check", "--invalid-prob-action", "drop",
@@ -481,11 +482,13 @@ def test_policy_cli_synthetic_check_exports_aggregates_and_abstains(tmp_path, ca
             assert not set(columns).intersection(
                 {"pid", "participant_id", "start_idx", "future_idx", "coefficients"}
             )
-    assert {
+    assert legacy_directory.exists() == legacy_existed
+    legacy_after = {
         path.name: path.read_bytes()
         for path in legacy_directory.iterdir()
         if path.is_file()
-    } == legacy_before
+    } if legacy_directory.exists() else {}
+    assert legacy_after == legacy_before
     captured = capsys.readouterr()
     assert "no scientific policy recommendation" in captured.out
     assert not captured.err

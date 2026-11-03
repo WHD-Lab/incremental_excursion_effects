@@ -16,8 +16,10 @@ integrated into the current manuscript.
   dependence and clarifying when `n`, `T`, or both supply asymptotic
   replication.
 
-Earlier local drafts were iteration artifacts and are intentionally not part of
-the repository version of this note folder.
+Earlier drafts, v1 through v4, were removed from the checkout. Their exact
+original paths and recovery commands are recorded in the
+[background history index](../../README.md#earlier-drafts-in-git-history), at
+commit `609c85ec8cb7b33a84a049ee818a9ea3e73d4f85`.
 
 ## Build
 
@@ -48,6 +50,6 @@ built.
 
 ## Scope Warning
 
-This note is a separate technical module. Do not merge it into `main.tex`,
-`main_note.tex`, or `supplement.tex` until the target hierarchy and asymptotic
-conditions have been reviewed.
+This note is a separate technical module. Integration into the root `main.tex`
+or `supplement.tex`, or the historical `background/main_note.tex`, requires
+review of the target hierarchy and asymptotic conditions.

@@ -1,27 +1,41 @@
-# Project Status Handoffs
+# Project status and handoffs
 
-This folder is the cross-session handoff area for this repository.
+This folder contains the current cross-session state and dated review evidence.
+For code review and paper-to-code navigation, start with
+[REVIEW_GUIDE.md](../REVIEW_GUIDE.md); this folder records the active task.
 
 ## Start every new Codex session here
 
-Read `HANDOFF.md` and continue the work in this repository. Start by verifying that it is the latest handoff for the current conversation, then summarize the current state, then do the next step.
+Read [HANDOFF.md](HANDOFF.md) first. Verify that it is the latest handoff for
+the current conversation, check [CURRENT_STATUS.md](CURRENT_STATUS.md) and
+[NEXT_STEPS.md](NEXT_STEPS.md) for newer relevant updates, summarize the current
+state, then continue the next action.
 
-## What belongs here
+## Current guides
 
-- `HANDOFF.md`
-  Primary session-to-session handoff note for the current active task.
-- `CURRENT_STATUS.md`
-  Short snapshot of the manuscript and repository state.
-- `NEXT_STEPS.md`
-  Broader paper tasks that are still open.
-- `REPO_NOTES.md`
-  Persistent workflow notes, editing targets, and conventions.
+| File | Purpose |
+| --- | --- |
+| [HANDOFF.md](HANDOFF.md) | Active task, branch context, validation status and immediate continuation. |
+| [CURRENT_STATUS.md](CURRENT_STATUS.md) | Concise manuscript, code and evidence snapshot. |
+| [NEXT_STEPS.md](NEXT_STEPS.md) | Open review and JRSSB submission tasks. |
+| [REPO_NOTES.md](REPO_NOTES.md) | Persistent file locations, workflow and data conventions. |
+| [JRSSB_SUBMISSION_NOTES.md](JRSSB_SUBMISSION_NOTES.md) | Journal requirements and checked policy sources. |
+| [WRITING_STYLE_CARD.md](WRITING_STYLE_CARD.md) | Manuscript writing conventions. |
 
-## Suggested habit
+[CODE_REVIEW_20261102.md](CODE_REVIEW_20261102.md),
+[RESULTS_CLEANUP_20261102.md](RESULTS_CLEANUP_20261102.md) and the JSON receipts
+record dated work and validation. They certify their recorded scopes and source
+identities, not later working-tree changes. The earlier referee-response plan is
+[historical](REFEREE_RESPONSE_PLAN.md).
 
-At the end of a substantial session:
+## History and background
 
-1. Update `HANDOFF.md` with the active branch, decisions, and immediate next action.
-2. Refresh `CURRENT_STATUS.md` if the manuscript state changed materially.
-3. Refresh `NEXT_STEPS.md` if priorities changed.
-4. Commit paper changes and handoff-note changes together when they belong to the same unit of work.
+[history/](history/README.md) preserves the complete previous status chronologies
+unchanged. They are reference records with original paths and past decisions,
+not a queue of current work. Background derivations, literature and the companion
+project are grouped separately under [background/](../background/).
+
+At the end of substantial work, replace the current handoff and snapshot with
+the actual state, update the open tasks, and record relevant validation. Preserve
+superseded detail in a dated history file when useful. Commit related changes
+and their status notes together when the session calls for a commit.

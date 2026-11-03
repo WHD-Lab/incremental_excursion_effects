@@ -17,3 +17,7 @@ Build from this directory with:
 ```sh
 latexmk -pdf causal_excursion_effect_ancillarity.tex
 ```
+
+The source uses the shared root `main.bib` and `agsm.bst`, reached through
+`../../../main` and `../../../agsm`. The note is independent of the current
+manuscript and its saved numerical results.
