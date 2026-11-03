@@ -5,14 +5,17 @@ The current talk is **Did the RL Work? Testing Local Policy Improvement in mHeal
 ## Review or present
 
 - `_output/jitai-policy-gradients.html`: offline slides; use arrows or space, N/S for notes, O for overview, Home/End, and F for fullscreen.
-- `_output/jitai-policy-gradients.pdf`: 31-slide main talk, 16:9.
-- `_output/jitai-policy-gradients-with-backup.pdf`: all 45 slides.
+- `_output/jitai-policy-gradients.pdf`: preferred review/download PDF, all 45 pages in 16:9, including the appendix.
+- `_output/jitai-policy-gradients-with-backup.pdf`: compatibility alias for the same complete 45-page PDF.
+- `_output/jitai-policy-gradients-main-only.pdf`: separate 31-page main-talk export.
 - `_output/jitai-policy-gradients-speaker-notes.md`: extracted rehearsal notes.
 - `outline.md`: section and slide timings for the 30:00 rehearsal plan.
 - `timing.csv`: the per-slide timing source.
 - `jitai-policy-gradients.qmd`: the editable slide source of truth.
 
-The offline builder converts TeX equations to native MathML. HTML includes images and CSS; the PDF excludes notes. The original Quarto theme is retained for the earlier specimen, while the commands below build the current Michigan-style deck.
+The standard PDF always includes the 14 appendix slides on pages 32–45 (backups 1–14). Use that complete PDF for review or download; choose the explicitly named main-only export when the appendix is not needed. The main-talk timing remains 30:00.
+
+The offline builder converts TeX equations to native MathML. HTML includes images and CSS; PDFs exclude notes. The original Quarto theme is retained for the earlier specimen, while the commands below build the current Michigan-style deck.
 
 ## Rebuild
 
@@ -25,7 +28,7 @@ python talks/scripts/build_research_talk.py --screenshots
 
 The builder needs Python with `PyYAML`, `lxml`, `playwright`, and `Pillow`, plus Pandoc and Chromium. It finds `chromium` or `chromium-browser` on PATH, then falls back to Playwright's installed Chromium (`python -m playwright install chromium`). `--html-only` skips browser/PDF rendering. The build report records slide counts, math conversion, browser errors, and potential overflow; contact sheets and per-slide PNGs support visual review. In restricted environments Chromium may require approved process permissions.
 
-The offline HTML, main PDF, combined PDF, and speaker-note Markdown in `_output/` are intentional repository deliverables. Generated screenshots, contact sheets, build reports, and browser caches remain local and ignored.
+The offline HTML, complete PDF, compatibility PDF alias, separate main-only PDF, and speaker-note Markdown in `_output/` are intentional repository deliverables. Generated screenshots, contact sheets, build reports, and browser caches remain local and ignored.
 
 To regenerate the opening assets, with PyMuPDF installed:
 
@@ -101,7 +104,7 @@ Slide 22 closes the LS4L section with “Exploratory estimates suggest lower eng
 
 ## LLMs and AI coaching
 
-The nine-slide extension, slides 23–31, takes 4:35. A navy future-direction divider leads to authentic source-page screenshots for Heydari et al., *The anatomy of a personal health agent* (*Nature*, 2026; includes Maxwell A. Xu), and Jörke et al., *Bloom: Designing for LLM-Augmented Behavior Change Interactions* (arXiv:2510.05449; includes Emma Brunskill). Exact URLs, capture types, and hashes are in `figures/research/llm/provenance.json`.
+The nine-slide extension, slides 23–31, takes 4:35. After the navy future-direction divider, slide 24, “AI Health Coach: behavior change through guided stochastic conversation,” shows authentic source-page screenshots for Heydari et al., *The anatomy of a personal health agent* (*Nature*, 2026; includes Maxwell A. Xu), and Jörke et al., *Bloom: Designing for LLM-Augmented Behavior Change Interactions* (arXiv:2510.05449; includes Emma Brunskill). Exact URLs, capture types, and hashes are in `figures/research/llm/provenance.json`.
 
 Slides 25–27 introduce an illustrative coaching conversation, whole-response tilting, and independent same-history replay generically. Full-response probabilities may be unavailable to the analyst; the conditional response law still exists. Valid replay must match the effective history and generation law and satisfy the stated independence assumptions. Only actual trajectories have downstream outcomes.
 

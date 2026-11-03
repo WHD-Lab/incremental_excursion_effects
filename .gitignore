@@ -34,6 +34,7 @@ talks/_output/*
 !talks/_output/jitai-policy-gradients.html
 !talks/_output/jitai-policy-gradients.pdf
 !talks/_output/jitai-policy-gradients-with-backup.pdf
+!talks/_output/jitai-policy-gradients-main-only.pdf
 !talks/_output/jitai-policy-gradients-speaker-notes.md
 talks/.quarto/
 *_files/

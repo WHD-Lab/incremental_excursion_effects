@@ -2,6 +2,8 @@
 
 **31 main slides + 14 backup slides.** The timing plan totals 30:00 (1,800 seconds), excluding Q&A. One visual mHealth introduction places chronic-illness support between clinic visits before the pJITAI learning and decision algorithms. There is no separate MRT introduction. Clinical goals and the app-opening learning reward remain distinct. Update timing is an oral point in slide 5 learning notes. The main methods sequence combines augmentation with a brief explanation of its fitted mean; the full Bellman recursion and substitution are available in backup, alongside prior choices. The separate coverage slide is omitted.
 
+For review or download, use `_output/jitai-policy-gradients.pdf`: the complete 45-page PDF always includes pages 32–45, backups 1–14. `_output/jitai-policy-gradients-with-backup.pdf` is its compatibility alias. The separate `_output/jitai-policy-gradients-main-only.pdf` contains the 31 main pages; no appendix slides are removed from the standard export.
+
 The broad evaluation question (7) leads to an immediate-versus-later engagement tradeoff (8), then the local paper question (9). The combined slide 10 specifies the outcome, starting time and policy change. Slides 11–12 derive the score identity, and slide 13 compares uniform increases with engagement-based reallocation in a separate hypothetical example. Slide 14 connects Bellman fits to the augmentation mean. Methods take 8:50. The control-gain simulation and fixed-policy application follow. The AI extension introduces response tilts, replay, and the NeurIPS design before explaining normalization on slide 29, directly before the AC review-score gradient plot on slide 30.
 
 ## Timing map
@@ -45,7 +47,7 @@ The broad evaluation question (7) leads to an immediate-versus-later engagement 
 | 21 | SBP estimates depend on the direction of reallocation. | 0:50 |
 | 22 | Exploratory estimates suggest lower engagement and lower SBP | 0:35 |
 | 23 | The future of mHealth: AI health coaches | 0:05 |
-| 24 | AI coaching makes the downstream question richer. | 0:20 |
+| 24 | AI Health Coach: behavior change through guided stochastic conversation | 0:20 |
 | 25 | A coaching conversation leads to a later outcome. | 0:40 |
 | 26 | Stochastic responses enable inference on incremental effects through replay | 0:35 |
 | 27 | A replay supplies the reference at the same history. | 0:45 |
@@ -114,6 +116,8 @@ Slide 22, “Exploratory estimates suggest lower engagement and lower SBP,” pa
 ## AI-coaching extension and conclusion
 
 Slides 23–31 cover the navy future-extension divider, Nature/Bloom motivation, illustrative coaching conversation, whole-response tilt, independent same-history replay, NeurIPS reviewing design, normalization using the paired KL metric, one AC review-score gradient plot, and continual learning and evaluation. The generic introduction contains no NeurIPS-specific results. The official conference page supports the study-design description; the supplied bundle supports the matched cohort, replay information, measurements and response-policy analysis. Study-arm assignment and response sampling are distinct.
+
+Slide 24 is titled “AI Health Coach: behavior change through guided stochastic conversation” and retains the Nature/Bloom source screenshots. Its timing remains 0:20.
 
 Slide 29 introduces normalization immediately before the AC review-score plot. The general-response slope `theta_v / sqrt(J_v)` compares directions at the same small amount of policy movement. The denominator `sqrt(J_v)` is the policy-change scale, displayed with a larger, more widely spaced square root; the numerator is the downstream outcome slope. This clarification changes no estimates or intervals. For independent same-law actual/replay pairs, `J_v = (1/2) E sum [v'(phi(H,R)-phi(H,R'))]^2`, summing turns within conversations before averaging conversations. Local policy KL is approximately `epsilon^2 J_v/2`, with positive `J_v` required. This policy-movement scale is separate from outcome standardization, net-dose movement, and division by a sampling standard error. The clinical results retain raw derivatives; the AC review-score plot uses the KL-normalized scale.
 

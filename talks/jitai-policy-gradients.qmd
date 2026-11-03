@@ -613,7 +613,7 @@ From repeated prompts to whole conversations.
 Slide 23 · 0:05. Open a future direction with the same navy treatment as the opening slide. The scientific question now moves from when to deliver a prompt to how a sequence of AI responses affects a later outcome. This is a methodological extension and an evaluation goal, rather than a claim that the preceding study establishes coaching benefit.
 :::
 
-## AI coaching makes the downstream question richer. {.paper-showcase .compact}
+## AI Health Coach: behavior change through guided stochastic conversation {.paper-showcase .compact}
 
 ::: {.eyebrow}
 Extension · Peering into the black box

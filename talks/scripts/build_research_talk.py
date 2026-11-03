@@ -203,17 +203,22 @@ def render(html_path: Path, info: dict, screenshots: bool) -> None:
         # Title-slide circles intentionally extend beyond their clipped canvas.
         info['overflow']=[x for x in overflow if x['overflow'] or (x['slide']!=1 and (x['scrollWidth']>1280 or x['scrollHeight']>720))]
         info['browser_errors']=errors
-        # Print the main talk without backup slides; export the complete deck separately.
+        # The canonical PDF includes the appendix; retain the full-deck alias.
         page.emulate_media(media='print')
-        page.evaluate("document.body.classList.add('core-only')")
+        page.evaluate("document.body.classList.remove('core-only')")
         pdf=html_path.with_suffix('.pdf')
         page.pdf(path=str(pdf),print_background=True,prefer_css_page_size=True)
         info['pdf']=str(pdf)
-        if info['backup_slides']:
+        combined=html_path.with_name(html_path.stem+'-with-backup.pdf')
+        shutil.copyfile(pdf,combined)
+        info['combined_pdf']=str(combined)
+        main_only=html_path.with_name(html_path.stem+'-main-only.pdf')
+        page.evaluate("document.body.classList.add('core-only')")
+        try:
+            page.pdf(path=str(main_only),print_background=True,prefer_css_page_size=True)
+        finally:
             page.evaluate("document.body.classList.remove('core-only')")
-            combined=html_path.with_name(html_path.stem+'-with-backup.pdf')
-            page.pdf(path=str(combined),print_background=True,prefer_css_page_size=True)
-            info['combined_pdf']=str(combined)
+        info['main_only_pdf']=str(main_only)
         if screenshots:
             page.emulate_media(media='screen')
             page.add_style_tag(content='.controls,.position-label{visibility:hidden}')

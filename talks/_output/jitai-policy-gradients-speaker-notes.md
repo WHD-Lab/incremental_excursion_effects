@@ -549,8 +549,8 @@ rather than a claim that the preceding study establishes coaching
 benefit.
 
 
-## 24. AI coaching makes the downstream
-question richer.
+## 24. AI Health Coach: behavior change
+through guided stochastic conversation
 
 Slide 24 · 0:20. We are moving from notification delivery to AI
 coaching: a system chooses the content of a response at each turn. These
