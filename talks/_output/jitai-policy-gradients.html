@@ -122,6 +122,18 @@ section.mhealth-intro{padding:0}
 .mhealth-intro>.sketch{width:100%;height:100%;flex-shrink:0}
 .mhealth-intro .sketch p{width:100%;height:100%;margin:0}
 .mhealth-intro .sketch img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+
+/* Pair the C/F intuition with its theoretical coefficient definitions. */
+.precision-terms .cols{align-items:stretch;margin-bottom:12px}
+.precision-terms .c{display:flex;flex-direction:column}
+.precision-terms .term-equation{font-size:32px;text-align:center;margin-top:auto;padding-top:16px}
+.precision-terms .term-equation p{margin:0}
+.precision-terms .term-equation math[display="block"]{display:inline-block;max-width:100%;margin:0 auto;text-align:center}
+.precision-terms .notation-key{border-top:1px solid var(--rule);padding-top:12px;margin-top:14px;font-size:27px;text-align:center}
+.precision-terms .notation-key p{margin:0}
+.precision-terms .notation-key math[display="block"]{display:inline-block;max-width:100%;margin:4px auto 12px;text-align:center}
+.precision-terms .notation-key p:nth-child(2){font-size:26px}
+.notation-gloss{font-size:21px;color:var(--soft);line-height:1.3;margin-top:6px}
 </style></head><body><main class="stage"><div class="slides"><section id="title-slide" class="slide title-slide"><div class="eyebrow">RESEARCH TALK</div><h1>Did the RL Work? Testing Local Policy Improvement in mHealth</h1><p class="subtitle">Policy improvement via future-path incremental excursion effects</p><p class="author">Walter Dempsey</p><p class="affiliation">Department of Biostatistics · University of Michigan</p><aside class="notes"><p>0:30. Introduce the scientific question: how can we assess the downstream impact of an intervention that learns to personalize its delivery? The talk follows one motivating study from the trial design to the causal target and its evaluation.</p></aside><div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>1</span></div></section>
 <section id="mhealth-interventions-for-chronic-illness" class="slide level2 mhealth-intro image-slide">
 <h2 class="mhealth-intro image-slide">mHealth interventions for chronic
@@ -780,40 +792,77 @@ augmentation.</p>
 </aside>
 <div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>14</span></div></section>
 
-<section id="efficiency-theory-guides-additional-precision-gains" class="slide level2">
-<h2>Efficiency theory guides additional precision gains</h2>
+<section id="efficiency-theory-guides-additional-precision-gains" class="slide level2 precision-terms">
+<h2 class="precision-terms">Efficiency theory guides additional
+precision gains</h2>
 <div class="cols two ruled">
 <div class="c">
 <p><span class="t">Past-score term
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math></span></p>
 <p>Later randomized actions can add noise to earlier score
 contributions.</p>
+<div class="term-equation">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mi>t</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>=</mo><msubsup><mi>G</mi><mrow><mi>t</mi><mo>,</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow><mi>g</mi></msubsup><mspace width="0.167em"></mspace><msub><mi>Δ</mi><mi>k</mi></msub><msub><mi>U</mi><mi>t</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">
+C_{t,k}=G_{t,k-1}^{g}\,\Delta_k U_t.
+</annotation></semantics></math></p>
+</div>
 </div>
 <div class="c">
 <p><span class="t">Future-score term
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math></span></p>
 <p>Today’s treatment can change the circumstances and usefulness of
 later treatments.</p>
+<div class="term-equation">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>t</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>=</mo><msub><mi>Δ</mi><mi>k</mi></msub><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>U</mi><mi>t</mi></msub><mo stretchy="false" form="prefix">{</mo><msubsup><mi>G</mi><mi>t</mi><mi>g</mi></msubsup><mo>−</mo><msubsup><mi>G</mi><mrow><mi>t</mi><mo>,</mo><mi>k</mi></mrow><mi>g</mi></msubsup><mo stretchy="false" form="postfix">}</mo><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+F_{t,k}=\Delta_k\!\left[U_t\{G_t^g-G_{t,k}^{g}\}\right].
+</annotation></semantics></math></p>
 </div>
 </div>
-<div class="lede">
-<p>These describe variation ordinary continuation regression can miss.
-The simulations show when it matters.</p>
+</div>
+<div class="notation-key">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>G</mi><mrow><mi>t</mi><mo>,</mo><mi>k</mi></mrow><mi>g</mi></msubsup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>u</mi><mo>=</mo><mi>t</mi></mrow><mi>k</mi></munderover><msub><mi>g</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>A</mi><mi>u</mi></msub><mo>−</mo><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><msubsup><mi>G</mi><mi>t</mi><mi>g</mi></msubsup><mo>=</mo><msubsup><mi>G</mi><mrow><mi>t</mi><mo>,</mo><mi>T</mi></mrow><mi>g</mi></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+G_{t,k}^{g}=\sum_{u=t}^{k}g_u(H_u)\{A_u-p_u(H_u)\},
+\qquad G_t^g=G_{t,T}^{g}.
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Δ</mi><mi>k</mi></msub><mi>Z</mi><mo>=</mo><msub><mi>𝔼</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo>∣</mo><msub><mi>H</mi><mi>k</mi></msub><mo>,</mo><msub><mi>A</mi><mi>k</mi></msub><mo>=</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>𝔼</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>Z</mi><mo>∣</mo><msub><mi>H</mi><mi>k</mi></msub><mo>,</mo><msub><mi>A</mi><mi>k</mi></msub><mo>=</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Delta_k Z=\mathbb E_p(Z\mid H_k,A_k=1)-\mathbb E_p(Z\mid H_k,A_k=0).
+</annotation></semantics></math></p>
+<div class="notation-gloss">
+<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+are coefficients of centered-action controls; empty sums are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>.</p>
+</div>
 </div>
 <aside class="notes">
-<p>Slide 15 · 0:35. Give C and F as intuition only for precision left
-after ordinary continuation regression. Do not introduce their algebra
-or fitting algorithms in the main talk. C concerns the variation later
-treatment draws leave in earlier score contributions; it can be
-addressed using action contrasts from the same ordinary Q fits. F
-concerns how today’s treatment changes later treatments’ contribution to
-downstream value. At the true continuations these explain the remaining
-efficiency gap. They can cancel, and fitting additional corrections has
-a cost, so neither component is a promise of a separate variance gain.
-The simulation comparisons illustrate small remaining gaps, useful C
-gains, and additional F gains. Formal definitions remain available in
-backup for questions. Source: main.tex Section 5 efficiency
-decomposition and estimator ladder.</p>
+<p>Slide 15 · 0:35. Give the C/F intuitions first, then use the
+equations for the statistical audience. Say aloud: these describe
+variation ordinary continuation regression can miss, and the simulations
+show when it matters. C_{t,k} is the accumulated past policy score times
+the conditional action contrast in complete utility. F_{t,k} is the
+conditional action contrast in utility multiplied by the remaining
+future policy score. Keep the entire product inside Delta for F: future
+histories, directions and assignments can depend on A_k. G_{t,k} is the
+sum of tilt scores from t through k, with empty sums zero; the full
+score is G_t=G_{t,T}. Delta is the action1 minus action0
+conditional-mean contrast under the reference trial law. At structural
+assignments define the contrast to be zero. These are theoretical
+coefficient functions without hats; the extra control subtracts
+sum_k[C_{t,k}+F_{t,k}]{A_k-p_k(H_k)} from the tail/local contribution.
+There is no extra g or overlap factor in the displayed C/F definitions.
+C=0 for k at or before t, F=0 at the final decision, and before t the F
+term can remain because earlier actions affect later tilted-score
+contributions. The remainder form for F is exactly the paper’s
+Delta_k[U_t sum_{u&gt;k} tilde_g_{t,u}(A_u-p_u)]. C can use ordinary
+Q-fit contrasts; F requires the additional future-score continuation
+work described in backup. At true continuations C and F explain the
+remaining efficiency gap. They can cancel and fitting corrections has a
+cost, so neither guarantees a separate precision gain. The next
+simulations show small gaps, useful C gains and additional F gains. The
+full L/C/F decomposition remains in backup 37. Source: main.tex Section
+5 efficiency decomposition and estimator ladder. No model fits or
+analysis were run for this definition slide.</p>
 </aside>
 <div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>15</span></div></section>
 

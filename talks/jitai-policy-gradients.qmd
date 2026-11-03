@@ -360,7 +360,7 @@ The case study's random-denominator engagement average uses complete-utility fit
 Slide 14 · 1:45. Introduce the outcome mean directly, instead of a generic control coefficient. m predicts the complete utility from pre-decision history and the action. The first term multiplies its prediction residual by the centered randomized action; the second adds the model's action contrast with known design weight p(1-p). Average these contributions over participants. Hats denote working fits; participant and fold indices are suppressed here and made explicit on the cross-fitting slide. This has the familiar doubly robust-style residual-plus-model-contrast form. The precise robustness claim here is known-design validity: for any integrable fixed working m, the modeled terms cancel in expectation because E[(A-p)m(H,A)|H]=p(1-p){m(H,1)-m(H,0)}. With independently trained fits the same statement holds conditionally on training. Do not claim that a correct mean model rescues an incorrect assignment probability: this trial-relative derivative also depends on p through p(1-p). The mean model need not be correctly specified when p is known, but fitting quality affects precision and improvement is not automatic. For fixed-weight additive utility with a predictable prefix, construct matched means as known past utility plus a fitted tail Q. Fit Q backward to next weighted response plus next fitted V, then average the two action values with known trial probabilities. All fits stay within training folds. This is one way to estimate the mean, not a requirement that the working regressions be correctly specified. The case study's engagement average has a random future observation count in its denominator, so it uses direct complete-utility fits instead. The full Q/V recursion is in the Bellman backup and the detailed matched-fit substitution is in the following backup. More fitted controls need not reduce variance. Source: main.tex augmented estimation and full-versus-tail discussion; supplement Proposition on complete-utility augmentation.
 :::
 
-## Efficiency theory guides additional precision gains
+## Efficiency theory guides additional precision gains {.precision-terms}
 
 :::: {.cols .two .ruled}
 
@@ -368,22 +368,45 @@ Slide 14 · 1:45. Introduce the outcome mean directly, instead of a generic cont
 [Past-score term $C$]{.t}
 
 Later randomized actions can add noise to earlier score contributions.
+
+::: {.term-equation}
+$$
+C_{t,k}=G_{t,k-1}^{g}\,\Delta_k U_t.
+$$
+:::
 :::
 
 ::: {.c}
 [Future-score term $F$]{.t}
 
 Today's treatment can change the circumstances and usefulness of later treatments.
+
+::: {.term-equation}
+$$
+F_{t,k}=\Delta_k\!\left[U_t\{G_t^g-G_{t,k}^{g}\}\right].
+$$
+:::
 :::
 
 ::::
 
-::: {.lede}
-These describe variation ordinary continuation regression can miss. The simulations show when it matters.
+::: {.notation-key}
+$$
+G_{t,k}^{g}=\sum_{u=t}^{k}g_u(H_u)\{A_u-p_u(H_u)\},
+\qquad G_t^g=G_{t,T}^{g}.
+$$
+
+$$
+\Delta_k Z=\mathbb E_p(Z\mid H_k,A_k=1)-\mathbb E_p(Z\mid H_k,A_k=0).
+$$
+
+::: {.notation-gloss}
+$C$ and $F$ are coefficients of centered-action controls; empty sums are $0$.
+:::
 :::
 
 ::: {.notes}
-Slide 15 · 0:35. Give C and F as intuition only for precision left after ordinary continuation regression. Do not introduce their algebra or fitting algorithms in the main talk. C concerns the variation later treatment draws leave in earlier score contributions; it can be addressed using action contrasts from the same ordinary Q fits. F concerns how today's treatment changes later treatments' contribution to downstream value. At the true continuations these explain the remaining efficiency gap. They can cancel, and fitting additional corrections has a cost, so neither component is a promise of a separate variance gain. The simulation comparisons illustrate small remaining gaps, useful C gains, and additional F gains. Formal definitions remain available in backup for questions. Source: main.tex Section 5 efficiency decomposition and estimator ladder.
+Slide 15 · 0:35. Give the C/F intuitions first, then use the equations for the statistical audience. Say aloud: these describe variation ordinary continuation regression can miss, and the simulations show when it matters. C_{t,k} is the accumulated past policy score times the conditional action contrast in complete utility. F_{t,k} is the conditional action contrast in utility multiplied by the remaining future policy score. Keep the entire product inside Delta for F: future histories, directions and assignments can depend on A_k. G_{t,k} is the sum of tilt scores from t through k, with empty sums zero; the full score is G_t=G_{t,T}. Delta is the action1 minus action0 conditional-mean contrast under the reference trial law. At structural assignments define the contrast to be zero. These are theoretical coefficient functions without hats; the extra control subtracts sum_k[C_{t,k}+F_{t,k}]{A_k-p_k(H_k)} from the tail/local contribution. There is no extra g or overlap factor in the displayed C/F definitions. C=0 for k at or before t, F=0 at the final decision, and before t the F term can remain because earlier actions affect later tilted-score contributions. The remainder form for F is exactly the paper's Delta_k[U_t sum_{u>k} tilde_g_{t,u}(A_u-p_u)]. C can use ordinary Q-fit contrasts; F requires the additional future-score continuation work described in backup. At true continuations C and F explain the remaining efficiency gap. They can cancel and fitting corrections has a cost, so neither guarantees a separate precision gain. The next simulations show small gaps, useful C gains and additional F gains. The full L/C/F decomposition remains in backup 37. Source: main.tex Section 5 efficiency decomposition and estimator ladder. No model fits or analysis were run for this definition slide.
 :::
 
 ## Standard cross-fitting for inference

@@ -348,21 +348,36 @@ full-versus-tail discussion; supplement Proposition on complete-utility
 augmentation.
 
 
-## 15. Efficiency theory guides additional precision gains
+## 15. Efficiency theory guides additional
+precision gains
 
-Slide 15 · 0:35. Give C and F as intuition only for precision left
-after ordinary continuation regression. Do not introduce their algebra
-or fitting algorithms in the main talk. C concerns the variation later
-treatment draws leave in earlier score contributions; it can be
-addressed using action contrasts from the same ordinary Q fits. F
-concerns how today’s treatment changes later treatments’ contribution to
-downstream value. At the true continuations these explain the remaining
-efficiency gap. They can cancel, and fitting additional corrections has
-a cost, so neither component is a promise of a separate variance gain.
-The simulation comparisons illustrate small remaining gaps, useful C
-gains, and additional F gains. Formal definitions remain available in
-backup for questions. Source: main.tex Section 5 efficiency
-decomposition and estimator ladder.
+Slide 15 · 0:35. Give the C/F intuitions first, then use the
+equations for the statistical audience. Say aloud: these describe
+variation ordinary continuation regression can miss, and the simulations
+show when it matters. C_{t,k} is the accumulated past policy score times
+the conditional action contrast in complete utility. F_{t,k} is the
+conditional action contrast in utility multiplied by the remaining
+future policy score. Keep the entire product inside Delta for F: future
+histories, directions and assignments can depend on A_k. G_{t,k} is the
+sum of tilt scores from t through k, with empty sums zero; the full
+score is G_t=G_{t,T}. Delta is the action1 minus action0
+conditional-mean contrast under the reference trial law. At structural
+assignments define the contrast to be zero. These are theoretical
+coefficient functions without hats; the extra control subtracts
+sum_k[C_{t,k}+F_{t,k}]{A_k-p_k(H_k)} from the tail/local contribution.
+There is no extra g or overlap factor in the displayed C/F definitions.
+C=0 for k at or before t, F=0 at the final decision, and before t the F
+term can remain because earlier actions affect later tilted-score
+contributions. The remainder form for F is exactly the paper’s
+Delta_k[U_t sum_{u>k} tilde_g_{t,u}(A_u-p_u)]. C can use ordinary
+Q-fit contrasts; F requires the additional future-score continuation
+work described in backup. At true continuations C and F explain the
+remaining efficiency gap. They can cancel and fitting corrections has a
+cost, so neither guarantees a separate precision gain. The next
+simulations show small gaps, useful C gains and additional F gains. The
+full L/C/F decomposition remains in backup 37. Source: main.tex Section
+5 efficiency decomposition and estimator ladder. No model fits or
+analysis were run for this definition slide.
 
 
 ## 16. Standard cross-fitting for inference
