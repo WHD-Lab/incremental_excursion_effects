@@ -1,14 +1,19 @@
 """Deterministic checks only: no sampled trajectories or Monte Carlo studies."""
 from dataclasses import replace
+import hashlib
 from itertools import product
+import json
+from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import pytest
 
 from simulation_study.efficiency_ladder_design import (
     METHODS, LadderConfig, exact_ladder_diagnostics, oracle_components,
     proposed_primary_configs,
 )
+from simulation_study.export_efficiency_design import main as export_design
 
 
 def enumerate_gaussian_mixtures(cfg):
@@ -133,3 +138,27 @@ def test_terminal_future_and_no_pre_start_future_when_start_one():
 def test_invalid_parameters_rejected(kwargs):
     with pytest.raises(ValueError):
         LadderConfig(**kwargs)
+
+
+def test_export_replays_both_tables_and_preserves_completed_run(tmp_path):
+    out = tmp_path / "exact"
+    export_design(["--out", str(out)])
+    reference = Path(__file__).resolve().parents[1] / "results/simulations/efficiency_design"
+    record = json.loads((out / "design_record.json").read_text(encoding="utf-8"))
+    recorded = json.loads((reference / "design_record.json").read_text(encoding="utf-8"))
+    assert record["exact_configurations_computed"] == recorded["exact_configurations_computed"] == 18
+    assert record["results"].keys() == recorded["results"].keys()
+    for name, result in record["results"].items():
+        expected = recorded["results"][name]
+        assert result["config"] == expected["config"]
+        assert result["variances"] == pytest.approx(expected["variances"], rel=1e-10)
+    for name in ("oracle_design.csv", "rho_design_comparison.csv"):
+        pd.testing.assert_frame_equal(pd.read_csv(out / name), pd.read_csv(reference / name),
+                                      check_exact=False, rtol=1e-10, atol=1e-10)
+        assert record["output_hashes"][name] == hashlib.sha256((out / name).read_bytes()).hexdigest()
+
+    before = {path.name: path.read_bytes() for path in out.iterdir()}
+    with pytest.raises(SystemExit) as rejected:
+        export_design(["--out", str(out)])
+    assert rejected.value.code == 2
+    assert before == {path.name: path.read_bytes() for path in out.iterdir()}

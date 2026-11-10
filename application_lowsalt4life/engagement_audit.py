@@ -38,6 +38,8 @@ ISSUES = {
     "invalid_study_days": "Study days must be observed, finite, and nonnegative.",
     "invalid_assignment_timestamps": "Some recorded date_created values cannot be parsed as dates.",
     "missing_treatment_labels": "Some rows have no treatment-arm label.",
+    "missing_selected_arm": "A requested treatment arm has no records.",
+    "conflicting_treatment_labels": "A participant in a requested arm has more than one treatment-arm label.",
     "identical_input_records": "Some input rows are identical across all supplied columns; confirm whether these are repeated records before fitting. The audit does not remove them.",
     "undefined_future_average_raw": "Some recorded starts have no observed subsequent engagement outcome.",
     "undefined_future_average_valid_probability": "Some starts have no observed subsequent engagement after invalid-probability rows are removed.",
@@ -200,8 +202,11 @@ def audit_engagement_frame(raw: pd.DataFrame) -> dict:
          valid_day & frame["days"].ge(120)], PHASES[:3], default="unknown"
     )
     for arm, group in frame.groupby("arm", sort=True):
+        eligible = group.loc[valid_probability.loc[group.index]]
         row = {"treatment": str(arm), "n_rows": int(len(group)),
-               "n_participants": int(group.loc[~missing_pid.loc[group.index], "pid"].nunique())}
+               "n_participants": int(group.loc[~missing_pid.loc[group.index], "pid"].nunique()),
+               "n_valid_probability_rows": len(eligible),
+               "n_valid_probability_participants": int(eligible["pid"].nunique())}
         for action in (0, 1):
             selected = group["action"].eq(action)
             row[f"n_action_{action}"] = int(selected.sum())
@@ -246,9 +251,37 @@ def audit_engagement_frame(raw: pd.DataFrame) -> dict:
     return result
 
 
-def load_engagement_audit(path: Path) -> dict:
-    """Read locally; callers keep read errors and private paths in local logs."""
-    return audit_engagement_frame(pd.read_csv(path, low_memory=False))
+def load_engagement_audit(path: Path, *, treatments: tuple[str, ...] | None = None,
+                          require_future_average: bool = True) -> dict:
+    """Keep whole-extract diagnostics and, when requested, a separate analysis gate."""
+    raw = pd.read_csv(path, low_memory=False)
+    report = audit_engagement_frame(raw)
+    if treatments is None:
+        return report
+
+    if report["missing_required_columns"]:
+        blockers = {"missing_required_columns"}
+    else:
+        selected = raw.loc[raw["treatment"].isin(treatments)]
+        scoped = report if len(selected) == len(raw) else audit_engagement_frame(selected)
+        blockers = set(scoped["blocking_issues"])
+        if set(treatments).difference(selected["treatment"]):
+            blockers.add("missing_selected_arm")
+        # Arm selection must not disguise a missing allocation or split a
+        # selected participant's trajectory across different arm labels.
+        if "missing_treatment_labels" in report["blocking_issues"]:
+            blockers.add("missing_treatment_labels")
+        represented = raw.loc[raw["pid"].isin(selected["pid"])]
+        if represented.groupby("pid")["treatment"].nunique(dropna=False).gt(1).any():
+            blockers.add("conflicting_treatment_labels")
+        if not require_future_average:
+            blockers.difference_update({"undefined_future_average_raw",
+                                        "undefined_future_average_valid_probability"})
+    report["analysis_scope"] = {
+        "treatments": list(treatments), "requires_future_average": require_future_average,
+        "blocking_issues": sorted(blockers), "status": "blocked" if blockers else "ok",
+    }
+    return report
 
 
 def write_engagement_audit(report: dict, out: Path) -> None:
@@ -260,6 +293,11 @@ def write_engagement_audit(report: dict, out: Path) -> None:
     lines = ["LowSalt4Life engagement data audit", "", report["limitation"], "",
              "Internal checks: " + report["status"],
              "External completeness: " + report["completeness_status"], ""]
+    if "analysis_scope" in report:
+        scope = report["analysis_scope"]
+        lines.extend(["Selected analysis (" + ", ".join(scope["treatments"]) + "): " + scope["status"]])
+        lines.extend("- " + ISSUES.get(code, code) for code in scope["blocking_issues"])
+        lines.extend(["", "Whole-extract diagnostics follow.", ""])
     for category in ("blocking_issues", "warnings"):
         lines.append(category.replace("_", " ").capitalize() + ":")
         lines.extend("- " + ISSUES.get(code, code) for code in report[category])

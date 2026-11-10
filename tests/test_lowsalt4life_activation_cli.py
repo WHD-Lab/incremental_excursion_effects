@@ -188,6 +188,9 @@ def test_review_archive_is_allowlisted_aggregate_only_and_hashes_verify(tmp_path
     assert (args.out / "PRIVATE_error.log").exists()
     assert manifest["adaptive_formal_recommendations_available"] is False
     assert manifest["settings"]["primary_kl_budget"] == 0.01
+    assert manifest["source_hash_mode"] == "lf_text"
+    assert manifest["source_sha256"] == cli.source_hashes(cli.SOURCE_NAMES)
+    assert manifest["output_hash_mode"] == "raw_bytes"
 
 
 def test_cli_preserves_existing_output_and_does_not_fit(tmp_path, monkeypatch):

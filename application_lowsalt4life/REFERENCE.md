@@ -61,7 +61,9 @@ two-outcome command and SBP definition in [RUN_ANALYSES.md](RUN_ANALYSES.md).
 The guide uses `~/Downloads/engage_distal.csv` and begins with a local engagement
 data audit. All analysis runners write `ENGAGEMENT_DATA_AUDIT.txt` and
 `engagement_data_audit.json` before fitting; `--audit-only` writes just these
-checks. Passing them does not establish that the extract contains all source
+checks where supported. In the pooled, recursive, and activation workflows,
+`analysis_scope` records the selected arms and their blocking issues. The
+top-level audit still describes all arms. Passing these checks does not establish that the extract contains all source
 opportunities, all participants, or app use between opportunities.
 The audit treats repeated `(pid, rand_id)` values as a warning: `rand_id` has no
 established unique-decision-key contract and does not override source row order.
@@ -542,19 +544,26 @@ The reviewed run used in the manuscript is at
 [results/application/activation_policy](../results/application/activation_policy/).
 Its original aggregate files, run manifest, and `paper_summary/` tables are
 preserved. The manuscript uses those saved tables directly. To regenerate the
-five compact summary tables, use the analysis-source version recorded by the
-run manifest and a fresh output directory:
+five compact summary tables from the repository root, extract the recorded
+analysis sources into scratch and run the current renderer:
 
 ```bash
+mkdir -p scratch
+git archive --format=zip --output=scratch/activation-source.zip 7a67f50774a045d541799b078f800b0c53c7bc61 ':(glob)application_lowsalt4life/*.py'
+uv run --locked python -m zipfile -e scratch/activation-source.zip scratch/activation-source
 uv run --locked python -m application_lowsalt4life.render_activation_policy \
   --input results/application/activation_policy \
-  --out /path/to/new/activation_paper_summary
+  --analysis-source-root scratch/activation-source \
+  --out scratch/activation_paper_summary
 ```
 
-This validates the saved output and source hashes and writes only derived
-tables and a rendering manifest; newer analysis-source hashes require the
-recorded version before rerendering. It does not refit models or read
-participant data. The tables retain the narrow late-BP finding, its
+The current renderer reads historical source files only to verify their
+hashes. For a bundle generated from the current checkout, omit
+`--analysis-source-root`. New activation manifests hash source text with
+CRLF normalized to LF and record exact-byte digests for the exported
+aggregates. For older manifests, the verifier accepts a matching digest under
+the original LF or CRLF convention. Changes to a source expression or a
+reported value still fail verification. The tables retain the narrow late-BP finding, its
 direct-score sensitivity, and the exploratory status of personalized-arm
 calculations.
 

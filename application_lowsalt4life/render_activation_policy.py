@@ -10,8 +10,9 @@ Run from the repository root, for example::
       --input results/application/activation_policy \
       --out /path/to/new/activation_paper_summary
 
-The source hashes in the saved run must match the analysis-source version used
-for rendering. Existing paper_summary files are ready to use without rerunning.
+Pass --analysis-source-root to verify a historical run against its original
+checkout. The renderer reads the recorded source files there solely for hash
+verification. The default uses the running checkout.
 """
 
 from __future__ import annotations
@@ -26,7 +27,7 @@ import numpy as np
 import pandas as pd
 
 from .policy_optimization import chi_square_quantile
-from .provenance import SHARED_SOURCE_FILES, source_path
+from .provenance import SHARED_SOURCE_FILES, source_digest, source_path
 
 
 DAYS = (0.0, 60.0, 120.0)
@@ -83,7 +84,27 @@ def _matrix(frame: pd.DataFrame, names: tuple[str, ...], value: str) -> np.ndarr
     return result
 
 
-def load_review(directory: Path) -> tuple[dict, dict[str, pd.DataFrame]]:
+def _matches_digest(path: Path, expected: str, mode: str) -> bool:
+    raw = path.read_bytes()
+    if mode == "lf_text":
+        return source_digest(raw) == expected
+    if hashlib.sha256(raw).hexdigest() == expected:
+        return True
+    if mode != "legacy_raw":
+        return False
+    # A legacy manifest fingerprints the original bytes. Its allowlisted text
+    # files can have undergone a uniform LF/CRLF conversion during checkout.
+    # Reconstruct the other byte representation, preserving every other byte.
+    if b"\r\n" not in raw:
+        alternate = raw.replace(b"\n", b"\r\n")
+    elif b"\n" not in raw.replace(b"\r\n", b""):
+        alternate = raw.replace(b"\r\n", b"\n")
+    else:
+        return False
+    return hashlib.sha256(alternate).hexdigest() == expected
+
+
+def load_review(directory: Path, *, analysis_source_root: Path | None = None) -> tuple[dict, dict[str, pd.DataFrame]]:
     """Validate the aggregate run contract, hashes, dimensions and join keys."""
     manifest = json.loads((directory / "activation_manifest.json").read_text(encoding="utf-8"))
     settings = manifest.get("settings", {})
@@ -105,13 +126,20 @@ def load_review(directory: Path) -> tuple[dict, dict[str, pd.DataFrame]]:
     # Frozen pre-core bundles retain their original source contract. New runs
     # must record the entire shared numerical implementation as well.
     current_sources = SOURCE_FILES | SHARED_SOURCE_FILES | {"provenance.py"}
-    if source_names != SOURCE_FILES and source_names != current_sources:
+    source_mode = manifest.get("source_hash_mode", "legacy_raw")
+    output_mode = manifest.get("output_hash_mode", "legacy_raw")
+    if source_mode not in ("lf_text", "legacy_raw"):
+        raise ValueError("Unrecognized source hash mode for the activation analysis.")
+    if output_mode not in ("raw_bytes", "legacy_raw"):
+        raise ValueError("Unrecognized aggregate hash mode for the activation analysis.")
+    if source_names != current_sources and not (source_mode == "legacy_raw" and source_names == SOURCE_FILES):
         raise ValueError("The review manifest has unexpected analysis-source provenance.")
     for name, digest in manifest["source_sha256"].items():
-        if _digest(source_path(name)) != digest:
+        path = source_path(name, repository_root=analysis_source_root)
+        if not _matches_digest(path, digest, source_mode):
             raise ValueError(f"Use the reviewed analysis-source version before rendering: {name}")
     for name, digest in manifest["output_sha256"].items():
-        if _digest(directory / name) != digest:
+        if not _matches_digest(directory / name, digest, output_mode):
             raise ValueError(f"Reviewed aggregate hash mismatch: {name}")
     frames = {}
     for name, (columns, key) in SCHEMAS.items():
@@ -268,8 +296,8 @@ def render_tables(manifest: dict, frames: dict[str, pd.DataFrame]) -> tuple[dict
     return tables, tex
 
 
-def write_paper_tables(directory: Path, output: Path) -> dict:
-    manifest, frames = load_review(directory)
+def write_paper_tables(directory: Path, output: Path, *, analysis_source_root: Path | None = None) -> dict:
+    manifest, frames = load_review(directory, analysis_source_root=analysis_source_root)
     tables, tex = render_tables(manifest, frames)
     output.mkdir(parents=True, exist_ok=True)
     expected = {f"{name}.{suffix}" for name in tables for suffix in ("csv", "tex")} | {"paper_manifest.json"}
@@ -282,8 +310,10 @@ def write_paper_tables(directory: Path, output: Path) -> dict:
         "schema_version": 1, "status": "complete_aggregate_paper_render",
         "source_run_manifest_sha256": _digest(directory / "activation_manifest.json"),
         "source_output_sha256": manifest["output_sha256"],
+        "source_output_hash_mode": manifest.get("output_hash_mode", "legacy_raw"),
         "source_analysis_sha256": manifest["source_sha256"],
-        "renderer_sha256": _digest(Path(__file__)),
+        "source_analysis_hash_mode": manifest.get("source_hash_mode", "legacy_raw"),
+        "renderer_hash_mode": "lf_text", "renderer_sha256": source_digest(Path(__file__).read_bytes()),
         "output_sha256": {name: _digest(output / name) for name in sorted(expected - {"paper_manifest.json"})},
         "units": {"late_sbp_tables": "mmHg of first-order improvement", "probabilities": "percent",
                   "adaptive_engagement": "percentage points of first-order improvement", "adaptive_sbp": "mmHg of first-order improvement"},
@@ -299,8 +329,10 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--analysis-source-root", type=Path,
+                        help="Repository root containing the recorded source version, for hash verification only.")
     args = parser.parse_args(argv)
-    result = write_paper_tables(args.input, args.out)
+    result = write_paper_tables(args.input, args.out, analysis_source_root=args.analysis_source_root)
     print(f"Rendered {len(result['output_sha256'])} aggregate paper tables/data files.")
     return 0
 

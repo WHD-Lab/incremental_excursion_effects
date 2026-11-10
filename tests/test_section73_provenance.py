@@ -47,8 +47,9 @@ def saved_run(tmp_path):
 def test_reporting_uses_saved_metadata_and_preserves_original_files(saved_run, monkeypatch):
     protected = [saved_run/name for name in ("run_manifest.json", "section73_truth.csv", "section73_replicates.csv")]
     before = [p.read_bytes() for p in protected]
-    monkeypatch.setattr(study, "parse_args", lambda: argparse.Namespace(
-        standardization_only=True, out=saved_run, n=300, r=1000, seed=20260511, folds=5))
+    monkeypatch.setattr(sys, "argv", [
+        "section73", "--standardization-only", "--out", str(saved_run), "--r", "0",
+    ])
     study.main()
     assert before == [p.read_bytes() for p in protected]
     rows = study.read_records_csv(saved_run / "section73_standardization.csv")
@@ -98,3 +99,49 @@ def test_conflicting_run_metadata_fails_before_writing_reports(saved_run):
     with pytest.raises(ValueError, match="truth metadata"):
         study.render_saved_standardization(saved_run)
     assert not (saved_run / "section73_standardization.csv").exists()
+
+
+@pytest.mark.parametrize("arguments", [
+    ["--r", "0"], ["--r", "1"], ["--folds", "1"], ["--n", "2", "--folds", "3"],
+    ["--seed", "-1"],
+])
+def test_invalid_run_stops_before_fitting_or_creating_output(tmp_path, monkeypatch, arguments):
+    out = tmp_path / "new_run"
+    monkeypatch.setattr(sys, "argv", ["section73", "--out", str(out), *arguments])
+    monkeypatch.setattr(study, "run_mc", lambda **kwargs: pytest.fail("unexpected simulation"))
+    with pytest.raises(SystemExit):
+        study.main()
+    assert not out.exists()
+
+
+def test_simulation_rejects_populated_directory_before_fitting(saved_run, monkeypatch):
+    before = {p.name: p.read_bytes() for p in saved_run.iterdir()}
+    monkeypatch.setattr(sys, "argv", ["section73", "--out", str(saved_run)])
+    monkeypatch.setattr(study, "run_mc", lambda **kwargs: pytest.fail("unexpected simulation"))
+    with pytest.raises(SystemExit, match="new or empty"):
+        study.main()
+    assert before == {p.name: p.read_bytes() for p in saved_run.iterdir()}
+
+
+def test_empty_output_is_claimed_during_fitting_then_manifest_is_published(tmp_path, monkeypatch):
+    config = study.OmittedModeratorConfig(horizon=2)
+    monkeypatch.setattr(study, "OmittedModeratorConfig", lambda: config)
+    monkeypatch.setattr(sys, "argv", [
+        "section73", "--out", str(tmp_path), "--r", "2", "--n", "20", "--folds", "2",
+    ])
+    run_mc = study.run_mc
+
+    def check_reservation(**kwargs):
+        with pytest.raises(SystemExit, match="new or empty"):
+            study.main()
+        assert not (tmp_path / "run_manifest.json").exists()
+        return run_mc(**kwargs)
+
+    monkeypatch.setattr(study, "run_mc", check_reservation)
+    study.main()
+    manifest = json.loads((tmp_path / "run_manifest.json").read_text())
+    assert len(study.read_records_csv(tmp_path / "section73_replicates.csv")) == 12
+    assert manifest["parameters"]["replicates"] == 2
+    assert len(manifest["outputs"]) == 9
+    assert all(digest(tmp_path / name) == checksum for name, checksum in manifest["outputs"].items())
+    assert not (tmp_path / "run_manifest.pending").exists()

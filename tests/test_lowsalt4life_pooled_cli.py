@@ -86,14 +86,16 @@ def test_changed_retained_counts_stop_before_any_core_fit(tmp_path, monkeypatch,
 
 def test_probability_error_stays_in_private_log_without_share_archive(tmp_path, capsys):
     out = tmp_path / "result"
-    args = fixture_args(out)
-    args[-1] = "error"
-    assert cli.main(args) == 1
+    raw = pd.read_csv(FIXTURE)
+    raw.loc[raw["pid"].eq("P200"), "prob_sent"] = 1.0
+    source = tmp_path / "invalid_fixed_probability.csv"
+    raw.to_csv(source, index=False)
+    assert cli.main(["--input", str(source), "--out", str(out), "--invalid-prob-action", "error"]) == 1
     assert (out / "pooled_error.log").exists()
     assert json.loads((out / "pooled_manifest.json").read_text())["status"] == "failed"
     assert not (out / "pooled_review_bundle.zip").exists()
     captured = capsys.readouterr()
-    assert str(FIXTURE) not in captured.err
+    assert str(source) not in captured.err
     assert "Traceback" not in captured.err
     assert "prob_sent" not in captured.err
 
@@ -136,7 +138,7 @@ def test_both_outcome_fixture_run_exports_hashed_aggregate_bundle(tmp_path, caps
     assert manifest["shared_q_fits_across_methods"] is True
     assert manifest["settings"]["engagement_history"] == "ordered"
     assert manifest["settings"]["seed"] == 20260702
-    assert manifest["n_dropped_invalid_prob_rows"] == 1
+    assert manifest["n_dropped_invalid_prob_rows"] == 0  # The fixture's invalid row is adaptive.
     assert manifest["pooled_reference_verification"]["status"] == "not_applicable_synthetic_fixture"
     assert manifest["same_q_f_fits_for_marginals_and_curves"] is True
     assert manifest["stratum_specific_fitting"] is False

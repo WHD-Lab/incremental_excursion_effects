@@ -61,15 +61,23 @@ directory, never a retained `results/` directory. Set `OPENBLAS_NUM_THREADS`,
 
 ```bash
 uv run --locked python -m aim1_simulation_example.simulate_future_path_motivation --n 300 --t 100 --r 1000 --seed 20260630 --out scratch/future_path
-uv run --locked python -m simulation_study.section72_structured_comparison --n 300 --r 1000 --seed 20260511 --folds 5 --workers 4 --out scratch/estimator_comparison
+uv run --locked python -m simulation_study.section72_structured_comparison --n 300 --r 1000 --seed 20260511 --folds 5 --workers 1 --out scratch/estimator_comparison
 uv run --locked python -m simulation_study.simulate_section73_long_horizon --n 300 --r 1000 --seed 20260511 --folds 5 --out scratch/signed_directions
 uv run --locked python -m simulation_study.benchmark_efficiency_ladder --run --r 1000 --seed 20261021 --out scratch/efficiency_ladder
+uv run --locked python -m simulation_study.export_efficiency_design --out scratch/efficiency_design
 ```
 
-Without `--run`, the ladder command prints a read-only plan. Exact-design
-calculations are exposed by `efficiency_ladder_design.exact_ladder_diagnostics`;
-the retained `design_record.json` records the configurations. The signed main
-paper display can be rendered from saved aggregates without fitting:
+Without `--run`, the ladder command prints a read-only plan. The exact-design
+exporter takes a new directory and computes the six design rows at ρ = 0.98
+and all 18 rows of the persistence comparison. It writes `oracle_design.csv`,
+`rho_design_comparison.csv`, and a fresh `design_record.json` with the source
+and table hashes. The numerical reference is the [retained exact design](../results/simulations/efficiency_design/).
+The [original exporter and baseline layout](https://github.com/WHD-Lab/incremental_excursion_effects/tree/7a67f50774a045d541799b078f800b0c53c7bc61/simulation_study/output)
+are available for historical replay.
+
+The signed-direction simulation requires at least two replicates for its
+Monte Carlo variance estimates. Start a fresh run in a new output directory.
+To assemble its main-paper display from saved aggregates, run:
 
 ```bash
 uv run --locked python -m simulation_study.render_section73_augmented --out scratch/signed_directions_render

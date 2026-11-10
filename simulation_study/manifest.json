@@ -144,7 +144,7 @@
       "status": "exact",
       "output_class": "exact_calculation",
       "target": "Analytic truth and contribution-variance comparisons for the ladder design.",
-      "entrypoint": "simulation_study/efficiency_ladder_design.py",
+      "entrypoint": "simulation_study/export_efficiency_design.py",
       "generator": null,
       "estimation_engine": "exact",
       "estimation_sources": [
@@ -157,7 +157,7 @@
         "oracle_design.csv",
         "rho_design_comparison.csv"
       ],
-      "notes": "Library entrypoint exact_ladder_diagnostics; no Monte Carlo runner.",
+      "notes": "The exporter recomputes both tables with exact_ladder_diagnostics and records their hashes in a new design_record.json.",
       "verification_report": "results/provenance/simulation_20261027/comparisons/efficiency_ladder_exact.json",
       "execution_receipt": "results/provenance/simulation_20261027/receipts/efficiency_ladder_exact.json"
     }

@@ -102,9 +102,6 @@ _TOLERANT_COLUMNS = {
     "estimate_difference", "se_difference",
 }
 _COUNT_COLUMNS = {"n_participants", "n_participants_with_starts", "n_starts"}
-_ENGAGEMENT_ONLY_BLOCKERS = {
-    "undefined_future_average_raw", "undefined_future_average_valid_probability",
-}
 _PAPER_SUFFIXES = {".csv", ".tex", ".dat", ".json", ".txt"}
 
 
@@ -428,13 +425,12 @@ def main(argv: list[str] | None = None) -> int:
     selected = tuple(OUTCOME_CODES) if args.outcome == "both" else (args.outcome,)
     try:
         input_digest = _file_digest(args.input)  # Local consistency guard; never exported.
-        audit = load_engagement_audit(args.input)
+        treatments = (analysis.PRIMARY_TREATMENT,)
+        audit = load_engagement_audit(args.input, treatments=treatments,
+                                      require_future_average="engagement" in selected)
         audit["analysis_assumptions"] = _assumptions()
         write_engagement_audit(audit, args.out)
-        blockers = set(audit["blocking_issues"])
-        if "engagement" not in selected:
-            blockers -= _ENGAGEMENT_ONLY_BLOCKERS
-        if blockers:
+        if audit["analysis_scope"]["blocking_issues"]:
             _write_json(args.out / "pooled_manifest.json", {"schema_version": 1, "status": "blocked", "stage": "input_audit"})
             print("Data checks stopped this run. Inspect ENGAGEMENT_DATA_AUDIT.txt locally.", file=sys.stderr)
             return 1
@@ -452,7 +448,7 @@ def main(argv: list[str] | None = None) -> int:
             print("Wrote the local audit; no estimators were fitted.")
             return 0
         prepared = prepare_data(args.input, args.policy_reference_probability, args.policy_smoothing_width,
-                                args.invalid_prob_action, "ordered")
+                                args.invalid_prob_action, "ordered", treatments=treatments)
         primary = prepared.loc[prepared["treatment"].eq(analysis.PRIMARY_TREATMENT)]
         retained_counts = {"participants": int(primary["pid"].nunique()), "starts": int(len(primary))}
         expected = {"participants": args.expect_primary_participants, "starts": args.expect_primary_starts}

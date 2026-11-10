@@ -598,7 +598,7 @@ def parse_args() -> argparse.Namespace:
         description="Run the Section 7.3 omitted-moderator simulation."
     )
     parser.add_argument("--n", type=int, default=300, help="Sample size per replicate.")
-    parser.add_argument("--r", type=int, default=1000, help="Number of Monte Carlo replicates.")
+    parser.add_argument("--r", type=int, default=1000, help="Number of Monte Carlo replicates (at least two).")
     parser.add_argument("--seed", type=int, default=20260511, help="Random seed.")
     parser.add_argument(
         "--folds",
@@ -610,14 +610,17 @@ def parse_args() -> argparse.Namespace:
         "--out",
         type=Path,
         default=Path("simulation_study") / "output" / "section73_final",
-        help="Output directory for CSV summaries.",
+        help="New or empty directory for a simulation, or an existing run for --standardization-only.",
     )
     parser.add_argument(
         "--standardization-only",
         action="store_true",
         help="Write exact direction-scale tables without rerunning Monte Carlo replicates.",
     )
-    return parser.parse_args()
+    args = parser.parse_args()
+    if not args.standardization_only and (args.r < 2 or not 2 <= args.folds <= args.n or args.seed < 0):
+        parser.error("require at least two replicates, 2 <= folds <= n, and a nonnegative seed")
+    return args
 
 
 def write_tex_table(path: Path, rows: list[dict[str, float | str]], n_folds: int) -> None:
@@ -832,6 +835,17 @@ def main() -> None:
     if args.standardization_only:
         render_saved_standardization(args.out)
         return
+
+    if args.out.is_symlink() or (args.out.exists() and (not args.out.is_dir() or any(args.out.iterdir()))):
+        raise SystemExit("--out must be a new or empty directory")
+    args.out.mkdir(parents=True, exist_ok=True)
+    replicates_path = args.out / "section73_replicates.csv"
+    # Reserve a required output for the lifetime of the run. Exclusive creation
+    # also protects two runners that both observed the same empty directory.
+    try:
+        replicates_path.touch(exist_ok=False)
+    except FileExistsError:
+        raise SystemExit("--out is already claimed by another run") from None
     cfg = OmittedModeratorConfig()
 
     exact, records = run_mc(
@@ -850,7 +864,6 @@ def main() -> None:
     truth_rows = truth_rows_from_exact(exact, cfg, args)
     truth_path = args.out / "section73_truth.csv"
     standardization_path = args.out / "section73_standardization.csv"
-    replicates_path = args.out / "section73_replicates.csv"
     summary_path = args.out / "section73_summary.csv"
     table_path = args.out / "section73_summary.tex"
     standardization_tex = args.out / "section73_standardization.tex"
@@ -881,8 +894,11 @@ def main() -> None:
         f"--r {args.r} --n {args.n} --folds {args.folds} --seed {args.seed} "
         f"--out {args.out}"
     )
+    # Publish the manifest only after all nine output files have been written
+    # and hashed. A partial run cannot be mistaken for a completed bundle.
+    pending_manifest = args.out / "run_manifest.pending"
     write_run_manifest(
-        args.out / "run_manifest.json",
+        pending_manifest,
         script_path=Path("simulation_study/simulate_section73_long_horizon.py"),
         command=command,
         parameters={
@@ -917,6 +933,7 @@ def main() -> None:
             caption_path,
         ],
     )
+    pending_manifest.replace(args.out / "run_manifest.json")
 
 
 if __name__ == "__main__":

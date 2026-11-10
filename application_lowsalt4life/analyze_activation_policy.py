@@ -39,9 +39,6 @@ SOURCE_NAMES = (
     "engagement_audit.py", "policy_activation.py", "policy_optimization.py",
     "analyze_activation_policy.py",
 )
-_ENGAGEMENT_ONLY_BLOCKERS = {
-    "undefined_future_average_raw", "undefined_future_average_valid_probability",
-}
 
 
 def estimate_activation_inputs(*args, **kwargs):
@@ -319,7 +316,7 @@ def run_activation_analysis(prepared: pd.DataFrame, args: argparse.Namespace) ->
     retained = {
         arm: {"n_participants": int(prepared.loc[prepared["treatment"].eq(name), "pid"].nunique()),
               "n_eligible_decisions": int(prepared["treatment"].eq(name).sum())}
-        for arm, name in ARM_NAMES.items() if "treatment" in prepared
+        for arm, name in ARM_NAMES.items() if "treatment" in prepared and arm in selected_names(args.arm, ARM_NAMES)
     }
     return {**{key: pd.DataFrame(rows) for key, rows in rows_by_name.items()}, "analyses": analyses,
             "preparation": {"n_dropped_invalid_prob_rows": int(prepared.attrs.get("n_dropped_invalid_prob_rows", 0)),
@@ -415,7 +412,9 @@ def write_outputs(result: dict, out: Path, args: argparse.Namespace, *, audit_fi
         "settings": settings, "comparison_alpha": comparison_alpha(args), "analyses": result["analyses"],
         "preparation": result["preparation"],
         "adaptive_formal_recommendations_available": False,
-        "source_sha256": source_hashes(SOURCE_NAMES, normalize_newlines=False),
+        "source_hash_mode": "lf_text",
+        "source_sha256": source_hashes(SOURCE_NAMES),
+        "output_hash_mode": "raw_bytes",
         "output_sha256": {name: _digest(out / name) for name in files},
         "share_bundle": "activation_policy_review_bundle.zip",
         "privacy": "Aggregate allowlist including policy-rule coefficients only; no input paths/fingerprints, identifiers, records, fitted nuisance models, individual contributions or logs.",
@@ -446,12 +445,11 @@ def main(argv: list[str] | None = None) -> int:
     try:
         args.out.mkdir(parents=True, exist_ok=True)
         input_digest = _digest(args.input)  # Local consistency only; never exported.
-        audit = load_engagement_audit(args.input)
+        treatments = tuple(ARM_NAMES[arm] for arm in selected_names(args.arm, ARM_NAMES))
+        audit = load_engagement_audit(args.input, treatments=treatments,
+                                      require_future_average=args.outcome != "sbp")
         write_engagement_audit(audit, args.out)
-        blockers = set(audit["blocking_issues"])
-        if args.outcome == "sbp":
-            blockers -= _ENGAGEMENT_ONLY_BLOCKERS
-        if blockers:
+        if audit["analysis_scope"]["blocking_issues"]:
             _write_json(args.out / "activation_manifest.json", {"schema_version": 1, "status": "blocked", "stage": "input_audit"})
             print("Data checks stopped this run. Inspect ENGAGEMENT_DATA_AUDIT.txt locally.", file=sys.stderr)
             return 1
@@ -459,10 +457,13 @@ def main(argv: list[str] | None = None) -> int:
             print("Wrote the local aggregate input audit; no models were fitted.")
             return 0
         prepared = prepare_data(args.input, args.policy_reference_probability,
-                                args.policy_smoothing_width, args.invalid_prob_action, "ordered")
-        fixed = prepared.loc[prepared["treatment"].eq(analysis.PRIMARY_TREATMENT)]
-        checks = ((args.expect_primary_participants, fixed["pid"].nunique()),
-                  (args.expect_primary_starts, len(fixed)))
+                                args.policy_smoothing_width, args.invalid_prob_action, "ordered",
+                                treatments=treatments)
+        # Explicit fixed-arm count expectations still refer to the input
+        # extract when the requested analysis fits only the personalized arm.
+        fixed = next((row for row in audit["arms"] if row["treatment"] == analysis.PRIMARY_TREATMENT), {})
+        checks = ((args.expect_primary_participants, fixed.get("n_valid_probability_participants", 0)),
+                  (args.expect_primary_starts, fixed.get("n_valid_probability_rows", 0)))
         if any(expected is not None and expected != actual for expected, actual in checks):
             _write_json(args.out / "activation_manifest.json", {"schema_version": 1, "status": "blocked", "stage": "cohort_expectation"})
             print("Retained fixed-arm counts differ from expectations; no estimators were fitted.", file=sys.stderr)

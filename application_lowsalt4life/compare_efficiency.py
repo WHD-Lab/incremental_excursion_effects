@@ -53,9 +53,14 @@ _ENGAGEMENT_ONLY_BLOCKERS = {
 
 def prepare_data(path: Path, policy_reference_probability: float,
                  policy_smoothing_width: float, invalid_prob_action: str,
-                 engagement_history: str = "ordered") -> pd.DataFrame:
+                 engagement_history: str = "ordered", *,
+                 treatments: tuple[str, ...] | None = None) -> pd.DataFrame:
     """Prepare comparison histories without fitting the historical SBP residualizer."""
     frame = pd.read_csv(path, parse_dates=["date_created"], low_memory=False)
+    if treatments is not None:
+        # The selected-arm audit checks the full input for conflicting labels
+        # before normalization, probability exclusions or history construction.
+        frame = frame.loc[frame["treatment"].isin(treatments)].copy()
     # The legacy normalizer requires the SBP column names even for engagement.
     # Represent an absent endpoint column as unknown, never as an imputed value,
     # so its audit blocks SBP while a valid engagement analysis can still run.
@@ -78,7 +83,8 @@ def prepare_data(path: Path, policy_reference_probability: float,
                 raise ValueError("Source participant visit order must be chronological; rows are not silently reordered.")
         frame.attrs["visit_order_preparation"] = {
             "basis": "supplied source row order within participant, assumed chronological",
-            "scope": "all retained rows, before primary-arm selection",
+            "scope": ("all retained rows, before primary-arm selection" if treatments is None
+                      else "retained rows of the requested treatment arms"),
             "n_rows_repositioned_vs_legacy_rand_id_sort": int(moved.sum()),
             "n_participants_reordered_vs_legacy_rand_id_sort": int(frame.loc[moved, "pid"].nunique()),
             "histories_and_suffix_utilities_recomputed_after_order_restoration": True,

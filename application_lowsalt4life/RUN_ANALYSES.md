@@ -70,6 +70,17 @@ does not have the 101 participants and 4,831 starts in the approved ordered run.
 Matching counts alone do not establish that two extracts contain identical
 records; use the same original extract.
 
+The pooled and recursive comparisons audit the fixed arm. Activation audits
+the arms selected by `--arm`. In `engagement_data_audit.json`, read
+`analysis_scope.status` and `analysis_scope.blocking_issues` for the requested
+run. The top-level diagnostics summarize the whole extract. The preparation
+manifest counts probability exclusions among the selected arms. For example, a
+missing final engagement outcome in the personalized arm can make its future
+average undefined while the fixed-arm engagement analysis still runs.
+Missing arm labels and conflicting assignments for a selected participant
+require review before fitting. SBP-only runs still validate the selected
+participants' SBP endpoints.
+
 The runner reuses the reviewed pooled Q fits, features, ridge penalty, inner
 fitting, F models, participants and folds. It reports augmentation, +C, +C+post-start F,
 and direct score, while preserving the original broader comparison CSVs.
@@ -159,10 +170,10 @@ fitted models, input fingerprints, and private error logs from that archive.
 
 The paper currently reads the five reviewed summaries under
 `results/application/activation_policy/paper_summary/`. Rendering those saved
-summaries verifies the recorded source hashes, so use the analysis-source
-version recorded in the original manifest. A newer checkout is not automatically
-that source version. See the [activation reference](REFERENCE.md#phase-activation-policies-current-pooled-analysis)
-for rendering and probability-bound details.
+summaries verifies the recorded sources and aggregate files. Use the current
+renderer with `--analysis-source-root` pointing to the source version that
+generated the bundle. The [activation reference](REFERENCE.md#phase-activation-policies-current-pooled-analysis)
+gives the commands for the archived run and the line-ending conventions.
 
 ## 0b. Backward-fit sensitivity
 

@@ -11,7 +11,7 @@ it does not run simulations or change numerical tables.
 | Fitted estimator comparison | [estimator_comparison](../results/simulations/estimator_comparison/) | `section72_structured_comparison.py` |
 | Signed directions | [signed_directions](../results/simulations/signed_directions/) | `simulate_section73_long_horizon.py` |
 | Tail/C/F efficiency comparison | [efficiency_ladder](../results/simulations/efficiency_ladder/) | `benchmark_efficiency_ladder.py` |
-| Exact efficiency design | [efficiency_design](../results/simulations/efficiency_design/) | `efficiency_ladder_design.py` |
+| Exact efficiency design | [efficiency_design](../results/simulations/efficiency_design/) | [export_efficiency_design.py](export_efficiency_design.py) runs the exact moment calculations in [efficiency_ladder_design.py](efficiency_ladder_design.py) |
 
 ## One fitting and inference core
 
