@@ -439,18 +439,18 @@ Let $\mathcal I_1,\ldots,\mathcal I_K$ be a data-independent partition of the $n
 =
 \phi_t^{g,\mathrm{tail}}(O_i;\widehat Q_t^{(-k)}).
 \]
-The cross-fitted augmented estimator and its variance estimator are
+The cross-fitted augmented estimator and the sample variance of its participant contributions are
 \begin{equation}
 \widehat\psi_{t,\mathrm{cf}}^g
 =\frac1n\sum_{k=1}^K\sum_{i\in\mathcal I_k}
 \widehat\phi_{it}^{(-k)},
 \qquad
 \widehat\sigma_{t,\mathrm{cf}}^2
-=\frac1n\sum_{k=1}^K\sum_{i\in\mathcal I_k}
+=\frac{1}{n-1}\sum_{k=1}^K\sum_{i\in\mathcal I_k}
 \{\widehat\phi_{it}^{(-k)}-\widehat\psi_{t,\mathrm{cf}}^g\}^2.
 \label{eq:crossfit-estimator}
 \end{equation}
-The split is by individual, not by decision time, because the repeated observations within a trajectory are dependent.  A nonrecursive full-regression alternative can be cross-fitted analogously by fitting all $m_{t,u}$ on each training fold; its estimating equation is given in Supplement~\ref{app:estimation}.
+The estimated standard error of $\widehat\psi_{t,\mathrm{cf}}^g$ is $\widehat\sigma_{t,\mathrm{cf}}/\sqrt n$. Splitting by individual keeps each dependent trajectory in one fold. A nonrecursive full-regression alternative fits all $m_{t,u}$ on each training fold using the estimating equation in Supplement~\ref{app:estimation}.
 
 \subsection{Moderation by decision-time summaries}
 \label{sec:moderation-targets}
@@ -778,7 +778,7 @@ Write $V_t(\eta)=\E_\eta(U_t)$ for the expected utility under the interventional
 U_t\sum_{u=t}^{T}F_u(H_u)\{A_u-p_u(H_u)\}
 \right].
 \]
-Each component of $\Gamma_t$ is one future-path incremental excursion derivative, obtained by taking $g_u$ equal to the corresponding feature. Thus $\Gamma_t$ can be estimated by the participant-cross-fitted augmented pseudo-outcomes in Section~\ref{sec:estimation}, applied componentwise, with continuation regressions learned by backward fitting or pooling. Let $\widehat\Gamma_t$ denote the resulting vector estimate and let $\widehat\Sigma_t$ be the empirical covariance matrix of the corresponding participant-level vector influence estimates.
+Each component of $\Gamma_t$ is one future-path incremental excursion derivative, obtained by taking $g_u$ equal to the corresponding feature. Thus $\Gamma_t$ can be estimated by the participant-cross-fitted augmented pseudo-outcomes in Section~\ref{sec:estimation}, applied componentwise, with continuation regressions learned by backward fitting or pooling. Let $\widehat\Gamma_t$ denote the resulting vector estimate and $\widehat\Sigma_t$ the sample covariance matrix (divisor $n-1$) of the corresponding participant-level vector influence estimates.
 
 To keep the updated policy close to the randomized policy, we use the local randomized-design metric $M_t = \E\!\left[\sum_{u=t}^{T} p_u(H_u)\{1-p_u(H_u)\}F_u(H_u)F_u(H_u)^\top\right].$
 For small $\eta$, the expected future-path KL movement satisfies
@@ -996,7 +996,7 @@ We also applied the uncertainty-aware policy rule of Section~\ref{sec:policy-upd
 
 The rule retains the reference policy for engagement at all three activation thresholds and recommends an SBP update only for the final option (months 4--6; day 120). The update mainly reallocates notifications away from visits following app opening: delivery probabilities decrease from 80\% to 74.2--74.7\% after opening and remain at 80.1--80.6\% after no opening. Its estimated first-order SBP improvement is 0.54 mmHg, with a simultaneous lower bound of 0.0066 mmHg. Direct-score evaluation of the same rule gives an estimated improvement of 0.40 mmHg but a lower bound of $-0.22$ mmHg. Supplement~\ref{app:lowsalt-activation} gives the rule, budget sensitivity, and personalized-arm calculations including policy amplification. Those exploratory calculations select zero change under the nominal uncertainty-aware rule for both outcomes at all activations.
 
-Earlier exploratory analyses of the personalized arm suggested that locally amplifying the learned policy could improve downstream systolic blood pressure while reducing app opening. This divergence illustrates the importance of evaluating clinical outcomes separately from engagement. These findings remain preliminary because shared learning induces dependence across participants that is not addressed by the present inference theory. Supplement~\ref{app:lowsalt-adaptive-exploratory} describes these directional findings, their earlier SBP specification, and their distinction from the activation-policy calculations above.
+Earlier exploratory analyses of the personalized arm suggests that locally amplifying the learned policy could improve downstream systolic blood pressure while reducing app opening. This divergence illustrates the importance of evaluating clinical outcomes separately from engagement. These findings remain preliminary because shared learning induces dependence across participants. Supplement~\ref{app:lowsalt-adaptive-exploratory} describes these directional findings, their earlier SBP specification, and their distinction from the activation-policy calculations above.
 
 \FloatBarrier
 
@@ -1005,7 +1005,7 @@ Earlier exploratory analyses of the personalized arm suggested that locally ampl
 
 The scientific question motivating this paper was ``Would a change to the intervention policy improve a downstream outcome, when should it begin, and for whom?'' Future-path incremental excursion effects formalize that question through a prespecified utility and perturbation direction anchored to the randomized trial policy. Starting time, direction, and moderation answer different variations on this question. A direction can reallocate future treatment across evolving contexts, while moderation asks how the same change varies across characteristics measured when the excursion begins.
 
-Known randomization yields a sum-of-scores representation, supports inference with working continuation regressions, and determines which treatment-score variation can be removed without changing the target. The efficiency decomposition connects that design information to practical estimation choices. Tail regression can be sufficient when little variation remains; past-score correction can recover useful precision from the same fitted contrasts; and learning the future-score term can add value when treatment changes how useful later treatments become. The benchmarks exhibit all three situations with noisy outcomes. Our motivating application, LowSalt4Life, suggested the tail regression is sufficient in micro-randomized trial settings.
+Known randomization yields a sum-of-scores representation, supports inference with working continuation regressions, and determines which treatment-score variation can be removed without changing the target. The efficiency decomposition connects that design information to practical estimation choices. Tail regression can be sufficient when little variation remains; past-score correction can recover useful precision from the same fitted contrasts; and learning the future-score term can add value when treatment changes how useful later treatments become. The benchmarks exhibit all three situations with noisy outcomes. In the fixed LowSalt4Life arm, adding the fitted post-start controls to pooled complete-utility augmentation gave no consistent precision gain across outcomes and phases. For systolic blood pressure in months 5--6, adding the past-score control $C$ alone reduced the standard error by 13.2\%. Adding the future-score control $F$ raised it above that of pooled augmentation alone (Supplementary Table~\ref{tab:lowsalt-efficiency-comparison}).
 
 \section*{Data Availability}
 
