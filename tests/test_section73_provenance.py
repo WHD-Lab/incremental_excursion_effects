@@ -25,6 +25,13 @@ def test_default_renderer_reads_retained_results_and_writes_to_scratch(monkeypat
                       root / "scratch/signed_directions_render")]
 
 
+def test_renderer_reproduces_saved_caption_bytes(tmp_path):
+    source = Path(renderer.__file__).resolve().parents[1] / "results/simulations/signed_directions"
+    renderer.render(source, tmp_path)
+    name = "section73_augmented_caption.tex"
+    assert (tmp_path / name).read_bytes() == (source / name).read_bytes()
+
+
 @pytest.fixture
 def saved_run(tmp_path):
     cfg = study.OmittedModeratorConfig(horizon=2, burden_max=1, utility_gamma=.9)

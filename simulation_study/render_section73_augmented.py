@@ -36,11 +36,11 @@ def render(source: Path, out: Path) -> None:
         r"The direction $g^{(2)}=2S_2-1$ reallocates treatment along a genuine "
         r"heterogeneity state, while $g^{(3)}=2S_3-1$ uses a null state. "
         f"Continuation regressions use {parameters['folds']}-fold cross-fitting "
-        "by individual. Direct-score and oracle comparisons appear in the Supplement.}"
+        "by individual.}"
     )
     out.mkdir(parents=True, exist_ok=True)
     (out / "section73_augmented_summary.tex").write_text("\n".join(table) + "\n")
-    (out / "section73_augmented_caption.tex").write_text(caption + "\n")
+    (out / "section73_augmented_caption.tex").write_text(caption + "\n", encoding="utf-8", newline="\n")
 
 
 def main() -> None:
