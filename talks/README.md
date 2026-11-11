@@ -2,7 +2,13 @@
 
 The current talk is **Did the RL Work? Testing Local Policy Improvement in mHealth**, subtitled **Policy improvement via future-path incremental excursion effects**: 31 main slides timed for 30:00, with fourteen backup slides, editable equations, speaker notes, and a fully offline presentation. A visual introduction to mobile health support for chronic illness leads into personalized just-in-time adaptive interventions (pJITAIs): learning and decision algorithms → LowSalt4Life (LS4L) goals and design → hierarchical logistic learning → Thompson sampling, with update timing mentioned orally. Pooling and regularization details are available in backup. The remaining arc covers evaluation of engagement and health, the immediate-versus-later engagement tradeoff, the paper's local question and methods, simulations, the case study, and “The future of mHealth: AI health coaches.” The navy/maize style follows the user's supplied workshop opening PDF.
 
-## Review or present
+## 20-minute statistics meeting
+
+The [short talk (PDF)](_output/jitai-policy-gradients-20min.pdf) has 18 slides. The title and three background slides take 3:00. Ten slides on the estimand, inference, simulation and LowSalt4Life results take 13:05. The final 2:55 covers AI health coaching, the replay equation and the NeurIPS review-quality case study, then closes with two visual takeaways. The planned finish is 19:00, with one minute for pauses or transitions.
+
+Present from the [offline slides](_output/jitai-policy-gradients-20min.html) or rehearse with the [timed notes](_output/jitai-policy-gradients-20min-speaker-notes.md). The [editable source](jitai-policy-gradients-20min.qmd) uses the same figure files and builder as the seminar. To rebuild this edition from the repository root, run `python talks/scripts/build_research_talk.py talks/jitai-policy-gradients-20min.qmd`.
+
+## Review or present the 30-minute seminar
 
 - `_output/jitai-policy-gradients.html`: offline slides; use arrows or space, N/S for notes, O for overview, Home/End, and F for fullscreen.
 - `_output/jitai-policy-gradients.pdf`: preferred review/download PDF, all 45 pages in 16:9, including the appendix.

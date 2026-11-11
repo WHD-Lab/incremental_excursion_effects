@@ -132,7 +132,7 @@ def build(source_path: Path, output_dir: Path) -> tuple[Path,dict]:
     notes_lines=['# Speaker notes\n',f"Source: `{source_path.name}`\n"]
     for i,sec in enumerate(sections,1):
         heading=sec.xpath('.//h1|.//h2')
-        label=heading[0].text_content() if heading else f'Slide {i}'
+        label=' '.join(heading[0].text_content().split()) if heading else f'Slide {i}'
         is_backup='backup' in sec.get('class','').split()
         number=f'Backup {i-len(core)}' if is_backup else str(i)
         f=LH.fragment_fromstring(f'<div class="slide-footer"><span>{footer}</span><span>{number}</span></div>')

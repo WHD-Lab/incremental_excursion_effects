@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="400" viewBox="0 0 1120 400" role="img" aria-labelledby="title description">
+  <title id="title">Local policy effects and the two ways to estimate a centered score</title>
+  <desc id="description">Left, a schematic curve plots expected downstream utility against the signed size of a future policy tilt. A tangent at zero shows how quickly utility changes near the current policy. Right, the binary trial centers the observed send indicator by subtracting the known send probability. For a text response, subtract the feature of an independent replay from the actual reply feature. The replay uses the same history and conditional response law.</desc>
+  <rect width="1120" height="400" fill="white"/>
+  <g font-family="Arial, Liberation Sans, sans-serif" fill="#00274C">
+    <text x="24" y="39" font-size="29" font-weight="700">The slope at the current policy</text>
+    <text x="26" y="89" font-size="20">Expected downstream utility</text>
+    <text x="482" y="88" text-anchor="end" font-size="16" fill="#526878">Illustrative</text>
+
+    <path d="M46 108V292H483" fill="none" stroke="#A3B2BE" stroke-width="2"/>
+    <path d="M260 179V292" fill="none" stroke="#788B9B" stroke-width="2" stroke-dasharray="5 5"/>
+    <path d="M60 267 C142 269 211 242 260 179 C309 116 381 109 468 126"
+          fill="none" stroke="#00274C" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M216 235.57L304 122.43" stroke="#A56D00" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="260" cy="179" r="7" fill="#FFCB05" stroke="#00274C" stroke-width="2"/>
+    <path d="M296 138L318 159H330" fill="none" stroke="#A56D00" stroke-width="1.7"/>
+    <text x="337" y="165" font-size="20" font-weight="700">Local slope</text>
+    <path d="M260 292v7" stroke="#00274C" stroke-width="2"/>
+    <text x="260" y="320" text-anchor="middle" font-size="20" font-weight="700">0</text>
+    <text x="260" y="344" text-anchor="middle" font-size="18">Current policy</text>
+    <text x="260" y="382" text-anchor="middle" font-size="21" font-weight="700">Signed size of future policy tilt</text>
+
+    <line x1="518" y1="19" x2="518" y2="380" stroke="#DCE3E9" stroke-width="2"/>
+    <text x="550" y="39" font-size="29" font-weight="700">Two ways to center the score</text>
+
+    <text x="552" y="90" font-size="21" font-weight="700">Randomized prompts</text>
+    <rect x="551" y="104" width="236" height="76" rx="6" fill="#EEF3F7"/>
+    <rect x="843" y="104" width="249" height="76" rx="6" fill="#FFF3BE"/>
+    <text x="669" y="135" text-anchor="middle" font-size="21">Observed send indicator</text>
+    <text x="669" y="164" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-size="25" font-style="italic">A</text>
+    <text x="815" y="156" text-anchor="middle" font-size="36">−</text>
+    <text x="967.5" y="135" text-anchor="middle" font-size="21">Known send probability</text>
+    <text x="967.5" y="164" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-size="25" font-style="italic">p(H)</text>
+
+    <text x="552" y="228" font-size="21" font-weight="700">Stochastic replies</text>
+    <rect x="551" y="242" width="236" height="76" rx="6" fill="#EEF3F7"/>
+    <rect x="843" y="242" width="249" height="76" rx="6" fill="#FFF3BE"/>
+    <text x="669" y="273" text-anchor="middle" font-size="21">Actual reply feature</text>
+    <text x="669" y="302" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-size="25" font-style="italic">f(H, R)</text>
+    <text x="815" y="294" text-anchor="middle" font-size="36">−</text>
+    <text x="967.5" y="273" text-anchor="middle" font-size="21">Replay feature</text>
+    <text x="967.5" y="302" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-size="25" font-style="italic">f(H, R′)</text>
+    <text x="552" y="352" font-size="20">Draw the replay independently at the same history</text>
+    <text x="552" y="377" font-size="20">from the same conditional response law.</text>
+  </g>
+</svg>

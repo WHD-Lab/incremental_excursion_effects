@@ -1,0 +1,509 @@
+---
+title: "Did the RL Work? Testing Local Policy Improvement in mHealth"
+subtitle: "Policy improvement via future-path incremental excursion effects"
+author: "Walter Dempsey"
+affiliation: "Department of Biostatistics · University of Michigan"
+talk-label: "STATISTICS MEETING · 20 MINUTES"
+footer: "Did the RL Work? · Walter Dempsey"
+# Rehearsal: 0:00–3:00 background (including 0:30 title), 3:00–16:05
+# method and LowSalt4Life, 16:05–19:00 AI coaching, replay, NeurIPS and closing. One minute for pauses.
+# Source for the binary-action results: main.tex and the retained aggregate
+# tables under results/. Sources for the NeurIPS estimates: the original
+# eight-anchor and Flesch tables in figures/research/llm/neurips-sources/.
+---
+
+## When should LowSalt4Life send a prompt? {.compact .ls4l-overview}
+
+:::::: {.goal-trial-grid}
+
+::::: {.goal-cards}
+
+::: {.goal-card}
+[The decision]{.t}
+
+At a grocery store or restaurant, should the app prompt this person to use its low-sodium guidance?
+:::
+
+::: {.goal-card}
+[The clinical goal]{.t}
+
+Reduce sodium intake and improve blood pressure among adults treated for hypertension.
+:::
+
+::: {.kicker}
+[Gonzalez et al., LowSalt4Life 2](https://arxiv.org/abs/2511.08719)
+:::
+
+:::::
+
+::: {.original-trial-figure}
+![](figures/research/ls4l-trial-design-original.png){alt="LowSalt4Life trial design. Participants initially receive app only or app plus prompts. At two months the latter group is randomized to fixed or personalized prompting. At eligible visits the app randomizes whether to send a notification."}
+:::
+
+::::::
+
+::: {.notes}
+0:30–1:25 · 0:55. Start at the bottom of the figure. A person walks into a grocery store. The app can offer help at that moment, and it records whether the person opens it within 30 minutes. At two months the study re-randomizes the prompting group to fixed or personalized delivery. We will ask what happens when prompting follows the personalized rule more closely. The fixed arm gives us a separate setting for inference across independent participants.
+:::
+
+## The bandit learns from 30-minute app opening {.compact .center-math .ts-decision}
+
+::: {.lede}
+The personalized arm fits a hierarchical logistic model for opening the app after sending or withholding a prompt.
+:::
+
+::: {.mathframe}
+
+$$
+p_{iu}=\Pr_{\Theta\mid\mathcal D}\!\left\{
+\mu_i(X_{iu},1;\Theta)>\mu_i(X_{iu},0;\Theta)\right\},
+\qquad A_{iu}\sim\operatorname{Bernoulli}(p_{iu}).
+$$
+
+::: {.gloss}
+Under the basic Thompson rule, before probability bounds, the send probability is the posterior probability that a prompt improves immediate engagement.
+:::
+
+:::
+
+::: {.note}
+Would a small change in future prompting improve engagement over follow-up or lower final blood pressure?
+:::
+
+::: {.notes}
+1:25–2:10 · 0:45. The model pools information across people and allows individual deviations. Read the comparison in words. For the same participant and context, compare the predicted opening probabilities under both actions in the same posterior draw. The basic Thompson rule randomizes according to how often sending wins. What the learner can see quickly is a 30-minute reward. A change in that reward leaves a scientific question about everything that happens later.
+:::
+
+## A prompt can help now and hurt engagement later {.compact}
+
+::: {.sketch}
+![](figures/research/immediate-delayed-tradeoff.svg){alt="Hypothetical example. After a prompt, the probability of opening now is 40 percent and the later opening probability is 10 percent. Without a prompt, the corresponding probabilities are 20 and 40 percent."}
+:::
+
+::: {.figure-caption}
+Over the two decisions, the expected number of openings is **0.50** after a first prompt and **0.60** after withholding it.
+:::
+
+::: {.notes}
+2:10–3:00 · 0:50. Follow the top row first. In this hypothetical example a prompt makes the person more likely to open now and less receptive at the next opportunity. The immediate gain is 20 percentage points. The later loss is 30. Both enter the outcome if we care about total openings. These are contrasts for the first action. We now ask a different question about changing a whole sequence of future delivery probabilities. The numbers here are illustrative.
+:::
+
+## A small policy change starts at a chosen decision {.compact .center-math .policy-setup}
+
+:::: {.cols .three}
+
+::: {.c}
+[Utility $U_t$]{.t}
+
+Choose total openings, a future average, or a terminal clinical outcome.
+:::
+
+::: {.c}
+[Start $t$]{.t}
+
+Follow the trial policy up to the start of the change.
+:::
+
+::: {.c}
+[Direction $g_u(H_u)$]{.t}
+
+Prespecify how the odds should move at each future history.
+:::
+
+::::
+
+::: {.mathframe}
+
+$$
+\operatorname{logit}q_{u,\varepsilon}^g(1\mid H_u)
+=\operatorname{logit}p_u(H_u)+\varepsilon g_u(H_u),\qquad u\ge t.
+$$
+
+::: {.gloss}
+At each eligible decision, $p_u(H_u)$ is the known trial probability of sending given the full pre-action history $H_u$.
+:::
+
+:::
+
+::: {.notes}
+3:00–4:05 · 1:05. We can ask this around a fixed policy or one that uses individual history. Start with the trial policy and choose a bounded direction before looking at the estimates. With g equal to one, multiply future send odds everywhere by exp(epsilon). With p equal to .8 and epsilon equal to .1, that is a move to about .816. A signed direction can instead move odds up at some histories and down at others. Future histories evolve under the tilted policy. Earlier decisions and structural zero or one assignments follow the reference policy.
+:::
+
+## The target is the slope of downstream value {.center-math .policy-derivative}
+
+::: {.mathframe}
+
+$$
+\theta_t^g=\left.\frac{d}{d\varepsilon}\mathbb E_{q_\varepsilon^g}(U_t)
+\right|_{\varepsilon=0}.
+$$
+
+::: {.math-step}
+Sequential randomization gives a trial-data representation of the value
+:::
+
+$$
+\mathbb E_{q_\varepsilon^g}(U_t)=\mathbb E_p\!\left[
+U_t\prod\limits_{u=t}^{T}
+\frac{q_{u,\varepsilon}^g(A_u\mid H_u)}{p_u(A_u\mid H_u)}
+\right].
+$$
+
+::: {.gloss}
+At the reference policy, every likelihood ratio equals one.
+:::
+
+:::
+
+::: {.notes}
+4:05–5:20 · 1:15. Read the top line first. Its units are expected downstream utility per unit change in the tilt parameter, evaluated at zero. For a sufficiently small tilt, multiplying the slope by epsilon gives the first-order change. To identify the value, follow the realized path: for each action, take its probability under the tilt divided by its probability under the trial design. Consistency, no interference, and sequential randomization let us retain the observed outcome and reweight that path. The tilt respects the trial's support. We can use the full observed history. Pause on the product before advancing.
+:::
+
+## Differentiating the product gives a sum {.center-math .policy-score}
+
+::: {.mathframe}
+
+$$
+\theta_t^g=\mathbb E_p\!\left[
+U_t\,\underbrace{\sum_{u=t}^T g_u(H_u)\{A_u-p_u(H_u)\}}_{G_t^g}
+\right].
+$$
+
+::: {.gloss}
+Average utility times the accumulated randomization score across participants.
+:::
+
+:::
+
+::: {.notes}
+5:20–6:30 · 1:10. Differentiate one likelihood-ratio factor at a time. All the other factors are one at zero. For a binary log-odds tilt the derivative is g times the observed action minus its randomization probability. Summing those terms gives G. Each centered action has mean zero given its history. Its association with later utility tells us which way value moves. The full-path derivative uses the sum directly, even though the finite-tilt value involved a product. A long follow-up can still make the direct estimator noisy.
+:::
+
+## A uniform increase can hide a benefit from reallocation {.compact .center-math .engagement-directions}
+
+Two decisions, equally common groups, and $p=0.5$ at each decision. The marker $S$ stays fixed. Utility is total openings.
+
+| Prior engagement $S$ | Opening without prompt | Opening with prompt | Action contrast |
+|:---|---:|---:|---:|
+| Opened, $S=+1$ | 50% | 70% | +0.20 |
+| Did not open, $S=-1$ | 30% | 10% | −0.20 |
+
+::: {.mathframe}
+
+$$
+\theta_1^{g=1}=0,\qquad \theta_1^{g=S}=+0.10.
+$$
+
+::: {.gloss}
+Under $g=S$, delivery odds rise for the first group and fall for the second.
+:::
+
+:::
+
+::: {.notes}
+6:30–7:50 · 1:20. Take a separate example with no carryover. Read down the last column. A uniform increase pushes equally in groups with opposite action contrasts, so its slope is zero. In the signed direction, multiply the second group's negative contrast by minus one. Both groups now contribute positively. At each decision p times one minus p is one quarter. Two decisions times one quarter times .20 gives .10 expected total openings per unit tilt. The first-order change in the overall number of prompts is zero here. In the clinical example the prior-opening marker can update from one visit to the next.
+:::
+
+## Outcome regression can improve precision {.compact .center-math .bellman-augmentation}
+
+Let $\widehat m_u(a)$ predict the complete utility $U_t$ given the current history $H_u$ and action $a$.
+
+::: {.mathframe}
+
+$$
+\begin{aligned}
+\widehat\phi_t^g=\sum_{u=t}^{T}g_u\Big[&
+(A_u-p_u)\{U_t-\widehat m_u(A_u)\}\\
+&+p_u(1-p_u)\{\widehat m_u(1)-\widehat m_u(0)\}\Big].
+\end{aligned}
+$$
+
+::: {.gloss}
+Score the prediction residual, then add back the fitted action contrast with its randomization weight.
+:::
+
+:::
+
+::: {.note}
+With known $p_u$, the two model terms cancel in expectation for any fixed working regression.
+:::
+
+::: {.figure-caption}
+For fixed-weight additive utility, the fitted mean can combine the observed past with a backward regression for the remaining utility.
+:::
+
+::: {.notes}
+7:50–9:35 · 1:45. Start from the direct estimator. Subtract the predictable part of the complete utility and add back the fitted treatment contrast. Conditional on history, the expected value of (A minus p) times m(A) is p times one minus p times the difference between the two predictions. That identity is exact for every fixed working regression. With held-out participants it holds conditional on training. Regression quality affects variance. For a fixed-weight sum, a Bellman fit can predict what remains under the trial policy, and we add the observed prefix. For the clinical engagement average, the denominator counts future recorded visits. We fit the complete utility directly with the denominator inside the response.
+:::
+
+## Where can additional precision come from? {.precision-terms}
+
+:::: {.cols .two .ruled}
+
+::: {.c}
+[Past-score term $C$]{.t}
+
+Earlier randomization scores interact with today's effect on utility.
+
+::: {.term-equation}
+
+$$
+C_{t,k}=G_{t,k-1}^g\,\Delta_k U_t.
+$$
+
+:::
+
+:::
+
+::: {.c}
+[Future-score term $F$]{.t}
+
+Today's action can change the benefit of later treatment decisions.
+
+::: {.term-equation}
+
+$$
+F_{t,k}=\Delta_k\!\left[U_t(G_t^g-G_{t,k}^g)\right].
+$$
+
+:::
+
+:::
+
+::::
+
+::: {.notation-key}
+
+$$
+G_{t,k}^g=\sum_{u=t}^{k} g_u(H_u)(A_u-p_u).
+$$
+
+$$
+\Delta_k Z=\mathbb E_p[Z\mid H_k,A_k=1]-\mathbb E_p[Z\mid H_k,A_k=0].
+$$
+
+::: {.notation-gloss}
+Each coefficient multiplies the centered action $A_k-p_k$ to form a mean-zero control.
+:::
+
+:::
+
+::: {.notes}
+9:35–11:05 · 1:30. G through k is the score accumulated so far, with an empty sum equal to zero. Delta takes an action contrast given the current history under the trial law. For C, the earlier score is already known, so multiply it by the contrast in utility. For F, keep utility and the remaining score together inside the contrast: today's action can change the state in which tomorrow's decisions occur. The efficiency calculation says to subtract these predictable coefficients times today's centered action from the local or tail-augmented score. At true continuations they account for the remaining efficiency gap for a fixed-start marginal target. Estimating them costs precision, so the benefit depends on the dynamics.
+:::
+
+## Standard cross-fitting for inference
+
+:::: {.steps}
+
+::: {.step}
+[01]{.n}
+
+[Split people]{.t}
+
+Keep each full trajectory within one fold.
+:::
+
+::: {.step}
+[02]{.n}
+
+[Fit controls]{.t}
+
+Use the training participants to learn continuation models.
+:::
+
+::: {.step}
+[03]{.n}
+
+[Evaluate]{.t}
+
+Compute contributions for held-out participants.
+:::
+
+::: {.step}
+[04]{.n}
+
+[Aggregate]{.t}
+
+Use participant-level variation for standard errors.
+:::
+
+::::
+
+::: {.notes}
+11:05–12:05 · 1:00. Participants are independent units; visits are dependent. Cross-fit the whole procedure. For a fixed start, average scores and estimate variance across people. The application pools starts with participant-level ratio standard errors. Fixed-horizon asymptotic normality requires square-integrable scores and fold-specific L2 convergence. Known propensities avoid propensity-fitting product-rate conditions. This theory does not cover the pooled adaptive arm. Source: main.tex large-sample theory and application.
+:::
+
+## The future-score control helps when responsiveness changes {.compact .center-math .mechanism-regimes}
+
+::: {.mathframe}
+
+$$
+L_{u+1}=0.98L_u+(b+\kappa L_u)(A_u-0.8)+\eta_u,\qquad U=L_{41}+\xi.
+$$
+
+:::
+
+::: {.plate}
+![](figures/research/efficiency_regimes.png){alt="Simulation variance reductions for the past-score and future-score controls at n=100 and 300. In additive regimes F gives essentially no gain. For state-dependent effects, C reduces variance by 40 to 48 percent and adding F by another 9 to 13 percent relative to C."}
+:::
+
+::: {.figure-caption}
+With $\kappa=0$, the treatment contrast stays constant across states. With $\kappa=-0.3$, treatment changes the state that determines later responsiveness.
+:::
+
+::: {.mechanism-footline}
+Each percent reduction uses the preceding estimator's variance as its denominator.
+:::
+
+::: {.notes}
+12:05–13:35 · 1:30. This simulation holds the analysis and follow-up length fixed and changes the treatment mechanism. The horizon is 40, the tilt starts at 21 and the outcome is terminal. In the middle panel treatment shifts the state and the shift persists, but the next treatment still has an additive effect. The true F term is zero. On the right, the current state modifies the next treatment effect. C buys roughly 40 to 48 percent relative to tail augmentation. F buys another 9 to 13 percent relative to C. Each cell uses 1,000 replicates with common folds and fits. The full F correction includes pre-start decisions that change later states.
+:::
+
+## How does more prompting affect future app opening? {.compact}
+
+In the fixed-policy arm, **101 participants** contributed **4,831 eligible starts** with send probability $p=0.8$.
+
+::: {.plate}
+![](figures/research/application_engagement.png){style="max-height:330px" alt="Direct and augmented local slopes for average future app opening by starting phase. The augmented pointwise 95% interval lies just above zero in months 3–4 and includes zero in months 0–2 and 5–6."}
+:::
+
+::: {.figure-caption}
+Increasing all future send odds ($g=1$). For starts in **months 3–4**, the augmented slope is **0.0558** (pointwise 95% CI **0.0002 to 0.1114**).
+:::
+
+::: {.notes}
+13:35–14:55 · 1:20. Start with the fixed-policy arm. The outcome is the proportion of recorded opportunities with an app opening within 30 minutes, from the starting visit through follow-up. Read the dark points for complete-utility augmentation. In the middle phase, the estimated slope is positive and its pointwise interval just clears zero. The first and last augmented intervals include zero. These are slopes per unit log-odds tilt. A small tilt of .1 would multiply the slope by .1 for a first-order approximation. A comparison of the phases would require a separate contrast. Now turn to personalized delivery and ask what happens when the app follows its learned preferences more closely.
+:::
+
+## Exploratory estimates suggest lower engagement and lower SBP {.compact .logged-amplification}
+
+::: {.eyebrow}
+Earlier exploratory pJITAI analysis · amplify the logged policy
+:::
+
+| Starting phase | App-opening derivative | SBP-improvement derivative |
+|:---|---:|---:|
+| Months 3–4 | −0.125 [−0.238, −0.011] | +17.189 [4.560, 29.818] |
+| Months 5–6 | −0.083 [−0.147, −0.018] | +11.356 [1.956, 20.755] |
+
+::: {.figure-caption}
+Raw derivatives per unit log-odds tilt, with reported 95% intervals.
+
+**Positive SBP improvement means lower final SBP** (10-mmHg units).
+:::
+
+::: {.note}
+[Amplify the logged policy · preliminary]{.label}
+
+$$
+g_u(H_u)=\operatorname{clip}\!\left(\frac{p_u(H_u)-0.8}{0.05},-1,1\right).
+$$
+
+Increase odds where the logged send probability exceeds $0.8$; decrease them below $0.8$.
+:::
+
+::: {.notes}
+14:55–16:05 · 1:10. In the personalized arm, amplify the learned rule: raise send odds when the logged probability exceeds .8 and lower them when it falls below .8. Clipping limits the direction to plus or minus one. In both phases the app-opening slope is negative and the SBP-improvement slope is positive. Positive improvement means lower final blood pressure under the historical baseline adjustment. These are exploratory local slopes. The reported intervals omit dependence across people from the pooled learner. LowSalt4Life asked whether to send a prompt. Suppose the app can follow up with a conversation. What should it say once someone answers?
+:::
+
+## AI Health Coach: behavior change through guided stochastic conversation {.paper-showcase .compact}
+
+::: {.eyebrow}
+Extension · Peering into the black box
+:::
+
+:::: {.paper-pair}
+
+::: {.paper-card}
+::: {.paper-image}
+![](figures/research/llm/nature-health-agent.png){alt="Screenshot of Maxwell Xu’s publication listing for The anatomy of a personal health agent in Nature."}
+:::
+
+::: {.paper-citation}
+Heydari et al. · [*Nature*, 2026](https://doi.org/10.1038/s41586-026-11161-8)
+
+Maxwell A. Xu, coauthor
+:::
+:::
+
+::: {.paper-card}
+::: {.paper-image}
+![](figures/research/llm/bloom-first-page.png){alt="Screenshot of Bloom’s official project page, for the health-coaching paper including Emma Brunskill."}
+:::
+
+::: {.paper-citation}
+Jörke et al. · [*Bloom*, arXiv:2510.05449](https://arxiv.org/abs/2510.05449)
+
+Emma Brunskill, coauthor
+:::
+:::
+
+::::
+
+::: {.figure-caption}
+Which response behaviors improve later outcomes for the person being coached?
+:::
+
+::: {.notes}
+16:05–16:30 · 0:25. In LowSalt4Life the action was whether to send a prompt. A health coach can also choose what to say when a person answers. These two examples motivate a question about coaching: if the coach asked a different kind of question more often, would that change what the person does later?
+:::
+
+## From choosing when to prompt to choosing what to say {.compact .center-math}
+
+A health coach could ask about a missed walk or suggest a time for the next one. Which reply it chooses can change the rest of the conversation.
+
+::: {.note}
+[A measured outcome in NeurIPS peer review]{.label}
+
+A reviewer consults an AI assistant before submitting a review. If the assistant more often qualifies uncertain claims, how would the area chair's quality score $Y$ change?
+:::
+
+::: {.mathframe}
+
+$$
+\theta_f=\mathbb E\!\left[Y\sum_u
+\{f(H_u,R_u)-f(H_u,R'_u)\}\right].
+$$
+
+::: {.gloss}
+$f$ scores a reply feature. An independent replay $R'_u$ from the same reply distribution at the same history supplies the centering term.
+:::
+
+:::
+
+::: {.notes}
+16:30–17:35 · 1:05. In LowSalt4Life we centered the send decision by subtracting its known probability. For a text reply, we center a feature by subtracting its average over the replies the assistant could have given at this turn. One independent replay from the same conditional law at the same history, including model and generation settings, supplies an unbiased draw for that term. Only the actual conversation needs a downstream outcome. In the reviewing study, that outcome is the area chair's score of the final review. Consider a small tilt toward replies that qualify uncertain claims. The next figure shows that slope alongside the other reply features.
+:::
+
+## NeurIPS: Case Study in Review Quality {.llm-gradients}
+
+::: {.plate}
+![](figures/research/llm/neurips-gradients-ac-quality.png){alt="Area-chair review quality. Of eight semantic directions, uncertainty language has a positive pointwise interval, +0.169 [0.030, 0.309]. The separate Flesch reading direction is +0.123 [0.019, 0.226]. The other seven pointwise intervals include zero."}
+:::
+
+::: {.figure-caption}
+422 conversations in 345 area-chair groups. Slopes use a common scale for small policy changes ($\theta_f/\sqrt{J_f}$). Intervals are exploratory, pointwise 95%.
+:::
+
+::: {.gradient-footline}
+All eight semantic intervals include zero in the 48-coordinate simultaneous band. The Flesch analysis is separate.
+:::
+
+::: {.notes}
+17:35–18:35 · 1:00. The rows compare small changes of equal size in the reply policy. Look at uncertainty language. Its estimated slope is +.169, with a pointwise interval of .030 to .309. The seven other semantic intervals include zero. In the simultaneous band, all eight include zero. Flesch reading was evaluated separately. The exploratory analysis used one replay per turn and grouped inference by area chair. A tilt can move correlated text features together. Treat these directions as candidates for a follow-up experiment.
+:::
+
+## Thank you {.compact}
+
+::: {.eyebrow}
+Key takeaways
+:::
+
+::: {.sketch}
+![](figures/research/talk20-key-takeaways.svg){alt="Two takeaways. A tangent at the current policy shows how expected downstream utility changes under a small policy tilt. To estimate the slope, center the send indicator using its known trial probability, or center a reply feature using an independent same-law replay at the same history."}
+:::
+
+::: {.notes}
+18:35–19:00 · 0:25. On the left, the slope tells us how downstream value responds as we start to change future decisions. On the right, notice where the reference comes from. For a prompt we know its send probability. For a reply we can draw again at the same history. Both let us ask which small change is worth testing next. Thank you.
+:::
