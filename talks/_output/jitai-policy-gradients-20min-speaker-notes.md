@@ -41,9 +41,30 @@ different question about changing a whole sequence of future delivery
 probabilities. The numbers here are illustrative.
 
 
-## 5. A small policy change starts at a chosen decision
+## 5. From a treatment excursion to a policy change
 
-3:00–4:05 · 1:05. We can ask this around a fixed policy or one that
+3:00–4:00 · 1:00. WCLS estimates a proximal causal excursion effect:
+does sending now improve the near-term outcome? Moving the outcome to
+study end gives Qian’s distal excursion effect, while the policy change
+still occurs only at time t. Later assignments and covariates evolve
+through the changed history under the reference rule. Our question
+changes delivery at every remaining decision. Averaging over pre-start
+histories is common to both approaches; the difference is the
+intervention. Distal excursion effects contain information relevant to
+policy gradients, but do not themselves specify a sustained change.
+Mention orally: short-window policy comparisons are identifiable under
+standard causal assumptions without imposing Markov dynamics. Liao,
+Klasnja and Murphy evaluate long-run policy values under Markov and
+time-homogeneous dynamics. Our estimand is a finite-horizon derivative
+local in policy-change magnitude. Proximal CEE typically conditions on
+availability, whereas Qian’s DCEE marginalizes over eligibility.
+Sources: Boruvka et al. (2018); Qian (2025), Section 2.2; Liao et
+al. (JASA 2021), Section 2; main.tex introduction.
+
+
+## 6. A small policy change starts at a chosen decision
+
+4:00–4:55 · 0:55. We can ask this around a fixed policy or one that
 uses individual history. Start with the trial policy and choose a
 bounded direction before looking at the estimates. With g equal to one,
 multiply future send odds everywhere by exp(epsilon). With p equal to .8
@@ -53,9 +74,9 @@ Future histories evolve under the tilted policy. Earlier decisions and
 structural zero or one assignments follow the reference policy.
 
 
-## 6. The target is the slope of downstream value
+## 7. Future-path incremental effect
 
-4:05–5:20 · 1:15. Read the top line first. Its units are expected
+4:55–6:10 · 1:15. Read the top line first. Its units are expected
 downstream utility per unit change in the tilt parameter, evaluated at
 zero. For a sufficiently small tilt, multiplying the slope by epsilon
 gives the first-order change. To identify the value, follow the realized
@@ -66,9 +87,9 @@ reweight that path. The tilt respects the trial’s support. We can use
 the full observed history. Pause on the product before advancing.
 
 
-## 7. Differentiating the product gives a sum
+## 8. Future-path incremental effect
 
-5:20–6:30 · 1:10. Differentiate one likelihood-ratio factor at a
+6:10–7:20 · 1:10. Differentiate one likelihood-ratio factor at a
 time. All the other factors are one at zero. For a binary log-odds tilt
 the derivative is g times the observed action minus its randomization
 probability. Summing those terms gives G. Each centered action has mean
@@ -78,9 +99,9 @@ even though the finite-tilt value involved a product. A long follow-up
 can still make the direct estimator noisy.
 
 
-## 8. A uniform increase can hide a benefit from reallocation
+## 9. A uniform increase can hide a benefit from reallocation
 
-6:30–7:50 · 1:20. Take a separate example with no carryover. Read
+7:20–8:30 · 1:10. Take a separate example with no carryover. Read
 down the last column. A uniform increase pushes equally in groups with
 opposite action contrasts, so its slope is zero. In the signed
 direction, multiply the second group’s negative contrast by minus one.
@@ -91,9 +112,9 @@ overall number of prompts is zero here. In the clinical example the
 prior-opening marker can update from one visit to the next.
 
 
-## 9. Outcome regression can improve precision
+## 10. Outcome regression can improve precision
 
-7:50–9:35 · 1:45. Start from the direct estimator. Subtract the
+8:30–10:15 · 1:45. Start from the direct estimator. Subtract the
 predictable part of the complete utility and add back the fitted
 treatment contrast. Conditional on history, the expected value of (A
 minus p) times m(A) is p times one minus p times the difference between
@@ -106,9 +127,9 @@ counts future recorded visits. We fit the complete utility directly with
 the denominator inside the response.
 
 
-## 10. Where can additional precision come from?
+## 11. Where can additional precision come from?
 
-9:35–11:05 · 1:30. G through k is the score accumulated so far, with
+10:15–11:45 · 1:30. G through k is the score accumulated so far, with
 an empty sum equal to zero. Delta takes an action contrast given the
 current history under the trial law. For C, the earlier score is already
 known, so multiply it by the contrast in utility. For F, keep utility
@@ -121,9 +142,9 @@ fixed-start marginal target. Estimating them costs precision, so the
 benefit depends on the dynamics.
 
 
-## 11. Standard cross-fitting for inference
+## 12. Standard cross-fitting for inference
 
-11:05–12:05 · 1:00. Participants are independent units; visits are
+11:45–12:25 · 0:40. Participants are independent units; visits are
 dependent. Cross-fit the whole procedure. For a fixed start, average
 scores and estimate variance across people. The application pools starts
 with participant-level ratio standard errors. Fixed-horizon asymptotic
@@ -133,9 +154,9 @@ conditions. This theory does not cover the pooled adaptive arm. Source:
 main.tex large-sample theory and application.
 
 
-## 12. The future-score control helps when responsiveness changes
+## 13. The future-score control helps when responsiveness changes
 
-12:05–13:35 · 1:30. This simulation holds the analysis and follow-up
+12:25–13:55 · 1:30. This simulation holds the analysis and follow-up
 length fixed and changes the treatment mechanism. The horizon is 40, the
 tilt starts at 21 and the outcome is terminal. In the middle panel
 treatment shifts the state and the shift persists, but the next
@@ -147,9 +168,9 @@ folds and fits. The full F correction includes pre-start decisions that
 change later states.
 
 
-## 13. How does more prompting affect future app opening?
+## 14. How does more prompting affect future app opening?
 
-13:35–14:55 · 1:20. Start with the fixed-policy arm. The outcome is
+13:55–15:15 · 1:20. Start with the fixed-policy arm. The outcome is
 the proportion of recorded opportunities with an app opening within 30
 minutes, from the starting visit through follow-up. Read the dark points
 for complete-utility augmentation. In the middle phase, the estimated
@@ -161,9 +182,9 @@ separate contrast. Now turn to personalized delivery and ask what
 happens when the app follows its learned preferences more closely.
 
 
-## 14. Exploratory estimates suggest lower engagement and lower SBP
+## 15. Exploratory estimates suggest lower engagement and lower SBP
 
-14:55–16:05 · 1:10. In the personalized arm, amplify the learned
+15:15–16:25 · 1:10. In the personalized arm, amplify the learned
 rule: raise send odds when the logged probability exceeds .8 and lower
 them when it falls below .8. Clipping limits the direction to plus or
 minus one. In both phases the app-opening slope is negative and the
@@ -175,44 +196,67 @@ prompt. Suppose the app can follow up with a conversation. What should
 it say once someone answers?
 
 
-## 15. AI Health Coach: behavior change through guided stochastic conversation
+## 16. From when to prompt to what an AI coach says
 
-16:05–16:30 · 0:25. In LowSalt4Life the action was whether to send a
-prompt. A health coach can also choose what to say when a person
-answers. These two examples motivate a question about coaching: if the
-coach asked a different kind of question more often, would that change
-what the person does later?
-
-
-## 16. From choosing when to prompt to choosing what to say
-
-16:30–17:35 · 1:05. In LowSalt4Life we centered the send decision by
-subtracting its known probability. For a text reply, we center a feature
-by subtracting its average over the replies the assistant could have
-given at this turn. One independent replay from the same conditional law
-at the same history, including model and generation settings, supplies
-an unbiased draw for that term. Only the actual conversation needs a
-downstream outcome. In the reviewing study, that outcome is the area
-chair’s score of the final review. Consider a small tilt toward replies
-that qualify uncertain claims. The next figure shows that slope
-alongside the other reply features.
-
-
-## 17. NeurIPS: Case Study in Review Quality
-
-17:35–18:35 · 1:00. The rows compare small changes of equal size in
-the reply policy. Look at uncertainty language. Its estimated slope is
-+.169, with a pointwise interval of .030 to .309. The seven other
-semantic intervals include zero. In the simultaneous band, all eight
-include zero. Flesch reading was evaluated separately. The exploratory
-analysis used one replay per turn and grouped inference by area chair. A
-tilt can move correlated text features together. Treat these directions
-as candidates for a follow-up experiment.
+16:25–17:15 · 0:50. The action is now an AI coach’s reply. We may not
+know its conditional probability, but we can ask the same generator to
+draw again at the same full history. That fresh draw is replay. Trace
+the actual conversation across the top: user message, sampled reply,
+user follow-up, another sampled reply, then a later outcome. Each
+history contains all preceding actual turns, not just the displayed
+quote. The dotted segment stands for later turns. Each dashed branch
+draws a fresh reply at that actual history using the original
+conditional response law. In particular, the second replay conditions on
+the actual first reply and actual user follow-up, never on the first
+replay. These are separate local draws, not a simulated alternative
+conversation. Only the actual sequence supplies Y. Score the same fixed
+response-only feature on each pair, then sum their weighted differences
+on the next slide. Dialogue, feature values and the walking endpoint are
+illustrative. Replays must match the model, generation settings and
+relevant generator state and be independent of the actual continuation.
+Source: general_action_replay_efficiency.tex, sampling experiment;
+longer-talk coaching sequence.
 
 
-## 18. Thank you
+## 17. Fresh replay identifies the future-path slope
 
-18:35–19:00 · 0:25. On the left, the slope tells us how downstream
+17:15–18:05 · 0:50. Read the upper equation as an exponential tilt of
+the full reply distribution from t onward. Hold f and g fixed. Positive
+epsilon favors larger f where g is positive, smaller f where g is
+negative, and leaves the rule unchanged where g is zero. Earlier policy
+rules are unchanged. Theta is the derivative of expected Y at epsilon
+zero. Just as the binary score subtracts the known send probability, the
+response score subtracts its conditional feature mean. Fresh independent
+same-law replay supplies an unbiased draw of that mean, yielding the
+lower equation. A response-only f still has a history-dependent mean.
+Given the complete actual trajectory O, the contract is
+L(R’_u|O)=p_u(.|H_u); this justifies multiplying by actual Y. Each
+g(H_u) multiplies both features at that history. General f(H,R) is also
+allowed. The identity describes the target; the subsequent NeurIPS plot
+uses the saved Q estimator. In that analysis, f_j(R)=a_j^T z(R) is the
+fixed semantic score and g(H)=I_review(H) is the review-request gate.
+Sources: feature_definitions.json; general_action_replay_efficiency.tex,
+sampling experiment and target.
+
+
+## 18. NeurIPS: Case Study in Review Quality
+
+18:05–19:05 · 1:00. The setting is AI-assisted peer review: a
+reviewer consults an assistant before submitting a review, and an area
+chair scores the final review. Here g is the fixed review-request gate
+and f is a fixed reply feature. The rows compare small changes of equal
+size in the reply policy. Look at uncertainty language. Its estimated
+slope is +.169, with a pointwise interval of .030 to .309. The seven
+other semantic intervals include zero. In the simultaneous band, all
+eight include zero. Flesch reading was evaluated separately. The
+exploratory analysis used one replay per turn and grouped inference by
+area chair. A tilt can move correlated text features together. Treat
+these directions as candidates for a follow-up experiment.
+
+
+## 19. Thank you
+
+19:05–19:30 · 0:25. On the left, the slope tells us how downstream
 value responds as we start to change future decisions. On the right,
 notice where the reference comes from. For a prompt we know its send
 probability. For a reply we can draw again at the same history. Both let

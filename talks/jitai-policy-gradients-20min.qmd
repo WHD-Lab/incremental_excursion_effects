@@ -5,8 +5,8 @@ author: "Walter Dempsey"
 affiliation: "Department of Biostatistics · University of Michigan"
 talk-label: "STATISTICS MEETING · 20 MINUTES"
 footer: "Did the RL Work? · Walter Dempsey"
-# Rehearsal: 0:00–3:00 background (including 0:30 title), 3:00–16:05
-# method and LowSalt4Life, 16:05–19:00 AI coaching, replay, NeurIPS and closing. One minute for pauses.
+# Rehearsal: 0:00–3:00 background (including 0:30 title), 3:00–16:25
+# CEE bridge, method and LowSalt4Life, 16:25–19:30 replay, NeurIPS and closing. Thirty seconds for pauses.
 # Source for the binary-action results: main.tex and the retained aggregate
 # tables under results/. Sources for the NeurIPS estimates: the original
 # eight-anchor and Flesch tables in figures/research/llm/neurips-sources/.
@@ -88,6 +88,27 @@ Over the two decisions, the expected number of openings is **0.50** after a firs
 2:10–3:00 · 0:50. Follow the top row first. In this hypothetical example a prompt makes the person more likely to open now and less receptive at the next opportunity. The immediate gain is 20 percentage points. The later loss is 30. Both enter the outcome if we care about total openings. These are contrasts for the first action. We now ask a different question about changing a whole sequence of future delivery probabilities. The numbers here are illustrative.
 :::
 
+## From a treatment excursion to a policy change {.talk20-insert .cee-review}
+
+```{=html}
+
+      <p class="intro">A later outcome and a longer intervention answer different questions.</p>
+      <table class="cee-table">
+        <thead><tr><th>Target</th><th>Which decisions change?</th><th>Which outcome?</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Proximal CEE</strong><span class="cell-note">WCLS estimates the effect</span></td><td>Send versus withhold at time <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="t"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math><span class="cell-note">Past histories follow the trial policy</span></td><td>App opening soon afterward</td></tr>
+          <tr><td><strong>Distal CEE</strong><span class="cell-note">Qian (2025)</span></td><td>Send versus withhold at time <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="t"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math><span class="cell-note">Later decisions use the reference rule</span></td><td>Final outcome<span class="cell-note">Includes delayed consequences</span></td></tr>
+          <tr class="our-target"><td><strong>Future-path derivative</strong></td><td>Small changes in delivery<br>at every decision from <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="t"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> to <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="T"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math></td><td>Cumulative or final outcome</td></tr>
+        </tbody>
+      </table>
+      <p class="takeaway">Would a sustained change in future delivery improve downstream value?</p>
+      <p class="citation"><a href="https://doi.org/10.1080/01621459.2017.1305274">Boruvka et al. (2018)</a>; <a href="https://doi.org/10.1093/biomtc/ujaf134">Qian (2025)</a></p>
+```
+
+::: {.notes}
+3:00–4:00 · 1:00. WCLS estimates a proximal causal excursion effect: does sending now improve the near-term outcome? Moving the outcome to study end gives Qian's distal excursion effect, while the policy change still occurs only at time t. Later assignments and covariates evolve through the changed history under the reference rule. Our question changes delivery at every remaining decision. Averaging over pre-start histories is common to both approaches; the difference is the intervention. Distal excursion effects contain information relevant to policy gradients, but do not themselves specify a sustained change. Mention orally: short-window policy comparisons are identifiable under standard causal assumptions without imposing Markov dynamics. Liao, Klasnja and Murphy evaluate long-run policy values under Markov and time-homogeneous dynamics. Our estimand is a finite-horizon derivative local in policy-change magnitude. Proximal CEE typically conditions on availability, whereas Qian's DCEE marginalizes over eligibility. Sources: Boruvka et al. (2018); Qian (2025), Section 2.2; Liao et al. (JASA 2021), Section 2; main.tex introduction.
+:::
+
 ## A small policy change starts at a chosen decision {.compact .center-math .policy-setup}
 
 :::: {.cols .three}
@@ -126,10 +147,10 @@ At each eligible decision, $p_u(H_u)$ is the known trial probability of sending 
 :::
 
 ::: {.notes}
-3:00–4:05 · 1:05. We can ask this around a fixed policy or one that uses individual history. Start with the trial policy and choose a bounded direction before looking at the estimates. With g equal to one, multiply future send odds everywhere by exp(epsilon). With p equal to .8 and epsilon equal to .1, that is a move to about .816. A signed direction can instead move odds up at some histories and down at others. Future histories evolve under the tilted policy. Earlier decisions and structural zero or one assignments follow the reference policy.
+4:00–4:55 · 0:55. We can ask this around a fixed policy or one that uses individual history. Start with the trial policy and choose a bounded direction before looking at the estimates. With g equal to one, multiply future send odds everywhere by exp(epsilon). With p equal to .8 and epsilon equal to .1, that is a move to about .816. A signed direction can instead move odds up at some histories and down at others. Future histories evolve under the tilted policy. Earlier decisions and structural zero or one assignments follow the reference policy.
 :::
 
-## The target is the slope of downstream value {.center-math .policy-derivative}
+## Future-path incremental effect {.center-math .policy-derivative}
 
 ::: {.mathframe}
 
@@ -156,10 +177,10 @@ At the reference policy, every likelihood ratio equals one.
 :::
 
 ::: {.notes}
-4:05–5:20 · 1:15. Read the top line first. Its units are expected downstream utility per unit change in the tilt parameter, evaluated at zero. For a sufficiently small tilt, multiplying the slope by epsilon gives the first-order change. To identify the value, follow the realized path: for each action, take its probability under the tilt divided by its probability under the trial design. Consistency, no interference, and sequential randomization let us retain the observed outcome and reweight that path. The tilt respects the trial's support. We can use the full observed history. Pause on the product before advancing.
+4:55–6:10 · 1:15. Read the top line first. Its units are expected downstream utility per unit change in the tilt parameter, evaluated at zero. For a sufficiently small tilt, multiplying the slope by epsilon gives the first-order change. To identify the value, follow the realized path: for each action, take its probability under the tilt divided by its probability under the trial design. Consistency, no interference, and sequential randomization let us retain the observed outcome and reweight that path. The tilt respects the trial's support. We can use the full observed history. Pause on the product before advancing.
 :::
 
-## Differentiating the product gives a sum {.center-math .policy-score}
+## Future-path incremental effect {.center-math .policy-score}
 
 ::: {.mathframe}
 
@@ -176,7 +197,7 @@ Average utility times the accumulated randomization score across participants.
 :::
 
 ::: {.notes}
-5:20–6:30 · 1:10. Differentiate one likelihood-ratio factor at a time. All the other factors are one at zero. For a binary log-odds tilt the derivative is g times the observed action minus its randomization probability. Summing those terms gives G. Each centered action has mean zero given its history. Its association with later utility tells us which way value moves. The full-path derivative uses the sum directly, even though the finite-tilt value involved a product. A long follow-up can still make the direct estimator noisy.
+6:10–7:20 · 1:10. Differentiate one likelihood-ratio factor at a time. All the other factors are one at zero. For a binary log-odds tilt the derivative is g times the observed action minus its randomization probability. Summing those terms gives G. Each centered action has mean zero given its history. Its association with later utility tells us which way value moves. The full-path derivative uses the sum directly, even though the finite-tilt value involved a product. A long follow-up can still make the direct estimator noisy.
 :::
 
 ## A uniform increase can hide a benefit from reallocation {.compact .center-math .engagement-directions}
@@ -201,7 +222,7 @@ Under $g=S$, delivery odds rise for the first group and fall for the second.
 :::
 
 ::: {.notes}
-6:30–7:50 · 1:20. Take a separate example with no carryover. Read down the last column. A uniform increase pushes equally in groups with opposite action contrasts, so its slope is zero. In the signed direction, multiply the second group's negative contrast by minus one. Both groups now contribute positively. At each decision p times one minus p is one quarter. Two decisions times one quarter times .20 gives .10 expected total openings per unit tilt. The first-order change in the overall number of prompts is zero here. In the clinical example the prior-opening marker can update from one visit to the next.
+7:20–8:30 · 1:10. Take a separate example with no carryover. Read down the last column. A uniform increase pushes equally in groups with opposite action contrasts, so its slope is zero. In the signed direction, multiply the second group's negative contrast by minus one. Both groups now contribute positively. At each decision p times one minus p is one quarter. Two decisions times one quarter times .20 gives .10 expected total openings per unit tilt. The first-order change in the overall number of prompts is zero here. In the clinical example the prior-opening marker can update from one visit to the next.
 :::
 
 ## Outcome regression can improve precision {.compact .center-math .bellman-augmentation}
@@ -233,7 +254,7 @@ For fixed-weight additive utility, the fitted mean can combine the observed past
 :::
 
 ::: {.notes}
-7:50–9:35 · 1:45. Start from the direct estimator. Subtract the predictable part of the complete utility and add back the fitted treatment contrast. Conditional on history, the expected value of (A minus p) times m(A) is p times one minus p times the difference between the two predictions. That identity is exact for every fixed working regression. With held-out participants it holds conditional on training. Regression quality affects variance. For a fixed-weight sum, a Bellman fit can predict what remains under the trial policy, and we add the observed prefix. For the clinical engagement average, the denominator counts future recorded visits. We fit the complete utility directly with the denominator inside the response.
+8:30–10:15 · 1:45. Start from the direct estimator. Subtract the predictable part of the complete utility and add back the fitted treatment contrast. Conditional on history, the expected value of (A minus p) times m(A) is p times one minus p times the difference between the two predictions. That identity is exact for every fixed working regression. With held-out participants it holds conditional on training. Regression quality affects variance. For a fixed-weight sum, a Bellman fit can predict what remains under the trial policy, and we add the observed prefix. For the clinical engagement average, the denominator counts future recorded visits. We fit the complete utility directly with the denominator inside the response.
 :::
 
 ## Where can additional precision come from? {.precision-terms}
@@ -289,7 +310,7 @@ Each coefficient multiplies the centered action $A_k-p_k$ to form a mean-zero co
 :::
 
 ::: {.notes}
-9:35–11:05 · 1:30. G through k is the score accumulated so far, with an empty sum equal to zero. Delta takes an action contrast given the current history under the trial law. For C, the earlier score is already known, so multiply it by the contrast in utility. For F, keep utility and the remaining score together inside the contrast: today's action can change the state in which tomorrow's decisions occur. The efficiency calculation says to subtract these predictable coefficients times today's centered action from the local or tail-augmented score. At true continuations they account for the remaining efficiency gap for a fixed-start marginal target. Estimating them costs precision, so the benefit depends on the dynamics.
+10:15–11:45 · 1:30. G through k is the score accumulated so far, with an empty sum equal to zero. Delta takes an action contrast given the current history under the trial law. For C, the earlier score is already known, so multiply it by the contrast in utility. For F, keep utility and the remaining score together inside the contrast: today's action can change the state in which tomorrow's decisions occur. The efficiency calculation says to subtract these predictable coefficients times today's centered action from the local or tail-augmented score. At true continuations they account for the remaining efficiency gap for a fixed-start marginal target. Estimating them costs precision, so the benefit depends on the dynamics.
 :::
 
 ## Standard cross-fitting for inference
@@ -331,7 +352,7 @@ Use participant-level variation for standard errors.
 ::::
 
 ::: {.notes}
-11:05–12:05 · 1:00. Participants are independent units; visits are dependent. Cross-fit the whole procedure. For a fixed start, average scores and estimate variance across people. The application pools starts with participant-level ratio standard errors. Fixed-horizon asymptotic normality requires square-integrable scores and fold-specific L2 convergence. Known propensities avoid propensity-fitting product-rate conditions. This theory does not cover the pooled adaptive arm. Source: main.tex large-sample theory and application.
+11:45–12:25 · 0:40. Participants are independent units; visits are dependent. Cross-fit the whole procedure. For a fixed start, average scores and estimate variance across people. The application pools starts with participant-level ratio standard errors. Fixed-horizon asymptotic normality requires square-integrable scores and fold-specific L2 convergence. Known propensities avoid propensity-fitting product-rate conditions. This theory does not cover the pooled adaptive arm. Source: main.tex large-sample theory and application.
 :::
 
 ## The future-score control helps when responsiveness changes {.compact .center-math .mechanism-regimes}
@@ -357,7 +378,7 @@ Each percent reduction uses the preceding estimator's variance as its denominato
 :::
 
 ::: {.notes}
-12:05–13:35 · 1:30. This simulation holds the analysis and follow-up length fixed and changes the treatment mechanism. The horizon is 40, the tilt starts at 21 and the outcome is terminal. In the middle panel treatment shifts the state and the shift persists, but the next treatment still has an additive effect. The true F term is zero. On the right, the current state modifies the next treatment effect. C buys roughly 40 to 48 percent relative to tail augmentation. F buys another 9 to 13 percent relative to C. Each cell uses 1,000 replicates with common folds and fits. The full F correction includes pre-start decisions that change later states.
+12:25–13:55 · 1:30. This simulation holds the analysis and follow-up length fixed and changes the treatment mechanism. The horizon is 40, the tilt starts at 21 and the outcome is terminal. In the middle panel treatment shifts the state and the shift persists, but the next treatment still has an additive effect. The true F term is zero. On the right, the current state modifies the next treatment effect. C buys roughly 40 to 48 percent relative to tail augmentation. F buys another 9 to 13 percent relative to C. Each cell uses 1,000 replicates with common folds and fits. The full F correction includes pre-start decisions that change later states.
 :::
 
 ## How does more prompting affect future app opening? {.compact}
@@ -373,7 +394,7 @@ Increasing all future send odds ($g=1$). For starts in **months 3–4**, the aug
 :::
 
 ::: {.notes}
-13:35–14:55 · 1:20. Start with the fixed-policy arm. The outcome is the proportion of recorded opportunities with an app opening within 30 minutes, from the starting visit through follow-up. Read the dark points for complete-utility augmentation. In the middle phase, the estimated slope is positive and its pointwise interval just clears zero. The first and last augmented intervals include zero. These are slopes per unit log-odds tilt. A small tilt of .1 would multiply the slope by .1 for a first-order approximation. A comparison of the phases would require a separate contrast. Now turn to personalized delivery and ask what happens when the app follows its learned preferences more closely.
+13:55–15:15 · 1:20. Start with the fixed-policy arm. The outcome is the proportion of recorded opportunities with an app opening within 30 minutes, from the starting visit through follow-up. Read the dark points for complete-utility augmentation. In the middle phase, the estimated slope is positive and its pointwise interval just clears zero. The first and last augmented intervals include zero. These are slopes per unit log-odds tilt. A small tilt of .1 would multiply the slope by .1 for a first-order approximation. A comparison of the phases would require a separate contrast. Now turn to personalized delivery and ask what happens when the app follows its learned preferences more closely.
 :::
 
 ## Exploratory estimates suggest lower engagement and lower SBP {.compact .logged-amplification}
@@ -404,76 +425,48 @@ Increase odds where the logged send probability exceeds $0.8$; decrease them bel
 :::
 
 ::: {.notes}
-14:55–16:05 · 1:10. In the personalized arm, amplify the learned rule: raise send odds when the logged probability exceeds .8 and lower them when it falls below .8. Clipping limits the direction to plus or minus one. In both phases the app-opening slope is negative and the SBP-improvement slope is positive. Positive improvement means lower final blood pressure under the historical baseline adjustment. These are exploratory local slopes. The reported intervals omit dependence across people from the pooled learner. LowSalt4Life asked whether to send a prompt. Suppose the app can follow up with a conversation. What should it say once someone answers?
+15:15–16:25 · 1:10. In the personalized arm, amplify the learned rule: raise send odds when the logged probability exceeds .8 and lower them when it falls below .8. Clipping limits the direction to plus or minus one. In both phases the app-opening slope is negative and the SBP-improvement slope is positive. Positive improvement means lower final blood pressure under the historical baseline adjustment. These are exploratory local slopes. The reported intervals omit dependence across people from the pooled learner. LowSalt4Life asked whether to send a prompt. Suppose the app can follow up with a conversation. What should it say once someone answers?
 :::
 
-## AI Health Coach: behavior change through guided stochastic conversation {.paper-showcase .compact}
+## From when to prompt to what an AI coach says {.talk20-insert .health-replay-review}
 
-::: {.eyebrow}
-Extension · Peering into the black box
-:::
+```{=html}
 
-:::: {.paper-pair}
-
-::: {.paper-card}
-::: {.paper-image}
-![](figures/research/llm/nature-health-agent.png){alt="Screenshot of Maxwell Xu’s publication listing for The anatomy of a personal health agent in Nature."}
-:::
-
-::: {.paper-citation}
-Heydari et al. · [*Nature*, 2026](https://doi.org/10.1038/s41586-026-11161-8)
-
-Maxwell A. Xu, coauthor
-:::
-:::
-
-::: {.paper-card}
-::: {.paper-image}
-![](figures/research/llm/bloom-first-page.png){alt="Screenshot of Bloom’s official project page, for the health-coaching paper including Emma Brunskill."}
-:::
-
-::: {.paper-citation}
-Jörke et al. · [*Bloom*, arXiv:2510.05449](https://arxiv.org/abs/2510.05449)
-
-Emma Brunskill, coauthor
-:::
-:::
-
-::::
-
-::: {.figure-caption}
-Which response behaviors improve later outcomes for the person being coached?
-:::
+      <p class="sequence-intro">Reply probabilities may be unknown; we can still sample again at the same history.</p>
+      <div class="replay-diagram" role="img" aria-label="The actual conversation proceeds from history H t to reply R t, then user follow-up in history H t plus 1, reply R t plus 1, further turns and a later outcome Y. Separate dashed branches from each actual history produce independent replays R prime t and R prime t plus 1. Replays do not continue and do not enter later histories.">
+        <div class="sequence-label">Actual conversation</div>
+        <svg class="replay-connectors" viewBox="0 0 1136 410" aria-hidden="true"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#587189"/></marker></defs><path d="M163 128 H185"/><path d="M403 128 H425"/><path d="M583 128 H605"/><path d="M824 128 H866" stroke-dasharray="3 5"/><path class="replay-branch" d="M80 220 V328 H185"/><path class="replay-branch" d="M505 220 V328 H605"/></svg>
+        <div class="conversation-node history-one"><span class="small-label">History <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="H_{t}"><semantics><msub><mi>H</mi><mi>t</mi></msub><annotation encoding="application/x-tex">H_{t}</annotation></semantics></math></span><p>“I skipped<br>my walk<br>again.”</p></div>
+        <div class="conversation-node actual-one"><span class="small-label">Reply <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="R_{t}"><semantics><msub><mi>R</mi><mi>t</mi></msub><annotation encoding="application/x-tex">R_{t}</annotation></semantics></math></span><p>“What got<br>in the way?”</p><span class="node-score"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="f(R_t)=1"><semantics><mrow><mrow><mi>f</mi><mrow><mo>(</mo><msub><mi>R</mi><mi>t</mi></msub><mo>)</mo></mrow></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f(R_t)=1</annotation></semantics></math></span></div>
+        <div class="conversation-node history-two"><span class="small-label">History <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="H_{t+1}"><semantics><msub><mi>H</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">H_{t+1}</annotation></semantics></math></span><p>“Work<br>ran late.”</p></div>
+        <div class="conversation-node actual-two"><span class="small-label">Reply <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="R_{t+1}"><semantics><msub><mi>R</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><annotation encoding="application/x-tex">R_{t+1}</annotation></semantics></math></span><p>“What gets in<br>the way at<br>lunchtime?”</p><span class="node-score"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="f(R_{t+1})=1"><semantics><mrow><mrow><mi>f</mi><mrow><mo>(</mo><msub><mi>R</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>)</mo></mrow></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f(R_{t+1})=1</annotation></semantics></math></span></div>
+        <div class="conversation-node later-outcome"><span class="small-label">Later outcome <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="Y"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math></span><p>Walking over<br>the following<br>week</p></div>
+        <div class="conversation-node replay-one"><span class="small-label">Replay <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="R'_{t}"><semantics><msup><msub><mi>R</mi><mi>t</mi></msub><mo>′</mo></msup><annotation encoding="application/x-tex">R'_{t}</annotation></semantics></math></span><p>“Try a short<br>walk tomorrow.”</p><span class="node-score"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="f(R'_t)=0"><semantics><mrow><mrow><mi>f</mi><mrow><mo>(</mo><msup><msub><mi>R</mi><mi>t</mi></msub><mo>′</mo></msup><mo>)</mo></mrow></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(R'_t)=0</annotation></semantics></math></span></div>
+        <div class="conversation-node replay-two"><span class="small-label">Replay <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="R'_{t+1}"><semantics><msup><msub><mi>R</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>′</mo></msup><annotation encoding="application/x-tex">R'_{t+1}</annotation></semantics></math></span><p>“Try a walk<br>at lunchtime.”</p><span class="node-score"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="f(R'_{t+1})=0"><semantics><mrow><mrow><mi>f</mi><mrow><mo>(</mo><msup><msub><mi>R</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>′</mo></msup><mo>)</mo></mrow></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(R'_{t+1})=0</annotation></semantics></math></span></div>
+        <div class="replay-end">One fresh draw<br>at each actual history.<br><strong>No replay continuation.</strong></div>
+      </div>
+      <p class="feature-definition"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="f(R)"><semantics><mrow><mi>f</mi><mrow><mo>(</mo><mi>R</mi><mo>)</mo></mrow></mrow><annotation encoding="application/x-tex">f(R)</annotation></semantics></math> = 1 if the reply asks about a barrier, 0 otherwise.</p>
+      <p class="citation">Illustrative dialogue and outcome. Replays use the same response law and full conversation history.</p>
+```
 
 ::: {.notes}
-16:05–16:30 · 0:25. In LowSalt4Life the action was whether to send a prompt. A health coach can also choose what to say when a person answers. These two examples motivate a question about coaching: if the coach asked a different kind of question more often, would that change what the person does later?
+16:25–17:15 · 0:50. The action is now an AI coach's reply. We may not know its conditional probability, but we can ask the same generator to draw again at the same full history. That fresh draw is replay. Trace the actual conversation across the top: user message, sampled reply, user follow-up, another sampled reply, then a later outcome. Each history contains all preceding actual turns, not just the displayed quote. The dotted segment stands for later turns. Each dashed branch draws a fresh reply at that actual history using the original conditional response law. In particular, the second replay conditions on the actual first reply and actual user follow-up, never on the first replay. These are separate local draws, not a simulated alternative conversation. Only the actual sequence supplies Y. Score the same fixed response-only feature on each pair, then sum their weighted differences on the next slide. Dialogue, feature values and the walking endpoint are illustrative. Replays must match the model, generation settings and relevant generator state and be independent of the actual continuation. Source: general_action_replay_efficiency.tex, sampling experiment; longer-talk coaching sequence.
 :::
 
-## From choosing when to prompt to choosing what to say {.compact .center-math}
+## Fresh replay identifies the future-path slope {.talk20-insert .replay-math-review}
 
-A health coach could ask about a missed walk or suggest a time for the next one. Which reply it chooses can change the rest of the conversation.
+```{=html}
 
-::: {.note}
-[A measured outcome in NeurIPS peer review]{.label}
-
-A reviewer consults an AI assistant before submitting a review. If the assistant more often qualifies uncertain claims, how would the area chair's quality score $Y$ change?
-:::
-
-::: {.mathframe}
-
-$$
-\theta_f=\mathbb E\!\left[Y\sum_u
-\{f(H_u,R_u)-f(H_u,R'_u)\}\right].
-$$
-
-::: {.gloss}
-$f$ scores a reply feature. An independent replay $R'_u$ from the same reply distribution at the same history supplies the centering term.
-:::
-
-:::
+      <p class="math-intro">A small tilt changes the response distribution at each future turn.</p>
+      <div class="fresh-replay-equation"><span class="small-label">Exponential tilt from the chosen start</span><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="q_{u,\varepsilon}(dr\mid h)\propto\exp\{\varepsilon g(h)f(r)\}p_u(dr\mid h)"><semantics><mrow><msub><mi>q</mi><mrow><mi>u</mi><mo>,</mo><mi>ε</mi></mrow></msub><mrow><mo>(</mo><mrow><mi>d</mi><mi>r</mi><mo>|</mo><mi>h</mi></mrow><mo>)</mo></mrow><mo>∝</mo><mi>exp</mi><mrow><mo>{</mo><mrow><mi>ε</mi><mrow><mi>g</mi><mrow><mo>(</mo><mi>h</mi><mo>)</mo></mrow></mrow><mrow><mi>f</mi><mrow><mo>(</mo><mi>r</mi><mo>)</mo></mrow></mrow></mrow><mo>}</mo></mrow><msub><mi>p</mi><mi>u</mi></msub><mrow><mo>(</mo><mrow><mi>d</mi><mi>r</mi><mo>|</mo><mi>h</mi></mrow><mo>)</mo></mrow></mrow><annotation encoding="application/x-tex">q_{u,\varepsilon}(dr\mid h)\propto\exp\{\varepsilon g(h)f(r)\}p_u(dr\mid h)</annotation></semantics></math></div>
+      <p class="slope-intro">Independent same-law replay gives the local slope</p>
+      <div class="result-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="\theta_{f,g}=\mathbb E\left[Y\sum_{u=t}^T g(H_u)\{f(R_u)-f(R'_u)\}\right]"><semantics><mrow><msub><mi>θ</mi><mrow><mi>f</mi><mo>,</mo><mi>g</mi></mrow></msub><mo>=</mo><mi>𝔼</mi><mo>[</mo><mi>Y</mi><munderover><mo>∑</mo><mrow><mi>u</mi><mo>=</mo><mi>t</mi></mrow><mi>T</mi></munderover><mrow><mi>g</mi><mrow><mo>(</mo><msub><mi>H</mi><mi>u</mi></msub><mo>)</mo></mrow></mrow><mrow><mo>{</mo><mrow><mrow><mi>f</mi><mrow><mo>(</mo><msub><mi>R</mi><mi>u</mi></msub><mo>)</mo></mrow></mrow><mo>−</mo><mrow><mi>f</mi><mrow><mo>(</mo><msup><msub><mi>R</mi><mi>u</mi></msub><mo>′</mo></msup><mo>)</mo></mrow></mrow></mrow><mo>}</mo></mrow><mo>]</mo></mrow><annotation encoding="application/x-tex">\theta_{f,g}=\mathbb E\left[Y\sum_{u=t}^T g(H_u)\{f(R_u)-f(R'_u)\}\right]</annotation></semantics></math></div>
+      <p class="math-key"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="f(R)"><semantics><mrow><mi>f</mi><mrow><mo>(</mo><mi>R</mi><mo>)</mo></mrow></mrow><annotation encoding="application/x-tex">f(R)</annotation></semantics></math> scores the reply; <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" aria-label="g(H)"><semantics><mrow><mi>g</mi><mrow><mo>(</mo><mi>H</mi><mo>)</mo></mrow></mrow><annotation encoding="application/x-tex">g(H)</annotation></semantics></math> specifies where and in which direction to tilt.</p>
+      <p class="assumption">Fresh replays are independent of the actual continuation, conditional on each full history.</p>
+```
 
 ::: {.notes}
-16:30–17:35 · 1:05. In LowSalt4Life we centered the send decision by subtracting its known probability. For a text reply, we center a feature by subtracting its average over the replies the assistant could have given at this turn. One independent replay from the same conditional law at the same history, including model and generation settings, supplies an unbiased draw for that term. Only the actual conversation needs a downstream outcome. In the reviewing study, that outcome is the area chair's score of the final review. Consider a small tilt toward replies that qualify uncertain claims. The next figure shows that slope alongside the other reply features.
+17:15–18:05 · 0:50. Read the upper equation as an exponential tilt of the full reply distribution from t onward. Hold f and g fixed. Positive epsilon favors larger f where g is positive, smaller f where g is negative, and leaves the rule unchanged where g is zero. Earlier policy rules are unchanged. Theta is the derivative of expected Y at epsilon zero. Just as the binary score subtracts the known send probability, the response score subtracts its conditional feature mean. Fresh independent same-law replay supplies an unbiased draw of that mean, yielding the lower equation. A response-only f still has a history-dependent mean. Given the complete actual trajectory O, the contract is L(R'_u|O)=p_u(.|H_u); this justifies multiplying by actual Y. Each g(H_u) multiplies both features at that history. General f(H,R) is also allowed. The identity describes the target; the subsequent NeurIPS plot uses the saved Q estimator. In that analysis, f_j(R)=a_j^T z(R) is the fixed semantic score and g(H)=I_review(H) is the review-request gate. Sources: feature_definitions.json; general_action_replay_efficiency.tex, sampling experiment and target.
 :::
 
 ## NeurIPS: Case Study in Review Quality {.llm-gradients}
@@ -491,7 +484,7 @@ All eight semantic intervals include zero in the 48-coordinate simultaneous band
 :::
 
 ::: {.notes}
-17:35–18:35 · 1:00. The rows compare small changes of equal size in the reply policy. Look at uncertainty language. Its estimated slope is +.169, with a pointwise interval of .030 to .309. The seven other semantic intervals include zero. In the simultaneous band, all eight include zero. Flesch reading was evaluated separately. The exploratory analysis used one replay per turn and grouped inference by area chair. A tilt can move correlated text features together. Treat these directions as candidates for a follow-up experiment.
+18:05–19:05 · 1:00. The setting is AI-assisted peer review: a reviewer consults an assistant before submitting a review, and an area chair scores the final review. Here g is the fixed review-request gate and f is a fixed reply feature. The rows compare small changes of equal size in the reply policy. Look at uncertainty language. Its estimated slope is +.169, with a pointwise interval of .030 to .309. The seven other semantic intervals include zero. In the simultaneous band, all eight include zero. Flesch reading was evaluated separately. The exploratory analysis used one replay per turn and grouped inference by area chair. A tilt can move correlated text features together. Treat these directions as candidates for a follow-up experiment.
 :::
 
 ## Thank you {.compact}
@@ -505,5 +498,5 @@ Key takeaways
 :::
 
 ::: {.notes}
-18:35–19:00 · 0:25. On the left, the slope tells us how downstream value responds as we start to change future decisions. On the right, notice where the reference comes from. For a prompt we know its send probability. For a reply we can draw again at the same history. Both let us ask which small change is worth testing next. Thank you.
+19:05–19:30 · 0:25. On the left, the slope tells us how downstream value responds as we start to change future decisions. On the right, notice where the reference comes from. For a prompt we know its send probability. For a reply we can draw again at the same history. Both let us ask which small change is worth testing next. Thank you.
 :::

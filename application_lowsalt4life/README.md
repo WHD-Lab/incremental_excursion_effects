@@ -1,6 +1,6 @@
 # LowSalt4Life application
 
-Code for the current paper's LowSalt4Life 2 estimates, Figure 2, activation-policy
+Code for the current paper's LowSalt4Life 2 estimates, the prior-engagement figure, activation-policy
 analysis, and supporting backward-fit sensitivity. Participant data are private;
 this repository contains reviewed aggregates and a small artificial test fixture.
 
@@ -14,7 +14,7 @@ routines used by both this application and the simulations.
 
 | Paper component | Command module | Reviewed aggregates |
 | --- | --- | --- |
-| Main engagement/SBP estimates, Figure 2, signed directions, and supplemental C/F comparisons | `application_lowsalt4life.compare_pooled` | [pooled](../results/application/pooled/) |
+| Main engagement/SBP estimates, the prior-engagement figure, signed directions, and supplemental C/F comparisons | `application_lowsalt4life.compare_pooled` | [pooled](../results/application/pooled/) |
 | Policy updates for alternative day-0/60/120 activations; main result and supplement | `application_lowsalt4life.analyze_activation_policy` | [activation_policy](../results/application/activation_policy/) |
 | Supplemental stage-specific backward-fit diagnostics | `application_lowsalt4life.compare_recursive` | [recursive_sensitivity](../results/application/recursive_sensitivity/) |
 
@@ -23,7 +23,7 @@ writes to a new private output directory and leaves the manuscript unchanged.
 `compare_pooled` verifies approved marginal estimates and paired comparisons
 against the immutable five-file aggregate reference under
 `results/application/pooled/reference/` before releasing a completed review bundle.
-Figure 2 groups those same held-out predictions without refitting by stratum.
+The prior-engagement figure groups those same held-out predictions without refitting by stratum.
 
 ## Estimation code map
 
@@ -31,7 +31,7 @@ Figure 2 groups those same held-out predictions without refitting by stratum.
 | --- | --- |
 | `compare_efficiency.prepare_data` and `analysis` preparation helpers | Probability filtering, ordered visit histories, directions, utilities, and pooled Q feature construction |
 | `efficiency_comparison` | Current pooled complete-utility Q fits, nested C/F controls, participant phase-ratio inference, and same-fit curves |
-| `render_pooled` | Aggregate paper tables and Figure 2 inputs |
+| `render_pooled` | Aggregate paper tables and the prior-engagement figure inputs |
 | `policy_activation` and `policy_optimization` | Pooled gradients and joint covariance for one activation per participant, followed by the uncertainty-aware update |
 | `analyze_activation_policy` and `render_activation_policy` | Policy execution/export and aggregate summary rendering |
 | `recursive_comparison` and `render_recursive` | Separate stop-aware backward-fit sensitivity and its aggregate outputs |

@@ -1,0 +1,98 @@
+{
+  "date": "2026-11-13",
+  "purpose": "Implement the six approved JRSSB manuscript revisions using retained results; no new analyses or theory",
+  "commands": [
+    "pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex",
+    "bibtex main",
+    "pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error supplement.tex",
+    "bibtex supplement",
+    "Repeat pdflatex for both documents until references stabilize",
+    "python results/verify.py",
+    "python -m simulation_study.manifest --check",
+    "git diff --check"
+  ],
+  "source_sha256": {
+    "main.tex": "0c96e708081c7dc2a3d4ebfab1137a419903ac22a29fdc335b9cffa7a83a61b3",
+    "supplement.tex": "669ac9be09e8784e9b115ca74237bcbdc442bb8eb258d8dc863db9eb910a0266",
+    "efficiency_benchmarks.tex": "7a2772c587a9ea7800da484f27fb65888e4abbb53ba580e627599f41c8f9be50",
+    "main.bib": "7d0878a7db06de0b4105c99558e0143e35fa4b8e6d8ca4ce5299857228bda0da"
+  },
+  "outputs": {
+    "main.pdf": {
+      "pages": 34,
+      "sha256": "f4f0b9d1143e67417a543c18f8011f4a90d51de90468094ad1d4ab9d6fe1db9c"
+    },
+    "supplement.pdf": {
+      "pages": 37,
+      "sha256": "b3f93cb1c16ecb95527a2b3f67ad1960e517828dbae3afd332f5f4eeabdb65ae"
+    }
+  },
+  "previous_page_counts": {
+    "main.pdf": 35,
+    "supplement.pdf": 35
+  },
+  "checks": {
+    "retained_artifacts": 154,
+    "saved_runs": 8,
+    "simulation_families": 5,
+    "undefined_references_or_citations": 0,
+    "label_rerun_warnings": 0,
+    "overfull_boxes": 0,
+    "underfull_boxes": 0,
+    "source_and_table_checks": {
+      "reference_labels": 107,
+      "missing_references": [],
+      "duplicate_labels": [],
+      "efficiency_table_cells_verified": 30,
+      "cohort_counts_verified": [
+        [
+          "month_0_2",
+          101,
+          100,
+          1615
+        ],
+        [
+          "month_3_4",
+          101,
+          94,
+          1570
+        ],
+        [
+          "month_5_6",
+          101,
+          83,
+          1646
+        ]
+      ],
+      "simulation_section": {
+        "before": {
+          "table": 3,
+          "figure": 1,
+          "source_words_approx": 746
+        },
+        "after": {
+          "table": 1,
+          "figure": 0,
+          "source_words_approx": 685
+        }
+      }
+    },
+    "visual_review": {
+      "main": "All 34 pages checked in contact sheets; revised introduction, methods, efficiency comparison, simulation table, application, and discussion inspected at higher resolution",
+      "supplement": "All 37 pages checked in contact sheets; cohort text and relocated tables/figure inspected at higher resolution"
+    },
+    "benign_build_warnings": [
+      "epstopdf: shell escape intentionally disabled; no EPS conversion required",
+      "BibTeX: existing trella2025deployed entry contains both volume and number"
+    ]
+  },
+  "analysis_status": {
+    "new_simulations": false,
+    "new_theory": false,
+    "application_reanalysis": false,
+    "participant_data_accessed": false,
+    "analysis_code_changed": false,
+    "saved_numerical_artifacts_changed": false,
+    "test_suite": "Not rerun: manuscript and navigation documentation only; retained-result and manifest checks passed"
+  }
+}

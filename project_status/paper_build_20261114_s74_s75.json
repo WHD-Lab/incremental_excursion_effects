@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-14",
+  "purpose": "S7.4-S7.5 revision for author review: SARSA/Expected Sarsa comparison, expanded Proposition S4 proof, explicit C versus F scope, and policy-gradient attribution",
+  "source_sha256": {
+    "main.tex": "bff3c5fe9506acf1ef7e6d8eeac941df61cd18d38726614a1ceeb72224688259",
+    "supplement.tex": "035855db747b4aefbafc202dfa8d7419e5765e8ef46953fe9636e86fc4e28733",
+    "efficiency_benchmarks.tex": "7a2772c587a9ea7800da484f27fb65888e4abbb53ba580e627599f41c8f9be50",
+    "main.bib": "6cbf7a2f3788bcc59945146cf15e2cfe78db72c3b000d9303124ee1025598304"
+  },
+  "outputs": {
+    "main.pdf": {
+      "pages": 34,
+      "sha256": "d537319e6a8bcad5b3c83366e4fdf54bc99fa8abe465e2c6778ac83fd3504e55"
+    },
+    "supplement.pdf": {
+      "pages": 40,
+      "sha256": "ff22d27af45725ff0faa9ec01ec1f985409c2efaa032491edc8e3712a2a24631"
+    }
+  },
+  "review_locations": {
+    "supplement": "S7.4-S7.5: pages 19-24; Proposition S4 and proof: pages 20-21",
+    "main": "Updated cross-reference: page 19"
+  },
+  "commands": [
+    "pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error supplement.tex",
+    "bibtex supplement",
+    "pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex and supplement.tex (two alternating passes)",
+    "python scratch/s74_s75_review_20261114/check_revision.py",
+    "pdftoppm rendering and visual inspection"
+  ],
+  "checks": {
+    "missing_references": [],
+    "duplicate_labels": [],
+    "new_trailing_whitespace": 0,
+    "supplement_changes_confined_to_S74_S75": true,
+    "finite_tree_trajectory_start_checks": 768,
+    "finite_tree_cases": "Three starts; stochastic and structural assignments; signed history-dependent directions; arbitrary ordinary and derivative working regressions",
+    "identities_checked": [
+      "MC = accumulated Sarsa",
+      "MC - C = accumulated Expected Sarsa",
+      "TD - F = derivative representation",
+      "All working scores have direct-score expectation"
+    ],
+    "maximum_absolute_error": 8.881784197001252e-16,
+    "undefined_references_or_citations": 0,
+    "label_rerun_warnings": 0,
+    "overfull_or_underfull_boxes": 0,
+    "visual_review": "Supplement pages 19-25 at full-page scale, pages 21-40 in contact sheets, and main page 19 inspected; no clipping, overlapping, or broken equations found."
+  },
+  "preexisting_whitespace_findings": [
+    "main.tex:433: trailing whitespace.",
+    "+The same augmentation applies to the complete utility by replacing $U_{t,u}^{\\mathrm{tail}}$ and $Q_{t,u}$ in \\eqref{eq:aug-score-tail-main} with $U_t$ and a working regression $m_{t,u}$ for $\\E(U_t\\given H_u,A_u)$ (Supplementary Proposition~\\ref{prop:full-augmented}). ",
+    "main.tex:434: trailing whitespace.",
+    "+% When the utility prefix is predictable, setting $m_{t,u}=U_{t,u-1}^{\\mathrm{pre}}+Q_{t,u}$ gives exactly the tail estimating equation. ",
+    "talks/theme/michigan-talk.css:193: new blank line at EOF."
+  ],
+  "build_warning": "epstopdf reports intentionally disabled shell escape; no EPS conversion needed",
+  "renderer_warnings": "Poppler reported missing display fonts Symbol/ArialUnicode while rendering downstream pages; rendered pages were inspected without observed visual defects.",
+  "scope": {
+    "source_files_changed": [
+      "supplement.tex",
+      "main.tex"
+    ],
+    "new_tests_in_test_suite": false,
+    "analysis_code_changed": false,
+    "saved_results_changed": false,
+    "private_data_accessed": false,
+    "preexisting_working_tree_changes_preserved": true,
+    "full_test_suite": "Not rerun; manuscript-only change, with targeted algebra and build validation."
+  }
+}

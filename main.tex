@@ -86,7 +86,7 @@
 } \fi
 
 \begin{abstract}
-In sequentially randomized trials, investigators often want to know whether changing intervention delivery throughout the remaining follow-up would improve a cumulative or distal outcome, when to begin that change, and for whom. We define a future-path incremental excursion effect as the derivative of expected downstream utility under a prespecified log-odds tilt of future treatment probabilities. The parameter is local to the randomized trial policy while allowing treatment changes across the remaining path. Its representation as a sum of centered treatment scores supports inference without products of future importance weights or a Markov restriction on the observed history. We develop cross-fitted continuation-regression estimators and moderation analyses, with fixed-horizon asymptotic normality under working regression limits. We characterize the value of known randomization through local, past-score, and future-score controls, and show which components our practical estimators recover. This connects valid inference under working regressions to semiparametric efficiency theory. These effects also support cautious, first-order policy updates. A LowSalt4Life 2 application illustrates the scientific question through long-run average engagement and systolic blood pressure.
+In sequentially randomized trials, investigators often want to know whether changing intervention delivery throughout the remaining follow-up would improve a cumulative or distal outcome, when to begin that change, and for whom. We define a future-path incremental excursion effect as the derivative of expected downstream utility under a prespecified log-odds tilt of future treatment probabilities. The parameter is local to the randomized trial policy while allowing treatment changes across the remaining path. Its centered-score representation supports inference without products of future importance weights or a Markov restriction on the observed history. We develop cross-fitted continuation-regression estimators and moderation analyses, with fixed-horizon asymptotic normality under working regression limits. A decomposition into local, past-score, and future-score controls characterizes the value of known randomization and separates valid working-regression inference from semiparametric efficiency. Matched simulations show when additional controls improve precision. These effects also support cautious, first-order policy updates. In LowSalt4Life 2, augmented engagement estimates are positive but uncertain, while the primary systolic blood pressure dosage analyses are inconclusive.
 \end{abstract}
 
 \noindent%
@@ -106,20 +106,20 @@ While analysis of MRTs has focused extensively on treatment effects on proximal 
 
 One natural approach compares treatment policies, maps from observed history to treatment probabilities. Direct importance-weighted estimation of a distant policy's value can become unstable as products accumulate over many future randomizations. Regression, value-function, and density-ratio methods offer alternative approaches \citep{liu2018breaking,kallus2019double,luckett2016estimating}; their assumptions and efficiency depend on the statistical model, and non-Markov policy-gradient theory also allows the full observed history \citep{kallus2020policygradient}. Here the scientific target is a specified incremental change around the trial policy. This target makes it possible to ask about the remaining treatment path without requiring a comparison with a distant regime.
 
-Recent work on distal causal excursion effects reduces the reliance on assumptions by comparing distal outcomes under a 1-step treatment excursion at time~$t$ \citep{qian2025distal}. Our goal is to also require minimal assumptions but account for the future treatment path, not just treatment at time~$t$.
+Distal causal excursion effects compare downstream outcomes under a one-time treatment excursion at decision time $t$ \citep{qian2025distal}. We instead consider a specified change in treatment delivery from $t$ through the remaining follow-up. This shifts the scientific question from the downstream effect of one treatment decision to the local effect of changing the future treatment path.
 To this end, we propose a future-path incremental excursion effect. Starting at decision time $t$, the parameter is the local derivative of expected downstream utility under a log-odds tilt of treatment probabilities from time $t$ through the end of follow-up. The direction of the tilt is prespecified, scientifically motivated, and may depend on the observed history. Our notion of local is therefore distinct.  A standard excursion contrast considers treatment changes that are local in time but allowed to vary greatly from the randomization policy, whereas our derivative is local to the observed randomized policy but considers the entire future-treatment path. 
 
 \subsection{Related work and contributions}
 \label{sec:related-contributions}
 
-The future-path derivative builds on incremental propensity-score interventions \citep{kennedy2019incremental,bonvini2021incremental}, within the broader literature on stochastic interventions and modified treatment policies that change treatment delivery relative to the observed treatment process \citep{munoz2012population,haneuse2013estimation,young2014identification,diaz2023lmtp}.
+The future-path derivative builds on incremental propensity-score interventions \citep{kennedy2019incremental,bonvini2021incremental}, within the broader literature on stochastic interventions and modified treatment policies \citep{munoz2012population,haneuse2013estimation,young2014identification,diaz2023lmtp}.
 
 Derivatives of incremental interventions have also been studied for a single treatment decision. \citet{zhou2025marginalinterventionaleffects} consider marginal interventional effects normalized by the induced change in treatment prevalence, while \citet{mcclean2024conditional} develop conditional incremental derivative effects and methods for assessing their heterogeneity. Here, we consider a prespecified, potentially history-dependent perturbation across the remaining treatment path, together with inference exploiting known sequential randomization.
 
-The future-path derivative is also a directional on-policy gradient \citep{williams1992simple,sutton2000policy}. Efficient non-Markov gradients, trajectory-wise controls, and doubly robust policy-gradient decompositions provide relevant foundations \citep{kallus2020policygradient,cheng2019trajcv,huang2020drpolicygradient}. Supplement~\ref{app:tail-efficiency} makes the estimator correspondences explicit.
+The future-path derivative is also a directional on-policy gradient \citep{williams1992simple,sutton2000policy}. Efficient non-Markov gradients, trajectory-wise controls, and doubly robust policy-gradient decompositions provide relevant foundations \citep{kallus2020policygradient,cheng2019trajcv,huang2020drpolicygradient}. \citet{lai2026dynamicmpe} develop doubly robust estimators of dynamic marginal policy effects under convolutional action perturbations; our focus is on future-path log-odds excursions and the efficiency gains available from known sequential randomization. Supplement~\ref{app:tail-efficiency} makes the estimator correspondences explicit.
 % Behavior-relative policy targets also explain why knowing the assignment law can change the efficiency bound \citep{kallus2020naturalpolicy}.
 
-Our contributions surround defining the future-path causal excursion effect for sequentially randomized trials, establishing estimators and efficiency theory, and its use in local policy update recommendations. First, we connect a downstream utility, a starting time, and a scientifically specified direction to an interpretable local change in future delivery (Section~\ref{sec:id}). The derivative aggregates direction- and overlap-weighted one-time distal contrasts.  Second, we provide practical inference using known randomization and working continuation regressions, together with a distinction between history-dependent intervention directions and moderation by starting-time characteristics (Section~\ref{sec:estimation}). Third, we characterize the efficiency bound under known randomization and its difference from the bound when the trial-relative assignment law is unknown. We derive a representation that shows what the tail estimator recovers and what past-score and future-score corrections additionally require (Section~\ref{sec:efficiency}). This connects the role of the design to concrete estimation choices for the excursion question. A finite collection of directional effects also supports a cautious local policy update (Section~\ref{sec:policy-update}). Proofs, additional discussion of related literature, and detailed benchmarks are in the Supplementary Material.
+We formulate future-path policy derivatives as causal excursion targets indexed by starting time, downstream utility, and a prespecified intervention direction (Section~\ref{sec:id}). Our methodological contribution connects these targets to the information supplied by sequential randomization. We establish inference using working continuation regressions (Section~\ref{sec:estimation}) and characterize the difference between valid estimation and semiparametric efficiency through local, past-score, and future-score controls (Section~\ref{sec:efficiency}). This decomposition identifies the variation removed by ordinary augmentation, the additional correction available from the same fitted treatment contrasts, and the component requiring further regression. We also distinguish history-dependent intervention directions from moderation by starting-time characteristics. A finite collection of directional effects supports cautious policy updates based on simultaneous lower bounds for first-order improvement (Section~\ref{sec:policy-update}).
 
 \section{Setup and Estimand}
 \label{sec:setup}
@@ -259,7 +259,23 @@ g_u(H_u)\{A_u - p_u(H_u)\}
 
 % For simplicity, when the subscript is omitted, expectations are taken under the observed data law generated by the MRT randomization probabilities~$p$.
 % The resulting sum in Theorem~\ref{thm:score} and its simple dependence on $g_u (H_u) (A_u - p_u (H_u))$ is a property of the specified incremental tilt law $\{q_{u,\varepsilon}^g\}_{u=t}^{T}$, not a property of the utility. This is the result of our choice of the incremental tilt law. Specifically, it was chosen to be additive on the natural parameter scale exactly to produce this simple resulting form. The score of the product of the future treatment laws is the sum of these time-specific scores. Since the likelihood ratio $W_{t:T}^g(\varepsilon)$ equals one at $\varepsilon=0$, no product weight remains in the derivative. 
-% This approach extends to natural-parameter tilts of any exponential-family treatment law, yielding the same calculation with $A_u-p_u(H_u)$ replaced by the centered sufficient statistic.
+\begin{remark}[General treatment spaces]
+\label{rem:general-actions}
+The centered-score representation extends beyond binary treatments. For a known randomization law $p_k(da\given H_k)$, consider the exponential tilt
+\[
+q_{k,\varepsilon}(da\given H_k)
+\propto
+\exp\{\varepsilon g_k(H_k)h_k(H_k,a)\}\,p_k(da\given H_k),
+\]
+where $g_k$ and $h_k$ are bounded and prespecified. The corresponding score at $\varepsilon=0$ is
+\[
+s_k
+=g_k(H_k)\left[
+h_k(H_k,A_k)-\int h_k(H_k,a)\,p_k(da\given H_k)
+\right].
+\]
+Thus, the centered action feature replaces the Bernoulli residual $A_k-p_k(H_k)$. Taking $h_k(H_k,a)=a$ for binary treatment recovers the score used throughout this paper. Under the corresponding integrability conditions, the future-path derivative remains $\E\{U_t\sum_{k=t}^T s_k\}$. The estimation and efficiency arguments developed below extend to this setting under analogous regularity conditions. We focus on the binary case for simplicity and to match the application.
+\end{remark}
 
 % A corollary of Theorem~\ref{thm:score} is that the same differentiation argument applied one coordinate at a time gives the following decomposition.
 %
@@ -390,7 +406,7 @@ The main limitation of the direct estimator is variance. That is, when $U_t$ is 
 \subsection{Augmented estimation and continuation fitting}
 \label{sec:recursive-augmented}
 
-We next use working continuation regressions to remove predictable variation from the long-horizon utility. The augmented estimating equation permits different regression-fitting algorithms: backward regression uses the continuation recursion, whereas pooled working regressions share parameters across starting and future decision times. We first give the tail form. The full-utility form, using working regressions for $m_{t,u}(H_u,A_u)=\E(U_t\given H_u,A_u)$, is given in Proposition~\ref{prop:full-augmented} of Supplement~\ref{app:estimation}.
+We next use working continuation regressions to remove predictable variation from the long-horizon utility. We first give the tail estimating equation, then explain its complete-utility form and the choice between backward and pooled regression fitting.
 
 \begin{theorem}[Augmented tail estimating equation]
 \label{thm:augmented}
@@ -414,11 +430,11 @@ Let $\phi_t^{g,\mathrm{tail}}(O;Q)=\sum_{u=t}^{T}\phi_{t,u}^{\mathrm{tail}}(O;Q_
 \end{equation}
 \end{theorem}
 
-% The estimating equation is unbiased for any fixed working tail regressions satisfying the stated integrability conditions. The same conclusion holds conditionally for validation observations when the regressions are trained on independent participants, including the foldwise construction below. It does not assert finite-sample unbiasedness for arbitrary fits evaluated on their own training observations. Known randomization protects the target from working-regression misspecification; the regression choice governs precision, and an arbitrary working regression need not reduce variance. Even the true continuation regressions need not yield an efficient estimator, as Section~\ref{sec:efficiency} explains.
+The same augmentation applies to the complete utility by replacing $U_{t,u}^{\mathrm{tail}}$ and $Q_{t,u}$ in \eqref{eq:aug-score-tail-main} with $U_t$ and a working regression $m_{t,u}$ for $\E(U_t\given H_u,A_u)$ (Supplementary Proposition~\ref{prop:full-augmented}). 
+% When the utility prefix is predictable, setting $m_{t,u}=U_{t,u-1}^{\mathrm{pre}}+Q_{t,u}$ gives exactly the tail estimating equation. 
+% Backward regression and pooled regression are fitting strategies within this framework. Pooling shares regression parameters across starting and future decision times while allowing the fitted means to depend on both times and observed history. Known randomization preserves the target under working-regression misspecification, and participant-level cross-fitting supports inference under the stability conditions below. Regression choice governs precision; augmentation need not reduce variance for every working fit.
 
-% For a distal outcome, replace $U_{t,u}^{\mathrm{tail}}$ and $Q_{t,u}$ in \eqref{eq:aug-score-tail-main} by $U_t$ and $m_{t,u}$. Known randomization gives $\E[\{A_u-p_u(H_u)\}m_{t,u}(H_u,A_u)\given H_u]=p_u(H_u)\{1-p_u(H_u)\}\{m_{t,u}(H_u,1)-m_{t,u}(H_u,0)\}$, so the regression terms cancel in expectation for any integrable working $m_{t,u}$. Thus the recursion should be interpreted more generally as a backward sequence of continuation regressions, of which the additive tail-utility construction is a particularly convenient special case. 
  
-% The primary recursive estimators in the simulations use backward fitting; the application uses pooled complete-utility regressions to share information across sparsely supported decision times.
 
 \begin{remark}[Purely distal outcomes]
 \label{rem:distal-tail}
@@ -643,7 +659,7 @@ and $b_k^{\mathrm{tail}}=0$ for $k<t$. For a purely distal utility the utility p
 \label{sec:value-of-design}
 
 To measure the value of the known design, we next compare $\mathcal M_K$ with the model $\mathcal M_U$ that leaves the assignment probabilities unrestricted on randomized histories, keeps structural assignments with $p_k\in\{0,1\}$, and holds the direction fixed. 
-% In $\mathcal M_U$ the incremental intervention is reanchored to each law's own assignment probabilities. This specifies a trial-relative target even as the assignment law varies. 
+In $\mathcal M_U$, the incremental intervention is defined relative to each law's own assignment probabilities, while the utility and direction functions remain fixed. Thus, the comparison concerns the same assignment-relative parameter functional across the two models, with the assignment law fixed by design in $\mathcal M_K$ and unrestricted on randomized histories in $\mathcal M_U$.
 Write $m_{t,k}(H_k,a)=\E(U_t\given H_k,A_k=a)$, $\overline m_{t,k}(H_k)=\E(U_t\given H_k)$, $\delta_{t,k}=\Delta_kU_t$, and $G_{t,k}^g=\sum_{u\le k}\widetilde g_{t,u}e_u$, with $G_{t,0}^g=0$ and $G_{t,T}^g=G_t^g$. For $k=1,\ldots,T$, define
 \[
 L_{t,k}=\widetilde g_{t,k}(1-2p_k)\delta_{t,k},
@@ -723,7 +739,7 @@ Past-score correction recovers $C$ without an additional regression. With indepe
 $
 \widehat Z_{t,C}=\sum_{k=t+1}^TG_{t,k-1}^g\,\widehat\delta_{t,k}\,e_k
 $
-from the tail pseudo-outcome. This is the binary-treatment form of a trajectory-wise control variate \citep{cheng2019trajcv}. Supplement~\ref{app:mc-td} derives a connection to the temporal-difference learning. 
+from the tail pseudo-outcome. This is the binary-treatment form of a trajectory-wise control variate \citep{cheng2019trajcv}. Supplement~\ref{app:mc-td} shows how this correction replaces sampled next action values by their design averages in a temporal-difference representation of the score; the future-score term $F$ remains uncorrected.
 % It preserves the target under independent training. 
 % With true regressions it leaves excess variance $\sum_k\E(\sigma_k^2F_{t,k}^2)$, and is efficient when $F=0$. 
 % Removing $C$ can disturb cancellation with $F$; calibration on training participants permits partial or zero subtraction, with no finite-sample improvement guarantee.
@@ -745,7 +761,7 @@ Supplement~\ref{app:policy-gradient-efficiency-map} gives the full identity. At 
 
 The practical question is whether tail regression captures sufficient variation to ignore $C+F$, or whether there are worthwhile gains from incorporating additional learning of $C$ and $F$ respectively. 
 % Calibration can account for part of $F$ when it varies with $C$, so a nonzero $F$ alone does not justify another regression. 
-Section~\ref{sec:sim-estimators} examines each question in matched comparisons. The tail  leaves little room for improvement in one regime, past-score correction captures the useful gain in another, and a separate future-score regression adds precision when treatment changes the usefulness of later treatments. The fitted gains and their coverage limitations are detailed in Supplement~\ref{app:efficiency-benchmarks}.
+Section~\ref{sec:sim-estimators} examines these choices in matched comparisons, reporting precision and coverage together. Tail augmentation leaves little room for improvement in one regime, past-score correction captures the useful gain in another, and a separate future-score regression adds precision when treatment changes the usefulness of later treatments. Supplement~\ref{app:efficiency-benchmarks} gives the detailed benchmarks and sensitivity analyses.
 
 % The homogeneous persistent-state example in Supplement~\ref{app:persistent-prefix-mechanism} makes the size of these gains explicit. There $F=0$, so oracle past-score correction removes the remaining gap, but its size depends on treatment-induced changes relative to state and terminal noise; persistence alone does not ensure a large gain. 
 
@@ -851,93 +867,65 @@ Theorem~\ref{thm:pessimistic-update} controls the probability of recommending an
 
 \section{Simulation Study}
 \label{sec:sim}
-
-We now present three simulation studies. Section~\ref{sec:sim-motivation} contrasts a proximal causal excursion effect with the proposed derivative of a long-run utility. 
-Section~\ref{sec:sim-estimators} provides the main estimator comparison. 
-Section~\ref{sec:sim-moderation} shows how signed future-path directions can probe scientifically meaningful omitted heterogeneity beyond the variables used by the deployment policy. 
-
-\subsection{A motivating personalized-policy example}
-\label{sec:sim-motivation}
-
-We start with by distinguishing the proximal causal excursion effect~\citep{boruvka2018assessing} and our proposed approach. We simulate a two-state generative model where treatment has a homogeneous immediate benefit in one state, an observed baseline-type-specific immediate effect in the other that largely cancels marginally, and a treatment-induced state carryover. The full design is given in Supplement~\ref{app:sim-motivation}. We compare the common upward tilt $g_u(H_u)\equiv 1$ with the signed type-personalized tilt $g_u(H_u)=X$, where $X\in\{-1,1\}$ is the observed baseline type. Each tilt applies at every remaining decision time $u=t,\ldots,T$. We compute conditional future-path derivatives exactly from the known finite-state model and average them over each replicate's simulated histories. These are oracle plug-in summaries; the following simulations assess the performance of fitted estimators.
-
-\begin{table}[H]
-\centering
-\input{results/simulations/future_path/tables/sim_table_caption.tex}
-\caption{\SimMotivationTableCaption}
-\label{tab:sim-motivation}
-\resizebox{\columnwidth}{!}{\input{results/simulations/future_path/tables/sim_summary.tex}}
-\end{table}
-
-
-Table~\ref{tab:sim-motivation} shows that a small marginal proximal contrast can occur even when the future-path derivative is positive. The former averages opposite immediate effects in state~1; the latter evaluates a specified type-dependent change in future delivery and includes its downstream consequences. These are different scientific questions, and a proximal analysis could itself condition on the observed type. Figure~\ref{fig:sim-motivation} shows how starting time changes the length and composition of the perturbed path. The positive derivative for $g_u=X$ supports a sufficiently small change toward more treatment for type $1$ and less for type $-1$.
-
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.82\textwidth]{results/simulations/future_path/figures/sim_future_path_effects.pdf}
-\input{results/simulations/future_path/tables/sim_figure_caption.tex}
-\caption{\SimMotivationFigureCaption}
-\label{fig:sim-motivation}
-\end{figure}
-
-
-\subsection{Finite-sample performance of the proposed estimators}
 \label{sec:sim-estimators}
 
-We next examine practical estimation and the distinction between accurate continuation regression and efficiency.
+We next examine when the components of the efficiency decomposition produce useful gains in finite samples. Three regimes vary the treatment effect within a common longitudinal model while holding the fitting procedure fixed.  All comparisons use the same participant folds and continuation fits so we can isolate the contribution of the additional controls.
 
 \noindent\textit{Design.}
-We simulate trajectories for $n=300$ individuals over $T=100$ decision times under a micro-randomized trial with known randomization probability $p_t(H_t)=0.5$. The observed history contains a binary state, a lagged outcome, and a cumulative treatment-burden summary. Proximal outcomes follow a history-dependent Bernoulli model in which treatment effects vary with all three and the utility is the long-run average of the proximal outcomes. Results are based on $1000$ Monte Carlo replicates. Further details are given in Supplement~\ref{app:sim-estimators}.
+For $T=40$, let $L_1\sim N(0,1)$ and independently randomize $A_k\sim\mathrm{Bernoulli}(p)$ with $p=0.8$. The state and distal utility satisfy
+\[
+L_{k+1}=\rho L_k+(b+\kappa L_k)(A_k-p)+\eta_k,
+\qquad U=L_{T+1}+\epsilon,
+\]
+where $\rho=0.98$, $\eta_k\sim N(0,0.1^2)$, and $\epsilon\sim N(0,1)$, with mutually independent exogenous variables. The terminal state is observed only through $U$. We target the common upward log-odds derivative starting at $t=21$. The regimes use $(b,\kappa)=(0.10,0)$, $(0.50,0)$, and $(0.50,-0.30)$. In the first two, $F=0$; the larger treatment effect in the second makes $C$ useful. In the third, treatment changes the state on which later treatment effects depend, so $F$ is nonzero, including before $t$. Each regime uses $n=100$ and $300$, with $1000$ Monte Carlo replicates per cell. Exact moment recursions give the targets and efficiency bounds (Supplement~\ref{app:efficiency-benchmarks}).
 
 \noindent\textit{Estimators.}
-For each replicate we computed the direct score estimator, the recursive augmented estimator with five-fold cross-fitting, and that estimator with the $C$ and $C+F$ corrections. Esitmator with $C$ reuses their treatment contrasts and $F$ requires a separate backward derivative-continuation fit. We also report nonrecursive full-regression augmentation and the tail estimator with true continuation means as references.
-
-\noindent\textit{Results.}
-Table~\ref{tab:sim-estimators} reports bias, precision, coverage, and variance relative to the known-design efficiency bound. The recursive estimator nearly matched the oracle tail estimator, with variance about $1.03$ times the bound and coverage $0.946$. Here randomization is balanced, so Proposition~\ref{thm:tail-efficiency} identifies the oracle-tail variance with the unrestricted-assignment bound. Exact finite-state calculations put the oracle-tail variance at $1.0024$ times the known-design bound, leaving only about $0.24\%$ of tail variance available for further correction. Adding $C$ increased sampling variance by about $3.3\%$, and adding $F$ had negligible further effect; both refined estimators had coverage $0.947$. 
-% Paired Monte Carlo comparisons are recorded with the simulation outputs described in Supplement~\ref{app:sim-estimators}.
+We compare augmentation, augmentation $+C$, and augmentation $+C+F$, corresponding to the local, past-score, and future-score additions beyond the common value-baseline control in Table~\ref{tab:control-ladder}. For this distal utility, tail and full-utility augmentation coincide for the same continuation fits. Five-fold participant cross-fitting uses backward ordinary least squares on $(1,L_k,A_k,L_kA_k)$, a basis containing the true continuation means. The fitted action contrasts supply $C$ without another regression. A second backward pass on the same basis supplies $F$, including before the excursion start. Both corrections use unit coefficients. Standard errors are empirical participant-contribution standard deviations divided by $\sqrt n$; intervals use nominal $95\%$ normal cutoffs.
 
 \begin{table}[htbp]
 \centering
-\input{results/simulations/estimator_comparison/section72_caption.tex}
-\caption{\SectionTwoCaption\ ``Recursive tail'' denotes the recursive augmented estimator of Section~\ref{sec:recursive-augmented}.}
-\label{tab:sim-estimators}
-\resizebox{\columnwidth}{!}{\input{results/simulations/estimator_comparison/section72_summary.tex}}
-\end{table}
-
-\noindent\textit{When refinements help.}
-Table~\ref{tab:sim-estimators} is one illustrative regime in which the remaining efficiency gap is already small. Supplement~\ref{app:efficiency-benchmarks} constructs related simulations in which the refinements matter. With a larger, state-independent treatment effect, past-score correction reduces variance by $16$--$18\%$ relative to recursive augmentation, and learning $F$ leads to no further improvement.When treatment also changes the usefulness of later treatments, past-score correction reduces variance by $40$--$48\%$, and future-score correction supplies a further $9$--$13\%$ reduction relative to past-score correction alone. 
-% These simulation results show that gains are attainable, but do not show that the refinements should be preferred in every setting.
-
-
-\subsection{Richer histories and signed directions}
-\label{sec:sim-moderation}
-
-The third simulation uses a three-component state $S_t=(S_{1t},S_{2t},S_{3t})$ in which the deployment policy depends on only $S_{1t}$. The simulation is designed such that both $S_1$ and $S_{2}$ have a positive impact on the long-run average outcome while $S_3$ has no impact.  
-Two prespecified signed directions focus on the omitted components, $g_u^{(2)}(H_u)=2S_{2u}-1$ and $g_u^{(3)}(H_u)=2S_{3u}-1$.
-The first tilt reallocates treatment odds along a state that indexes long-run effect heterogeneity; the second applies the same reallocation to a null state. Table~\ref{tab:sim-moderation} reports the recursive augmented estimator of Section~\ref{sec:recursive-augmented} for each direction. The estimates recover the positive derivative along $S_2$ and the null derivative along $S_3$. Design details, direct-score and oracle comparisons, and standardized-scale results are given in Supplement~\ref{app:sim-longer}.
-
-\begin{table}[!th]
-\centering
-\input{results/simulations/signed_directions/section73_augmented_caption.tex}
-\caption{\SectionThreeAugmentedCaption}
-\label{tab:sim-moderation}
+\caption{Matched efficiency comparisons from 1000 Monte Carlo replicates per cell. Coverage is for nominal $95\%$ Wald intervals. Paired Monte Carlo intervals are in Supplementary Table~\ref{tab:core-efficiency-gains}.}
+\label{tab:sim-efficiency}
 \begingroup
 \spacingset{1}
 \small
-\setlength{\tabcolsep}{6pt}
-\input{results/simulations/signed_directions/section73_augmented_summary.tex}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrccrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Variance reduction (\%)} & \multicolumn{3}{c}{Coverage (\%)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+Regime & $n$ & $C$ & Additional $F$ & Aug & $+C$ & $+C+F$ \\
+\midrule
+Small gap & 100 & $-2.41$ & $-0.02$ & 95.2 & 94.5 & 94.5 \\
+ & 300 & 1.00 & 0.00 & 94.3 & 94.1 & 94.1 \\
+Past-score sufficient & 100 & 18.08 & $-0.05$ & 93.1 & 93.8 & 93.8 \\
+ & 300 & 15.69 & 0.07 & 96.0 & 95.0 & 95.0 \\
+Future-score adds value & 100 & 40.07 & 8.72 & 92.9 & 93.4 & 93.6 \\
+ & 300 & 47.55 & 13.09 & 92.4 & 94.8 & 95.3 \\
+\bottomrule
+\end{tabular}
 \endgroup
 \end{table}
+
+\noindent\textit{Results.}
+The fitted comparisons reproduce the three patterns identified by the population decomposition (Table~\ref{tab:sim-efficiency}). Additional controls provide little benefit in the small-gap regime. With a larger state-independent treatment effect, past-score correction reduces variance by $16$--$18\%$, with negligible further gain from $F$. When treatment changes the usefulness of later treatments, $C$ reduces variance by $40$--$48\%$, and $F$ supplies a further $9$--$13\%$ reduction. Precision gains do not ensure nominal coverage: in the third regime, coverage for $C+F$ is $93.6\%$ at $n=100$, increasing to $95.3\%$ at $n=300$, where its variance is close to the known-design bound. These regimes were selected using oracle diagnostics and pilot work to illustrate possible gains; they do not establish their prevalence or magnitude in applications.
+
+\noindent\textit{Additional experiments.}
+A binary-outcome MRT simulation with $n=300$, $T=100$, and balanced randomization connects these comparisons to long-run average engagement (Supplement~\ref{app:sim-estimators}). Recursive augmentation has variance about $1.03$ times the known-design bound and coverage $94.6\%$. The oracle-tail variance is only $1.0024$ times the bound, leaving little scope for additional controls; adding $C$ increases sampling variance by about $3.3\%$. Supplement~\ref{app:sim-motivation} illustrates the distinction between proximal excursion effects and future-path derivatives. Supplement~\ref{app:sim-longer} examines signed directions along an effect-modifying state and a null state.
+
+\FloatBarrier
 
 \section{Application: LowSalt4Life 2}
 \label{sec:lowsalt-application}
 
-LowSalt4Life 2 is a six-month mobile-health study for adults with hypertension, evaluating app-based support for lower-sodium choices at grocery stores and restaurants \citep{dorsch2026lowsalt4life2}. Participants were initially randomized to App Only or App + JITAI; at two months, intervention participants were re-randomized to continued fixed-probability JITAI or personalized JITAI. Contextual notifications could be delivered at detected restaurant or grocery-store opportunities. The personalized policy pooled information across participants through a hierarchical Thompson sampling algorithm \citep{gonzalez2026practical}. Our primary analysis uses the fixed-policy group; first-phase summaries use the treatment-arm labels supplied in the analysis extract. Inference for the pooled adaptive learner is outside the independent-trajectory theory developed here.
+LowSalt4Life 2 is a six-month mobile-health study for adults with hypertension, evaluating app-based support for lower-sodium choices at grocery stores and restaurants \citep{dorsch2026lowsalt4life2}. Participants were initially randomized to App Only or App + JITAI; at two months, intervention participants were re-randomized to continued fixed-probability JITAI or personalized JITAI. Contextual notifications could be delivered at detected restaurant or grocery-store opportunities. The personalized policy pooled information across participants through a hierarchical Thompson sampling algorithm \citep{gonzalez2026practical}. Inference for that shared learner is outside the independent-trajectory theory developed here.
 
-The analysis includes 101 participants and 4,831 eligible starting decisions. The primary utility is the average of observed app-opening-within-30-minutes outcomes from each start through recorded follow-up. The secondary utility is the fixed terminal change $(\mathrm{baseline\ SBP}-\mathrm{final\ SBP})/10$, positive for improvement. We implement the full-utility augmented equation of Section~\ref{sec:recursive-augmented} using participant-cross-fitted pooled regressions over starting/future-decision pairs. This shares information across visits while retaining the realized future observation count inside the engagement response; no utility prefix is removed. A separate stage-specific backward specification was unstable with sparse later-stage support, as documented in Supplement~\ref{app:lowsalt-application}.
+The primary analysis includes the 101 participants classified as App + JITAI in the analysis extract. This cohort is used throughout the analysis. Starting-time phases comprise study days below 60, days 60--119, and days 120 onward, containing 1,615, 1,570, and 1,646 eligible starts from 100, 94, and 83 participants, respectively. Phase estimates weight eligible starts equally. Standard errors account for repeated starts within participants and include all 101 cohort members, with zero numerator and start-count contributions from participants without starts in a phase.
 
-% The supplied within-participant row order defines the chronological visit sequence, including multiple visits on a calendar day recorded by \texttt{date\_created}. We assume the preceding visit's 30-minute engagement outcome and observed/missing status are finalized before the next assignment; calendar-day dates cannot verify this assumption. Held-out contributions are then averaged over eligible starts within each phase, with participant-level ratio standard errors. The observation and stopping assumptions for these recorded-opportunity utilities remain relevant; Supplement~\ref{app:lowsalt-application} gives the target and fitting details.
+The primary utility is average app opening within 30 minutes of recorded eligible opportunities from each start through recorded follow-up. It summarizes engagement at those opportunities. The secondary utility is the terminal change $(\mathrm{baseline\ SBP}-\mathrm{final\ SBP})/10$, positive for improvement. Histories follow the supplied chronological visit order. We assume that each preceding visit's engagement outcome and observation status are finalized before the next assignment; calendar-day dates alone do not verify this timing assumption. Analyses using prior engagement in intervention directions or working regressions are conditional on this timing assumption; independence of engagement windows is not required.
+
+We implement the augmented estimating equation of Section~\ref{sec:recursive-augmented} using five-fold participant cross-fitting and pooled working regressions over starting/future-decision pairs. Pooling was motivated by the low signal-to-noise ratio and sparse support for separate regressions at later decision times; a stage-specific backward specification produced unstable estimates. The pooled specification shares information across visits while retaining starting time, current time, and observed history as predictors. For engagement, we use the complete utility because its denominator is the realized number of observed future outcomes, so the contribution of earlier outcomes is not generally predictable at a later decision. The same complete-utility equation applies to the terminal SBP outcome. Supplement~\ref{app:lowsalt-application} gives the fitting specification and backward-fit diagnostics.
+
 
 We consider four directions. The dosage direction has $g_u(H_u)=1$ and asks whether a local increase in future notification odds would improve the selected utility. The context-reallocation direction is $+1$ at grocery-store opportunities and $-1$ at restaurant opportunities. The prior-engagement direction is $+1$ if the previous eligible decision point had app opening, $-1$ if it did not, and zero when no prior eligible engagement value is available. The fourth direction amplifies the logged policy by setting
 \[
@@ -947,7 +935,7 @@ with reference probability $p_{\mathrm{ref}}=0.8$ and smoothing width $w=0.05$. 
 
 Table~\ref{tab:lowsalt-primary} reports the phase-specific dosage estimates. Augmented engagement point estimates are positive across phases, with estimated standard errors 25--30\% smaller than direct score. Uncertainty remains substantial: the first and final augmented intervals include zero, and the middle-phase interval only narrowly excludes it. All primary SBP dosage intervals include zero. The supplement compares augmentation with $C$ and $C+F$ using the same continuation fits and folds; neither refinement gives a consistent precision gain, although $C$ lowers the late-phase BP standard error by 13.2\%.
 
-\begin{table}[H]
+\begin{table}[!th]
 \centering
 \caption{LowSalt4Life 2 fixed App + JITAI dosage derivatives by starting-time phase. Pooled complete-utility augmentation and direct score use pointwise participant-level ratio 95\% Wald intervals. SBP derivatives are in 10-mmHg improvement units per unit log-odds tilt.}
 \label{tab:lowsalt-primary}
@@ -961,7 +949,7 @@ Table~\ref{tab:lowsalt-primary} reports the phase-specific dosage estimates. Aug
 
 Figure~\ref{fig:lowsalt-prior-engagement} groups the same held-out starting-point contributions by engagement at the preceding visit, without refitting. Point estimates are higher following prior app opening, with wider intervals in this smaller stratum. All six augmented stratum-specific intervals include zero. These descriptive curves do not establish a difference between strata; no formal stratum-contrast test is reported.
 
-\begin{figure}[H]
+\begin{figure}[!th]
 \centering
 \begin{tikzpicture}
 \begin{axis}[
@@ -994,9 +982,9 @@ Supplement~\ref{app:lowsalt-application} reports the signed reallocations, the c
 
 We also applied the uncertainty-aware policy rule of Section~\ref{sec:policy-update} to the three nonzero fixed-arm directions jointly. The alternatives activate at the first eligible visit on or after study day 0, 60, or 120 and continue through remaining follow-up. Each uses one activation per participant, with zero gradient contribution when no activation occurs; this objective differs from averaging every eligible start within a phase. We used the same pooled continuation-regression specification, a primary quadratic path-KL budget of $c/2=0.01$ nats per participant, and joint lower bounds with nominal family error level 0.05 across the six outcome-by-activation comparisons.
 
-The rule retains the reference policy for engagement at all three activation thresholds and recommends an SBP update only for the final option (months 4--6; day 120). The update mainly reallocates notifications away from visits following app opening: delivery probabilities decrease from 80\% to 74.2--74.7\% after opening and remain at 80.1--80.6\% after no opening. Its estimated first-order SBP improvement is 0.54 mmHg, with a simultaneous lower bound of 0.0066 mmHg. Direct-score evaluation of the same rule gives an estimated improvement of 0.40 mmHg but a lower bound of $-0.22$ mmHg. Supplement~\ref{app:lowsalt-activation} gives the rule, budget sensitivity, and personalized-arm calculations including policy amplification. Those exploratory calculations select zero change under the nominal uncertainty-aware rule for both outcomes at all activations.
+The uncertainty-aware rule retains the reference policy for engagement at all three activation thresholds and for SBP at the first two thresholds. For activation on or after day 120, it selects an SBP candidate that reduces notification probabilities from $80\%$ to $74.2$--$74.7\%$ following app opening and retains probabilities of $80.1$--$80.6\%$ following no opening. The estimated first-order improvement is $0.54$ mmHg, with a simultaneous lower bound of $0.0066$ mmHg. Direct-score evaluation of the same candidate gives an estimated improvement of $0.40$ mmHg and a lower bound of $-0.22$ mmHg. Support for this candidate is therefore weak and sensitive to the estimator. Supplement~\ref{app:lowsalt-activation} reports budget sensitivity and exploratory personalized-arm calculations.
 
-Earlier exploratory analyses of the personalized arm suggests that locally amplifying the learned policy could improve downstream systolic blood pressure while reducing app opening. This divergence illustrates the importance of evaluating clinical outcomes separately from engagement. These findings remain preliminary because shared learning induces dependence across participants. Supplement~\ref{app:lowsalt-adaptive-exploratory} describes these directional findings, their earlier SBP specification, and their distinction from the activation-policy calculations above.
+
 
 \FloatBarrier
 
@@ -1005,7 +993,9 @@ Earlier exploratory analyses of the personalized arm suggests that locally ampli
 
 The scientific question motivating this paper was ``Would a change to the intervention policy improve a downstream outcome, when should it begin, and for whom?'' Future-path incremental excursion effects formalize that question through a prespecified utility and perturbation direction anchored to the randomized trial policy. Starting time, direction, and moderation answer different variations on this question. A direction can reallocate future treatment across evolving contexts, while moderation asks how the same change varies across characteristics measured when the excursion begins.
 
-Known randomization yields a sum-of-scores representation, supports inference with working continuation regressions, and determines which treatment-score variation can be removed without changing the target. The efficiency decomposition connects that design information to practical estimation choices. Tail regression can be sufficient when little variation remains; past-score correction can recover useful precision from the same fitted contrasts; and learning the future-score term can add value when treatment changes how useful later treatments become. The benchmarks exhibit all three situations with noisy outcomes. In the fixed LowSalt4Life arm, adding the fitted post-start controls to pooled complete-utility augmentation gave no consistent precision gain across outcomes and phases. For systolic blood pressure in months 5--6, adding the past-score control $C$ alone reduced the standard error by 13.2\%. Adding the future-score control $F$ raised it above that of pooled augmentation alone (Supplementary Table~\ref{tab:lowsalt-efficiency-comparison}).
+The sum-of-scores representation and known randomization support inference with working continuation regressions and determine which treatment-score variation can be removed without changing the target. The efficiency decomposition connects that design information to practical estimation choices. Tail regression can be sufficient when little variation remains; past-score correction can recover useful precision from the same fitted contrasts; and learning the future-score term can add value when treatment changes how useful later treatments become. The benchmarks exhibit all three situations with noisy outcomes. In the fixed LowSalt4Life arm, adding the fitted post-start controls to pooled complete-utility augmentation gave no consistent precision gain across outcomes and phases.
+
+In LowSalt4Life 2, augmented engagement derivatives were positive across starting-time phases, although uncertainty remained substantial. The primary SBP dosage analyses were inconclusive, and the stratified engagement estimates did not establish moderation. The policy calculation identified one weakly supported candidate change. The application illustrates how future-path derivatives separate questions about delivery frequency, contextual reallocation, and clinical outcomes while making the uncertainty in each explicit.
 
 \section*{Data Availability}
 

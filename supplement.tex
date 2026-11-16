@@ -98,9 +98,9 @@ See the \href{https://github.com/WHD-Lab/incremental_excursion_effects/blob/main
 \section{Additional LowSalt4Life Application Results}
 \label{app:lowsalt-application}
 
-The fixed App + JITAI analysis in Section~\ref{sec:lowsalt-application} includes 101 participants and 4,831 eligible starting decisions. Four rows with invalid randomization probabilities were excluded before recomputing histories and utilities; both outcomes use the same retained participants and starts. Phases use study days $<60$, $60$--$119$, and $\ge120$, with 1,615, 1,570, and 1,646 starts, respectively. Eligible decisions are recorded grocery-store or restaurant opportunities at which notification delivery could be randomized, whether or not a notification was sent. Inference for the personalized arm's pooled adaptive policy is outside the independent-trajectory analysis here.
+The analysis in Section~\ref{sec:lowsalt-application} includes the same cohort of 101 participants classified as App + JITAI in the analysis extract across all phases, with 4,831 eligible starting decisions. Four rows with invalid randomization probabilities were excluded before recomputing histories and utilities; both outcomes use the same retained participants and starts. Phases use study days $<60$, $60$--$119$, and $\ge120$, with 1,615, 1,570, and 1,646 starts from 100, 94, and 83 participants, respectively. Eligible decisions are recorded grocery-store or restaurant opportunities at which notification delivery could be randomized, whether or not a notification was sent. Inference for the personalized arm's pooled adaptive policy is outside the independent-trajectory analysis here.
 
-Within each participant, the supplied chronological row order defines the visit sequence, including multiple visits on a calendar day recorded by \texttt{date\_created}. For simplicity, we assume that each visit's finalized 30-minute engagement outcome and its observed/missing status are available before the next randomized visit.
+Within each participant, the supplied chronological row order defines the visit sequence, including multiple visits on a calendar day recorded by \texttt{date\_created}. We assume that each visit's finalized 30-minute engagement outcome and its observed/missing status are available before the next randomized visit; calendar-day dates alone do not verify this timing assumption.
 
 Let $\mathcal T_i(a)$ contain participant $i$'s eligible starts in phase $a$. Define the population phase target using the ideal direct-score contribution $U_{it}G_{it}^g$ from Theorem~\ref{thm:score}:
 \[
@@ -159,7 +159,7 @@ Table~\ref{tab:lowsalt-alternative-directions} reports raw signed derivatives fo
 \end{table}
 
 \paragraph{Sensitivity to backward fitting.}
-The matched sensitivity uses the same complete utilities, participants, starts, and outer folds. On each outer training set it fits two backward ridge regressions by visit number using $(Z_{t,k},A_k Z_{t,k})$ in both passes. The first predicts the next design-averaged fitted utility, using $U_t$ at the last recorded training visit. Its action contrast supplies $\widehat L$ and $\widehat C$ as above. The second predicts the next derivative continuation, using zero at the last training visit. Its action contrast supplies $\widehat F$ before $v_k g_k\widehat\delta_{t,k}$ is added to its design average for the preceding step. Of 695 fold/stage cells per outcome, 692 had training support and 203 of these had fewer than ten training participants. The three unsupported cells used predictable zero controls for 414 held-out pairs. The stage designs were rank deficient and the estimates were unstable. Both the working basis and the fitting procedure change in this comparison.
+We pooled across visits because separate regressions at each visit were too sparse to fit stably. To document that, we repeated the analysis with the same complete utilities, participants, starts, and outer folds, but fit two backward ridge regressions separately by visit number, both on $(Z_{t,k},A_k Z_{t,k})$. The first predicts the next design-averaged fitted utility, using $U_t$ at the last recorded training visit; its action contrast supplies $\widehat L$ and $\widehat C$. The second predicts the next derivative continuation, using zero at the last training visit; its action contrast supplies $\widehat F$ before $v_k g_k\widehat\delta_{t,k}$ is added to the design average for the preceding step. Per outcome, 695 fold-by-stage cells were possible. Only three had no training observations, and those cells used zero controls for 414 held-out pairs. Of the 692 cells with support, 203 had fewer than ten training participants. The stage-specific designs were rank deficient and the estimates were unstable. The primary analysis therefore uses one pooled regression rather than a separate fit at each visit.
 
 \subsection{Policy updates starting on days 0, 60, or 120}
 \label{app:lowsalt-activation}
@@ -412,7 +412,7 @@ Cauchy--Schwarz and the law of large numbers establish sandwich consistency.
 \section{Proofs for the Estimation Results}
 \label{app:estimation}
 
-The main text focuses on the recursive tail pseudo-outcome. For completeness, the nonrecursive full-regression augmentation is as follows.
+Section~\ref{sec:recursive-augmented} describes tail and complete-utility augmentation and their equivalence when the utility prefix is predictable. The full-regression estimating equation used with the pooled application fits is stated here.
 
 \begin{proposition}[Full-regression augmentation]
 \label{prop:full-augmented}
@@ -792,11 +792,13 @@ consistent variance estimation, and efficiency under its stated
 convergence conditions. Fitted contrasts need not improve precision:
 accumulated scores can amplify their estimation error.
 
-\subsection{A temporal-difference form of the correction}
+\subsection{Past-score correction and its temporal-difference interpretation}
 \label{app:mc-td}
 
-For fixed working action values $\widetilde m_{t,k}$, let
-$\widetilde\delta_{t,k}$ be their treatment contrasts and set
+The past-score correction has a one-step prediction interpretation. It averages out the next treatment draw in a temporal-difference (TD)
+representation of the augmented score. This connects $C$ to Sarsa and Expected Sarsa residuals using the same working continuation regressions as ordinary augmentation. Throughout this subsection, $F$ is left uncorrected; we do not assume that it is zero. Section~\ref{app:policy-gradient-efficiency-map} adds the regression needed to estimate that remaining correction.
+
+For fixed working action values $\widetilde m_{t,k}$, let $\widetilde\delta_{t,k}$ be their treatment contrasts and set
 \[
 \widetilde V_{t,k}
 =(1-p_k)\widetilde m_{t,k}(H_k,0)
@@ -805,20 +807,70 @@ $\widetilde\delta_{t,k}$ be their treatment contrasts and set
 \]
 Tail fits use
 $\widetilde m_{t,k}=U_{t,k-1}^{\mathrm{pre}}+\widetilde Q_{t,k}$
-when the prefix is predictable. Define
-\[
-\varepsilon_{t,k}^{\mathrm{MC}}=U_t-\widetilde m_{t,k}(H_k,A_k),
-\qquad
+when the prefix is predictable. The Monte Carlo residual compares the
+current prediction with the final realized utility. A Sarsa residual
+instead uses the next realized action value, whereas an Expected Sarsa
+residual averages that action value under the policy
+\citep{vanseijen2009expected}. Here the policy is the known trial design,
+and these residuals are
+\begin{align*}
+\varepsilon_{t,k}^{\mathrm{MC}}
+&=U_t-\widetilde m_{t,k}(H_k,A_k),\\
+\varepsilon_{t,k}^{\mathrm{Sarsa}}
+&=\widetilde m_{t,k+1}(H_{k+1},A_{k+1})
+  -\widetilde m_{t,k}(H_k,A_k),\qquad k<T,\\
 \varepsilon_{t,k}^{\mathrm{TD}}
-=\widetilde V_{t,k+1}-\widetilde m_{t,k}(H_k,A_k).
+&=\widetilde V_{t,k+1}-\widetilde m_{t,k}(H_k,A_k).
+\end{align*}
+At $k=T$, set $\varepsilon_{t,T}^{\mathrm{Sarsa}}
+=\varepsilon_{t,T}^{\mathrm{TD}}
+=U_t-\widetilde m_{t,T}(H_T,A_T)$; no terminal action is required.
+The binary-treatment identity gives
+\begin{equation}
+\varepsilon_{t,k}^{\mathrm{Sarsa}}
+-\varepsilon_{t,k}^{\mathrm{TD}}
+=e_{k+1}\widetilde\delta_{t,k+1},\qquad k<T.
+\label{eq:sarsa-expected-difference}
+\end{equation}
+Thus the difference is precisely the fluctuation of the next action value
+around its design average. 
+
+% For additive utility with a predictable prefix, the same TD residual has
+% the familiar immediate-reward form. Writing
+% $\overline{\widetilde Q}_{t,k}
+% =(1-p_k)\widetilde Q_{t,k}(H_k,0)+p_k\widetilde Q_{t,k}(H_k,1)$
+% and $\overline{\widetilde Q}_{t,T+1}=0$ gives
+% \[
+% \varepsilon_{t,k}^{\mathrm{TD}}
+% =c_{t,k}Y_{k+1}+\overline{\widetilde Q}_{t,k+1}
+% -\widetilde Q_{t,k}(H_k,A_k).
+% \]
+% The reward term is absorbed into the change of prefix in the full-utility
+% notation; any discounting is already included in the utility weights.
+
+Recall that $G_{t,k}^g=\sum_{u=t}^kg_ue_u$ accumulates treatment scores
+through $k$. Define the working past-score control by
+\[
+\widetilde{\mathcal Z}_t
+=\sum_{k=t+1}^TG_{t,k-1}^g\widetilde\delta_{t,k}e_k.
 \]
-Let
-$\widetilde{\mathcal Z}_t
-=\sum_{k=t+1}^TG_{t,k-1}^g\widetilde\delta_{t,k}e_k$.
 
 \begin{proposition}[Temporal-difference form of the past-score correction]
 \label{prop:mc-td-appendix}
-For these working regressions,
+For the same working continuation regressions, the augmented Monte Carlo
+score equals a sum of Sarsa residuals weighted by the accumulated treatment
+scores, together with local treatment-contrast terms. Subtracting the
+past-score control replaces the Sarsa residuals with Expected Sarsa
+residuals and retains the local contrast terms. Specifically,
+the following identities hold for each trajectory:
+\begin{align}
+\phi_t(\widetilde m)
+&=\sum_{k=t}^T\{g_ke_k\varepsilon_{t,k}^{\mathrm{MC}}
+  +g_k\sigma_k^2\widetilde\delta_{t,k}\}\nonumber\\
+&=\sum_{k=t}^T\{G_{t,k}^g\varepsilon_{t,k}^{\mathrm{Sarsa}}
+  +g_k\sigma_k^2\widetilde\delta_{t,k}\},
+\label{eq:mc-sarsa-rearrangement-appendix}
+\end{align}
 \begin{equation}
 \phi_t(\widetilde m)-\widetilde{\mathcal Z}_t
 =\sum_{k=t}^T
@@ -826,44 +878,103 @@ For these working regressions,
 +g_k\sigma_k^2\widetilde\delta_{t,k}\}.
 \label{eq:trajcv-rearrangement-appendix}
 \end{equation}
-With integrable controls, the score has mean $\theta_t^g$, also
-conditional on independent training.
+With integrable controls, both scores have mean $\theta_t^g$, also
+conditional on independent training. Correct continuation means and a
+particular TD fitting algorithm are not required for these identities.
 \end{proposition}
 
 \begin{proof}
-The identity
-$\widetilde m_{t,k}(H_k,A_k)-\widetilde V_{t,k}
-=e_k\widetilde\delta_{t,k}$
-telescopes to
+First, the design average satisfies
+\[
+\widetilde m_{t,j}(H_j,A_j)-\widetilde V_{t,j}
+=e_j\widetilde\delta_{t,j}.
+\]
+Using this identity and the terminal convention
+$\widetilde V_{t,T+1}=U_t$, telescope the TD residuals:
+\begin{align*}
+\sum_{j=k}^T\varepsilon_{t,j}^{\mathrm{TD}}
+&=\sum_{j=k}^T
+  \{\widetilde V_{t,j+1}-\widetilde m_{t,j}(H_j,A_j)\}\\
+&=U_t-\widetilde m_{t,k}(H_k,A_k)
+  +\sum_{j=k+1}^T
+  \{\widetilde V_{t,j}-\widetilde m_{t,j}(H_j,A_j)\}\\
+&=\varepsilon_{t,k}^{\mathrm{MC}}
+  -\sum_{j=k+1}^Te_j\widetilde\delta_{t,j}.
+\end{align*}
+By \eqref{eq:sarsa-expected-difference}, this also gives
 $\varepsilon_{t,k}^{\mathrm{MC}}
-=\sum_{j=k}^T\varepsilon_{t,j}^{\mathrm{TD}}
-+\sum_{j=k+1}^Te_j\widetilde\delta_{t,j}$.
-Substitute this into
-$\phi_t(\widetilde m)=\sum_{k=t}^T
-\{g_ke_k\varepsilon_{t,k}^{\mathrm{MC}}
-+g_k\sigma_k^2\widetilde\delta_{t,k}\}$
-and exchange the finite sums. The second residual sum contributes
-$\widetilde{\mathcal Z}_t$, whose predictable coefficients ensure
-conditional centering.
+=\sum_{j=k}^T\varepsilon_{t,j}^{\mathrm{Sarsa}}$.
+Substitution into the augmented Monte Carlo score and interchange of the
+finite sums proves \eqref{eq:mc-sarsa-rearrangement-appendix}.
+
+To identify the correction explicitly, substitute the telescoped TD
+expression into that same Monte Carlo score. Its two residual sums become
+\begin{align*}
+\sum_{k=t}^Tg_ke_k\sum_{j=k}^T\varepsilon_{t,j}^{\mathrm{TD}}
+&=\sum_{j=t}^T\left(\sum_{k=t}^jg_ke_k\right)
+  \varepsilon_{t,j}^{\mathrm{TD}}
+ =\sum_{j=t}^TG_{t,j}^g\varepsilon_{t,j}^{\mathrm{TD}},\\
+\sum_{k=t}^Tg_ke_k\sum_{j=k+1}^Te_j\widetilde\delta_{t,j}
+&=\sum_{j=t+1}^T\left(\sum_{k=t}^{j-1}g_ke_k\right)
+  e_j\widetilde\delta_{t,j}
+ =\widetilde{\mathcal Z}_t.
+\end{align*}
+The local contrast sum is unchanged. Subtracting
+$\widetilde{\mathcal Z}_t$ therefore proves
+\eqref{eq:trajcv-rearrangement-appendix}.
+
+Finally, Proposition~\ref{prop:full-augmented} gives
+$\E\{\phi_t(\widetilde m)\}=\theta_t^g$.
+For each $j>t$, $G_{t,j-1}^g\widetilde\delta_{t,j}$ is
+$H_j$-measurable, so
+\[
+\E\{G_{t,j-1}^g\widetilde\delta_{t,j}e_j\given H_j\}
+=G_{t,j-1}^g\widetilde\delta_{t,j}\E(e_j\given H_j)=0.
+\]
+Integrability then gives $\E(\widetilde{\mathcal Z}_t)=0$.
+The same argument applies conditional on independent training, which
+fixes the working regressions without changing the validation assignment
+law.
 \end{proof}
 
-The correction replaces final-utility residuals by one-step prediction
-residuals. Averaging the next action value under the design law is
-Expected Sarsa \citep{vanseijen2009expected}; using the realized next
-action instead adds $e_{k+1}\widetilde\delta_{t,k+1}$ for $k<T$.
-True TD residuals have conditional mean zero given $(H_k,A_k)$.
-Working TD residuals need not, although the complete corrected score
-remains unbiased under independent training. Its variance still
-includes the local contrast sum, so \eqref{eq:prefix-gain-appendix}
-governs whether correction improves precision.
+The additional control $\widetilde{\mathcal Z}_t$ is the binary-treatment
+form of the terms beyond local augmentation in the trajectory-wise
+control variate of \citet[Eq.~(11)]{cheng2019trajcv}. The proposition
+expresses that existing construction as the replacement of sampled next
+action values by their design averages in our excursion score.
 
-\subsection{Learning the future-score correction}
+% At the true continuation means, iterated expectation gives
+% $\E(\varepsilon_{t,k}^{\mathrm{TD}}\given H_k,A_k)=0$.
+% Working TD residuals need not have this property, although the complete
+% corrected score remains unbiased under independent training. Averaging
+% over the next action removes its contribution to the conditional variance
+% of an individual one-step target. The variance of the complete score also
+% involves the local contrast terms and covariances across decisions.
+% Consequently, this interpretation alone does not guarantee a precision
+% gain: at the true continuations, \eqref{eq:prefix-gain-appendix} gives the
+% comparison and shows that $F$ remains after correcting for $C$.
+
+\subsection{Future-score correction and the efficient policy gradient}
 \label{app:policy-gradient-efficiency-map}
 
-A second backward pass predicts the derivative of the remaining utility under the tilt. Its treatment contrast supplies $F$. Write
+The preceding subsection subtracts only the past-score control. At the
+true continuation means, its remaining error is
+\[
+\phi_t^{C,0}-\theta_t^g=D_t^*+\sum_{k=1}^TF_{t,k}e_k.
+\]
+Thus the TD representation alone need not attain the known-design
+efficiency bound. To remove the remaining term, we need predictions of
+how continuation utility changes under the future policy tilt. A second
+backward pass learns this derivative; its treatment contrast supplies
+$F$.
+
+Write
 $Q_k^\varepsilon=\E_{q_\varepsilon^g}(U_t\given H_k,A_k)$ and
 $V_k^\varepsilon=\E_{q_\varepsilon^g}(U_t\given H_k)$, with $V_{T+1}^\varepsilon=U_t$.
-The policy functions are held fixed when varying the environment law. A dot denotes differentiation at $\varepsilon=0$, so
+Here $q_\varepsilon^g$ equals $p$ before $t$. The design $p$ and direction
+$g$ specify a fixed policy family when varying the environment law in
+$\mathcal M_K$. A dot denotes differentiation of this family with respect
+to $\varepsilon$ at zero, so
 \[
 Q_k^0=m_{t,k}^0,\qquad
 \dot Q_k=\E\!\left(U_t\sum_{u>k}\widetilde g_{t,u}e_u\given H_k,A_k\right),
@@ -871,7 +982,8 @@ Q_k^0=m_{t,k}^0,\qquad
 \Delta_k\dot Q_k=F_{t,k},
 \]
 where $\Delta_k\dot Q_k=\dot Q_k(H_k,1)-\dot Q_k(H_k,0)$.
-Differentiating the continuation recursion gives
+The sum is strictly after $k$ because $Q_k^\varepsilon$ conditions on the
+current action. Differentiating the continuation recursion gives
 \begin{align}
 \dot V_{T+1}&=0,\nonumber\\
 \dot Q_k(H_k,A_k)&=\E\{\dot V_{k+1}(H_{k+1})\given H_k,A_k\},\nonumber\\
@@ -882,16 +994,58 @@ Differentiating the continuation recursion gives
 Within each participant training fold, regress the fitted next derivative value on current history and treatment. The action contrast estimates $F$. Average the two action predictions using the design probabilities and add the local source term to form the current derivative value. The contrast targets strictly future contributions, giving $F_{t,T}=0$. Continue the recursion before $t$: the local source term is then zero, but earlier treatments can still change future derivative values.
 
 \noindent\textit{Connection to the efficient policy gradient.}
-The full-history policy-gradient construction of \citet[Theorem~3 and Section~3.2, Example~1]{kallus2020policygradient} applies here. At the trial policy, likelihood ratios equal one and their derivatives are the accumulated treatment scores. Its efficient gradient becomes
+\citet[Theorem~3]{kallus2020policygradient} derive the efficient
+policy-gradient influence function for a general non-Markov decision
+process; their Section~3.2, Example~1 gives the on-policy specialization.
+We apply that result with the complete observed history, scalar policy
+parameter $\varepsilon$, behavior policy $p$, and evaluation policy
+$q_\varepsilon^g$. The full utility $U_t$ can be represented as the
+terminal reward. Their action-value and value derivatives then correspond
+to $\dot Q_k$ and $\dot V_k$ above.
+
+For clarity, the cumulative likelihood ratio and its derivative along an
+observed trajectory satisfy
+\[
+\nu_k^\varepsilon
+=\prod_{u=1}^k\frac{q_{u,\varepsilon}^g(A_u\given H_u)}
+                         {p_u(A_u\given H_u)},
+\qquad
+\nu_k^0=1,\qquad
+\dot\nu_k=\sum_{u=1}^k\widetilde g_{t,u}e_u=G_{t,k}^g,
+\]
+where $p_u(a\given H_u)$ denotes the Bernoulli probability mass.
+Thus their likelihood-ratio derivative becomes our accumulated treatment
+score, and the centered efficient gradient becomes
 \begin{equation}
 \dot V_1-\theta_t^g
 +\sum_{k=1}^T\left[G_{t,k}^g\{V_{k+1}^0-Q_k^0\}+\dot V_{k+1}-\dot Q_k\right].
 \label{eq:policy-gradient-map-appendix}
 \end{equation}
-Using $Q_k^0-\overline m_{t,k}^0=e_k\delta_{t,k}$ and
-$\dot V_k-\dot Q_k=\widetilde g_{t,k}\sigma_k^2\delta_{t,k}-F_{t,k}e_k$,
-telescoping gives $R_t-\theta_t^g-\sum_k(a_{t,k}^0+C_{t,k}+F_{t,k})e_k=D_t^*$.
-Before $t$, $G_{t,k}^g=0$ but the derivative residuals can remain.
+To identify its controls, the derivative design average gives
+\[
+\dot V_k-\dot Q_k(H_k,A_k)
+=\widetilde g_{t,k}\sigma_k^2\delta_{t,k}-F_{t,k}e_k.
+\]
+Since $\dot V_{T+1}=0$, telescoping the derivative terms in
+\eqref{eq:policy-gradient-map-appendix} yields
+\[
+\dot V_1+\sum_{k=1}^T(\dot V_{k+1}-\dot Q_k)
+=\sum_{k=1}^T
+  (\widetilde g_{t,k}\sigma_k^2\delta_{t,k}-F_{t,k}e_k).
+\]
+Proposition~\ref{prop:mc-td-appendix} therefore identifies
+\eqref{eq:policy-gradient-map-appendix} as
+\[
+\phi_t^{C,0}-\theta_t^g-\sum_kF_{t,k}e_k
+=R_t-\theta_t^g-\sum_k(a_{t,k}^0+C_{t,k}+F_{t,k})e_k
+=D_t^*.
+\]
+The above identifies its terms with ordinary augmentation and the
+past-score and future-score controls for the binary excursion derivative.
+% Together with the gap identities above, it explains what each regression
+% recovers from known randomization. Before $t$, $G_{t,k}^g=0$ but the
+% derivative residuals can remain, because earlier treatments change the
+% histories at which the future excursion is evaluated.
 
 \noindent\textit{Working derivative regressions.}
 Let $\widetilde{\dot Q}_k$ be predictable working action-value functions and set
@@ -915,7 +1069,19 @@ $\widetilde{\dot V}_k-\widetilde{\dot Q}_k(H_k,A_k)
 =\widetilde g_{t,k}\sigma_k^2\widetilde\delta_{t,k}-\widetilde F_ke_k$
 and telescoping. Ordinary and derivative regressions can be fitted separately, but their respective design-average identities must hold. Independent training preserves the target with square-integrable controls. Efficiency also requires the complete controls to converge to the efficient ones.
 
-The past-score correction is the trajectory-wise control variate of \citet[Eq.~(11)]{cheng2019trajcv}. In \citet[Eq.~(11) and Remark~5]{huang2020drpolicygradient}, setting the derivative-continuation approximation to zero gives this same correction. Equations~\eqref{eq:prefix-gain-appendix} and~\eqref{eq:working-derivative-telescoping} express these connections for binary treatments and show which additional regression supplies $F$.
+\citet[Eq.~(11) and Remark~5]{huang2020drpolicygradient} already distinguish
+ordinary action-value approximations from their derivative approximations
+and show that setting the latter to zero recovers the trajectory-wise
+control construction. In our notation, choosing
+$\widetilde{\dot Q}_k=0$ gives $\widetilde F_k=0$, while
+$\widetilde{\dot V}_k=\widetilde g_{t,k}\sigma_k^2\widetilde\delta_{t,k}$
+still contains the local source term. Equation~\eqref{eq:working-derivative-telescoping}
+then reduces exactly to the $C$-corrected score in
+Section~\ref{app:mc-td}. This is a choice of working approximation and
+does not assert that the true $F$ is zero. Learning $\widetilde{\dot Q}$
+supplies the additional control, while
+\eqref{eq:prefix-gain-appendix} quantifies the gap left by $C$ alone at the
+true ordinary continuations.
 
 \input{efficiency_benchmarks}
 
@@ -976,10 +1142,10 @@ Equivalently, project $a$ onto $\{B^{1/2}z:\|z\|_2\le r_n\}$. If the projection 
 
 Operational probability restrictions belong in the feasible set. Multiplying the coefficient vector by a common factor in $(0,1]$ preserves the sign of its linearized lower bound; clipping individual probabilities does not preserve the optimized policy class. Report the achieved quadratic budget $\widehat\eta_c^\top\widehat M_t\widehat\eta_c/2$, induced probability shifts, and any shrinkage. The guarantee concerns first-order improvement only; a finite policy change requires separate validation or a justified curvature bound. Policy features must be prespecified or learned on independent data for the stated inference to apply.
 
-\section{Motivating Example: Design and Additional Results}
+\section{Motivating Example: Design and Results}
 \label{app:sim-motivation}
 
-This section gives the design and finite-tilt checks for the motivating example in the main text. The primary display is main-text Figure~\ref{fig:sim-motivation} and Table~\ref{tab:sim-motivation}.
+This example contrasts proximal causal excursion effects with future-path derivatives under common and type-personalized directions. Table~\ref{tab:sim-motivation} and Figure~\ref{fig:sim-motivation} report oracle plug-in summaries based on exact finite-state continuation values. The fitted-estimator comparisons are reported separately in Section~\ref{app:sim-estimators} and main-text Section~\ref{sec:sim-estimators}.
 
 This experiment compares an immediate proximal excursion effect with the derivative of a long-run utility. The known outcome and transition laws give the conditional derivatives by exact recursion, so this example requires no fitted $L$, $C$, or $F$ controls.
 
@@ -1003,7 +1169,7 @@ For every starting time, the utility is the full remaining average
 \[
 U_{t}=\frac{1}{T-t+1}\sum_{v=t}^{T}Y_{v+1}.
 \]
-The long-run targets are the future-path derivatives $\theta_t^g$ of Definition~\ref{def:fpied}. Writing $g_u$ for $g_{t,u}$ as in Section~\ref{sec:setup}, the two directions used in the main-text display are the common upward tilt
+The long-run targets are the future-path derivatives $\theta_t^g$ of Definition~\ref{def:fpied}. Writing $g_u$ for $g_{t,u}$ as in Section~\ref{sec:setup}, the two directions used in the displays below are the common upward tilt
 \[
 g_u(H_u)=1,\qquad u=t,\ldots,T,
 \]
@@ -1018,19 +1184,35 @@ q_{u,\varepsilon}^g(1\given H_u)
 \frac{e^{\varepsilon g_u(H_u)}\,p_u(H_u)}{e^{\varepsilon g_u(H_u)}\,p_u(H_u)+\{1-p_u(H_u)\}},
 \qquad u=t,\ldots,T,
 \]
-with the trial policy left unchanged for times before $t$. Thus $g_u\equiv 1$ raises treatment log-odds uniformly from $t$ onward, while $g_u=X$ raises them for type $X=1$ and lowers them for type $X=-1$. Because $(X,Z_u)$ has only four values, we compute the conditional future value and its derivative exactly by backward recursion and then average over the behavior-policy distribution of $(X,Z_t)$. The solid curves in Figure~\ref{fig:sim-motivation} are replicate-specific plug-in averages of these exact conditional derivatives; dashed curves are the corresponding population quantities.
+with the trial policy left unchanged for times before $t$. Thus $g_u\equiv 1$ raises treatment log-odds uniformly from $t$ onward, while $g_u=X$ raises them for type $X=1$ and lowers them for type $X=-1$. Because $(X,Z_u)$ has only four values, we compute the conditional future value and its derivative exactly by backward recursion and then average over the behavior-policy distribution of $(X,Z_t)$. The solid curves in Figure~\ref{fig:sim-motivation} are Monte Carlo means of replicate-specific plug-in averages of these exact conditional derivatives; dashed curves are the corresponding population quantities.
 
 For comparison only, we also generate trajectories under a $0.5$ micro-randomized policy and estimate the state-specific immediate contrasts in $Y_{u+1}$. The state~1 proximal contrast averages positive and negative type-specific effects, whereas the personalized future-path direction increases treatment odds for $X=1$ and decreases them for $X=-1$. We additionally report the difference in long-run average outcome between the behavior policy and the $0.5$ reference policy.
 
 \noindent\textit{Results.}
 
-Table~\ref{tab:sim-motivation} shows the intended distinction. The state~0 proximal contrast recovers the homogeneous immediate benefit, while the state~1 proximal contrast is small because the type-specific effects largely cancel. In contrast, the long-run derivative $\theta_t^g$ under $g_u(H_u)=X$ is positive: it evaluates a coordinated tilt of every remaining treatment decision and includes both direct outcome changes and treatment-induced state carryover. Figure~\ref{fig:sim-motivation} also shows that changing the starting time changes the length and composition of the path being perturbed. The common ($g_u\equiv 1$) and personalized ($g_u=X$) curves therefore need not coincide even though both are local to the same behavior policy.
+\begin{table}[H]
+\centering
+\input{results/simulations/future_path/tables/sim_table_caption.tex}
+\caption{\SimMotivationTableCaption}
+\label{tab:sim-motivation}
+\resizebox{\columnwidth}{!}{\input{results/simulations/future_path/tables/sim_summary.tex}}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.82\textwidth]{results/simulations/future_path/figures/sim_future_path_effects.pdf}
+\input{results/simulations/future_path/tables/sim_figure_caption.tex}
+\caption{\SimMotivationFigureCaption}
+\label{fig:sim-motivation}
+\end{figure}
+
+Table~\ref{tab:sim-motivation} shows the intended distinction. The state~0 proximal contrast recovers the homogeneous immediate benefit, while the state~1 proximal contrast is small because the type-specific effects largely cancel. In contrast, the long-run derivative $\theta_t^g$ under $g_u(H_u)=X$ is positive: it evaluates a coordinated tilt of every remaining treatment decision and includes both direct outcome changes and treatment-induced state carryover. Figure~\ref{fig:sim-motivation} also shows that changing the starting time changes the length and composition of the path being perturbed. These tilts are local to the same behavior policy but answer different questions; a proximal analysis could also condition on type.
 
 Table~\ref{tab:finite-tilt-check} reports a finite-tilt check for this motivating example. For the signed type-personalized direction, the signed treatment-probability movement is zero even though the total treatment-probability movement is substantial. The raw derivative and the finite $\varepsilon=0.25$ value change both point in the same positive direction, while the zero net denominator illustrates why signed reallocations should be reported with the raw derivative and movement or KL scales rather than a net-dosage ratio.
 
 \begin{table}[t]
 \centering
-\caption{Finite-tilt check for the type-personalized direction $g_u(H_u)=X$ in the finite-state motivating example. The derivative is $\theta_1^g$ at $\varepsilon=0$; the finite value column reports the change from the behavior policy to an $\varepsilon=0.25$ log-odds tilt under $q_{u,\varepsilon}^g$.}
+\caption[Finite-tilt check for the type-personalized direction]{Finite-tilt check for the type-personalized direction $g_u(H_u)=X$ in the finite-state motivating example. The derivative is $\theta_1^g$ at $\varepsilon=0$; the finite value column reports the change from the behavior policy to an $\varepsilon=0.25$ log-odds tilt under $q_{u,\varepsilon}^g$.}
 \label{tab:finite-tilt-check}
 \begin{tabular}{llrrrrr}
 \hline
@@ -1041,10 +1223,12 @@ Type-personalized & signed & 0.0232 & 0.0000 & 22.7500 & 4.7697 & 0.0057 \\
 \end{tabular}
 \end{table}
 
-\section{Baseline Estimator Simulation: Design Details}
+\FloatBarrier
+
+\section{Baseline Estimator Simulation: Design and Results}
 \label{app:sim-estimators}
 
-This section gives the full design for the estimator comparison in Section~\ref{sec:sim-estimators}. We simulate $n=300$ independent trajectories over $T=100$ decision times and repeat the experiment for $1000$ Monte Carlo replicates. The state at decision time $u$ is $(S_u,L_u,B_u)$, where $S_u$ is binary, $L_u=Y_u$ is the lagged binary outcome, and $B_u\in\{0,1,2\}$ is a treatment-burden summary. Initially, $S_1\sim\mathrm{Bernoulli}(0.5)$ and $L_1=B_1=0$. Treatments are independently randomized with known probability
+This section gives the design and results for the binary-outcome MRT comparison summarized in main-text Section~\ref{sec:sim-estimators}. We simulate $n=300$ independent trajectories over $T=100$ decision times and repeat the experiment for $1000$ Monte Carlo replicates. The state at decision time $u$ is $(S_u,L_u,B_u)$, where $S_u$ is binary, $L_u=Y_u$ is the lagged binary outcome, and $B_u\in\{0,1,2\}$ is a treatment-burden summary. Initially, $S_1\sim\mathrm{Bernoulli}(0.5)$ and $L_1=B_1=0$. Treatments are independently randomized with known probability
 \[
 p_u(H_u)=0.5,\qquad u=1,\ldots,T.
 \]
@@ -1098,12 +1282,25 @@ The treatment contrast is evaluated before adding the current local derivative, 
 
 The matched experiment uses seed $20260511$, the original data and fold generation sequence, and $1000$ complete replicates for all six methods. Its source hashes, replicate-level results, paired Monte Carlo comparisons, and fold diagnostics are recorded in the \href{https://github.com/WHD-Lab/incremental_excursion_effects/tree/main/results/simulations/estimator_comparison}{estimator-comparison bundle}. The earlier generic ridge-control comparison remains available in the repository history; it is not the $C$ or $C+F$ algorithm used in the current table.
 
+\noindent\textit{Results.}
+Table~\ref{tab:sim-estimators} reports bias, precision, coverage, and variance relative to the known-design efficiency bound. The recursive estimator nearly matched the oracle tail estimator, with variance about $1.03$ times the bound and coverage $0.946$. Under balanced randomization, Proposition~\ref{thm:tail-efficiency} identifies the oracle-tail variance with the unrestricted-assignment bound. Exact finite-state calculations put the oracle-tail variance at $1.0024$ times the known-design bound, leaving only about $0.24\%$ of tail variance available for further correction. Adding $C$ increased sampling variance by about $3.3\%$, and adding $F$ had negligible further effect; both refined estimators had coverage $0.947$.
+
+\begin{table}[htbp]
+\centering
+\input{results/simulations/estimator_comparison/section72_caption.tex}
+\caption{\SectionTwoCaption\ ``Recursive tail'' denotes the recursive augmented estimator of Section~\ref{sec:recursive-augmented}.}
+\label{tab:sim-estimators}
+\resizebox{\columnwidth}{!}{\input{results/simulations/estimator_comparison/section72_summary.tex}}
+\end{table}
+
+\FloatBarrier
+
 \section{Signed-Direction Simulation: Design and Results}
 \label{app:sim-longer}
 
 The \href{https://github.com/WHD-Lab/incremental_excursion_effects/tree/main/results/simulations/signed_directions}{signed-direction bundle} contains the replicate records, raw and standardized summaries, exact direction scales, and generation manifest underlying this section.
 
-The third simulation studies a richer history setting in which the deployment policy depends on only part of the observed state. The goal is to illustrate how signed future-path directions can probe omitted sources of long-run treatment-effect heterogeneity, even when those variables are not used by the deployment policy itself. This is a fixed-direction diagnostic, aligned with Section~\ref{sec:moderation-targets}; it is not an estimate of an unrestricted conditional effect curve.
+This simulation studies a richer history setting in which the deployment policy depends on only part of the observed state. The goal is to illustrate how signed future-path directions can probe omitted sources of long-run treatment-effect heterogeneity, even when those variables are not used by the deployment policy itself. This is a fixed-direction diagnostic, aligned with Section~\ref{sec:moderation-targets}; it is not an estimate of an unrestricted conditional effect curve.
 
 \noindent\textit{Design.}
 We again simulate $n=300$ individuals over $T=100$ decision times, but now the observed state is
@@ -1128,18 +1325,31 @@ The first locally increases treatment odds when $S_{2u}=1$ and decreases them wh
 Write $X_u=(S_{1u},S_{2u},S_{3u},Y_u,B_u)$ for the three state indicators, lagged outcome, and treatment burden. Within each of five participant training splits, a separate ordinary least squares regression at each decision fits the tail response $w_uY_{u+1}+\widehat V_{1,u+1}$ on $(1,X_u,A_u,A_uX_u,(u-1)/(T-1))$, with $w_u=0.98^{u-1}/\sum_{v=1}^T0.98^{v-1}$ and $\widehat V_{1,T+1}=0$. Both signed directions use the same held-out action contrasts $\widehat\delta_u$. For direction $g$, tail augmentation includes the local term $\widehat L_{1,u}=g_u(1-2p_u)\widehat\delta_u$, where $\logit p_u=-0.5+S_{1u}$. The comparison reports direct scoring, fitted tail augmentation, and oracle tail augmentation. None uses an additional $C$ or $F$ correction.
 
 \noindent\textit{Performance summaries.}
-For each target direction, we report truth, bias, Monte Carlo standard deviation, root mean squared error, coverage, and relative efficiency; mean standard errors are retained in the reproducible CSV output. Main-text Table~\ref{tab:sim-moderation} focuses on recursive augmentation for the two signed directions; Table~\ref{tab:sim-moderation-all-estimators} retains the direct-score and oracle references. Table~\ref{tab:sim-moderation-standardization} reports the direction-scale quantities from Section~\ref{app:standardization}. Because these directions are signed reallocations, the total movement and KL columns are reported alongside net dosage to show how much treatment-probability movement is hidden by cancellation. Table~\ref{tab:sim-moderation-standardized} reports the corresponding movement- and KL-standardized estimates; in this finite-state simulation the standardization constants are evaluated exactly, so the intervals are the raw intervals rescaled by the fixed direction scale. For the $S_2$ reallocation, the true directional effect was 0.0112, whereas for the null $S_3$ reallocation it was essentially zero. The cross-fitted tail estimator recovered both targets accurately and closely matched the oracle estimator.
+For each target direction, we report truth, bias, Monte Carlo standard deviation, root mean squared error, coverage, and relative efficiency; mean standard errors are retained in the reproducible CSV output. Table~\ref{tab:sim-moderation} focuses on recursive augmentation for the two signed directions; Table~\ref{tab:sim-moderation-all-estimators} retains the direct-score and oracle references. Table~\ref{tab:sim-moderation-standardization} reports the direction-scale quantities from Section~\ref{app:standardization}. Because these directions are signed reallocations, the total movement and KL columns are reported alongside net dosage to show how much treatment-probability movement is hidden by cancellation. Table~\ref{tab:sim-moderation-standardized} reports the corresponding movement- and KL-standardized estimates; in this finite-state simulation the standardization constants are evaluated exactly, so the intervals are the raw intervals rescaled by the fixed direction scale. For the $S_2$ reallocation, the true directional effect was 0.0112, whereas for the null $S_3$ reallocation it was essentially zero. The cross-fitted tail estimator recovered both targets accurately and closely matched the oracle estimator.
+
+\begin{table}[!th]
+\centering
+\input{results/simulations/signed_directions/section73_augmented_caption.tex}
+\caption{\SectionThreeAugmentedCaption}
+\label{tab:sim-moderation}
+\begingroup
+\spacingset{1}
+\small
+\setlength{\tabcolsep}{6pt}
+\input{results/simulations/signed_directions/section73_augmented_summary.tex}
+\endgroup
+\end{table}
 
 \begin{table}[t]
 \centering
-\caption{Complete signed-direction comparison underlying main-text Table~\ref{tab:sim-moderation}. Relative efficiency uses direct-score sampling variance as its numerator.}
+\caption{Complete signed-direction comparison underlying Table~\ref{tab:sim-moderation}. Relative efficiency uses direct-score sampling variance as its numerator.}
 \label{tab:sim-moderation-all-estimators}
 \SupplementTable{\input{results/simulations/signed_directions/section73_summary.tex}}
 \end{table}
 
 \begin{table}[t]
 \centering
-\caption{Direction-scale quantities for the signed-direction simulation. Here $D_{\mathrm{net}}$ is the signed treatment-probability movement, $D_+$ and $D_-$ are the positive and negative dosage components, $D_{\mathrm{move}}=D_++D_-$ is total treatment-probability movement, and $\|g\|_M$ is the local-KL norm.}
+\caption[Direction scales for the signed-direction simulation]{Direction-scale quantities for the signed-direction simulation. Here $D_{\mathrm{net}}$ is the signed treatment-probability movement, $D_+$ and $D_-$ are the positive and negative dosage components, $D_{\mathrm{move}}=D_++D_-$ is total treatment-probability movement, and $\|g\|_M$ is the local-KL norm.}
 \label{tab:sim-moderation-standardization}
 \SupplementTable{\input{results/simulations/signed_directions/section73_standardization.tex}}
 \end{table}

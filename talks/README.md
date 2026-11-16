@@ -4,7 +4,7 @@ The current talk is **Did the RL Work? Testing Local Policy Improvement in mHeal
 
 ## 20-minute statistics meeting
 
-The [short talk (PDF)](_output/jitai-policy-gradients-20min.pdf) has 18 slides. The title and three background slides take 3:00. Ten slides on the estimand, inference, simulation and LowSalt4Life results take 13:05. The final 2:55 covers AI health coaching, the replay equation and the NeurIPS review-quality case study, then closes with two visual takeaways. The planned finish is 19:00, with one minute for pauses or transitions.
+The [short talk (PDF)](_output/jitai-policy-gradients-20min.pdf) has 19 slides. The title and three background slides take 3:00. Slide 5 connects proximal and distal causal excursion effects to a sustained future-path policy change. The methods and LowSalt4Life section finishes at 16:25, retaining the C/F equations and simulation. Slides 16–17 replace the AI-paper screenshots and earlier replay slide with a sequential health-coaching example and the exponential-tilt/replay identity. NeurIPS results and the closing follow. The rehearsal plan finishes at 19:30, with thirty seconds for pauses or transitions.
 
 Present from the [offline slides](_output/jitai-policy-gradients-20min.html) or rehearse with the [timed notes](_output/jitai-policy-gradients-20min-speaker-notes.md). The [editable source](jitai-policy-gradients-20min.qmd) uses the same figure files and builder as the seminar. To rebuild this edition from the repository root, run `python talks/scripts/build_research_talk.py talks/jitai-policy-gradients-20min.qmd`.
 

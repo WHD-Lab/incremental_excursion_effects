@@ -1,0 +1,89 @@
+{
+  "date": "2026-11-13",
+  "purpose": "Final approved general-treatment-space remark following Theorem 1; final referee-style manuscript review",
+  "source_sha256": {
+    "main.tex": "82e9afd016dd6d41f0a5865141cc79f642a06715eef9c6dfe98405deb9f16021",
+    "supplement.tex": "669ac9be09e8784e9b115ca74237bcbdc442bb8eb258d8dc863db9eb910a0266",
+    "efficiency_benchmarks.tex": "7a2772c587a9ea7800da484f27fb65888e4abbb53ba580e627599f41c8f9be50",
+    "main.bib": "7d0878a7db06de0b4105c99558e0143e35fa4b8e6d8ca4ce5299857228bda0da"
+  },
+  "outputs": {
+    "main.pdf": {
+      "pages": 34,
+      "sha256": "cb39cb178790045d51a984be360b28f076f4c4c369b4952e2ab19265b6276122",
+      "changed_from_previous_build": true
+    },
+    "supplement.pdf": {
+      "pages": 37,
+      "sha256": "8f40a523e4708c963a587a5a0040a0f77d53922d006a92f35ef402668f371644",
+      "changed_from_previous_build": true
+    }
+  },
+  "commands": [
+    "pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex (two passes)",
+    "pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error supplement.tex (two passes)",
+    "python scratch/jrssb_revision_20261113/verify_revision.py",
+    "python results/verify.py",
+    "python -m simulation_study.manifest --check",
+    "git diff --check"
+  ],
+  "checks": {
+    "source_checks": {
+      "reference_labels": 108,
+      "missing_references": [],
+      "duplicate_labels": [],
+      "efficiency_table_cells_verified": 30,
+      "cohort_counts_verified": [
+        [
+          "month_0_2",
+          101,
+          100,
+          1615
+        ],
+        [
+          "month_3_4",
+          101,
+          94,
+          1570
+        ],
+        [
+          "month_5_6",
+          101,
+          83,
+          1646
+        ]
+      ],
+      "simulation_section": {
+        "before": {
+          "table": 3,
+          "figure": 1,
+          "source_words_approx": 746
+        },
+        "after": {
+          "table": 1,
+          "figure": 0,
+          "source_words_approx": 685
+        }
+      }
+    },
+    "retained_artifacts": 154,
+    "saved_runs": 8,
+    "simulation_families": 5,
+    "undefined_references_or_citations": 0,
+    "label_rerun_warnings": 0,
+    "overfull_or_underfull_boxes": 0,
+    "main_visual_review": "All 34 pages reviewed in contact sheets; new remark on pages 8-9 inspected at 110 dpi",
+    "supplement_visual_review": "Prior full-document visual review remains applicable; only external remark numbering changed",
+    "build_warning": "epstopdf reports intentionally disabled shell escape; no EPS conversion required"
+  },
+  "scope": {
+    "manuscript_changes_this_step": "General treatment spaces remark only",
+    "new_simulations": false,
+    "new_theory_section": false,
+    "application_reanalysis": false,
+    "participant_data_accessed": false,
+    "analysis_code_changed": false,
+    "saved_results_changed": false,
+    "test_suite": "Not rerun for a prose-only manuscript change"
+  }
+}

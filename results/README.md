@@ -32,7 +32,7 @@ changed; the relocation receipt documents the earlier byte-identical copy.
 
 | Paper use | Saved run | Start here |
 | --- | --- | --- |
-| Main application, Figure 2 and efficiency/signed-direction tables | [pooled](application/pooled/) | [Paper tables](application/pooled/paper/table_cells.csv), [Figure 2 values](application/pooled/paper/figure2_cells.csv) |
+| Main application, prior-engagement figure and efficiency/signed-direction tables | [pooled](application/pooled/) | [Paper tables](application/pooled/paper/table_cells.csv), [Prior-engagement figure values](application/pooled/paper/figure2_cells.csv) |
 | Supplement: activation-policy analysis | [activation_policy](application/activation_policy/) | [Paper summaries](application/activation_policy/paper_summary/) |
 | Supplement: backward-fitting sensitivity diagnostics | [recursive_sensitivity](application/recursive_sensitivity/) | [Diagnostic summary and provenance](application/recursive_sensitivity/subset_manifest.json) |
 
