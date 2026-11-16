@@ -1,77 +1,66 @@
 # Current status
 
-Updated November 3, 2026. The author is reviewing code correctness,
-documentation and its connection to the current paper. The repository
-organization and documentation pass is complete; follow [HANDOFF.md](HANDOFF.md)
-and the [review guide](../REVIEW_GUIDE.md) for the remaining author review.
+Updated November 16, 2026. The paper is complete according to the author. The
+repository cleanup makes the code and evidence accessible to a reader arriving
+from the paper. JRSSB submission is planned before arXiv; no paper URL, arXiv
+identifier, or DOI has been supplied or invented.
 
-## Manuscript and presentation
+## Reader navigation
 
-The current manuscript is [main.tex](../main.tex), with proofs and additional
-results in [supplement.tex](../supplement.tex) and numerical efficiency
-benchmarks in [efficiency_benchmarks.tex](../efficiency_benchmarks.tex).
-[main.bib](../main.bib) is shared. The intended submission is JRSSB; the existing
-article layout remains. [cover_letter.tex](../cover_letter.tex) is a draft.
+- [README.md](../README.md) links directly to estimators, simulations, application
+  code, saved results, and the included manuscript PDFs.
+- [REPRODUCING.md](../REPRODUCING.md) gives locked installation, a small simulation,
+  a synthetic application example, full-run routes, and manuscript build commands.
+- [REVIEW_GUIDE.md](../REVIEW_GUIDE.md) maps final paper components to source,
+  results, and tests. The main efficiency experiment appears first.
+- Simulation guides, codebook, results index, and inventory titles use the final
+  paper/supplement roles instead of obsolete section numbers. Source filenames
+  and historical family IDs remain stable.
+- Application guides link the actual driver, estimation, and rendering modules;
+  public synthetic execution and authorized trial reanalysis are distinguished.
+- [CITATION.cff](../CITATION.cff) provides validated citation metadata.
+- [GitHub validation](../.github/workflows/validate.yml) is configured for Linux
+  and Windows, with full Git history for pinned historical-replay tests.
 
-The November 2 build was reported at 35 main, 33 supplement and one cover-letter
-page, with resolved references. That is a previous build result; no PDF rebuild
-has been performed in this organization pass. The latest talk edits through
-`609c85e` were fetched and already matched the checkout before this pass.
-Use [talks/README.md](../talks/README.md) for current presentation details.
+## Preservation
 
-## Code and saved evidence
+The finished-paper baseline is commit `52bdd6b` and local tag
+`paper-baseline-2026-11-16`. Hash checks against the pre-cleanup working files
+confirm 316 protected scientific source, manuscript, and evidence files are
+unchanged. Saved-result payloads, provenance, dependency locks, and scientific
+implementations were preserved. Only descriptive titles changed in the current
+simulation inventory.
 
-- Shared numerical code: [incremental_effects/](../incremental_effects/README.md).
-- Current simulation targets, estimator keys and protocols:
-  [simulation guide](../simulation_study/README.md),
-  [codebook](../simulation_study/CODEBOOK.md), and
-  [inventory](../simulation_study/manifest.json).
-- Current LowSalt4Life entry point: `compare_pooled`, with same-fit Figure 2 and
-  an aggregate-reference gate; see [run guide](../application_lowsalt4life/RUN_ANALYSES.md).
-  Activation-policy and recursive sensitivity analyses remain distinct adapters.
-- Reviewed results: [results/README.md](../results/README.md), covering five
-  simulation/design families and pooled, activation-policy and recursive
-  application evidence. The retained inventory declares 154 artifacts.
-- Background and future-project material: [background/](../background/).
-  Earlier status chronologies are in [history/](history/README.md).
+The empty tracked R history was removed and R session/editor artifacts are now
+ignored. Historical scientific modules and optional talks/background materials
+remain indexed separately. November 3 handoff/status/task lists were archived
+byte-for-byte under [history/](history/README.md).
 
-The initial checkout failures are resolved: seven exact provenance logs were
-restored with a narrow ignore exception, and two test guards were corrected to
-handle removed legacy directories. Scientific code, current manuscript
-sources/PDFs and saved numerical results are unchanged. Background files were
-relocated and seven superseded pooled-theory drafts removed from the checkout;
-their original paths and immutable recovery commit are documented in
-[background/README.md](../background/README.md).
+## Validation scope
 
-Final November 3 validation: **741 tests passed, zero failed/skipped**, in
-21.05 seconds; **154 retained artifacts across eight saved runs** and **five
-current simulation families** verify. All **225 local Markdown destinations**
-in 17 current/changed guides resolve, including anchors; **20 active LaTeX
-input/figure/data references** across 21 sources exist. `git diff --check` passes.
-The author requested that this validated organization pass be committed and
-pushed. Check Git history and `origin/main` for its publication state.
+The locked Windows suite passed **768 tests**, with **one symlink-creation test
+skipped** because this environment lacks that capability. All **154 retained
+artifacts across eight runs** and **five simulation families** verified. Both
+documented public quickstarts completed, and the main efficiency dry run reported
+six cells / 6,000 planned datasets without executing that experiment.
 
-These checks establish test behavior, retained-artifact integrity and navigation,
-not full study reproduction or verification of every scientific claim and
-manuscript number. The November 2 [code-review record](CODE_REVIEW_20261102.md)
-and [result-cleanup record](RESULTS_CLEANUP_20261102.md) retain their earlier
-scopes and source identities.
+Citation metadata passed CFF 1.2.0 schema validation. Workflow YAML parsed with
+its expected triggers and full-history checkout. Documentation links and
+preservation hashes were checked. A separate full local clone with the proposed
+cleanup files was used for clean-checkout validation and manuscript compilation.
+The direct LaTeX/BibTeX build produced **34 main / 40 supplement pages** with stable
+auxiliary files and no unresolved references or citations after alternating passes.
+The original PDFs were not replaced. Local `latexmk` lacks Perl; the reproduction
+guide includes the verified direct-build fallback.
 
-## Qualifications to retain
+The [validation receipt](repository_cleanup_20261116.json) records the final checks.
+The full suite also passed in the isolated checkout: 768 passed, one skipped.
+No full scientific reruns or
+private-data analyses were performed. GitHub CI has not run remotely.
 
-Application inference aggregates within independent participants, including
-zero-start cohort members in the declared ratio population. Its recorded-count
-utility requires complete-utility augmentation; historical tail results carry
-separate assumptions. The fixed-start marginal efficiency benchmark does not
-establish full efficiency for pooled random-count ratios or conditional
-moderator targets. Personalized-arm findings remain exploratory because of
-pooled learning and the historical SBP-adjustment qualifications. Policy bounds
-refer to first-order change, not guaranteed finite-policy benefit.
+## Publication state
 
-Private data and participant-derived outputs stay outside this repository and
-AI workspace. No new scientific runs or private-data analyses were performed in
-this pass. Submission items remain in
-[NEXT_STEPS.md](NEXT_STEPS.md) and [JRSSB_SUBMISSION_NOTES.md](JRSSB_SUBMISSION_NOTES.md).
-
-The full prior status is preserved unchanged in
-[history/CURRENT_STATUS_through_20261102.md](history/CURRENT_STATUS_through_20261102.md).
+The cleanup is local on `codex/arxiv-repository-cleanup`; GitHub remains private.
+See [NEXT_STEPS.md](NEXT_STEPS.md) and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md)
+for publication/access steps. The [previous status](history/CURRENT_STATUS_through_20261103.md)
+retains earlier review results and manuscript qualifications.

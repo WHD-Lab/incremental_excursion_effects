@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-16",
+  "scope": "Reader navigation, reproduction documentation, citation metadata, CI configuration, and maintainer history; no scientific implementation changes.",
+  "baseline_commit": "52bdd6b19eb9439ddefedaaf983c697b2b1e4008",
+  "baseline_tag": "paper-baseline-2026-11-16",
+  "publication": {
+    "remote_changes": false,
+    "repository_visibility_observed": "private",
+    "paper_url": null,
+    "arxiv_identifier": null,
+    "submission_order": [
+      "JRSSB",
+      "arXiv"
+    ]
+  },
+  "validation": {
+    "working_checkout_tests": {
+      "passed": 768,
+      "skipped": 1,
+      "seconds": 147.83
+    },
+    "isolated_checkout_tests": {
+      "passed": 768,
+      "skipped": 1,
+      "seconds": 127.1
+    },
+    "skip_reason": "Windows environment cannot create symlinks; tests/test_current_results.py:100",
+    "environment": {
+      "python": "3.12.14",
+      "uv": "0.13.8",
+      "dependencies": "uv.lock",
+      "platform": "Windows"
+    },
+    "retained_results": {
+      "verified_artifacts": 154,
+      "saved_runs": 8
+    },
+    "simulation_inventory": {
+      "verified_families": 5,
+      "changes": "Display titles only; IDs, settings, source paths, and frozen evidence unchanged."
+    },
+    "quickstarts": {
+      "future_path": "completed; reduced n=40, T=12, R=3",
+      "synthetic_pooled": "complete; both outcomes; public two-participant fixture"
+    },
+    "efficiency_dry_run": {
+      "cells": 6,
+      "planned_datasets": 6000,
+      "experiment_executed": false
+    },
+    "citation": "CFF 1.2.0 schema validation passed",
+    "ci": "Workflow YAML parsed; Linux/Windows matrix, locked environment, full Git history; not run on GitHub.",
+    "manuscript_build": {
+      "location": "isolated scratch clone",
+      "engine": "pdflatex and BibTeX; alternating final passes",
+      "main_pages": 34,
+      "supplement_pages": 40,
+      "auxiliary_files_stable": true,
+      "unresolved_references_or_citations": false,
+      "note": "latexmk cannot run on this machine because Perl is missing; verified direct commands are documented. Original PDFs were not replaced."
+    },
+    "private_data_accessed": false,
+    "full_scientific_reruns": false,
+    "navigation_and_preservation": {
+      "markdown_links_checked": 347,
+      "guides_checked": 18,
+      "protected_files_unchanged": 316,
+      "errors": []
+    },
+    "git_diff_check": "passed"
+  },
+  "preserved_file_sha256": {
+    "main.tex": "bff3c5fe9506acf1ef7e6d8eeac941df61cd18d38726614a1ceeb72224688259",
+    "supplement.tex": "fcd140fe6a284ed0aa30497c2f7fbff205a6eb63b7b4834e29fe2b67b1ad9a9c",
+    "efficiency_benchmarks.tex": "7a2772c587a9ea7800da484f27fb65888e4abbb53ba580e627599f41c8f9be50",
+    "main.bib": "6cbf7a2f3788bcc59945146cf15e2cfe78db72c3b000d9303124ee1025598304",
+    "main.pdf": "d537319e6a8bcad5b3c83366e4fdf54bc99fa8abe465e2c6778ac83fd3504e55",
+    "supplement.pdf": "7a29ed2d375f16d55d2b3e5288bb25906a2c019ea57471d0cd977060149164c1",
+    "results/manifest.json": "d619d74bb6be089f7fb7a8f999865d4195ea8b68b886ad508d420b7c0ce0c145",
+    "uv.lock": "3cc02e4ac0051c8f84d2604c6ac4c04babd267f506ebfbbc1b6523c15677df2f"
+  }
+}

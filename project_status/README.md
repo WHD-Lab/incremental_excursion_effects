@@ -1,8 +1,9 @@
 # Project status and handoffs
 
-This folder contains the current cross-session state and dated review evidence.
-For code review and paper-to-code navigation, start with
-[REVIEW_GUIDE.md](../REVIEW_GUIDE.md); this folder records the active task.
+This folder contains maintainer handoffs, submission notes, and dated validation
+records. Readers of the paper should start with the [repository README](../README.md),
+[paper-to-code map](../REVIEW_GUIDE.md), or [reproduction guide](../REPRODUCING.md).
+These internal records are optional for understanding or running the analyses.
 
 ## Start every new Codex session here
 
@@ -17,7 +18,8 @@ state, then continue the next action.
 | --- | --- |
 | [HANDOFF.md](HANDOFF.md) | Active task, branch context, validation status and immediate continuation. |
 | [CURRENT_STATUS.md](CURRENT_STATUS.md) | Concise manuscript, code and evidence snapshot. |
-| [NEXT_STEPS.md](NEXT_STEPS.md) | Open review and JRSSB submission tasks. |
+| [NEXT_STEPS.md](NEXT_STEPS.md) | Remaining publication and repository-release tasks. |
+| [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) | Concrete repository metadata and release preparation. |
 | [REPO_NOTES.md](REPO_NOTES.md) | Persistent file locations, workflow and data conventions. |
 | [JRSSB_SUBMISSION_NOTES.md](JRSSB_SUBMISSION_NOTES.md) | Journal requirements and checked policy sources. |
 | [WRITING_STYLE_CARD.md](WRITING_STYLE_CARD.md) | Manuscript writing conventions. |

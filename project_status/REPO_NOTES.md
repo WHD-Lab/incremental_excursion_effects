@@ -1,6 +1,11 @@
 # Repository conventions
 
-## Current editing targets
+## Finished-paper assets
+
+The author declared the paper complete on November 15, 2026. Repository cleanup
+should preserve the manuscript and scientific results. The reader entry points
+are [README.md](../README.md), [REPRODUCING.md](../REPRODUCING.md), and the
+[paper-to-code guide](../REVIEW_GUIDE.md).
 
 - [main.tex](../main.tex) and [main.pdf](../main.pdf): current manuscript.
 - [supplement.tex](../supplement.tex) and [supplement.pdf](../supplement.pdf):

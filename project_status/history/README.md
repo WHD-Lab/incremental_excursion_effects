@@ -1,7 +1,15 @@
 # Earlier project status
 
-These files preserve the complete prior status chronologies byte-for-byte before
-the November 3, 2026 navigation cleanup:
+These files preserve prior status chronologies byte-for-byte. They are historical
+records, not current task lists.
+
+## Before the November 16 reader-navigation cleanup
+
+- [Handoff through November 3](HANDOFF_through_20261103.md).
+- [Status through November 3](CURRENT_STATUS_through_20261103.md).
+- [Next steps through November 3](NEXT_STEPS_through_20261103.md).
+
+## Before the November 3 navigation cleanup
 
 - [Handoff through November 2](HANDOFF_through_20261102.md).
 - [Status through November 2](CURRENT_STATUS_through_20261102.md).

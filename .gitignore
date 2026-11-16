@@ -22,6 +22,9 @@ application_lowsalt4life/output/
 results/**/checkpoint.jsonl
 
 .DS_Store
+.Rhistory
+.RData
+.vscode/
 
 # Private LowSalt4Life application data. Aggregate output tables may be
 # intentionally committed after the private analysis is run, but raw decision-

@@ -1,0 +1,45 @@
+name: Validate paper code
+
+on:
+  push:
+    branches: [main, 'codex/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  public-checks:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Historical replication tests use pinned Git objects.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          python-version: '3.12'
+          version: '0.13.8'
+      - name: Install locked dependencies
+        run: uv sync --locked
+      - name: Verify retained results
+        run: uv run --locked python results/verify.py
+      - name: Verify simulation inventory
+        run: uv run --locked python -m simulation_study.manifest --check
+      - name: Run public and synthetic tests
+        run: uv run --locked python -m pytest
+      - name: Run the documented small simulation
+        run: uv run --locked python -m aim1_simulation_example.simulate_future_path_motivation --n 40 --t 12 --r 3 --seed 20260630 --directions common,personalized --out scratch/quickstart/future_path
+      - name: Run the documented synthetic application
+        run: uv run --locked python -m application_lowsalt4life.compare_pooled --input application_lowsalt4life/data/synthetic/engage_distal_synthetic.csv --out scratch/quickstart/pooled_synthetic --synthetic-check --invalid-prob-action drop
