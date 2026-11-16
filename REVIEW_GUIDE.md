@@ -1,6 +1,10 @@
-# Current paper code review guide
+# Paper-to-code guide
 
-Review each result along this route: **paper claim → scientific target → study
+Use this guide to find the implementation and saved evidence for a result in the
+[paper](main.pdf) or [supplement](supplement.pdf). For installation and runnable
+examples, start with [REPRODUCING.md](REPRODUCING.md).
+
+Follow each result along this route: **paper claim → scientific target → study
 adapter → shared estimator → tests → saved output**. Start with the current
 main manuscript and supplement, then use the map below. Background drafts are
 indexed separately in [background/](background/README.md).
@@ -12,12 +16,12 @@ as the manuscript is edited. Saved paths below are under [results/](results/READ
 
 | Paper component and label | Entry point and implementation | Saved evidence | Tests to read |
 | --- | --- | --- | --- |
-| Supplement motivating personalized-policy example, `app:sim-motivation` | [simulate_future_path_motivation.py](aim1_simulation_example/simulate_future_path_motivation.py) | [future_path/](results/simulations/future_path/) | [test_motivation_provenance.py](tests/test_motivation_provenance.py) |
-| Supplement binary-outcome estimator comparison, `app:sim-estimators` | [section72_structured_comparison.py](simulation_study/section72_structured_comparison.py), with DGP and ordinary estimators in [section72_73_common.py](simulation_study/section72_73_common.py) | [estimator_comparison/](results/simulations/estimator_comparison/) | [test_section72_structured_comparison.py](tests/test_section72_structured_comparison.py), [test_crossfit_pipeline.py](tests/test_crossfit_pipeline.py) |
-| Supplement richer histories and signed directions, `app:sim-longer` | [simulate_section73_long_horizon.py](simulation_study/simulate_section73_long_horizon.py); display from [render_section73_augmented.py](simulation_study/render_section73_augmented.py) | [signed_directions/](results/simulations/signed_directions/) | [test_crossfit_pipeline.py](tests/test_crossfit_pipeline.py), [test_section73_provenance.py](tests/test_section73_provenance.py) |
 | Main efficiency study, `sec:sim-estimators`, and supplement benchmarks, `app:efficiency-benchmarks` | [benchmark_efficiency_ladder.py](simulation_study/benchmark_efficiency_ladder.py) → [efficiency_ladder_estimation.py](simulation_study/efficiency_ladder_estimation.py); exact reference in [efficiency_ladder_design.py](simulation_study/efficiency_ladder_design.py) | [efficiency_ladder/](results/simulations/efficiency_ladder/), [efficiency_design/](results/simulations/efficiency_design/) | [design](tests/test_efficiency_ladder_design.py), [estimation](tests/test_efficiency_ladder_estimation.py), [benchmark](tests/test_efficiency_ladder_benchmark.py) |
 | Main LowSalt4Life estimates, the prior-engagement figure, and supplemental C/F comparisons, `sec:lowsalt-application` | [compare_pooled.py](application_lowsalt4life/compare_pooled.py) → [efficiency_comparison.py](application_lowsalt4life/efficiency_comparison.py) → [render_pooled.py](application_lowsalt4life/render_pooled.py) | [pooled/](results/application/pooled/) | [efficiency comparison](tests/test_lowsalt4life_efficiency_comparison.py), [same-fit curves](tests/test_lowsalt4life_pooled_curves.py), [rendering](tests/test_lowsalt4life_pooled_rendering.py), [CLI](tests/test_lowsalt4life_pooled_cli.py) |
 | Activation-policy results, `app:lowsalt-activation` | [analyze_activation_policy.py](application_lowsalt4life/analyze_activation_policy.py) → [policy_activation.py](application_lowsalt4life/policy_activation.py), [policy_optimization.py](application_lowsalt4life/policy_optimization.py) | [activation_policy/](results/application/activation_policy/) | [activation](tests/test_lowsalt4life_policy_activation.py), [CLI](tests/test_lowsalt4life_activation_cli.py), [optimization](tests/test_lowsalt4life_policy.py) |
+| Supplement motivating personalized-policy example, `app:sim-motivation` | [simulate_future_path_motivation.py](aim1_simulation_example/simulate_future_path_motivation.py) | [future_path/](results/simulations/future_path/) | [test_motivation_provenance.py](tests/test_motivation_provenance.py) |
+| Supplement binary-outcome estimator comparison, `app:sim-estimators` | [section72_structured_comparison.py](simulation_study/section72_structured_comparison.py), with DGP and ordinary estimators in [section72_73_common.py](simulation_study/section72_73_common.py) | [estimator_comparison/](results/simulations/estimator_comparison/) | [test_section72_structured_comparison.py](tests/test_section72_structured_comparison.py), [test_crossfit_pipeline.py](tests/test_crossfit_pipeline.py) |
+| Supplement richer histories and signed directions, `app:sim-longer` | [simulate_section73_long_horizon.py](simulation_study/simulate_section73_long_horizon.py); display from [render_section73_augmented.py](simulation_study/render_section73_augmented.py) | [signed_directions/](results/simulations/signed_directions/) | [test_crossfit_pipeline.py](tests/test_crossfit_pipeline.py), [test_section73_provenance.py](tests/test_section73_provenance.py) |
 | Supplement backward-fit sensitivity diagnostics | [compare_recursive.py](application_lowsalt4life/compare_recursive.py) → [recursive_comparison.py](application_lowsalt4life/recursive_comparison.py) | [recursive_sensitivity/](results/application/recursive_sensitivity/) contains an approved diagnostic subset | [comparison](tests/test_lowsalt4life_recursive_comparison.py), [rendering](tests/test_lowsalt4life_recursive_rendering.py), [CLI](tests/test_lowsalt4life_recursive_cli.py) |
 | Earlier exploratory personalized-arm findings, `app:lowsalt-adaptive-exploratory` | Historical [analysis.py](application_lowsalt4life/analysis.py) and frozen [reproduce_paper.py](application_lowsalt4life/reproduce_paper.py) replay | Historical aggregates linked at their pinned Git commit in the supplement | [replication verification](tests/test_lowsalt4life_replication_verification.py), [replication pipeline](tests/test_lowsalt4life_replication_pipeline.py) |
 
@@ -108,7 +112,7 @@ From the repository root, using Python 3.11 or newer:
 
 ```bash
 uv sync --locked
-uv run --locked pytest
+uv run --locked python -m pytest
 uv run --locked python results/verify.py
 uv run --locked python -m simulation_study.manifest --check
 git diff --check
@@ -132,7 +136,7 @@ not upload, preview, or process participant records or participant-level derived
 quantities in an AI session. Only locally reviewed aggregate outputs are shared.
 
 If manuscript sources change, rebuild both documents twice as described in the
-[root README](README.md#install-and-validate), check references/citations and
+[reproduction guide](REPRODUCING.md#build-the-manuscript), check references/citations and
 table/figure placement, and record that build's sources and outputs.
 
 ## What is outside this review route

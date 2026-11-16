@@ -1,7 +1,8 @@
-# Current simulation designs and reproduction
+# Simulation designs and reproduction
 
 The retained results are an unchanged subset of the verified October 27, 2026
-run. No simulations were performed during cleanup. The [inventory](manifest.json)
+run. For installation and a small public example, see
+[REPRODUCING.md](../REPRODUCING.md). The [inventory](manifest.json)
 and [results index](../results/manifest.json) identify the five current families;
 the [codebook](CODEBOOK.md) defines each target and estimator.
 
@@ -15,12 +16,13 @@ the [codebook](CODEBOOK.md) defines each target and estimator.
 | Efficiency ladder | Three regimes at n=100 and 300, T=40, start=21; 1,000 replicates/cell; seed 20261021; five outer and three inner folds; eight methods |
 | Exact efficiency design | Analytic population moments for the ladder; no sampled datasets |
 
-Section 7.1 averages exact conditional derivatives over simulated histories.
-Its displayed bands are mean plus/minus 1.96 Monte Carlo SD. Sections 7.2 and
-7.3 evaluate fitted estimators with participant-level cross-fitting. Section
-7.2's tail/C/C+F methods share one ordinary Q fit per training split. Signed
-directions in Section 7.3 share Q fits and use exact design standardization
-constants.
+The supplement's motivating example averages exact conditional derivatives over
+simulated histories. Its displayed bands are mean plus/minus 1.96 Monte Carlo SD.
+The baseline estimator and signed-direction experiments evaluate fitted estimators
+with participant-level cross-fitting. The baseline tail/C/C+F methods share one
+ordinary Q fit per training split. Signed directions share Q fits and use exact
+design standardization constants. The efficiency ladder is the main paper's
+Simulation Study; exact-design details also appear in the supplement.
 
 ## Efficiency findings and limits
 
@@ -77,7 +79,7 @@ are available for historical replay.
 
 The signed-direction simulation requires at least two replicates for its
 Monte Carlo variance estimates. Start a fresh run in a new output directory.
-To assemble its main-paper display from saved aggregates, run:
+To assemble its supplement display from saved aggregates, run:
 
 ```bash
 uv run --locked python -m simulation_study.render_section73_augmented --out scratch/signed_directions_render

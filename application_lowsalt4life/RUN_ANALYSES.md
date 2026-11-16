@@ -1,6 +1,9 @@
 # Run the current LowSalt4Life analyses
 
-Run these commands in your own local terminal from the repository root. Keep
+For installation and a public example that needs no trial data, use
+[REPRODUCING.md](../REPRODUCING.md#try-the-application-with-synthetic-data).
+The commands below are for analysts authorized to use the original trial data.
+Run them in your own local terminal from the repository root. Keep
 the real input, output, and logs outside the repository and AI workspace.
 The analysis commands use local Python and make no model or network calls.
 Dependency installation uses the network.
@@ -26,10 +29,9 @@ are retained in Git history, and the historical replication command reads
 its pinned reference from the local Git object database. Run new private analyses outside the
 repository; these checked-in folders are the reviewed results, not scratch space.
 
-Historical replication has passed for the original extract. The next paper run
-is the **pooled complete-utility comparison and same-fit Figure 2 in Section 0**,
-for both engagement and distal blood pressure. It preserves the reviewed pooled
-working models and verifies their existing results before releasing new figure
+The primary paper workflow is the **pooled complete-utility comparison and
+same-fit Figure 2 in Section 0**, for both engagement and distal blood pressure.
+It preserves the reviewed pooled working models and verifies their existing results before releasing new figure
 inputs. The stage-specific backward run was highly variable and remains a
 separate sensitivity analysis.
 
@@ -41,17 +43,15 @@ resolve the historical estimator's scientific qualifications.
 
 ## 0. Pooled complete-utility results and Figure 2
 
-From the repository root on macOS, pull the updated code and use the existing
-local Python environment. The input stays in Downloads, and each new run gets
-its own directory under `~/Downloads/analysis_private/`:
+Install the locked environment with `uv sync --locked`. The following macOS/Linux
+example assumes the authorized input is in Downloads; adjust that path to your
+own data location. Each run receives a fresh private output directory. The same
+CLI options work in PowerShell when written on one line, using Windows paths.
 
 ```bash
-cd "$HOME/Documents/github/incremental_excursion_effects"
-git pull --ff-only
-
 analysis_run="pooled_paper_$(date +%Y%m%d_%H%M%S)"
 analysis_output="$HOME/Downloads/analysis_private/$analysis_run"
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python \
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 uv run --locked python \
   -m application_lowsalt4life.compare_pooled \
   --input "$HOME/Downloads/engage_distal.csv" \
   --out "$analysis_output" \
@@ -60,8 +60,6 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 .venv/bin/python \
   --expect-primary-participants 101 --expect-primary-starts 4831
 ```
 
-If `.venv` does not exist, first run `uv sync --locked`, or create it with
-`python3 -m venv .venv` and install `numpy>=2.0` and `pandas>=2.0` into it.
 The explicit probability exclusion rule matches the previously approved run;
 it excludes invalid probabilities before rebuilding histories and utilities.
 No other participants or starts are removed to make a fit succeed.
@@ -211,8 +209,9 @@ do not change the frozen historical code or its saved results.
 
 ## 2. Audit engagement data before fitting
 
-The input is now `~/Downloads/engage_distal.csv`. No private-folder variable is
-needed. All results below go to a new folder under `~/Downloads/lowsalt4life_outputs/`.
+The examples below use `~/Downloads/engage_distal.csv`; replace it with the
+location of the authorized extract. Outputs go to a new private folder under
+`~/Downloads/lowsalt4life_outputs/`.
 
 ```bash
 analysis_run="engagement_audit_$(date +%Y%m%d_%H%M%S)"

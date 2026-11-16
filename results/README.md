@@ -1,17 +1,19 @@
 # Current paper results
 
 This is the single home for the saved results used by the current manuscript
-and supplement. Start with the summary links below. These are the existing
+and supplement. Start with the summary links below, or use the
+[paper-to-code map](../REVIEW_GUIDE.md#paper-to-code-map) to find the implementation
+and [reproduction guide](../REPRODUCING.md) to run it. These are the existing
 verified October runs, relocated on November 2, 2026; no estimates were refitted.
 
 ## Simulations
 
 | Paper use | Saved run | Start here |
 | --- | --- | --- |
-| Section 7.1: future-path illustration | [future_path](simulations/future_path/) | [Summary](simulations/future_path/tables/sim_summary.csv), [figure](simulations/future_path/figures/sim_future_path_effects.pdf) |
-| Section 7.2: estimator comparison | [estimator_comparison](simulations/estimator_comparison/) | [Summary](simulations/estimator_comparison/section72_summary.csv) |
-| Section 7.3: signed directions | [signed_directions](simulations/signed_directions/) | [Summary](simulations/signed_directions/section73_summary.csv), [standardized results](simulations/signed_directions/section73_standardized_summary.csv) |
-| Supplement: efficiency regimes | [efficiency_ladder](simulations/efficiency_ladder/) | [Summary](simulations/efficiency_ladder/summary.csv), [paired comparisons](simulations/efficiency_ladder/paired_comparisons.csv) |
+| Supplement: Motivating Example (`app:sim-motivation`) | [future_path](simulations/future_path/) | [Summary](simulations/future_path/tables/sim_summary.csv), [figure](simulations/future_path/figures/sim_future_path_effects.pdf) |
+| Supplement: Baseline Estimator Simulation (`app:sim-estimators`) | [estimator_comparison](simulations/estimator_comparison/) | [Summary](simulations/estimator_comparison/section72_summary.csv) |
+| Supplement: Signed-Direction Simulation (`app:sim-longer`) | [signed_directions](simulations/signed_directions/) | [Summary](simulations/signed_directions/section73_summary.csv), [standardized results](simulations/signed_directions/section73_standardized_summary.csv) |
+| Main Simulation Study (`sec:sim-estimators`) and supplement efficiency benchmarks | [efficiency_ladder](simulations/efficiency_ladder/) | [Summary](simulations/efficiency_ladder/summary.csv), [paired comparisons](simulations/efficiency_ladder/paired_comparisons.csv) |
 | Supporting exact efficiency design | [efficiency_design](simulations/efficiency_design/) | [Oracle calculations](simulations/efficiency_design/oracle_design.csv) |
 
 These runs were generated on October 27. Each retains its settings, replicate
@@ -33,7 +35,7 @@ changed; the relocation receipt documents the earlier byte-identical copy.
 | Paper use | Saved run | Start here |
 | --- | --- | --- |
 | Main application, prior-engagement figure and efficiency/signed-direction tables | [pooled](application/pooled/) | [Paper tables](application/pooled/paper/table_cells.csv), [Prior-engagement figure values](application/pooled/paper/figure2_cells.csv) |
-| Supplement: activation-policy analysis | [activation_policy](application/activation_policy/) | [Paper summaries](application/activation_policy/paper_summary/) |
+| Main policy-update example and supplemental activation-policy analysis | [activation_policy](application/activation_policy/) | [Paper summaries](application/activation_policy/paper_summary/) |
 | Supplement: backward-fitting sensitivity diagnostics | [recursive_sensitivity](application/recursive_sensitivity/) | [Diagnostic summary and provenance](application/recursive_sensitivity/subset_manifest.json) |
 
 These reviewed aggregate bundles were saved on October 23. The complete,

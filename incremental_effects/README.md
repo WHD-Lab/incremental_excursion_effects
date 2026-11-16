@@ -4,6 +4,15 @@ This package consumes observed arrays and known randomization probabilities.
 It contains no simulation mechanism, oracle truth, or application data loader.
 Independent participants occupy rows; decisions occupy the second dimension.
 
+## Where to start
+
+Read [continuation.py](continuation.py) for nuisance fitting,
+[scores.py](scores.py) for direct and augmented contributions and C/F controls,
+and [inference.py](inference.py) for participant uncertainty. End-to-end callers
+are mapped in the [simulation guide](../simulation_study/README.md) and
+[application guide](../application_lowsalt4life/README.md#estimation-code-map).
+Install the repository with the [reproduction instructions](../REPRODUCING.md).
+
 ## Code ownership
 
 Change numerical fitting, score, or uncertainty calculations here, then check

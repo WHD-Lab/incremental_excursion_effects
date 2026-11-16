@@ -42,7 +42,7 @@
   "families": [
     {
       "id": "section71_future_path",
-      "title": "Section 7.1: future-path illustration",
+      "title": "Supplement: motivating future-path example",
       "status": "current",
       "output_class": "oracle_monte_carlo",
       "target": "Conditional remaining-average derivatives for common/personalized directions, alongside distinct proximal and policy-value contrasts.",
@@ -64,7 +64,7 @@
     },
     {
       "id": "section72_structured",
-      "title": "Section 7.2: structured estimator comparison",
+      "title": "Supplement: baseline estimator simulation",
       "status": "current",
       "output_class": "fitted_monte_carlo",
       "target": "Common upward derivative of the uniform full-horizon average in the binary-state model.",
@@ -90,7 +90,7 @@
     },
     {
       "id": "section73_signed",
-      "title": "Section 7.3: signed directions",
+      "title": "Supplement: signed-direction simulation",
       "status": "current",
       "output_class": "fitted_monte_carlo",
       "target": "Discounted-average derivatives along S2 and null S3 directions, with exact design standardization constants.",
@@ -114,7 +114,7 @@
     },
     {
       "id": "efficiency_ladder",
-      "title": "Tail/C/F efficiency ladder",
+      "title": "Main Simulation Study: tail/C/F efficiency ladder",
       "status": "current",
       "output_class": "fitted_monte_carlo",
       "target": "Fixed-start marginal derivative of a distal continuous outcome; three regimes at n=100 and n=300.",
@@ -140,7 +140,7 @@
     },
     {
       "id": "efficiency_ladder_exact",
-      "title": "Exact ladder design",
+      "title": "Supplement: exact efficiency design",
       "status": "exact",
       "output_class": "exact_calculation",
       "target": "Analytic truth and contribution-variance comparisons for the ladder design.",

@@ -21,7 +21,7 @@ past-score correction C.
 | Efficiency ladder | 3 regimes at n=100,300; R=1000/cell, seed 20261021; 5 outer/3 inner folds | `results/simulations/efficiency_ladder/` |
 | Exact efficiency design | Analytic moments, no Monte Carlo draws | `results/simulations/efficiency_design/` |
 
-# Shared notation and data conventions
+## Shared notation and data conventions
 
 | Symbol or field | Meaning |
 | --- | --- |
@@ -50,7 +50,7 @@ The same array name `states` is reused for different scientific variables:
 | Signed-direction study | S1, S2, S3, lagged outcome, bounded burden |
 | Efficiency ladder | one predecision continuous state at each time; terminal latent state is excluded from predictors |
 
-# Current Section 7.1
+## Supplement: Motivating Example
 
 [Source and run documentation](../aim1_simulation_example/README.md) · [Saved manifest](../results/simulations/future_path/run_manifest.json)
 
@@ -62,7 +62,7 @@ Separate .5-randomized trajectories provide proximal excursion contrasts. Separa
 
 `sim_summary.csv` contains `key, quantity, mean, mc_sd`; time-series outputs contain each direction's mean, MC SD, band endpoints and exact truth. Bands are mean ±1.96 **MC SD**, not uncertainty intervals for the Monte Carlo mean. The script checks derivative recursion against a central finite difference with step 1e−5.
 
-# Current Section 7.2
+## Supplement: Baseline Estimator Simulation
 
 [Study adapter and generator](../simulation_study/section72_73_common.py) · [Structured comparison driver](../simulation_study/section72_structured_comparison.py)
 
@@ -87,7 +87,7 @@ Time is constant within a time-specific regression and redundant with the interc
 
 The current six-method table is drawn from `results/simulations/estimator_comparison/`. The historical generic-ridge comparator is a different method and is not included in the retained results.
 
-# Current Section 7.3
+## Supplement: Signed-Direction Simulation
 
 [Signed-direction implementation](../simulation_study/simulate_section73_long_horizon.py) · [Saved design and scaling quantities](../results/simulations/signed_directions/section73_truth.csv)
 
@@ -97,11 +97,11 @@ The reward logit is `−1.15+.55S1+.40S2+.55Ylag−.22B+.15time + A(.12+.05S1+.6
 
 Utility weights are proportional to .98^(k−1), normalized once over all 100 decisions. The directions `g_s2=2*S2−1` and `g_s3=2*S3−1` share Q fits. Their truths are 0.01117867696207874 and zero up to floating point.
 
-The three methods are `direct`, `aug_tail_crossfit`, and `aug_tail_oracle`. The main manuscript displays only the fitted augmented method; full comparisons remain in the supplement.
+The three methods are `direct`, `aug_tail_crossfit`, and `aug_tail_oracle`. The supplement displays the fitted augmented method alongside full estimator comparisons and direction-standardization tables.
 
 Standardization uses **exact design constants**: `d_net=E sum[p(1−p)g]`, positive and negative movements `d_pos,d_neg`, `d_move=d_pos+d_neg`, and `kl_norm=sqrt(E sum[p(1−p)g²])`. The standardized target divides by the selected constant. This is not a test of inference with estimated denominators. Net scaling is suppressed near zero or when cancellation makes net movement less than 10% of total movement.
 
-# Tail C and F efficiency ladder
+## Main Simulation Study: tail C and F efficiency ladder
 
 [Design](../simulation_study/efficiency_ladder_design.py) · [Estimator algebra](../simulation_study/efficiency_ladder_estimation.py) · [Completed results](../results/simulations/efficiency_ladder/summary.csv)
 

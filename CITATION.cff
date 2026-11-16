@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying paper when using these methods, code, or results."
+type: software
+title: "Future-Path Incremental Excursion Effects: Code and Reproducibility Materials"
+authors:
+  - family-names: Dempsey
+    given-names: Walter
+  - family-names: Kennedy
+    given-names: Edward
+repository-code: "https://github.com/WHD-Lab/incremental_excursion_effects"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Future-Path Incremental Excursion Effects in Sequentially Randomized Trials"
+  authors:
+    - family-names: Dempsey
+      given-names: Walter
+    - family-names: Kennedy
+      given-names: Edward

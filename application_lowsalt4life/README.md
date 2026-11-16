@@ -4,7 +4,9 @@ Code for the current paper's LowSalt4Life 2 estimates, the prior-engagement figu
 analysis, and supporting backward-fit sensitivity. Participant data are private;
 this repository contains reviewed aggregates and a small artificial test fixture.
 
-Start with the [run guide](RUN_ANALYSES.md) for commands. The
+[Back to the repository](../README.md) · [Public synthetic example](../REPRODUCING.md#try-the-application-with-synthetic-data)
+
+Start with the [run guide](RUN_ANALYSES.md) for installation and analyst commands. The
 [analysis reference](REFERENCE.md) preserves detailed estimator specifications,
 historical commands, and future-method proposals. The
 [shared estimation guide](../incremental_effects/README.md) explains the numerical
@@ -14,9 +16,9 @@ routines used by both this application and the simulations.
 
 | Paper component | Command module | Reviewed aggregates |
 | --- | --- | --- |
-| Main engagement/SBP estimates, the prior-engagement figure, signed directions, and supplemental C/F comparisons | `application_lowsalt4life.compare_pooled` | [pooled](../results/application/pooled/) |
-| Policy updates for alternative day-0/60/120 activations; main result and supplement | `application_lowsalt4life.analyze_activation_policy` | [activation_policy](../results/application/activation_policy/) |
-| Supplemental stage-specific backward-fit diagnostics | `application_lowsalt4life.compare_recursive` | [recursive_sensitivity](../results/application/recursive_sensitivity/) |
+| Main engagement/SBP estimates, the prior-engagement figure, signed directions, and supplemental C/F comparisons | [compare_pooled.py](compare_pooled.py) | [pooled](../results/application/pooled/) |
+| Policy updates for alternative day-0/60/120 activations; main result and supplement | [analyze_activation_policy.py](analyze_activation_policy.py) | [activation_policy](../results/application/activation_policy/) |
+| Supplemental stage-specific backward-fit diagnostics | [compare_recursive.py](compare_recursive.py) | [recursive_sensitivity](../results/application/recursive_sensitivity/) |
 
 Saved results are reviewed evidence, not destinations for a new run. Each runner
 writes to a new private output directory and leaves the manuscript unchanged.
@@ -29,15 +31,15 @@ The prior-engagement figure groups those same held-out predictions without refit
 
 | Module | Responsibility |
 | --- | --- |
-| `compare_efficiency.prepare_data` and `analysis` preparation helpers | Probability filtering, ordered visit histories, directions, utilities, and pooled Q feature construction |
-| `efficiency_comparison` | Current pooled complete-utility Q fits, nested C/F controls, participant phase-ratio inference, and same-fit curves |
-| `render_pooled` | Aggregate paper tables and the prior-engagement figure inputs |
-| `policy_activation` and `policy_optimization` | Pooled gradients and joint covariance for one activation per participant, followed by the uncertainty-aware update |
-| `analyze_activation_policy` and `render_activation_policy` | Policy execution/export and aggregate summary rendering |
-| `recursive_comparison` and `render_recursive` | Separate stop-aware backward-fit sensitivity and its aggregate outputs |
+| [compare_efficiency.py](compare_efficiency.py) and [analysis.py](analysis.py) preparation helpers | Probability filtering, ordered visit histories, directions, utilities, and pooled Q feature construction |
+| [efficiency_comparison.py](efficiency_comparison.py) | Current pooled complete-utility Q fits, nested C/F controls, participant phase-ratio inference, and same-fit curves |
+| [render_pooled.py](render_pooled.py) | Aggregate paper tables and the prior-engagement figure inputs |
+| [policy_activation.py](policy_activation.py) and [policy_optimization.py](policy_optimization.py) | Pooled gradients and joint covariance for one activation per participant, followed by the uncertainty-aware update |
+| [analyze_activation_policy.py](analyze_activation_policy.py) and [render_activation_policy.py](render_activation_policy.py) | Policy execution/export and aggregate summary rendering |
+| [recursive_comparison.py](recursive_comparison.py) and [render_recursive.py](render_recursive.py) | Separate stop-aware backward-fit sensitivity and its aggregate outputs |
 | [`incremental_effects`](../incremental_effects/README.md) | Shared OLS/ridge solvers, augmented/F arithmetic, participant SE/covariance, and Wald intervals |
 
-Start a fitting or inference change in the shared numerical implementation.
+Reusable fitting and inference primitives are in the shared numerical implementation.
 Application adapters own the working features, participant folds, variable-length
 start/future pairs, response routing, and aggregation. The
 [detailed map](REFERENCE.md#estimation-code-map) records API contracts.
@@ -122,10 +124,7 @@ From the repository root:
 
 ```bash
 uv sync --locked
-uv run --locked python -m application_lowsalt4life.compare_pooled \
-  --input application_lowsalt4life/data/synthetic/engage_distal_synthetic.csv \
-  --out scratch/application/pooled_synthetic_check \
-  --synthetic-check --invalid-prob-action drop
+uv run --locked python -m application_lowsalt4life.compare_pooled --input application_lowsalt4life/data/synthetic/engage_distal_synthetic.csv --out scratch/application/pooled_synthetic_check --synthetic-check --invalid-prob-action drop
 ```
 
 Use a new output folder if that path already exists. The fixture has only two
