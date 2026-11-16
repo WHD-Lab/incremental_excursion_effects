@@ -11,9 +11,14 @@ are supplied. The checked-in manuscript and supplement are the current reader li
 - Paper-to-code map: [REVIEW_GUIDE.md](../REVIEW_GUIDE.md).
 - Citation metadata: [CITATION.cff](../CITATION.cff), with no invented publication identifier.
 - Public validation workflow: [validate.yml](../.github/workflows/validate.yml).
-- Finished-paper baseline: local tag `paper-baseline-2026-11-16` at `52bdd6b`.
+- Finished-paper baseline: tag `paper-baseline-2026-11-16` at `52bdd6b`.
 
 ## GitHub publication
+
+The author requested synchronization for another computer. The cleanup branch
+`codex/arxiv-repository-cleanup` and baseline tag were pushed on November 16;
+the default branch `main` remains unchanged. [HANDOFF.md](HANDOFF.md#git-context)
+contains continuation commands.
 
 GitHub reported this repository as **private** on November 16. A reader without
 access cannot use the repository link. Repository visibility and access for

@@ -19,12 +19,22 @@ title and authors without inventing a publication identifier.
 
 Work is on `codex/arxiv-repository-cleanup`. The author's existing manuscript,
 PDF, presentation, and build-receipt changes were preserved in baseline commit
-`52bdd6b`, tagged locally as `paper-baseline-2026-11-16`, before cleanup.
+`52bdd6b`, tagged as `paper-baseline-2026-11-16`, before cleanup.
 Check Git status and history for subsequent cleanup commits.
 
-GitHub reported the repository as private. Visibility, reviewer access, pushing
-this branch, and creating a public release are separate publication steps; see
-[RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md). No remote changes were made.
+The author requested GitHub synchronization for continuing on another computer.
+The cleanup branch and `paper-baseline-2026-11-16` tag were pushed to `origin`
+on November 16. The branch tracks `origin/codex/arxiv-repository-cleanup`;
+`main` was not changed. From an existing clone on another computer:
+
+```bash
+git fetch origin --tags
+git switch codex/arxiv-repository-cleanup
+git pull --ff-only
+```
+
+GitHub remains private. Visibility, reviewer access, and a public release are
+separate publication steps; see [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
 Existing untracked candidate-slide files and the journal-template checkout were
 left in place. Editor settings are now ignored.
 

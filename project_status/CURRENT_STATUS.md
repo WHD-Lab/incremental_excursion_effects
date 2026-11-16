@@ -24,7 +24,7 @@ identifier, or DOI has been supplied or invented.
 
 ## Preservation
 
-The finished-paper baseline is commit `52bdd6b` and local tag
+The finished-paper baseline is commit `52bdd6b` and tag
 `paper-baseline-2026-11-16`. Hash checks against the pre-cleanup working files
 confirm 316 protected scientific source, manuscript, and evidence files are
 unchanged. Saved-result payloads, provenance, dependency locks, and scientific
@@ -56,11 +56,17 @@ guide includes the verified direct-build fallback.
 The [validation receipt](repository_cleanup_20261116.json) records the final checks.
 The full suite also passed in the isolated checkout: 768 passed, one skipped.
 No full scientific reruns or
-private-data analyses were performed. GitHub CI has not run remotely.
+private-data analyses were performed. The recorded validation is local; consult
+GitHub Actions for the separate status of the pushed workflow.
 
 ## Publication state
 
-The cleanup is local on `codex/arxiv-repository-cleanup`; GitHub remains private.
+At the author's request, `codex/arxiv-repository-cleanup` and the baseline tag
+were pushed to GitHub on November 16 for continuing on another computer.
+The branch tracks `origin/codex/arxiv-repository-cleanup`; `main` is unchanged
+and the repository remains private. See [HANDOFF.md](HANDOFF.md#git-context)
+for the fetch/switch commands. The validation receipt describes the cleanup
+before this subsequent push.
 See [NEXT_STEPS.md](NEXT_STEPS.md) and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md)
 for publication/access steps. The [previous status](history/CURRENT_STATUS_through_20261103.md)
 retains earlier review results and manuscript qualifications.
