@@ -17,19 +17,20 @@ title and authors without inventing a publication identifier.
 
 ## Git context
 
-Work is on `codex/arxiv-repository-cleanup`. The author's existing manuscript,
+Work is on `main`, the authoritative submission-ready version. The author's existing manuscript,
 PDF, presentation, and build-receipt changes were preserved in baseline commit
 `52bdd6b`, tagged as `paper-baseline-2026-11-16`, before cleanup.
 Check Git status and history for subsequent cleanup commits.
 
-The author requested GitHub synchronization for continuing on another computer.
-The cleanup branch and `paper-baseline-2026-11-16` tag were pushed to `origin`
-on November 16. The branch tracks `origin/codex/arxiv-repository-cleanup`;
-`main` was not changed. From an existing clone on another computer:
+The author requested a single working branch. On November 16, `main` was
+fast-forwarded to include all completed cleanup commits. Earlier states remain
+in Git history, and the pre-cleanup finished paper is marked by
+`paper-baseline-2026-11-16`. The temporary cleanup branch is no longer needed.
+From an existing clone on another computer:
 
 ```bash
-git fetch origin --tags
-git switch codex/arxiv-repository-cleanup
+git fetch origin --prune --tags
+git switch main
 git pull --ff-only
 ```
 

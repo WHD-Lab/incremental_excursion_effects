@@ -61,12 +61,13 @@ GitHub Actions for the separate status of the pushed workflow.
 
 ## Publication state
 
-At the author's request, `codex/arxiv-repository-cleanup` and the baseline tag
-were pushed to GitHub on November 16 for continuing on another computer.
-The branch tracks `origin/codex/arxiv-repository-cleanup`; `main` is unchanged
-and the repository remains private. See [HANDOFF.md](HANDOFF.md#git-context)
-for the fetch/switch commands. The validation receipt describes the cleanup
-before this subsequent push.
+At the author's request, `main` now contains the completed cleanup and is the
+authoritative submission-ready branch. It was advanced by fast-forward on
+November 16, preserving the complete history and `paper-baseline-2026-11-16`
+tag. The temporary cleanup branch is no longer needed. The repository remains
+private. See [HANDOFF.md](HANDOFF.md#git-context) for the commands to continue on
+`main` from another computer. The validation receipt describes the cleanup
+before these subsequent GitHub synchronization steps.
 See [NEXT_STEPS.md](NEXT_STEPS.md) and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md)
 for publication/access steps. The [previous status](history/CURRENT_STATUS_through_20261103.md)
 retains earlier review results and manuscript qualifications.

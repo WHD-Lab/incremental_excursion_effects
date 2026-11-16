@@ -15,10 +15,11 @@ are supplied. The checked-in manuscript and supplement are the current reader li
 
 ## GitHub publication
 
-The author requested synchronization for another computer. The cleanup branch
-`codex/arxiv-repository-cleanup` and baseline tag were pushed on November 16;
-the default branch `main` remains unchanged. [HANDOFF.md](HANDOFF.md#git-context)
-contains continuation commands.
+The author requested that `main` hold the submission-ready repository and be the
+single working branch. On November 16, `main` was fast-forwarded to include the
+completed cleanup. The baseline tag and full history preserve the earlier state;
+the temporary cleanup branch is no longer needed.
+[HANDOFF.md](HANDOFF.md#git-context) contains continuation commands for `main`.
 
 GitHub reported this repository as **private** on November 16. A reader without
 access cannot use the repository link. Repository visibility and access for

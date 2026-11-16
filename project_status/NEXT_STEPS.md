@@ -7,10 +7,11 @@ concern publication and access.
 1. Review the reader entry points: [README.md](../README.md),
    [REPRODUCING.md](../REPRODUCING.md), and the
    [paper-to-code map](../REVIEW_GUIDE.md#paper-to-code-map).
-2. The cleanup branch and baseline tag have been pushed for cross-computer
-   continuation. Use [HANDOFF.md](HANDOFF.md#git-context) to switch to the branch,
-   and check the GitHub validation workflow before integrating the cleanup into
-   `main`. The baseline tag preserves the pre-cleanup finished paper.
+2. Continue on `main`, which includes the completed cleanup. Use
+   [HANDOFF.md](HANDOFF.md#git-context) to synchronize another computer and check
+   the GitHub validation workflow for the current commit. The baseline tag and
+   Git history preserve the pre-cleanup finished paper; no separate working
+   branch is required.
 3. Arrange repository access for the intended reviewers/readers. GitHub currently
    reports the repository as private; public visibility has not been changed.
    Use [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for prepared metadata and
