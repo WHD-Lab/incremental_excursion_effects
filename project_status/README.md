@@ -24,6 +24,10 @@ state, then continue the next action.
 | [JRSSB_SUBMISSION_NOTES.md](JRSSB_SUBMISSION_NOTES.md) | Journal requirements and checked policy sources. |
 | [WRITING_STYLE_CARD.md](WRITING_STYLE_CARD.md) | Manuscript writing conventions. |
 
+[SECTION_CODE_REVIEW_20261118.md](SECTION_CODE_REVIEW_20261118.md) provides the
+current paper-section checklist and links its numerical validation receipt.
+
+[OUTPUT_REVIEW_20261118.md](OUTPUT_REVIEW_20261118.md),
 [CODE_REVIEW_20261102.md](CODE_REVIEW_20261102.md),
 [RESULTS_CLEANUP_20261102.md](RESULTS_CLEANUP_20261102.md) and the JSON receipts
 record dated work and validation. They certify their recorded scopes and source

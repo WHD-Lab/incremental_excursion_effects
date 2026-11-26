@@ -113,8 +113,10 @@ def outputs(out,metrics,reps,curves,e,skip):
         from reportlab.pdfgen.canvas import Canvas
         width,height=590,346; left,right,bottom,top=62,20,52,44
         ymin=min(float(s["lo"].min()) for s in summaries.values()); ymax=max(float(s["hi"].max()) for s in summaries.values())
-        pad=.08*(ymax-ymin); ymin-=pad; ymax+=pad
-        sx=lambda u:left+(u-1)*(width-left-right)/(len(next(iter(summaries.values()))["mean"])-1)
+        span=ymax-ymin
+        pad=.08*(span if span>0 else max(1.,abs(ymin))); ymin-=pad; ymax+=pad
+        time_count=len(next(iter(summaries.values()))["mean"])
+        sx=lambda u:left+(u-1)*(width-left-right)/(time_count-1) if time_count>1 else (left+width-right)/2
         sy=lambda y:bottom+(y-ymin)*(height-bottom-top)/(ymax-ymin)
         cv=Canvas(
             str(fd/"sim_future_path_effects.pdf"),
@@ -140,9 +142,15 @@ def outputs(out,metrics,reps,curves,e,skip):
             path.close(); cv.saveState(); cv.setFillColor(HexColor(color)); cv.setFillAlpha(.13); cv.drawPath(path,stroke=0,fill=1); cv.restoreState()
             cv.setStrokeColor(HexColor(color)); cv.setLineWidth(1.8); p=cv.beginPath(); p.moveTo(sx(1),sy(s["mean"][0]))
             for u,y in enumerate(s["mean"],1): p.lineTo(sx(u),sy(y))
-            cv.drawPath(p); cv.setDash(3,2); cv.setLineWidth(.8); p=cv.beginPath(); p.moveTo(sx(1),sy(s["truth"][0]))
+            cv.drawPath(p)
+            if time_count==1:
+                cv.line(sx(1),sy(s["lo"][0]),sx(1),sy(s["hi"][0]))
+                cv.circle(sx(1),sy(s["mean"][0]),2,stroke=1,fill=0)
+            cv.setDash(3,2); cv.setLineWidth(.8); p=cv.beginPath(); p.moveTo(sx(1),sy(s["truth"][0]))
             for u,y in enumerate(s["truth"],1): p.lineTo(sx(u),sy(y))
-            cv.drawPath(p); cv.setDash()
+            cv.drawPath(p)
+            if time_count==1: cv.line(sx(1)-4,sy(s["truth"][0]),sx(1)+4,sy(s["truth"][0]))
+            cv.setDash()
         cv.setFont("Helvetica",8); cv.setFillColor(HexColor("#4d4d4d")); cv.drawString(left+8,height-top+10,"Common g=1")
         cv.setFillColor(HexColor("#0072B2")); cv.drawString(left+78,height-top+10,"Personalized g=X")
         cv.setFillColor(HexColor("#333333")); cv.drawRightString(width-right,height-top+10,"solid: MC mean; dashed: exact")
@@ -151,6 +159,8 @@ def outputs(out,metrics,reps,curves,e,skip):
 def parse_names(raw):
     names=[x.strip() for x in raw.split(",") if x.strip()]; bad=sorted(set(names)-set(NAMES))
     if bad: raise argparse.ArgumentTypeError(f"Unknown direction(s): {', '.join(bad)}; choose from {', '.join(NAMES)}")
+    if not names or len(names)!=len(set(names)):
+        raise argparse.ArgumentTypeError("Directions must be nonempty and must not contain duplicates")
     return names
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -170,14 +180,22 @@ def reproduction_argv(args):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__); p.add_argument("--n",type=int,default=CFG["n"]); p.add_argument("--t",type=int,dest="horizon",default=CFG["horizon"]); p.add_argument("--r",type=int,dest="replicates",default=CFG["replicates"]); p.add_argument("--seed",type=int,default=CFG["seed"]); p.add_argument("--directions",type=parse_names,default=list(NAMES)); p.add_argument("--out",type=Path,default=Path("aim1_simulation_example/paper_run/future_path")); p.add_argument("--skip-plots",action="store_true"); a=p.parse_args()
-    if set(a.directions)!=set(NAMES): raise ValueError("Paper-facing outputs require common and personalized directions")
-    c=dict(CFG,n=a.n,horizon=a.horizon,replicates=a.replicates,seed=a.seed); out=a.out.resolve(); e=exact(c,a.directions)
+    if a.n<1 or a.horizon<1 or a.replicates<2:
+        p.error("Require --n >= 1, --t >= 1, and --r >= 2 for Monte Carlo standard deviations")
+    if set(a.directions)!=set(NAMES): p.error("Paper-facing outputs require common and personalized directions")
+    out=a.out.resolve()
+    if out.exists() and (not out.is_dir() or any(out.iterdir())):
+        p.error("Output directory must be new or empty; choose a fresh path to preserve previous results")
+    c=dict(CFG,n=a.n,horizon=a.horizon,replicates=a.replicates,seed=a.seed); e=exact(c,a.directions)
     eps=1e-5; checks={name:(tilted_value(c,name,eps)-tilted_value(c,name,-eps))/(2*eps) for name in a.directions}
     for name in a.directions:
         if not np.isclose(checks[name],e["truth"][name][0],rtol=2e-7,atol=2e-9): raise RuntimeError(f"Finite-difference check failed for {name}")
     metrics={}; curves={name:[] for name in a.directions}; reps=[]; master=np.random.default_rng(a.seed)
     for r in range(a.replicates):
-        m,cs=replicate(np.random.default_rng(master.integers(1,2**63-1)),c,e,a.directions); reps.append(dict(replicate=r+1,**m))
+        m,cs=replicate(np.random.default_rng(master.integers(1,2**63-1)),c,e,a.directions)
+        if not all(np.all(np.isfinite(value)) for value in (*m.values(),*cs.values())):
+            raise RuntimeError(f"Replicate {r+1} has nonfinite summaries; increase --n or --t to populate proximal comparison groups")
+        reps.append(dict(replicate=r+1,**m))
         for key,val in m.items(): metrics.setdefault(key,[]).append(val)
         for name in a.directions: curves[name].append(cs[name])
         if (r+1)%100==0: print(f"Completed {r+1}/{a.replicates} replicates")

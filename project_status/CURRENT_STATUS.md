@@ -1,9 +1,39 @@
 # Current status
 
-Updated November 16, 2026. The paper is complete according to the author. The
+Updated November 18, 2026. The paper is complete according to the author. The
 repository cleanup makes the code and evidence accessible to a reader arriving
 from the paper. JRSSB submission is planned before arXiv; no paper URL, arXiv
 identifier, or DOI has been supplied or invented.
+
+## Fitting and section-by-section code review
+
+The [November 18 section checklist](SECTION_CODE_REVIEW_20261118.md) covers the
+shared fitting code, all five current simulation/design families, application
+and policy implementations, and their correspondence to every paper section.
+Independent finite-law, fold-isolation, covariance and optimizer checks passed.
+Fresh current-code execution reproduced selected original-seed replicates for
+all four sampled study families; this is partial end-to-end reproduction, not
+a full Monte Carlo or private-trial rerun.
+
+Motivation-runner validation/output safeguards and single-time/flat plotting
+were fixed, with regression coverage. Numerical DGP/fitting formulas and saved
+paper results are unchanged. The full suite now passes **785 tests**, zero skips;
+all **154 artifacts / eight runs** and **five simulation families** verify.
+See [fitting_review_20261118.json](fitting_review_20261118.json) for source identities
+and evidence. Changes are local and uncommitted. One stale manuscript cross-reference
+at supplement.tex:1231 remains flagged; manuscript/PDF files were not changed.
+
+## Earlier output-only review
+
+On November 18, a fresh fetch confirmed `main` equals `origin/main` at `66e564a`.
+The output-checking review found no actionable defects in the reviewed paths.
+All 154 artifacts and five simulation families verified; all 769 tests passed
+with a short external temporary directory, and both public examples completed.
+Simulation reporting and application rendering agree with retained public
+evidence. See [OUTPUT_REVIEW_20261118.md](OUTPUT_REVIEW_20261118.md) for the detailed
+scope and environment fixes. No scientific source, manuscript, PDF, or saved
+result was changed during that earlier pass. The subsequent runner changes and
+broader validation are recorded above.
 
 ## Reader navigation
 
@@ -38,8 +68,9 @@ byte-for-byte under [history/](history/README.md).
 
 ## Validation scope
 
-The locked Windows suite passed **768 tests**, with **one symlink-creation test
-skipped** because this environment lacks that capability. All **154 retained
+During the November 16 cleanup, the locked Windows suite passed **768 tests**,
+with **one symlink-creation test skipped** because that environment lacked the
+capability. All **154 retained
 artifacts across eight runs** and **five simulation families** verified. Both
 documented public quickstarts completed, and the main efficiency dry run reported
 six cells / 6,000 planned datasets without executing that experiment.

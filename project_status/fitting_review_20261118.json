@@ -1,0 +1,474 @@
+{
+  "review_date": "2026-11-18",
+  "completed_utc": "2026-11-18T17:06:14.886366+00:00",
+  "head": "66e564ac809e23f48935145250a416875820c42f",
+  "working_tree_changes": "Local uncommitted motivation runner, regression tests and documentation; numerical model/fit formulas unchanged.",
+  "python": "3.12.14",
+  "hash_mode": "sha256 after CRLF-to-LF normalization",
+  "source_hashes": {
+    "incremental_effects/__init__.py": "b853adc0cede7f7a6d081a63991f16bb2b061f6154e30c1762ede12fd45bc745",
+    "incremental_effects/continuation.py": "2c9392c60caf3e3b181d897882ff350f87d5c6be8c87b2bb76318e34d1a367de",
+    "incremental_effects/inference.py": "7492181ff6fb39ca744542d66274afbfa401d5edab49d44aa4ec1f66d6f0ef5a",
+    "incremental_effects/scores.py": "7ff6701333f38d32bec73795047962b892264a861725f0d39a284e49deba74b0",
+    "simulation_study/__init__.py": "cd092a388fb6f1caed90121d6fcece84e80bde4d5dd7de8b25bfc54ba56932eb",
+    "simulation_study/benchmark_efficiency_ladder.py": "3f3201a785bf20b71f1341cea9b2f26cb52e297ca8be1160a761e20904530392",
+    "simulation_study/benchmark_noisy_prefix.py": "e4fef921d9f0b6ad3dbf3e7e9e76c4d8435bcc669286738426ad8d8e6ad9080b",
+    "simulation_study/benchmark_persistent_prefix.py": "822c14c160bb6ab53d01d364b53bd3d2653cf62b00d5dd9cd69fa97cfdb86387",
+    "simulation_study/benchmark_prefix_control.py": "41507993174cd18053fd0413cbfc7984f4349f40d4830d8ecceaa6a5f511724e",
+    "simulation_study/efficiency_ladder_design.py": "e6bfaae593f24ee57086febee368df7636af6a27d52c7471b64c27944d11eab3",
+    "simulation_study/efficiency_ladder_estimation.py": "5229286ca439f7098c45dad50ff06a77249d3a86dd697efcd308775ae04cbd76",
+    "simulation_study/efficiency_ladder_reporting.py": "5059397f4cf6d1ccecf7b78a4a37aec9b0825aea6c36486b4422b69d4747c159",
+    "simulation_study/export_efficiency_design.py": "1b342e3930c40abad689be0c7680c5567e5c35588cb171a9deaf6debb50e5758",
+    "simulation_study/manifest.py": "c1226d51c1b29c1eccd3ef41ccf0127db1aa1c95b681d745ed531e0884fd6cc3",
+    "simulation_study/noisy_prefix_design.py": "fc1d69aacfd49a71fe63b7d364a62478fe04b7544710e403da79dbb7dc80af55",
+    "simulation_study/noisy_prefix_reporting.py": "d0304a8a93a621e3889b141658c36e9c0a350d69f2aa99255636b0f521b0a815",
+    "simulation_study/persistent_state_design.py": "51dbd6ec7c6b929febda5f98e8b5346254d01f8a971f80c792a32c8854d213b1",
+    "simulation_study/prefix_benchmark_design.py": "a785672062b0e252a2bdff99ceaf35c527d5d04222c3a7472f4b8726cd64c731",
+    "simulation_study/prefix_control.py": "0bfa2dfdc5ad01a65878d4b2348d4db68d904f2733b912e7641e045794e15eef",
+    "simulation_study/provenance.py": "8083624fe0decc3a1d948d0752c379d5c24e140e5e75806de80fc03df36f6404",
+    "simulation_study/recover_efficiency_ladder.py": "6c844b65e3a1cebae93690a551893898dd3ee05eae40d9d1dd6bd476eb8bcc97",
+    "simulation_study/render_section73_augmented.py": "5681c030755cc100072856679879b7c621e18008788e92bcdbee76ee0c89ebec",
+    "simulation_study/section72_73_common.py": "ba64add67c43de8ec43ea0464861b6bc92407a38686eec38017eb1bb6f986944",
+    "simulation_study/section72_structured_comparison.py": "959173d0378db7d99dfb44dc3f525dd9f386f70ed329c8de68d51760e57729e1",
+    "simulation_study/section74_evaluation.py": "ea11fcdb24e2255ee993d2b1fff8f3f42be5d3787c54d33415f1bc55f8eb7578",
+    "simulation_study/section74_policy.py": "7b44e1e26e7d2311ddf59d325904c63fe6b420cf7e6f249a0e59c0110cce086a",
+    "simulation_study/simulate_appendix_utilities_tilts.py": "7f8e1388d141ee64e2f0949c1b2b7a8637afa4016958e6d75a3293a2f2427fd1",
+    "simulation_study/simulate_product_weight_variance.py": "60e8e6f9b5f2309c1b9a74c34c9765439e3ab3c4468ebc61582d8ba6c46bcac2",
+    "simulation_study/simulate_section72_estimators.py": "5a1c66a37adc2af0d126428beec870e086cb89bd325e7cef47f95cb5f94f5d20",
+    "simulation_study/simulate_section73_long_horizon.py": "5e6a32940cc5ade03ed95a3782e5c55c2260d835512cbe47fa769de531e2491c",
+    "simulation_study/simulate_section74_pessimistic_policy_improvement.py": "fce33552f159c5680783e50388f6e2027531a1f22e7cc84c803f90282d4e2ed7",
+    "aim1_simulation_example/simulate_cee_vs_incremental.py": "7535417ce9475e03f8b774298c271baf293acbc9329253be30d98f76bc41fe1e",
+    "aim1_simulation_example/simulate_future_path_motivation.py": "0603955721472733578d9b349162b7037bfc972cafccff60381bd52553d72c47",
+    "application_lowsalt4life/__init__.py": "e74ce24fcf350807d75bf0fc884cc47d0839e3f71abf95778465583d89b13f9b",
+    "application_lowsalt4life/analysis.py": "cfbdebf2ced61b96cea4324644d7e23dfbdda2fe4afd3e54f04a039eb35b4e51",
+    "application_lowsalt4life/analyze_activation_policy.py": "ebbccf41bc657b410fbe37cb28985a21c0f9a80846cf443951785955bff2410d",
+    "application_lowsalt4life/analyze_engage_distal.py": "6ea96c5cf6950756e0f18c11d09fc74e4a2483ec9e0627c1972e6555e7684b21",
+    "application_lowsalt4life/analyze_policy.py": "1ca24119be4cf8b1ab9ffbbfe86af7463ebc775229239bd433592d8c16b6f96f",
+    "application_lowsalt4life/compare_efficiency.py": "ca416c5782ad7ea413d471a9ad79cc783c770a7de879e7a98529fefabd4894f1",
+    "application_lowsalt4life/compare_pooled.py": "941d20b80a6970be523317a1f3f07e9c56b3d110ed63bca44440c6c106255b50",
+    "application_lowsalt4life/compare_recursive.py": "681290c0076ea5b71865211189ef3528f9e414fb2f8e2ff952bfbe04e31d0ba3",
+    "application_lowsalt4life/efficiency_comparison.py": "86bd199e88d7d860e580a87681b15784dc507c9888c44cd363eb8cce4b7295b0",
+    "application_lowsalt4life/engagement_audit.py": "36a7c61c936cdde29f141782e2189f8741ef8c2766f691bf7537b7d680392d24",
+    "application_lowsalt4life/policy_activation.py": "1425a04688b74ce85d5a2bbde00ec71790a9a1061e338b3a03d66d192475a38c",
+    "application_lowsalt4life/policy_estimation.py": "05b3b269bc347406d2fb2ee906a27caafe8d8c3bfd8374db0297177b17051374",
+    "application_lowsalt4life/policy_optimization.py": "d8f32948968181b2533736041b553e8592eec70740390ed1a41a46c1a28ea3f1",
+    "application_lowsalt4life/provenance.py": "b75f33246a32e420c9f1fb41a4c7d0d91cb345f06ccbdbf47bad7626d87abf70",
+    "application_lowsalt4life/recursive_comparison.py": "ebabfb02076db10791c2c017ba5809ccf1f074bed86f120c33c369a65b2a0073",
+    "application_lowsalt4life/render_activation_policy.py": "d8bdcbfa348af26868fba0580ac80812a585e2464718d20316c404c448d83968",
+    "application_lowsalt4life/render_pooled.py": "2d8a1b71f8d9f18571f41eb7cbb82f26b6bdcd582b0daaef39d59055797d5baa",
+    "application_lowsalt4life/render_recursive.py": "dea034d73d8f6a64b66d5d22c72a3a20a9784473a4191f64e335a939836919b8",
+    "application_lowsalt4life/replication_verification.py": "0ea6b7a6d9752f65116ad570b978e0cb32f245063a180b96610e7f7888e371e9",
+    "application_lowsalt4life/reproduce_paper.py": "8694d40277c8249d43b4b04d8fa4b42b54db78c559f524ba9a015c2f41d9b5ca",
+    "main.tex": "bff3c5fe9506acf1ef7e6d8eeac941df61cd18d38726614a1ceeb72224688259",
+    "supplement.tex": "cdd5d492bda6b27e5809f3ad39093208d2cc9f0e2f0820a460fab794d5ebeddb",
+    "efficiency_benchmarks.tex": "7a2772c587a9ea7800da484f27fb65888e4abbb53ba580e627599f41c8f9be50",
+    "uv.lock": "1bf480245bf4376f48c291c2dcf47b330f9fcc5b4244b5b70f1858f367f020ec",
+    "tests/test_incremental_effects_enumerated_law.py": "3d13dad731008ccc3f720883234a35f67a737055de4790006151587f20565219",
+    "tests/test_motivation_provenance.py": "22e7a293c6f60be99ec80a17541eb113a0c34bbe44740aeb0c4b6c42417db484"
+  },
+  "validation": {
+    "pytest": {
+      "passed": 785,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 43.29,
+      "command": ".venv/Scripts/python.exe -m pytest --basetemp <fresh-short-external-directory> -q"
+    },
+    "retained_results": {
+      "artifacts": 154,
+      "runs": 8,
+      "status": "passed"
+    },
+    "simulation_inventory": {
+      "families": 5,
+      "status": "passed"
+    },
+    "ordinary_motivation_outputs_unchanged": {
+      "n": 40,
+      "T": 12,
+      "R": 3,
+      "seed": 20260630,
+      "files_compared": 7,
+      "raw_byte_differences": 0
+    },
+    "single_time_plot": {
+      "n": 40,
+      "T": 1,
+      "R": 3,
+      "status": "completed and visually inspected"
+    }
+  },
+  "independent_audits": {
+    "efficiency": {
+      "local_script": "scratch/code_review_20261118_efficiency_checks/audit_efficiency.py",
+      "script_sha256_lf": "15e8a237da2b447ecf26348b57b7d06631a365fac959a7ef5c7a08e2f6c7dd35",
+      "local_receipt": "scratch/code_review_20261118_efficiency_checks/receipt.json",
+      "results": {
+        "status": "passed",
+        "completed_utc": "2026-11-18T17:00:09.082744+00:00",
+        "head": "66e564ac809e23f48935145250a416875820c42f",
+        "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+        "numpy": "2.5.0",
+        "script_sha256": "15e8a237da2b447ecf26348b57b7d06631a365fac959a7ef5c7a08e2f6c7dd35",
+        "scope": "Main efficiency simulation and supplemental exact benchmarks; no full Monte Carlo run.",
+        "fitting_and_isolation": [
+          {
+            "scenario": "small_gap",
+            "outer_folds": 5,
+            "horizon": 40,
+            "start": 21,
+            "max_score_error": 7.105427357601002e-15,
+            "held_out_outcome_isolation_methods": 8,
+            "nested_calibration_unchanged": true
+          },
+          {
+            "scenario": "prefix_sufficient",
+            "outer_folds": 5,
+            "horizon": 40,
+            "start": 21,
+            "max_score_error": 2.3092638912203256e-14,
+            "held_out_outcome_isolation_methods": 8,
+            "nested_calibration_unchanged": true
+          },
+          {
+            "scenario": "future_correction",
+            "outer_folds": 5,
+            "horizon": 40,
+            "start": 21,
+            "max_score_error": 5.684341886080802e-14,
+            "held_out_outcome_isolation_methods": 8,
+            "nested_calibration_unchanged": true
+          }
+        ],
+        "independent_exact_design": [
+          {
+            "start": 1,
+            "p": 0.8,
+            "kappa": -0.3,
+            "rho": 0.98,
+            "theta": 0.38431681279999996,
+            "finite_difference_theta": 0.38431681281344326,
+            "oracle_variances_match": true
+          },
+          {
+            "start": 3,
+            "p": 0.8,
+            "kappa": -0.3,
+            "rho": 0.98,
+            "theta": 0.23523199999999997,
+            "finite_difference_theta": 0.23523200000746464,
+            "oracle_variances_match": true
+          },
+          {
+            "start": 5,
+            "p": 0.8,
+            "kappa": -0.3,
+            "rho": 0.98,
+            "theta": 0.07999999999999999,
+            "finite_difference_theta": 0.08000000000230045,
+            "oracle_variances_match": true
+          },
+          {
+            "start": 3,
+            "p": 0.5,
+            "kappa": 0.3,
+            "rho": 0.98,
+            "theta": 0.36755,
+            "finite_difference_theta": 0.3675499999902363,
+            "oracle_variances_match": true
+          },
+          {
+            "start": 3,
+            "p": 0.2,
+            "kappa": -0.3,
+            "rho": 0.0,
+            "theta": 0.08000000000000002,
+            "finite_difference_theta": 0.0800000000007007,
+            "oracle_variances_match": true
+          },
+          {
+            "start": 3,
+            "p": 0.8,
+            "kappa": 0.0,
+            "rho": -0.4,
+            "theta": 0.06079999999999999,
+            "finite_difference_theta": 0.06080000000174834,
+            "oracle_variances_match": true
+          }
+        ],
+        "retained_first_replicate_replay": [
+          {
+            "scenario": "small_gap",
+            "n": 100,
+            "replicate": 0,
+            "method_rows": 8,
+            "max_abs_difference": 1.1102230246251565e-16
+          },
+          {
+            "scenario": "small_gap",
+            "n": 300,
+            "replicate": 0,
+            "method_rows": 8,
+            "max_abs_difference": 1.6653345369377348e-16
+          },
+          {
+            "scenario": "prefix_sufficient",
+            "n": 100,
+            "replicate": 0,
+            "method_rows": 8,
+            "max_abs_difference": 4.440892098500626e-16
+          },
+          {
+            "scenario": "prefix_sufficient",
+            "n": 300,
+            "replicate": 0,
+            "method_rows": 8,
+            "max_abs_difference": 2.220446049250313e-16
+          },
+          {
+            "scenario": "future_correction",
+            "n": 100,
+            "replicate": 0,
+            "method_rows": 8,
+            "max_abs_difference": 4.440892098500626e-16
+          },
+          {
+            "scenario": "future_correction",
+            "n": 300,
+            "replicate": 0,
+            "method_rows": 8,
+            "max_abs_difference": 8.881784197001252e-16
+          }
+        ],
+        "fresh_smoke_run": {
+          "manifest": "scratch\\code_review_20261118_efficiency_main\\run_manifest.json",
+          "manifest_sha256": "943e000607acdfa780d7ddc519510ecb9f13a6de41775e0acc6cb680f3b245f4",
+          "successful_jobs": 12,
+          "failed_jobs": 0,
+          "report_row_counts": {
+            "replicates.csv": 96,
+            "summary.csv": 48,
+            "paired_comparisons.csv": 66
+          },
+          "note": "Existing fresh simulation inspected; not rerun by this audit script."
+        },
+        "scientific_sources": {
+          "simulation_study/benchmark_efficiency_ladder.py": "3f3201a785bf20b71f1341cea9b2f26cb52e297ca8be1160a761e20904530392",
+          "simulation_study/efficiency_ladder_estimation.py": "5229286ca439f7098c45dad50ff06a77249d3a86dd697efcd308775ae04cbd76",
+          "simulation_study/efficiency_ladder_design.py": "e6bfaae593f24ee57086febee368df7636af6a27d52c7471b64c27944d11eab3",
+          "simulation_study/prefix_control.py": "0bfa2dfdc5ad01a65878d4b2348d4db68d904f2733b912e7641e045794e15eef",
+          "incremental_effects/continuation.py": "b1562b19e90163a0e9ba4fe31e2c9e1a517f243214e4f0345e534e32757b6733",
+          "incremental_effects/scores.py": "c4754247e1699ba20b67c7bf23e33b87f93b19a9d7f921b734328d9f0229488b",
+          "incremental_effects/inference.py": "cc6c8d98e98f8322c5c07940f8438fa3a4d81ad803ab84899f5ff58f971108ba"
+        }
+      }
+    },
+    "binary_signed": {
+      "local_script": "scratch/fitting_review_20261118/check_binary_signed.py",
+      "script_sha256_lf": "1b9cd2240948e7b50dc8f95d4a8235971b3868e844bbb2aea098b9e784274b32",
+      "local_receipt": "scratch/fitting_review_20261118/check_binary_signed.json",
+      "results": {
+        "independent_policy_checks": [
+          {
+            "kind": "binary",
+            "horizon": 1,
+            "direction": "common",
+            "analytic_truth": 0.0175,
+            "finite_policy_derivative": 0.017500000001891003,
+            "error": 1.8910012444806057e-12,
+            "maximum_q_error": 0.0
+          },
+          {
+            "kind": "binary",
+            "horizon": 3,
+            "direction": "common",
+            "analytic_truth": 0.01755699803333334,
+            "finite_policy_derivative": 0.017556998035961335,
+            "error": 2.6279950438024002e-12,
+            "maximum_q_error": 1.1102230246251565e-16
+          },
+          {
+            "kind": "binary",
+            "horizon": 100,
+            "direction": "common",
+            "analytic_truth": 0.007411989383756274,
+            "finite_policy_derivative": 0.007411989449979116,
+            "error": 6.6222842314001e-11,
+            "maximum_q_error": 1.6653345369377348e-16
+          },
+          {
+            "kind": "signed",
+            "horizon": 1,
+            "direction": "g_s2",
+            "analytic_truth": 0.01890918709134762,
+            "finite_policy_derivative": 0.018909187088356205,
+            "error": 2.9914161425725894e-12,
+            "maximum_q_error": 0.0
+          },
+          {
+            "kind": "signed",
+            "horizon": 1,
+            "direction": "g_s3",
+            "analytic_truth": 0.0,
+            "finite_policy_derivative": 0.0,
+            "error": 0.0,
+            "maximum_q_error": 0.0
+          },
+          {
+            "kind": "signed",
+            "horizon": 3,
+            "direction": "g_s2",
+            "analytic_truth": 0.022480019555100105,
+            "finite_policy_derivative": 0.022480019551407434,
+            "error": 3.69267116884231e-12,
+            "maximum_q_error": 1.6653345369377348e-16
+          },
+          {
+            "kind": "signed",
+            "horizon": 3,
+            "direction": "g_s3",
+            "analytic_truth": -5.421010862427522e-20,
+            "finite_policy_derivative": 0.0,
+            "error": 5.421010862427522e-20,
+            "maximum_q_error": 1.6653345369377348e-16
+          },
+          {
+            "kind": "signed",
+            "horizon": 100,
+            "direction": "g_s2",
+            "analytic_truth": 0.011178676962078736,
+            "finite_policy_derivative": 0.011178676959100462,
+            "error": 2.978273877518589e-12,
+            "maximum_q_error": 3.885780586188048e-16
+          },
+          {
+            "kind": "signed",
+            "horizon": 100,
+            "direction": "g_s3",
+            "analytic_truth": 4.989024059327829e-19,
+            "finite_policy_derivative": -5.551115123125782e-12,
+            "error": 5.551115622028188e-12,
+            "maximum_q_error": 3.885780586188048e-16
+          }
+        ],
+        "fresh_replicates": [
+          {
+            "kind": "binary",
+            "n": 300,
+            "horizon": 100,
+            "replicates": 3,
+            "folds": 5,
+            "seed": 20260511,
+            "rows": 18,
+            "max_absolute_differences": {
+              "estimate": 1.0061396160665481e-16,
+              "se": 0.0,
+              "covered": 0.0
+            }
+          },
+          {
+            "kind": "signed",
+            "n": 300,
+            "horizon": 100,
+            "replicates": 3,
+            "folds": 5,
+            "seed": 20260511,
+            "rows": 18,
+            "max_absolute_differences": {
+              "estimate": 2.0122792321330962e-16,
+              "se": 1.0061396160665481e-16,
+              "covered": 0.0
+            }
+          }
+        ]
+      }
+    },
+    "motivation_application_policy": {
+      "local_script": "scratch/review_20261118_motivation_agent/independent_checks.py",
+      "script_sha256_lf": "7f1788d5987156a34aaffa7d1cc71d089c80b63b6ee924c9e858f8bf6003c237",
+      "local_receipt": "scratch/review_20261118_motivation_agent/independent_checks.json",
+      "results": {
+        "created_utc": "2026-11-18T17:02:21.221032+00:00",
+        "head": "66e564ac809e23f48935145250a416875820c42f",
+        "python": "3.12.14",
+        "numpy": "2.5.0",
+        "source_sha256_lf": {
+          "aim1_simulation_example/simulate_future_path_motivation.py": "0603955721472733578d9b349162b7037bfc972cafccff60381bd52553d72c47",
+          "application_lowsalt4life/analysis.py": "cfbdebf2ced61b96cea4324644d7e23dfbdda2fe4afd3e54f04a039eb35b4e51",
+          "application_lowsalt4life/efficiency_comparison.py": "86bd199e88d7d860e580a87681b15784dc507c9888c44cd363eb8cce4b7295b0",
+          "application_lowsalt4life/policy_activation.py": "1425a04688b74ce85d5a2bbde00ec71790a9a1061e338b3a03d66d192475a38c",
+          "application_lowsalt4life/policy_optimization.py": "d8f32948968181b2533736041b553e8592eec70740390ed1a41a46c1a28ea3f1"
+        },
+        "script_sha256_lf": "7f1788d5987156a34aaffa7d1cc71d089c80b63b6ee924c9e858f8bf6003c237",
+        "motivation": {
+          "status": "passed",
+          "enumerated_paths": 1024,
+          "all_start_score_errors": {
+            "common": 7.979727989493313e-17,
+            "personalized": 2.42861286636753e-17
+          },
+          "randomized_finite_difference_checks": 20,
+          "max_finite_difference_error": 8.49365369703925e-12
+        },
+        "original_seed_replay": {
+          "status": "passed",
+          "replicates": [
+            1,
+            2,
+            3
+          ],
+          "n": 300,
+          "horizon": 100,
+          "master_seed": 20260630,
+          "metrics": [
+            "cee_state0",
+            "cee_state1",
+            "behavior_gain",
+            "theta_common_t1",
+            "theta_personalized_t1"
+          ],
+          "max_absolute_difference": 0.0,
+          "reference_path": "results\\simulations\\future_path\\tables\\sim_replicates.csv",
+          "reference_sha256_lf": "8976323a1996dd51db45c688ca67796a08b930306f409b496a38165c5d648089",
+          "scope": "Direct calls to current exact/replicate functions; plotting and runner validation changes do not enter the computation."
+        },
+        "application": {
+          "longrun_app_open": {
+            "status": "passed",
+            "artificial_participants": 6,
+            "heldout_q_f_calibration_and_activation_fit_unchanged": true,
+            "independent_ratio_se_checks": 108,
+            "independent_covariance_checks": 6
+          },
+          "sbp_improvement_10mmhg": {
+            "status": "passed",
+            "artificial_participants": 6,
+            "heldout_q_f_calibration_and_activation_fit_unchanged": true,
+            "independent_ratio_se_checks": 72,
+            "independent_covariance_checks": 6
+          }
+        },
+        "optimizer": {
+          "status": "passed",
+          "random_cases": 16,
+          "feasible_directions_per_case": 30000,
+          "maximum_sampled_minus_optimum": -1.2176691753240654e-06,
+          "objective_and_kl_reconstruction": true
+        },
+        "scope": "Independent finite-law, synthetic fitting isolation, ratio/covariance and optimizer checks. No private data or full Monte Carlo reruns."
+      }
+    }
+  },
+  "remaining_editorial_issue": {
+    "file": "supplement.tex",
+    "line": 1231,
+    "issue": "Binary-outcome comparison incorrectly described as summarized in main sec:sim-estimators (now continuous efficiency study).",
+    "manuscript_changed": false
+  },
+  "limits": [
+    "No full Monte Carlo experiment rerun.",
+    "No private participant data accessed or trial estimates refitted.",
+    "Checkmarks concern code review and specified numerical checks, not theorem certification.",
+    "Historical prototypes outside the five active paper families were not independently re-audited end to end."
+  ]
+}

@@ -1,8 +1,20 @@
 # Next steps
 
-Updated November 16, 2026. The author has completed the paper. Repository
+Updated November 18, 2026. The author has completed the paper. Repository
 navigation and public execution instructions are prepared; the remaining steps
 concern publication and access.
+
+The deeper fitting/simulation review is complete. The
+[section checklist](SECTION_CODE_REVIEW_20261118.md) records code checkmarks,
+independent numerical checks and selected current-code replicate reproduction.
+Motivation-runner edge cases are fixed; 785 tests pass and retained results still
+verify. Runner/test/documentation changes are local and uncommitted. No unresolved
+scientific fitting/inference defect was found within the reviewed scope.
+
+Before the next manuscript build, address the stale cross-reference at
+supplement.tex:1231: the binary study is no longer summarized in main Section 7.
+The checklist gives the minimal proposed correction. Manuscript/PDF files were
+preserved during this code review.
 
 1. Review the reader entry points: [README.md](../README.md),
    [REPRODUCING.md](../REPRODUCING.md), and the

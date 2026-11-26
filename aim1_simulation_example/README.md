@@ -38,7 +38,11 @@ settings, direction definitions, the command, source identity, and output hashes
 The small example checks execution rather than reproducing the full paper design.
 
 Valid direction names are `common` and `personalized`; unknown names fail before
-the simulation begins. See the [codebook](../simulation_study/CODEBOOK.md#supplement-motivating-example)
+the simulation begins. Supply each direction once, positive `--n` and `--t`, and
+at least two replicates (`--r 2`) to define Monte Carlo SDs. The output directory
+must be new or empty. Runs with nonfinite summaries stop before publishing outputs;
+very small samples can leave a proximal comparison group empty.
+See the [codebook](../simulation_study/CODEBOOK.md#supplement-motivating-example)
 for the target and interpretation of the Monte Carlo SD bands.
 
 ## Historical material

@@ -1,9 +1,27 @@
 # Handoff
 
-Updated November 16, 2026. Read this alongside [CURRENT_STATUS.md](CURRENT_STATUS.md)
+Updated November 18, 2026. Read this alongside [CURRENT_STATUS.md](CURRENT_STATUS.md)
 and [NEXT_STEPS.md](NEXT_STEPS.md) before continuing maintenance.
 
 ## Task and decisions
+
+The author first requested synchronization/output checks, then a deeper review
+of general fitting and every paper simulation, with section checkmarks. After
+fetching on November 18, `main` and `origin/main` both matched `66e564a`. The latest
+[section checklist](SECTION_CODE_REVIEW_20261118.md) maps every main/supplement
+section and records the completed code review, independent numerical checks and
+selected original-seed reproduction with current code.
+
+No unresolved scientific fitting/inference bug was found. Motivation-runner
+edge cases were fixed: duplicate directions, undefined/nonfinite MC summaries,
+overwriting populated outputs, and single-time/flat-curve plotting. Final suite:
+785 passed; all 154 artifacts and five simulation families still verify. Model
+and fitting formulas, retained results and manuscript/PDF files are unchanged.
+One editorial issue remains at supplement.tex:1231: the binary study incorrectly
+points to the main continuous simulation section. See the checklist and
+[receipt](fitting_review_20261118.json). Runner/test/docs changes are local and
+uncommitted. The [earlier output-only review](OUTPUT_REVIEW_20261118.md) records
+the preceding scope and local runtime/temporary-path fixes.
 
 The author declared the paper complete and authorized repository cleanup so a
 reader arriving from the paper can find the estimators, simulations, and analysis
