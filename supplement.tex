@@ -243,6 +243,27 @@ The earlier SBP utility was baseline-adjusted final SBP multiplied by $-0.1$, wi
 \section{Identification Proofs}
 \label{app:id}
 
+\noindent\textit{Formal statement of Lemma~\ref{lem:trial-kl-optimum}.}
+Write $p_u(da\given h)$ for the trial treatment law. For any finite $\varepsilon\ne0$, set $v_{t,T+1}^{\varepsilon}=U_t$ and define the regularized continuations backward for $u=T,\ldots,t$ by
+\[
+\begin{aligned}
+m_{t,u}^{\varepsilon}(h,a)&=\E_p\{v_{t,u+1}^{\varepsilon}(H_{u+1})\given H_u=h,A_u=a\},\\
+v_{t,u}^{\varepsilon}(h)&=\varepsilon^{-1}\log\!\int
+ e^{\varepsilon m_{t,u}^{\varepsilon}(h,a)}p_u(da\given h).
+\end{aligned}
+\]
+The unique maximizer of $J_{t,\varepsilon}$ satisfies
+\[
+\frac{dP_{q_\varepsilon^\star}}{dP_p}
+ =\prod_{u=t}^T
+ \exp\!\left\{\varepsilon\big[m_{t,u}^\varepsilon(H_u,A_u)-v_{t,u}^\varepsilon(H_u)\big]\right\},
+\]
+each factor being the ratio of the optimal to the trial treatment density at decision $u$. Set $q_0^\star=p$. For binary treatment and $\varepsilon\ne0$, at almost every history with $0<p_u(h)<1$,
+\[
+\logit q_{\varepsilon,u}^\star(1\given h)-\logit p_u(h)
+=\varepsilon\{m_{t,u}^{\varepsilon}(h,1)-m_{t,u}^{\varepsilon}(h,0)\}.
+\]
+
 \begin{proof}[Proof of Lemma~\ref{lem:trial-kl-optimum}]
 Fix a history $H_u=h$ and write $\pi=p_u(\cdot\given h)$. For any bounded action score $f$,
 let $\pi_f(da)=e^{\varepsilon f(a)}\pi(da)/Z$, where $Z=\int e^{\varepsilon f}\,d\pi$.
@@ -256,7 +277,7 @@ $f(a)=\{a-p_u(h)\}g_u(h)$ gives the odds tilt in Section~\ref{sec:setup}
 for either sign of $\varepsilon$, including deterministic assignments.
 
 For $\varepsilon\ne0$, take $f(a)=m_{t,u}^{\varepsilon}(h,a)$.
-The normalizer is $e^{\varepsilon v_{t,u}^{\varepsilon}(h)}$, giving the treatment kernels in the lemma.
+The normalizer is $e^{\varepsilon v_{t,u}^{\varepsilon}(h)}$, giving the treatment laws in the formal statement.
 This regularized Bellman step \citep{geist2019regularized} conditions
 on the full history, as in the maximum causal entropy recursion of \citet[Theorem~3]{ziebart2013causal}.
 The trial and candidate policies share the law of $H_t$ and all observation kernels,

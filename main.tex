@@ -160,7 +160,7 @@ where $Y_{v+1} (\bar a_v)$ is a scalar potential outcome embedded in $X_{v+1} (\
 
 \subsection{Future-path incremental intervention}
 
-\noindent For each starting decision time $t$, fix a collection of prespecified measurable direction functions $g^t=\{g_{t,u}:u=t,\ldots,T\}$. To simplify notation, we write $g_u$ for $g_{t,u}$ when $t$ is fixed. For each scalar perturbation parameter $\varepsilon$, define the incrementally tilted future treatment law by the odds tilt
+\noindent For each starting decision time $t$, fix a collection of prespecified measurable direction functions $g^t=\{g_{t,u}:u=t,\ldots,T\}$. To simplify notation, we write $g_u$ for $g_{t,u}$ when $t$ is fixed. For each scalar perturbation parameter $\varepsilon$, define the incrementally tilted future treatment law by 
 \[
 q_{u,\varepsilon}^g(1 \given H_u)
 =
@@ -170,12 +170,13 @@ q_{u,\varepsilon}^g(1 \given H_u)
 On histories with $p_u(H_u)\in(0,1)$ this coincides with $\expit\{\logit p_u(H_u)+\varepsilon g_u(H_u)\}$; when $p_u(H_u)\in\{0,1\}$ the tilted probability equals $p_u(H_u)$ for every finite $\varepsilon$, so the tilted law has equivalent treatment support as the original law. Micro-randomized trials often include an eligibility indicator $I_u\in\{0,1\}$ in the history. When $I_u=0$, a participant is ineligible for treatment and $A_u=0$ by design. When $I_u=1$, there are no eligibility restrictions. Incremental tilts handle eligibility restrictions naturally. 
 Reflecting the prior causal excursion effect literature~\citep{boruvka2018assessing,dempsey2020}, for times prior to $t$ the policy is left unchanged, $q_{u,\varepsilon}^g(1\given H_u)=p_u(H_u)$ for $u<t$, so the perturbation begins at time $t$ and acts on the entire future treatment sequence. Write $q_\varepsilon^g$ for the full policy that uses $q_{u,\varepsilon}^g$ for $u=t,\ldots,T$ and the trial policy elsewhere.
 
-The odds tilt has a conditional KL interpretation. At history $H_u=h$, write $p=p_u(h)$ for the trial randomization probability and $r$ for the treatment probability under a candidate policy. By the Gibbs variational formula \citep{dupuis1997weak}, the tilted probability $q_{u,\varepsilon}^g(1\given h)$ uniquely maximizes
+The incrementally tilted law also has a conditional KL interpretation. At history $H_u=h$, write $p=p_u(h)$ for the trial randomization probability and $r$ for the treatment probability under a candidate policy. Then $q_{u,\varepsilon}^g(1\given h)$ uniquely maximizes
 \[
- \varepsilon g_u(h)(r-p)-\mathrm{KL}\{\mathrm{Bern}(r)\,\|\,\mathrm{Bern}(p)\},
- \qquad 0\le r\le1 .
+ \varepsilon g_u(h)\,(r-p)-\mathrm{KL}\{\mathrm{Bern}(r)\,\|\,\mathrm{Bern}(p)\},
+ \qquad 0\le r\le1,
 \]
-Taking $g_u(h)\equiv1$ multiplies the treatment odds by $e^\varepsilon$ at each randomized decision from $t$ onward. In LowSalt4Life~2, this common log-odds tilt is the dosage direction. It asks whether a local increase in future notification odds would improve the selected utility (Section~\ref{sec:lowsalt-application}). Other choices of $g_u(h)$ allow the perturbation to vary across decision times and histories.
+by the Gibbs variational formula \citep{dupuis1997weak}.
+Taking $g_u(h)\equiv1$ multiplies the treatment odds by $e^\varepsilon$ at each randomized decision from $t$ onward. In sequentially randomized trials like LowSalt4Life~2, a common log-odds tilt is equivalent to a dosage increase. It asks whether a local increase in future notification odds would improve the selected utility (Section~\ref{sec:lowsalt-application}). Other choices of $g_u(h)$ allow the perturbation to vary across decision times and histories.
 
 The following assumptions link the potential outcomes to the observed data.
 
@@ -229,51 +230,34 @@ Thus, $\theta_t^g$ describes the first-order change in expected downstream utili
 
 \subsubsection{A KL characterization}
 
-The trial specifies the treatment probability at each history. Investigators may also have a hypothesis about when treatment is more likely to improve downstream utility. For example, in LowSalt4Life~2, would increasing notification odds at grocery-store opportunities and decreasing them at restaurant opportunities improve subsequent engagement? This question specifies a direction $g$, and $\theta_t^g$ gives the first-order change in expected utility along that direction. To see why a change in treatment log odds is a natural way to pose this question, consider the policy that maximizes expected downstream utility with a KL penalty for departing from the trial policy.
+Recall our motivation for this estimand is to answer questions related to LowSalt4Life~2 such as would increasing notification odds at grocery-store opportunities and decreasing them at restaurant opportunities improve subsequent engagement? This question specifies a direction $g$, and $\theta_t^g$ gives the first-order change in expected utility along that direction. In this section we will show why treatment log odds is a natural way to pose this question by  considering the policy that maximizes KL-penalized expected downstream utility.
 
-Let $P_p$ be the trial trajectory law and $P_q$ the law under a policy $q$ that changes the treatment law from $t$ through $T$. Both laws use the trial distribution of $H_t$ and the trial conditional law of $H_{u+1}$ given $(H_u,A_u)$ at each decision. Define the penalized value
+Let $P_p$ be the trial trajectory law and $P_q$ the law under a policy $q$ that changes the treatment law from $t$ through $T$. Both laws use the trial distribution of $H_t$ and the trial conditional law of $H_{u+1}$ given $(H_u,A_u)$ at each decision. Motivated by the conditional KL interpretation above, define the penalized value
 \[
 J_{t,\varepsilon}(q)=\varepsilon\E_q(U_t)-\mathrm{KL}(P_q\|P_p).
 \]
-For $\varepsilon>0$, this is equivalent to maximizing $\E_q(U_t)-\varepsilon^{-1}\mathrm{KL}(P_q\|P_p)$. Negative $\varepsilon$ gives the corresponding problem for $-U_t$, and $\varepsilon=0$ gives the trial policy.
-
-To obtain the optimal treatment law in Lemma~\ref{lem:trial-kl-optimum}, we apply the finite-horizon Bellman recursion for a KL penalty relative to a reference policy \citep[Appendix~D.1, equation~(7)]{tiapkin2024demonstration}. We take the full trial history $H_u$ as the state at decision $u$, the trial treatment law $p_u$ as the reference, and $U_t$ as the terminal utility.
+A finite-horizon Bellman recursion for a KL penalty relative to a reference policy \citep[Appendix~D.1, equation~(7)]{tiapkin2024demonstration} yields the following characterization. Regularized continuation values and the formal statement are recorded in Supplement~\ref{app:id}.
 
 \begin{lemma}[KL characterization of the future treatment path]
 \label{lem:trial-kl-optimum}
-Fix a finite $T$ and a bounded $H_{T+1}$-measurable utility $U_t$. Write $p_u(da\given h)$ for the trial treatment kernel and assume regular conditional kernels exist. For any finite $\varepsilon\ne0$, set $v_{t,T+1}^{\varepsilon}=U_t$ and define the continuations backward for $u=T,\ldots,t$ by
-\[
-\begin{aligned}
-m_{t,u}^{\varepsilon}(h,a)&=\E_p\{v_{t,u+1}^{\varepsilon}(H_{u+1})\given H_u=h,A_u=a\},\\
-v_{t,u}^{\varepsilon}(h)&=\varepsilon^{-1}\log\!\int
- e^{\varepsilon m_{t,u}^{\varepsilon}(h,a)}p_u(da\given h).
-\end{aligned}
-\]
-The unique trajectory law maximizing $J_{t,\varepsilon}$ is given by
-\[
-\frac{dP_{q_\varepsilon^\star}}{dP_p}
- =\prod_{u=t}^T
- \exp\!\left\{\varepsilon\big[m_{t,u}^\varepsilon(H_u,A_u)-v_{t,u}^\varepsilon(H_u)\big]\right\}.
-\]
-Each factor is the ratio of the optimal to the trial treatment density at decision $u$. Set $q_0^\star=p$. For any finite $\varepsilon$ and any $q$ with $\mathrm{KL}(P_q\|P_p)<\infty$, the difference in penalized value is
+Fix a finite $T$ and a bounded $H_{T+1}$-measurable utility $U_t$. For any finite $\varepsilon\ne0$, there is a unique maximizer $q_\varepsilon^\star$ of $J_{t,\varepsilon}$. It is an exponential tilt of the trial treatment law at each decision from $t$ through $T$, and
 \[
 J_{t,\varepsilon}(q_\varepsilon^\star)-J_{t,\varepsilon}(q)
-=\mathrm{KL}(P_q\|P_{q_\varepsilon^\star}).
+=\mathrm{KL}(P_q\|P_{q_\varepsilon^\star})
+\]
+for every policy $q$ with finite trajectory KL. For binary treatment, at almost every history with $0<p_u(h)<1$,
+\[
+\logit q_{\varepsilon,u}^\star(1\given h)-\logit p_u(h)
+\]
+equals $\varepsilon$ times a regularized continuation contrast. On deterministic histories the optimum uses the trial assignment. As $\varepsilon\to0$, that contrast converges to the trial continuation contrast
+\[
+\E_p(U_t\given H_u=h,A_u=1)-\E_p(U_t\given H_u=h,A_u=0).
 \]
 \end{lemma}
 
-For binary treatment, the optimal policy shifts the trial log odds by the contrast in regularized continuation values. For $\varepsilon\ne0$, at almost every history with $0<p_u(h)<1$,
-\[
-\logit q_{\varepsilon,u}^\star(1\given h)-\logit p_u(h)
-=\varepsilon\{m_{t,u}^{\varepsilon}(h,1)-m_{t,u}^{\varepsilon}(h,0)\}.
-\]
-At a fixed nonzero $\varepsilon$, the prespecified tilt $q_\varepsilon^g$ maximizes the penalized value if and only if $g_u(h)$ equals this contrast at almost every randomized history at each decision. On deterministic histories the optimal policy uses the trial assignment.
+Thus an additive log-odds tilt is the natural local parameterization of KL-favored changes to the future treatment path. At a fixed nonzero $\varepsilon$, the prespecified tilt $q_\varepsilon^g$ maximizes $J_{t,\varepsilon}$ if and only if $g_u(h)$ equals the regularized continuation contrast at almost every randomized history. With one decision and $U_t=A_tg_t(H_t)$, that contrast is $g_t(h)$ for every $\varepsilon\ne0$; for $g_t\equiv1$ and $\varepsilon>0$ this recovers Kennedy's odds multiplier $e^\varepsilon$, which \citet[Remark~1]{deaguas2026interpolated} obtains from a KL-penalized single-decision intervention.
 
-With one decision and $U_t=A_tg_t(H_t)$, the continuation contrast is $g_t(h)$ for every $\varepsilon\ne0$. For $g_t\equiv1$ and $\varepsilon>0$, this gives Kennedy's odds multiplier $e^\varepsilon$, which \citet[Remark~1]{deaguas2026interpolated} obtains from a KL-penalized intervention for a single treatment decision.
-
-As $\varepsilon\to0$, $m_{t,u}^{\varepsilon}(h,a)$ converges to the trial continuation mean $\E_p(U_t\given H_u=h,A_u=a)$ almost surely under the trial law (Supplement~\ref{app:id}). Thus, at almost every randomized history, the slope of the optimal treatment log odds at $\varepsilon=0$ is the difference in expected downstream utility between assigning treatment and assigning no treatment now, with subsequent treatments assigned according to the trial policy.
-
-This continuation contrast is generally unknown. Investigators can prespecify a direction $g_u(H_u)$ that reflects where they expect treatment to be more beneficial, or choose a common increase in treatment odds if dosage is the question of interest. Proposition~\ref{prop:or} shows how to interpret $\theta_t^g$ in either case. At each decision the product of $g_u(H_u)$ and the trial continuation contrast is weighted by the randomization variance $p_u(H_u)\{1-p_u(H_u)\}$. The derivative sums the expected values of these contributions from $t$ through $T$.
+In applications the continuation contrast is generally unknown. Investigators can therefore prespecify a direction $g_u(H_u)$ that reflects where they expect treatment to help, or a common increase in odds if dosage is the question. Proposition~\ref{prop:or} interprets $\theta_t^g$ as an overlap-weighted covariance between that direction and the trial continuation contrast. Section~\ref{sec:policy-update} returns to the same KL objective for cautious local policy improvement with finite-dimensional features (Corollary~\ref{cor:excursion-kl-update}).
 
 \section{Identification}
 \label{sec:id}
@@ -849,7 +833,7 @@ q_{u,\eta}(1\given H_u)
 \frac{e^{F_u(H_u)^\top\eta}\,p_u(H_u)}{e^{F_u(H_u)^\top\eta}\,p_u(H_u)+\{1-p_u(H_u)\}},
 \qquad \eta\in\mathbb R^d.
 \]
-Write $V_t(\eta)=\E_\eta(U_t)$ for the expected utility under the interventional law that leaves treatment before $t$ unchanged and uses $q_{u,\eta}$ for $u=t,\ldots,T$. Differentiating at $\eta=0$ gives the local policy-gradient vector
+This is the odds tilt of Section~\ref{sec:setup} with direction $g_u=F_u^\top\eta$. Write $V_t(\eta)=\E_\eta(U_t)$ for the expected utility under the interventional law that leaves treatment before $t$ unchanged and uses $q_{u,\eta}$ for $u=t,\ldots,T$. Differentiating at $\eta=0$ gives the local policy-gradient vector
 \[
 \Gamma_t
 :=
@@ -861,7 +845,7 @@ U_t\sum_{u=t}^{T}F_u(H_u)\{A_u-p_u(H_u)\}
 \]
 Each component of $\Gamma_t$ is one future-path incremental excursion derivative, obtained by taking $g_u$ equal to the corresponding feature. Thus $\Gamma_t$ can be estimated by the participant-cross-fitted augmented pseudo-outcomes in Section~\ref{sec:estimation}, applied componentwise, with continuation regressions learned by backward fitting or pooling. Let $\widehat\Gamma_t$ denote the resulting vector estimate and $\widehat\Sigma_t$ the sample covariance matrix (divisor $n-1$) of the corresponding participant-level vector influence estimates.
 
-Lemma~\ref{lem:trial-kl-optimum} also determines the best local change in treatment odds available with the chosen features. Write $\delta_{t,u}=m_{t,u}(H_u,1)-m_{t,u}(H_u,0)$ for the trial continuation contrast on randomized histories, and set $\delta_{t,u}=0$ elsewhere. For bounded $U_t$, this contrast is the derivative of the optimal log odds at $\varepsilon=0$ at almost every randomized history. The following result expresses the loss in penalized value when the log-odds shift is restricted to $\varepsilon F_u^\top\beta$. Supplement~\ref{app:policy-update} gives the proof.
+Recall Lemma~\ref{lem:trial-kl-optimum} showed that the optimal policy of the KL-penalized value $J_{t,\varepsilon}$ is an exponential tilt of the trial treatment law. Here the features $F_u$ restrict that shift to the finite-dimensional family $\varepsilon F_u^\top\beta$. Write $\delta_{t,u}=m_{t,u}(H_u,1)-m_{t,u}(H_u,0)$ for the trial continuation contrast on randomized histories. By Lemma~\ref{lem:trial-kl-optimum}, this is the slope of the unconstrained optimal log odds at $\varepsilon=0$. Corollary~\ref{cor:excursion-kl-update} below motivates the natural gradient using this family and provides a projection interpretation to the parameter of interest. Supplement~\ref{app:policy-update} gives the proof.
 
 \begin{corollary}[Local limit of the KL-regularized future treatment path]
 \label{cor:excursion-kl-update}
@@ -1083,7 +1067,7 @@ Simulation code and saved numerical results are available in the repository link
 We thank Michael P. Dorsch and the LowSalt4Life 2 study team for allowing us to use the trial as a case study \citep{dorsch2026lowsalt4life2}.
 \fi
 
-We acknowledge the use of GPT-6 Astra (OpenAI) for manuscript editing, repository management and organization, code review and refinement, and technical review. The authors directed this work, treated the outputs as suggestions for author review, and retain full responsibility for the accuracy, integrity, and originality of the manuscript, code, analyses, and conclusions.
+We acknowledge the use of GPT-6 Astra (OpenAI) for manuscript review, repository management and organization, code review and refinement, and technical review. The authors directed this work, treated the outputs as suggestions for author review, and retain full responsibility for the accuracy, integrity, and originality of the manuscript, code, analyses, and conclusions.
 
 \section*{Supplementary Material and Reproducibility}
 \label{app:code}
