@@ -243,6 +243,55 @@ The earlier SBP utility was baseline-adjusted final SBP multiplied by $-0.1$, wi
 \section{Identification Proofs}
 \label{app:id}
 
+\begin{proof}[Proof of Lemma~\ref{lem:trial-kl-optimum}]
+Fix a history $H_u=h$ and write $\pi=p_u(\cdot\given h)$. For any bounded action score $f$,
+let $\pi_f(da)=e^{\varepsilon f(a)}\pi(da)/Z$, where $Z=\int e^{\varepsilon f}\,d\pi$.
+Integrating $\log(d\pi_f/d\pi)$ under any action law $r$ of finite KL gives
+\[
+\varepsilon\int f\,dr-\mathrm{KL}(r\|\pi)
+=\log Z-\mathrm{KL}(r\|\pi_f).
+\]
+The maximum is attained only at $r=\pi_f$. For binary treatment,
+$f(a)=\{a-p_u(h)\}g_u(h)$ gives the odds tilt in Section~\ref{sec:setup}
+for either sign of $\varepsilon$, including deterministic assignments.
+
+For $\varepsilon\ne0$, take $f(a)=m_{t,u}^{\varepsilon}(h,a)$.
+The normalizer is $e^{\varepsilon v_{t,u}^{\varepsilon}(h)}$, giving the treatment kernels in the lemma.
+This regularized Bellman step \citep{geist2019regularized} conditions
+on the full history, as in the maximum causal entropy recursion of \citet[Theorem~3]{ziebart2013causal}.
+The trial and candidate policies share the law of $H_t$ and all observation kernels,
+so only treatment kernels enter the trajectory likelihood ratio. For a policy $q$ with finite trajectory KL,
+\[
+\mathrm{KL}(P_q\|P_p)=\sum_{u=t}^T\E_q\!\left[
+ \mathrm{KL}\{q_u(\cdot\given H_u)\|p_u(\cdot\given H_u)\}\right].
+\]
+The same identity holds with $q_\varepsilon^\star$ as reference.
+Sum the conditional identity over decisions and take expectations under $q$.
+By iterated expectation, $\E_q m_{t,u}^{\varepsilon}(H_u,A_u)=\E_q v_{t,u+1}^{\varepsilon}(H_{u+1})$,
+so the sum telescopes to
+\[
+J_{t,\varepsilon}(q)=\varepsilon\E_p v_{t,t}^{\varepsilon}(H_t)
+                       -\mathrm{KL}(P_q\|P_{q_\varepsilon^\star}).
+\]
+Taking $q=q_\varepsilon^\star$ gives the optimal value, and subtracting $J_{t,\varepsilon}(q)$ gives the loss identity.
+For finite-horizon entropy regularization, \citet[Lemma~1]{odonoghue2023efficient} expresses this loss as the sum of conditional KL divergences from the candidate policy to the optimum, averaged over the states visited under the candidate policy. Here the chain rule identifies that sum with $\mathrm{KL}(P_q\|P_{q_\varepsilon^\star})$.
+The divergence vanishes exactly when the trajectory laws agree, proving uniqueness.
+An infinite trajectory KL gives value $-\infty$ since $U_t$ is bounded.
+At $\varepsilon=0$ the objective reduces to $-\mathrm{KL}(P_q\|P_p)$.
+
+All continuations are bounded in absolute value by $\|U_t\|_\infty$. For functions with this bound,
+$\varepsilon^{-1}\log\int e^{\varepsilon f}\,d\pi=\int f\,d\pi+O(|\varepsilon|)$ uniformly in $f$ and $\pi$.
+Backward induction from $U_t$ therefore gives
+\[
+m_{t,u}^{\varepsilon}(h,a)=\E_p(U_t\given H_u=h,A_u=a)+O(|\varepsilon|),
+\]
+uniformly up to trial null sets. At a randomized binary decision, subtract the two log kernel ratios
+and divide by $\varepsilon$. The limit is the trial continuation contrast $\delta_{t,u}$.
+For a cumulative utility, the realized prefix cancels and the tail regressions in Theorem~\ref{thm:bellman}
+give the same contrast. For related derivatives with respect to a reward parameter,
+see \citet[equations~(14)--(17)]{herman2016inverse}.
+\end{proof}
+
 \begin{proof}[Proof of Theorem~\ref{thm:score}]
 Consistency and sequential randomization identify the counterfactual law by
 the longitudinal g-formula: the baseline and transition laws are unchanged,
@@ -322,13 +371,12 @@ $D_{\mathrm{move},t}=D_{+,t}+D_{-,t}$.
 Net movement measures immediate probability shifts along the natural history law,
 not the change in expected cumulative treatment count when treatment changes later histories.
 Signed directions can have near-zero net movement despite substantial reallocation.
-The KL scale satisfies
+With a single feature $F_u=g_u$, the trial metric in Corollary~\ref{cor:excursion-kl-update}
+is $M_t=\|g\|_{M,t}^2$. The trajectory KL expansion in Section~\ref{app:policy-update} then gives
 \[
-\sum_{u=t}^T\E\!\left[\mathrm{KL}\{q_{u,\varepsilon}^g(\cdot\given H_u),
-p_u(\cdot\given H_u)\}\right]
-=\frac{\varepsilon^2}{2}\|g\|_{M,t}^2+o(\varepsilon^2),
+\mathrm{KL}(P_{q_\varepsilon^g}\|P_p)
+=\tfrac12\varepsilon^2\|g\|_{M,t}^2+O(|\varepsilon|^3).
 \]
-by the Bernoulli Taylor expansion and bounded directions.
 
 Divide $\theta_t^g$ by $D_{\mathrm{net},t}$, $D_{\mathrm{move},t}$, or
 $\|g\|_{M,t}$ to obtain net-dosage, movement, or KL standardization, respectively,
@@ -1088,7 +1136,47 @@ true ordinary continuations.
 \section{Pessimistic KL-Calibrated Local Policy Updates}
 \label{app:policy-update}
 
-Use the notation and assumptions of Section~\ref{sec:policy-update}. For a Bernoulli log-odds shift $z=F_u(H_u)^\top\eta$, the conditional KL divergence is $p_u(1-p_u)z^2/2+o(z^2)$. Summing and taking expectations gives the stated local metric $M_t$, under the bounded-direction and finite-horizon conditions of Assumption~\ref{ass:regularity}. The natural-gradient update follows from
+\begin{proof}[Proof of Corollary~\ref{cor:excursion-kl-update}]
+For a trial probability $p$, let $\pi_z$ denote its Bernoulli tilt by a log-odds shift $z$
+and put $\kappa_p(z)=\log(1-p+pe^z)$. Since $\kappa_p''(0)=p(1-p)$
+and $\kappa_p'''$ is uniformly bounded, Taylor expansion gives
+\[
+\begin{aligned}
+\mathrm{KL}(\pi_z\|\pi_w)
+&=(z-w)\kappa_p'(z)-\kappa_p(z)+\kappa_p(w)\\
+&=\tfrac12 p(1-p)(z-w)^2+O\{(|z|+|w|)^3\}
+\end{aligned}
+\]
+uniformly in $p\in[0,1]$ near $z=w=0$. For bounded $U_t$, the feature tilt has
+$z=\varepsilon F_u^\top\beta$ and the optimal tilt has $w=\varepsilon\delta_{t,u}+O(\varepsilon^2)$
+at randomized decisions, by Lemma~\ref{lem:trial-kl-optimum}. At deterministic decisions both tilts give zero KL.
+The history likelihood ratio under $q_{\varepsilon\beta}$ is the product of the preceding treatment ratios.
+For fixed $\beta$, bounded features and finite $T$, it is $1+O(|\varepsilon|)$ uniformly on trial histories.
+Replacing the tilted history law by the trial law therefore changes the quadratic term by $O(|\varepsilon|^3)$.
+The chain rule gives
+\[
+\mathrm{KL}(P_{q_{\varepsilon\beta}}\|P_{q_\varepsilon^\star})
+=\tfrac12\varepsilon^2\sum_{u=t}^T
+ \E_p[p_u(1-p_u)\{F_u^\top\beta-\delta_{t,u}\}^2]+O(|\varepsilon|^3).
+\]
+The loss identity in Lemma~\ref{lem:trial-kl-optimum} gives the first limit.
+
+For the comparison with the trial, take $w=0$ and $z=F_u^\top\eta$.
+The same argument gives
+\[
+\mathrm{KL}(P_{q_\eta}\|P_p)=\tfrac12\eta^\top M_t\eta+O(\|\eta\|^3).
+\]
+Along $\eta=\varepsilon\beta$, the finite product of treatment ratios has uniformly bounded
+second derivative near zero because the features are bounded. Taylor expansion under $\E_p|U_t|<\infty$
+and Theorem~\ref{thm:score} give
+$\E_{q_{\varepsilon\beta}}U_t-\E_p U_t=\varepsilon\beta^\top\Gamma_t+O(\varepsilon^2)$.
+Substitution into $J_{t,\varepsilon}$ gives the second limit, maximized when $M_t\beta=\Gamma_t$.
+For bounded $U_t$, Proposition~\ref{prop:or} gives
+$\Gamma_t=\sum_{u=t}^T\E_p\{p_u(1-p_u)F_u\delta_{t,u}\}$,
+so the same normal equations minimize the first limit.
+\end{proof}
+
+For nonsingular $M_t$, the trust-region formula in Section~\ref{sec:policy-update} also follows from
 \[
 \eta^\top\Gamma_t
 \le (\eta^\top M_t\eta)^{1/2}(\Gamma_t^\top M_t^{-1}\Gamma_t)^{1/2},

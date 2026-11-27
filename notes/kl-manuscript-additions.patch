@@ -1,0 +1,363 @@
+diff --git a/main.bib b/main.bib
+index 604aed257f3a8e8a5838188e5e84ed211434630d..44df52c6849fb91b6d9822f9bc749914a44ebba6 100644
+--- a/main.bib
++++ b/main.bib
+@@ -690,3 +690,76 @@
+   publisher={IEEE},
+   doi={10.1109/ADPRL.2009.4927542}
+ }
++
++@article{deaguas2026interpolated,
++  author={de Aguas, Johan},
++  title={Interpolated stochastic interventions based on propensity scores, target policies and treatment-specific costs},
++  journal={Proceedings of the AAAI Conference on Artificial Intelligence},
++  year={2026},
++  volume={40},
++  number={43},
++  pages={36654--36662},
++  doi={10.1609/aaai.v40i43.40989}
++}
++
++@book{dupuis1997weak,
++  author={Dupuis, Paul and Ellis, Richard S.},
++  title={A Weak Convergence Approach to the Theory of Large Deviations},
++  year={1997},
++  publisher={John Wiley \& Sons},
++  doi={10.1002/9781118165904}
++}
++
++@inproceedings{geist2019regularized,
++  author={Geist, Matthieu and Scherrer, Bruno and Pietquin, Olivier},
++  title={A theory of regularized {Markov} decision processes},
++  booktitle={Proceedings of the 36th International Conference on Machine Learning},
++  series={Proceedings of Machine Learning Research},
++  year={2019},
++  volume={97},
++  pages={2160--2169},
++  publisher={PMLR},
++  url={https://proceedings.mlr.press/v97/geist19a.html}
++}
++
++@inproceedings{herman2016inverse,
++  author={Herman, Michael and Gindele, Tobias and Wagner, J{\"o}rg and Schmitt, Felix and Burgard, Wolfram},
++  title={Inverse reinforcement learning with simultaneous estimation of rewards and dynamics},
++  booktitle={Proceedings of the 19th International Conference on Artificial Intelligence and Statistics},
++  series={Proceedings of Machine Learning Research},
++  year={2016},
++  volume={51},
++  pages={102--110},
++  publisher={PMLR},
++  url={https://proceedings.mlr.press/v51/herman16.html}
++}
++
++@inproceedings{odonoghue2023efficient,
++  author={O'Donoghue, Brendan},
++  title={Efficient exploration via epistemic-risk-seeking policy optimization},
++  booktitle={Proceedings of the 40th International Conference on Machine Learning},
++  series={Proceedings of Machine Learning Research},
++  volume={202},
++  pages={26382--26402},
++  year={2023},
++  publisher={PMLR},
++  url={https://proceedings.mlr.press/v202/o-donoghue23a.html}
++}
++
++@inproceedings{tiapkin2024demonstration,
++  author={Tiapkin, Daniil and Belomestny, Denis and Calandriello, Daniele and Moulines, {\'E}ric and Munos, R{\'e}mi and Naumov, Alexey and Perrault, Pierre and Valko, Michal and M{\'e}nard, Pierre},
++  title={Demonstration-regularized {RL}},
++  booktitle={The Twelfth International Conference on Learning Representations},
++  year={2024}
++}
++
++@article{ziebart2013causal,
++  author={Ziebart, Brian D. and Bagnell, J. Andrew and Dey, Anind K.},
++  title={The principle of maximum causal entropy for estimating interacting processes},
++  journal={IEEE Transactions on Information Theory},
++  year={2013},
++  volume={59},
++  number={4},
++  pages={1966--1980},
++  doi={10.1109/TIT.2012.2234824}
++}
+diff --git a/main.tex b/main.tex
+index 916ed7b5d45cac29a8d663e470999b55d8fb21b4..1ec573bf315ba3ce05cc8546e310872a3031ea29 100644
+--- a/main.tex
++++ b/main.tex
+@@ -113,6 +113,7 @@ To this end, we propose a future-path incremental excursion effect. Starting at
+ \label{sec:related-contributions}
+ 
+ The future-path derivative builds on incremental propensity-score interventions \citep{kennedy2019incremental,bonvini2021incremental}, within the broader literature on stochastic interventions and modified treatment policies \citep{munoz2012population,haneuse2013estimation,young2014identification,diaz2023lmtp}.
++Maximizing expected downstream utility with a Kullback--Leibler (KL) penalty for departing from the trial policy gives an incremental tilt of future treatment odds. Under a common log-odds tilt, the slope of the treatment probability at the trial policy is largest at histories where the trial assigns treatment with probability one half. The derivative therefore gives greater weight to the downstream treatment contrasts at those histories.
+ 
+ Derivatives of incremental interventions have also been studied for a single treatment decision. \citet{zhou2025marginalinterventionaleffects} consider marginal interventional effects normalized by the induced change in treatment prevalence, while \citet{mcclean2024conditional} develop conditional incremental derivative effects and methods for assessing their heterogeneity. Here, we consider a prespecified, potentially history-dependent perturbation across the remaining treatment path, together with inference exploiting known sequential randomization.
+ 
+@@ -167,7 +168,14 @@ q_{u,\varepsilon}^g(1 \given H_u)
+ \qquad u=t,\ldots,T.
+ \]
+ On histories with $p_u(H_u)\in(0,1)$ this coincides with $\expit\{\logit p_u(H_u)+\varepsilon g_u(H_u)\}$; when $p_u(H_u)\in\{0,1\}$ the tilted probability equals $p_u(H_u)$ for every finite $\varepsilon$, so the tilted law has equivalent treatment support as the original law. Micro-randomized trials often include an eligibility indicator $I_u\in\{0,1\}$ in the history. When $I_u=0$, a participant is ineligible for treatment and $A_u=0$ by design. When $I_u=1$, there are no eligibility restrictions. Incremental tilts handle eligibility restrictions naturally. 
+-Reflecting the prior causal excursion effect literature~\citep{boruvka2018assessing,dempsey2020}, for times prior to $t$ the policy is left unchanged, $q_{u,\varepsilon}^g(1\given H_u)=p_u(H_u)$ for $u<t$, so the perturbation begins at time $t$ and acts on the entire future treatment sequence. Write $q_\varepsilon^g$ for the full policy that uses $q_{u,\varepsilon}^g$ for $u=t,\ldots,T$ and the trial policy elsewhere. The choice $g_u(H_u)\equiv 1$ gives a common log-odds tilt from time $t$ onward, whereas more general direction functions allow the perturbation to vary across decision times and histories.
++Reflecting the prior causal excursion effect literature~\citep{boruvka2018assessing,dempsey2020}, for times prior to $t$ the policy is left unchanged, $q_{u,\varepsilon}^g(1\given H_u)=p_u(H_u)$ for $u<t$, so the perturbation begins at time $t$ and acts on the entire future treatment sequence. Write $q_\varepsilon^g$ for the full policy that uses $q_{u,\varepsilon}^g$ for $u=t,\ldots,T$ and the trial policy elsewhere.
++
++The odds tilt has a conditional KL interpretation. At history $H_u=h$, write $p=p_u(h)$ for the trial randomization probability and $r$ for the treatment probability under a candidate policy. By the Gibbs variational formula \citep{dupuis1997weak}, the tilted probability $q_{u,\varepsilon}^g(1\given h)$ uniquely maximizes
++\[
++ \varepsilon g_u(h)(r-p)-\mathrm{KL}\{\mathrm{Bern}(r)\,\|\,\mathrm{Bern}(p)\},
++ \qquad 0\le r\le1 .
++\]
++Taking $g_u(h)\equiv1$ multiplies the treatment odds by $e^\varepsilon$ at each randomized decision from $t$ onward. In LowSalt4Life~2, this common log-odds tilt is the dosage direction. It asks whether a local increase in future notification odds would improve the selected utility (Section~\ref{sec:lowsalt-application}). Other choices of $g_u(h)$ allow the perturbation to vary across decision times and histories.
+ 
+ The following assumptions link the potential outcomes to the observed data.
+ 
+@@ -219,6 +227,54 @@ For small $\varepsilon$,
+ \]
+ Thus, $\theta_t^g$ describes the first-order change in expected downstream utility when the trial's randomized policy is perturbed in direction $g$ from time $t$ onward. When $g\equiv1$, a positive derivative indicates that a small increase in future treatment odds would improve the chosen utility.
+ 
++\subsubsection{A KL characterization}
++
++The trial specifies the treatment probability at each history. Investigators may also have a hypothesis about when treatment is more likely to improve downstream utility. For example, in LowSalt4Life~2, would increasing notification odds at grocery-store opportunities and decreasing them at restaurant opportunities improve subsequent engagement? This question specifies a direction $g$, and $\theta_t^g$ gives the first-order change in expected utility along that direction. To see why a change in treatment log odds is a natural way to pose this question, consider the policy that maximizes expected downstream utility with a KL penalty for departing from the trial policy.
++
++Let $P_p$ be the trial trajectory law and $P_q$ the law under a policy $q$ that changes the treatment law from $t$ through $T$. Both laws use the trial distribution of $H_t$ and the trial conditional law of $H_{u+1}$ given $(H_u,A_u)$ at each decision. Define the penalized value
++\[
++J_{t,\varepsilon}(q)=\varepsilon\E_q(U_t)-\mathrm{KL}(P_q\|P_p).
++\]
++For $\varepsilon>0$, this is equivalent to maximizing $\E_q(U_t)-\varepsilon^{-1}\mathrm{KL}(P_q\|P_p)$. Negative $\varepsilon$ gives the corresponding problem for $-U_t$, and $\varepsilon=0$ gives the trial policy.
++
++To obtain the optimal treatment law in Lemma~\ref{lem:trial-kl-optimum}, we apply the finite-horizon Bellman recursion for a KL penalty relative to a reference policy \citep[Appendix~D.1, equation~(7)]{tiapkin2024demonstration}. We take the full trial history $H_u$ as the state at decision $u$, the trial treatment law $p_u$ as the reference, and $U_t$ as the terminal utility.
++
++\begin{lemma}[KL characterization of the future treatment path]
++\label{lem:trial-kl-optimum}
++Fix a finite $T$ and a bounded $H_{T+1}$-measurable utility $U_t$. Write $p_u(da\given h)$ for the trial treatment kernel and assume regular conditional kernels exist. For any finite $\varepsilon\ne0$, set $v_{t,T+1}^{\varepsilon}=U_t$ and define the continuations backward for $u=T,\ldots,t$ by
++\[
++\begin{aligned}
++m_{t,u}^{\varepsilon}(h,a)&=\E_p\{v_{t,u+1}^{\varepsilon}(H_{u+1})\given H_u=h,A_u=a\},\\
++v_{t,u}^{\varepsilon}(h)&=\varepsilon^{-1}\log\!\int
++ e^{\varepsilon m_{t,u}^{\varepsilon}(h,a)}p_u(da\given h).
++\end{aligned}
++\]
++The unique trajectory law maximizing $J_{t,\varepsilon}$ is given by
++\[
++\frac{dP_{q_\varepsilon^\star}}{dP_p}
++ =\prod_{u=t}^T
++ \exp\!\left\{\varepsilon\big[m_{t,u}^\varepsilon(H_u,A_u)-v_{t,u}^\varepsilon(H_u)\big]\right\}.
++\]
++Each factor is the ratio of the optimal to the trial treatment density at decision $u$. Set $q_0^\star=p$. For any finite $\varepsilon$ and any $q$ with $\mathrm{KL}(P_q\|P_p)<\infty$, the difference in penalized value is
++\[
++J_{t,\varepsilon}(q_\varepsilon^\star)-J_{t,\varepsilon}(q)
++=\mathrm{KL}(P_q\|P_{q_\varepsilon^\star}).
++\]
++\end{lemma}
++
++For binary treatment, the optimal policy shifts the trial log odds by the contrast in regularized continuation values. For $\varepsilon\ne0$, at almost every history with $0<p_u(h)<1$,
++\[
++\logit q_{\varepsilon,u}^\star(1\given h)-\logit p_u(h)
++=\varepsilon\{m_{t,u}^{\varepsilon}(h,1)-m_{t,u}^{\varepsilon}(h,0)\}.
++\]
++At a fixed nonzero $\varepsilon$, the prespecified tilt $q_\varepsilon^g$ maximizes the penalized value if and only if $g_u(h)$ equals this contrast at almost every randomized history at each decision. On deterministic histories the optimal policy uses the trial assignment.
++
++With one decision and $U_t=A_tg_t(H_t)$, the continuation contrast is $g_t(h)$ for every $\varepsilon\ne0$. For $g_t\equiv1$ and $\varepsilon>0$, this gives Kennedy's odds multiplier $e^\varepsilon$, which \citet[Remark~1]{deaguas2026interpolated} obtains from a KL-penalized intervention for a single treatment decision.
++
++As $\varepsilon\to0$, $m_{t,u}^{\varepsilon}(h,a)$ converges to the trial continuation mean $\E_p(U_t\given H_u=h,A_u=a)$ almost surely under the trial law (Supplement~\ref{app:id}). Thus, at almost every randomized history, the slope of the optimal treatment log odds at $\varepsilon=0$ is the difference in expected downstream utility between assigning treatment and assigning no treatment now, with subsequent treatments assigned according to the trial policy.
++
++This continuation contrast is generally unknown. Investigators can prespecify a direction $g_u(H_u)$ that reflects where they expect treatment to be more beneficial, or choose a common increase in treatment odds if dosage is the question of interest. Proposition~\ref{prop:or} shows how to interpret $\theta_t^g$ in either case. At each decision the product of $g_u(H_u)$ and the trial continuation contrast is weighted by the randomization variance $p_u(H_u)\{1-p_u(H_u)\}$. The derivative sums the expected values of these contributions from $t$ through $T$.
++
+ \section{Identification}
+ \label{sec:id}
+ 
+@@ -267,7 +323,9 @@ q_{k,\varepsilon}(da\given H_k)
+ \propto
+ \exp\{\varepsilon g_k(H_k)h_k(H_k,a)\}\,p_k(da\given H_k),
+ \]
+-where $g_k$ and $h_k$ are bounded and prespecified. The corresponding score at $\varepsilon=0$ is
++where $g_k$ and $h_k$ are bounded and prespecified.
++The conditional KL characterization in Section~\ref{sec:setup} gives this tilt when the change in treatment probability is replaced by the change in the conditional mean of $h_k(H_k,A_k)$.
++The corresponding score at $\varepsilon=0$ is
+ \[
+ s_k
+ =g_k(H_k)\left[
+@@ -319,6 +377,13 @@ g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+ $
+ \end{proposition}
+ 
++The overlap factor in Proposition~\ref{prop:or} comes from the change in treatment probability at each decision. Differentiating the odds tilt at the trial policy gives
++\[
++\left.\frac{d}{d\varepsilon}q_{u,\varepsilon}^g(1\given H_u)\right|_{\varepsilon=0}
++=g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}.
++\]
++With one decision and $g\equiv1$, $\theta_1$ is the unnormalized overlap-weighted treatment contrast \citep{mcclean2024conditional}. When $\E\{p_1(1-p_1)\}>0$, dividing $\theta_1$ by this mean randomization variance gives the effect in the overlap population of \citet{li2018balancing}, as shown by \citet{zhou2025marginalinterventionaleffects}. With several decisions, the derivative sums the weighted treatment contrasts for $U_t$ from $t$ onward. For a signed reallocation, the weights can be positive at some histories and negative at others.
++
+ In standard excursion-effect analyses, the estimand is a local treatment contrast at decision time $t$ under a reference schedule \citep{boruvka2018assessing,qian2021estimating}. Theorem~\ref{thm:score} and Proposition~\ref{prop:or} show that the parameter here is still local to the observed policy but aggregates local treatment scores over all future decision times, which allows for analysis of effects on downstream utilities and distal outcomes without requiring either inverse-probability weighting or strong assumptions on the underlying dynamics such as time-homogeneous Markovian decision processes.
+ 
+ \subsection{Prefix-tail decomposition}
+@@ -691,7 +756,7 @@ Consequently,
+ The unrestricted efficient influence function has the algebraic form of a score estimator with a value baseline, a familiar policy-gradient construction \citep{williams1992simple,greensmith2004variance}. Knowing randomization permits removal of the remaining control $L+C+F$. The local term $L$ considers the treatment contrast at each decision weighted by the derivative of $\sigma_k^2=p_k(1-p_k)$ with respect to $p_k$. The past-score term $C$ and future-score term $F$ describe the additional variation across decisions.
+ % , as explained below. Before $t$, only $F$ can remain.
+ 
+-With $T=1$ and $g\equiv1$, $\theta_1=\E\{p_1(1-p_1)\delta_{1,1}\}$ is an unnormalized overlap-weighted contrast. Dividing by $\E\{p_1(1-p_1)\}$ gives the overlap-population effect of \citet{li2018balancing}. Here $C=F=0$, and
++In the one-decision overlap example of Section~\ref{sec:id}, $T=1$, $g\equiv1$, and the past and future terms satisfy $C=F=0$. Thus
+ \[
+ \mathcal V_U-\mathcal V_K=\E\!\left\{p_1(1-p_1)(1-2p_1)^2\delta_{1,1}^2\right\}.
+ \]
+@@ -796,17 +861,28 @@ U_t\sum_{u=t}^{T}F_u(H_u)\{A_u-p_u(H_u)\}
+ \]
+ Each component of $\Gamma_t$ is one future-path incremental excursion derivative, obtained by taking $g_u$ equal to the corresponding feature. Thus $\Gamma_t$ can be estimated by the participant-cross-fitted augmented pseudo-outcomes in Section~\ref{sec:estimation}, applied componentwise, with continuation regressions learned by backward fitting or pooling. Let $\widehat\Gamma_t$ denote the resulting vector estimate and $\widehat\Sigma_t$ the sample covariance matrix (divisor $n-1$) of the corresponding participant-level vector influence estimates.
+ 
+-To keep the updated policy close to the randomized policy, we use the local randomized-design metric $M_t = \E\!\left[\sum_{u=t}^{T} p_u(H_u)\{1-p_u(H_u)\}F_u(H_u)F_u(H_u)^\top\right].$
+-For small $\eta$, the expected future-path KL movement satisfies
++Lemma~\ref{lem:trial-kl-optimum} also determines the best local change in treatment odds available with the chosen features. Write $\delta_{t,u}=m_{t,u}(H_u,1)-m_{t,u}(H_u,0)$ for the trial continuation contrast on randomized histories, and set $\delta_{t,u}=0$ elsewhere. For bounded $U_t$, this contrast is the derivative of the optimal log odds at $\varepsilon=0$ at almost every randomized history. The following result expresses the loss in penalized value when the log-odds shift is restricted to $\varepsilon F_u^\top\beta$. Supplement~\ref{app:policy-update} gives the proof.
++
++\begin{corollary}[Local limit of the KL-regularized future treatment path]
++\label{cor:excursion-kl-update}
++For fixed $T$ and bounded features $F_u=F_u(H_u)$, put $M_t=\sum_{u=t}^T\E_p\{p_u(1-p_u)F_uF_u^\top\}$. For bounded $U_t$ and each fixed $\beta\in\R^d$,
+ \[
+-\sum_{u=t}^{T}
+-\E\!\left[
+-\mathrm{KL}\{q_{u,\eta}(\cdot\given H_u),p_u(\cdot\given H_u)\}
+-\right]
+-=
+-\frac12\eta^\top M_t\eta+o(\|\eta\|^2).
++\lim_{\varepsilon\to0}
++\frac{J_{t,\varepsilon}(q_\varepsilon^\star)-J_{t,\varepsilon}(q_{\varepsilon\beta})}
++     {\varepsilon^2}
++=\frac12\sum_{u=t}^T\E_p\!\left[p_u(1-p_u)\{\delta_{t,u}-F_u^\top\beta\}^2\right].
+ \]
+-The trust region $\{\eta:\eta^\top M_t\eta\le c\}$ therefore has a direct policy-change interpretation: $c/2$ is the approximate average KL budget over the future treatment path. In the population, if $M_t$ is nonsingular and $\Gamma_t\ne0$, the linearized trust-region update is the natural-gradient direction
++For comparison with the trial policy, $\E_p|U_t|<\infty$ suffices, and
++\[
++\lim_{\varepsilon\to0}
++\frac{J_{t,\varepsilon}(q_{\varepsilon\beta})-J_{t,\varepsilon}(p)}{\varepsilon^2}
++=\beta^\top\Gamma_t-\tfrac12\beta^\top M_t\beta,
++\qquad \beta^\top\Gamma_t=\theta_t^g,\quad g_u=F_u^\top\beta .
++\]
++When $M_t$ is nonsingular, the optimal local coefficient is $\beta=M_t^{-1}\Gamma_t$.
++\end{corollary}
++
++The first limit shows that the best local direction minimizes the squared difference between $F_u^\top\beta$ and the trial continuation contrast across future decisions. The weights $p_u(1-p_u)$ are the same overlap weights that appear in Proposition~\ref{prop:or}. To set the size of the update, we use the KL divergence between the updated and trial trajectory laws. It averages the conditional treatment divergences over histories under the updated policy. At the trial policy its quadratic term is $\tfrac12\eta^\top M_t\eta$, so the trust region $\eta^\top M_t\eta\le c$ gives an approximate KL budget of $c/2$ for the future path. For nonsingular $M_t$ and $\Gamma_t\ne0$, maximizing the linearized improvement within this region gives the natural-gradient update \citep{kakade2001natural,schulman2015trust}
+ \[
+ \eta_c^\star
+ =
+diff --git a/supplement.tex b/supplement.tex
+index e91a08a28cb0d3209a038d0a43ab509049adeac7..243cc8818d4f0108d08d65418f09b3352a9c308d 100644
+--- a/supplement.tex
++++ b/supplement.tex
+@@ -243,6 +243,55 @@ The earlier SBP utility was baseline-adjusted final SBP multiplied by $-0.1$, wi
+ \section{Identification Proofs}
+ \label{app:id}
+ 
++\begin{proof}[Proof of Lemma~\ref{lem:trial-kl-optimum}]
++Fix a history $H_u=h$ and write $\pi=p_u(\cdot\given h)$. For any bounded action score $f$,
++let $\pi_f(da)=e^{\varepsilon f(a)}\pi(da)/Z$, where $Z=\int e^{\varepsilon f}\,d\pi$.
++Integrating $\log(d\pi_f/d\pi)$ under any action law $r$ of finite KL gives
++\[
++\varepsilon\int f\,dr-\mathrm{KL}(r\|\pi)
++=\log Z-\mathrm{KL}(r\|\pi_f).
++\]
++The maximum is attained only at $r=\pi_f$. For binary treatment,
++$f(a)=\{a-p_u(h)\}g_u(h)$ gives the odds tilt in Section~\ref{sec:setup}
++for either sign of $\varepsilon$, including deterministic assignments.
++
++For $\varepsilon\ne0$, take $f(a)=m_{t,u}^{\varepsilon}(h,a)$.
++The normalizer is $e^{\varepsilon v_{t,u}^{\varepsilon}(h)}$, giving the treatment kernels in the lemma.
++This regularized Bellman step \citep{geist2019regularized} conditions
++on the full history, as in the maximum causal entropy recursion of \citet[Theorem~3]{ziebart2013causal}.
++The trial and candidate policies share the law of $H_t$ and all observation kernels,
++so only treatment kernels enter the trajectory likelihood ratio. For a policy $q$ with finite trajectory KL,
++\[
++\mathrm{KL}(P_q\|P_p)=\sum_{u=t}^T\E_q\!\left[
++ \mathrm{KL}\{q_u(\cdot\given H_u)\|p_u(\cdot\given H_u)\}\right].
++\]
++The same identity holds with $q_\varepsilon^\star$ as reference.
++Sum the conditional identity over decisions and take expectations under $q$.
++By iterated expectation, $\E_q m_{t,u}^{\varepsilon}(H_u,A_u)=\E_q v_{t,u+1}^{\varepsilon}(H_{u+1})$,
++so the sum telescopes to
++\[
++J_{t,\varepsilon}(q)=\varepsilon\E_p v_{t,t}^{\varepsilon}(H_t)
++                       -\mathrm{KL}(P_q\|P_{q_\varepsilon^\star}).
++\]
++Taking $q=q_\varepsilon^\star$ gives the optimal value, and subtracting $J_{t,\varepsilon}(q)$ gives the loss identity.
++For finite-horizon entropy regularization, \citet[Lemma~1]{odonoghue2023efficient} expresses this loss as the sum of conditional KL divergences from the candidate policy to the optimum, averaged over the states visited under the candidate policy. Here the chain rule identifies that sum with $\mathrm{KL}(P_q\|P_{q_\varepsilon^\star})$.
++The divergence vanishes exactly when the trajectory laws agree, proving uniqueness.
++An infinite trajectory KL gives value $-\infty$ since $U_t$ is bounded.
++At $\varepsilon=0$ the objective reduces to $-\mathrm{KL}(P_q\|P_p)$.
++
++All continuations are bounded in absolute value by $\|U_t\|_\infty$. For functions with this bound,
++$\varepsilon^{-1}\log\int e^{\varepsilon f}\,d\pi=\int f\,d\pi+O(|\varepsilon|)$ uniformly in $f$ and $\pi$.
++Backward induction from $U_t$ therefore gives
++\[
++m_{t,u}^{\varepsilon}(h,a)=\E_p(U_t\given H_u=h,A_u=a)+O(|\varepsilon|),
++\]
++uniformly up to trial null sets. At a randomized binary decision, subtract the two log kernel ratios
++and divide by $\varepsilon$. The limit is the trial continuation contrast $\delta_{t,u}$.
++For a cumulative utility, the realized prefix cancels and the tail regressions in Theorem~\ref{thm:bellman}
++give the same contrast. For related derivatives with respect to a reward parameter,
++see \citet[equations~(14)--(17)]{herman2016inverse}.
++\end{proof}
++
+ \begin{proof}[Proof of Theorem~\ref{thm:score}]
+ Consistency and sequential randomization identify the counterfactual law by
+ the longitudinal g-formula: the baseline and transition laws are unchanged,
+@@ -322,13 +371,12 @@ $D_{\mathrm{move},t}=D_{+,t}+D_{-,t}$.
+ Net movement measures immediate probability shifts along the natural history law,
+ not the change in expected cumulative treatment count when treatment changes later histories.
+ Signed directions can have near-zero net movement despite substantial reallocation.
+-The KL scale satisfies
++With a single feature $F_u=g_u$, the trial metric in Corollary~\ref{cor:excursion-kl-update}
++is $M_t=\|g\|_{M,t}^2$. The trajectory KL expansion in Section~\ref{app:policy-update} then gives
+ \[
+-\sum_{u=t}^T\E\!\left[\mathrm{KL}\{q_{u,\varepsilon}^g(\cdot\given H_u),
+-p_u(\cdot\given H_u)\}\right]
+-=\frac{\varepsilon^2}{2}\|g\|_{M,t}^2+o(\varepsilon^2),
++\mathrm{KL}(P_{q_\varepsilon^g}\|P_p)
++=\tfrac12\varepsilon^2\|g\|_{M,t}^2+O(|\varepsilon|^3).
+ \]
+-by the Bernoulli Taylor expansion and bounded directions.
+ 
+ Divide $\theta_t^g$ by $D_{\mathrm{net},t}$, $D_{\mathrm{move},t}$, or
+ $\|g\|_{M,t}$ to obtain net-dosage, movement, or KL standardization, respectively,
+@@ -1088,7 +1136,47 @@ true ordinary continuations.
+ \section{Pessimistic KL-Calibrated Local Policy Updates}
+ \label{app:policy-update}
+ 
+-Use the notation and assumptions of Section~\ref{sec:policy-update}. For a Bernoulli log-odds shift $z=F_u(H_u)^\top\eta$, the conditional KL divergence is $p_u(1-p_u)z^2/2+o(z^2)$. Summing and taking expectations gives the stated local metric $M_t$, under the bounded-direction and finite-horizon conditions of Assumption~\ref{ass:regularity}. The natural-gradient update follows from
++\begin{proof}[Proof of Corollary~\ref{cor:excursion-kl-update}]
++For a trial probability $p$, let $\pi_z$ denote its Bernoulli tilt by a log-odds shift $z$
++and put $\kappa_p(z)=\log(1-p+pe^z)$. Since $\kappa_p''(0)=p(1-p)$
++and $\kappa_p'''$ is uniformly bounded, Taylor expansion gives
++\[
++\begin{aligned}
++\mathrm{KL}(\pi_z\|\pi_w)
++&=(z-w)\kappa_p'(z)-\kappa_p(z)+\kappa_p(w)\\
++&=\tfrac12 p(1-p)(z-w)^2+O\{(|z|+|w|)^3\}
++\end{aligned}
++\]
++uniformly in $p\in[0,1]$ near $z=w=0$. For bounded $U_t$, the feature tilt has
++$z=\varepsilon F_u^\top\beta$ and the optimal tilt has $w=\varepsilon\delta_{t,u}+O(\varepsilon^2)$
++at randomized decisions, by Lemma~\ref{lem:trial-kl-optimum}. At deterministic decisions both tilts give zero KL.
++The history likelihood ratio under $q_{\varepsilon\beta}$ is the product of the preceding treatment ratios.
++For fixed $\beta$, bounded features and finite $T$, it is $1+O(|\varepsilon|)$ uniformly on trial histories.
++Replacing the tilted history law by the trial law therefore changes the quadratic term by $O(|\varepsilon|^3)$.
++The chain rule gives
++\[
++\mathrm{KL}(P_{q_{\varepsilon\beta}}\|P_{q_\varepsilon^\star})
++=\tfrac12\varepsilon^2\sum_{u=t}^T
++ \E_p[p_u(1-p_u)\{F_u^\top\beta-\delta_{t,u}\}^2]+O(|\varepsilon|^3).
++\]
++The loss identity in Lemma~\ref{lem:trial-kl-optimum} gives the first limit.
++
++For the comparison with the trial, take $w=0$ and $z=F_u^\top\eta$.
++The same argument gives
++\[
++\mathrm{KL}(P_{q_\eta}\|P_p)=\tfrac12\eta^\top M_t\eta+O(\|\eta\|^3).
++\]
++Along $\eta=\varepsilon\beta$, the finite product of treatment ratios has uniformly bounded
++second derivative near zero because the features are bounded. Taylor expansion under $\E_p|U_t|<\infty$
++and Theorem~\ref{thm:score} give
++$\E_{q_{\varepsilon\beta}}U_t-\E_p U_t=\varepsilon\beta^\top\Gamma_t+O(\varepsilon^2)$.
++Substitution into $J_{t,\varepsilon}$ gives the second limit, maximized when $M_t\beta=\Gamma_t$.
++For bounded $U_t$, Proposition~\ref{prop:or} gives
++$\Gamma_t=\sum_{u=t}^T\E_p\{p_u(1-p_u)F_u\delta_{t,u}\}$,
++so the same normal equations minimize the first limit.
++\end{proof}
++
++For nonsingular $M_t$, the trust-region formula in Section~\ref{sec:policy-update} also follows from
+ \[
+ \eta^\top\Gamma_t
+ \le (\eta^\top M_t\eta)^{1/2}(\Gamma_t^\top M_t^{-1}\Gamma_t)^{1/2},
