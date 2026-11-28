@@ -340,6 +340,26 @@ At deterministic or ineligible assignments, the likelihood ratio is one and
 the centered treatment score is zero.
 \end{proof}
 
+\begin{remark}[General treatment spaces]
+\label{rem:general-actions}
+The centered-score representation extends beyond binary treatments. For a known randomization law $p_k(da\given H_k)$, consider the exponential tilt
+\[
+q_{k,\varepsilon}(da\given H_k)
+\propto
+\exp\{\varepsilon g_k(H_k)h_k(H_k,a)\}\,p_k(da\given H_k),
+\]
+where $g_k$ and $h_k$ are bounded and prespecified.
+The conditional KL characterization in Section~\ref{sec:setup} gives this tilt when the change in treatment probability is replaced by the change in the conditional mean of $h_k(H_k,A_k)$.
+The corresponding score at $\varepsilon=0$ is
+\[
+s_k
+=g_k(H_k)\left[
+h_k(H_k,A_k)-\int h_k(H_k,a)\,p_k(da\given H_k)
+\right].
+\]
+Thus, the centered action feature replaces the Bernoulli residual $A_k-p_k(H_k)$. Taking $h_k(H_k,a)=a$ for binary treatment recovers the score used throughout this paper. Under the corresponding integrability conditions, the future-path derivative remains $\E\{U_t\sum_{k=t}^T s_k\}$. The estimation and efficiency arguments of Sections~\ref{sec:estimation} and~\ref{sec:efficiency} extend under analogous regularity conditions.
+\end{remark}
+
 \begin{proof}[Proof of Proposition~\ref{prop:or}]
 Conditioning on $H_u$ and summing over the binary treatment gives
 \[
@@ -350,6 +370,42 @@ On deterministic histories both sides vanish, irrespective of the unobserved
 arm's regression version. Multiply by $g_u$, average and sum in
 Theorem~\ref{thm:score}.
 \end{proof}
+
+\begin{theorem}[Recursive characterization of the tail utility]
+\label{thm:bellman}
+Fix the starting time $t$ and suppose $U_t=\sum_{v=t}^T c_{t,v}Y_{v+1}$ with fixed weights and integrable outcomes. Write $U_{t,u-1}^{\mathrm{pre}}=\sum_{v=t}^{u-1}c_{t,v}Y_{v+1}$ for the $H_u$-measurable prefix, with $U_{t,t-1}^{\mathrm{pre}}=0$, and $U_{t,u}^{\mathrm{tail}}=\sum_{v=u}^Tc_{t,v}Y_{v+1}$ for the remaining tail. Set $V_{t,T+1}(H_{T+1})=0$.
+For $u=T,T-1,\ldots,t$, define
+\[
+Q_{t,u}(H_u,A_u)
+:=
+\E\!\left[
+c_{t,u}Y_{u+1}+V_{t,u+1}(H_{u+1})
+\given H_u, A_u
+\right],
+\]
+\[
+V_{t,u}(H_u)
+:=
+p_u(H_u)Q_{t,u}(H_u,1)+\{1-p_u(H_u)\}Q_{t,u}(H_u,0).
+\]
+Then for each $u\ge t$, $Q_{t,u}(H_u,a)=\E(U_{t,u}^{\mathrm{tail}}\given H_u,A_u=a)$ on the support of treatment. Consequently,
+\[
+\E\!\left[\{A_u-p_u(H_u)\}U_t\given H_u\right]
+=
+p_u(H_u)\{1-p_u(H_u)\}
+\{Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0)\},
+\]
+and hence
+\[
+\theta_t^g
+=
+\sum_{u=t}^{T}
+\E\!\left[
+g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}
+\{Q_{t,u}(H_u,1)-Q_{t,u}(H_u,0)\}
+\right].
+\]
+\end{theorem}
 
 \begin{proof}[Proof of Theorem~\ref{thm:bellman}]
 The terminal condition gives
@@ -378,6 +434,13 @@ Binary randomization gives
 \]
 Thus Proposition~\ref{prop:or} expresses $\theta_t^g$ as the unnormalized sum
 $\sum_{u=t}^T\E\{g_u\Cov(A_u,U_t\given H_u)\}$.
+The derivative of the tilted treatment probability at the trial policy is
+\[
+\left.\partial_\varepsilon q_{u,\varepsilon}^g(1\given H_u)\right|_{\varepsilon=0}
+=g_u(H_u)\sigma_u^2.
+\]
+With a single decision and $g\equiv1$, $\theta_1=\E(\sigma_1^2\delta_{1,1})$ is the unnormalized overlap-weighted treatment contrast \citep{mcclean2024conditional}. When $\E(\sigma_1^2)>0$, $\theta_1/\E(\sigma_1^2)$ is the effect in the overlap population of \citet{li2018balancing}, as shown by \citet{zhou2025marginalinterventionaleffects}. With multiple decisions, a signed direction can increase treatment odds at some histories and decrease them at others.
+
 Because the derivative is linear in $g$, comparisons across directions can use
 \[
 D_{\mathrm{net},t}=\sum_{u=t}^T\E(\sigma_u^2g_u),\qquad
@@ -423,6 +486,38 @@ report it with the raw derivative instead of emphasizing the ratio.
 \label{app:projection-inference}
 \label{app:moderation-proofs}
 
+Fix a prespecified starting-time summary $S_t=s_t(H_t)$, measured before treatment at $t$.
+
+\begin{definition}[Conditional future-path derivative]
+\label{def:conditional-moderation}
+For values $s$ in the support of $S_t$, define
+\[
+\Psi_t^g(\varepsilon;s)=\E_{q_\varepsilon^g}(U_t\given S_t=s),
+\qquad
+\theta_t^g(s)=
+\left.\frac{d}{d\varepsilon}\Psi_t^g(\varepsilon;s)\right|_{\varepsilon=0},
+\]
+whenever the conditional derivative exists. If $S_t$ is discrete, the estimand should be interpreted on cells with $\P(S_t=s)>0$. If $S_t$ is continuous, $\theta_t^g(s)$ is a nonparametric regression function.
+\end{definition}
+
+Let $\phi_t^{g,\mathrm{dir}}(O)=U_tG_t^g$ with $G_t^g$ as in \eqref{eq:theta-t-g-main}. Also let $\phi_t^{g,\mathrm{tail}}(O;Q)$ denote the augmented pseudo-outcome in \eqref{eq:aug-score-tail-main}; the nonrecursive full-regression pseudo-outcome is given in Proposition~\ref{prop:full-augmented}.
+
+\begin{proposition}[Conditional identification]
+\label{prop:conditional-moderation}
+Under Assumptions~\ref{ass:core} and~\ref{ass:regularity},
+\[
+\theta_t^g(S_t)=\E\{\phi_t^{g,\mathrm{dir}}(O)\given S_t\}
+\quad\text{almost surely}.
+\]
+The same identity holds with $\phi_t^{g,\mathrm{dir}}$ replaced by $\phi_t^{g,\mathrm{tail}}(O;Q)$ whenever the tail form is defined, and by the nonrecursive full-regression pseudo-outcome in Proposition~\ref{prop:full-augmented}. Equivalently, writing $\delta_{t,u}(H_u)=m_{t,u}(H_u,1)-m_{t,u}(H_u,0)$,
+\[
+\theta_t^g(s)=\sum_{u=t}^{T}\E\!\left[
+g_u(H_u)p_u(H_u)\{1-p_u(H_u)\}\delta_{t,u}(H_u)\given S_t=s
+\right].
+\]
+When $S_t$ is continuous, the identity holds $P_{S_t}$-almost everywhere under the assumptions above.
+\end{proposition}
+
 \begin{proof}[Proof of Proposition~\ref{prop:conditional-moderation}]
 The intervention starts at $t$, so the law of $S_t=s_t(H_t)$ is unchanged and
 $\Psi_t^g(\varepsilon;s)=\E\{U_tW_{t:T}^g(\varepsilon)\given S_t=s\}$.
@@ -437,6 +532,50 @@ Proposition~\ref{prop:full-augmented} cancel conditional on $H_u$.
 This establishes conditional identification for the full score and, by the
 predictable-prefix identity in Theorem~\ref{thm:augmented}, the tail score.
 \end{proof}
+
+For continuous or multidimensional moderators we use a finite-dimensional projection, as in prior work on causal excursion effects \citep{boruvka2018assessing,dempsey2020}. Let $B_t=b_t(S_t)\in\R^d$ be prespecified moderator features and $w_t(S_t)$ a bounded, nonnegative weight. Assume $M_t^B=\E\{w_t(S_t)B_tB_t^\top\}$ is finite and nonsingular.
+
+\begin{definition}[Projection moderation target]
+\label{def:projection-moderation}
+The projection moderation coefficient is
+\begin{align*}
+\beta_t^{g,\star}
+&=
+\operatorname*{arg\,min}_{\beta\in\R^d}
+\E\!\left[
+w_t(S_t)\{\theta_t^g(S_t)-B_t^\top\beta\}^2
+\right]
+=
+(M_t^B)^{-1}\E\{w_t(S_t)B_t\phi_t^g(O)\},
+\end{align*}
+where the second equality holds for any valid pseudo-outcome $\phi_t^g$ from Proposition~\ref{prop:conditional-moderation}.
+\end{definition}
+
+The conditional mean identity also permits flexible regression of cross-fitted pseudo-outcomes on $S_t$. General frameworks for studying such procedures include orthogonal statistical learning and regression with estimated pseudo-outcomes \citep{foster2023orthogonal,kennedy2023towards}. Here we consider inference on the prespecified projection coefficients.
+The projection coefficient is estimated by weighted least squares of any valid pseudo-outcome on the moderator features,
+\[
+\widehat\beta_t^g
+=
+(\widehat M_t^B)^{-1}
+\frac1n\sum_{i=1}^n w_t(S_{it})B_{it}\widehat\phi_{it}^g,
+\qquad
+\widehat M_t^B
+=
+\frac1n\sum_{i=1}^n w_t(S_{it})B_{it}B_{it}^\top.
+\]
+
+\begin{corollary}[Projection moderation asymptotics]
+\label{cor:projection-moderation}
+Use independent, identically distributed participants and fix $T,t,g$ and the number of folds, with fold proportions converging to positive limits. Suppose $\widehat\phi_{it}^g$ is either the direct pseudo-outcome or an individual-level cross-fitted augmented pseudo-outcome from Proposition~\ref{prop:conditional-moderation}, and that $M_t^B$ is nonsingular. In the cross-fitted augmented case, suppose there is a square-integrable limiting pseudo-outcome $\phi_t^{g,\star}$ from Proposition~\ref{prop:conditional-moderation} such that, for every fold,
+\[
+\left\|
+w_t(S_t)^{1/2}\|B_t\|
+\{\widehat\phi_t^g-\phi_t^{g,\star}\}
+\right\|_{P,2}
+=o_p(1).
+\]
+In the direct case, let $\phi_t^{g,\star}=\phi_t^{g,\mathrm{dir}}$. If $\E[w_t(S_t)^2\|B_t\|^2\{\phi_t^{g,\star}(O)-B_t^\top\beta_t^{g,\star}\}^2]<\infty$, then the weighted least-squares estimator $\widehat\beta_t^g$ for the target in Definition~\ref{def:projection-moderation} is asymptotically linear for $\beta_t^{g,\star}$, hence asymptotically normal, and its asymptotic covariance is consistently estimated by a weighted sandwich estimator.
+\end{corollary}
 
 \begin{theorem}[Projection estimation and inference]
 \label{thm:projection-moderation}
@@ -481,7 +620,18 @@ Cauchy--Schwarz and the law of large numbers establish sandwich consistency.
 \section{Proofs for the Estimation Results}
 \label{app:estimation}
 
-Section~\ref{sec:recursive-augmented} describes tail and complete-utility augmentation and their equivalence when the utility prefix is predictable. The full-regression estimating equation used with the pooled application fits is stated here.
+The direct estimator follows from the centered-score identity.
+
+\begin{proposition}[Unbiased score estimator under sequential randomization]
+\label{prop:direct}
+With $G_t^g$ as in \eqref{eq:theta-t-g-main}, a direct estimator of $\theta_t^g$ is the empirical average $\widehat\psi_{t,\mathrm{dir}}^g = \frac{1}{n}\sum_{i=1}^{n}U_{it}G_{it}^g$. Under the sequentially randomized design, $\E(\widehat\psi_{t,\mathrm{dir}}^g)=\theta_t^g$.
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{prop:direct}]
+Theorem~\ref{thm:score} gives $\E(U_{it}G_{it}^g)=\theta_t^g$ for each participant; linearity of expectation proves unbiasedness of their sample average.
+\end{proof}
+
+The complete-utility estimating equation used with the pooled application fits extends the augmentation in Section~\ref{sec:recursive-augmented}.
 
 \begin{proposition}[Full-regression augmentation]
 \label{prop:full-augmented}
@@ -510,10 +660,6 @@ Then, for any collection of working regressions with finite expectation,
 \]
 \end{proposition}
 
-\begin{proof}[Proof of Proposition~\ref{prop:direct}]
-Theorem~\ref{thm:score} gives $\E(U_{it}G_{it}^g)=\theta_t^g$ for each participant; linearity of expectation proves unbiasedness of their sample average.
-\end{proof}
-
 \begin{proof}[Proof of Proposition~\ref{prop:full-augmented}]
 For any working regression $m_{t,u}$, binary randomization gives
 \begin{align*}
@@ -535,22 +681,89 @@ Since the prefix is $H_u$-measurable and $U_t=U_{t,u-1}^{\mathrm{pre}}+U_{t,u}^{
 \subsection{Distal utilities}
 \label{app:distal}
 
-For an integrable $H_{T+1}$-measurable utility $U_t$, initialize
+\begin{remark}[Purely distal outcomes]
+\label{rem:distal-tail}
+For an integrable $H_{T+1}$-measurable utility $U_t$, such as $Y_{T+1}$, initialize
 $V_{t,T+1}=U_t$ and recurse backward with
 \[
 Q_{t,u}(H_u,a)=\E\{V_{t,u+1}(H_{u+1})\given H_u,A_u=a\},\qquad
 V_{t,u}=p_uQ_{t,u}(H_u,1)+(1-p_u)Q_{t,u}(H_u,0).
 \]
-Iterated expectation gives $Q_{t,u}=\E(U_t\given H_u,A_u)$ and
-$V_{t,u}=\E(U_t\given H_u)$ at every stage, proving the construction in
-Remark~\ref{rem:distal-tail}. For estimation, fit this recursion on each training
-fold and evaluate the full-utility score \eqref{eq:aug-score-full-main} with
-$m_{t,u}=\widehat Q_{t,u}$ on held-out participants.
-Proposition~\ref{prop:full-augmented} gives unbiasedness for fixed working fits;
-Theorem~\ref{thm:asym} applies under its corresponding foldwise $L_2(P)$ condition.
+Iterated expectation gives $Q_{t,u}(H_u,a)=m_{t,u}(H_u,a)=\E(U_t\given H_u,A_u=a)$ on treatment support and $V_{t,u}=\E(U_t\given H_u)$. Thus the same continuation contrast identifies the derivative on randomized histories. For estimation, fit this recursion on each training fold and evaluate \eqref{eq:aug-score-full-main} with $m_{t,u}=\widehat Q_{t,u}$ on held-out participants. Proposition~\ref{prop:full-augmented} gives unbiasedness for fixed working regressions and Theorem~\ref{thm:asym} gives inference under its corresponding foldwise $L_2(P)$ condition.
+\end{remark}
 
 \subsection{Cross-fitted stability}
 \label{app:same-sample}
+\noindent\textit{Backward fitting and participant-level cross-fitting.}
+For an additive utility $U_t=\sum_{v=t}^T c_{t,v}Y_{v+1}$, fix a starting time $t$ and initialize $\widehat V_{t,T+1}=0$. At each $u=T,\ldots,t$, regress the pseudo-response $c_{t,u}Y_{u+1}+\widehat V_{t,u+1}(H_{u+1})$ on $(H_u,A_u)$ to obtain $\widehat Q_{t,u}$. Set
+\[
+\widehat V_{t,u}(h)=p_u(h)\widehat Q_{t,u}(h,1)+\{1-p_u(h)\}\widehat Q_{t,u}(h,0).
+\]
+For each participant, sum the fitted contributions in \eqref{eq:aug-score-tail-main} over $u$.
+
+Let $\mathcal I_1,\ldots,\mathcal I_K$ be a data-independent partition of the $n$ individuals, where $K$ is fixed, $n_k=|\mathcal I_k|$, and $n_k/n\to\rho_k\in(0,1)$.  For each fold $k$, fit the \emph{entire} backward recursion described above using only the training individuals $\mathcal I_k^c$.  In particular, every pseudo-response used at an earlier time must be constructed from continuation regressions fitted within the same training sample.  Denote the resulting regressions by $\widehat Q_t^{(-k)}$ and, for $i\in\mathcal I_k$, set
+\[
+\widehat\phi_{it}^{(-k)}
+=
+\phi_t^{g,\mathrm{tail}}(O_i;\widehat Q_t^{(-k)}).
+\]
+The cross-fitted augmented estimator and the sample variance of its participant contributions are
+\begin{equation}
+\widehat\psi_{t,\mathrm{cf}}^g
+=\frac1n\sum_{k=1}^K\sum_{i\in\mathcal I_k}
+\widehat\phi_{it}^{(-k)},
+\qquad
+\widehat\sigma_{t,\mathrm{cf}}^2
+=\frac{1}{n-1}\sum_{k=1}^K\sum_{i\in\mathcal I_k}
+\{\widehat\phi_{it}^{(-k)}-\widehat\psi_{t,\mathrm{cf}}^g\}^2.
+\label{eq:crossfit-estimator}
+\end{equation}
+The estimated standard error of $\widehat\psi_{t,\mathrm{cf}}^g$ is $\widehat\sigma_{t,\mathrm{cf}}/\sqrt n$. Splitting by individual keeps each dependent trajectory in one fold. Alternatively, fit working regressions for the complete utility on each training fold, pooling across starting and future decisions if desired, and evaluate \eqref{eq:aug-score-full-main} on the held-out participants.
+
+The following full statement of Theorem~\ref{thm:asym} gives the direct and augmented expansions. Fix $T$, the starting time $t$, and the prespecified direction $g$. Write $\|Z\|_{P,2}^2=\E\{Z(O)^2\}$.
+
+\begin{theorem}[Cross-fitted asymptotic linearity and variance consistency]
+\label{thm:asym-full}
+Suppose the individual trajectories are independent and identically distributed and use the fold partition above.  The direct estimator satisfies
+\[
+\sqrt{n}\left(\widehat\psi_{t,\mathrm{dir}}^g-\theta_t^g\right)
+=
+\frac{1}{\sqrt{n}}\sum_{i=1}^{n}
+\left\{U_{it}G_{it}^g-\theta_t^g\right\},
+\]
+and is asymptotically normal when $\E\{(U_tG_t^g)^2\}<\infty$.
+
+For the cross-fitted estimator, suppose there are deterministic working regressions $Q_t^\ast=(Q_{t,t}^\ast,\ldots,Q_{t,T}^\ast)$ such that, for every fold,
+\begin{equation}
+\left\|
+\phi_t^{g,\mathrm{tail}}(\,\cdot\,;\widehat Q_t^{(-k)})
+-\phi_t^{g,\mathrm{tail}}(\,\cdot\,;Q_t^\ast)
+\right\|_{P,2}
+=o_p(1),
+\label{eq:crossfit-l2}
+\end{equation}
+and $\E[\{\phi_t^{g,\mathrm{tail}}(O;Q_t^\ast)\}^2]<\infty$.  Then
+\[
+\sqrt{n}\left(\widehat\psi_{t,\mathrm{cf}}^g-\theta_t^g\right)
+=
+\frac{1}{\sqrt{n}}\sum_{i=1}^{n}
+\left\{\phi_t^{g,\mathrm{tail}}(O_i;Q_t^\ast)-\theta_t^g\right\}
++o_p(1)
+\]
+and hence
+\[
+\sqrt{n}\left(\widehat\psi_{t,\mathrm{cf}}^g-\theta_t^g\right)
+\overset{d}{\longrightarrow}
+N(0,\sigma_{t,\ast}^2),
+\qquad
+\sigma_{t,\ast}^2
+=\Var\!\left\{\phi_t^{g,\mathrm{tail}}(O;Q_t^\ast)\right\}.
+\]
+Moreover, $\widehat\sigma_{t,\mathrm{cf}}^2\overset{p}{\to}\sigma_{t,\ast}^2$, so Wald intervals based on $\widehat\sigma_{t,\mathrm{cf}}/\sqrt n$ have asymptotic coverage $1-\alpha$ when $\sigma_{t,\ast}^2>0$.
+\end{theorem}
+
+The same expansion and variance conclusion hold for the full-regression pseudo-outcome in \eqref{eq:aug-score-full-main} under the analogous fold-specific $L_2(P)$ condition.
+
 With fixed $T$ and bounded directions, foldwise convergence
 $\|\widehat Q_{t,u}^{(-\ell)}(\cdot,a)-Q_{t,u}^\ast(\cdot,a)\|_{P,2}=o_p(1)$
 for both actions and every stage implies \eqref{eq:crossfit-l2}, provided the
@@ -565,7 +778,7 @@ Known randomization centers this difference conditional on training, so no
 nuisance product-rate condition is needed. The complete backward recursion,
 including each fitted pseudo-response, must use training participants only.
 
-\begin{proof}[Proof of Theorem~\ref{thm:asym}]
+\begin{proof}[Proof of Theorem~\ref{thm:asym-full}]
 For the direct estimator, write
 \[
 \widehat\psi_{t,\mathrm{dir}}^g-\theta_t^g
@@ -1157,7 +1370,39 @@ true ordinary continuations.
 \section{Pessimistic KL-Calibrated Local Policy Updates}
 \label{app:policy-update}
 
-\begin{proof}[Proof of Corollary~\ref{cor:excursion-kl-update}]
+Fix the starting time $t$ and prespecified features $F_u(H_u)\in\R^d$, $u=t,\dots,T$, set to zero on ineligible histories. The policy $q_\eta$ keeps the trial assignments before $t$ and tilts each subsequent treatment probability to
+\[
+ q_{u,\eta}(1\given H_u)
+ =\frac{e^{F_u(H_u)^\top\eta}p_u(H_u)}
+        {1-p_u(H_u)+e^{F_u(H_u)^\top\eta}p_u(H_u)}.
+\]
+Write $V_t(\eta)=\E_{q_\eta}(U_t)$. Its gradient at the trial policy,
+\[
+ \Gamma_t=\nabla_\eta V_t(0)
+ =\E_p\!\left[U_t\sum_{u=t}^T F_u(H_u)\{A_u-p_u(H_u)\}\right],
+\]
+contains one excursion derivative for each feature. Let $q_\varepsilon^\star$ denote the optimizer from Lemma~\ref{lem:trial-kl-optimum}, let $J_{t,\varepsilon}(q)=\varepsilon\E_q(U_t)-\mathrm{KL}(P_q\|P_p)$, and let $\delta_{t,u}$ be the difference in trial continuation means for treatment and no treatment given $H_u$, set to zero on deterministic histories. The following limits give the projection in main-text Corollary~\ref{cor:excursion-kl-update}.
+
+\begin{corollary}[Local limit of the KL-regularized future treatment path]
+\label{cor:excursion-kl-limits}
+For fixed $T$ and bounded features $F_u=F_u(H_u)$, put $M_t=\sum_{u=t}^T\E_p\{p_u(1-p_u)F_uF_u^\top\}$. For bounded $U_t$ and each fixed $\beta\in\R^d$,
+\[
+\lim_{\varepsilon\to0}
+\frac{J_{t,\varepsilon}(q_\varepsilon^\star)-J_{t,\varepsilon}(q_{\varepsilon\beta})}
+     {\varepsilon^2}
+=\frac12\sum_{u=t}^T\E_p\!\left[p_u(1-p_u)\{\delta_{t,u}-F_u^\top\beta\}^2\right].
+\]
+For comparison with the trial policy, $\E_p|U_t|<\infty$ suffices, and
+\[
+\lim_{\varepsilon\to0}
+\frac{J_{t,\varepsilon}(q_{\varepsilon\beta})-J_{t,\varepsilon}(p)}{\varepsilon^2}
+=\beta^\top\Gamma_t-\tfrac12\beta^\top M_t\beta,
+\qquad \beta^\top\Gamma_t=\theta_t^g,\quad g_u=F_u^\top\beta .
+\]
+When $M_t$ is nonsingular, the optimal local coefficient is $\beta=M_t^{-1}\Gamma_t$.
+\end{corollary}
+
+\begin{proof}[Proof of Corollary~\ref{cor:excursion-kl-limits}]
 For a trial probability $p$, let $\pi_z$ denote its Bernoulli tilt by a log-odds shift $z$
 and put $\kappa_p(z)=\log(1-p+pe^z)$. Since $\kappa_p''(0)=p(1-p)$
 and $\kappa_p'''$ is uniformly bounded, Taylor expansion gives
@@ -1197,7 +1442,13 @@ $\Gamma_t=\sum_{u=t}^T\E_p\{p_u(1-p_u)F_u\delta_{t,u}\}$,
 so the same normal equations minimize the first limit.
 \end{proof}
 
-For nonsingular $M_t$, the trust-region formula in Section~\ref{sec:policy-update} also follows from
+The policy KL divergence has quadratic term $\eta^\top M_t\eta/2$. Thus the trust region $\eta^\top M_t\eta\le c$ corresponds to a local path-KL budget of $c/2$. When $M_t$ is nonsingular and $\Gamma_t\ne0$, the natural-gradient update that maximizes $\eta^\top\Gamma_t$ in this region is \citep{kakade2001natural,schulman2015trust}
+\[
+ \eta_c^\star=\sqrt{\frac{c}{\Gamma_t^\top M_t^{-1}\Gamma_t}}\,M_t^{-1}\Gamma_t,
+ \qquad
+ (\eta_c^\star)^\top\Gamma_t=\sqrt{c\,\Gamma_t^\top M_t^{-1}\Gamma_t}.
+\]
+Indeed,
 \[
 \eta^\top\Gamma_t
 \le (\eta^\top M_t\eta)^{1/2}(\Gamma_t^\top M_t^{-1}\Gamma_t)^{1/2},
@@ -1205,7 +1456,7 @@ For nonsingular $M_t$, the trust-region formula in Section~\ref{sec:policy-updat
 with equality for a nonnegative multiple of $M_t^{-1}\Gamma_t$; the trust-region boundary determines its magnitude. The plug-in rule substitutes $(\widehat\Gamma_t,\widehat M_t)$.
 
 \paragraph{Confidence bound and proof.}
-Let $r_n^2=\chi^2_{d,1-\alpha}/n$ and define the Wald ellipsoid
+Estimate $\Gamma_t$ componentwise with the participant-cross-fitted augmented pseudo-outcomes from Section~\ref{sec:estimation}, using the same folds for every feature. Let $\widehat\Sigma_t$ be the sample covariance matrix (divisor $n-1$) of the participant-level vector contributions, and $\widehat M_t$ the empirical analogue of $M_t$. With $r_n^2=\chi^2_{d,1-\alpha}/n$, the asymptotic $(1-\alpha)$ Wald ellipsoid is
 \[
 \mathcal C_{1-\alpha}
 =\{\gamma:(\gamma-\widehat\Gamma_t)^\top\widehat\Sigma_t^{-1}
@@ -1220,6 +1471,38 @@ Cauchy--Schwarz gives its support bound
 \end{equation}
 For $\eta\ne0$, equality is attained at
 $\gamma=\widehat\Gamma_t-r_n\widehat\Sigma_t\eta/(\eta^\top\widehat\Sigma_t\eta)^{1/2}$; for $\eta=0$, both sides vanish.
+
+The pessimistic update maximizes the lower bound over the trust region,
+\[
+ \widehat\eta_c\in
+ \operatorname*{arg\,max}_{\eta^\top\widehat M_t\eta\le c}
+ \operatorname{LCB}_{\mathrm{lin}}(\eta).
+\]
+Recommend $q_{\widehat\eta_c}$ if the maximized bound is positive. Otherwise retain the trial policy. The guarantee is simultaneous over all candidate updates.
+
+\begin{theorem}[High-confidence linearized improvement]
+\label{thm:pessimistic-update}
+Suppose $\sqrt n(\widehat\Gamma_t-\Gamma_t)\rightsquigarrow N(0,\Sigma_t)$, $\widehat\Sigma_t\overset p\to\Sigma_t$ with $\Sigma_t$ positive definite, and $\widehat M_t\overset p\to M_t$ with $M_t$ positive definite. Then
+\[
+\P\!\left\{
+\eta^\top\Gamma_t
+\ge
+\operatorname{LCB}_{\mathrm{lin}}(\eta)
+\text{ for all }\eta\in\mathbb{R}^d
+\right\}
+\ge
+1-\alpha+o(1).
+\]
+Therefore,
+\[
+\P\!\left[
+\operatorname{LCB}_{\mathrm{lin}}(\widehat\eta_c)>0,\quad
+\widehat\eta_c^\top\Gamma_t\le0
+\right]
+\le
+\alpha+o(1).
+\]
+\end{theorem}
 
 \begin{proof}[Proof of Theorem~\ref{thm:pessimistic-update}]
 Asymptotic normality and covariance consistency give
