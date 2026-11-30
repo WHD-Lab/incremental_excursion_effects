@@ -570,13 +570,6 @@ q^\star_{u,\varepsilon}(1\mid h)
 =\mathbb E_p[U_t\mid H_u=h,A_u=1]-\mathbb E_p[U_t\mid H_u=h,A_u=0].
 </annotation></semantics></math></p>
 </div>
-<div class="note">
-<p>The trial gives us the send probability
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p_u(h)</annotation></semantics></math>.
-The downstream advantage
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Δ</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta_{t,u}(h)</annotation></semantics></math>
-is unknown.</p>
-</div>
 <aside class="notes">
 <p>Slide 10 · 2:10. Our goal is to learn which changes to the
 notification policy would improve outcomes people care about. Pick a
@@ -599,39 +592,17 @@ that entire function?</p>
 </aside>
 <div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>10</span></div></section>
 
-<section id="which-direction-should-we-test" class="slide level2 compact center-math">
-<h2 class="compact center-math">Which direction should we test?</h2>
-<p>Prespecify a direction
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g_u(h)</annotation></semantics></math>
-the study team would consider.</p>
-<div class="cols two ruled">
-<div class="c">
-<p><span class="t">Increase delivery</span></p>
-<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">g_u(h)=1</annotation></semantics></math>
-at every eligible visit.</p>
-</div>
-<div class="c">
-<p><span class="t">Reallocate by context</span></p>
-<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">g_u(h)=+1</annotation></semantics></math>
-at grocery stores and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>
-at restaurants.</p>
-</div>
-</div>
-<div class="mathframe">
+<section id="replace-unknown-treatment-effect-δ-with-known-directions-g" class="slide level2 compact center-math policy-derivative">
+<h2 class="compact center-math policy-derivative">Replace unknown
+treatment effect Δ <span style="white-space:nowrap">with known
+directions <em>g</em></span></h2>
+<div class="mathframe" style="margin:auto 0;font-size:36px">
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>q</mi><mrow><mi>u</mi><mo>,</mo><mi>ε</mi></mrow><mi>g</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>∣</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>exp</mo><mo stretchy="false" form="prefix">{</mo><mi>ε</mi><msub><mi>g</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>exp</mo><mo stretchy="false" form="prefix">{</mo><mi>ε</mi><msub><mi>g</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mi>u</mi><mo>≥</mo><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
 q^g_{u,\varepsilon}(1\mid h)
 =\frac{p_u(h)\exp\{\varepsilon g_u(h)\}}
        {1-p_u(h)+p_u(h)\exp\{\varepsilon g_u(h)\}},
 \qquad u\ge t .
 </annotation></semantics></math></p>
-<div class="gloss">
-<p>At
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon=0</annotation></semantics></math>
-we recover the trial policy. Would a small move in direction
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
-improve downstream utility?</p>
-</div>
 </div>
 <aside class="notes">
 <p>Slide 11 · 1:30. We can name a change the team might actually deploy.
@@ -650,31 +621,16 @@ visit?</p>
 </aside>
 <div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>11</span></div></section>
 
-<section id="a-policy-change-reweights-the-whole-treatment-path" class="slide level2 compact center-math policy-derivative">
-<h2 class="compact center-math policy-derivative">A policy change
-reweights the whole treatment path</h2>
-<div class="mathframe">
+<section id="expected-utility-under-the-tilted-policy" class="slide level2 compact center-math policy-derivative">
+<h2 class="compact center-math policy-derivative">Expected utility under
+the tilted policy</h2>
+<div class="mathframe" style="margin:auto 0">
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>𝔼</mi><msubsup><mi>q</mi><mi>ε</mi><mi>g</mi></msubsup></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>U</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>𝔼</mi><mi>p</mi></msub><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>U</mi><mi>t</mi></msub><mspace width="0.167em"></mspace><munderover><mo>∏</mo><mrow><mi>u</mi><mo>=</mo><mi>t</mi></mrow><mi>T</mi></munderover><mfrac><mrow><msubsup><mi>q</mi><mrow><mi>u</mi><mo>,</mo><mi>ε</mi></mrow><mi>g</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>u</mi></msub><mo>∣</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>u</mi></msub><mo>∣</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow></mfrac><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \displaystyle
 \mathbb{E}_{q_\varepsilon^g}(U_t)=\mathbb{E}_p\!\left[
 U_t\,\prod\limits_{u=t}^{T}\frac{q_{u,\varepsilon}^g(A_u\mid H_u)}{p_u(A_u\mid H_u)}
 \right].
 </annotation></semantics></math></p>
-<div class="gloss">
-<p>One probability ratio for each observed action from decision
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
-through
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>.</p>
-</div>
-</div>
-<p>Suppose the send probability rises from 0.5 to 0.6 at each of ten
-visits. Ten sends get weight
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>1.2</mn><mn>10</mn></msup><mo>≈</mo><mn>6.19</mn></mrow><annotation encoding="application/x-tex">1.2^{10}\approx 6.19</annotation></semantics></math>.
-Ten skips get weight
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>0.8</mn><mn>10</mn></msup><mo>≈</mo><mn>0.11</mn></mrow><annotation encoding="application/x-tex">0.8^{10}\approx 0.11</annotation></semantics></math>.</p>
-<div class="note">
-<p>Over many visits, a few highly weighted paths can dominate the
-estimate.</p>
 </div>
 <aside class="notes">
 <p>Slide 12 · 2:00. Fix a nonzero tilt in the direction we just chose.
@@ -682,9 +638,10 @@ The left side is the mean utility if that policy were used. The right
 side writes it using trial data. For a send, use the ratio of the send
 probabilities. For a skip, use the ratio of the skip probabilities.
 Decisions before t retain the trial policy, and a structural assignment
-contributes a factor of one. In the example, a single send has weight
-.6/.5 = 1.2 and a single skip has weight .4/.5 = .8. Repeat each action
-ten times and compare the two products. Both paths are equally likely
+contributes a factor of one. If useful, consider raising the send
+probability from .5 to .6. A single send has weight 1.2 and a single
+skip has weight .8. Over ten visits the all-send path gets weight 6.19
+and the all-skip path gets weight .11. Both paths are equally likely
 under the trial, but their contributions to the weighted mean can be
 very different. A study team considering a small adjustment might first
 ask which way mean utility moves as it leaves the trial policy.</p>
@@ -737,23 +694,22 @@ and score-identification theorem.</p>
 <section id="the-derivative-is-an-overlap-weighted-contrast" class="slide level2 compact center-math">
 <h2 class="compact center-math">The derivative is an overlap-weighted
 contrast</h2>
-<p>In the KL-optimal tilt from slide 10, the limiting advantage of
-sending is</p>
+<p>Conditioning each term of the score on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>u</mi></msub><annotation encoding="application/x-tex">H_u</annotation></semantics></math>
+gives</p>
+<div class="mathframe" style="padding:12px 7px">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>θ</mi><mi>t</mi><mi>g</mi></msubsup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>u</mi><mo>=</mo><mi>t</mi></mrow><mi>T</mi></munderover><msub><mi>𝔼</mi><mi>p</mi></msub><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>g</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo><mspace width="0.167em"></mspace><msub><mi>Δ</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">
+\theta_t^g=\sum_{u=t}^{T}\mathbb E_p\!\left[
+g_u(H_u)\,p_u(H_u)\{1-p_u(H_u)\}\,\Delta_{t,u}(H_u)
+\right],
+</annotation></semantics></math></p>
+</div>
+<p>where</p>
 <div class="mathframe">
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Δ</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>lim</mo><mrow><mi>ε</mi><mo>↓</mo><mn>0</mn></mrow></munder><msubsup><mi>Δ</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow><mi>ε</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>𝔼</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>U</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>H</mi><mi>u</mi></msub><mo>=</mo><mi>h</mi><mo>,</mo><msub><mi>A</mi><mi>u</mi></msub><mo>=</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>−</mo><msub><mi>𝔼</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>U</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>H</mi><mi>u</mi></msub><mo>=</mo><mi>h</mi><mo>,</mo><msub><mi>A</mi><mi>u</mi></msub><mo>=</mo><mn>0</mn><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
 \Delta_{t,u}(h)
 =\lim_{\varepsilon\downarrow0}\Delta^\varepsilon_{t,u}(h)
 =\mathbb E_p[U_t\mid H_u=h,A_u=1]-\mathbb E_p[U_t\mid H_u=h,A_u=0].
-</annotation></semantics></math></p>
-</div>
-<p>Conditioning each term of the score on
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>u</mi></msub><annotation encoding="application/x-tex">H_u</annotation></semantics></math>
-gives</p>
-<div class="mathframe" style="padding:12px 7px">
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>θ</mi><mi>t</mi><mi>g</mi></msubsup><mo>=</mo><munderover><mo>∑</mo><mrow><mi>u</mi><mo>=</mo><mi>t</mi></mrow><mi>T</mi></munderover><msub><mi>𝔼</mi><mi>p</mi></msub><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>g</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo><mspace width="0.167em"></mspace><msub><mi>Δ</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
-\theta_t^g=\sum_{u=t}^{T}\mathbb E_p\!\left[
-g_u(H_u)\,p_u(H_u)\{1-p_u(H_u)\}\,\Delta_{t,u}(H_u)
-\right].
 </annotation></semantics></math></p>
 </div>
 <div class="note">
@@ -766,19 +722,19 @@ from
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>u</mi></msub><msub><mi>Δ</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub></mrow><annotation encoding="application/x-tex">g_u\Delta_{t,u}</annotation></semantics></math>.</p>
 </div>
 <aside class="notes">
-<p>Slide 14 · 2:00. In the first line, compare sending with skipping at
-the current visit and follow the trial policy thereafter. This is the
-limit of the regularized continuation contrast in the KL-optimal tilt on
-slide 10. To see where the second line comes from, fix a randomized
-history. A send occurs with probability p and has centered action 1-p. A
-skip occurs with probability 1-p and has centered action minus p. Taking
-the conditional mean of utility times that centered action gives p(1-p)
+<p>Slide 14 · 2:00. To get the first line, fix a randomized history. A
+send occurs with probability p and has centered action 1-p. A skip
+occurs with probability 1-p and has centered action minus p. Taking the
+conditional mean of utility times that centered action gives p(1-p)
 times the difference between the two conditional mean utilities.
-Multiply by the prespecified g and add across visits. The overlap weight
-is the trial variance of the binary action. At a deterministic visit the
-centered action is zero, so the contribution is zero without needing a
-mean for an unobserved action. The next example takes p equal to
-one-half throughout and varies the direction g.</p>
+Multiply by the prespecified g and add across visits. Delta in the
+second line compares sending with skipping now and following the trial
+policy thereafter. It is the limit of the regularized continuation
+contrast as the tilt goes to zero. The overlap weight is the trial
+variance of the binary action. At a deterministic visit the centered
+action is zero, so the contribution is zero without needing a mean for
+an unobserved action. The next example takes p equal to one-half
+throughout and varies the direction g.</p>
 </aside>
 <div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>14</span></div></section>
 

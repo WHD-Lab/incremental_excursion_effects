@@ -225,74 +225,38 @@ $$
 $$
 :::
 
-::: {.note}
-The trial gives us the send probability $p_u(h)$. The downstream advantage $\Delta_{t,u}(h)$ is unknown.
-:::
-
 ::: {.notes}
 Slide 10 · 2:10. Our goal is to learn which changes to the notification policy would improve outcomes people care about. Pick a starting visit t and a downstream utility, such as average app opening over the remaining visits. The trial tells us the probability of sending at each visit. A candidate policy uses the same clinical dynamics and can change delivery from t onward. P_q and P_p are the trajectory laws under the candidate and trial policies. With positive epsilon, the first term rewards higher expected utility and the KL term penalizes departures from the trial. Small epsilon keeps the optimum close to the trial policy. At a randomized visit the solution multiplies the trial send odds by the displayed exponential factor; Delta-epsilon is the regularized continuation contrast for the two actions. As epsilon approaches zero it becomes the difference on screen: send now or withhold now, in the same history, then follow the trial policy. This includes what the prompt does to later engagement. If we knew that difference everywhere, we would know which way the optimal policy initially moves. What change could we evaluate without first learning that entire function?
 :::
 
-## Which direction should we test? {.compact .center-math}
+## Replace unknown treatment effect Δ [with known directions *g*]{style="white-space:nowrap"} {.compact .center-math .policy-derivative}
 
-Prespecify a direction $g_u(h)$ the study team would consider.
-
-:::: {.cols .two .ruled}
-
-::: {.c}
-[Increase delivery]{.t}
-
-$g_u(h)=1$ at every eligible visit.
-:::
-
-::: {.c}
-[Reallocate by context]{.t}
-
-$g_u(h)=+1$ at grocery stores and $-1$ at restaurants.
-:::
-
-::::
-
-::: {.mathframe}
+::: {.mathframe style="margin:auto 0;font-size:36px"}
 $$
 q^g_{u,\varepsilon}(1\mid h)
 =\frac{p_u(h)\exp\{\varepsilon g_u(h)\}}
        {1-p_u(h)+p_u(h)\exp\{\varepsilon g_u(h)\}},
 \qquad u\ge t .
 $$
-
-::: {.gloss}
-At $\varepsilon=0$ we recover the trial policy. Would a small move in direction $g$ improve downstream utility?
-:::
 :::
 
 ::: {.notes}
 Slide 11 · 1:30. We can name a change the team might actually deploy. More notifications everywhere and a shift from restaurants toward grocery stores answer different questions. Both are specified before looking at the response. The direction g expresses that scientific choice. We do not assume it estimates the unknown advantage, or even gets its sign right. The trial will tell us how utility changes along it. In the equation p_u(h) is the trial send probability given the full observed history before the action. Decisions before t retain the trial policy, as do structural assignments at probabilities zero or one. For example, at a grocery visit with trial probability .8, g=1 and epsilon=.1 give a send probability of about .816. What would it take to estimate mean utility if we made that change at every remaining visit?
 :::
 
-## A policy change reweights the whole treatment path {.compact .center-math .policy-derivative}
+## Expected utility under the tilted policy {.compact .center-math .policy-derivative}
 
-::: {.mathframe}
+::: {.mathframe style="margin:auto 0"}
 $$
 \displaystyle
 \mathbb{E}_{q_\varepsilon^g}(U_t)=\mathbb{E}_p\!\left[
 U_t\,\prod\limits_{u=t}^{T}\frac{q_{u,\varepsilon}^g(A_u\mid H_u)}{p_u(A_u\mid H_u)}
 \right].
 $$
-
-::: {.gloss}
-One probability ratio for each observed action from decision $t$ through $T$.
-:::
-:::
-
-Suppose the send probability rises from 0.5 to 0.6 at each of ten visits. Ten sends get weight $1.2^{10}\approx 6.19$. Ten skips get weight $0.8^{10}\approx 0.11$.
-
-::: {.note}
-Over many visits, a few highly weighted paths can dominate the estimate.
 :::
 
 ::: {.notes}
-Slide 12 · 2:00. Fix a nonzero tilt in the direction we just chose. The left side is the mean utility if that policy were used. The right side writes it using trial data. For a send, use the ratio of the send probabilities. For a skip, use the ratio of the skip probabilities. Decisions before t retain the trial policy, and a structural assignment contributes a factor of one. In the example, a single send has weight .6/.5 = 1.2 and a single skip has weight .4/.5 = .8. Repeat each action ten times and compare the two products. Both paths are equally likely under the trial, but their contributions to the weighted mean can be very different. A study team considering a small adjustment might first ask which way mean utility moves as it leaves the trial policy.
+Slide 12 · 2:00. Fix a nonzero tilt in the direction we just chose. The left side is the mean utility if that policy were used. The right side writes it using trial data. For a send, use the ratio of the send probabilities. For a skip, use the ratio of the skip probabilities. Decisions before t retain the trial policy, and a structural assignment contributes a factor of one. If useful, consider raising the send probability from .5 to .6. A single send has weight 1.2 and a single skip has weight .8. Over ten visits the all-send path gets weight 6.19 and the all-skip path gets weight .11. Both paths are equally likely under the trial, but their contributions to the weighted mean can be very different. A study team considering a small adjustment might first ask which way mean utility moves as it leaves the trial policy.
 :::
 
 ## We target the derivative at the trial policy {.compact .center-math .policy-derivative}
@@ -328,7 +292,17 @@ Slide 13 · 2:00. So we target the derivative. The numerator is mean utility und
 
 ## The derivative is an overlap-weighted contrast {.compact .center-math}
 
-In the KL-optimal tilt from slide 10, the limiting advantage of sending is
+Conditioning each term of the score on $H_u$ gives
+
+::: {.mathframe style="padding:12px 7px"}
+$$
+\theta_t^g=\sum_{u=t}^{T}\mathbb E_p\!\left[
+g_u(H_u)\,p_u(H_u)\{1-p_u(H_u)\}\,\Delta_{t,u}(H_u)
+\right],
+$$
+:::
+
+where
 
 ::: {.mathframe}
 $$
@@ -338,22 +312,12 @@ $$
 $$
 :::
 
-Conditioning each term of the score on $H_u$ gives
-
-::: {.mathframe style="padding:12px 7px"}
-$$
-\theta_t^g=\sum_{u=t}^{T}\mathbb E_p\!\left[
-g_u(H_u)\,p_u(H_u)\{1-p_u(H_u)\}\,\Delta_{t,u}(H_u)
-\right].
-$$
-:::
-
 ::: {.note}
 The overlap weight $p_u(1-p_u)$ is largest at $p_u=1/2$ and zero at deterministic visits. At randomized visits, the sign comes from $g_u\Delta_{t,u}$.
 :::
 
 ::: {.notes}
-Slide 14 · 2:00. In the first line, compare sending with skipping at the current visit and follow the trial policy thereafter. This is the limit of the regularized continuation contrast in the KL-optimal tilt on slide 10. To see where the second line comes from, fix a randomized history. A send occurs with probability p and has centered action 1-p. A skip occurs with probability 1-p and has centered action minus p. Taking the conditional mean of utility times that centered action gives p(1-p) times the difference between the two conditional mean utilities. Multiply by the prespecified g and add across visits. The overlap weight is the trial variance of the binary action. At a deterministic visit the centered action is zero, so the contribution is zero without needing a mean for an unobserved action. The next example takes p equal to one-half throughout and varies the direction g.
+Slide 14 · 2:00. To get the first line, fix a randomized history. A send occurs with probability p and has centered action 1-p. A skip occurs with probability 1-p and has centered action minus p. Taking the conditional mean of utility times that centered action gives p(1-p) times the difference between the two conditional mean utilities. Multiply by the prespecified g and add across visits. Delta in the second line compares sending with skipping now and following the trial policy thereafter. It is the limit of the regularized continuation contrast as the tilt goes to zero. The overlap weight is the trial variance of the binary action. At a deterministic visit the centered action is zero, so the contribution is zero without needing a mean for an unobserved action. The next example takes p equal to one-half throughout and varies the direction g.
 :::
 
 ## Uniform increases versus reallocation by engagement {.compact .center-math .engagement-directions}

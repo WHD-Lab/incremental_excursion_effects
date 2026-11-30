@@ -228,7 +228,7 @@ initially moves. What change could we evaluate without first learning
 that entire function?
 
 
-## 11. Which direction should we test?
+## 11. Replace unknown treatment effect Δ with known directions g
 
 Slide 11 · 1:30. We can name a change the team might actually deploy.
 More notifications everywhere and a shift from restaurants toward
@@ -245,16 +245,17 @@ estimate mean utility if we made that change at every remaining
 visit?
 
 
-## 12. A policy change reweights the whole treatment path
+## 12. Expected utility under the tilted policy
 
 Slide 12 · 2:00. Fix a nonzero tilt in the direction we just chose.
 The left side is the mean utility if that policy were used. The right
 side writes it using trial data. For a send, use the ratio of the send
 probabilities. For a skip, use the ratio of the skip probabilities.
 Decisions before t retain the trial policy, and a structural assignment
-contributes a factor of one. In the example, a single send has weight
-.6/.5 = 1.2 and a single skip has weight .4/.5 = .8. Repeat each action
-ten times and compare the two products. Both paths are equally likely
+contributes a factor of one. If useful, consider raising the send
+probability from .5 to .6. A single send has weight 1.2 and a single
+skip has weight .8. Over ten visits the all-send path gets weight 6.19
+and the all-skip path gets weight .11. Both paths are equally likely
 under the trial, but their contributions to the weighted mean can be
 very different. A study team considering a small adjustment might first
 ask which way mean utility moves as it leaves the trial policy.
@@ -277,19 +278,19 @@ and score-identification theorem.
 
 ## 14. The derivative is an overlap-weighted contrast
 
-Slide 14 · 2:00. In the first line, compare sending with skipping at
-the current visit and follow the trial policy thereafter. This is the
-limit of the regularized continuation contrast in the KL-optimal tilt on
-slide 10. To see where the second line comes from, fix a randomized
-history. A send occurs with probability p and has centered action 1-p. A
-skip occurs with probability 1-p and has centered action minus p. Taking
-the conditional mean of utility times that centered action gives p(1-p)
+Slide 14 · 2:00. To get the first line, fix a randomized history. A
+send occurs with probability p and has centered action 1-p. A skip
+occurs with probability 1-p and has centered action minus p. Taking the
+conditional mean of utility times that centered action gives p(1-p)
 times the difference between the two conditional mean utilities.
-Multiply by the prespecified g and add across visits. The overlap weight
-is the trial variance of the binary action. At a deterministic visit the
-centered action is zero, so the contribution is zero without needing a
-mean for an unobserved action. The next example takes p equal to
-one-half throughout and varies the direction g.
+Multiply by the prespecified g and add across visits. Delta in the
+second line compares sending with skipping now and following the trial
+policy thereafter. It is the limit of the regularized continuation
+contrast as the tilt goes to zero. The overlap weight is the trial
+variance of the binary action. At a deterministic visit the centered
+action is zero, so the contribution is zero without needing a mean for
+an unobserved action. The next example takes p equal to one-half
+throughout and varies the direction g.
 
 
 ## 15. Uniform increases versus reallocation by engagement

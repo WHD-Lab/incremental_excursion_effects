@@ -9,8 +9,8 @@ slide,headline,section,seconds
 8,A prompt can help now and hurt engagement later.,The scientific question,100
 9,Translating broad clinical question into a minimal-assumption AI question,The scientific question,75
 10,What would a better policy do?,Methods,130
-11,Which direction should we test?,Methods,90
-12,A policy change reweights the whole treatment path,Methods,120
+11,Replace unknown treatment effect Δ with known directions g,Methods,90
+12,Expected utility under the tilted policy,Methods,120
 13,We target the derivative at the trial policy,Methods,120
 14,The derivative is an overlap-weighted contrast,Methods,120
 15,Uniform increases versus reallocation by engagement,Methods,110
