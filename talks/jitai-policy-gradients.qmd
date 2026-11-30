@@ -249,7 +249,7 @@ Slide 10 · 1:45. Combine the scientific choices and the policy perturbation bef
 
 ## Alternative motivation {.compact .center-math}
 
-[KL characterization (Lemma 1)]{.label}
+[KL characterization]{.label}
 
 ::: {.mathframe}
 $$
@@ -274,7 +274,7 @@ We do not know $\Delta_{t,u}(h)$, so we prespecify directions $g_u(h)$ that may 
 :::
 
 ::: {.notes}
-Slide 11 · 1:00. P_q and P_p are the candidate and trial trajectory laws. For positive epsilon, the first equation rewards downstream utility and penalizes departures from trial randomization. At a randomized history, the second equation gives the probability of sending. The exponential factor reweights the trial probability of sending, and the denominator sums the weights for both actions. At finite epsilon, Delta is the regularized continuation value for sending minus that for withholding. In the third equation, later decisions follow the trial policy. We do not know how this trial contrast varies with history. For example, if a notification might help more at grocery stores than at restaurants, we can prespecify a direction that raises send probability at the former and lowers it at the latter. The next slide defines the utility slope for that direction. Source: manuscript §2.3.1, Lemma 1.
+Slide 11 · 1:00. P_q and P_p are the candidate and trial trajectory laws. For positive epsilon, the first equation rewards downstream utility and penalizes departures from trial randomization. At a randomized history, the second equation gives the probability of sending. The exponential factor reweights the trial probability of sending, and the denominator sums the weights for both actions. At finite epsilon, Delta is the regularized continuation value for sending minus that for withholding. In the third equation, later decisions follow the trial policy. We do not know how this trial contrast varies with history. For example, if a notification might help more at grocery stores than at restaurants, we can prespecify a direction that raises send probability at the former and lowers it at the latter. The next slide defines the utility slope for that direction.
 :::
 
 ## The target is the slope of value at the trial policy. {.center-math .policy-derivative}

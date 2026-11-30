@@ -247,8 +247,7 @@ follow the trial policy. We do not know how this trial contrast varies
 with history. For example, if a notification might help more at grocery
 stores than at restaurants, we can prespecify a direction that raises
 send probability at the former and lowers it at the latter. The next
-slide defines the utility slope for that direction. Source: manuscript
-§2.3.1, Lemma 1.
+slide defines the utility slope for that direction.
 
 
 ## 12. The target is the slope of value at the trial policy.
