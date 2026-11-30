@@ -257,7 +257,7 @@ equals $\varepsilon$ times a regularized continuation contrast. On deterministic
 
 Thus an additive log-odds tilt is the natural local parameterization of KL-favored changes to the future treatment path. At a fixed nonzero $\varepsilon$, the prespecified tilt $q_\varepsilon^g$ maximizes $J_{t,\varepsilon}$ if and only if $g_u(h)$ equals the regularized continuation contrast at almost every randomized history. With one decision and $U_t=A_tg_t(H_t)$, that contrast is $g_t(h)$ for every $\varepsilon\ne0$; for $g_t\equiv1$ and $\varepsilon>0$ this recovers Kennedy's odds multiplier $e^\varepsilon$, which \citet[Remark~1]{deaguas2026interpolated} obtains from a KL-penalized single-decision intervention.
 
-In applications the continuation contrast is generally unknown. Investigators can therefore prespecify a direction $g_u(H_u)$ that reflects where they expect treatment to help, or a common increase in odds if dosage is the question. Proposition~\ref{prop:or} interprets $\theta_t^g$ as an overlap-weighted covariance between that direction and the trial continuation contrast. Section~\ref{sec:policy-update} returns to the same KL objective for cautious local policy improvement with finite-dimensional features (Corollary~\ref{cor:excursion-kl-update}).
+In applications the continuation contrast is generally unknown. Investigators can therefore prespecify a direction $g_u(H_u)$ that reflects where they expect treatment to help, or a common increase in odds if dosage is the question. Proposition~\ref{prop:or} interprets $\theta_t^g$ as an overlap-weighted inner product of that direction and the trial continuation contrast. Section~\ref{sec:policy-update} returns to the same KL objective for cautious local policy improvement with finite-dimensional features (Corollary~\ref{cor:excursion-kl-update}).
 
 \section{Identification}
 \label{sec:id}
@@ -553,18 +553,33 @@ Section~\ref{sec:sim-estimators} examines these choices in matched comparisons, 
 \section{Pessimistic KL-Calibrated Policy Updates}
 \label{sec:policy-update}
 
-Let $F_u(H_u)$ contain $d$ prespecified features and tilt the log odds by $F_u^\top\eta$ on randomized histories, preserving structural assignments. The gradient $\Gamma_t=\E_p[U_t\sum_{u=t}^TF_u(H_u)(A_u-p_u)]$ consists of one excursion derivative per feature. Estimate its components using the same participant folds. The curvature of the trajectory KL divergence at the trial policy is $M_t=\sum_{u=t}^T\E_p[p_u(1-p_u)F_uF_u^\top]$.
+Let $F_u=F_u(H_u)$ contain $d$ prespecified features, and let $q_\eta$ shift the trial log odds by $F_u^\top\eta$ from $t$ onward on randomized histories, preserving structural assignments. The gradient $\Gamma_t=\E_p[U_t\sum_{u=t}^TF_u(A_u-p_u)]$ consists of one excursion derivative per feature. Estimate its components using the same participant folds. The curvature of the trajectory KL divergence at the trial policy is $M_t=\sum_{u=t}^T\E_p[p_u(1-p_u)F_uF_u^\top]$. Write $\delta_{t,u}=m_{t,u}(H_u,1)-m_{t,u}(H_u,0)$ for the trial continuation contrast on randomized histories and set it to zero elsewhere.
 
-\begin{corollary}[Local KL projection]\label{cor:excursion-kl-update}
-For bounded features and utility and nonsingular $M_t$, the optimal local coefficient $M_t^{-1}\Gamma_t$ projects the continuation contrast from Lemma~\ref{lem:trial-kl-optimum} onto $F_u$ with weights $p_u(1-p_u)$ across future decisions. A change $\eta$ has linearized value gain $\eta^\top\Gamma_t$ and quadratic KL cost $\eta^\top M_t\eta/2$.
+\begin{samepage}
+\begin{corollary}[Local KL projection]
+Fix $T$,\label{cor:excursion-kl-update} bounded features $F_u$, and $\beta\in\R^d$. For bounded $U_t$ and the optimizer $q_\varepsilon^\star$ of Lemma~\ref{lem:trial-kl-optimum},
+\[
+\lim_{\varepsilon\to0}
+\frac{J_{t,\varepsilon}(q_\varepsilon^\star)-J_{t,\varepsilon}(q_{\varepsilon\beta})}{\varepsilon^2}
+=\frac12\sum_{u=t}^T\E_p\!\left[p_u(1-p_u)\{\delta_{t,u}-F_u^\top\beta\}^2\right].
+\]
+For the comparison with the trial policy, $\E_p|U_t|<\infty$ suffices. With $g_u=F_u^\top\beta$,
+\[
+\lim_{\varepsilon\to0}
+\frac{J_{t,\varepsilon}(q_{\varepsilon\beta})-J_{t,\varepsilon}(p)}{\varepsilon^2}
+=\beta^\top\Gamma_t-\tfrac12\beta^\top M_t\beta,
+\qquad \beta^\top\Gamma_t=\theta_t^g .
+\]
+If $M_t$ is nonsingular, $\beta^\star=M_t^{-1}\Gamma_t$ maximizes the second limit and, for bounded $U_t$, minimizes the overlap-weighted squared error in the first.
 \end{corollary}
-To account for selection, maximize the simultaneous lower bound
+\end{samepage}
+Supplement~\ref{app:policy-update} gives the proof. To account for selection, maximize the simultaneous lower bound
 \[
  \eta^\top\widehat\Gamma_t-
  \{\chi^2_{d,1-\alpha}\eta^\top\widehat\Sigma_t\eta/n\}^{1/2}
  \qquad\text{subject to }\eta^\top\widehat M_t\eta\le c,
 \]
-where $\widehat\Sigma_t$ estimates the participant-level gradient covariance, $\widehat M_t$ is the empirical curvature, and $c/2$ is the quadratic KL budget. Adopt the maximizing change only if the bound is positive. Under asymptotic normality and consistent estimation of positive definite covariance and curvature matrices, the probability of recommending a change with nonpositive true first-order gain is at most $\alpha+o(1)$ (Supplementary Theorem~\ref{thm:pessimistic-update}). Finite policy-value gains require separate evaluation. Supplementary Corollary~\ref{cor:excursion-kl-limits} gives the expansion underlying the projection.
+where $\widehat\Sigma_t$ estimates the participant-level gradient covariance, $\widehat M_t$ is the empirical curvature, and $c/2$ is the quadratic KL budget. Adopt the maximizing change only if the bound is positive. Under asymptotic normality and consistent estimation of positive definite covariance and curvature matrices, the probability of recommending a change with nonpositive true first-order gain is at most $\alpha+o(1)$ (Supplementary Theorem~\ref{thm:pessimistic-update}). Finite policy-value gains require separate evaluation.
 %  presents the confidence-ellipsoid argument, a curvature-adjusted lower bound, and reporting summaries for the induced probability changes. 
 
 \section{Simulation Study}

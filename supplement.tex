@@ -1381,28 +1381,9 @@ Write $V_t(\eta)=\E_{q_\eta}(U_t)$. Its gradient at the trial policy,
  \Gamma_t=\nabla_\eta V_t(0)
  =\E_p\!\left[U_t\sum_{u=t}^T F_u(H_u)\{A_u-p_u(H_u)\}\right],
 \]
-contains one excursion derivative for each feature. Let $q_\varepsilon^\star$ denote the optimizer from Lemma~\ref{lem:trial-kl-optimum}, let $J_{t,\varepsilon}(q)=\varepsilon\E_q(U_t)-\mathrm{KL}(P_q\|P_p)$, and let $\delta_{t,u}$ be the difference in trial continuation means for treatment and no treatment given $H_u$, set to zero on deterministic histories. The following limits give the projection in main-text Corollary~\ref{cor:excursion-kl-update}.
+contains one excursion derivative for each feature. Let $q_\varepsilon^\star$ denote the optimizer from Lemma~\ref{lem:trial-kl-optimum}, let $J_{t,\varepsilon}(q)=\varepsilon\E_q(U_t)-\mathrm{KL}(P_q\|P_p)$, and let $\delta_{t,u}$ be the difference in trial continuation means for treatment and no treatment given $H_u$, set to zero on deterministic histories.
 
-\begin{corollary}[Local limit of the KL-regularized future treatment path]
-\label{cor:excursion-kl-limits}
-For fixed $T$ and bounded features $F_u=F_u(H_u)$, put $M_t=\sum_{u=t}^T\E_p\{p_u(1-p_u)F_uF_u^\top\}$. For bounded $U_t$ and each fixed $\beta\in\R^d$,
-\[
-\lim_{\varepsilon\to0}
-\frac{J_{t,\varepsilon}(q_\varepsilon^\star)-J_{t,\varepsilon}(q_{\varepsilon\beta})}
-     {\varepsilon^2}
-=\frac12\sum_{u=t}^T\E_p\!\left[p_u(1-p_u)\{\delta_{t,u}-F_u^\top\beta\}^2\right].
-\]
-For comparison with the trial policy, $\E_p|U_t|<\infty$ suffices, and
-\[
-\lim_{\varepsilon\to0}
-\frac{J_{t,\varepsilon}(q_{\varepsilon\beta})-J_{t,\varepsilon}(p)}{\varepsilon^2}
-=\beta^\top\Gamma_t-\tfrac12\beta^\top M_t\beta,
-\qquad \beta^\top\Gamma_t=\theta_t^g,\quad g_u=F_u^\top\beta .
-\]
-When $M_t$ is nonsingular, the optimal local coefficient is $\beta=M_t^{-1}\Gamma_t$.
-\end{corollary}
-
-\begin{proof}[Proof of Corollary~\ref{cor:excursion-kl-limits}]
+\begin{proof}[Proof of Corollary~\ref{cor:excursion-kl-update}]
 For a trial probability $p$, let $\pi_z$ denote its Bernoulli tilt by a log-odds shift $z$
 and put $\kappa_p(z)=\log(1-p+pe^z)$. Since $\kappa_p''(0)=p(1-p)$
 and $\kappa_p'''$ is uniformly bounded, Taylor expansion gives
