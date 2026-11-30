@@ -235,19 +235,20 @@ incremental-intervention definition.
 
 ## 11. Alternative motivation
 
-Slide 11 · 1:00. Start with the objective. For positive epsilon, we
-reward downstream utility and penalize departures from trial
-randomization. P_q and P_p are the trajectory laws under the candidate
-and trial policies. Only the treatment probabilities from the starting
-decision onward can change. Read the second equation as “trial odds
-times an exponential multiplier.” At a finite tilt the multiplier uses
-the regularized continuation contrast. Near the trial policy, what
-matters is the difference between sending and withholding now while
-later decisions follow the trial. We do not know that difference. We can
-still ask whether a proposed change would help, for example increasing
-notification odds at grocery stores and decreasing them at restaurants.
-That proposal specifies g. The next slide defines its value slope.
-Source: manuscript §2.3.1, Lemma 1.
+Slide 11 · 1:00. P_q and P_p are the candidate and trial trajectory
+laws. For positive epsilon, the first equation rewards downstream
+utility and penalizes departures from trial randomization. At a
+randomized history, the second equation gives the probability of
+sending. The exponential factor reweights the trial probability of
+sending, and the denominator sums the weights for both actions. At
+finite epsilon, Delta is the regularized continuation value for sending
+minus that for withholding. In the third equation, later decisions
+follow the trial policy. We do not know how this trial contrast varies
+with history. For example, if a notification might help more at grocery
+stores than at restaurants, we can prespecify a direction that raises
+send probability at the former and lowers it at the latter. The next
+slide defines the utility slope for that direction. Source: manuscript
+§2.3.1, Lemma 1.
 
 
 ## 12. The target is the slope of value at the trial policy.

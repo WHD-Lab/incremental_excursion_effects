@@ -616,51 +616,44 @@ incremental-intervention definition.</p>
 
 <section id="alternative-motivation" class="slide level2 compact center-math">
 <h2 class="compact center-math">Alternative motivation</h2>
-<p>Which policy improves downstream utility while staying close to trial
-randomization?</p>
+<p><span class="label">KL characterization (Lemma 1)</span></p>
 <div class="mathframe">
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>q</mi><mi>ε</mi><mo>⋆</mo></msubsup><mo>∈</mo><mo>arg</mo><munder><mo>max</mo><mi>q</mi></munder><mrow><mo stretchy="true" form="prefix">{</mo><mi>ε</mi><mspace width="0.167em"></mspace><msub><mi>𝔼</mi><mi>q</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>U</mi><mi>t</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>P</mi><mi>q</mi></msub><mo stretchy="false" form="postfix">∥</mo><msub><mi>P</mi><mi>p</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">}</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>ε</mi><mo>&gt;</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
 q^\star_\varepsilon \in \arg\max_q
 \left\{\varepsilon\,\mathbb{E}_q(U_t)-\mathrm{KL}(P_q\|P_p)\right\},\qquad \varepsilon&gt;0.
 </annotation></semantics></math></p>
-<div class="gloss">
-<p>Lemma 1 gives an exponential tilt of the trial odds at each
-randomized decision.</p>
-</div>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>odds</mo><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">{</mo><msubsup><mi>q</mi><mrow><mi>u</mi><mo>,</mo><mi>ε</mi></mrow><mo>⋆</mo></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>∣</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">}</mo></mrow><mo>=</mo><mo>odds</mo><mo stretchy="false" form="prefix">{</mo><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo><mspace width="0.167em"></mspace><mo>exp</mo><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">{</mo><mi>ε</mi><mspace width="0.167em"></mspace><msubsup><mi>Δ</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow><mi>ε</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">}</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
-\operatorname{odds}\!\left\{q^\star_{u,\varepsilon}(1\mid h)\right\}
-=\operatorname{odds}\{p_u(h)\}\,
-\exp\!\left\{\varepsilon\,\Delta^\varepsilon_{t,u}(h)\right\}.
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>q</mi><mrow><mi>u</mi><mo>,</mo><mi>ε</mi></mrow><mo>⋆</mo></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>∣</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>exp</mo><mo stretchy="false" form="prefix">{</mo><mi>ε</mi><mspace width="0.167em"></mspace><msubsup><mi>Δ</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow><mi>ε</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>exp</mo><mo stretchy="false" form="prefix">{</mo><mi>ε</mi><mspace width="0.167em"></mspace><msubsup><mi>Δ</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow><mi>ε</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo></mrow></mfrac><mo>,</mo><mspace width="2.0em"></mspace><mn>0</mn><mo>&lt;</mo><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><mn>1</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">
+q^\star_{u,\varepsilon}(1\mid h)
+=\frac{p_u(h)\exp\{\varepsilon\,\Delta^\varepsilon_{t,u}(h)\}}
+       {1-p_u(h)+p_u(h)\exp\{\varepsilon\,\Delta^\varepsilon_{t,u}(h)\}},\qquad 0&lt;p_u(h)&lt;1.
+</annotation></semantics></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Δ</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>:=</mo><munder><mo>lim</mo><mrow><mi>ε</mi><mo>↓</mo><mn>0</mn></mrow></munder><msubsup><mi>Δ</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow><mi>ε</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>𝔼</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>U</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>H</mi><mi>u</mi></msub><mo>=</mo><mi>h</mi><mo>,</mo><msub><mi>A</mi><mi>u</mi></msub><mo>=</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><mo>−</mo><msub><mi>𝔼</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>U</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>H</mi><mi>u</mi></msub><mo>=</mo><mi>h</mi><mo>,</mo><msub><mi>A</mi><mi>u</mi></msub><mo>=</mo><mn>0</mn><mo stretchy="true" form="postfix">]</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Delta_{t,u}(h):=\lim_{\varepsilon\downarrow0}\Delta^\varepsilon_{t,u}(h)
+=\mathbb{E}_p[U_t\mid H_u=h,A_u=1]-\mathbb{E}_p[U_t\mid H_u=h,A_u=0].
 </annotation></semantics></math></p>
 </div>
-<p>As
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon\to0</annotation></semantics></math>,
-the regularized contrast
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>Δ</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow><mi>ε</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta^\varepsilon_{t,u}(h)</annotation></semantics></math>
-approaches the difference in expected
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>U</mi><mi>t</mi></msub><annotation encoding="application/x-tex">U_t</annotation></semantics></math>
-from sending versus withholding a notification now, with later decisions
-following the trial policy.</p>
 <div class="note">
-<p>This contrast is unknown. We prespecify
+<p>We do not know
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Δ</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta_{t,u}(h)</annotation></semantics></math>,
+so we prespecify directions
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g_u(h)</annotation></semantics></math>
-and estimate its utility slope
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>θ</mi><mi>t</mi><mi>g</mi></msubsup><annotation encoding="application/x-tex">\theta_t^g</annotation></semantics></math>.</p>
+that may be correlated with it across histories.</p>
 </div>
 <aside class="notes">
-<p>Slide 11 · 1:00. Start with the objective. For positive epsilon, we
-reward downstream utility and penalize departures from trial
-randomization. P_q and P_p are the trajectory laws under the candidate
-and trial policies. Only the treatment probabilities from the starting
-decision onward can change. Read the second equation as “trial odds
-times an exponential multiplier.” At a finite tilt the multiplier uses
-the regularized continuation contrast. Near the trial policy, what
-matters is the difference between sending and withholding now while
-later decisions follow the trial. We do not know that difference. We can
-still ask whether a proposed change would help, for example increasing
-notification odds at grocery stores and decreasing them at restaurants.
-That proposal specifies g. The next slide defines its value slope.
-Source: manuscript §2.3.1, Lemma 1.</p>
+<p>Slide 11 · 1:00. P_q and P_p are the candidate and trial trajectory
+laws. For positive epsilon, the first equation rewards downstream
+utility and penalizes departures from trial randomization. At a
+randomized history, the second equation gives the probability of
+sending. The exponential factor reweights the trial probability of
+sending, and the denominator sums the weights for both actions. At
+finite epsilon, Delta is the regularized continuation value for sending
+minus that for withholding. In the third equation, later decisions
+follow the trial policy. We do not know how this trial contrast varies
+with history. For example, if a notification might help more at grocery
+stores than at restaurants, we can prespecify a direction that raises
+send probability at the former and lowers it at the latter. The next
+slide defines the utility slope for that direction. Source: manuscript
+§2.3.1, Lemma 1.</p>
 </aside>
 <div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>11</span></div></section>
 

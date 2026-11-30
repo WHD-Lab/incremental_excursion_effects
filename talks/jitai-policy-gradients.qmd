@@ -249,7 +249,7 @@ Slide 10 · 1:45. Combine the scientific choices and the policy perturbation bef
 
 ## Alternative motivation {.compact .center-math}
 
-Which policy improves downstream utility while staying close to trial randomization?
+[KL characterization (Lemma 1)]{.label}
 
 ::: {.mathframe}
 $$
@@ -257,25 +257,24 @@ q^\star_\varepsilon \in \arg\max_q
 \left\{\varepsilon\,\mathbb{E}_q(U_t)-\mathrm{KL}(P_q\|P_p)\right\},\qquad \varepsilon>0.
 $$
 
-::: {.gloss}
-Lemma 1 gives an exponential tilt of the trial odds at each randomized decision.
-:::
+$$
+q^\star_{u,\varepsilon}(1\mid h)
+=\frac{p_u(h)\exp\{\varepsilon\,\Delta^\varepsilon_{t,u}(h)\}}
+       {1-p_u(h)+p_u(h)\exp\{\varepsilon\,\Delta^\varepsilon_{t,u}(h)\}},\qquad 0<p_u(h)<1.
+$$
 
 $$
-\operatorname{odds}\!\left\{q^\star_{u,\varepsilon}(1\mid h)\right\}
-=\operatorname{odds}\{p_u(h)\}\,
-\exp\!\left\{\varepsilon\,\Delta^\varepsilon_{t,u}(h)\right\}.
+\Delta_{t,u}(h):=\lim_{\varepsilon\downarrow0}\Delta^\varepsilon_{t,u}(h)
+=\mathbb{E}_p[U_t\mid H_u=h,A_u=1]-\mathbb{E}_p[U_t\mid H_u=h,A_u=0].
 $$
 :::
-
-As $\varepsilon\to0$, the regularized contrast $\Delta^\varepsilon_{t,u}(h)$ approaches the difference in expected $U_t$ from sending versus withholding a notification now, with later decisions following the trial policy.
 
 ::: {.note}
-This contrast is unknown. We prespecify $g_u(h)$ and estimate its utility slope $\theta_t^g$.
+We do not know $\Delta_{t,u}(h)$, so we prespecify directions $g_u(h)$ that may be correlated with it across histories.
 :::
 
 ::: {.notes}
-Slide 11 · 1:00. Start with the objective. For positive epsilon, we reward downstream utility and penalize departures from trial randomization. P_q and P_p are the trajectory laws under the candidate and trial policies. Only the treatment probabilities from the starting decision onward can change. Read the second equation as “trial odds times an exponential multiplier.” At a finite tilt the multiplier uses the regularized continuation contrast. Near the trial policy, what matters is the difference between sending and withholding now while later decisions follow the trial. We do not know that difference. We can still ask whether a proposed change would help, for example increasing notification odds at grocery stores and decreasing them at restaurants. That proposal specifies g. The next slide defines its value slope. Source: manuscript §2.3.1, Lemma 1.
+Slide 11 · 1:00. P_q and P_p are the candidate and trial trajectory laws. For positive epsilon, the first equation rewards downstream utility and penalizes departures from trial randomization. At a randomized history, the second equation gives the probability of sending. The exponential factor reweights the trial probability of sending, and the denominator sums the weights for both actions. At finite epsilon, Delta is the regularized continuation value for sending minus that for withholding. In the third equation, later decisions follow the trial policy. We do not know how this trial contrast varies with history. For example, if a notification might help more at grocery stores than at restaurants, we can prespecify a direction that raises send probability at the former and lowers it at the latter. The next slide defines the utility slope for that direction. Source: manuscript §2.3.1, Lemma 1.
 :::
 
 ## The target is the slope of value at the trial policy. {.center-math .policy-derivative}
