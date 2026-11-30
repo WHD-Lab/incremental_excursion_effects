@@ -9,38 +9,39 @@ slide,headline,section,seconds
 8,A prompt can help now and hurt engagement later.,The scientific question,65
 9,Translating broad clinical question into a minimal-assumption AI question,The scientific question,70
 10,"Specify the outcome, starting time, and policy change.",Methods,105
-11,The target is the slope of value at the trial policy.,Methods,70
-12,Differentiating the product leaves a sum of centered actions.,Methods,95
-13,Uniform increases versus reallocation by engagement,Methods,65
-14,Bellman fits supply the augmentation mean,Methods,105
-15,Efficiency theory guides additional precision gains,Methods,35
-16,Standard cross-fitting for inference,Methods,55
-17,Control gains depend on the state dynamics.,Simulations,85
-18,The case study evaluates the fixed-policy arm.,Case study,70
-19,"Engagement estimates are positive, with substantial uncertainty.",Case study,75
-20,Uniformly increasing prompts gives imprecise SBP estimates.,Case study,65
-21,SBP estimates depend on the direction of reallocation.,Case study,50
-22,Exploratory estimates suggest lower engagement and lower SBP,Takeaways,35
-23,The future of mHealth: AI health coaches,LLMs and AI coaching,5
-24,AI Health Coach: behavior change through guided stochastic conversation,LLMs and AI coaching,20
-25,A coaching conversation leads to a later outcome.,LLMs and AI coaching,40
-26,Stochastic responses enable inference on incremental effects through replay,LLMs and AI coaching,35
-27,A replay supplies the reference at the same history.,LLMs and AI coaching,45
-28,The NeurIPS experiment studies AI-assisted reviewing.,LLMs and AI coaching,35
-29,Normalization compares equal amounts of policy change.,LLMs and AI coaching,45
-30,Area-chair review scores: local policy gradients,LLMs and AI coaching,25
-31,Continual learning requires continual evaluation.,LLMs and AI coaching,25
-32,Prior choices: pooling and regularization,Backup,0
-33,Hierarchical logistic learning updates a joint posterior.,Backup,0
-34,The Bellman recursion predicts the remaining utility.,Backup,0
-35,Plug the Bellman fits into the augmented score.,Backup,0
-36,Complete-utility augmentation keeps the whole response.,Backup,0
-37,"Efficient controls separate local, past, and future terms.",Backup,0
-38,A gradient supports a cautious first-order policy update.,Backup,0
-39,Prior-engagement strata remain too uncertain for a difference claim.,Backup,0
-40,Study source versions describe different endpoint priorities.,Backup,0
-41,Immediate gains can be outweighed by later losses.,Backup,0
-42,Eight semantic directions use fixed text contrasts.,Backup,0
-43,NeurIPS directions 1–4: content and reasoning.,Backup,0
-44,"NeurIPS directions 5–8: detail, stance, and presentation.",Backup,0
-45,Flesch reading,Backup,0
+11,Alternative motivation,Methods,60
+12,The target is the slope of value at the trial policy.,Methods,70
+13,Differentiating the product leaves a sum of centered actions.,Methods,95
+14,Uniform increases versus reallocation by engagement,Methods,65
+15,Bellman fits supply the augmentation mean,Methods,105
+16,Efficiency theory guides additional precision gains,Methods,35
+17,Standard cross-fitting for inference,Methods,55
+18,Control gains depend on the state dynamics.,Simulations,85
+19,The case study evaluates the fixed-policy arm.,Case study,70
+20,"Engagement estimates are positive, with substantial uncertainty.",Case study,75
+21,Uniformly increasing prompts gives imprecise SBP estimates.,Case study,65
+22,SBP estimates depend on the direction of reallocation.,Case study,50
+23,Exploratory estimates suggest lower engagement and lower SBP,Takeaways,35
+24,The future of mHealth: AI health coaches,LLMs and AI coaching,5
+25,AI Health Coach: behavior change through guided stochastic conversation,LLMs and AI coaching,20
+26,A coaching conversation leads to a later outcome.,LLMs and AI coaching,40
+27,Stochastic responses enable inference on incremental effects through replay,LLMs and AI coaching,35
+28,A replay supplies the reference at the same history.,LLMs and AI coaching,45
+29,The NeurIPS experiment studies AI-assisted reviewing.,LLMs and AI coaching,35
+30,Normalization compares equal amounts of policy change.,LLMs and AI coaching,45
+31,Area-chair review scores: local policy gradients,LLMs and AI coaching,25
+32,Continual learning requires continual evaluation.,LLMs and AI coaching,25
+33,Prior choices: pooling and regularization,Backup,0
+34,Hierarchical logistic learning updates a joint posterior.,Backup,0
+35,The Bellman recursion predicts the remaining utility.,Backup,0
+36,Plug the Bellman fits into the augmented score.,Backup,0
+37,Complete-utility augmentation keeps the whole response.,Backup,0
+38,"Efficient controls separate local, past, and future terms.",Backup,0
+39,A gradient supports a cautious first-order policy update.,Backup,0
+40,Prior-engagement strata remain too uncertain for a difference claim.,Backup,0
+41,Study source versions describe different endpoint priorities.,Backup,0
+42,Immediate gains can be outweighed by later losses.,Backup,0
+43,Eight semantic directions use fixed text contrasts.,Backup,0
+44,NeurIPS directions 1–4: content and reasoning.,Backup,0
+45,"NeurIPS directions 5–8: detail, stance, and presentation.",Backup,0
+46,Flesch reading,Backup,0
