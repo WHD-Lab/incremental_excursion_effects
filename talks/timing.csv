@@ -1,47 +1,48 @@
 slide,headline,section,seconds
 1,Did the RL Work? Testing Local Policy Improvement in mHealth,Opening,30
-2,mHealth interventions for chronic illness,Opening,45
-3,pJITAI: learning and decision algorithms,pJITAI algorithms and LS4L,65
+2,mHealth interventions for chronic illness,Opening,50
+3,pJITAI: learning and decision algorithms,pJITAI algorithms and LS4L,70
 4,"LowSalt4Life: clinical goal, intervention goal, and design",pJITAI algorithms and LS4L,105
-5,Learning algorithm: hierarchical logistic regression,pJITAI algorithms and LS4L,95
-6,Decision algorithm: Thompson sampling,pJITAI algorithms and LS4L,85
-7,Did the learned policy improve engagement and health?,The scientific question,55
-8,A prompt can help now and hurt engagement later.,The scientific question,65
-9,Translating broad clinical question into a minimal-assumption AI question,The scientific question,70
-10,"Specify the outcome, starting time, and policy change.",Methods,105
-11,Alternative motivation,Methods,60
-12,The target is the slope of value at the trial policy.,Methods,70
-13,Differentiating the product leaves a sum of centered actions.,Methods,95
-14,Uniform increases versus reallocation by engagement,Methods,65
-15,Bellman fits supply the augmentation mean,Methods,105
-16,Efficiency theory guides additional precision gains,Methods,35
-17,Standard cross-fitting for inference,Methods,55
-18,Control gains depend on the state dynamics.,Simulations,85
-19,The case study evaluates the fixed-policy arm.,Case study,70
-20,"Engagement estimates are positive, with substantial uncertainty.",Case study,75
-21,Uniformly increasing prompts gives imprecise SBP estimates.,Case study,65
-22,SBP estimates depend on the direction of reallocation.,Case study,50
-23,Exploratory estimates suggest lower engagement and lower SBP,Takeaways,35
-24,The future of mHealth: AI health coaches,LLMs and AI coaching,5
-25,AI Health Coach: behavior change through guided stochastic conversation,LLMs and AI coaching,20
-26,A coaching conversation leads to a later outcome.,LLMs and AI coaching,40
-27,Stochastic responses enable inference on incremental effects through replay,LLMs and AI coaching,35
-28,A replay supplies the reference at the same history.,LLMs and AI coaching,45
-29,The NeurIPS experiment studies AI-assisted reviewing.,LLMs and AI coaching,35
-30,Normalization compares equal amounts of policy change.,LLMs and AI coaching,45
-31,Area-chair review scores: local policy gradients,LLMs and AI coaching,25
-32,Continual learning requires continual evaluation.,LLMs and AI coaching,25
-33,Prior choices: pooling and regularization,Backup,0
-34,Hierarchical logistic learning updates a joint posterior.,Backup,0
-35,The Bellman recursion predicts the remaining utility.,Backup,0
-36,Plug the Bellman fits into the augmented score.,Backup,0
-37,Complete-utility augmentation keeps the whole response.,Backup,0
-38,"Efficient controls separate local, past, and future terms.",Backup,0
-39,A gradient supports a cautious first-order policy update.,Backup,0
-40,Prior-engagement strata remain too uncertain for a difference claim.,Backup,0
-41,Study source versions describe different endpoint priorities.,Backup,0
-42,Immediate gains can be outweighed by later losses.,Backup,0
-43,Eight semantic directions use fixed text contrasts.,Backup,0
-44,NeurIPS directions 1–4: content and reasoning.,Backup,0
-45,"NeurIPS directions 5–8: detail, stance, and presentation.",Backup,0
-46,Flesch reading,Backup,0
+5,Learning algorithm: hierarchical logistic regression,pJITAI algorithms and LS4L,105
+6,Decision algorithm: Thompson sampling,pJITAI algorithms and LS4L,90
+7,Did the learned policy improve engagement and health?,The scientific question,45
+8,A prompt can help now and hurt engagement later.,The scientific question,100
+9,Translating broad clinical question into a minimal-assumption AI question,The scientific question,75
+10,What would a better policy do?,Methods,130
+11,Which direction should we test?,Methods,90
+12,A policy change reweights the whole treatment path,Methods,120
+13,We target the derivative at the trial policy,Methods,120
+14,The derivative is an overlap-weighted contrast,Methods,120
+15,Uniform increases versus reallocation by engagement,Methods,110
+16,Bellman fits supply the augmentation mean,Methods,140
+17,Efficiency theory guides additional precision gains,Methods,125
+18,Standard cross-fitting for inference,Methods,90
+19,Control gains depend on the state dynamics.,Simulations,145
+20,The case study evaluates the fixed-policy arm.,Case study,95
+21,"Engagement estimates are positive, with substantial uncertainty.",Case study,105
+22,Uniformly increasing prompts gives imprecise SBP estimates.,Case study,85
+23,SBP estimates depend on the direction of reallocation.,Case study,75
+24,Exploratory estimates suggest lower engagement and lower SBP,Takeaways,65
+25,The future of mHealth: AI health coaches,LLMs and AI coaching,10
+26,AI Health Coach: behavior change through guided stochastic conversation,LLMs and AI coaching,35
+27,A coaching conversation leads to a later outcome.,LLMs and AI coaching,60
+28,Stochastic responses enable inference on incremental effects through replay,LLMs and AI coaching,60
+29,A replay supplies the reference at the same history.,LLMs and AI coaching,80
+30,The NeurIPS experiment studies AI-assisted reviewing.,LLMs and AI coaching,70
+31,Normalization compares equal amounts of policy change.,LLMs and AI coaching,80
+32,Area-chair review scores: local policy gradients,LLMs and AI coaching,65
+33,Continual learning requires continual evaluation.,LLMs and AI coaching,45
+34,Prior choices: pooling and regularization,Backup,0
+35,Hierarchical logistic learning updates a joint posterior.,Backup,0
+36,The Bellman recursion predicts the remaining utility.,Backup,0
+37,Plug the Bellman fits into the augmented score.,Backup,0
+38,Complete-utility augmentation keeps the whole response.,Backup,0
+39,"Efficient controls separate local, past, and future terms.",Backup,0
+40,A gradient supports a cautious first-order policy update.,Backup,0
+41,Prior-engagement strata remain too uncertain for a difference claim.,Backup,0
+42,Study source versions describe different endpoint priorities.,Backup,0
+43,Immediate gains can be outweighed by later losses.,Backup,0
+44,Eight semantic directions use fixed text contrasts.,Backup,0
+45,NeurIPS directions 1–4: content and reasoning.,Backup,0
+46,"NeurIPS directions 5–8: detail, stance, and presentation.",Backup,0
+47,Flesch reading,Backup,0
