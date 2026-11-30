@@ -225,7 +225,8 @@ withhold now, in the same history, then follow the trial policy. This
 includes what the prompt does to later engagement. If we knew that
 difference everywhere, we would know which way the optimal policy
 initially moves. What change could we evaluate without first learning
-that entire function?
+that entire function? For the finite-tilt definition, see backup 15
+(page 48).
 
 
 ## 11. Replace unknown treatment effect Δ with known directions g
@@ -1075,3 +1076,22 @@ figures/research/llm/neurips-sources/Flesch_original_specification.json
 and Flesch_original_intervals.csv;
 figures/research/llm/flesch-baseline.json. No records were read and no
 analysis was rerun.
+
+
+## 48. The regularized continuation contrast
+
+Slide 48 · 0:00. Fix the excursion start t and a positive tilt size
+epsilon. At a history h where the trial can assign either action, m(h,1)
+is the regularized continuation value after sending, and m(h,0) is its
+counterpart after skipping. Their difference is Delta-epsilon. At the
+final decision, m is simply the conditional mean of U_t, which may
+summarize the whole outcome path. At earlier decisions, average the next
+regularized value over the trial’s next-history distribution given the
+current history and chosen action. The log-sum-exp step over actions
+incorporates the KL penalty relative to the trial probabilities. The
+optimal update multiplies the trial send odds by exp(epsilon times
+Delta-epsilon). As epsilon approaches zero the backward step becomes an
+ordinary trial-policy average, yielding the conditional mean utility
+contrast. A deterministic decision retains its trial assignment. Source:
+supplement.tex, formal statement and proof of the KL
+characterization.

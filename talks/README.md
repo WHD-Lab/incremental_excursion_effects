@@ -1,6 +1,6 @@
 # The downstream-impact talk
 
-The current talk is **Did the RL Work? Testing Local Policy Improvement in mHealth**, subtitled **Policy improvement via future-path incremental excursion effects**. The 33-slide seminar is paced for 45–50 minutes and includes 14 backup slides, editable equations, and speaker notes. A visual introduction to mobile health support for chronic illness leads into personalized just-in-time adaptive interventions (pJITAIs): learning and decision algorithms → LowSalt4Life (LS4L) goals and design → hierarchical logistic learning → Thompson sampling, with update timing mentioned orally. Pooling and regularization details are available in backup. The remaining arc covers evaluation of engagement and health, the immediate-versus-later engagement tradeoff, the paper's local question and methods, simulations, the case study, and “The future of mHealth: AI health coaches.” The navy/maize style follows the user's supplied workshop opening PDF.
+The current talk is **Did the RL Work? Testing Local Policy Improvement in mHealth**, subtitled **Policy improvement via future-path incremental excursion effects**. The 33-slide seminar is paced for 45–50 minutes and includes 15 backup slides, editable equations, and speaker notes. A visual introduction to mobile health support for chronic illness leads into personalized just-in-time adaptive interventions (pJITAIs): learning and decision algorithms → LowSalt4Life (LS4L) goals and design → hierarchical logistic learning → Thompson sampling, with update timing mentioned orally. Pooling and regularization details are available in backup. The remaining arc covers evaluation of engagement and health, the immediate-versus-later engagement tradeoff, the paper's local question and methods, simulations, the case study, and “The future of mHealth: AI health coaches.” The navy/maize style follows the user's supplied workshop opening PDF.
 
 ## 20-minute statistics meeting
 
@@ -11,7 +11,7 @@ Present from the [offline slides](_output/jitai-policy-gradients-20min.html) or 
 ## Review or present the seminar
 
 - [Offline presentation](_output/jitai-policy-gradients.html). Use arrows or space to advance, N/S for notes, O for overview, Home/End to jump, and F for fullscreen.
-- [Complete seminar PDF](_output/jitai-policy-gradients.pdf), with 47 pages in 16:9, including the appendix.
+- [Complete seminar PDF](_output/jitai-policy-gradients.pdf), with 48 pages in 16:9, including the appendix.
 - [PDF with backup slides](_output/jitai-policy-gradients-with-backup.pdf), a compatibility alias for the same complete PDF.
 - [Main-talk PDF](_output/jitai-policy-gradients-main-only.pdf), with 33 pages.
 - [Speaker notes](_output/jitai-policy-gradients-speaker-notes.md) for rehearsal.
@@ -19,7 +19,7 @@ Present from the [offline slides](_output/jitai-policy-gradients-20min.html) or 
 - [Per-slide timings](timing.csv).
 - [Editable seminar source](jitai-policy-gradients.qmd).
 
-The presentation ends on page 33. Pages 34–47 contain backups 1–14.
+The presentation ends on page 33. Pages 34–48 contain backups 1–15. The final backup, “The regularized continuation contrast,” defines $\Delta_{t,u}^{\varepsilon}$ from slide 10.
 
 The offline builder converts TeX equations to native MathML. HTML includes images and CSS; PDFs exclude notes. The original Quarto theme is retained for the earlier specimen, while the commands below build the current Michigan-style deck.
 

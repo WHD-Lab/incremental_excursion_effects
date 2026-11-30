@@ -1,8 +1,8 @@
 # Talk outline — 46:30 rehearsal plan
 
-**33 main slides + 14 backup slides.** The seminar takes 46:30 (2,790 seconds) before Q&A. The methods section includes a worked comparison of product weights, the local derivative and its overlap-weighted representation, and an example that uses the representation to compare candidate policies.
+**33 main slides + 15 backup slides.** The seminar takes 46:30 (2,790 seconds) before Q&A. The methods section includes a worked comparison of product weights, the local derivative and its overlap-weighted representation, and an example that uses the representation to compare candidate policies.
 
-The [full PDF](_output/jitai-policy-gradients.pdf) includes the 33 main slides and backups 1–14 on pages 34–47. The [main-only PDF](_output/jitai-policy-gradients-main-only.pdf) contains the 33 presentation slides.
+The [full PDF](_output/jitai-policy-gradients.pdf) includes the 33 main slides and backups 1–15 on pages 34–48. The [main-only PDF](_output/jitai-policy-gradients-main-only.pdf) contains the 33 presentation slides.
 
 The opening uses LowSalt4Life to distinguish the reward a policy learned from the downstream engagement and health outcomes of interest. Slides 9–15 trace a policy question from a KL-penalized objective through a prespecified direction to a local effect the trial can estimate. The remaining methods slides cover augmentation, efficiency and inference before the simulation, clinical results and AI-coaching extension.
 
@@ -80,6 +80,7 @@ In the second half, compare the two additive simulation panels before introducin
 - 45: NeurIPS directions 1–4: content and reasoning.
 - 46: NeurIPS directions 5–8: detail, stance, and presentation.
 - 47: Flesch reading
+- 48: The regularized continuation contrast
 
 ## Opening and source boundaries
 

@@ -588,7 +588,8 @@ withhold now, in the same history, then follow the trial policy. This
 includes what the prompt does to later engagement. If we knew that
 difference everywhere, we would know which way the optimal policy
 initially moves. What change could we evaluate without first learning
-that entire function?</p>
+that entire function? For the finite-tilt definition, see backup 15
+(page 48).</p>
 </aside>
 <div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>10</span></div></section>
 
@@ -2496,6 +2497,57 @@ figures/research/llm/flesch-baseline.json. No records were read and no
 analysis was rerun.</p>
 </aside>
 <div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>Backup 14</span></div></section>
+
+<section id="the-regularized-continuation-contrast" class="slide level2 backup compact center-math">
+<h2 class="backup compact center-math">The regularized continuation
+contrast</h2>
+<p>At a randomized visit, compare sending with skipping now, accounting
+for the KL cost of future policy changes.</p>
+<div class="mathframe" style="font-size:34px">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>Δ</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow><mi>ε</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mi>m</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow><mi>ε</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msubsup><mi>m</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow><mi>ε</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\Delta_{t,u}^{\varepsilon}(h)
+= m_{t,u}^{\varepsilon}(h,1)-m_{t,u}^{\varepsilon}(h,0).
+</annotation></semantics></math></p>
+</div>
+<p>Start with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>v</mi><mrow><mi>t</mi><mo>,</mo><mi>T</mi><mo>+</mo><mn>1</mn></mrow><mi>ε</mi></msubsup><mo>=</mo><msub><mi>U</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">v_{t,T+1}^{\varepsilon}=U_t</annotation></semantics></math>
+and work backward from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">u=T</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.</p>
+<div class="mathframe" style="font-size:29px">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msubsup><mi>m</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow><mi>ε</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><msub><mi>𝔼</mi><mi>p</mi></msub><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><msubsup><mi>v</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi><mo>+</mo><mn>1</mn></mrow><mi>ε</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mrow><mi>u</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>∣</mo><msub><mi>H</mi><mi>u</mi></msub><mo>=</mo><mi>h</mi><mo>,</mo><msub><mi>A</mi><mi>u</mi></msub><mo>=</mo><mi>a</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msubsup><mi>v</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow><mi>ε</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><mfrac><mn>1</mn><mi>ε</mi></mfrac><mo>log</mo><mspace width="-0.167em"></mspace><munderover><mo>∑</mo><mrow><mi>a</mi><mo>=</mo><mn>0</mn></mrow><mn>1</mn></munderover><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>∣</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>exp</mo><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">{</mo><mi>ε</mi><msubsup><mi>m</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow><mi>ε</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">}</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+m_{t,u}^{\varepsilon}(h,a)
+  &amp;=\mathbb E_p\!\left[v_{t,u+1}^{\varepsilon}(H_{u+1})\mid H_u=h,A_u=a\right],\\[0.4em]
+v_{t,u}^{\varepsilon}(h)
+  &amp;=\frac{1}{\varepsilon}\log\!\sum_{a=0}^{1}
+    p_u(a\mid h)\exp\!\left\{\varepsilon m_{t,u}^{\varepsilon}(h,a)\right\}.
+\end{aligned}
+</annotation></semantics></math></p>
+</div>
+<p>As
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>↓</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon\downarrow0</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>Δ</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow><mi>ε</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta_{t,u}^{\varepsilon}(h)</annotation></semantics></math>
+tends to the send-versus-skip contrast under the trial policy.</p>
+<aside class="notes">
+<p>Slide 48 · 0:00. Fix the excursion start t and a positive tilt size
+epsilon. At a history h where the trial can assign either action, m(h,1)
+is the regularized continuation value after sending, and m(h,0) is its
+counterpart after skipping. Their difference is Delta-epsilon. At the
+final decision, m is simply the conditional mean of U_t, which may
+summarize the whole outcome path. At earlier decisions, average the next
+regularized value over the trial’s next-history distribution given the
+current history and chosen action. The log-sum-exp step over actions
+incorporates the KL penalty relative to the trial probabilities. The
+optimal update multiplies the trial send odds by exp(epsilon times
+Delta-epsilon). As epsilon approaches zero the backward step becomes an
+ordinary trial-policy average, yielding the conditional mean utility
+contrast. A deterministic decision retains its trial assignment. Source:
+supplement.tex, formal statement and proof of the KL
+characterization.</p>
+</aside>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>Backup 15</span></div></section>
 </div></main><div class="controls"><button id="prev" aria-label="Previous slide">←</button><button id="toggle-notes">Notes</button><button id="next" aria-label="Next slide">→</button></div><div class="position-label" id="position-label"></div><aside class="notes-panel" id="notes-panel"></aside><script>
 (() => {
  const slides = [...document.querySelectorAll('.slides > section')];
