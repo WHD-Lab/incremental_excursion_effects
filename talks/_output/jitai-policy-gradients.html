@@ -1,4 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Offline research presentation with native MathML and speaker notes"><title>Did the RL Work? Testing Local Policy Improvement in mHealth</title><style>/* Navy, maize, white: the user's October workshop template. */
+.title-slide .eyebrow{text-transform:none}
 :root{--navy:#00274c;--maize:#ffcb05;--ink:#17334d;--soft:#586b7a;--rule:#dce3e9;--wash:#f1f5f8;--scale:1}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,"Liberation Sans",sans-serif;color:var(--navy);background:#001b35}body{overflow:hidden}
 .stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--scale));transform-origin:center}
@@ -191,7 +192,7 @@ section.mhealth-intro{padding:0}
 .talk20-insert .math-key{font-size:23px;color:var(--soft);line-height:1.35;margin:22px 0 0}
 .talk20-insert .assumption{font-size:19px;color:var(--soft);line-height:1.3;margin-top:auto;margin-bottom:0}
 
-</style></head><body><main class="stage"><div class="slides"><section id="title-slide" class="slide title-slide"><div class="eyebrow">RESEARCH TALK</div><h1>Did the RL Work? Testing Local Policy Improvement in mHealth</h1><p class="subtitle">Policy improvement via future-path incremental excursion effects</p><p class="author">Walter Dempsey</p><p class="affiliation">Department of Biostatistics · University of Michigan</p><aside class="notes"><p>0:30. Introduce the scientific question: how can we assess the downstream impact of an intervention that learns to personalize its delivery? The talk follows one motivating study from the trial design to the causal target and its evaluation.</p></aside><div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>1</span></div></section>
+</style></head><body><main class="stage"><div class="slides"><section id="title-slide" class="slide title-slide"><div class="eyebrow">UPenn Biostatistics Seminar Series</div><h1>Did the RL Work? Testing Local Policy Improvement in mHealth</h1><p class="subtitle">Policy improvement via future-path incremental excursion effects</p><p class="author">Walter Dempsey</p><p class="affiliation">Associate Professor, Department of Biostatistics · University of Michigan</p><aside class="notes"><p>0:30. Introduce the scientific question: how can we assess the downstream impact of an intervention that learns to personalize its delivery? The talk follows one motivating study from the trial design to the causal target and its evaluation.</p></aside><div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>1</span></div></section>
 <section id="mhealth-interventions-for-chronic-illness" class="slide level2 mhealth-intro image-slide">
 <h2 class="mhealth-intro image-slide">mHealth interventions for chronic
 illness</h2>
@@ -488,11 +489,11 @@ number of openings across the two decisions, U=Y2+Y3. Reference
 treatment probabilities are .50 and the direction tilts delivery only in
 state 0, leaving responsive-state later delivery unchanged. The raw
 future-path derivative for total openings is -.025, combining an
-immediate component +.050 and a later component -.075; Backup 43 gives
+immediate component +.050 and a later component -.075; Backup 44 gives
 the full derivation. After the score identity, slide 15 uses another
 hypothetical example to compare uniform increases with engagement-based
 reallocation. All probabilities are hypothetical. There are no new
-clinical-data analyses or Monte Carlo simulations. Backup 43 and
+clinical-data analyses or Monte Carlo simulations. Backup 44 and
 immediate-delayed-tradeoff.json give the exact specification and
 rational-enumeration check.</p>
 </aside>
@@ -589,7 +590,7 @@ includes what the prompt does to later engagement. If we knew that
 difference everywhere, we would know which way the optimal policy
 initially moves. What change could we evaluate without first learning
 that entire function? For the finite-tilt definition, see backup 15
-(page 48).</p>
+(page 49).</p>
 </aside>
 <div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>10</span></div></section>
 
@@ -828,7 +829,7 @@ derivative indicates sufficiently small local improvement in this
 assumed model, not an observed benefit or the value of a finite
 replacement policy. No state-dynamics assumption is imposed on the paper
 by choosing a simple teaching model. The earlier immediate-versus-later
-example remains on slide 8 with its exact derivation in backup 43.
+example remains on slide 8 with its exact derivation in backup 44.
 Sources: scripts/make_signed_direction_example.py;
 figures/research/signed-direction-example.json; main.tex score identity
 and direction definitions. No clinical data, fitted models, or Monte
@@ -836,12 +837,13 @@ Carlo experiments are used.</p>
 </aside>
 <div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>15</span></div></section>
 
-<section id="bellman-fits-supply-the-augmentation-mean" class="slide level2 compact center-math augmentation-math bellman-augmentation">
-<h2 class="compact center-math augmentation-math bellman-augmentation">Bellman
-fits supply the augmentation mean</h2>
-<p>Model the complete utility:
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>𝔼</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>U</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>H</mi><mi>u</mi></msub><mo>=</mo><mi>h</mi><mo>,</mo><msub><mi>A</mi><mi>u</mi></msub><mo>=</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">m_{t,u}(h,a)=\mathbb E(U_t\mid H_u=h,A_u=a)</annotation></semantics></math>.</p>
-<div class="mathframe">
+<section id="augmenting-the-score-with-a-fitted-outcome-mean" class="slide level2 compact center-math augmentation-math">
+<h2 class="compact center-math augmentation-math">Augmenting the score
+with a fitted outcome mean</h2>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>𝔼</mi><mi>p</mi></msub><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>U</mi><mi>t</mi></msub><mo>∣</mo><msub><mi>H</mi><mi>u</mi></msub><mo>=</mo><mi>h</mi><mo>,</mo><msub><mi>A</mi><mi>u</mi></msub><mo>=</mo><mi>a</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">m_{t,u}(h,a)=\mathbb E_p[U_t\mid H_u=h,A_u=a]</annotation></semantics></math>
+be the mean downstream utility under the trial policy.</p>
+<div class="mathframe" style="font-size:34px;padding:24px 8px">
 <p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msubsup><mover><mi>ϕ</mi><mo accent="true">̂</mo></mover><mi>t</mi><mrow><mi>g</mi><mo>,</mo><mi>m</mi></mrow></msubsup><mo>=</mo><mrow></mrow></mtd><mtd columnalign="left" style="text-align: left"><munderover><mo>∑</mo><mrow><mi>u</mi><mo>=</mo><mi>t</mi></mrow><mi>T</mi></munderover><msub><mi>g</mi><mi>u</mi></msub><mo minsize="1.8" maxsize="1.8" stretchy="false" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>A</mi><mi>u</mi></msub><mo>−</mo><msub><mi>p</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>U</mi><mi>t</mi></msub><mo>−</mo><msub><mover><mi>m</mi><mo accent="true">̂</mo></mover><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo>,</mo><msub><mi>A</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"></mtd><mtd columnalign="left" style="text-align: left"><mspace width="2.0em"></mspace><mo>+</mo><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="prefix">{</mo><msub><mover><mi>m</mi><mo accent="true">̂</mo></mover><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mover><mi>m</mi><mo accent="true">̂</mo></mover><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">}</mo><mo minsize="1.8" maxsize="1.8" stretchy="false" form="postfix">]</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
 \begin{aligned}
 \widehat\phi_t^{g,m}
@@ -855,54 +857,83 @@ fits supply the augmentation mean</h2>
 participants.</p>
 </div>
 </div>
-<div class="note">
-<p><span class="label">For fixed-weight additive utility</span></p>
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>m</mi><mo accent="true">̂</mo></mover><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mi>U</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi></mrow></msubsup><mo>+</mo><msub><mover><mi>Q</mi><mo accent="true">̂</mo></mover><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
-\widehat m_{t,u}(H_u,a)=U_{t,u-1}^{\mathrm{pre}}+\widehat Q_{t,u}(H_u,a).
-</annotation></semantics></math></p>
-<p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>U</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi><mo>−</mo><mn>1</mn></mrow><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi></mrow></msubsup><annotation encoding="application/x-tex">U_{t,u-1}^{\mathrm{pre}}</annotation></semantics></math>
-is known past utility. Fit
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
-backward to the next weighted response plus predicted remaining utility,
-averaging actions with the trial probabilities.</p>
-</div>
-<div class="figure-caption">
-<p>The case study’s random-denominator engagement average uses
-complete-utility fits directly.</p>
-</div>
+<p>The engagement analysis fits
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>m</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\widehat m</annotation></semantics></math>
+directly because the number of recorded future visits enters the
+denominator.</p>
 <aside class="notes">
-<p>Slide 16 · 2:20. Introduce the outcome mean directly, instead of a
-generic control coefficient. m predicts the complete utility from
-pre-decision history and the action. The first term multiplies its
-prediction residual by the centered randomized action; the second adds
-the model’s action contrast with known design weight p(1-p). Average
-these contributions over participants. Hats denote working fits;
-participant and fold indices are suppressed here and made explicit on
-the cross-fitting slide. This has the familiar doubly robust-style
-residual-plus-model-contrast form. The precise robustness claim here is
-known-design validity: for any integrable fixed working m, the modeled
-terms cancel in expectation because
-E[(A-p)m(H,A)|H]=p(1-p){m(H,1)-m(H,0)}. With independently trained fits
-the same statement holds conditionally on training. Do not claim that a
-correct mean model rescues an incorrect assignment probability: this
-trial-relative derivative also depends on p through p(1-p). The mean
-model need not be correctly specified when p is known, but fitting
-quality affects precision and improvement is not automatic. For
-fixed-weight additive utility with a predictable prefix, construct
-matched means as known past utility plus a fitted tail Q. Fit Q backward
-to next weighted response plus next fitted V, then average the two
-action values with known trial probabilities. All fits stay within
-training folds. This is one way to estimate the mean, not a requirement
-that the working regressions be correctly specified. The case study’s
-engagement average has a random future observation count in its
-denominator, so it uses direct complete-utility fits instead. The full
-Q/V recursion is in the Bellman backup and the detailed matched-fit
-substitution is in the following backup. More fitted controls need not
-reduce variance. Source: main.tex augmented estimation and
-full-versus-tail discussion; supplement Proposition on complete-utility
-augmentation.</p>
+<p>Slide 16 · 1:40. The first term weights the residual in complete
+utility by the centered randomized action. The second term adds the
+fitted action contrast with the design weight p(1-p). Average the
+contributions over participants. The trial probabilities are known. For
+any fixed integrable working fit, the conditional mean of its
+centered-action term is p(1-p) times its action contrast, so the fitted
+terms cancel in expectation. The same argument applies conditionally to
+a fit trained on other participants. Predictions affect precision. In
+the engagement application the number of recorded future visits is
+random, so we fit the complete utility directly. With a fixed-weight
+sum, we can instead construct the same kind of working mean from a fit
+to the remaining utility.</p>
 </aside>
 <div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>16</span></div></section>
+
+<section id="fitting-the-remaining-utility-backward" class="slide level2 compact center-math augmentation-math bellman-augmentation">
+<h2 class="compact center-math augmentation-math bellman-augmentation">Fitting
+the remaining utility backward</h2>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>t</mi></msub><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>v</mi><mo>=</mo><mi>t</mi></mrow><mi>T</mi></msubsup><msub><mi>c</mi><mrow><mi>t</mi><mo>,</mo><mi>v</mi></mrow></msub><msub><mi>Y</mi><mrow><mi>v</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">U_t=\sum_{v=t}^{T}c_{t,v}Y_{v+1}</annotation></semantics></math>
+with fixed weights, add the observed past to the fitted remaining
+utility.</p>
+<div class="mathframe" style="font-size:32px">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>m</mi><mo accent="true">̂</mo></mover><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>v</mi><mo>=</mo><mi>t</mi></mrow><mrow><mi>u</mi><mo>−</mo><mn>1</mn></mrow></munderover><msub><mi>c</mi><mrow><mi>t</mi><mo>,</mo><mi>v</mi></mrow></msub><msub><mi>Y</mi><mrow><mi>v</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mover><mi>Q</mi><mo accent="true">̂</mo></mover><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\widehat m_{t,u}(H_u,a)
+=\sum_{v=t}^{u-1}c_{t,v}Y_{v+1}+\widehat Q_{t,u}(H_u,a).
+</annotation></semantics></math></p>
+</div>
+<p>Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>V</mi><mo accent="true">̂</mo></mover><mrow><mi>t</mi><mo>,</mo><mi>T</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\widehat V_{t,T+1}=0</annotation></semantics></math>.
+Fit each regression on the training participants, working backward from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">u=T</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.</p>
+<div class="mathframe">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mover><mi>Q</mi><mo accent="true">̂</mo></mover><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left"><mspace width="0.222em"></mspace><mo>←</mo><mspace width="0.222em"></mspace><mrow><mtext mathvariant="normal">regress </mtext><mspace width="0.333em"></mspace></mrow><msub><mi>c</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub><msub><mi>Y</mi><mrow><mi>u</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mover><mi>V</mi><mo accent="true">̂</mo></mover><mrow><mi>t</mi><mo>,</mo><mi>u</mi><mo>+</mo><mn>1</mn></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mrow><mi>u</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mspace width="0.333em"></mspace><mtext mathvariant="normal"> on </mtext><mspace width="0.333em"></mspace></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>H</mi><mi>u</mi></msub><mo>,</mo><msub><mi>A</mi><mi>u</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mover><mi>V</mi><mo accent="true">̂</mo></mover><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munderover><mo>∑</mo><mrow><mi>a</mi><mo>=</mo><mn>0</mn></mrow><mn>1</mn></munderover><msub><mi>p</mi><mi>u</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>∣</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><msub><mover><mi>Q</mi><mo accent="true">̂</mo></mover><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}
+\widehat Q_{t,u}&amp;\ \leftarrow\ \text{regress }c_{t,u}Y_{u+1}+\widehat V_{t,u+1}(H_{u+1})\text{ on }(H_u,A_u),\\[0.5em]
+\widehat V_{t,u}(h)&amp;=\sum_{a=0}^{1}p_u(a\mid h)\,\widehat Q_{t,u}(h,a).
+\end{aligned}
+</annotation></semantics></math></p>
+</div>
+<div class="note">
+<p>The past-score correction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>
+reuses the send–skip contrast in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>Q</mi><mo accent="true">̂</mo></mover><annotation encoding="application/x-tex">\widehat Q</annotation></semantics></math>.
+The future-score correction
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>
+requires a regression for utility multiplied by the future policy
+score.</p>
+</div>
+<aside class="notes">
+<p>Slide 17 · 1:40. At decision u the contributions from t to u−1 are
+already in the history. Only the remaining utility needs to be
+predicted. At the last visit, regress the last weighted response on the
+history and observed action. Predict it under both actions and average
+those predictions with the known trial probabilities. Move back one
+visit. Its regression response now includes the next weighted response
+and the fitted value at the next history. Repeat to t within the
+training fold, keeping the original utility weights. Add the observed
+prefix to the fitted Q to obtain the complete-utility prediction for a
+held-out participant. The prefix cancels from the fitted send–skip
+contrast. Even with the true continuations, tail augmentation can leave
+variation explained by past and future policy scores. Multiplying the
+same action contrast by the accumulated past score supplies C. For F we
+need the action contrast in the product of utility and the remaining
+future policy score. Future scores depend on the histories reached after
+the current action. The next slide writes out those two terms. Source:
+manuscript sections on tail regression and the efficient controls.</p>
+</aside>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>17</span></div></section>
 
 <section id="efficiency-theory-guides-additional-precision-gains" class="slide level2 precision-terms">
 <h2 class="precision-terms">Efficiency theory guides additional
@@ -948,16 +979,15 @@ are coefficients of centered-action controls; empty sums are
 </div>
 </div>
 <aside class="notes">
-<p>Slide 17 · 2:05. Give the C/F intuitions first, then use the
-equations for the statistical audience. Say aloud: these describe
-variation ordinary continuation regression can miss, and the simulations
-show when it matters. C_{t,k} is the accumulated past policy score times
-the conditional action contrast in complete utility. F_{t,k} is the
-conditional action contrast in utility multiplied by the remaining
-future policy score. Keep the entire product inside Delta for F: future
-histories, directions and assignments can depend on A_k. G_{t,k} is the
-sum of tilt scores from t through k, with empty sums zero; the full
-score is G_t=G_{t,T}. Delta is the action1 minus action0
+<p>Slide 18 · 2:05. The backward fit gives the action contrast needed
+for C. The equations show how C and F enter the remaining control even
+when the continuation means are known. C_{t,k} is the accumulated past
+policy score times the conditional action contrast in complete utility.
+F_{t,k} is the conditional action contrast in utility multiplied by the
+remaining future policy score. Keep the entire product inside Delta for
+F: future histories, directions and assignments can depend on A_k.
+G_{t,k} is the sum of tilt scores from t through k, with empty sums
+zero; the full score is G_t=G_{t,T}. Delta is the action1 minus action0
 conditional-mean contrast under the reference trial law. At structural
 assignments define the contrast to be zero. These are theoretical
 coefficient functions without hats; the extra control subtracts
@@ -972,11 +1002,11 @@ work described in backup. At true continuations C and F explain the
 remaining efficiency gap. They can cancel and fitting corrections has a
 cost, so neither guarantees a separate precision gain. The next
 simulations show small gaps, useful C gains and additional F gains. The
-full L/C/F decomposition remains in backup 39. Source: main.tex Section
+full L/C/F decomposition remains in backup 40. Source: main.tex Section
 5 efficiency decomposition and estimator ladder. No model fits or
 analysis were run for this definition slide.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>17</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>18</span></div></section>
 
 <section id="standard-cross-fitting-for-inference" class="slide level2">
 <h2>Standard cross-fitting for inference</h2>
@@ -1003,7 +1033,7 @@ analysis were run for this definition slide.</p>
 </div>
 </div>
 <aside class="notes">
-<p>Slide 18 · 1:30. Participants are independent units; visits are
+<p>Slide 19 · 1:30. Participants are independent units; visits are
 dependent. Cross-fit the whole procedure. For a fixed start, average
 scores and estimate variance across people. The application pools starts
 with participant-level ratio standard errors. Fixed-horizon asymptotic
@@ -1012,7 +1042,7 @@ convergence. Known propensities avoid propensity-fitting product-rate
 conditions. This theory does not cover the pooled adaptive arm. Source:
 main.tex large-sample theory and application.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>18</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>19</span></div></section>
 
 <section id="control-gains-depend-on-the-state-dynamics." class="slide level2 compact center-math mechanism-regimes">
 <h2 class="compact center-math mechanism-regimes">Control gains depend
@@ -1042,7 +1072,7 @@ a role.</p>
 percentages are not additive.</p>
 </div>
 <aside class="notes">
-<p>Slide 19 · 2:25. Name the three data-generating mechanisms before
+<p>Slide 20 · 2:25. Name the three data-generating mechanisms before
 interpreting the control gains. All share L_{u+1}=.98 L_u+(b+kappa
 L_u)(A_u-.8)+eta_u, with U=L41+xi, horizon40, tilt starting at21, and
 g=1 from21 onward. L1 is N(0,1); independent state innovations have
@@ -1081,7 +1111,7 @@ paired_comparisons.csv; matching frozen design source. No simulations,
 model fits or participant-data analyses were run for this slide
 edit.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>19</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>20</span></div></section>
 
 <section id="the-case-study-evaluates-the-fixed-policy-arm." class="slide level2">
 <h2>The case study evaluates the fixed-policy arm.</h2>
@@ -1111,7 +1141,7 @@ study.</li>
 </ul>
 </div>
 <aside class="notes">
-<p>Slide 20 · 1:35. These analyses use fixed App plus JITAI participants
+<p>Slide 21 · 1:35. These analyses use fixed App plus JITAI participants
 and phase-specific eligible starts. Engagement includes recorded
 opportunities with no notification; it is not daily engagement or all
 app use. Positive clinical utility means lower final SBP. Pooled
@@ -1124,7 +1154,7 @@ These application controls differ from the all-time/pre-start F controls
 in the simulations. A lower observed SE alone does not establish better
 inference. Source: main.tex application; pooled_paper_20261023.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>20</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>21</span></div></section>
 
 <section id="engagement-estimates-are-positive-with-substantial-uncertainty." class="slide level2">
 <h2>Engagement estimates are positive, with substantial
@@ -1137,7 +1167,7 @@ uncertainty.</h2>
 estimated standard errors by about 25–30%.</p>
 </div>
 <aside class="notes">
-<p>Slide 21 · 1:45. These derivatives use g1 and are per unit log-odds
+<p>Slide 22 · 1:45. These derivatives use g1 and are per unit log-odds
 tilt, not finite-policy effects. Augmented results: .0584[-.0542,.1710],
 .0558[.0002,.1114], .0178[-.0149,.0506]. First/final intervals include
 zero; the middle barely excludes it. Intervals are pointwise, not
@@ -1145,7 +1175,7 @@ simultaneous. Do not infer phase differences or a firmly established
 overall engagement benefit. Source:
 pooled_paper_20261023/paper/lowsalt4life_table_augmented_direct.tex.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>21</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>22</span></div></section>
 
 <section id="uniformly-increasing-prompts-gives-imprecise-sbp-estimates." class="slide level2">
 <h2>Uniformly increasing prompts gives imprecise SBP estimates.</h2>
@@ -1158,7 +1188,7 @@ pooled_paper_20261023/paper/lowsalt4life_table_augmented_direct.tex.</p>
 Positive values favor lower final SBP; all intervals include zero.</p>
 </div>
 <aside class="notes">
-<p>Slide 22 · 1:25. Scope this plot explicitly to the common
+<p>Slide 23 · 1:25. Scope this plot explicitly to the common
 intensification direction g=1: increase future notification odds at
 every eligible opportunity. Utility is (baseline minus final SBP)/10.
 Augmented values are -1.11[-5.55,3.32], -1.46[-4.05,1.13], and
@@ -1170,7 +1200,7 @@ prior-engagement reallocation. It is not an overall adaptive-pJITAI arm
 effect. Source:
 pooled_paper_20261023/paper/lowsalt4life_table_sbp_augmented_direct.tex.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>22</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>23</span></div></section>
 
 <section id="sbp-estimates-depend-on-the-direction-of-reallocation." class="slide level2 compact">
 <h2 class="compact">SBP estimates depend on the direction of
@@ -1223,7 +1253,7 @@ opening.</p>
 </div>
 </div>
 <aside class="notes">
-<p>Slide 23 · 1:15. Here are the signed-direction SBP results omitted by
+<p>Slide 24 · 1:15. Here are the signed-direction SBP results omitted by
 the earlier g=1-only summary. For prior-engagement reallocation, pooled
 augmented derivatives are +1.08[-3.18,5.34] in months0–2,
 +1.21[-1.33,3.74] in months3–4, and -0.44[-1.20,0.31] in months5–6.
@@ -1244,7 +1274,7 @@ pooled_paper_20261023/paper/lowsalt4life_table_sbp_signed_directions.tex
 and all_estimates.csv. Values transcribed programmatically from the
 saved aggregate CSV; no reanalysis.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>23</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>24</span></div></section>
 
 <section id="exploratory-estimates-suggest-lower-engagement-and-lower-sbp" class="slide level2 compact logged-amplification">
 <h2 class="compact logged-amplification">Exploratory estimates suggest
@@ -1291,7 +1321,7 @@ decrease them below
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.8</mn><annotation encoding="application/x-tex">0.8</annotation></semantics></math>.</p>
 </div>
 <aside class="notes">
-<p>Slide 24 · 1:05. Close the LS4L section by showing both outcomes from
+<p>Slide 25 · 1:05. Close the LS4L section by showing both outcomes from
 the earlier exploratory adaptive-arm analysis, then transition from
 choosing when to prompt to choosing what an AI coach says. The direction
 amplifies the logged learned policy relative to reference probability
@@ -1322,7 +1352,7 @@ lowsalt4life_all_estimates.csv; application_lowsalt4life/analysis.py
 add_distal_utilities; historical run manifest. No reanalysis or
 manuscript changes.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>24</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>25</span></div></section>
 
 <section id="the-future-of-mhealth-ai-health-coaches" class="slide level2 divider future-coaching">
 <h2 class="divider future-coaching">The future of mHealth: AI health
@@ -1334,14 +1364,14 @@ coaches</h2>
 <p>From repeated prompts to whole conversations.</p>
 </div>
 <aside class="notes">
-<p>Slide 25 · 0:10. Open a future direction with the same navy treatment
+<p>Slide 26 · 0:10. Open a future direction with the same navy treatment
 as the opening slide. The scientific question now moves from when to
 deliver a prompt to how a sequence of AI responses affects a later
 outcome. This is a methodological extension and an evaluation goal,
 rather than a claim that the preceding study establishes coaching
 benefit.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>25</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>26</span></div></section>
 
 <section id="ai-health-coach-behavior-change-through-guided-stochastic-conversation" class="slide level2 paper-showcase compact">
 <h2 class="paper-showcase compact">AI Health Coach: behavior change
@@ -1376,7 +1406,7 @@ arXiv:2510.05449</a></p>
 coached?</p>
 </div>
 <aside class="notes">
-<p>Slide 26 · 0:35. We are moving from notification delivery to AI
+<p>Slide 27 · 0:35. We are moving from notification delivery to AI
 coaching: a system chooses the content of a response at each turn. These
 two papers motivate that setting. Here, peering into the black box means
 assessing observable response behaviors through a specified policy
@@ -1392,7 +1422,7 @@ DOI 10.1038/s41586-026-11161-8. Bloom citation: Jörke et al., Bloom:
 Designing for LLM-Augmented Behavior Change Interactions,
 arXiv:2510.05449v2, CHI 2026, DOI 10.1145/3772318.3790506.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>26</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>27</span></div></section>
 
 <section id="a-coaching-conversation-leads-to-a-later-outcome." class="slide level2 compact conversation-slide">
 <h2 class="compact conversation-slide">A coaching conversation leads to
@@ -1413,7 +1443,7 @@ activity or self-management after coaching. Dialogue and endpoint are
 illustrative.</p>
 </div>
 <aside class="notes">
-<p>Slide 27 · 1:00. Walk through prompt, AI response, follow-up prompt,
+<p>Slide 28 · 1:00. Walk through prompt, AI response, follow-up prompt,
 AI response, then a later outcome. The prompts can depend on earlier
 replies, so the relevant history contains the entire preceding exchange
 and any generator state needed to define the response law. In this
@@ -1429,7 +1459,7 @@ data. Source: original matching conversation schematic,
 figures/research/llm/conversation-diagrams.json; general-action
 framework in the supplied working note.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>27</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>28</span></div></section>
 
 <section id="stochastic-responses-enable-inference-on-incremental-effects-through-replay" class="slide level2 compact center-math">
 <h2 class="compact center-math">Stochastic responses enable inference on
@@ -1468,7 +1498,7 @@ the slope of a later outcome.</p>
 </div>
 </div>
 <aside class="notes">
-<p>Slide 28 · 1:00. Apply the same exponential tilt idea to the
+<p>Slide 29 · 1:00. Apply the same exponential tilt idea to the
 stochastic full responses in the coaching diagram. The normalizer is the
 conditional expectation of the exponential factor under p. Hold the
 feature map phi and direction v fixed for the identification result. The
@@ -1484,7 +1514,7 @@ use a fresh sample from that law. Source: the general-action
 response-policy working note. Study-specific measurements and results
 are introduced after replay.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>28</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>29</span></div></section>
 
 <section id="a-replay-supplies-the-reference-at-the-same-history." class="slide level2 compact center-math">
 <h2 class="compact center-math">A replay supplies the reference at the
@@ -1517,7 +1547,7 @@ probabilities.</p>
 response law at each actual history.</p>
 </div>
 <aside class="notes">
-<p>Slide 29 · 1:20. For a text response, the score is its feature value
+<p>Slide 30 · 1:20. For a text response, the score is its feature value
 minus the conditional mean feature under the response law. One same-law
 replay gives an unbiased draw of that mean, without a numerical
 likelihood. Given the complete actual trajectory, the replay must remain
@@ -1539,7 +1569,7 @@ focused on how replay centers the score. Introduce the paired
 policy-movement metric on the normalization slide immediately before the
 area-chair review-score plot.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>29</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>30</span></div></section>
 
 <section id="the-neurips-experiment-studies-ai-assisted-reviewing." class="slide level2 compact conversation-slide review-experiment">
 <h2 class="compact conversation-slide review-experiment">The NeurIPS
@@ -1562,7 +1592,7 @@ assistance.</p>
 analysis details come from the supplied bundle.</p>
 </div>
 <aside class="notes">
-<p>Slide 30 · 1:10. Reuse the coaching diagram’s structure, now for
+<p>Slide 31 · 1:10. Reuse the coaching diagram’s structure, now for
 review assistance. The official protocol randomizes eligible
 reviewer–paper assignments among three assistance conditions. Authors
 opt in and reviewers volunteer. Assisted conditions use an OpenReview
@@ -1591,7 +1621,7 @@ pipeline report and
 replay_efficiency_extension/real_K1_specification_and_summary.json. No
 new data analyses were performed.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>30</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>31</span></div></section>
 
 <section id="normalization-compares-equal-amounts-of-policy-change." class="slide level2 compact center-math normalization-slide">
 <h2 class="compact center-math normalization-slide">Normalization
@@ -1625,7 +1655,7 @@ Outcome units remain unchanged.</p>
 retain raw derivatives.</strong></p>
 </div>
 <aside class="notes">
-<p>Slide 31 · 1:20. Introduce normalization here, immediately before the
+<p>Slide 32 · 1:20. Introduce normalization here, immediately before the
 area-chair review-score plot, after the response-policy tilt,
 same-history replay identity, and NeurIPS study design. Different
 features and directions can have arbitrary scales: multiplying v by a
@@ -1654,7 +1684,7 @@ Policy Effects Across Directions; main.tex local policy-update metric;
 supplied NeurIPS report Appendix B and analyze_anchor_controls.py lines
 103–105. No estimates or intervals are rescaled in this revision.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>31</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>32</span></div></section>
 
 <section id="area-chair-review-scores-local-policy-gradients" class="slide level2 llm-gradients">
 <h2 class="llm-gradients">Area-chair review scores: local policy
@@ -1671,10 +1701,10 @@ estimator · one replay per history · pointwise 95% intervals</p>
 feature.</p>
 </div>
 <aside class="notes">
-<p>Slide 32 · 1:05. Show eight fixed semantic directions plus the
+<p>Slide 33 · 1:05. Show eight fixed semantic directions plus the
 separately evaluated Flesch reading score for area-chair review quality,
-then move to the conclusion. Appendix slides 44–46 define the semantic
-scores and both poles; appendix 47 (backup 14) defines Flesch reading.
+then move to the conclusion. Appendix slides 45–47 define the semantic
+scores and both poles; appendix 48 (backup 14) defines Flesch reading.
 All displayed slopes are KL-normalized and intervals are pointwise 95%.
 Uncertainty language is +.169 [.030,.309]; original Flesch readability
 is +.123 [.019,.226]. The other seven semantic intervals include zero.
@@ -1707,7 +1737,7 @@ Flesch_original_intervals.csv; gradient-figures.json and
 flesch-baseline.json record exact limits, source hashes and definitions.
 No models, estimates, standard errors or intervals were recomputed.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>32</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>33</span></div></section>
 
 <section id="continual-learning-requires-continual-evaluation." class="slide level2 compact conclusion-slide">
 <h2 class="compact conclusion-slide">Continual learning requires
@@ -1758,7 +1788,7 @@ changes help.</p>
 <p>Questions</p>
 </div>
 <aside class="notes">
-<p>Slide 33 · 0:45. Bring together the pJITAI and AI-coaching sections:
+<p>Slide 34 · 0:45. Bring together the pJITAI and AI-coaching sections:
 continual learning requires continual evaluation. Designed experiments
 give deliberate variation and known assignment probabilities. Systems in
 use supply rich interactions, but learning about their downstream
@@ -1778,7 +1808,7 @@ to change next—and whether those changes help. Invite questions. This
 slide is a research direction, not a new empirical or theoretical
 result.</p>
 </aside>
-<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>33</span></div></section>
+<div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>34</span></div></section>
 
 <section id="prior-choices-pooling-and-regularization" class="slide level2 backup compact prior-choices">
 <h2 class="backup compact prior-choices">Prior choices: pooling and
@@ -1808,7 +1838,7 @@ interaction.</p>
 probabilities when individual data are sparse.</p>
 </div>
 <aside class="notes">
-<p>Slide 34 · 0:00. Make two prior-design choices explicit. Pooling
+<p>Slide 35 · 0:00. Make two prior-design choices explicit. Pooling
 governs how much participant-specific deviations are pulled toward
 shared population effects; individual data are sparse, so the amount of
 sharing matters. Regularization governs how strongly coefficients are
@@ -1855,7 +1885,7 @@ logistic posterior is computed; it is not an exact normal-posterior
 update.</p>
 </div>
 <aside class="notes">
-<p>Slide 35 · 0:00. Theta denotes the population and participant
+<p>Slide 36 · 0:00. Theta denotes the population and participant
 effects, along with any learned hierarchy parameters. The likelihood is
 conditional on the observed sequential contexts and actions, and the
 prior is hierarchical. The displayed expression leaves the prior family
@@ -1898,8 +1928,8 @@ actions using the trial’s known probabilities.</p>
 with fixed weights: a future average or a terminal outcome.</p>
 </div>
 <aside class="notes">
-<p>Slide 36 · 0:00. This backup expands the continuation-regression
-construction introduced on main slide 16. Fix the excursion start t. Q
+<p>Slide 37 · 0:00. This backup expands the continuation-regression
+construction introduced on main slide 17. Fix the excursion start t. Q
 predicts the next weighted response plus the continuation value after
 that response. V then averages Q over the two treatment options using
 the trial’s known randomization, not a maximizing action. Start at zero
@@ -1936,13 +1966,13 @@ Bellman fits into the augmented score.</h2>
 </div>
 </div>
 <div class="figure-caption">
-<p>For the fixed-weight additive utility in backup 36:
+<p>For the fixed-weight additive utility in backup 37:
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>U</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">l</mi></mrow></msubsup><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>v</mi><mo>=</mo><mi>u</mi></mrow><mi>T</mi></msubsup><msub><mi>c</mi><mrow><mi>t</mi><mo>,</mo><mi>v</mi></mrow></msub><msub><mi>Y</mi><mrow><mi>v</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">U_{t,u}^{\mathrm{tail}}=\sum_{v=u}^{T}c_{t,v}Y_{v+1}</annotation></semantics></math>;
 the prefix is known before decision
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>.</p>
 </div>
 <aside class="notes">
-<p>Slide 37 · 0:00. Make the connection to slide 16 explicit. The
+<p>Slide 38 · 0:00. Make the connection to slide 16 explicit. The
 Bellman recursion fits remaining, or tail, utility, whereas the complete
 mean m predicts all U_t. For the fixed-weight additive utility, split
 U_t into the past prefix Upre_{t,u-1}, known at H_u, plus the remaining
@@ -1962,8 +1992,8 @@ application’s recorded-opportunity average has a random future
 denominator, so its primary analysis retains the complete-utility mean
 form rather than asserting this predictable-prefix simplification.
 Ordinary continuation fitting does not automatically recover the
-efficient derivative score; main slide 17 introduces C/F intuition and
-backup 39 gives the formal decomposition for remaining precision.
+efficient derivative score; main slide 18 introduces C/F intuition and
+backup 40 gives the formal decomposition for remaining precision.
 Source: main.tex augmented estimation and fixed-weight backward-fitting
 construction; supplement complete-utility augmentation and
 backward-fitting propositions.</p>
@@ -1983,7 +2013,7 @@ expectation under independent training.</p>
 </div>
 </div>
 <aside class="notes">
-<p>Slide 38 · 0:00. m is a working regression of complete U on H,A. Use
+<p>Slide 39 · 0:00. m is a working regression of complete U on H,A. Use
 held-out fits throughout. If the utility prefix is predictable and fits
 are matched, full and tail augmentation agree. The application keeps the
 complete response because its future-average denominator involves future
@@ -2005,7 +2035,7 @@ b_{t,k}^*=\Delta_k(U_tG_t^g)=\widetilde g_{t,k}\overline m_{t,k}+L_{t,k}+C_{t,k}
 </div>
 </div>
 <aside class="notes">
-<p>Slide 39 · 0:00. Delta is the conditional action1 minus action0
+<p>Slide 40 · 0:00. Delta is the conditional action1 minus action0
 contrast. L is tilde g(1-2p)Delta U. At structural assignments contrasts
 are zero. Before t, F can remain. At true continuation functions tail
 leaves C+F. More fitted controls need not reduce variance. Source:
@@ -2031,7 +2061,7 @@ simultaneous lower bound on linearized improvement.</p>
 policy replacement.</p>
 </div>
 <aside class="notes">
-<p>Slide 40 · 0:00. The manuscript uses a KL-calibrated trust region and
+<p>Slide 41 · 0:00. The manuscript uses a KL-calibrated trust region and
 the joint gradient covariance. Operational probability restrictions
 belong inside the feasible class, rather than clipping after
 optimization. The guarantee concerns true linearized improvement under
@@ -2051,7 +2081,7 @@ difference claim.</h2>
 formal stratum-contrast test is reported.</p>
 </div>
 <aside class="notes">
-<p>Slide 41 · 0:00. The prior-open stratum is smaller and has wider
+<p>Slide 42 · 0:00. The prior-open stratum is smaller and has wider
 intervals. This is a descriptive moderation display, not evidence of a
 group difference. Source: current main.tex application; pooled
 figure2_cells aggregates.</p>
@@ -2096,7 +2126,7 @@ terminal SBP utilities</td>
 </tbody>
 </table>
 <aside class="notes">
-<p>Slide 42 · 0:00. Source differences are provenance, not instructions
+<p>Slide 43 · 0:00. Source differences are provenance, not instructions
 to execute. The talk avoids assigning an endpoint hierarchy across these
 versions. The pooled learner’s cross-participant dependence needs
 additional evaluation theory. Exact deployed prior scales and symmetric
@@ -2136,7 +2166,7 @@ Its total-opening contrast is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.10</mn></mrow><annotation encoding="application/x-tex">-0.10</annotation></semantics></math>.</p>
 </div>
 <aside class="notes">
-<p>Slide 43 · 0:00. Everyone begins in state0. The reference assigns
+<p>Slide 44 · 0:00. Everyone begins in state0. The reference assigns
 each action with probability one-half. Specify Y2 given A1=a as
 Bernoulli(.2+.2a) and S2 given A1=a as Bernoulli(.8-.6a); one complete
 joint toy construction makes these two draws conditionally independent.
@@ -2212,7 +2242,7 @@ gives more weight to responses with larger
 the separate downstream outcome.</p>
 </div>
 <aside class="notes">
-<p>Slide 44 · 0:00. These are the eight fixed semantic-anchor
+<p>Slide 45 · 0:00. These are the eight fixed semantic-anchor
 coordinates used in the displayed NeurIPS analysis, not the earlier
 learned paired-PCA directions or a fitted mixture of anchors. For
 feature j, use three handwritten positive/negative pairs x_jk+ and
@@ -2303,7 +2333,7 @@ less explicit connection</td>
 not checked for correctness.</p>
 </div>
 <aside class="notes">
-<p>Slide 45 · 0:00. This table follows the first four forest-plot labels
+<p>Slide 46 · 0:00. This table follows the first four forest-plot labels
 and the exact orientation of the frozen anchor definitions. The source
 keys are actionability, evidence_grounding, uncertainty_language and
 reasoning_explicitness. Actionability contrasts specific requests or
@@ -2388,7 +2418,7 @@ content</td>
 score does not mean a better review.</p>
 </div>
 <aside class="notes">
-<p>Slide 46 · 0:00. This table follows the remaining four forest-plot
+<p>Slide 47 · 0:00. This table follows the remaining four forest-plot
 labels and exact anchor orientation. The source keys are
 technical_specificity, critical_valence, reviewer_agreement and
 list_organization. Technical specificity means precise mathematical,
@@ -2456,7 +2486,7 @@ and fitted
 model.</p>
 </div>
 <aside class="notes">
-<p>Slide 47 · 0:00. This is the original Flesch baseline designated by
+<p>Slide 48 · 0:00. This is the original Flesch baseline designated by
 the supplied bundle README, not the later prose-extraction or
 scorability-preserving sensitivity. Flesch reading ease is
 206.835-1.015<em>(words/sentences)-84.6</em>(syllables/words); raw FRE
@@ -2531,7 +2561,7 @@ v_{t,u}^{\varepsilon}(h)
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>Δ</mi><mrow><mi>t</mi><mo>,</mo><mi>u</mi></mrow><mi>ε</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta_{t,u}^{\varepsilon}(h)</annotation></semantics></math>
 tends to the send-versus-skip contrast under the trial policy.</p>
 <aside class="notes">
-<p>Slide 48 · 0:00. Fix the excursion start t and a positive tilt size
+<p>Slide 49 · 0:00. Fix the excursion start t and a positive tilt size
 epsilon. At a history h where the trial can assign either action, m(h,1)
 is the regularized continuation value after sending, and m(h,0) is its
 counterpart after skipping. Their difference is Delta-epsilon. At the
