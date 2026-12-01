@@ -183,7 +183,7 @@ immediate-delayed-tradeoff.json give the exact specification and
 rational-enumeration check.
 
 
-## 9. Translating broad clinical question into a minimal-assumption AI question
+## 9. Translating broad clinical question into a minimal-assumption policy improvement question
 
 Slide 9 · 1:15. Strategy randomizations motivate an arm-level
 efficacy question. The paper defines a derivative local to the

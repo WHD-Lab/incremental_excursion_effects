@@ -7,7 +7,7 @@ slide,headline,section,seconds
 6,Decision algorithm: Thompson sampling,pJITAI algorithms and LS4L,90
 7,Did the learned policy improve engagement and health?,The scientific question,45
 8,A prompt can help now and hurt engagement later.,The scientific question,100
-9,Translating broad clinical question into a minimal-assumption AI question,The scientific question,75
+9,Translating broad clinical question into a minimal-assumption policy improvement question,The scientific question,75
 10,What would a better policy do?,Methods,130
 11,Replace unknown treatment effect Δ with known directions g,Methods,90
 12,Expected utility under the tilted policy,Methods,120

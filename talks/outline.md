@@ -32,7 +32,7 @@ The opening uses LowSalt4Life to distinguish the reward a policy learned from th
 | 6 | Decision algorithm: Thompson sampling | 1:30 |
 | 7 | Did the learned policy improve engagement and health? | 0:45 |
 | 8 | A prompt can help now and hurt engagement later. | 1:40 |
-| 9 | Translating broad clinical question into a minimal-assumption AI question | 1:15 |
+| 9 | Translating broad clinical question into a minimal-assumption policy improvement question | 1:15 |
 | 10 | What would a better policy do? | 2:10 |
 | 11 | Replace unknown treatment effect Δ with known directions *g* | 1:30 |
 | 12 | Expected utility under the tilted policy | 2:00 |
