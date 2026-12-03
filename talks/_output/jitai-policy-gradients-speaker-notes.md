@@ -105,37 +105,26 @@ matters for downstream inference.
 
 ## 6. Decision algorithm: Thompson sampling
 
-Slide 6 · 1:30. Combine posterior uncertainty and action selection
-without assuming a normal posterior. For each joint posterior draw of
-the population effects and this participant’s deviations, compute the
-predicted opening probability for send and no send at the current
-context. Use the same parameter draw for both actions; separate
-independent draws would not give the stated posterior probability of a
-treatment benefit. The proportion of draws favoring send estimates the
-posterior probability shown. This is the basic Thompson-sampling rule;
-soft versions can replace the hard comparison with a smooth rule. The
-soft-version sentence is a conceptual extension, not a claim about a
-particular deployed smoothing implementation. In practice, operational
-modifications are applied before logging the final send probability p_iu
-and drawing the send/no-send action. Throughout the talk, p denotes the
-action probability used for randomization. The current posterior uses
-the latest learning data available to the algorithm, including pooled
-information from other participants; do not identify that information
-with only this participant’s observed history. The later paper setup
-suppresses i and defines p_u(H_u) for its reference policy, with
-independent participant trajectories as a separate inference assumption.
-This is the probability form of two-action Thompson sampling; without
-bounds it is equivalent to drawing a model and selecting its maximizing
-action, apart from tie handling. The 80-of-100 statement is a simple
-illustration, not observed study results or a claim about the
-computational draw count used in LS4L. The report verifies a .95 upper
-bound; do not infer a symmetric .05 lower bound from that. Posterior
-learning and decision making are separate operations, and the current
-context can change the decision probability between parameter-update
-batches. Thompson sampling is the choice in LS4L, not the definition of
-a pJITAI or the only RL algorithm available. Source: Gonzalez et al.,
-Sections 3.3 and 4.1. The learning posterior is computed rather than an
-exact conjugate normal update.
+Slide 6 · 1:30. Under each joint posterior draw of the population
+effects and the participant’s deviations, predict app opening with and
+without a notification in the current context. The difference is the
+gain for that draw. Basic Thompson sampling uses the posterior
+probability that the gain is positive. To account for burden, express
+the cost of sending on the same scale as the gain in app-opening
+probability and subtract it from each draw’s gain. A positive opening
+effect can then have negative net value. The soft rule maps each draw’s
+net value through a logistic function and averages the resulting
+probabilities over the posterior. A smaller smoothing scale makes the
+probability change more sharply around the cost threshold. The slide
+gives a possible extension. Gonzalez et al., Section 5, propose a
+sending penalty as future work for LS4L to account for burden and
+habituation. Sections 3.3 and 4.1 describe the study’s learning and
+decision procedures, including the 0.95 upper bound. Throughout the
+talk, p denotes the final probability used for randomization. The
+posterior can use pooled information from other participants, and the
+current context can change the send probability between parameter
+updates. The paper later writes p_u(H_u) for the reference policy and
+assumes independent trajectories for its inference.
 
 
 ## 7. Did the learned policy improve engagement and health?

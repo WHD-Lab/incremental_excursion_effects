@@ -377,63 +377,55 @@ matters for downstream inference.</p>
 <h2 class="compact center-math ts-decision">Decision algorithm: Thompson
 sampling</h2>
 <div class="lede">
-<p>Use posterior uncertainty to choose a notification probability for
-this person and context.</p>
+<p>Basic Thompson sampling sends with the posterior probability of a
+positive gain.</p>
 </div>
 <div class="mathframe">
-<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>p</mi><mrow><mi>i</mi><mi>u</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>=</mo><munder><mo>Pr</mo><mrow><mi>Θ</mi><mo>∣</mo><mi>𝒟</mi></mrow></munder><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>μ</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>u</mi></mrow></msub><mo>,</mo><mn>1</mn><mo>;</mo><mi>Θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><msub><mi>μ</mi><mi>i</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>u</mi></mrow></msub><mo>,</mo><mn>0</mn><mo>;</mo><mi>Θ</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right"><msub><mi>A</mi><mrow><mi>i</mi><mi>u</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left"><mo>∼</mo><mo>Bernoulli</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>p</mi><mrow><mi>i</mi><mi>u</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi mathvariant="normal">Δ</mi><mrow><mi>i</mi><mi>u</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msub><mi>μ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>u</mi></mrow></msub><mo>,</mo><mn>1</mn><mo>;</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>μ</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>X</mi><mrow><mi>i</mi><mi>u</mi></mrow></msub><mo>,</mo><mn>0</mn><mo>;</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>p</mi><mrow><mi>i</mi><mi>u</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><munder><mi mathvariant="normal">Pr</mi><mrow><mi mathvariant="normal">Θ</mi><mo>∣</mo><mi mathvariant="script">𝒟</mi></mrow></munder><mo stretchy="false" form="prefix">{</mo><msub><mi mathvariant="normal">Δ</mi><mrow><mi>i</mi><mi>u</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>A</mi><mrow><mi>i</mi><mi>u</mi></mrow></msub><mo>∼</mo><mrow><mi mathvariant="normal">Bernoulli</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mrow><mi>i</mi><mi>u</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
 \begin{aligned}
-p_{iu}
-&amp;=\Pr_{\Theta\mid\mathcal D}\!\left(
-\mu_i(X_{iu},1;\Theta)&gt;\mu_i(X_{iu},0;\Theta)\right),\\
-A_{iu}&amp;\sim\operatorname{Bernoulli}(p_{iu}).
+\Delta_{iu}(\Theta)&amp;=\mu_i(X_{iu},1;\Theta)-\mu_i(X_{iu},0;\Theta),\\
+p_{iu}&amp;=\Pr_{\Theta\mid\mathcal D}\{\Delta_{iu}(\Theta)&gt;0\},
+\qquad A_{iu}\sim\operatorname{Bernoulli}(p_{iu}).
 \end{aligned}
 </annotation></semantics></math></p>
 <div class="gloss">
-<p>Compare both actions under the same joint posterior draw.</p>
+<p>Compute the gain in app-opening probability under the same draw for
+both actions.</p>
 </div>
 </div>
 <div class="note">
-<p><span class="label">An illustrative posterior calculation</span> If
-80 of 100 posterior draws favor sending, the probability is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.80</mn><annotation encoding="application/x-tex">0.80</annotation></semantics></math>.</p>
+<p><span class="label">A soft rule with a notification cost</span>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>p</mi><mrow><mi>i</mi><mi>u</mi></mrow><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi></mrow></msubsup><mo>=</mo><msub><mi mathvariant="double-struck">𝔼</mi><mrow><mi mathvariant="normal">Θ</mi><mo>∣</mo><mi mathvariant="script">𝒟</mi></mrow></msub><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><mi mathvariant="normal">expit</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">{</mo><mo stretchy="false" form="prefix">(</mo><msub><mi mathvariant="normal">Δ</mi><mrow><mi>i</mi><mi>u</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>τ</mi><mo stretchy="true" form="postfix">}</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">p_{iu}^{\mathrm{soft}}=\mathbb E_{\Theta\mid\mathcal D}\!\left[\operatorname{expit}\!\left\{(\Delta_{iu}(\Theta)-c)/\tau\right\}\right]</annotation></semantics></math>
+with notification cost
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+and smoothing scale
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\tau&gt;0</annotation></semantics></math>.</p>
 </div>
 <div class="figure-caption">
-<p>Soft versions replace the hard comparison with a smooth decision
-rule.</p>
+<p>A positive gain in app opening can still fall short of the cost of
+sending.</p>
 </div>
 <aside class="notes">
-<p>Slide 6 · 1:30. Combine posterior uncertainty and action selection
-without assuming a normal posterior. For each joint posterior draw of
-the population effects and this participant’s deviations, compute the
-predicted opening probability for send and no send at the current
-context. Use the same parameter draw for both actions; separate
-independent draws would not give the stated posterior probability of a
-treatment benefit. The proportion of draws favoring send estimates the
-posterior probability shown. This is the basic Thompson-sampling rule;
-soft versions can replace the hard comparison with a smooth rule. The
-soft-version sentence is a conceptual extension, not a claim about a
-particular deployed smoothing implementation. In practice, operational
-modifications are applied before logging the final send probability p_iu
-and drawing the send/no-send action. Throughout the talk, p denotes the
-action probability used for randomization. The current posterior uses
-the latest learning data available to the algorithm, including pooled
-information from other participants; do not identify that information
-with only this participant’s observed history. The later paper setup
-suppresses i and defines p_u(H_u) for its reference policy, with
-independent participant trajectories as a separate inference assumption.
-This is the probability form of two-action Thompson sampling; without
-bounds it is equivalent to drawing a model and selecting its maximizing
-action, apart from tie handling. The 80-of-100 statement is a simple
-illustration, not observed study results or a claim about the
-computational draw count used in LS4L. The report verifies a .95 upper
-bound; do not infer a symmetric .05 lower bound from that. Posterior
-learning and decision making are separate operations, and the current
-context can change the decision probability between parameter-update
-batches. Thompson sampling is the choice in LS4L, not the definition of
-a pJITAI or the only RL algorithm available. Source: Gonzalez et al.,
-Sections 3.3 and 4.1. The learning posterior is computed rather than an
-exact conjugate normal update.</p>
+<p>Slide 6 · 1:30. Under each joint posterior draw of the population
+effects and the participant’s deviations, predict app opening with and
+without a notification in the current context. The difference is the
+gain for that draw. Basic Thompson sampling uses the posterior
+probability that the gain is positive. To account for burden, express
+the cost of sending on the same scale as the gain in app-opening
+probability and subtract it from each draw’s gain. A positive opening
+effect can then have negative net value. The soft rule maps each draw’s
+net value through a logistic function and averages the resulting
+probabilities over the posterior. A smaller smoothing scale makes the
+probability change more sharply around the cost threshold. The slide
+gives a possible extension. Gonzalez et al., Section 5, propose a
+sending penalty as future work for LS4L to account for burden and
+habituation. Sections 3.3 and 4.1 describe the study’s learning and
+decision procedures, including the 0.95 upper bound. Throughout the
+talk, p denotes the final probability used for randomization. The
+posterior can use pooled information from other participants, and the
+current context can change the send probability between parameter
+updates. The paper later writes p_u(H_u) for the reference policy and
+assumes independent trajectories for its inference.</p>
 </aside>
 <div class="slide-footer"><span>Did the RL Work? · Walter Dempsey</span><span>6</span></div></section>
 
