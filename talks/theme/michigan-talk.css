@@ -107,6 +107,11 @@ section.compact.flesch-definition{padding-top:36px}
 
 /* The simulation panels name the mechanisms that generate C and F gains. */
 section.compact.mechanism-regimes{padding-top:34px}
+section.compact.feature-directions{padding-top:38px;padding-bottom:48px}
+.feature-directions>p{margin-bottom:12px}
+.feature-directions .note{font-size:25px;line-height:1.3;margin:12px 0;padding:12px 20px}
+.feature-directions th:not(:first-child),.feature-directions td:not(:first-child){text-align:right}
+.feature-directions .figure-caption{margin-top:6px}
 .compact.mechanism-regimes h2{font-size:40px;line-height:1.1;max-width:none;margin-bottom:12px}
 .compact.mechanism-regimes .mathframe{font-size:25px;padding:8px 4px;margin:4px 0 12px}
 .mechanism-regimes .plate{padding:4px 8px;flex-shrink:0}

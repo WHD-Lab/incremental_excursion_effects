@@ -19,7 +19,7 @@ Present from the [offline slides](_output/jitai-policy-gradients-20min.html) or 
 - [Per-slide timings](timing.csv).
 - [Editable seminar source](jitai-policy-gradients.qmd).
 
-The presentation ends on page 34. Pages 35–49 contain backups 1–15. The final backup, “The regularized continuation contrast,” defines $\Delta_{t,u}^{\varepsilon}$ from slide 10.
+The presentation ends on page 34. Pages 35–49 contain backups 1–15. Page 49 defines the regularized continuation contrast $\Delta_{t,u}^{\varepsilon}$ from slide 10.
 
 The offline builder converts TeX equations to native MathML. HTML includes images and CSS; PDFs exclude notes. The original Quarto theme is retained for the earlier specimen, while the commands below build the current Michigan-style deck.
 
@@ -50,9 +50,10 @@ To regenerate result figures:
 
 ```bash
 python talks/scripts/make_research_talk_figures.py
+python talks/scripts/make_seminar_variance_figures.py
 ```
 
-This reads saved aggregate CSVs only, fits no models, draws no new simulated observations, and uses no participant-level records. `figures/research/provenance.json` records sources and interpretation. The historical editable `ls4l-design.svg` is retained; the active opening uses the original supplied figure.
+These scripts read saved aggregate CSVs. The seminar-specific generator draws the common-reference efficiency comparison for slide 18 in `figures/research/efficiency_regimes_joint.png`. The short talk uses the original `efficiency_regimes.png`. `figures/research/provenance.json` documents the general figure collection.
 
 ## Opening: mHealth and pJITAI algorithms
 
@@ -80,7 +81,8 @@ The manuscript source is `../main.tex`, with Section 5 inlined. Scientific resul
 | Hierarchical logistic learning, Thompson sampling, and priors | Gonzalez et al., *Practical considerations when designing an online learning algorithm for an app-based mHealth intervention*, arXiv:2511.08719v1, Sections 2 and 3.3, Figure 3 |
 | Motivating paper simulation | `../results/simulations/future_path/tables/` |
 | Structured estimator comparison | `../results/simulations/estimator_comparison/` |
-| Control-gain regimes | `../results/simulations/efficiency_ladder/` |
+| Efficiency comparisons across three settings | `../results/simulations/efficiency_ladder/paired_comparisons.csv` |
+| Signed policy directions | `../results/simulations/signed_directions/section73_summary.csv` |
 | Current fixed-policy case study | `../results/application/pooled/paper/` |
 | Earlier exploratory pJITAI results | [Frozen historical table](https://github.com/WHD-Lab/incremental_excursion_effects/blob/7a67f50774a045d541799b078f800b0c53c7bc61/application_lowsalt4life/output/lowsalt4life_table_pjitai_secondary.tex) and aggregate CSV at that commit |
 
@@ -100,11 +102,13 @@ Slide 15, “Uniform increases versus reallocation by engagement,” uses a sepa
 
 Slide 16, “Augmenting the score with a fitted outcome mean,” uses the mean of the complete utility to form a residual correction and a modeled action contrast. Known trial probabilities preserve the target when the working mean is misspecified. The engagement application fits the complete utility directly because its denominator counts future observed opportunities.
 
-Slide 17, “Fitting the remaining utility backward,” shows how to fit the action-specific remaining utility for a fixed-weight additive outcome and add the observed prefix to construct the complete-utility mean. At each decision the regression target is the next weighted response plus the fitted continuation value. The trial probabilities average the two action predictions for the preceding regression. Slide 18 then shows how the past-score control uses the same action contrast and why the future-score control requires a regression involving the remaining policy score. Pages 37–38 give the population recursion and the matched-fit substitution.
+Slide 17, “Fitting the remaining utility backward,” shows how to fit the action-specific remaining utility for a fixed-weight additive outcome and add the observed prefix to construct the complete-utility mean. At each decision the regression target is the next weighted response plus the fitted continuation value. The trial probabilities average the two action predictions for the preceding regression. Slide 18 uses that backward fit as the common reference for its two variance comparisons. Pages 37–38 give the population recursion and the matched-fit substitution.
 
-Slide 18, “Efficiency theory guides additional precision gains,” keeps the two intuitive columns and adds `C_{t,k}=G_{t,k-1}^g Delta_k U_t` and `F_{t,k}=Delta_k[U_t(G_t^g-G_{t,k}^g)]`. The partial score is `G_{t,k}^g=sum_{u=t}^k g_u(H_u)(A_u-p_u(H_u))`; `Delta_k Z` is the action-1 minus action-0 conditional mean contrast given H_k under the trial law. These are population definitions without hats; their control corrections multiply the terms by the centered action `A_k-p_k(H_k)`. The full efficient-control decomposition remains on appendix page 40.
+Slide 18, “Efficiency gains across three simulation settings,” compares the past-score correction (C) and the past- and future-score corrections together (C+F). Each gain is the percentage reduction in sampling variance relative to the same backward fit. The comparison covers weak and stronger additive treatment effects and a state-dependent treatment effect, with 100 and 300 participants and 1,000 replicates per setting. The extra gain from F is clearest when treatment response depends on the state. [Paired variance comparisons](../results/simulations/efficiency_ladder/paired_comparisons.csv)
 
-Slide 20, “Control gains depend on the state dynamics,” groups the unchanged 12 saved estimates and Monte Carlo bounds into three DGP panels, with n=100 and 300 shown within each. The shared mechanism is `L_{u+1}=.98 L_u+(b+kappa L_u)(A_u-.8)+eta_u`, with terminal utility `U=L41+xi`, T=40, and excursion start 21. The regimes are weak additive `(b,kappa)=(.1,0)`, C sufficient `(.5,0)`, and F adds value `(.5,−.3)`. In the additive regimes, state carryover remains present, but later treatment contrasts are state-independent and true F is exactly zero. Increasing b enlarges the useful past-score correction. With kappa=−.3, today's action changes later treatment responsiveness through the state, allowing F to add precision. C sufficiency concerns the remaining oracle gap after tail/local augmentation; fitted gains are not guaranteed. Full F includes pre-start controls. Initial-state SD 1, state-noise SD .10, terminal measurement-noise SD 1, and 1,000 replicates per cell are unchanged; estimators still share Q fits and participant folds within each replicate, as recorded in the speaker notes and `simulation_study/output/efficiency_ladder_core_20261021_recovered/run_manifest.json`. No new simulations were run.
+Slide 19, “Testing new policy directions,” asks whether two features the trial recorded could improve its policy. Only $S_1$ determined randomization probabilities. Reallocating treatment odds by the effect modifier $S_2$ gives a mean estimated slope of 0.0109 (truth 0.0112). Reallocating by the noise feature $S_3$ gives a mean of 0.0001 (truth zero). Each of 1,000 trials had 300 participants and 100 decisions. [Signed-direction simulation](../results/simulations/signed_directions/section73_summary.csv)
+
+Slide 20 explains participant-level cross-fitting before the application. Page 40 gives the formal efficiency decomposition.
 
 The case study starts on slide 21, including the finding that C/F corrections gave no consistent precision benefit. Slides 22–24 report raw local derivatives, with common intensification separated from signed reallocation. Dividing SBP utility by 10 expresses outcomes in 10-mmHg improvement units and does not normalize the policy direction. Positive signed SBP point estimates include early prior-engagement reallocation (+1.08 and +1.21) and late context reallocation (+.18); every current SBP interval includes zero. A reallocation direction is not a subgroup comparison or an arm-efficacy estimate.
 

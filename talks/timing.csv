@@ -16,9 +16,9 @@ slide,headline,section,seconds
 15,Uniform increases versus reallocation by engagement,Methods,110
 16,Augmenting the score with a fitted outcome mean,Methods,100
 17,Fitting the remaining utility backward,Methods,100
-18,Efficiency theory guides additional precision gains,Methods,125
-19,Standard cross-fitting for inference,Methods,90
-20,Control gains depend on the state dynamics.,Simulations,145
+18,Efficiency gains across three simulation settings,Simulations,125
+19,Testing new policy directions,Simulations,145
+20,Standard cross-fitting for inference,Methods,90
 21,The case study evaluates the fixed-policy arm.,Case study,95
 22,"Engagement estimates are positive, with substantial uncertainty.",Case study,105
 23,Uniformly increasing prompts gives imprecise SBP estimates.,Case study,85

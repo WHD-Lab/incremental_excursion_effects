@@ -3,7 +3,7 @@ title: "Did the RL Work? Testing Local Policy Improvement in mHealth"
 subtitle: "Policy improvement via future-path incremental excursion effects"
 author: "Walter Dempsey"
 affiliation: "Associate Professor, Department of Biostatistics · University of Michigan"
-talk-label: "UPenn Biostatistics Seminar Series"
+talk-label: "Columbia Biostatistics Seminar Series"
 date: "Research seminar"
 footer: "Did the RL Work? · Walter Dempsey"
 # AND: Mobile health can support chronic illness management between clinic visits; a pJITAI personalizes delivery through learning and decision algorithms.
@@ -397,60 +397,50 @@ $$
 :::
 
 ::: {.note}
-The past-score correction $C$ reuses the send–skip contrast in $\widehat Q$. The future-score correction $F$ requires a regression for utility multiplied by the future policy score.
+How much more precisely could we estimate the effect by using the sequence of randomized treatments?
 :::
 
 ::: {.notes}
-Slide 17 · 1:40. At decision u the contributions from t to u−1 are already in the history. Only the remaining utility needs to be predicted. At the last visit, regress the last weighted response on the history and observed action. Predict it under both actions and average those predictions with the known trial probabilities. Move back one visit. Its regression response now includes the next weighted response and the fitted value at the next history. Repeat to t within the training fold, keeping the original utility weights. Add the observed prefix to the fitted Q to obtain the complete-utility prediction for a held-out participant. The prefix cancels from the fitted send–skip contrast. Even with the true continuations, tail augmentation can leave variation explained by past and future policy scores. Multiplying the same action contrast by the accumulated past score supplies C. For F we need the action contrast in the product of utility and the remaining future policy score. Future scores depend on the histories reached after the current action. The next slide writes out those two terms. Source: manuscript sections on tail regression and the efficient controls.
+Slide 17 · 1:40. At decision u the contributions from t to u−1 are already in the history. Only the remaining utility needs to be predicted. At the last visit, regress the last weighted response on the history and observed action. Predict it under both actions and average those predictions with the known trial probabilities. Move back one visit. Its regression response now includes the next weighted response and the fitted value at the next history. Repeat to t within the training fold, keeping the original utility weights. Add the observed prefix to the fitted Q to obtain the complete-utility prediction for a held-out participant. The prefix cancels from the fitted send–skip contrast. Even with the true continuations, tail augmentation can leave variation explained by past and future policy scores. Multiplying the same action contrast by the accumulated past score supplies C. For F we need the action contrast in the product of utility and the remaining future policy score. Future scores depend on the histories reached after the current action. The first simulation shows when those corrections buy precision. The second asks whether the same trial can evaluate a policy direction based on a different recorded feature. Source: manuscript sections on tail regression and the efficient controls.
 :::
 
-## Efficiency theory guides additional precision gains {.precision-terms}
+## Efficiency gains across three simulation settings {.compact .mechanism-regimes}
 
-:::: {.cols .two .ruled}
+Treatment shifts the next state by $b+\kappa L_u$. We add past ($C$) and future ($F$) score corrections to the backward fit (Tail).
 
-::: {.c}
-[Past-score term $C$]{.t}
-
-Later randomized actions can add noise to earlier score contributions.
-
-::: {.term-equation}
-$$
-C_{t,k}=G_{t,k-1}^{g}\,\Delta_k U_t.
-$$
-:::
+::: {.plate}
+![](figures/research/efficiency_regimes_joint.png){width="100%" fig-alt="Variance reductions relative to the backward fit in three settings at sample sizes 100 and 300. With weak additive effects, both gains are near zero. With stronger additive effects, C and C plus F give similar gains. With state-dependent effects at n=300, C reduces variance by 47.6 percent and C plus F by 54.4 percent."}
 :::
 
-::: {.c}
-[Future-score term $F$]{.t}
-
-Today's treatment can change the circumstances and usefulness of later treatments.
-
-::: {.term-equation}
-$$
-F_{t,k}=\Delta_k\!\left[U_t\{G_t^g-G_{t,k}^{g}\}\right].
-$$
-:::
-:::
-
-::::
-
-::: {.notation-key}
-$$
-G_{t,k}^{g}=\sum_{u=t}^{k}g_u(H_u)\{A_u-p_u(H_u)\},
-\qquad G_t^g=G_{t,T}^{g}.
-$$
-
-$$
-\Delta_k Z=\mathbb E_p(Z\mid H_k,A_k=1)-\mathbb E_p(Z\mid H_k,A_k=0).
-$$
-
-::: {.notation-gloss}
-$C$ and $F$ are coefficients of centered-action controls; empty sums are $0$.
-:::
+::: {.figure-caption}
+At $n=300$ with state-dependent effects, $C$ reduces variance by **48%** and $C+F$ by **54%**.
 :::
 
 ::: {.notes}
-Slide 18 · 2:05. The backward fit gives the action contrast needed for C. The equations show how C and F enter the remaining control even when the continuation means are known. C_{t,k} is the accumulated past policy score times the conditional action contrast in complete utility. F_{t,k} is the conditional action contrast in utility multiplied by the remaining future policy score. Keep the entire product inside Delta for F: future histories, directions and assignments can depend on A_k. G_{t,k} is the sum of tilt scores from t through k, with empty sums zero; the full score is G_t=G_{t,T}. Delta is the action1 minus action0 conditional-mean contrast under the reference trial law. At structural assignments define the contrast to be zero. These are theoretical coefficient functions without hats; the extra control subtracts sum_k[C_{t,k}+F_{t,k}]{A_k-p_k(H_k)} from the tail/local contribution. There is no extra g or overlap factor in the displayed C/F definitions. C=0 for k at or before t, F=0 at the final decision, and before t the F term can remain because earlier actions affect later tilted-score contributions. The remainder form for F is exactly the paper's Delta_k[U_t sum_{u>k} tilde_g_{t,u}(A_u-p_u)]. C can use ordinary Q-fit contrasts; F requires the additional future-score continuation work described in backup. At true continuations C and F explain the remaining efficiency gap. They can cancel and fitting corrections has a cost, so neither guarantees a separate precision gain. The next simulations show small gaps, useful C gains and additional F gains. The full L/C/F decomposition remains in backup 40. Source: main.tex Section 5 efficiency decomposition and estimator ladder. No model fits or analysis were run for this definition slide.
+Slide 18 · 2:05. In each of 1,000 simulated trials, we ask how the final outcome would change if treatment odds rose slightly from decision 21 onward. There are 40 decisions and the trial assigns treatment with probability 0.8. In all three settings we compare estimates of the same derivative within that setting. Each plotted reduction is relative to the sampling variance of the backward outcome fit. Start on the left. A small additive treatment effect leaves little variation for either correction to remove. In the middle, treatment shifts the next state by 0.5 regardless of the current state. Its influence persists, but the treatment benefit at the next decision is still 0.5. Past randomized assignments explain some remaining variation, and the true future correction is zero. On the right the effect on the next state is 0.5 minus 0.3 times the current state. Treating now changes the state and hence the benefit of treating later. At n=300, the past correction reduces variance by 47.6% and the joint correction reduces it by 54.4%, both against the backward fit. The interval bars quantify paired Monte Carlo uncertainty in those variance reductions. Backup page 40 gives the two corrections algebraically. Now change the question. What if the policy we want to test uses a feature the trial measured but never used to assign treatment? Source: results/simulations/efficiency_ladder/paired_comparisons.csv.
+:::
+
+## Testing new policy directions {.compact .feature-directions}
+
+The trial recorded three binary features before each decision. Only $S_1$ governed randomization.
+
+Would utility improve if we raised treatment odds when $S_j=1$ and lowered them when $S_j=0$?
+
+| Policy direction | True slope | Mean estimated slope | 95% intervals excluding zero |
+|:---|---:|---:|---:|
+| $g^{(2)}_u=2S_{2u}-1$ | 0.0112 | 0.0109 | 21.5% |
+| $g^{(3)}_u=2S_{3u}-1$ | 0 | 0.0001 | 5.3% |
+
+::: {.note}
+Both directions are testable from the same trial data. The test detected the small $S_2$ effect in about one trial in five.
+:::
+
+::: {.figure-caption}
+1,000 trials of 300 participants over 100 decisions. Slopes are per unit of log-odds tilt at the trial policy.
+:::
+
+::: {.notes}
+Slide 19 · 2:25. At each decision the three binary features are already recorded when treatment is randomized. The trial uses logit p = −0.5 + S1. Consider two prespecified policies the trial never deployed. One moves the treatment odds up for S2=1 and down for S2=0. The other does the same using S3. A slope is the initial change in expected discounted average response as we tilt along that direction. The simulation gives us the exact answers. S2 modifies treatment response and its true slope is 0.0112. S3 is a null feature and its slope is zero. Using the same backward outcome fits for both directions, the mean estimates across trials were 0.0109 and 0.0001. Each trial yields a pointwise two-sided test of zero with an estimate and its standard error. The 95% Wald intervals excluded zero in 215 of 1,000 replicates for S2 and in 53 for S3. At this sample size the test has modest power for the small S2 effect and a 5.3% false-positive rate for S3. Coverage of the true slopes was 95.0% and 94.7%, respectively. The extra C and F controls from the first experiment are not used here. The directions can use observed predecision features outside the trial’s assignment rule. Estimation uses five participant folds, which the next slide illustrates. Sources: supplement.tex, signed-direction simulation; results/simulations/signed_directions/section73_summary.csv and its replicate records.
 :::
 
 ## Standard cross-fitting for inference
@@ -492,32 +482,7 @@ Use participant-level variation for standard errors.
 ::::
 
 ::: {.notes}
-Slide 19 · 1:30. Participants are independent units; visits are dependent. Cross-fit the whole procedure. For a fixed start, average scores and estimate variance across people. The application pools starts with participant-level ratio standard errors. Fixed-horizon asymptotic normality requires square-integrable scores and fold-specific L2 convergence. Known propensities avoid propensity-fitting product-rate conditions. This theory does not cover the pooled adaptive arm. Source: main.tex large-sample theory and application.
-:::
-
-## Control gains depend on the state dynamics. {.compact .center-math .mechanism-regimes}
-
-::: {.mathframe}
-$$
-L_{u+1}=0.98L_u+(b+\kappa L_u)(A_u-0.8)+\eta_u,
-\qquad U=L_{41}+\xi.
-$$
-:::
-
-::: {.plate}
-![](figures/research/efficiency_regimes.png){width="100%" fig-alt="Three panels name the data-generating mechanisms and compare the same saved paired variance reductions at n100 and n300. Weak additive effects use b0.1 and kappa0. C is sufficient for additive effects with b0.5 and kappa0, for which the oracle F correction is zero. F adds value for state-dependent effects with b0.5 and kappa minus0.3, where treatment changes later responsiveness."}
-:::
-
-::: {.figure-caption}
-With $\kappa=0$, actions shift state without changing later treatment benefits; $C$ suffices here. With $\kappa\ne0$, they also change later responsiveness, giving $F$ a role.
-:::
-
-::: {.mechanism-footline}
-Each reduction uses the preceding estimator as denominator; the percentages are not additive.
-:::
-
-::: {.notes}
-Slide 20 · 2:25. Name the three data-generating mechanisms before interpreting the control gains. All share L_{u+1}=.98 L_u+(b+kappa L_u)(A_u-.8)+eta_u, with U=L41+xi, horizon40, tilt starting at21, and g=1 from21 onward. L1 is N(0,1); independent state innovations have SD.10 and distal measurement noise has SD1. The plotted results use n100/300 and1,000 saved replicates per cell, with matched Q fits and folds. The weak additive case has b=.1 and kappa=0, leaving little remaining oracle variance to remove. In the C-sufficient additive case b=.5 and kappa=0: treatment shifts state additively, while later treatment responsiveness is independent of the changed state. State shifts still persist through rho=.98, so this is not a no-carryover model. The true F correction is identically zero, and after true tail/local augmentation C captures the remaining oracle gap. Increasing b makes the past-score correction larger, producing fitted C gains of16–18percent with no additional F gain. In the state-dependent case b=.5 and kappa=-.3, treatment changes L and hence later responsiveness b-.3L. The future-score correction captures this additional dependence. Fitted C gains are40–48percent; adding all-time F gives another9–13percent relative to C. Those percentages use successive denominators and must not be added. All-time F includes controls before the tilt starts, because earlier actions change states relevant to later tilted decisions; these mean-zero controls do not change the policy before t. C sufficiency refers to the remaining oracle gap in this model, not a guarantee for arbitrary fitted controls or other dynamics. The finite-sample weak-case C gain can be negative despite a small positive oracle opportunity. Intervals on this plot quantify paired Monte Carlo uncertainty in variance ratios, not clinical effect confidence intervals. This stylized continuous-state simulation is not calibrated to app engagement, and its convenient Markov form is an illustration rather than an inference assumption of the paper. Mention orally if useful: in the nonzero-F setting recursive-tail coverage is92.9% and92.4% for n100/300, and tail+C+F coverage is93.6% and95.3%. Precision gains do not guarantee reliable finite-sample inference. Sources: efficiency_benchmarks.tex; frozen efficiency_ladder_core_20261021_recovered manifest and paired_comparisons.csv; matching frozen design source. No simulations, model fits or participant-data analyses were run for this slide edit.
+Slide 20 · 1:30. Participants are independent units; visits are dependent. Cross-fit the whole procedure. For a fixed start, average scores and estimate variance across people. The application pools starts with participant-level ratio standard errors. Fixed-horizon asymptotic normality requires square-integrable scores and fold-specific L2 convergence. Known propensities avoid propensity-fitting product-rate conditions. This theory does not cover the pooled adaptive arm. Source: main.tex large-sample theory and application.
 :::
 
 ## The case study evaluates the fixed-policy arm.
@@ -1054,7 +1019,7 @@ For the fixed-weight additive utility in backup 37: $U_{t,u}^{\mathrm{tail}}=\su
 :::
 
 ::: {.notes}
-Slide 38 · 0:00. Make the connection to slide 16 explicit. The Bellman recursion fits remaining, or tail, utility, whereas the complete mean m predicts all U_t. For the fixed-weight additive utility, split U_t into the past prefix Upre_{t,u-1}, known at H_u, plus the remaining tail Utail_{t,u}. Deliberately construct the matched working mean mhat=Upre+Qhat. Then U_t-mhat(H_u,A_u)=Utail_{t,u}-Qhat(H_u,A_u), and mhat(H_u,1)-mhat(H_u,0)=Qhat(H_u,1)-Qhat(H_u,0). Both substitutions are exact, even for working Q fits: the same predictable prefix cancels. Therefore the displayed tail contribution equals the complete-utility contribution on slide 16, and averaging gives the same estimate. This is an identity for matched fits, not a promise that separately fitted full and tail regressions give the same estimate or variance. Keep the original start-t weights in the tail; do not renormalize by the shorter remaining horizon. For a purely terminal utility, the prefix is zero before the terminal measurement. All regressions in the entire backward sequence must be trained outside the held-out participant's fold. The application's recorded-opportunity average has a random future denominator, so its primary analysis retains the complete-utility mean form rather than asserting this predictable-prefix simplification. Ordinary continuation fitting does not automatically recover the efficient derivative score; main slide 18 introduces C/F intuition and backup 40 gives the formal decomposition for remaining precision. Source: main.tex augmented estimation and fixed-weight backward-fitting construction; supplement complete-utility augmentation and backward-fitting propositions.
+Slide 38 · 0:00. Make the connection to slide 16 explicit. The Bellman recursion fits remaining, or tail, utility, whereas the complete mean m predicts all U_t. For the fixed-weight additive utility, split U_t into the past prefix Upre_{t,u-1}, known at H_u, plus the remaining tail Utail_{t,u}. Deliberately construct the matched working mean mhat=Upre+Qhat. Then U_t-mhat(H_u,A_u)=Utail_{t,u}-Qhat(H_u,A_u), and mhat(H_u,1)-mhat(H_u,0)=Qhat(H_u,1)-Qhat(H_u,0). Both substitutions are exact, even for working Q fits: the same predictable prefix cancels. Therefore the displayed tail contribution equals the complete-utility contribution on slide 16, and averaging gives the same estimate. This is an identity for matched fits, not a promise that separately fitted full and tail regressions give the same estimate or variance. Keep the original start-t weights in the tail; do not renormalize by the shorter remaining horizon. For a purely terminal utility, the prefix is zero before the terminal measurement. All regressions in the entire backward sequence must be trained outside the held-out participant's fold. The application's recorded-opportunity average has a random future denominator, so its primary analysis retains the complete-utility mean form rather than asserting this predictable-prefix simplification. Ordinary continuation fitting does not automatically recover the efficient derivative score; slide 18 illustrates the two corrections, and backup page 40 gives the formal decomposition. Source: main.tex augmented estimation and fixed-weight backward-fitting construction; supplement complete-utility augmentation and backward-fitting propositions.
 :::
 
 ## Complete-utility augmentation keeps the whole response. {.backup .compact}

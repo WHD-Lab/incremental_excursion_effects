@@ -4,7 +4,7 @@
 
 The [full PDF](_output/jitai-policy-gradients.pdf) includes the 34 main slides and backups 1–15 on pages 35–49. The [main-only PDF](_output/jitai-policy-gradients-main-only.pdf) contains the 34 presentation slides.
 
-The opening uses LowSalt4Life to distinguish the reward a policy learned from the downstream engagement and health outcomes of interest. Slides 9–15 trace a policy question from a KL-penalized objective through a prespecified direction to a local effect the trial can estimate. The remaining methods slides cover augmentation, efficiency and inference before the simulation, clinical results and AI-coaching extension.
+The opening uses LowSalt4Life to distinguish the reward a policy learned from the downstream engagement and health outcomes of interest. Slides 9–15 trace a policy question from a KL-penalized objective through a prespecified direction to a local effect the trial can estimate. The first simulation compares estimator precision across three settings. The second asks whether two features the trial recorded could improve its policy. Participant-level inference leads into the clinical results and AI-coaching extension.
 
 ## Timing map
 
@@ -13,8 +13,8 @@ The opening uses LowSalt4Life to distinguish the reward a policy learned from th
 | Opening | 1–2 | 1:20 |
 | pJITAI algorithms and LS4L | 3–6 | 6:10 |
 | The scientific question | 7–9 | 3:40 |
-| Methods | 10–19 | 18:25 |
-| Simulations | 20 | 2:25 |
+| Methods | 10–17, 20 | 16:20 |
+| Simulations | 18–19 | 4:30 |
 | Case study | 21–24 | 6:00 |
 | Takeaways | 25 | 1:05 |
 | LLMs and AI coaching | 26–34 | 8:25 |
@@ -41,9 +41,9 @@ The opening uses LowSalt4Life to distinguish the reward a policy learned from th
 | 15 | Uniform increases versus reallocation by engagement | 1:50 |
 | 16 | Augmenting the score with a fitted outcome mean | 1:40 |
 | 17 | Fitting the remaining utility backward | 1:40 |
-| 18 | Efficiency theory guides additional precision gains | 2:05 |
-| 19 | Standard cross-fitting for inference | 1:30 |
-| 20 | Control gains depend on the state dynamics. | 2:25 |
+| 18 | Efficiency gains across three simulation settings | 2:05 |
+| 19 | Testing new policy directions | 2:25 |
+| 20 | Standard cross-fitting for inference | 1:30 |
 | 21 | The case study evaluates the fixed-policy arm. | 1:35 |
 | 22 | Engagement estimates are positive, with substantial uncertainty. | 1:45 |
 | 23 | Uniformly increasing prompts gives imprecise SBP estimates. | 1:25 |
@@ -63,7 +63,7 @@ The opening uses LowSalt4Life to distinguish the reward a policy learned from th
 
 Use the two-decision example on slide 8 to work out the gain in immediate opening and the loss at the later visit. On slide 12, ask which of two equally likely trial paths gets more weight after increasing the send probability from 0.5 to 0.6. On slides 13–14, take the difference quotient at zero, then condition one centered action on its history to recover the downstream contrast. On slide 15, let the audience predict the signs under a uniform tilt and under reallocation before working out the two slopes.
 
-In the second half, compare the two additive simulation panels before introducing state-dependent treatment response. In the application, read one point and interval aloud for engagement and one for blood pressure. In the AI extension, trace the actual and replayed responses at a shared history, then interpret one gradient on the KL-normalized scale. These calculations and transitions are included in the slide timings. On slide 17, work back through the last two decisions and distinguish predicted remaining utility from utility already observed. The population Bellman recursion and its substitution into the augmented score are available for discussion on pages 37–38.
+On slide 17, work backward through the last two decisions and distinguish predicted remaining utility from utility already observed. The population Bellman recursion and its substitution into the augmented score are available on pages 37–38. On slide 18, compare C with C+F within each setting. Both use the same backward fit as the reference. On slide 19, ask which of two recorded features would make a useful policy direction. In the application, read one point and interval aloud for engagement and one for blood pressure. In the AI extension, trace the actual and replayed responses at a shared history, then interpret one gradient on the KL-normalized scale.
 
 ## Backup slides
 
@@ -107,13 +107,17 @@ Slide 15, “Uniform increases versus reallocation by engagement,” is a separa
 
 Slide 16, “Augmenting the score with a fitted outcome mean,” shows how the complete-utility regression supplies both the residual correction and the modeled action contrast. Known trial probabilities preserve the target under a misspecified working mean. The case study fits its engagement mean directly because the denominator counts future observed opportunities.
 
-Slide 17, “Fitting the remaining utility backward,” constructs the fitted mean for fixed-weight additive utility. Start the continuation value at zero, regress the next weighted response plus fitted remaining utility on history and action, and average the action predictions with the trial probabilities. Add known past utility to the fitted remaining utility to recover the complete-utility mean. This fit supplies the action contrast used by the past-score control. The future-score control also requires predicting utility multiplied by the remaining policy score. Pages 37–38 give the population recursion and the matched-fit substitution.
+Slide 17, “Fitting the remaining utility backward,” constructs the fitted mean for fixed-weight additive utility. Start the continuation value at zero, regress the next weighted response plus fitted remaining utility on history and action, and average the action predictions with the trial probabilities. Add known past utility to the fitted remaining utility to recover the complete-utility mean. The backward fit is the common reference on slide 18. Pages 37–38 give the population recursion and the matched-fit substitution.
 
-Slide 18 keeps the C/F intuition and adds the unestimated population terms `C_{t,k}=G_{t,k-1}^g Delta_k U_t` and `F_{t,k}=Delta_k[U_t(G_t^g-G_{t,k}^g)]`. Here `G_{t,k}^g=sum_{u=t}^k g_u(H_u)(A_u-p_u(H_u))`, and `Delta_k Z = E_p(Z|H_k,A_k=1)-E_p(Z|H_k,A_k=0)` is a trial-law conditional mean contrast. Their control corrections multiply the terms by `A_k-p_k(H_k)`; no fitted hats or additional fitting algorithm are introduced in the display. The full formal decomposition remains on page 40 for technical questions.
+Page 40 gives the efficiency decomposition for technical questions.
 
 ## Simulations and fixed-policy application
 
-Slide 20, “Control gains depend on the state dynamics,” has three DGP panels, with n=100 and 300 within each. The figure retains the same 12 saved gain estimates and their Monte Carlo bounds. All panels use `L_{u+1}=.98 L_u+(b+kappa L_u)(A_u-.8)+eta_u` and terminal utility `U=L41+xi`, with T=40 and excursion start 21. Weak additive effects use `(b,kappa)=(.1,0)`. The C-sufficient regime increases b to .5 while kappa stays zero: treatment-induced state changes still carry forward, but later treatment contrasts do not depend on state, so true F is exactly zero. C sufficiency refers to the remaining oracle gap after tail/local augmentation in this model, not guaranteed gains from fitted corrections. The F-adds-value regime keeps b=.5 and sets kappa=−.3, so today's action changes the state governing later treatment responsiveness. The full F correction includes pre-start decisions for a fixed-start marginal target. Initial-state SD 1, state-noise SD .10, terminal measurement-noise SD 1, and 1,000 replicates per cell remain unchanged; estimators still share Q fits and participant folds within each replicate, and the source manifest and speaker notes retain these settings. This is a stylized continuous-outcome design, not an engagement-calibrated model. No new simulations were run, and finite-sample inference limitations remain in the notes.
+Slide 18 compares precision under weak additive, stronger additive, and state-dependent treatment effects. In each setting, compare the reduction in variance using a past-score correction (C) with the reduction using both past- and future-score corrections (C+F). Both use the backward fit as their denominator. The trial has 40 decisions, a tilt beginning at decision 21, and a terminal outcome. The simulation uses 1,000 replicates each at 100 and 300 participants. The added precision from F is clearest in the state-dependent setting.
+
+Slide 19 uses a separate experiment with 300 participants, 100 decisions, and 1,000 replicates. The reference policy randomizes treatment using $S_1$ alone, while recording $S_2$ and $S_3$. A signed change based on the treatment-effect modifier $S_2$ has mean estimated slope 0.0109 against a true 0.0112. The noise direction $S_3$ has mean estimated slope 0.0001 against a true zero. [Simulation summary](../results/simulations/signed_directions/section73_summary.csv)
+
+Slide 20 explains participant-level cross-fitting before the fixed-policy application.
 
 The cohort slide 21 introduces 101 fixed-policy participants, 4,831 eligible starts, future recorded app opening, and terminal SBP improvement. It states the lack of a consistent application C/F precision benefit upfront; the application uses post-start corrections rather than the simulation's complete all-time correction. Pooled adaptive-arm inference remains outside the paper's independent-trajectory theory.
 
