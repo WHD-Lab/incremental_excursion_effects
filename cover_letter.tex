@@ -7,9 +7,9 @@
 \documentclass[11pt]{letter}
 \usepackage{newcent}
 
-% Layout retained from the supplied template.
-\topmargin=-0.5in
-\textheight=8.75in
+% Keep both complete address blocks on the first page.
+\topmargin=-0.75in
+\textheight=9.25in
 \oddsidemargin=0in
 \textwidth=6.5in
 \let\raggedleft\raggedright
@@ -28,14 +28,13 @@ Joint Editors, {\em Journal of the Royal Statistical Society}\\
 
 \opening{Dear Colleagues:}
 
-Edward Kennedy and I are submitting our manuscript, \emph{Future-Path Incremental Excursion Effects in Sequentially Randomized Trials}, for consideration in Series B. The authors have no competing interests to disclose.
+Please see the enclosed manuscript titled ``Future-Path Incremental Excursion Effects in Sequentially Randomized Trials,'' which Edward Kennedy and I submit for your consideration. The authors have no competing interests to disclose.
 
-We study how changing treatment probabilities throughout the remaining follow-up of a sequentially randomized trial affects cumulative or distal outcomes. We derive an estimand and cross-fitted estimators that use the known randomization probabilities, characterize their efficiency and illustrate the method with simulations and the LowSalt4Life 2 trial. Please direct requests for trial data to Michael P. Dorsch, as indicated in the Data Availability section.
+The goal of this paper is to provide interpretable causal targets and practical inference for how changing intervention delivery throughout the remaining follow-up affects cumulative or distal outcomes in sequentially randomized trials. We define future-path incremental excursion effects as derivatives under prespecified, potentially history-dependent log-odds tilts of future treatment probabilities. A centered-score representation avoids products of future importance weights and does not require a Markov restriction on observed histories. Using known randomization, we develop cross-fitted continuation-regression estimators and moderation analyses, establishing fixed-horizon asymptotic normality under stated working-regression conditions. We characterize the semiparametric efficiency bound and decompose the value of known randomization into local, past-score, and future-score controls, clarifying which components practical estimators recover. The framework also supports cautious, first-order policy updates. We demonstrate the methods through simulation studies and a LowSalt4Life 2 application examining long-run average engagement and systolic blood pressure. In preparing the manuscript and code, we used GPT-6 Astra and Codex (GPT-6), both from OpenAI, for manuscript editing, repository management and organization, code review and refinement, and technical review. The authors directed this work, treated the outputs as suggestions for author review, and retain full responsibility for the accuracy, integrity, and originality of the manuscript, code, analyses, and conclusions. This assistance is disclosed in the manuscript's Acknowledgments.
 
-We used GPT-6 Astra and Codex (GPT-6), both from OpenAI, for manuscript editing, repository organization, code review and refinement, and technical checks. The authors directed this work, treated the outputs as suggestions for review and retain responsibility for the manuscript, code, analyses and conclusions. The Acknowledgements include this disclosure.
+Thank you for your consideration.
 
-Thank you for considering our manuscript.
-
+\setlength{\medskipamount}{3pt}
 \closing{Sincerely,}
 
 \noindent\parbox[t]{6cm}{
