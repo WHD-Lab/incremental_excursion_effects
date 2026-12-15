@@ -110,8 +110,17 @@ latexmk -pdf main.tex supplement.tex
 latexmk -pdf main.tex supplement.tex
 ```
 
-The second invocation resolves references between the two documents. Builds use
-the retained `results/` inputs and do not run analyses. Check the logs for missing
+The second invocation resolves references between the two documents. The build
+uses the retained tables in `results/` and the vector PDFs in `figures/`.
+To regenerate Figures 1 and S1 from the saved aggregates, run the following
+commands from the repository root before building the documents.
+
+```bash
+pdflatex -output-directory=figures figures/figure-1.tex
+uv run --locked python figures/render_figure_s1.py
+```
+
+Neither step reruns the analyses. Check the logs for missing
 references/citations and inspect the resulting PDFs before distributing them.
 Bibliography and shared style files are [main.bib](main.bib) and [agsm.bst](agsm.bst).
 

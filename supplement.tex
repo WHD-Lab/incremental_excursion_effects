@@ -11,7 +11,7 @@
 \usepackage{float}
 \usepackage[parfill]{parskip}
 \usepackage{url}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage{xr-hyper}
 \externaldocument[][nocite]{main}
 \usepackage{booktabs}
@@ -25,6 +25,7 @@
 
 % NOTE: To produce blinded version, replace "0" with "1" below.
 \newcommand{\blind}{0}
+\setlength{\belowcaptionskip}{5pt}
 
 \def\spacingset#1{\renewcommand{\baselinestretch}{#1}\small\normalsize}
 \spacingset{1}
@@ -79,12 +80,12 @@
 \begin{document}
 
 \begin{center}
-{\LARGE\bf Supplementary Material for\\[0.3em]
+{\LARGE\bf Web-based supporting materials for\\[0.3em]
 ``Future-Path Incremental Excursion Effects\\[0.15em]
 in Sequentially Randomized Trials''}
 
 \medskip
-W. Dempsey$^1$ and Edward Kennedy$^2$\\[0.4em]
+by Walter Dempsey$^1$ and Edward Kennedy$^2$\\[0.4em]
 $^1$Department of Biostatistics, University of Michigan, Ann Arbor, U.S.A.\\
 $^2$Department of Statistics and Data Science, Carnegie Mellon University, Pittsburgh, U.S.A.
 \end{center}
@@ -98,7 +99,7 @@ See the \href{https://github.com/WHD-Lab/incremental_excursion_effects/blob/main
 \section{Additional LowSalt4Life Application Results}
 \label{app:lowsalt-application}
 
-The analysis in Section~\ref{sec:lowsalt-application} includes the same cohort of 101 participants classified as App + JITAI in the analysis extract across all phases, with 4,831 eligible starting decisions. Four rows with invalid randomization probabilities were excluded before recomputing histories and utilities; both outcomes use the same retained participants and starts. Phases use study days $<60$, $60$--$119$, and $\ge120$, with 1,615, 1,570, and 1,646 starts from 100, 94, and 83 participants, respectively. Eligible decisions are recorded grocery-store or restaurant opportunities at which notification delivery could be randomized, whether or not a notification was sent. Inference for the personalized arm's pooled adaptive policy is outside the independent-trajectory analysis here.
+In Section~\ref{sec:lowsalt-application}, we analyse 4,831 eligible starts from 101 participants classified in the trial extract as receiving the app plus a just-in-time adaptive intervention (App + JITAI). We excluded four rows with invalid randomization probabilities before recomputing histories and utilities. Both outcomes use the same participants and starts. Phases use study days $<60$, $60$--$119$, and $\ge120$, with 1,615, 1,570, and 1,646 starts from 100, 94, and 83 participants, respectively. Eligible decisions are recorded grocery-store or restaurant opportunities at which notification delivery could be randomized, whether or not a notification was sent. Inference for the personalized arm's pooled adaptive policy is outside the independent-trajectory analysis here.
 
 Within each participant, the supplied chronological row order defines the visit sequence, including multiple visits on a calendar day recorded by \texttt{date\_created}. We assume that each visit's finalized 30-minute engagement outcome and its observed/missing status are available before the next randomized visit; calendar-day dates alone do not verify this timing assumption.
 
@@ -119,7 +120,7 @@ For a full-utility cross-fitted pseudo-outcome $\widehat\phi_{it}^{g,\mathrm{ful
 \widehat I_i^g(a)&=\frac{\widehat X_i^g(a)-\widehat\Theta_a^g M_i(a)}{\mathbb P_n\{M_i(a)\}}.
 \end{aligned}
 \]
-Starts receive equal weight. With $\overline I^g(a)=n^{-1}\sum_i\widehat I_i^g(a)$, the participant-level ratio SE is
+Starts receive equal weight. With $\overline I^g(a)=n^{-1}\sum_i\widehat I_i^g(a)$, the standard error (SE) of the participant-level ratio is
 \[
 \widehat{\mathrm{SE}}(\widehat\Theta_a^g)
 =\left[\frac{1}{n(n-1)}\sum_{i=1}^n
@@ -128,7 +129,7 @@ Starts receive equal weight. With $\overline I^g(a)=n^{-1}\sum_i\widehat I_i^g(a
 All $n=101$ participants enter this calculation, including those with zero numerator and start-count totals in a phase. The displayed 95\% Wald intervals are pointwise.
 
 \paragraph{Pooled working regressions.}
-We split participants into five outer folds (seed 20260702). For each outcome and outer training set, we fit one linear ridge regression of the complete starting utility $U_t$ on $(B_{t,k},A_k B_{t,k})$, giving each start/decision pair $t\le k$ equal weight. For engagement, $U_t$ averages observed app-opening outcomes from $t$ through recorded follow-up. For SBP, $U_t=(\text{baseline SBP}-\text{final SBP})/10$. The ridge fits use the sum of squared residuals and penalty $10^{-6}$ on all coefficients except the intercept.
+We split participants into five outer folds (seed 20260702). For each outcome and outer training set, we fit one linear ridge regression of the complete starting utility $U_t$ on $(B_{t,k},A_k B_{t,k})$, giving each start/decision pair $t\le k$ equal weight. For engagement, $U_t$ averages observed app-opening outcomes from $t$ through recorded follow-up. For systolic blood pressure (SBP), $U_t=(\text{baseline SBP}-\text{final SBP})/10$. The ridge fits use the sum of squared residuals and penalty $10^{-6}$ on all coefficients except the intercept.
 
 The basis $B_{t,k}$ contains an intercept, the logged probability $p_k$, $v_k=p_k(1-p_k)$, scaled study day $d_k=\text{day}_k/180$ and $d_k^2$, a grocery-visit indicator, and indicators for opening and for no opening at the preceding visit (both zero when unavailable). It also contains age divided by 100, a female indicator, $d_t$, indicators for starts in months 3--4 and 5--6, $d_k-d_t$, and an indicator that $d_k=d_t$. The SBP model adds baseline SBP divided by 100.
 
@@ -169,10 +170,10 @@ We evaluated changes to the fixed 80\% notification policy beginning at the firs
 The rule in Section~\ref{sec:policy-update} allows changes in overall notification frequency and delivery by visit context and prior app opening. It selects an update only when the predicted benefit remains positive after accounting for statistical uncertainty.
 
 \paragraph{Fixed-policy results.}
-Only the day-120 systolic blood pressure (SBP) scenario selects a change. All engagement scenarios and earlier SBP starts retain the reference policy. Notification delivery falls from 80\% to 74.2--74.7\% after app opening and stays at 80.1--80.6\% after no opening (Table~\ref{tab:lowsalt-policy-probabilities}).
+Only the day-120 SBP scenario selects a change (Table~\ref{tab:lowsalt-policy-sensitivity}). All engagement scenarios and earlier SBP starts retain the reference policy. Notification delivery falls from 80\% to 74.2--74.7\% after app opening and stays at 80.1--80.6\% after no opening (Table~\ref{tab:lowsalt-policy-probabilities}).
 
 \begin{samepage}
-The predicted SBP reduction is $0.537$ mmHg, but its lower confidence bound is just $0.0066$ mmHg. Direct-score evaluation of the same update gives a negative lower bound (Table~\ref{tab:lowsalt-policy-sensitivity}). Evidence is therefore weak and sensitive to the estimator. These first-order predictions approximate a small policy change; actual clinical benefit remains unproven.
+The predicted SBP reduction is $0.537$ mmHg, but its lower confidence bound is just $0.0066$ mmHg. Direct-score evaluation of the same update gives a negative lower bound. Evidence is therefore weak and sensitive to the estimator. These first-order predictions approximate a small policy change; actual clinical benefit remains unproven.
 \end{samepage}
 
 \begin{table}[H]
@@ -202,7 +203,7 @@ The predicted SBP reduction is $0.537$ mmHg, but its lower confidence bound is j
 \paragraph{Analysis details and sensitivity.}
 Within each arm and outcome, the three activation scenarios share the five-fold pooled full-utility fit described above. The augmented score includes $\widehat L$ alone among the three controls, and the direct score uses none. Lower confidence bounds account jointly for policy coefficients and preset budgets, with comparison level $0.05/6$ for each of the six outcome-by-start choices.
 
-We limit changes to notification sequences using a quadratic path-KL budget of $0.01$ per participant. Halving or doubling it leaves decisions unchanged (Table~\ref{tab:lowsalt-policy-budgets}). This is an approximation: the exact KL diagnostic on recorded histories is $0.01117$, and neither calculation guarantees the same limit under the changed policy.
+We limit changes to notification sequences using a quadratic pathwise Kullback--Leibler (KL) budget of $0.01$ per participant. Halving or doubling it leaves decisions unchanged (Table~\ref{tab:lowsalt-policy-budgets}). This is an approximation: the exact KL diagnostic on recorded histories is $0.01117$, and neither calculation guarantees the same limit under the changed policy.
 
 \begin{table}[H]
 \centering
@@ -236,7 +237,7 @@ The personalized-arm analysis includes 100 participants, with 100, 97, and 83 qu
 
 An earlier analysis of the personalized arm used the direct score without fitted $L$, $C$, or $F$ controls. It averaged eligible starts within each phase and examined the logged-policy amplification direction defined in Section~\ref{sec:lowsalt-application}. This direction increases notification odds where the logged probability exceeds 0.8 and decreases them below 0.8. In both months 3--4 and months 5--6, the estimated derivatives pointed toward lower final SBP alongside lower future-average app opening. The \href{https://github.com/WHD-Lab/incremental_excursion_effects/blob/7a67f50774a045d541799b078f800b0c53c7bc61/application_lowsalt4life/output/lowsalt4life_table_pjitai_secondary.tex}{archived aggregate table} retains the estimates and their original pointwise intervals. These intervals exclude zero for both outcomes in these phases, but omit cross-participant dependence from the pooled learner and are descriptive; the phases are not independent replications.
 
-The earlier SBP utility was baseline-adjusted final SBP multiplied by $-0.1$, with the baseline adjustment fitted on the full repeated-row extract. It differs from the fixed change-score utility used in the current analysis, and its adjustment requires further validation before the numerical magnitudes can be interpreted alongside the current results. These local directional findings do not establish an observed BP reduction or superiority of the personalized arm over the fixed arm. They also address a different objective from Section~\ref{app:lowsalt-activation}, which uses one activation per participant and an uncertainty penalty to select an update. The preliminary divergence between engagement and SBP motivates evaluating downstream clinical outcomes separately from the learning reward.
+The earlier SBP utility was baseline-adjusted final SBP multiplied by $-0.1$, with the baseline adjustment fitted on the full repeated-row extract. It differs from the fixed change-score utility used in the current analysis, and its adjustment requires further validation before the numerical magnitudes can be interpreted alongside the current results. These local directional findings do not establish an observed reduction in systolic blood pressure or superiority of the personalized arm over the fixed arm. They also address a different objective from Section~\ref{app:lowsalt-activation}, which uses one activation per participant and an uncertainty penalty to select an update. The preliminary divergence between engagement and SBP motivates evaluating downstream clinical outcomes separately from the learning reward.
 
 \FloatBarrier
 
@@ -337,12 +338,12 @@ Since $W_{t:T}^g(0)=1$,
 \theta_t^g=\E\!\left[U_t\sum_{u=t}^Tg_u(H_u)\{A_u-p_u(H_u)\}\right].
 \]
 At deterministic or ineligible assignments, the likelihood ratio is one and
-the centered treatment score is zero.
+the centred treatment score is zero.
 \end{proof}
 
 \begin{remark}[General treatment spaces]
 \label{rem:general-actions}
-The centered-score representation extends beyond binary treatments. For a known randomization law $p_k(da\given H_k)$, consider the exponential tilt
+The centred-score representation extends beyond binary treatments. For a known randomization law $p_k(da\given H_k)$, consider the exponential tilt
 \[
 q_{k,\varepsilon}(da\given H_k)
 \propto
@@ -357,7 +358,7 @@ s_k
 h_k(H_k,A_k)-\int h_k(H_k,a)\,p_k(da\given H_k)
 \right].
 \]
-Thus, the centered action feature replaces the Bernoulli residual $A_k-p_k(H_k)$. Taking $h_k(H_k,a)=a$ for binary treatment recovers the score used throughout this paper. Under the corresponding integrability conditions, the future-path derivative remains $\E\{U_t\sum_{k=t}^T s_k\}$. The estimation and efficiency arguments of Sections~\ref{sec:estimation} and~\ref{sec:efficiency} extend under analogous regularity conditions.
+Thus, the centred action feature replaces the Bernoulli residual $A_k-p_k(H_k)$. Taking $h_k(H_k,a)=a$ for binary treatment recovers the score used throughout this paper. Under the corresponding integrability conditions, the future-path derivative remains $\E\{U_t\sum_{k=t}^T s_k\}$. The estimation and efficiency arguments of Sections~\ref{sec:estimation} and~\ref{sec:efficiency} extend under analogous regularity conditions.
 \end{remark}
 
 \begin{proof}[Proof of Proposition~\ref{prop:or}]
@@ -620,7 +621,7 @@ Cauchy--Schwarz and the law of large numbers establish sandwich consistency.
 \section{Proofs for the Estimation Results}
 \label{app:estimation}
 
-The direct estimator follows from the centered-score identity.
+The direct estimator follows from the centred-score identity.
 
 \begin{proposition}[Unbiased score estimator under sequential randomization]
 \label{prop:direct}
@@ -774,7 +775,7 @@ pseudo-outcome difference is
 -\sum_{u=t}^Tg_u(H_u)\{(1-p_u)d_{t,u}(1)+p_ud_{t,u}(0)\}\{A_u-p_u\}.
 \]
 The bounded coefficients and finite sum give the claimed $L_2(P)$ convergence.
-Known randomization centers this difference conditional on training, so no
+Known randomization centres this difference conditional on training, so no
 nuisance product-rate condition is needed. The complete backward recursion,
 including each fitted pseudo-response, must use training participants only.
 
@@ -824,7 +825,7 @@ It remains to prove variance consistency.  The same conditioning argument and Ma
 \[
 \frac1n\sum_{k=1}^K\sum_{i\in\mathcal I_k}\Delta_{ik}^2=o_p(1).
 \]
-Consequently, replacing the oracle pseudo-outcomes $\phi_t^{g,\mathrm{tail}}(O_i;Q_t^\ast)$ by their cross-fitted versions changes their empirical first and second moments by $o_p(1)$.  The law of large numbers and centering by $\widehat\psi_{t,\mathrm{cf}}^g$ then imply $\widehat\sigma_{t,\mathrm{cf}}^2\overset p\longrightarrow\sigma_{t,\ast}^2$.
+Consequently, replacing the oracle pseudo-outcomes $\phi_t^{g,\mathrm{tail}}(O_i;Q_t^\ast)$ by their cross-fitted versions changes their empirical first and second moments by $o_p(1)$.  The law of large numbers and centring by $\widehat\psi_{t,\mathrm{cf}}^g$ then imply $\widehat\sigma_{t,\mathrm{cf}}^2\overset p\longrightarrow\sigma_{t,\ast}^2$.
 \end{proof}
 
 \section{Assignment Mechanisms and Efficiency}
@@ -840,13 +841,13 @@ All treatment contrasts are set to zero on deterministic histories.
 
 Write
 $\mathcal T_{A,k}=\{a_k(H_k)e_k:\E(\sigma_k^2a_k^2)<\infty\}$,
-with closure in $L_2(P)$ understood. Conditional centering makes these
+with closure in $L_2(P)$ understood. Conditional centring makes these
 treatment-score spaces mutually orthogonal, and
 \begin{equation}
 \mathcal T_U=\mathcal T_K\oplus\bigoplus_{k=1}^T\mathcal T_{A,k}.
 \label{eq:eff-tangent-decomposition}
 \end{equation}
-For centered $Z\in L_2(P)$, the binary conditional-covariance identity
+For centred $Z\in L_2(P)$, the binary conditional-covariance identity
 $\E(Ze_k\given H_k)=\sigma_k^2\Delta_kZ$ gives
 \begin{equation}
 \Pi_{\mathcal T_{A,k}}Z=(\Delta_kZ)e_k.
@@ -862,7 +863,7 @@ For any admissible $b$,
 =D_t^*+\sum_k(b_{t,k}^*-b_k)e_k.
 \]
 The terms on the right are mutually orthogonal. Their variances give
-\eqref{eq:control-identity}, and conditional centering gives unbiasedness.
+\eqref{eq:control-identity}, and conditional centring gives unbiasedness.
 The canonical-gradient variance is the regular asymptotic lower bound
 \citep[Theorem~25.20]{vanderVaart1998}.
 \end{proof}
@@ -879,7 +880,7 @@ and $F_{t,k}$, respectively, proving the control decomposition.
 For the unrestricted gradient, write the coordinate parameter as
 $\theta_{t,u}^g=\E[g_u(A_u-p_u)\{U_t-\overline m_{t,u}\}]$.
 Along a regular submodel, derivatives of $p_u$ and
-$\overline m_{t,u}$ contribute zero by conditional centering.
+$\overline m_{t,u}$ contribute zero by conditional centring.
 The coordinate canonical gradient in $\mathcal M_U$ is therefore
 $g_ue_u\{U_t-\overline m_{t,u}\}-\theta_{t,u}^g$.
 Summing over $u\ge t$ gives $D_t^U=\psi_t(b^U)-\theta_t^g$ with
@@ -899,13 +900,13 @@ With $\ell_i$ denoting participant $i$'s fold, define
 \widehat b_{t,k}^{(-\ell_i)}(H_{ik})e_{ik}\right].
 \]
 
-\begin{proposition}[Cross-fitted centered-score control variates]
+\begin{proposition}[Cross-fitted centred-score control variates]
 \label{prop:cv-refinement}
 Suppose trajectories are i.i.d., the horizon and direction are fixed,
 and $R_t\in L_2(P)$. Use a fixed number of data-independent participant
 folds whose proportions converge to limits in $(0,1)$.
 Fit predictable controls outside each validation fold, with
-square-integrable centered-score terms conditional on training.
+square-integrable centred-score terms conditional on training.
 For deterministic predictable limits $b_{t,k}^\circ$, suppose
 $\sum_k\E\{\sigma_k^2(b_{t,k}^\circ)^2\}<\infty$ and, in every fold,
 \[
@@ -926,7 +927,7 @@ Theorem~\ref{thm:known-design}.
 \end{proposition}
 
 \begin{proof}
-Conditional on training, each fitted control is centered.
+Conditional on training, each fitted control is centred.
 Orthogonality gives
 \[
 \left\|\sum_k(\widehat b_{t,k}^{(-\ell)}-b_{t,k}^\circ)e_k\right\|_{P,2}^2
@@ -938,11 +939,11 @@ The conditional Chebyshev and Markov arguments in the proof of
 Theorem~\ref{thm:asym} give the expansion and empirical mean-square
 convergence of fitted summands to their limits. Cauchy--Schwarz and
 the law of large numbers give variance consistency.
-When $b^\circ=b^*$, the limiting centered summand is $D_t^*$.
+When $b^\circ=b^*$, the limiting centred summand is $D_t^*$.
 \end{proof}
 
-Only centered-score products must be square-integrable, so strict
-overlap is unnecessary. Known randomization centers every fitted
+Only centred-score products must be square-integrable, so strict
+overlap is unnecessary. Known randomization centres every fitted
 control exactly; no nuisance product-rate condition is needed.
 These conclusions do not cover estimated assignment probabilities.
 A second-stage control fit may target the tail pseudo-outcome's
@@ -1067,7 +1068,7 @@ recursion outside each validation fold and subtract
 \]
 from the tail pseudo-outcome based on the same fits.
 Full-utility fits use their action contrasts identically.
-Each control is centered conditional on training because its
+Each control is centred conditional on training because its
 coefficient is predictable; thus integrable corrections preserve the
 target. Proposition~\ref{prop:cv-refinement} gives asymptotic normality,
 consistent variance estimation, and efficiency under its stated
@@ -1089,7 +1090,7 @@ For fixed working action values $\widetilde m_{t,k}$, let $\widetilde\delta_{t,k
 \]
 Tail fits use
 $\widetilde m_{t,k}=U_{t,k-1}^{\mathrm{pre}}+\widetilde Q_{t,k}$
-when the prefix is predictable. The Monte Carlo residual compares the
+when the prefix is predictable. The Monte Carlo (MC) residual compares the
 current prediction with the final realized utility. A Sarsa residual
 instead uses the next realized action value, whereas an Expected Sarsa
 residual averages that action value under the policy
@@ -1280,7 +1281,7 @@ Within each participant training fold, regress the fitted next derivative value 
 policy-gradient influence function for a general non-Markov decision
 process; their Section~3.2, Example~1 gives the on-policy specialization.
 We apply that result with the complete observed history, scalar policy
-parameter $\varepsilon$, behavior policy $p$, and evaluation policy
+parameter $\varepsilon$, behaviour policy $p$, and evaluation policy
 $q_\varepsilon^g$. The full utility $U_t$ can be represented as the
 terminal reward. Their action-value and value derivatives then correspond
 to $\dot Q_k$ and $\dot V_k$ above.
@@ -1297,7 +1298,7 @@ observed trajectory satisfy
 \]
 where $p_u(a\given H_u)$ denotes the Bernoulli probability mass.
 Thus their likelihood-ratio derivative becomes our accumulated treatment
-score, and the centered efficient gradient becomes
+score, and the centred efficient gradient becomes
 \begin{equation}
 \dot V_1-\theta_t^g
 +\sum_{k=1}^T\left[G_{t,k}^g\{V_{k+1}^0-Q_k^0\}+\dot V_{k+1}-\dot Q_k\right].
@@ -1524,7 +1525,7 @@ This experiment compares an immediate proximal excursion effect with the derivat
 
 \noindent\textit{Setup.}
 
-We simulate $n=300$ independent trajectories with $T=100$. The observed baseline type satisfies $X_i\in\{-1,1\}$ with equal probability, and $Z_{i1}\sim\mathrm{Bernoulli}(0.5)$ is an initial binary state. Under the behavior policy,
+We simulate $n=300$ independent trajectories with $T=100$. The observed baseline type satisfies $X_i\in\{-1,1\}$ with equal probability, and $Z_{i1}\sim\mathrm{Bernoulli}(0.5)$ is an initial binary state. Under the behaviour policy,
 \[
 p_u(H_{iu})=0.65\,\1(Z_{iu}=0)+0.35\,\1(Z_{iu}=1).
 \]
@@ -1557,9 +1558,9 @@ q_{u,\varepsilon}^g(1\given H_u)
 \frac{e^{\varepsilon g_u(H_u)}\,p_u(H_u)}{e^{\varepsilon g_u(H_u)}\,p_u(H_u)+\{1-p_u(H_u)\}},
 \qquad u=t,\ldots,T,
 \]
-with the trial policy left unchanged for times before $t$. Thus $g_u\equiv 1$ raises treatment log-odds uniformly from $t$ onward, while $g_u=X$ raises them for type $X=1$ and lowers them for type $X=-1$. Because $(X,Z_u)$ has only four values, we compute the conditional future value and its derivative exactly by backward recursion and then average over the behavior-policy distribution of $(X,Z_t)$. The solid curves in Figure~\ref{fig:sim-motivation} are Monte Carlo means of replicate-specific plug-in averages of these exact conditional derivatives; dashed curves are the corresponding population quantities.
+with the trial policy left unchanged for times before $t$. Thus $g_u\equiv 1$ raises treatment log-odds uniformly from $t$ onward, while $g_u=X$ raises them for type $X=1$ and lowers them for type $X=-1$. Because $(X,Z_u)$ has only four values, we compute the conditional future value and its derivative exactly by backward recursion and then average over the behaviour-policy distribution of $(X,Z_t)$. The solid curves in Figure~\ref{fig:sim-motivation} are Monte Carlo means of replicate-specific plug-in averages of these exact conditional derivatives; dashed curves are the corresponding population quantities.
 
-For comparison only, we also generate trajectories under a $0.5$ micro-randomized policy and estimate the state-specific immediate contrasts in $Y_{u+1}$. The state~1 proximal contrast averages positive and negative type-specific effects, whereas the personalized future-path direction increases treatment odds for $X=1$ and decreases them for $X=-1$. We additionally report the difference in long-run average outcome between the behavior policy and the $0.5$ reference policy.
+For comparison only, we also generate trajectories under a $0.5$ micro-randomized policy and estimate the state-specific immediate contrasts in $Y_{u+1}$. The state~1 proximal contrast averages positive and negative type-specific effects, whereas the personalized future-path direction increases treatment odds for $X=1$ and decreases them for $X=-1$. We additionally report the difference in long-run average outcome between the behaviour policy and the $0.5$ reference policy.
 
 \noindent\textit{Results.}
 
@@ -1573,19 +1574,20 @@ For comparison only, we also generate trajectories under a $0.5$ micro-randomize
 
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.82\textwidth]{results/simulations/future_path/figures/sim_future_path_effects.pdf}
+\includegraphics[width=\linewidth]{figures/figure-s1.pdf}
 \input{results/simulations/future_path/tables/sim_figure_caption.tex}
 \caption{\SimMotivationFigureCaption}
 \label{fig:sim-motivation}
+\par\raggedright\textbf{Alt text:} The derivative is higher for the personalized tilt at every starting time. Both curves fall sharply near the end of follow-up.
 \end{figure}
 
-Table~\ref{tab:sim-motivation} shows the intended distinction. The state~0 proximal contrast recovers the homogeneous immediate benefit, while the state~1 proximal contrast is small because the type-specific effects largely cancel. In contrast, the long-run derivative $\theta_t^g$ under $g_u(H_u)=X$ is positive: it evaluates a coordinated tilt of every remaining treatment decision and includes both direct outcome changes and treatment-induced state carryover. Figure~\ref{fig:sim-motivation} also shows that changing the starting time changes the length and composition of the path being perturbed. These tilts are local to the same behavior policy but answer different questions; a proximal analysis could also condition on type.
+Table~\ref{tab:sim-motivation} shows the intended distinction. The state~0 proximal contrast recovers the homogeneous immediate benefit, while the state~1 proximal contrast is small because the type-specific effects largely cancel. In contrast, the long-run derivative $\theta_t^g$ under $g_u(H_u)=X$ is positive: it evaluates a coordinated tilt of every remaining treatment decision and includes both direct outcome changes and treatment-induced state carryover. Figure~\ref{fig:sim-motivation} also shows that changing the starting time changes the length and composition of the path being perturbed. These tilts are local to the same behaviour policy but answer different questions; a proximal analysis could also condition on type.
 
 Table~\ref{tab:finite-tilt-check} reports a finite-tilt check for this motivating example. For the signed type-personalized direction, the signed treatment-probability movement is zero even though the total treatment-probability movement is substantial. The raw derivative and the finite $\varepsilon=0.25$ value change both point in the same positive direction, while the zero net denominator illustrates why signed reallocations should be reported with the raw derivative and movement or KL scales rather than a net-dosage ratio.
 
 \begin{table}[t]
 \centering
-\caption[Finite-tilt check for the type-personalized direction]{Finite-tilt check for the type-personalized direction $g_u(H_u)=X$ in the finite-state motivating example. The derivative is $\theta_1^g$ at $\varepsilon=0$; the finite value column reports the change from the behavior policy to an $\varepsilon=0.25$ log-odds tilt under $q_{u,\varepsilon}^g$.}
+\caption[Finite-tilt check for the type-personalized direction]{Finite-tilt check for the type-personalized direction $g_u(H_u)=X$ in the finite-state motivating example. The derivative is $\theta_1^g$ at $\varepsilon=0$; the finite value column reports the change from the behaviour policy to an $\varepsilon=0.25$ log-odds tilt under $q_{u,\varepsilon}^g$.}
 \label{tab:finite-tilt-check}
 \begin{tabular}{llrrrrr}
 \hline
@@ -1601,7 +1603,7 @@ Type-personalized & signed & 0.0232 & 0.0000 & 22.7500 & 4.7697 & 0.0057 \\
 \section{Baseline Estimator Simulation: Design and Results}
 \label{app:sim-estimators}
 
-This section gives the design and results for the binary-outcome MRT comparison summarized in main-text Section~\ref{sec:sim-estimators}. We simulate $n=300$ independent trajectories over $T=100$ decision times and repeat the experiment for $1000$ Monte Carlo replicates. The state at decision time $u$ is $(S_u,L_u,B_u)$, where $S_u$ is binary, $L_u=Y_u$ is the lagged binary outcome, and $B_u\in\{0,1,2\}$ is a treatment-burden summary. Initially, $S_1\sim\mathrm{Bernoulli}(0.5)$ and $L_1=B_1=0$. Treatments are independently randomized with known probability
+This section gives the design and results for the binary-outcome micro-randomized trial comparison summarized in main-text Section~\ref{sec:sim-estimators}. We simulate $n=300$ independent trajectories over $T=100$ decision times and repeat the experiment for $1000$ Monte Carlo replicates. The state at decision time $u$ is $(S_u,L_u,B_u)$, where $S_u$ is binary, $L_u=Y_u$ is the lagged binary outcome, and $B_u\in\{0,1,2\}$ is a treatment-burden summary. Initially, $S_1\sim\mathrm{Bernoulli}(0.5)$ and $L_1=B_1=0$. Treatments are independently randomized with known probability
 \[
 p_u(H_u)=0.5,\qquad u=1,\ldots,T.
 \]
@@ -1651,12 +1653,12 @@ Let $\widehat\delta_u=\widehat Q_{1,u}(H_u,1)-\widehat Q_{1,u}(H_u,0)$ be the ac
 =p_u\widehat R_u(H_u,1)+(1-p_u)\widehat R_u(H_u,0)
 +p_u(1-p_u)\widehat\delta_u.
 \]
-The treatment contrast is evaluated before adding the current local derivative, so it targets strictly future contributions and $\widehat F_T=0$. The $C+F$ estimator subtracts the additional raw control $\sum_u\widehat F_u(A_u-p_u)$ on held-out participants. No validation participant enters either fitting pass, and neither control is centered by a validation-sample mean. The direct estimator uses the unaugmented score representation. For every estimator, the standard error is the empirical standard deviation of the participant-level contributions divided by $\sqrt n$; coverage is based on pointwise 95\% Wald intervals.
+The treatment contrast is evaluated before adding the current local derivative, so it targets strictly future contributions and $\widehat F_T=0$. The $C+F$ estimator subtracts the additional raw control $\sum_u\widehat F_u(A_u-p_u)$ on held-out participants. No validation participant enters either fitting pass, and neither control is centred by a validation-sample mean. The direct estimator uses the unaugmented score representation. For every estimator, the standard error is the empirical standard deviation of the participant-level contributions divided by $\sqrt n$; coverage is based on pointwise 95\% Wald intervals.
 
 The matched experiment uses seed $20260511$, the original data and fold generation sequence, and $1000$ complete replicates for all six methods. Its source hashes, replicate-level results, paired Monte Carlo comparisons, and fold diagnostics are recorded in the \href{https://github.com/WHD-Lab/incremental_excursion_effects/tree/main/results/simulations/estimator_comparison}{estimator-comparison bundle}. The earlier generic ridge-control comparison remains available in the repository history; it is not the $C$ or $C+F$ algorithm used in the current table.
 
 \noindent\textit{Results.}
-Table~\ref{tab:sim-estimators} reports bias, precision, coverage, and variance relative to the known-design efficiency bound. The recursive estimator nearly matched the oracle tail estimator, with variance about $1.03$ times the bound and coverage $0.946$. Under balanced randomization, Proposition~\ref{thm:tail-efficiency} identifies the oracle-tail variance with the unrestricted-assignment bound. Exact finite-state calculations put the oracle-tail variance at $1.0024$ times the known-design bound, leaving only about $0.24\%$ of tail variance available for further correction. Adding $C$ increased sampling variance by about $3.3\%$, and adding $F$ had negligible further effect; both refined estimators had coverage $0.947$.
+Table~\ref{tab:sim-estimators} reports bias, precision, coverage, and variance relative to the known-design efficiency bound. The recursive estimator nearly matched the oracle tail estimator, with variance about $1.03$ times the bound and coverage $0.946$. Under balanced randomization, Proposition~\ref{thm:tail-efficiency} identifies the oracle-tail variance with the unrestricted-assignment bound. Exact finite-state calculations put the oracle-tail variance at $1.0024$ times the known-design bound, leaving only about $0.24\%$ of tail variance available for further correction. Adding $C$ increased sampling variance by about $3.3\%$. Adding $F$ reduced it by only $0.025\%$ relative to the estimator with $C$. Both refined estimators had coverage $0.947$.
 
 \begin{table}[htbp]
 \centering

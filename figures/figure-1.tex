@@ -1,0 +1,26 @@
+% Compile from the repository root with pdflatex -output-directory=figures figures/figure-1.tex
+\documentclass[12pt,tikz,border=3pt]{standalone}
+\usepackage{pgfplots}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+    width=395pt, height=198pt,
+    xlabel={Starting-time phase},
+    ylabel={Derivative of future app opening},
+    xmin=0.75, xmax=3.25,
+    xtick={1,2,3},
+    xticklabels={First 2 months, Months 3--4, Months 5--6},
+    ymajorgrids=true, grid style={black!12},
+    tick label style={font=\small}, label style={font=\small},
+]
+% The manuscript caption supplies the key for these four series.
+\renewcommand{\addlegendentry}[1]{}
+\newcommand{\LowSaltPooledFigureDataPath}{results/application/pooled/paper}
+\addplot[black!45, densely dotted, forget plot] coordinates {(0.75,0) (3.25,0)};
+\input{results/application/pooled/paper/lowsalt4life_prior_engagement_curve_pgfplots.tex}
+\end{axis}
+\end{tikzpicture}
+\end{document}
